@@ -1,0 +1,912 @@
+﻿<!DOCTYPE html>
+
+<html>
+    <head>
+        <meta charset="utf-8" />
+        <link rel="stylesheet" href="styletrefle.css" />
+        <title>9 de trèfle</title>
+	
+	<script type="text/javascript">
+    function OnDragStart (target, evt)
+    {
+      evt.dataTransfer.effectAllowed = "copy";
+      evt.dataTransfer.setData("IdElement", target.id);
+      return false;
+    } 
+    function OnDropTarget (target, evt) {
+      var id = evt.dataTransfer.getData("IdElement");
+	  evt.dataTransfer.dropEffect = "copy";
+	  target.replaceChild(document.getElementById(id).cloneNode(true), target.childNodes[0]);
+	  evt.preventDefault();
+      return false;  
+    }
+	function OnBadDropTarget(target, evt) {
+      var id = evt.dataTransfer.getData("IdElement");
+      evt.dataTransfer.dropEffect = "copy";
+      //alert("vous ne pouvez pas le déposer ici");
+      evt.preventDefault();
+      return false;  
+    }
+	function OnDropTargetOutils (target, evt){
+    	var image = new Image();
+    	image.src = localStorage.getItem('SrcCarte');
+    	image.id = localStorage.getItem('IdCarte');
+     	target.replaceChild(image, target.childNodes[0]);
+      	evt.preventDefault();
+      	return false;  
+    }
+	
+	function FuncBtnOver(Btn){
+	if (Btn.className != 'FuncButtonDown'){Btn.className = 'FuncButtonUp';}
+	}
+	function FuncBtnOut(Btn){
+	Btn.className = 'FuncButton';
+	}
+	function FuncBtnDown(Btn){
+	Btn.className = 'FuncButtonDown';
+	}
+	
+	function fermer() { 
+	opener=self; 
+	self.close(); 
+	} 
+	
+		
+	function OuvrirFenetre(page) 
+	{
+	window.open(page,"popup","scrollbars=yes,left=100,width=350,height=350,");
+	}
+	
+	
+	function correction1(){
+		var ReponseA = document.getElementById("ReponseA").childNodes[0].id;
+		if(ReponseA == "9trf_ex1_4" ){
+			alert("Bien, faites l'exercice suivant.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...");}
+		}
+	function correction2(){
+		var ReponseB = document.getElementById("ReponseB").childNodes[0].id;
+		if(ReponseB == "9trf_ex2_4" ){
+			alert("Bien, faites l'exercice suivant.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...");}
+		}
+	function correction3(){
+	if ((document.form1.elements[0].value == "e") || (document.form1.elements[0].value == "E")){
+			alert("Bien, faites l'exercice suivant.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...");}
+		}	
+	function correction4(){
+		if (document.form2.elements[0].value == "12") {
+			alert("Bien, faites l'exercice suivant.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...");}
+		}	
+	function correction5(){
+		if ((document.form3.elements[0].value == "rester") || (document.form3.elements[0].value == "Rester") || 
+		(document.form3.elements[0].value == "RESTER")){
+			alert("Bien, faites l'exercice suivant.");
+		}else{alert("Faux, regardez l'aide si vous ne trouvez pas...");}	
+	}
+	function correction6(){
+		var ReponseC = document.getElementById("ReponseC").childNodes[0].id;
+		var ReponseD = document.getElementById("ReponseD").childNodes[0].id;
+		if(ReponseC == "domino2" && ReponseD == "domino0"){
+			alert("Bien, faites l'exercice suivant.");
+		}else{alert("Faux, regardez l'aide si vous ne trouvez pas...");}	
+		}	
+	function correction7(){
+		var ReponseE = document.getElementById("ReponseE").childNodes[0].id;
+		var ReponseF = document.getElementById("ReponseF").childNodes[0].id;
+		var ReponseG = document.getElementById("ReponseG").childNodes[0].id;
+		var ReponseH = document.getElementById("ReponseH").childNodes[0].id;
+		if(ReponseE == "domino1" && ReponseF == "domino2" && ReponseG == "domino6" && ReponseH == "domino2"){
+			alert("Bien, faites l'exercice suivant.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...");}
+		}	
+	function correction8(){
+		if ((document.form4.elements[0].value == "2") && (document.form5.elements[0].value == "1") && 
+		(document.form6.elements[0].value == "3")){
+			alert("Bien, faites l'exercice suivant.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...");}
+	}
+	function correction9(){
+		if ((document.form7.elements[0].value == "1") && (document.form8.elements[0].value == "3") && 
+		(document.form9.elements[0].value == "2")){
+			alert("Bien, faites l'exercice suivant.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...");}
+	}
+	function correction10(){
+		var ReponseI = document.getElementById("ReponseI").childNodes[0].id;
+		if (ReponseI == "9trefle_pm_1") {
+			alert("Bien, faites l'exercice suivant.");
+		}else{alert("Faux, regardez l'aide si vous ne trouvez pas...");}	
+		}	
+	function correction11(){
+		var ReponseJ = document.getElementById("ReponseJ").childNodes[0].id;
+		if (ReponseJ == "9trefle_pm_10") {
+			alert("Bien, faites l'exercice suivant.");
+		}else{alert("Faux, regardez l'aide si vous ne trouvez pas...");}	
+		}	
+	function correction12(){
+		var ReponseK = document.getElementById("ReponseK").childNodes[0].id;
+		if (ReponseK == "3Pique") {
+			alert("Bien, faites l'exercice suivant.");
+		}else{alert("Faux, regardez l'aide si vous ne trouvez pas...");}	
+		}	
+	function correction13(){
+		var ReponseL = document.getElementById("ReponseL").childNodes[0].id;
+		if (ReponseL == "8Pique") {
+			alert("Bien, faites l'exercice suivant.");
+		}else{alert("Faux, regardez l'aide si vous ne trouvez pas...");}	
+		}	
+	function correction14(){
+		if ((document.form10.elements[0].value == "G") || (document.form10.elements[0].value == "g") 
+		&& (document.form11.elements[0].value == "11")){
+			alert("Bien, faites l'exercice suivant.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...");}
+	}
+	function correction15(){
+		if ((document.form12.elements[0].value == "B") || (document.form12.elements[0].value == "b") && 
+		(document.form13.elements[0].value == "D") || (document.form13.elements[0].value == "d")){
+			alert("Bien, faites l'exercice suivant.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...");}
+	}
+	function correction16(){
+		if ((CV1.checked==true) && (CV2.checked==false) && (CV3.checked==true) && (CV4.checked==false) && (CV5.checked==false)){
+			alert("Bien, faites l'exercice suivant.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+	}	
+	function correction17(){
+		if ((Col1.checked==false) && (Col2.checked==true) && (Col3.checked==false) && (Col4.checked==false)
+		 && (Col5.checked==true) && (Col6.checked==false) && (Col7.checked==true)){
+			alert("Bien, vous venez de terminer la série.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+	}	
+	
+  </script>
+
+	
+    </head>
+		
+<body ondragover="return false" ondrop="OnBadDropTarget(this, event);">
+    
+	<header>
+	9 de trèfle
+	<div id ="instruction" align="right">
+	Auteur: Daniel GENELLE avec l'aide ponctuelle de Benjamen LELONG&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(Optimisé pour Mozilla Firefox.)&nbsp;&nbsp;
+	<div id="fermer"><input value="Fermer cette feuille d'exercices" onclick="window.close()"  type="button"></div>
+	</div>
+	</header>
+
+	<nav>
+		<ul>
+			<li><a href= "9trefle.html#introduction">Présentation</a></li></br>
+			<li><a href= "9trefle.html#serie_graphique">Tests des séries graphiques</a></li></br>
+			<li><a href= "9trefle.html#raisonnement">Tests de raisonnement</a></li></br>
+			<li><a href= "9trefle.html#dominos">Test des dominos</a></li></br>
+			<li><a href= "9trefle.html#logique">Test purement logique</a></li></br>
+			<li><a href= "9trefle.html#matrice">Tests du progressive matrice</a></li></br>
+			<li><a href= "9trefle.html#mgm">Tests M G M</a></li></br>
+			<li><a href= "9trefle.html#series">Tests des séries</a></li></br>
+			<li><a href= "9trefle.html#comprehension">Tests de compréhension verbale</a></li></br>
+			<li><a href= "9trefle.html#collationnement">Tests de collationnement</a></li>
+		</ul>
+	</nav>
+	
+	<section>
+	<div id = "introduction">
+		<h1>Présentation:</h1>
+	L'utilisation des tests psychotechniques destinés à la sélection du personnel existe depuis de nombreuses années.
+	De nombreux concours y font appel, certains tests peuvent même compléter le portrait psychologique du candidat.
+	Les exercices présentés ici s'inspirent de tests originaux que nous n'avons pas le droit de reproduire 
+	car ils sont déposés et restent la propriété de leurs auteurs.
+	La découverte de ces exercices permettra au candidat d'être plus réactif lorsqu'il sera confronté à ces tests.
+	En effet, trop souvent, leur première utilisation est chronophage. Sans entrainement au préalable, les résultats seront 
+	rarement probants...</br>
+	A l'aide des tests psychotechniques, la sélection peut paraitre arbitraire. Elle est cependant un des moyens de
+	diminuer le nombre de candidats initial.
+	</br></br></br></br></br></br></br></br></br></br>
+	</div>
+	
+	<div id = "serie_graphique">
+		<h1>Tests des séries graphiques:</h1>
+	Ce type d'exercice est appelé test des séries graphiques. Il convient de déterminer la loi de progression 
+	des premières figures afin de déterminer celle qui manque parmi 5 figures proposées.</br>
+	<div id ="instruction">
+	<center>
+	(Il suffit de faires glisser la figure qui vous semble compléter la série à son emplacement.)
+	</center>
+	</div>
+	<p>
+	<U>Exercice N°1:</U> </br>
+	<center><table border="0" cellpadding="2" cellspacing="2" >
+	<tr>
+	<td><img draggable="false" src="images/9trf_ex1_a.jpg" alt="9trf_ex1_a.jpg" id="9trf_ex1_a"></td>
+	<td><img draggable="false" src="images/9trf_ex1_b.jpg" alt="9trf_ex1_b.jpg" id="9trf_ex1_b"></td>
+	<td><img draggable="false" src="images/9trf_ex1_c.jpg" alt="9trf_ex1_c.jpg" id="9trf_ex1_c"></td>
+	<td><div id="ReponseA" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	</tr>
+	</table>
+	</center>
+	
+	<center><table border="0" cellpadding="5" cellspacing="5" >
+	<tr>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);" src="http://lplagrangemaths.free.fr/Logique/Trefle/images/9trf_ex1_1.jpg" alt="9trf_ex1_1.jpg" id="9trf_ex1_1"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/9trf_ex1_2.jpg" alt="9trf_ex1_2.jpg" id="9trf_ex1_2"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/9trf_ex1_3.jpg" alt="9trf_ex1_3.jpg" id="9trf_ex1_3"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/9trf_ex1_4.jpg" alt="9trf_ex1_4.jpg" id="9trf_ex1_4"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/9trf_ex1_5.jpg" alt="9trf_ex1_5.jpg" id="9trf_ex1_5"></td>
+    </tr>
+	</table>
+	</center>
+	</p>
+	<center><input value="Correction" onclick="correction1()" type="button">
+	<input value="Aide" onclick="OuvrirFenetre('aide_9trefle.html#aide9t_1')" type="button">
+	</center>
+	
+	<p>
+	<U>Exercice N°2:</U> </br>
+	<center><table border="0" cellpadding="2" cellspacing="2" >
+	<tr>
+	<td><img draggable="false" src="images/9trf_ex2_a.jpg" alt="9trf_ex2_a.jpg" id="9trf_ex2_a"></td>
+	<td><img draggable="false" src="images/9trf_ex2_b.jpg" alt="9trf_ex2_b.jpg" id="9trf_ex2_b"></td>
+	<td><img draggable="false" src="images/9trf_ex2_c.jpg" alt="9trf_ex2_c.jpg" id="9trf_ex2_c"></td>
+	<td><div id="ReponseB" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	</tr>
+	</table>
+	</center>
+	<!-- Commentaire-->
+	<center><table border="0" cellpadding="5" cellspacing="5" >
+	<tr>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/9trf_ex2_1.jpg" alt="9trf_ex2_1.jpg" id="9trf_ex2_1"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/9trf_ex2_2.jpg" alt="9trf_ex2_2.jpg" id="9trf_ex2_2"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/9trf_ex2_3.jpg" alt="9trf_ex2_3.jpg" id="9trf_ex2_3"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/9trf_ex2_4.jpg" alt="9trf_ex2_4.jpg" id="9trf_ex2_4"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/9trf_ex2_5.jpg" alt="9trf_ex2_5.jpg" id="9trf_ex2_5"></td>
+    </tr>
+	</table>
+	</center>
+	</p>
+	<center><input value="Correction" onclick="correction2()" type="button">
+	<input value="Aide" onclick="OuvrirFenetre('aide_9trefle.html#aide9t_2')" type="button">
+	</center>
+	</div>
+	</br></br></br></br></br></br></br></br></br></br>
+	<div id = "raisonnement">
+	<h1>Tests de raisonnement:</h1>
+	Ce type d'exercice est appelé test de raisonnement. Il fait autant appel à la logique qu'au sens de l'observation.
+	Il convient de trouver une lettre, un chiffre, un mot...
+	<div id ="instruction">
+	<center>
+	(Il suffit d'écrire la réponse dans la case vide.)
+	</center>
+	</div></br>
+	<U>Exercice N°1:</U> </br>
+	<center><table style=" text-align: center" border="0" cellpadding="3" cellspacing="3" >
+	<tr>
+	<td bgcolor="silver">&nbsp;354&nbsp;</td>
+	<td bgcolor="silver">&nbsp;L&nbsp;</td>
+	<td>&nbsp;&nbsp;</td>
+	<td bgcolor="silver">&nbsp;403&nbsp;</td>
+	<td bgcolor="silver">&nbsp;G&nbsp;</td>
+	<td>&nbsp;&nbsp;</td>
+	<td bgcolor="silver">&nbsp;355&nbsp;</td>
+	<td bgcolor="silver">&nbsp;M&nbsp;</td>
+	<td>&nbsp;&nbsp;</td>
+	<td bgcolor="silver">&nbsp;122&nbsp;</td>
+	<td bgcolor="silver"><form name="form1"><input style="text-transform:uppercase ; text-align: center;" onfocus='this.value = ""' maxlength="2" size="2"></form></td>
+	</tr>
+	</table>
+	</center></br>
+	<center><input value="Correction" onclick="correction3()" type="button">
+	<input value="Aide" onclick="OuvrirFenetre('aide_9trefle.html#aide9t_3')" type="button">
+	</center>
+	</br></br>
+	<U>Exercice N°2:</U> </br>
+	<center><table style=" text-align: center" border="0" cellpadding="3" cellspacing="3" >
+	<tr>
+	<td bgcolor="silver">jour, heures, mois</td>
+	<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </td>
+	<td bgcolor="silver">366, 8784, </td>
+	<td><form name="form2"><input style="text-align: center;" onfocus='this.value = ""' maxlength="2" size="1"></form></td>
+	</tr>
+	</table>
+	</br></br>
+	<input value="Correction" onclick="correction4()" type="button">
+	<input value="Aide" onclick="OuvrirFenetre('aide_9trefle.html#aide9t_4')" type="button">
+	</center>
+	</br>
+	<U>Exercice N°3:</U> </br>
+	<center><table style=" text-align: center" border="0" cellpadding="3" cellspacing="3" >
+	<tr>
+	<td bgcolor="silver">HESITER</td>
+	<td>&nbsp;&nbsp;&nbsp;&nbsp;</td>
+	<td bgcolor="silver">4253826</td>
+	<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+	<td bgcolor="silver">625826</td>
+	<td>&nbsp;&nbsp;&nbsp;&nbsp; </td>
+	<td bgcolor="silver"><form name="form3"><input style="text-transform:uppercase ; text-align: center;" onfocus='this.value = ""' maxlength="7" size="6"></form></td>
+	</tr>
+	</table></br>
+	</center>
+	<center><input value="Correction" onclick="correction5()" type="button">
+	<input value="Aide" onclick="OuvrirFenetre('aide_9trefle.html#aide9t_5')" type="button">
+	</center>
+	</div>
+	</br></br></br></br></br></br></br></br></br></br>
+	
+	<div id = "dominos">
+	<h1>Test des dominos:</h1>
+	Ce type d'exercice est appelé test des dominos, on peut additionner, soustraire les valeurs... 
+	N'oublier pas que la valeur qui succède à 6 est 0, elle précède également 1.
+	<div id ="instruction">
+	<center>
+	(Il suffit de faires glisser le demi-domino à son emplacement.)
+	</center>
+	</div>
+	<p>
+	<U>Exercice N°1:</U> </br>
+	<center><table border="0" cellpadding="0" cellspacing="0" >
+	<tr>
+	<td><img draggable="false" src="images/domino4.jpg" alt="domino4.jpg" id="domino4"></td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td><img draggable="false" src="images/domino0.jpg" alt="domino0.jpg" id="domino0"></td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td><img draggable="false" src="images/domino3.jpg" alt="domino3.jpg" id="domino3"></td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td><img draggable="false" src="images/domino6.jpg" alt="domino6.jpg" id="domino6"></td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td><div id="ReponseC" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td><img draggable="false" src="images/domino5.jpg" alt="domino5.jpg" id="domino5"></td>
+	</tr>
+	<tr>
+	<td><img draggable="false" src="images/domino2.jpg" alt="domino2.jpg" id="domino2"></td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td><img draggable="false" src="images/domino5.jpg" alt="domino5.jpg" id="domino5"></td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td><img draggable="false" src="images/domino1.jpg" alt="domino1.jpg" id="domino1"></td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td><img draggable="false" src="images/domino4.jpg" alt="domino4.jpg" id="domino4"></td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td><div id="ReponseD" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td><img draggable="false" src="images/domino3.jpg" alt="domino3.jpg" id="domino3"></td>
+	</tr>
+	</table>
+	</center>
+	</br>	
+	<center><table border="0" cellpadding="5" cellspacing="5" >
+	<tr>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/domino0.jpg" alt="domino0.jpg" id="domino0"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/domino1.jpg" alt="domino1.jpg" id="domino1"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/domino2.jpg" alt="domino2.jpg" id="domino2"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/domino3.jpg" alt="domino3.jpg" id="domino3"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/domino4.jpg" alt="domino4.jpg" id="domino4"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/domino5.jpg" alt="domino5.jpg" id="domino5"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/domino6.jpg" alt="domino6.jpg" id="domino6"></td>
+    </tr>
+	</table></br>
+	</center>
+	<center><input value="Correction" onclick="correction6()" type="button">
+	<input value="Aide" onclick="OuvrirFenetre('aide_9trefle.html#aide9t_6')" type="button">
+	</center>
+	</p>
+	<p>
+	<U>Exercice N°2:</U> </br>
+	<center><table border="0" cellpadding="0" cellspacing="0" >
+	<tr>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td><img draggable="false" src="images/domino3.jpg" alt="domino3.jpg" id="domino3"></td>
+	<td></td>
+	<td></td>
+	<td></td>
+	</tr>
+	<tr>
+	<td><img draggable="false" src="images/domino1.jpg" alt="domino1.jpg" id="domino1"></td>
+	<td><div id="ReponseE" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	<td><div id="ReponseF" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	<td><img draggable="false" src="images/domino2.jpg" alt="domino2.jpg" id="domino2"></td>
+	<td></td>
+	<td></td>
+	</tr>
+	<tr>
+	<td><img draggable="false" src="images/domino1.jpg" alt="domino1.jpg" id="domino1"></td>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td></td>
+	</tr>
+	<tr>
+	<td><img draggable="false" src="images/domino1.jpg" alt="domino1.jpg" id="domino1"></td>
+	<td><img draggable="false" src="images/domino6.jpg" alt="domino6.jpg" id="domino6"></td>
+	<td><img draggable="false" src="images/domino6.jpg" alt="domino6.jpg" id="domino6"></td>
+	<td></td>
+	<td></td>
+	<td></td>
+	</tr>
+	<tr>
+	<td></td>
+	<td></td>
+	<td><img draggable="false" src="images/domino2.jpg" alt="domino2.jpg" id="domino2"></td>
+	<td></td>
+	<td></td>
+	<td></td>
+	</tr>
+	<tr>
+	<td></td>
+	<td></td>
+	<td><img draggable="false" src="images/domino2.jpg" alt="domino2.jpg" id="domino2"></td>
+	<td><img draggable="false" src="images/domino6.jpg" alt="domino6.jpg" id="domino6"></td>
+	<td><div id="ReponseG" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	<td></td>
+	</tr>
+	<tr>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td><div id="ReponseH" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	<td></td>
+	</tr>
+	<tr>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td><img draggable="false" src="images/domino2.jpg" alt="domino2.jpg" id="domino2"></td>
+	<td><img draggable="false" src="images/domino2.jpg" alt="domino2.jpg" id="domino2"></td>
+	</tr>
+	</table>
+	</center>
+	</br>
+	<center><table border="0" cellpadding="5" cellspacing="5" >
+	<tr>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/domino0.jpg" alt="domino0.jpg" id="domino0"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/domino1.jpg" alt="domino1.jpg" id="domino1"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/domino2.jpg" alt="domino2.jpg" id="domino2"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/domino3.jpg" alt="domino3.jpg" id="domino3"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/domino4.jpg" alt="domino4.jpg" id="domino4"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/domino5.jpg" alt="domino5.jpg" id="domino5"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/domino6.jpg" alt="domino6.jpg" id="domino6"></td>
+    </tr>
+	</table></br>
+	</center>
+	<center><input value="Correction" onclick="correction7()" type="button">
+	<input value="Aide" onclick="OuvrirFenetre('aide_9trefle.html#aide9t_7')" type="button">
+	</center>
+	</p>
+	</div>
+	</br></br></br></br></br></br></br></br></br></br>
+	
+	<div id = "logique">
+	<h1>Tests purement logique</h1>
+	On peut retrouver dans ces tests tous types d'exercices faisant appel à la logique. 
+	<div id ="instruction">
+	<center>
+	(Il suffit d'écrire le chiffre correspondant à la réponse à son emplacement.)
+	</center>
+	</div>
+	<p>
+	<U>Exercice N°1:</U> </br>
+	On veut percer trois objets de mmatière différente, on sait que:</br>
+	<div id="choix_proverbe">
+	<ol>
+			<li>La matière A est plus dure que la matière B.</li>
+			<li>La matière B est plus dure que la matière C.</li>
+	</ol></br></div>
+	Trois vitesses de perçage sont possibles.</br>
+	<div id="choix_proverbe">
+	<ol>
+			<li>La vitesse 1 est plus élevée que la vitesse 2.</li>
+			<li>La vitesse 3 est plus élevée que la vitesse 1.</li>
+	</ol></br></div>
+	On utilise:</br>
+	<div id="choix_proverbe">
+	<ol>
+			<li>La vitesse la plus élevée pour percer la matière la moins dure.</li>
+			<li>La vitesse la moins élevée pour percer la matière la plus dure.</li>
+	</ol></br></div>
+	Noter pour chaque matière la vitesse à utiliser.
+	<center><table border="0" cellpadding="2" cellspacing="2" >
+	<tr>
+	<td>Matière A</td>
+	<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;--->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+	<td>Vitesse</td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td><form name="form4"><input style="text-align: center;" onfocus='this.value = ""' maxlength="2" size="1"></form></td>
+	</tr>
+	<tr>
+	<td>Matière B</td>
+	<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;--->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+	<td>Vitesse</td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td><form name="form5"><input style="text-align: center;" onfocus='this.value = ""' maxlength="2" size="1"></form></td>
+	</tr>
+	<tr>
+	<td>Matière C</td>
+	<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;--->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+	<td>Vitesse</td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td><form name="form6"><input style="text-align: center;" onfocus='this.value = ""' maxlength="2" size="1"></form></td>
+	</tr>
+	</table></br>
+	</center>
+	<center><input value="Correction" onclick="correction8()" type="button">
+	<input value="Aide" onclick="OuvrirFenetre('aide_9trefle.html#aide9t_8')" type="button">
+	</center>
+	</p>
+	<p></br></br>
+	<U>Exercice N°2:</U> </br>
+	On veut équiper des voiliers avec de nouvelles voiles, on sait que:</br>
+	<div id="choix_proverbe">
+	<ol>
+			<li>Le boilier B est plus lourd que le voilier A.</li>
+			<li>Le voilier C est moins lourd que le voilier A.</li>
+	</ol></br></div>
+	Trois types de voiles sont utilisables.
+	<div id="choix_proverbe">
+	<ol>
+			<li>Le "foc" est plus grand que le "tourmentin".</li>
+			<li>Le "génois" est plus grand que le "foc".</li>
+	</ol></br></div>
+	Pour donner les mêmes chances aux bateaux, on équipe le bateau le plus lourd de la voile la plus grande et 
+	le bateau le moins lourd de la voile la moins grande.</br></br>
+	Noter pour chaque voilier, le numéro de la voile à utiliser:</br></br>
+	<center><table border="0" cellpadding="2" cellspacing="2" >
+	<tr>
+	<td>1 --> Foc</td>
+	<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+	<td>2 -- > Tourmentin</td>
+	<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+	<td>3 --> Génois</td>
+	</tr>
+	</table></br>
+	</center>
+		
+	<center><table border="0" cellpadding="2" cellspacing="2" >
+	<tr>
+	<td>Voilier A</td>
+	<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;--->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+	<td>voile N°</td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td><form name="form7"><input style="text-align: center;" onfocus='this.value = ""' maxlength="2" size="1"></form></td>
+	</tr>
+	<tr>
+	<td>Voilier B</td>
+	<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;--->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+	<td>voile N°</td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td><form name="form8"><input style="text-align: center;" onfocus='this.value = ""' maxlength="2" size="1"></form></td>
+	</tr>
+	<tr>
+	<td>Voilier C</td>
+	<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;--->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+	<td>voile N°</td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td><form name="form9"><input style="text-align: center;" onfocus='this.value = ""' maxlength="2" size="1"></form></td>
+	</tr>
+	</table></br>
+	</center>
+	<center><input value="Correction" onclick="correction9()" type="button">
+	<input value="Aide" onclick="OuvrirFenetre('aide_9trefle.html#aide9t_9')" type="button">
+	</center>
+	</p>
+	</div>
+	</br></br></br></br></br></br></br></br></br></br>
+	
+	
+	<div id = "matrice">
+	<h1>Tests du progressive matrice:</h1>
+	Les tests du progressive matrice se présentent sous forme de planches. Chaque planche présente dans sa partie supérieure 
+	un rectangle contenant huit figures réparties sur trois lignes. Les deux premières lignes sont complètes, la 
+	troisième ne possède que deux figures. Le candidat doit trouver la figure manquante en déterminant la loi qui régit 
+	les figures connues. La réponse se trouve parmi huit possibilités apparaissant dans la partie inférieure de la planche.
+	<div id ="instruction">
+	<center>
+	(Il suffit de faires glisser la figure qui vous semble compléter la troisième ligne à son emplacement.)
+	</center>
+	</div>
+	<p>
+	<U>Exercice N°1:</U> </br>
+	<div id =PM>
+	<center><table bgcolor = "silver" border="0" cellpadding="2" cellspacing="2" >
+	<tr>
+	<td><img draggable="false" src="images/9trefle_pm_a.jpg" alt="9trefle_pm_a.jpg" id="9trefle_pm_a"></td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td><img draggable="false" src="images/9trefle_pm_b.jpg" alt="9trefle_pm_b.jpg" id="9trefle_pm_b"></td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td><img draggable="false" src="images/9trefle_pm_c.jpg" alt="9trefle_pm_c.jpg" id="9trefle_pm_c"></td>
+	</tr>
+	<tr>
+	<td><img draggable="false" src="images/9trefle_pm_d.jpg" alt="9trefle_pm_d.jpg" id="9trefle_pm_d"></td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td><img draggable="false" src="images/9trefle_pm_e.jpg" alt="9trefle_pm_e.jpg" id="9trefle_pm_e"></td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td><img draggable="false" src="images/9trefle_pm_f.jpg" alt="9trefle_pm_f.jpg" id="9trefle_pm_f"></td>
+	</tr>
+	<tr>
+	<td><img draggable="false" src="images/9trefle_pm_g.jpg" alt="9trefle_pm_g.jpg" id="9trefle_pm_g"></td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td><img draggable="false" src="images/9trefle_pm_h.jpg" alt="9trefle_pm_h.jpg" id="9trefle_pm_h"></td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td><div id="ReponseI" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	</tr>
+	</table>
+	</center>
+	</br>
+	<center><table bgcolor = "silver" border="0" cellpadding="2" cellspacing="2" >
+	<tr>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/9trefle_pm_1.jpg" alt="9trefle_pm_1.jpg" id="9trefle_pm_1"></td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/9trefle_pm_2.jpg" alt="9trefle_pm_2.jpg" id="9trefle_pm_2"></td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/9trefle_pm_3.jpg" alt="9trefle_pm_3.jpg" id="9trefle_pm_3"></td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/9trefle_pm_4.jpg" alt="9trefle_pm_4.jpg" id="9trefle_pm_4"></td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/9trefle_pm_5.jpg" alt="9trefle_pm_5.jpg" id="9trefle_pm_5"></td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/9trefle_pm_6.jpg" alt="9trefle_pm_6.jpg" id="9trefle_pm_6"></td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/9trefle_pm_7.jpg" alt="9trefle_pm_7.jpg" id="9trefle_pm_7"></td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/9trefle_pm_8.jpg" alt="9trefle_pm_8.jpg" id="9trefle_pm_8"></td>
+	</tr>
+	</table>
+	</center>
+	</div>
+	</br>
+	<center><input value="Correction" onclick="correction10()" type="button">
+	<input value="Aide" onclick="OuvrirFenetre('aide_9trefle.html#aide9t_10')" type="button">
+	</center>
+	</p>
+	<p>
+	<U>Exercice N°2:</U> </br>
+	<div id =PM>
+	<center><table bgcolor = "silver" border="0" cellpadding="2" cellspacing="2" >
+	<tr>
+	<td><img draggable="false" src="images/9trefle_pm_i.jpg" alt="9trefle_pm_i.jpg" id="9trefle_pm_i"></td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td><img draggable="false" src="images/9trefle_pm_j.jpg" alt="9trefle_pm_j.jpg" id="9trefle_pm_j"></td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td><img draggable="false" src="images/9trefle_pm_k.jpg" alt="9trefle_pm_k.jpg" id="9trefle_pm_k"></td>
+	</tr>
+	<tr>
+	<td><img draggable="false" src="images/9trefle_pm_l.jpg" alt="9trefle_pm_l.jpg" id="9trefle_pm_l"></td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td><img draggable="false" src="images/9trefle_pm_m.jpg" alt="9trefle_pm_m.jpg" id="9trefle_pm_m"></td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td><img draggable="false" src="images/9trefle_pm_n.jpg" alt="9trefle_pm_n.jpg" id="9trefle_pm_n"></td>
+	</tr>
+	<tr>
+	<td><img draggable="false" src="images/9trefle_pm_o.jpg" alt="9trefle_pm_o.jpg" id="9trefle_pm_o"></td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td><img draggable="false" src="images/9trefle_pm_p.jpg" alt="9trefle_pm_p.jpg" id="9trefle_pm_p"></td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td><div id="ReponseJ" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	</tr>
+	</table>
+	</center>
+	</br>
+	<center><table bgcolor = "silver" border="0" cellpadding="2" cellspacing="2" >
+	<tr>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/9trefle_pm_9.jpg" alt="9trefle_pm_9.jpg" id="9trefle_pm_9"></td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/9trefle_pm_10.jpg" alt="9trefle_pm_10.jpg" id="9trefle_pm_10"></td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/9trefle_pm_11.jpg" alt="9trefle_pm_11.jpg" id="9trefle_pm_11"></td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/9trefle_pm_12.jpg" alt="9trefle_pm_12.jpg" id="8trefle_pm_12"></td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/9trefle_pm_13.jpg" alt="9trefle_pm_13.jpg" id="9trefle_pm_13"></td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/9trefle_pm_14.jpg" alt="9trefle_pm_14.jpg" id="9trefle_pm_14"></td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/9trefle_pm_15.jpg" alt="9trefle_pm_15.jpg" id="9trefle_pm_15"></td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/9trefle_pm_16.jpg" alt="9trefle_pm_16.jpg" id="9trefle_pm_16"></td>
+	</tr>
+	</table>
+	</center>
+	</div>
+	</br>
+	<center><input value="Correction" onclick="correction11()" type="button">
+	<input value="Aide" onclick="OuvrirFenetre('aide_9trefle.html#aide9t_11')" type="button">
+	</center>
+	</p>
+	</br></br></br></br></br></br></br></br></br></br>
+	</div>
+	<div id = "mgm">
+	<h1>Tests M G M:</h1>
+	Les tests M G M sont constitués à partir de jeux de cartes (32 ou 54 cartes). Il convient de trouver la ou les 
+	cartes manquantes.
+	<div id ="instruction">
+	<center>
+	(Il suffit de faires glisser la carte qui vous convient à son emplacement, après avoir cliqué sur le bouton "Cartes".)
+	</center>
+	</div></br>
+	<div id =cartes>
+	<U>Exercice N°1:</U> </br>
+	<center><table border="0" cellpadding="2" cellspacing="2" >
+	<tr>
+	<td><img draggable="false" src="../Carte/4Trefle.jpg" alt="4Trefle.jpg" id="4Trefle"></td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td><img draggable="false" src="../Carte/2Trefle.jpg" alt="2Trefle.jpg" id="2Trefle"></td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td><img draggable="false" src="../Carte/3Pique.jpg" alt="3Pique.jpg" id="3Pique"></td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td><img draggable="false" src="../Carte/APique.jpg" alt="APique.jpg" id="APique"></td>
+	</tr>
+	<tr>
+	<td colspan = "3"><img draggable="false" src="../Carte/10Trefle.jpg" alt="10Trefle.jpg" id="10Trefle"></td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td colspan = "3"><img draggable="false" src="../Carte/8Pique.jpg" alt="8Pique.jpg" id="8Pique"></td>
+	</tr>
+	<tr>
+	<td><img draggable="false" src="../Carte/ATrefle.jpg" alt="ATrefle.jpg" id="ATrefle"></td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td><img draggable="false" src="../Carte/3Trefle.jpg" alt="3Trefle.jpg" id="3Trefle"></td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td><img draggable="false" src="../Carte/APique.jpg" alt="APique.jpg" id="APique"></td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td><div id="ReponseK" class="caseReponse" ondragover="return false" ondrop="OnDropTargetOutils(this, event);"><img id=""></div></td>
+	
+	</tr>
+	</table>
+	</center>
+	</br>
+	<center><input value="Correction" onclick="correction12()" type="button">
+	<input value="Aide" onclick="OuvrirFenetre('aide_9trefle.html#aide9t_12')" type="button">
+	<input value="Cartes" onclick="OuvrirFenetre('outils.html')" type="button">
+	</center></br>
+	<U>Exercice N°2:</U> </br>
+	<center><table border="0" cellpadding="2" cellspacing="2" >
+	<tr>
+	<td></td>
+	<td></td>
+	<td><img draggable="false" src="../Carte/6Pique.jpg" alt="6Pique.jpg" id="6Pique"></td>
+	<td></td>
+	<td><img draggable="false" src="../Carte/9Pique.jpg" alt="9Pique.jpg" id="9Pique"></td>
+	<td></td>
+	</tr>
+	<tr>
+	<td></td>
+	<td><img draggable="false" src="../Carte/4Pique.jpg" alt="4Pique.jpg" id="4Pique"></td>
+	<td></td>
+	<td><img draggable="false" src="../Carte/7Pique.jpg" alt="7Pique.jpg" id="7Pique"></td>
+	<td></td>
+	<td><img draggable="false" src="../Carte/10Pique.jpg" alt="10Pique.jpg" id="10Pique"></td>
+	</tr>
+	<tr>
+	<td><img draggable="false" src="../Carte/2Pique.jpg" alt="2Pique.jpg" id="2Pique"></td>
+	<td></td>
+	<td><img draggable="false" src="../Carte/5Pique.jpg" alt="5Pique.jpg" id="5Pique"></td>
+	<td></td>
+	<td><div id="ReponseL" class="caseReponse" ondragover="return false" ondrop="OnDropTargetOutils(this, event);"><img id=""></div></td>
+	<td></td>
+	</tr>
+	</table>
+	</center>
+	</br>
+	<center><input value="Correction" onclick="correction13()" type="button">
+	<input value="Aide" onclick="OuvrirFenetre('aide_9trefle.html#aide9t_13')" type="button">
+	<input value="Cartes" onclick="OuvrirFenetre('outils.html')" type="button">
+	</center>
+	</div>
+	</br></br></br></br></br></br></br></br></br></br>
+	<div id = "series">
+	<h1>Tests des séries:</h1>
+	L'exercice présente au candidat des séries de lettres ou de chiffres se suivant selon une loi qu'il convient 
+	de découvrir afin de déterminer les lettres ou les chiffres manquants.
+	
+	<div id ="instruction">
+	<center>
+	(Il suffit d'écrire la réponse dans la case vide.)
+	</center></br>
+	</div>
+	<U>Exercice N°1:</U> </br>
+	<center><table style=" text-align: center" border="0" cellpadding="3" cellspacing="3" >
+	<tr>
+	<td bgcolor="silver">&nbsp;23&nbsp;</td>
+	<td bgcolor="silver">&nbsp;M&nbsp;</td>
+	<td bgcolor="silver">&nbsp;20&nbsp;</td>
+	<td bgcolor="silver">&nbsp;K&nbsp;</td>
+	<td bgcolor="silver">&nbsp;17&nbsp;</td>
+	<td bgcolor="silver">&nbsp;I&nbsp;</td>
+	<td bgcolor="silver">&nbsp;14&nbsp;</td>
+	<td bgcolor="silver"><form name="form10"><input style="text-transform:uppercase ; text-align: center;" onfocus='this.value = ""' maxlength="1" size="1"></form></td>
+	<td bgcolor="silver"><form name="form11"><input style="text-align: center;" onfocus='this.value = ""' maxlength="2" size="2"></form></td>
+	<td bgcolor="silver">&nbsp;E&nbsp;</td>
+	<td bgcolor="silver">&nbsp;8&nbsp;</td>
+	
+	</tr>
+	</table>
+	</center></br>
+	<center><input value="Correction" onclick="correction14()" type="button">
+	<input value="Aide" onclick="OuvrirFenetre('aide_9trefle.html#aide9t_14')" type="button">
+	</center></br>
+	<U>Exercice N°2:</U> </br>
+	<center><table style=" text-align: center" border="0" cellpadding="3" cellspacing="3" >
+	<tr>
+	<td bgcolor="silver">&nbsp;B&nbsp;</td>
+	<td bgcolor="silver">&nbsp;A&nbsp;</td>
+	<td bgcolor="silver">&nbsp;C&nbsp;</td>
+	<td bgcolor="silver"><form name="form12"><input style="text-transform:uppercase ; text-align: center;" onfocus='this.value = ""' maxlength="1" size="1"></form></td>
+	<td bgcolor="silver"><form name="form13"><input style="text-transform:uppercase ; text-align: center;" onfocus='this.value = ""' maxlength="1" size="1"></form></td>
+	<td bgcolor="silver">&nbsp;C&nbsp;</td>
+	<td bgcolor="silver">&nbsp;E&nbsp;</td>
+	<td bgcolor="silver">&nbsp;D&nbsp;</td>
+	</tr>
+	</table>
+	</center></br>
+	<center><input value="Correction" onclick="correction15()" type="button">
+	<input value="Aide" onclick="OuvrirFenetre('aide_9trefle.html#aide9t_15')" type="button">
+	</center></br>
+	</br></br></br></br></br></br></br></br></br></br>
+	</div>
+	<div id = "comprehension">
+	<h1>Tests de compréhension verbale:</h1>
+	Ces tests ont pour but d'apprécier si le cansidat est capable d'analyser et de comprendre les idèes. 
+	Ils permettent aussi d'évaluer ses connaissances en français.Indiquer les deux phrases qui se rapprochent
+	le plus du proverbe cité.
+	<div id ="instruction">
+	<center>
+	(Il suffit de cocher les deux cases correspondantes.)
+	</center></br>
+	</div>
+	<div id="proverbe">
+	NECESSITE N'A PAS DE LOI.
+	</div></br>
+	<div id="choix_proverbe">
+	<form><center>
+	<input type="checkbox" name="CV1" id="CV1">Dans les conditions difficiles, la loi n'a plus cours.</br>
+	<input type="checkbox" name="CV2" id="CV2">Même en cas de difficultés, il faut respecter la loi.</br>
+	<input type="checkbox" name="CV3" id="CV3">Lorsque sa survie est en jeu, on oublie toutes les règles.</br>
+	<input type="checkbox" name="CV4" id="CV4">La loi prime sur tout.</br>
+	<input type="checkbox" name="CV5" id="CV5">Dans un état de droit, on doit respecter la loi.</br>
+	</form></center></br>
+	</div>
+	<center><input value="Correction" onclick="correction16()" type="button">
+	<input value="Aide" onclick="OuvrirFenetre('aide_9trefle.html#aide9t_16')" type="button">
+	</center></br>
+	</br></br></br></br></br></br></br></br></br></br>
+	</div>
+	<div id = "collationnement">
+	<h1>Tests de collationnement:</h1>
+	Ces test ont pour but de juger les capacités d'attention et de précision. Il sont souvent utilisés pour 
+	sélectionner les magasiniers ou les archivistes. Ce sont des tests qui demandent une grande exactitude et 
+	une attention extrême. Dans ce cas il faut retrouver le proverbe noyée.</br>
+	Indiquer les lignes qui relient les nombres différents.</br></br>
+	<div id ="instruction">
+	<center>
+	(Il suffit de cocher les cases correspondantes aux valeurs différentes.)
+	</center></br>
+	</div>
+	<form><center>
+	<input type="checkbox" name="Col1" id="Col1">&nbsp;&nbsp;47689....................47689</br>
+	<input type="checkbox" name="Col2" id="Col2">&nbsp;&nbsp;54345654....................54345656</br>
+	<input type="checkbox" name="Col3" id="Col3">&nbsp;&nbsp;76587645....................76587645</br>
+	<input type="checkbox" name="Col4" id="Col4">&nbsp;&nbsp;453985764....................453985764</br>
+	<input type="checkbox" name="Col5" id="Col5">&nbsp;&nbsp;23981274653....................2398124563</br>
+	<input type="checkbox" name="Col6" id="Col6">&nbsp;&nbsp;345264....................345264</br>
+	<input type="checkbox" name="Col7" id="Col7">&nbsp;&nbsp;456391....................465391</br>
+	</form></center></br>
+	</div>
+	<center><input value="Correction" onclick="correction17()" type="button">
+	<input value="Aide" onclick="OuvrirFenetre('aide_9trefle.html#aide9t_17')" type="button">
+	</center></br>
+	</br></br></br></br></br></br></br></br></br></br>
+	
+	</div>
+	</section>
+	     
+	 	
+	
+	 </body>	 
+    
+	
+</html>

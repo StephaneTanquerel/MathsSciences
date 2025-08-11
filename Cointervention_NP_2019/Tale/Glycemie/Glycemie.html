@@ -1,0 +1,1159 @@
+﻿<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html lang="fr">
+<?xml version="1.0" encoding="utf-8"?> 
+<head>
+ <meta charset="utf-8" />
+        <link rel="stylesheet" href="Style_glycemie.css" />
+  <title>La régulation de la glycémie</title>
+
+  <script type="text/javascript">
+   
+  function OnDragStart (target, evt)
+    {
+      evt.dataTransfer.effectAllowed = "copy";
+      evt.dataTransfer.setData("IdElement", target.id);
+      return false;
+    } 
+    function OnDropTarget (target, evt) {
+      var id = evt.dataTransfer.getData("IdElement");
+	  evt.dataTransfer.dropEffect = "copy";
+	  target.replaceChild(document.getElementById(id).cloneNode(true), target.childNodes[0]);
+	  evt.preventDefault();
+      return false;  
+    }
+	function OnBadDropTarget(target, evt) {
+      var id = evt.dataTransfer.getData("IdElement");
+      evt.dataTransfer.dropEffect = "copy";
+      //alert("vous ne pouvez pas le déposer ici");
+      evt.preventDefault();
+      return false;  
+    }
+	function OnDropTargetOutils (target, evt){
+    	var image = new Image();
+    	image.src = localStorage.getItem('SrcCarte');
+    	image.id = localStorage.getItem('IdCarte');
+     	target.replaceChild(image, target.childNodes[0]);
+      	evt.preventDefault();
+      	return false;  
+    }
+  
+function OuvrirFenetre(page) 
+	{
+	window.open(page,"popup","scrollbars=yes,left=300,width=400,height=500,");
+	}
+function fermer() { 
+	opener=self; 
+	self.close(); 
+	} 
+  
+function FuncBtnOver(Btn){
+if (Btn.className != 'FuncButtonDown'){Btn.className = 'FuncButtonUp';}
+}
+function FuncBtnOut(Btn){
+Btn.className = 'FuncButton';
+}
+function FuncBtnDown(Btn){
+Btn.className = 'FuncButtonDown';
+}
+function noVirgule(obj)
+{
+obj.value=obj.value.replace(/,/g,'.');
+obj.value=obj.value.replace(/ /g,'');
+}
+
+function correction1(){
+		if (document.form1.elements[0].value == "ex12") {document.form1.elements[0].style.color ="black"}
+		else {document.form1.elements[0].style.color ="red"};
+		if (document.form1.elements[1].value == "ex15") {document.form1.elements[1].style.color ="black"}
+		else {document.form1.elements[1].style.color ="red"};
+		if (document.form1.elements[2].value == "ex11") {document.form1.elements[2].style.color ="black"}
+		else {document.form1.elements[2].style.color ="red"};
+		if (document.form1.elements[3].value == "ex14") {document.form1.elements[3].style.color ="black"}
+		else {document.form1.elements[3].style.color ="red"};
+		if (document.form1.elements[4].value == "ex13") {document.form1.elements[4].style.color ="black"}
+		else {document.form1.elements[4].style.color ="red"};
+		if (document.form1.elements[5].value == "ex10") {document.form1.elements[5].style.color ="black"}
+		else {document.form1.elements[5].style.color ="red"};
+		if ((document.form1.elements[0].value == "ex12") && (document.form1.elements[1].value == "ex15")
+		&& (document.form1.elements[2].value == "ex11") && (document.form1.elements[3].value == "ex14") 
+		&& (document.form1.elements[4].value == "ex13") && (document.form1.elements[5].value == "ex10")){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction2(){
+		if (document.form2.elements[0].value == "C") {document.form2.elements[0].style.color ="black"}
+		else {document.form2.elements[0].style.color ="red"};
+		if (document.form2.elements[1].value == 6) {document.form2.elements[1].style.color ="black"}
+		else {document.form2.elements[1].style.color ="red"};
+		if (document.form2.elements[2].value == "H") {document.form2.elements[2].style.color ="black"}
+		else {document.form2.elements[2].style.color ="red"};
+		if (document.form2.elements[3].value == 12) {document.form2.elements[3].style.color ="black"}
+		else {document.form2.elements[3].style.color ="red"};
+		if (document.form2.elements[4].value == "O") {document.form2.elements[4].style.color ="black"}
+		else {document.form2.elements[4].style.color ="red"};
+		if (document.form2.elements[5].value == 6) {document.form2.elements[5].style.color ="black"}
+		else {document.form2.elements[5].style.color ="red"};
+		if (document.form2.elements[6].value == "C") {document.form2.elements[6].style.color ="black"}
+		else {document.form2.elements[6].style.color ="red"};
+		if (document.form2.elements[7].value == 6) {document.form2.elements[7].style.color ="black"}
+		else {document.form2.elements[7].style.color ="red"};
+		if (document.form2.elements[8].value == "H") {document.form2.elements[8].style.color ="black"}
+		else {document.form2.elements[8].style.color ="red"};
+		if (document.form2.elements[9].value == 12) {document.form2.elements[9].style.color ="black"}
+		else {document.form2.elements[9].style.color ="red"};
+		if (document.form2.elements[10].value == "O") {document.form2.elements[10].style.color ="black"}
+		else {document.form2.elements[10].style.color ="red"};
+		if (document.form2.elements[11].value == 6) {document.form2.elements[11].style.color ="black"}
+		else {document.form2.elements[11].style.color ="red"};
+		if (document.form2.elements[12].value == "C") {document.form2.elements[12].style.color ="black"}
+		else {document.form2.elements[12].style.color ="red"};
+		if (document.form2.elements[13].value == 6) {document.form2.elements[13].style.color ="black"}
+		else {document.form2.elements[13].style.color ="red"};
+		if (document.form2.elements[14].value == "H") {document.form2.elements[14].style.color ="black"}
+		else {document.form2.elements[14].style.color ="red"};
+		if (document.form2.elements[15].value == 12) {document.form2.elements[15].style.color ="black"}
+		else {document.form2.elements[15].style.color ="red"};
+		if (document.form2.elements[16].value == "O") {document.form2.elements[16].style.color ="black"}
+		else {document.form2.elements[16].style.color ="red"};
+		if (document.form2.elements[17].value == 6) {document.form2.elements[17].style.color ="black"}
+		else {document.form2.elements[17].style.color ="red"};
+		if ((document.form2.elements[0].value == "C") && (document.form2.elements[1].value == 6)
+		&& (document.form2.elements[2].value == "H") && (document.form2.elements[3].value == 12) 
+		&& (document.form2.elements[4].value == "O") && (document.form2.elements[5].value == 6)
+		&& (document.form2.elements[6].value == "C") && (document.form2.elements[7].value == 6) 
+		&& (document.form2.elements[8].value == "H") && (document.form2.elements[9].value == 12) 
+		&& (document.form2.elements[10].value == "O") && (document.form2.elements[11].value == 6)
+		&& (document.form2.elements[12].value == "C") && (document.form2.elements[13].value == 6) 
+		&& (document.form2.elements[14].value == "H") && (document.form2.elements[15].value == 12)
+		&& (document.form2.elements[16].value == "O") && (document.form2.elements[17].value == 6)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}	
+function correction3(){
+		if (document.form3.elements[0].value == "C") {document.form3.elements[0].style.color ="black"}
+		else {document.form3.elements[0].style.color ="red"};
+		if (document.form3.elements[1].value == 12) {document.form3.elements[1].style.color ="black"}
+		else {document.form3.elements[1].style.color ="red"};
+		if (document.form3.elements[2].value == "H") {document.form3.elements[2].style.color ="black"}
+		else {document.form3.elements[2].style.color ="red"};
+		if (document.form3.elements[3].value == 22) {document.form3.elements[3].style.color ="black"}
+		else {document.form3.elements[3].style.color ="red"};
+		if (document.form3.elements[4].value == "O") {document.form3.elements[4].style.color ="black"}
+		else {document.form3.elements[4].style.color ="red"};
+		if (document.form3.elements[5].value == 11) {document.form3.elements[5].style.color ="black"}
+		else {document.form3.elements[5].style.color ="red"};
+		if (document.form3.elements[6].value == "C") {document.form3.elements[6].style.color ="black"}
+		else {document.form3.elements[6].style.color ="red"};
+		if (document.form3.elements[7].value == 12) {document.form3.elements[7].style.color ="black"}
+		else {document.form3.elements[7].style.color ="red"};
+		if (document.form3.elements[8].value == "H") {document.form3.elements[8].style.color ="black"}
+		else {document.form3.elements[8].style.color ="red"};
+		if (document.form3.elements[9].value == 22) {document.form3.elements[9].style.color ="black"}
+		else {document.form3.elements[9].style.color ="red"};
+		if (document.form3.elements[10].value == "O") {document.form3.elements[10].style.color ="black"}
+		else {document.form3.elements[10].style.color ="red"};
+		if (document.form3.elements[11].value == 11) {document.form3.elements[11].style.color ="black"}
+		else {document.form3.elements[11].style.color ="red"};
+		if (document.form3.elements[12].value == "C") {document.form3.elements[12].style.color ="black"}
+		else {document.form3.elements[12].style.color ="red"};
+		if (document.form3.elements[13].value == 12) {document.form3.elements[13].style.color ="black"}
+		else {document.form3.elements[13].style.color ="red"};
+		if (document.form3.elements[14].value == "H") {document.form3.elements[14].style.color ="black"}
+		else {document.form3.elements[14].style.color ="red"};
+		if (document.form3.elements[15].value == 22) {document.form3.elements[15].style.color ="black"}
+		else {document.form3.elements[15].style.color ="red"};
+		if (document.form3.elements[16].value == "O") {document.form3.elements[16].style.color ="black"}
+		else {document.form3.elements[16].style.color ="red"};
+		if (document.form3.elements[17].value == 11) {document.form3.elements[17].style.color ="black"}
+		else {document.form3.elements[17].style.color ="red"};
+		if (document.form3.elements[18].value == "H") {document.form3.elements[18].style.color ="black"}
+		else {document.form3.elements[18].style.color ="red"};
+		if (document.form3.elements[19].value == 2) {document.form3.elements[19].style.color ="black"}
+		else {document.form3.elements[19].style.color ="red"};
+		if (document.form3.elements[20].value == "O") {document.form3.elements[20].style.color ="black"}
+		else {document.form3.elements[20].style.color ="red"};
+		if (document.form3.elements[21].value == "") {document.form3.elements[21].style.color ="black"}
+		else {document.form3.elements[21].style.color ="red"};
+		if (document.form3.elements[22].value == "") {document.form3.elements[22].style.color ="black"}
+		else {document.form3.elements[22].style.color ="red"};
+		if (document.form3.elements[23].value == "") {document.form3.elements[23].style.color ="black"}
+		else {document.form3.elements[23].style.color ="red"};
+		if ((document.form3.elements[0].value == "C") && (document.form3.elements[1].value == 12)
+		&& (document.form3.elements[2].value == "H") && (document.form3.elements[3].value == 22) 
+		&& (document.form3.elements[4].value == "O") && (document.form3.elements[5].value == 11)
+		&& (document.form3.elements[6].value == "C") && (document.form3.elements[7].value == 12) 
+		&& (document.form3.elements[8].value == "H") && (document.form3.elements[9].value == 22) 
+		&& (document.form3.elements[10].value == "O") && (document.form3.elements[11].value == 11)
+		&& (document.form3.elements[12].value == "C") && (document.form3.elements[13].value == 12) 
+		&& (document.form3.elements[14].value == "H") && (document.form3.elements[15].value == 22)
+		&& (document.form3.elements[16].value == "O") && (document.form3.elements[17].value == 11) 
+		&& (document.form3.elements[18].value == "H") && (document.form3.elements[19].value == 2) 
+		&& (document.form3.elements[20].value == "O") && (document.form3.elements[21].value == "")
+		&& (document.form3.elements[22].value == "") && (document.form3.elements[23].value == "")){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction4(){
+		if (document.form4.elements[0].value == 2) {document.form4.elements[0].style.color ="black"}
+		else {document.form4.elements[0].style.color ="red"};
+		if (document.form4.elements[1].value == 2) {document.form4.elements[1].style.color ="black"}
+		else {document.form4.elements[1].style.color ="red"};
+		if (document.form4.elements[2].value == 2) {document.form4.elements[2].style.color ="black"}
+		else {document.form4.elements[2].style.color ="red"};
+		if (document.form4.elements[3].value == 6) {document.form4.elements[3].style.color ="black"}
+		else {document.form4.elements[3].style.color ="red"};
+		if (document.form4.elements[4].value == 6) {document.form4.elements[4].style.color ="black"}
+		else {document.form4.elements[4].style.color ="red"};
+		if (document.form4.elements[5].value == 6) {document.form4.elements[5].style.color ="black"}
+		else {document.form4.elements[5].style.color ="red"};
+		if ((document.form4.elements[0].value == 2) && (document.form4.elements[1].value == 2)
+		&& (document.form4.elements[2].value == 2) && (document.form4.elements[3].value == 6) 
+		&& (document.form4.elements[4].value == 6) && (document.form4.elements[5].value == 6)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction5(){
+		if (document.form5.elements[0].value == "ex23") {document.form5.elements[0].style.color ="black"}
+		else {document.form5.elements[0].style.color ="red"};
+		if (document.form5.elements[1].value == "ex24") {document.form5.elements[1].style.color ="black"}
+		else {document.form5.elements[1].style.color ="red"};
+		if (document.form5.elements[2].value == "ex21") {document.form5.elements[2].style.color ="black"}
+		else {document.form5.elements[2].style.color ="red"};
+		if (document.form5.elements[3].value == "ex22") {document.form5.elements[3].style.color ="black"}
+		else {document.form5.elements[3].style.color ="red"};
+		if (document.form5.elements[4].value == "ex25") {document.form5.elements[4].style.color ="black"}
+		else {document.form5.elements[4].style.color ="red"};
+		if ((document.form5.elements[0].value == "ex23") && (document.form5.elements[1].value == "ex24")
+		&& (document.form5.elements[2].value == "ex21") && (document.form5.elements[3].value == "ex22") 
+		&& (document.form5.elements[4].value == "ex25")){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction6(){
+		if (document.form6.elements[0].value == "ex33") {document.form6.elements[0].style.color ="black"}
+		else {document.form6.elements[0].style.color ="red"};
+		if (document.form6.elements[1].value == "ex32") {document.form6.elements[1].style.color ="black"}
+		else {document.form6.elements[1].style.color ="red"};
+		if (document.form6.elements[2].value == "ex31") {document.form6.elements[2].style.color ="black"}
+		else {document.form6.elements[2].style.color ="red"};
+		if (document.form6.elements[3].value == "ex34") {document.form6.elements[3].style.color ="black"}
+		else {document.form6.elements[3].style.color ="red"};
+		if ((document.form6.elements[0].value == "ex33") && (document.form6.elements[1].value == "ex32")
+		&& (document.form6.elements[2].value == "ex31") && (document.form6.elements[3].value == "ex34")){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}				
+function correction7(){
+		if (document.form7.elements[0].value == "ex43") {document.form7.elements[0].style.color ="black"}
+		else {document.form7.elements[0].style.color ="red"};
+		if (document.form7.elements[1].value == "ex41") {document.form7.elements[1].style.color ="black"}
+		else {document.form7.elements[1].style.color ="red"};
+		if (document.form7.elements[2].value == "ex42") {document.form7.elements[2].style.color ="black"}
+		else {document.form7.elements[2].style.color ="red"};
+		if ((document.form7.elements[0].value == "ex43") && (document.form7.elements[1].value == "ex41")
+		&& (document.form7.elements[2].value == "ex42")){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}	
+function correction8(){
+		if (document.form8.elements[0].value == "ex57") {document.form8.elements[0].style.color ="black"}
+		else {document.form8.elements[0].style.color ="red"};
+		if (document.form8.elements[1].value == "ex52") {document.form8.elements[1].style.color ="black"}
+		else {document.form8.elements[1].style.color ="red"};
+		if (document.form8.elements[2].value == "ex53") {document.form8.elements[2].style.color ="black"}
+		else {document.form8.elements[2].style.color ="red"};
+		if (document.form8.elements[3].value == "ex54") {document.form8.elements[3].style.color ="black"}
+		else {document.form8.elements[3].style.color ="red"};
+		if (document.form8.elements[4].value == "ex51") {document.form8.elements[4].style.color ="black"}
+		else {document.form8.elements[4].style.color ="red"};
+		if (document.form8.elements[5].value == "ex58") {document.form8.elements[5].style.color ="black"}
+		else {document.form8.elements[5].style.color ="red"};
+		if (document.form8.elements[6].value == "ex59") {document.form8.elements[6].style.color ="black"}
+		else {document.form8.elements[6].style.color ="red"};
+		if (document.form8.elements[7].value == "ex56") {document.form8.elements[7].style.color ="black"}
+		else {document.form8.elements[7].style.color ="red"};
+		if (document.form8.elements[8].value == "ex55") {document.form8.elements[8].style.color ="black"}
+		else {document.form8.elements[8].style.color ="red"};
+		if ((document.form8.elements[0].value == "ex57") && (document.form8.elements[1].value == "ex52")
+		&& (document.form8.elements[2].value == "ex53") && (document.form8.elements[3].value == "ex54") 
+		&& (document.form8.elements[4].value == "ex51") && (document.form8.elements[5].value == "ex58")
+		&& (document.form8.elements[6].value == "ex59") && (document.form8.elements[7].value == "ex56") 
+		&& (document.form8.elements[8].value == "ex55")){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction9(){
+		if (document.form9.elements[0].value == "ex66") {document.form9.elements[0].style.color ="black"}
+		else {document.form9.elements[0].style.color ="red"};
+		if (document.form9.elements[1].value == "ex62") {document.form9.elements[1].style.color ="black"}
+		else {document.form9.elements[1].style.color ="red"};
+		if (document.form9.elements[2].value == "ex64") {document.form9.elements[2].style.color ="black"}
+		else {document.form9.elements[2].style.color ="red"};
+		if (document.form9.elements[3].value == "ex65") {document.form9.elements[3].style.color ="black"}
+		else {document.form9.elements[3].style.color ="red"};
+		if (document.form9.elements[4].value == "ex63") {document.form9.elements[4].style.color ="black"}
+		else {document.form9.elements[4].style.color ="red"};
+		if (document.form9.elements[5].value == "ex61") {document.form9.elements[5].style.color ="black"}
+		else {document.form9.elements[5].style.color ="red"};
+		if ((document.form9.elements[0].value == "ex66") && (document.form9.elements[1].value == "ex62")
+		&& (document.form9.elements[2].value == "ex64") && (document.form9.elements[3].value == "ex65") 
+		&& (document.form9.elements[4].value == "ex63") && (document.form9.elements[5].value == "ex61")){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}		
+function correction10(){
+		if ((qu_a1.checked==true) && (qu_a2.checked==false) && (qu_a3.checked==false)
+		&& (qu_a4.checked==true) && (qu_b1.checked==false) && (qu_b2.checked==true)
+		&& (qu_b3.checked==true) && (qu_b4.checked==false)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+
+	
+  </script>
+  
+</head>
+<body onload="cache()" ondragover="return false" ondrop="OnBadDropTarget(this, event);" >
+<header>La régulation de la glycémie
+<h1>Auteurs: Rita SOUDANT (STMS) et Daniel GENELLE (Maths-Sciences) &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(Optimisé pour Mozilla Firefox.)&nbsp;&nbsp;
+	<div id="fermer"><input value="Fermer cette feuille de cours en action." onclick="window.close()"  type="button"></div>
+	</h1 >
+</header>
+<center><p class="consigne">Pour pouvoir lire les mots de vocabulaire cachés (fond jaune), il suffit de passer la souris sur le mot.<br>
+</center></p>
+<center><div id = "Part0">
+<h2><souligne>Sommaire</souligne></h2>
+</div></center>
+<h3>
+<sommaire><a href= "Glycemie.html#Part1">Les objectifs:</a></sommaire><br>
+<sommaire><a href= "Glycemie.html#Part2">Activité 1: Prévenir le diabète</a></sommaire><br>
+<sommaire><a href= "Glycemie.html#Part3">Activité 2 : Les variations de la glycémie</a></sommaire><br>
+<sommaire><a href= "Glycemie.html#Part4">I)	Formation des glucides :</a></sommaire><br>
+<sommaire><a href= "Glycemie.html#Part5">II)	Les sucres et leur classification :</a></sommaire><br>
+<sommaire1><a href= "Glycemie.html#Part6">1)	Les monosaccharides : </a></sommaire1><br>
+<sommaire1><a href= "Glycemie.html#Part7">2)	Les disaccharides :</a></sommaire1><br>
+<sommaire1><a href= "Glycemie.html#Part8">3)	Les oligosaccharides :</a></sommaire1><br>
+<sommaire1><a href= "Glycemie.html#Part9">4)	Les polysaccharides :</a></sommaire1><br>
+<sommaire><a href= "Glycemie.html#Part10">III)	Hydrolyse des glucides :</a></sommaire><br>
+<sommaire><a href= "Glycemie.html#Part11">IV)	Quelques réactions importantes avec le glucose :</a></sommaire><br>
+<sommaire><a href= "Glycemie.html#Part12">Activité 3 : Les mécanismes de régulation de la glycémie</a></sommaire><br>
+<sommaire><a href= "Glycemie.html#Part13">Activité 4 : Les hormones hypo et hyperglycémiantes</a></sommaire><br>
+<sommaire><a href= "Glycemie.html#Part14">Travail à réaliser en autonomie pour évaluation</a></sommaire><br>
+<sommaire><a href= "Glycemie.html#Part15">A retenir</a></sommaire><br>
+</h3><br>
+<div id = "Part1">
+<h2><souligne>Les objectifs:</souligne></h2>
+</div>
+<h3>
+<vert>Vous devez être capable de:<br><br>
+-	Pour une entité chimique donnée, distinguer et reconnaître sa formule brute, sa formule semi-développée ou sa formule développée. <br>
+-	Obtenir la formule brute d’une entité à partir de sa formule développée ou de sa formule semi-développée. <br>
+-	Définir la glycémie, la glycosurie et indiquer les variations de la glycémie au cours de la journée (glycémie a jeun et postprandiale).<br>
+-	Indiquer les hormones hypo et hyperglycémiantes et préciser leur origine<br>
+-	Représenter schématiquement la régulation de la glycémie<br>
+-	Définir le diabète et expliquer le mécanisme d’apparition<br>
+-	Justifier les facteurs favorisants et énoncer les signes cliniques, les conséquences et évolution potentielles<br>
+-	Justifier les moyens de prévention, de surveillance et les traitements<br>
+</vert><br><br>
+<rouge>Conseil: regarde la vidéo d'introduction ci-dessous.</rouge><br>
+<a href="https://www.youtube-nocookie.com/embed/TfAb85cCBLw" title="Grandir avec le diabète: quels progrés ? La maison des maternelles" target="_blank">Vidéo : Grandir avec le diabète: quels progrés ? La maison des maternelles (4 min 03)</a><br>
+</h3>
+<center><sommaire><a href= "Glycemie.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<div id = "Part2">
+<h2><souligne>Activité 1 : Prévenir le diabète</souligne></h2>
+</div>
+<h3>
+<u>Situation professionnelle :</u><br>
+Thibault, 9 ans, est atteint de diabète de type 1. Vous accompagnez l’infirmière libérale qui vient trois fois par 
+jour à son domicile <span id="noire">contrôler sa glycémie et lui faire ses injections d’insuline</span>. Aujourd’hui, Thibault a fait une 
+hypoglycémie pendant le cours de natation à l’école.<br><br>
+<center><p class="consigne">Travail à faire : Répondre aux questions suivantes à l’aide des documents ci-dessous.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</p></center>
+<center><table border="1" cellpadding="5" cellspacing="5" rules=none>
+<tr>
+<td><b><u>Document 1 : La prévention des complications</u></b></td>
+</tr>
+<tr>
+<td>La présence d’un excès de glucose dans le sang provoque <span id="noire">l’altération des vaisseaux sanguins</span>, certains organes sont 
+alors moins irrigués et finissent par se détériorer en entrainant des <span id="noire">pathologies dégénératives : atteinte de la 
+rétine</span> (le diabète est la 1re cause de cécité), <span id="noire">atteintes cardio-vasculaires</span> (infarctus myocarde, obstruction des 
+artères des membres inférieurs), <span id="noire">atteintes rénales, atteintes nerveuses</span> (perte de sensibilité des terminaisons 
+nerveuses). La prévention chez une personne diabétique consiste à respecter le régime alimentaire diabétiques 
+prescrit, à manger à heures fixes, à pratiquer une activité physique. Un suivi médical régulier (examen sanguin, 
+contrôle de la rétine), la surveillance de toute plaie, l’examen quotidien des pieds et une auto-surveillance 
+quotidienne de la glycémie (pour le diabète de type 1) sont indispensables.</td>
+</tr>
+</table></center><br><br>
+<center><table border="1" cellpadding="5" cellspacing="5" rules=none>
+<tr>
+<td><b><u>Document 2 : Les traitements</u></b></td>
+</tr>
+<tr>
+<td>Les traitements pour le diabète de type 1 sont des injections quotidiennes d’insuline, ou la mise en place d’une 
+pompe à insuline, et un régime alimentaire diabétique (pas de sucres rapides, sucres lents quantifiés). Pour le 
+diabète de type 2, des antidiabétiques oraux sont donnés et un régime diabétique est mis en place. Si ce traitement 
+est insuffisant, des injections d’insuline sont prescrites.</td>
+</tr>
+</table></center><br><br>
+<center><p class="consigne">1)  Surligner dans la situation professionnelle les mesures prises pour prendre en charge Thibault.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<rouge>Rechercher les réponses dans le texte. Si votre réponse est bonne, elle changera de couleur en passant la souris devant...</rouge>
+</p></center>
+<center><p class="consigne">2)  Surligner les conséquences possibles du diabète.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<rouge>Rechercher les réponses dans le texte. Si votre réponse est bonne, elle changera de couleur en passant la souris devant...</rouge>
+</p></center>
+<center><p class="consigne">3) Compléter le tableau ci-dessous :<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</p></center>
+<center><table border="1" cellpadding="5" cellspacing="5">
+<tr>
+<td rowspan = "3">Prévention</td>
+<td>Diabète de type 1</td>
+<td>Diabète de type 2</td>
+</tr>
+<tr>
+<td colspan = "2">-	Respecter le régime alimentaire diabétique<br>
+-	Manger à heures fixes<br>
+-	Suivi médical régulier <br>
+-	<span id="rouge">La surveillance de toute plaie</span><br>
+-	<span id="rouge">L’examen quotidien des pieds</span><br>
+-	<span id="rouge">Pratiquer une activité physique</span></td>
+</tr>
+<tr>
+<td colspan = "2">Une auto-surveillance quotidienne de la glycémie</td>
+</tr>
+<tr>
+<td>Traitements</td>
+<td>-	<span id="rouge">Injections quotidiennes d’insuline</span><br>
+-	Régime alimentaire diabétique<br>
+-	<span id="rouge">Pompe à insuline</span>
+</td>
+<td>-	<span id="rouge">Antidiabétiques oraux</span><br>
+-	Régime alimentaire diabétique<br>
+-	<span id="rouge">Injections d’insuline si traitement oral insuffisant</span>
+</td>
+</tr>
+</table></center><br><br>
+</h3>
+<center><sommaire><a href= "Glycemie.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<div id = "Part3">
+<h2><souligne>Activité 2 : Les variations de la glycémie</souligne></h2>
+</div>
+<h3>
+<center><p class="consigne">Travail à faire : Répondre aux questions suivantes à l’aide des documents ci-dessous.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</p></center>
+<center><table border="1" cellpadding="5" cellspacing="5" rules=none>
+<tr>
+<td><b><u>Document 1 : La glycémie et la glycosurie</u></b></td>
+</tr>
+<tr>
+<td>Mathys, 6 ans, <span id="vert">boit beaucoup</span> et depuis quelques temps <span id="vert">il se lève 2 ou 3 fois par nuit pour aller uriner</span>. Des 
+examens médicaux sont réalisés, dont un suivi de la glycémie sur la journée. Le médecin après lecture des résultats 
+annonce que Mathys est en hyperglycémie, son taux de glucose dans le sang est supérieur à 1.10 g/L. L’inverse est 
+l’hypoglycémie dont le taux de glucose dans le sang est inférieur à 0.8 g/L. Le médecin précise aux parents de Mathys 
+<span id="bleu">que la glycémie est le taux de glucose dans le sang, sa valeur normale est de 0.8 à 1.10 g/L de sang</span>. Le glucose ne 
+doit pas franchir la barrière rénale. <span id="noire">La glycosurie, c’est-à-dire le taux de glucose dans les urines, doit donc être 
+égal à 0 g/L</span>.</td>
+</tr>
+</table></center><br><br>
+<table border="1" cellpadding="5" cellspacing="5" rules=none>
+<tr>
+<td><b><u>Document 2 : Les variations de la glycémie sur 24 h</u></b></td>
+</tr>
+<tr>
+<td><center><img  src="images/Glycemie.JPG" alt="Glycemie.JPG" id="Glycemie"></center></td>
+</tr>
+</table><br><br>
+<center><p class="consigne">1)	Surligner les deux signes cliniques caractéristiques du diabète repéré chez Mathys en vert (Doc1).<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<rouge>Rechercher les réponses dans le texte. Si votre réponse est bonne, elle changera de couleur en passant la souris devant...</rouge>
+</p></center>
+<center><p class="consigne">2)	Surligner la définition de la glycémie et sa valeur de référence en bleu et la définition de la glycosurie en jaune (Doc1).<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<rouge>Rechercher les réponses dans le texte. Si votre réponse est bonne, elle changera de couleur en passant la souris devant...</rouge>
+</p></center>
+<center><p class="consigne">3)	Nommer les deux perturbations de la glycémie qui peuvent survenir (Doc1).<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</p></center>
+<span id="rouge">L’hypoglycémie et l’hyperglycémie.</span><br><br>
+<center><p class="consigne">4)	Indiquer la variation constatée (hyperglycémie ou hypoglycémie) et en justifier la cause (Doc2).<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction1()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_glycemie.html#aide_glycemie_1')" type="button">
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<center><form name="form1">
+<table border="1" cellpadding="5" cellspacing="5">
+<tr>
+<th>Valeur de la glycémie</th>
+<th>Variations constatées</th>
+<th>Causes de cette variation</th>
+</tr>
+<tr>
+<td>A 8h45 : 0.75 g/L</td>
+<td align="center"><select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex11'>Hyperglycémie</option>
+<option value = 'ex12'>Hypoglycémie</option><option value = 'ex13'>Pas de variation</option><option value = 'ex14'>Prise du diner</option>
+<option value = 'ex15'>Sport</option></select></td>
+<td align="center"><select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex11'>Hyperglycémie</option>
+<option value = 'ex12'>Hypoglycémie</option><option value = 'ex13'>Pas de variation</option><option value = 'ex14'>Prise du diner</option>
+<option value = 'ex15'>Sport</option></select></td>
+</tr>
+<tr>
+<td>A 20h30 : 1.30 g/L</td>
+<td align="center"><select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex11'>Hyperglycémie</option>
+<option value = 'ex12'>Hypoglycémie</option><option value = 'ex13'>Pas de variation</option><option value = 'ex14'>Prise du diner</option>
+<option value = 'ex14'>Sport</option></select></td>
+<td align="center"><select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex11'>Hyperglycémie</option>
+<option value = 'ex12'>Hypoglycémie</option><option value = 'ex13'>Pas de variation</option><option value = 'ex14'>Prise du diner</option>
+<option value = 'ex15'>Sport</option></select></td>
+</tr>
+<tr>
+<td>A 3h : 0.95 g/L</td>
+<td align="center"><select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex11'>Hyperglycémie</option>
+<option value = 'ex12'>Hypoglycémie</option><option value = 'ex13'>Pas de variation</option><option value = 'ex14'>Prise du diner</option>
+<option value = 'ex15'>Sport</option></select></td>
+<td align="center"><select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex11'>Hyperglycémie</option>
+<option value = 'ex12'>Hypoglycémie</option><option value = 'ex13'>Pas de variation</option><option value = 'ex14'>Prise du diner</option>
+<option value = 'ex15'>Sport</option></select></td>
+</tr>
+</table></center><br><br>
+</form>
+</h3>
+<center><sommaire><a href= "Glycemie.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<div id = "Part4">
+<h2><souligne>I)	Formation des glucides :</souligne></h2>
+</div>
+<h3>
+Les glucides se forment naturellement au cours de la <span id="rouge">photosynthèse</span>. C’est un processus très complexe qui s’effectue à 
+partir de l’eau du sol et du dioxyde de carbone atmosphérique sous l’influence de la <span id="rouge">lumière</span>. Le bilan peut être 
+schématisé par l’équation de la réaction :<br><br>
+<table border="0" cellpadding="5" cellspacing="5">
+<tr>
+<td align="center"><grand>xCO<sub>2</sub></grand></td>
+<td align="center"><grand>+</grand></td>
+<td align="center"><grand>xH<sub>2</sub>O</grand></td>
+<td align="center"><grand>Energie solaire<br> ----------------></grand></td>
+<td align="center"><grand>C<sub>x</sub>(H<sub>2</sub>O)<sub>x</sub></grand></td>
+<td align="center"><grand>+</grand></td>
+<td align="center"><grand>xO<sub>2</sub></grand></td>
+</tr>
+</table></center><br><br>
+Ce qui explique que les sucres sont appelés hydrates de carbone.<br><br>
+</h3>
+<center><sommaire><a href= "Glycemie.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<div id = "Part5">
+<h2><souligne>II)	Les sucres et leur classification :</souligne></h2>
+</div>
+<h3>
+Briques du vivant, les sucres se trouvent à l’état naturel à la base de notre ADN, mais aussi dans les fruits, les 
+légumes, le miel, la betterave sucrière et la canne à sucre. Une petite partie des sucres provient du monde animal, 
+principalement des produits laitiers. Les sucres font partie de la famille <span id="rouge">des glucides</span>, au même titre que 
+l’amidon ou la cellulose et sont au cœur du métabolisme énergétique des êtres vivants. Cependant, leur présence ne 
+confère pas nécessairement une saveur sucrée aux aliments.<br><br>
+Constitués d’atomes de carbone, d’hydrogène et d’oxygène (l’hydrogène et l’oxygène s’y trouvent d’ailleurs le plus 
+souvent dans les mêmes proportions que dans l’eau), leur classification dépend du nombre de molécules simples 
+combinées entre elles. Les plus connues sont constituées de six atomes de carbone et sont dites <span id="rouge">« monosaccharides » </span>
+ou <span id="rouge">« sucres simples »</span>. Ces molécules peuvent se combiner entre elles et former des paires <span id="rouge">(disaccharides)</span>, 
+des petits groupes <span id="rouge">(oligosaccharides)</span>, ou des structures énormes comprenant des milliers d’unités, <span id="rouge">les polysaccharides</span>.
+<br><br>
+</h3>
+<center><sommaire><a href= "Glycemie.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<div id = "Part6">
+<h2><souligne2>1)	Les monosaccharides :</souligne2></h2>
+</div>
+<h3>
+Le <b>glucose</b>, le <b>galactose</b> et le <b>fructose</b> sont les <b>monosaccharides</b> les plus fréquemment rencontrés dans notre alimentation.<br><br>
+<center><img  src="images/Monosaccharides.JPG" alt="Monosaccharides.JPG" id="Monosaccharides"></center><br>
+<center><p class="consigne">Ecrire les formules brutes des monosaccharides précédents.
+<rouge> ( On complétera les cases à partir de la gauche, il faudra distinguer les cases en indice de couleur verte.) </rouge>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+<input value="Correction" onclick="correction2()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_glycemie.html#aide_glycemie_2')" type="button">
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<center><form name="form2">
+<center><table border="0" cellpadding="2" cellspacing="2" >
+	<tr>
+	<td>glucose (<input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2" onkeyup="noVirgule(this);">
+	<sub><input style = "text-align: center; background-color:rgb(51, 204, 0)" onfocus='this.value = ""' maxlength="2" size="2" onkeyup="noVirgule(this);"></sub>
+	<input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2" onkeyup="noVirgule(this);">
+	<sub><input style = "text-align: center; background-color:rgb(51, 204, 0)" onfocus='this.value = ""' maxlength="2" size="2" onkeyup="noVirgule(this);"></sub>
+	<input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2" onkeyup="noVirgule(this);">
+	<sub><input style = "text-align: center; background-color:rgb(51, 204, 0)" onfocus='this.value = ""' maxlength="2" size="2" onkeyup="noVirgule(this);"></sub>)&nbsp;&nbsp;&nbsp;</td>
+	<td>&nbsp;&nbsp;&nbsp;galactose (<input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2" onkeyup="noVirgule(this);">
+	<sub><input style = "text-align: center; background-color:rgb(51, 204, 0)" onfocus='this.value = ""' maxlength="2" size="2" onkeyup="noVirgule(this);"></sub>
+	<input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2" onkeyup="noVirgule(this);">
+	<sub><input style = "text-align: center; background-color:rgb(51, 204, 0)" onfocus='this.value = ""' maxlength="2" size="2" onkeyup="noVirgule(this);"></sub>
+	<input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2" onkeyup="noVirgule(this);">
+	<sub><input style = "text-align: center; background-color:rgb(51, 204, 0)" onfocus='this.value = ""' maxlength="2" size="2" onkeyup="noVirgule(this);"></sub>)&nbsp;&nbsp;&nbsp;</td>
+	<td>&nbsp;&nbsp;&nbsp;fructose (<input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2" onkeyup="noVirgule(this);">
+	<sub><input style = "text-align: center; background-color:rgb(51, 204, 0)" onfocus='this.value = ""' maxlength="2" size="2" onkeyup="noVirgule(this);"></sub>
+	<input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2" onkeyup="noVirgule(this);">
+	<sub><input style = "text-align: center; background-color:rgb(51, 204, 0)" onfocus='this.value = ""' maxlength="2" size="2" onkeyup="noVirgule(this);"></sub>
+	<input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2" onkeyup="noVirgule(this);">
+	<sub><input style = "text-align: center; background-color:rgb(51, 204, 0)" onfocus='this.value = ""' maxlength="2" size="2" onkeyup="noVirgule(this);"></sub>)</td>
+	</tr>
+</table></center><br><br>
+</form>
+</h3>
+<center><sommaire><a href= "Glycemie.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<div id = "Part7">
+<h2><souligne2>2)	Les disaccharides :</souligne2></h2>
+</div>
+<h3>
+La combinaison de deux monosaccharides constitue un <span id="rouge">disaccharide</span>. Le plus connu est le 
+<b>saccharose</b>, le sucre de table issu de la canne à sucre ou la betterave sucrière, composé d’une molécule de 
+glucose et d’une molécule de fructose. Deux molécules de glucose, par contre, forment le <b>maltose</b>, que l’on 
+trouve dans l’orge germé. Le maltose est très nourrissant pour la levure, de sorte qu'il est utilisé pour le brassage 
+de la bière ou du whisky mais aussi pour la fermentation lors de la fabrication du pain. Quant au <b>lactose</b> qui 
+est un sucre d’origine animale, il naît de l’union d’une molécule de glucose et d’une molécule de galactose.<br><br>
+<center><img  src="images/Maltose.JPG" alt="Maltose.JPG" id="Maltose">&nbsp;&nbsp;&nbsp;
+<img  src="images/Lactose.JPG" alt="Lactose.JPG" id="Lactose">&nbsp;&nbsp;&nbsp;
+<img  src="images/Saccharose.JPG" alt="Saccharose.JPG" id="Saccharose"></center><br>
+<center><p class="consigne">Ecrire les formules brutes des monosaccharides précédents, puis compléter l’équation chimique de formation du saccharose :.
+<rouge> ( On complétera les cases à partir de la gauche, il faudra distinguer les cases en indice de couleur verte.) </rouge>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+<input value="Correction" onclick="correction3()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_glycemie.html#aide_glycemie_3')" type="button">
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form3">
+<center><table border="0" cellpadding="2" cellspacing="2" >
+	<tr>
+	<td>maltose (<input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2" onkeyup="noVirgule(this);">
+	<sub><input style = "text-align: center; background-color:rgb(51, 204, 0)" onfocus='this.value = ""' maxlength="2" size="2" onkeyup="noVirgule(this);"></sub>
+	<input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2" onkeyup="noVirgule(this);">
+	<sub><input style = "text-align: center; background-color:rgb(51, 204, 0)" onfocus='this.value = ""' maxlength="2" size="2" onkeyup="noVirgule(this);"></sub>
+	<input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2" onkeyup="noVirgule(this);">
+	<sub><input style = "text-align: center; background-color:rgb(51, 204, 0)" onfocus='this.value = ""' maxlength="2" size="2" onkeyup="noVirgule(this);"></sub>)&nbsp;&nbsp;&nbsp;</td>
+	<td>&nbsp;&nbsp;&nbsp;lactose (<input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2" onkeyup="noVirgule(this);">
+	<sub><input style = "text-align: center; background-color:rgb(51, 204, 0)" onfocus='this.value = ""' maxlength="2" size="2" onkeyup="noVirgule(this);"></sub>
+	<input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2" onkeyup="noVirgule(this);">
+	<sub><input style = "text-align: center; background-color:rgb(51, 204, 0)" onfocus='this.value = ""' maxlength="2" size="2" onkeyup="noVirgule(this);"></sub>
+	<input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2" onkeyup="noVirgule(this);">
+	<sub><input style = "text-align: center; background-color:rgb(51, 204, 0)" onfocus='this.value = ""' maxlength="2" size="2" onkeyup="noVirgule(this);"></sub>)&nbsp;&nbsp;&nbsp;</td>
+	<td>&nbsp;&nbsp;&nbsp;saccharose (<input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2" onkeyup="noVirgule(this);">
+	<sub><input style = "text-align: center; background-color:rgb(51, 204, 0)" onfocus='this.value = ""' maxlength="2" size="2" onkeyup="noVirgule(this);"></sub>
+	<input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2" onkeyup="noVirgule(this);">
+	<sub><input style = "text-align: center; background-color:rgb(51, 204, 0)" onfocus='this.value = ""' maxlength="2" size="2" onkeyup="noVirgule(this);"></sub>
+	<input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2" onkeyup="noVirgule(this);">
+	<sub><input style = "text-align: center; background-color:rgb(51, 204, 0)" onfocus='this.value = ""' maxlength="2" size="2" onkeyup="noVirgule(this);"></sub>)</td>
+	</tr>
+</table></center><br><br>
+<center><img  src="images/Glucose.JPG" alt="Glucose.JPG" id="Glucose">&nbsp;+&nbsp;
+<img  src="images/Fructose.JPG" alt="Fructose.JPG" id="Fructose">&nbsp;--->&nbsp;
+<img  src="images/Saccharose.JPG" alt="Saccharose.JPG" id="Saccharose">&nbsp;+&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2" onkeyup="noVirgule(this);">
+	<sub><input style = "text-align: center; background-color:rgb(51, 204, 0)" onfocus='this.value = ""' maxlength="2" size="2" onkeyup="noVirgule(this);"></sub>
+	<input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2" onkeyup="noVirgule(this);">
+	<sub><input style = "text-align: center; background-color:rgb(51, 204, 0)" onfocus='this.value = ""' maxlength="2" size="2" onkeyup="noVirgule(this);"></sub>
+	<input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2" onkeyup="noVirgule(this);">
+	<sub><input style = "text-align: center; background-color:rgb(51, 204, 0)" onfocus='this.value = ""' maxlength="2" size="2" onkeyup="noVirgule(this);"></sub></center><br>
+</form>
+</h3>
+<center><sommaire><a href= "Glycemie.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<div id = "Part8">
+<h2><souligne2>3)	Les oligosaccharides :</souligne2></h2>
+</div>
+<h3>
+Trois à neuf molécules de monosaccharides forment les <span id="rouge">oligosaccharides</span>. Certains ne peuvent 
+être assimilés par notre système digestif. Tel est le cas du <b>raffinose</b> (formé d’un galactose, d’un glucose et 
+d’un fructose), du <b>stachynose</b> (deux galactoses, un glucose et un fructose) et du <b>verbascose</b> (trois 
+galactoses, un glucose et un fructose). Ils sont présents dans les légumineuses et dans certaines racines et 
+fermentent en contact de notre flore intestinale. Cette fermentation libère des gaz (méthane, dioxyde de carbone, 
+hydrogène) qui causent ballonnements et flatulences.<br><br>
+<center><img  src="images/Oligosaccharides.JPG" alt="Oligosaccharides.JPG" id="Oligosaccharides"></center><br><br>
+Pourquoi les haricots provoquent-ils des flatulences ? <br><br>
+Les haricots et les autres légumineuses sont bien connus pour leur production de flatulences (gaz intestinal) comme 
+effet secondaire. La cause de ces gaz est une catégorie de carbohydrates nommés les alpha-galacto-oligosaccharides. 
+Le carbohydrate le plus commun de cette catégorie est le raffinose (aussi connu sous le nom de melitose).<br> 
+Les haricots contiennent de grandes quantités de raffinose, qui se trouvent en plus petite quantité dans les choux, 
+les choux de Bruxelles, les brocolis, les asperges, et d'autres légumes ainsi que dans les céréales entières. <br>
+Le raffinose n'est pas digestible dans la région intestinale supérieure humaine. Cela signifie que ce carbohydrate 
+atteint le gros intestin. Dans le gros intestin, le raffinose est rapidement fermenté par les bactéries intestinales. 
+Malheureusement, certains des produits finaux issus de la fermentation sont des gaz tel que le dioxyde de carbone et 
+l'hydrogène. Ces gaz accumulés dans l'intestin, engendrent une pression plus élevée dans l'intestin (ballonnement) et 
+s'échapperont du corps sous forme de flatulences. Une partie des gaz est absorbée dans le sang et excrétée par les 
+poumons.<br> 
+L'absorption des gaz et la composition bactériologique de l'intestin varient largement entre les individus. C'est 
+pourquoi certaines personnes auront plus de gaz après l'ingestion d'haricots que d'autres. <br><br>
+</h3>
+<center><sommaire><a href= "Glycemie.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<div id = "Part9">
+<h2><souligne2>4)	Les polysaccharides :</souligne2></h2>
+</div>
+<h3>
+Plus de 10 molécules de monosaccharides composent les <span id="rouge">polysaccharides</span>. Le plus souvent, il 
+s’agit de milliers, voire des dizaines de milliers d’unités combinées ensemble. Ces sucres complexes n’ont pas de 
+saveur sucrée, en raison de leur taille trop volumineuse qui les empêche d’interagir avec les récepteurs gustatifs. 
+Ces <span id="rouge">macromolécules</span> sont des <span id="rouge">polymères</span> et fonctionnent comme forme de 
+stockage des glucides. L’<span id="rouge">amidon</span>, une réserve d’énergie du monde végétal, est une longue chaîne, 
+avec ramifications, de plusieurs milliers d’unités de glucose et se trouve en quantité dans les racines, les 
+tubercules et les graines. Son équivalent chez l’animal est le <span id="rouge">glycogène</span>, synthétisé à partir 
+du glucose dans le foie et les muscles et rapidement disponible en cas de besoin énergétique de l’organisme. D’origine 
+exclusivement végétale, les <span id="rouge">fibres alimentaires</span> forment un ensemble complexe de polymères, 
+que nous ne digérons pas. La <span id="rouge">cellulose</span>, par exemple, est composée de quelque 10 000 unités de 
+glucose.<br><br>
+<center><img  src="images/Cellulose.JPG" alt="Cellulose.JPG" id="Cellulose"></center><br><br>
+Parmi les polysaccharides se trouvent également les <span id="rouge">alginates</span> contenus dans les d’algues ou 
+encore la <span id="rouge">pectine</span> présente principalement dans les fruits, comme la pomme. Ce sont des 
+glucides de structure utilisés comme additifs alimentaires en qualité d’agents épaississants, de gélifiants 
+émulsifiants ou stabilisants.<br><br>
+L’amidon est formé d’amylose et d’amylopectine qui sont des polymères du glucose.<br>
+L'amidon à une forme hélicoïdale et fait partie de la famille des polysaccharides. Il est composé de deux types de 
+polymères, l'amylopectine et l'amylose.<br>
+Le rapport entre l'amylose et l'amylopectine peut être très différent selon les variétés botaniques. C'est pour cela 
+que l'on n'utilise pas les mêmes variétés de maïs pour la consommation et pour l'industrialisation.<br>
+Les amidons extraits des céréales sont composés généralement de 15 à 28 % d'amylose. Mais certaines variétés sont 
+composées de moins de 1 % d'amylose. Elles sont principalement utilisées pour l'industrie.<br><br>
+<center><img  src="images/Amylose.JPG" alt="Amylose.JPG" id="Amylose">&nbsp;&nbsp;&nbsp;
+<img  src="images/Amylopectine.JPG" alt="Amylopectine.JPG" id="Amylopectine"></center><br><br>
+L’amidon est un ingrédient très utilisé par le secteur agroalimentaire. <br><br>
+<rouge>Conseil: regarde la vidéo d'introduction ci-dessous.</rouge><br>
+<a href="https://youtu.be/rFtfz7SAj6E" title="Super Amidon - les végétaux ont des incroyables talents" target="_blank">Vidéo : Super Amidon - les végétaux ont des incroyables talents (2 min 26)</a><br><br>
+Le glycogène est une molécule de la famille des glucides (macromolécule) constituée de nombreuses unités de D-glucose 
+et qui constitue une réserve de glucose stockée dans le foie et dans les muscles. C'est un polymère du glucose de 
+structure arborescente, et de formule chimique (C<sub>6</sub>H<sub>10</sub>O<sub>5</sub>)<sub>n</sub>. <br><br>
+<center><img  src="images/Glycogene.JPG" alt="Glycogene.JPG" id="Glycogene"></center><br><br>
+<center><img  src="images/Glucides.JPG" alt="Glucides.JPG" id="Glucides"></center><br><br>
+</h3>
+<center><sommaire><a href= "Glycemie.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<div id = "Part10">
+<h2><souligne>III)	Hydrolyse des glucides :</souligne></h2>
+</div>
+<h3>
+Les glucides complexes formés de plusieurs molécules sont hydrolysables. Cette réaction s’effectue bien souvent en 
+milieu acide.<br><br>
+<table border="0" cellpadding="5" cellspacing="5">
+<tr>
+<td align="center"><grand>Saccharose<br>C<sub>12</sub>H<sub>22</sub>O<sub>11</sub></grand></td>
+<td align="center"><grand>&nbsp;&nbsp;&nbsp;+&nbsp;&nbsp;&nbsp;</grand></td>
+<td align="center"><grand>Eau<br>H<sub>2</sub>O</grand></td>
+<td align="center"><grand>&nbsp;&nbsp;&nbsp;-------->&nbsp;&nbsp;&nbsp;</grand></td>
+<td align="center"><grand>Glucose<br>C<sub>6</sub>H<sub>12</sub>O<sub>6</sub></grand></td>
+<td align="center"><grand>&nbsp;&nbsp;&nbsp;+&nbsp;&nbsp;&nbsp;</grand></td>
+<td align="center"><grand>Fructose<br>C<sub>6</sub>H<sub>12</sub>O<sub>6</sub></grand></td>
+</tr>
+</table></center><br><br>
+<table border="0" cellpadding="5" cellspacing="5">
+<tr>
+<td align="center"><grand>Maltose<br>C<sub>12</sub>H<sub>22</sub>O<sub>11</sub></grand></td>
+<td align="center"><grand>&nbsp;&nbsp;&nbsp;+&nbsp;&nbsp;&nbsp;</grand></td>
+<td align="center"><grand>Eau<br>H<sub>2</sub>O</grand></td>
+<td align="center"><grand>&nbsp;&nbsp;&nbsp;-------->&nbsp;&nbsp;&nbsp;</grand></td>
+<td align="center"><grand>Glucose<br>C<sub>6</sub>H<sub>12</sub>O<sub>6</sub></grand></td>
+<td align="center"><grand>&nbsp;&nbsp;&nbsp;+&nbsp;&nbsp;&nbsp;</grand></td>
+<td align="center"><grand>Glucose<br>C<sub>6</sub>H<sub>12</sub>O<sub>6</sub></grand></td>
+</tr>
+</table></center><br><br>
+<table border="0" cellpadding="5" cellspacing="5">
+<tr>
+<td align="center"><grand>Lactose<br>C<sub>12</sub>H<sub>22</sub>O<sub>11</sub></grand></td>
+<td align="center"><grand>&nbsp;&nbsp;&nbsp;+&nbsp;&nbsp;&nbsp;</grand></td>
+<td align="center"><grand>Eau<br>H<sub>2</sub>O</grand></td>
+<td align="center"><grand>&nbsp;&nbsp;&nbsp;-------->&nbsp;&nbsp;&nbsp;</grand></td>
+<td align="center"><grand>Galactose<br>C<sub>6</sub>H<sub>12</sub>O<sub>6</sub></grand></td>
+<td align="center"><grand>&nbsp;&nbsp;&nbsp;+&nbsp;&nbsp;&nbsp;</grand></td>
+<td align="center"><grand>Fructose<br>C<sub>6</sub>H<sub>12</sub>O<sub>6</sub></grand></td>
+</tr>
+</table></center><br><br>
+L’hydrolyse de l’amidon qui est présent dans les féculents conduit à la formation du maltose  puis du glucose.<br><br>
+<table border="0" cellpadding="5" cellspacing="5">
+<tr>
+<td align="center"><grand>Amidon<br>(C<sub>6</sub>H<sub>10</sub>O<sub>5</sub>)<sub>2n</sub></grand></td>
+<td align="center"><grand>&nbsp;&nbsp;&nbsp;-------->&nbsp;&nbsp;&nbsp;</grand></td>
+<td align="center"><grand>Maltose<br>(C<sub>12</sub>H<sub>22</sub>O<sub>11</sub>)<sub>n</sub></grand></td>
+<td align="center"><grand>&nbsp;&nbsp;&nbsp;-------->&nbsp;&nbsp;&nbsp;</grand></td>
+<td align="center"><grand>Glucose<br>2n(C<sub>6</sub>H<sub>12</sub>O<sub>6</sub>)</grand></td>
+</tr>
+</table></center><br><br>
+L’hydrolyse du glycogène qui se trouve dans le foie et dans les muscles  conduit également à la formation du glucose.<br><br>
+<table border="0" cellpadding="5" cellspacing="5">
+<tr>
+<td align="center"><grand>Glycogène<br>(C<sub>6</sub>H<sub>10</sub>O<sub>5</sub>)<sub>n</sub></grand></td>
+<td align="center"><grand>&nbsp;&nbsp;&nbsp;+&nbsp;&nbsp;&nbsp;</grand></td>
+<td align="center"><grand>Eau<br>n(H<sub>2</sub>O)</grand></td>
+<td align="center"><grand>&nbsp;&nbsp;&nbsp;-------->&nbsp;&nbsp;&nbsp;</grand></td>
+<td align="center"><grand>Glucose<br>n(C<sub>6</sub>H<sub>12</sub>O<sub>6</sub>)</grand></td>
+</tr>
+</table></center><br><br>
+</h3>
+<center><sommaire><a href= "Glycemie.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<div id = "Part11">
+<h2><souligne>IV)	Quelques réactions importantes avec le glucose :</souligne></h2>
+</div>
+<h3>
+<center><p class="consigne">Exercice : Equilibrer les réactions chimiques suivantes.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+<input value="Correction" onclick="correction4()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_glycemie.html#aide_glycemie_4')" type="button">
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form4">
+La fermentation alcoolique : Cette réaction se produit grâce aux enzymes secrétées par des levures. Elle est à 
+l'origine de la fabrication du pain et de toutes les boissons alcoolisées.<br><br>
+<center>C<sub>6</sub>H<sub>12</sub>O<sub>6</sub>&nbsp;&nbsp;&nbsp;-------->&nbsp;&nbsp;&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2" onkeyup="noVirgule(this);">
+CO<sub>2</sub>&nbsp;&nbsp;&nbsp;+&nbsp;&nbsp;&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2" onkeyup="noVirgule(this);">
+C<sub>2</sub>H<sub>5</sub>OH</center><br><br>
+La fermentation lactique : Cette réaction a lieu dans les muscles quand ils ne sont pas assez oxygénés par le sang. 
+Elle provoque les crampes. Elle permet aussi la transformation du lait en yaourt. En effet le lactose du lait se 
+transforme en acide lactique. Cela provoque la coagulation des protéines du lait. <br><br>
+<center>C<sub>6</sub>H<sub>12</sub>O<sub>6</sub>&nbsp;&nbsp;&nbsp;-------->&nbsp;&nbsp;&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2" onkeyup="noVirgule(this);">
+CH<sub>3</sub>-CHOH-COOH</center><br><br>
+La respiration cellulaire est une dégradation complète du glucose en présence d'oxygène, permettant une libération 
+totale de son énergie. <br><br>
+<center>C<sub>6</sub>H<sub>12</sub>O<sub>6</sub>&nbsp;&nbsp;&nbsp;+&nbsp;&nbsp;&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2" onkeyup="noVirgule(this);">
+O<sub>2</sub>&nbsp;&nbsp;&nbsp;-------->&nbsp;&nbsp;&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2" onkeyup="noVirgule(this);">
+CO<sub>2</sub>&nbsp;&nbsp;&nbsp;+&nbsp;&nbsp;&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2" onkeyup="noVirgule(this);">
+H<sub>2</sub>O</center><br><br>
+</form>
+</h3>
+<center><sommaire><a href= "Glycemie.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<div id = "Part12">
+<h2><souligne>Activité 3 : Les mécanismes de régulation de la glycémie</souligne></h2>
+</div>
+<h3>
+<rouge>Conseil: regarde la vidéo.</rouge><br>
+<a href="https://www.youtube.com/watch?v=UoGPhPQPKy8" title="Au cœur des organes : La glycémie  par Inserm" target="_blank">Vidéo : Au cœur des organes : La glycémie  par Inserm (3 min 35)</a><br><br>
+<center><p class="consigne">Travail à faire : Répondre aux questions suivantes à l’aide des documents ci-dessous.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</p></center>
+<center><table border="1" cellpadding="5" cellspacing="5" rules=none>
+<tr>
+<td><b><u>Document 1 : La régulation de la glycémie</u></b></td>
+</tr>
+<tr>
+<td>La glycémie est régulée par trois processus :<br>
+-	Des organes effecteurs : les cellules du foie et les fibres musculaires <span id="noire">stockent le glucose sous forme de 
+glycogène</span> ; le tissu adipeux le stocke <span id="noire">sous forme de triglycérides</span>.<br>
+-	Des glandes endocrines : les cellules alpha du pancréas fabriquent une hormone hypoglycémiante, l’insuline.<br>
+-	Les glandes surrénales fabriquent deux hormones hyperglycémiantes : l’adrénaline qui <span id="noire">facilite la libération du 
+glucose</span> par le foie et les muscles, et le cortisol qui <span id="noire">stimule le foie pour produire du glucose</span>.<br>
+Le système nerveux assure également <span id="noire">la régulation en signalant aux glandes endocrines et aux organes effecteurs un 
+état d’hyper ou d'hypoglycémie</span> de l’organisme afin qu’ils réagissent en conséquence.<br>
+<center><img  src="images/Rglycemie.JPG" alt="Rglycemie.JPG" id="Rglycemie"></center>
+</td>
+</tr>
+</table></center><br><br>
+<center><p class="consigne">1)	Surligner les processus qui permettent le maintien de la glycémie.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<rouge>Rechercher les réponses dans le texte. Si votre réponse est bonne, elle changera de couleur en passant la souris devant...</rouge>
+</p></center>
+<center><p class="consigne">2)	Citer les différents organes et tissus de stockage du glucose.
+</p></center>
+<span id="rouge">Le foie, les muscles, le tissu adipeux</span><br><br>
+<center><p class="consigne">3)	Compléter le tableau suivant :
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+<input value="Correction" onclick="correction5()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_glycemie.html#aide_glycemie_5')" type="button">
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form5">
+<center><table border="1" cellpadding="5" cellspacing="5">
+<tr>
+<th>Hormones</th>
+<th>Hormones sécrétées</th>
+<th>Glandes endocrines et ou cellules</th>
+<th>Stockage ou libération du glucose</th>
+</tr>
+<tr>
+<th rowspan = "2">Hormones<br>Hyperglycémiantes</th>
+<td align="center"><select name = 'ex2'> <option value = 'ex20'></option> <option value = 'ex21'>L'adrénaline</option>
+<option value = 'ex22'>L'insuline</option><option value = 'ex23'>Le glucagon</option><option value = 'ex24'>Libération du glucose</option>
+<option value = 'ex25'>Stockage du glucose</option></select></td>
+<td align="center">Les cellules alpha du pancréas endocrine</td>
+<td align="center"><select name = 'ex2'> <option value = 'ex20'></option> <option value = 'ex21'>L'adrénaline</option>
+<option value = 'ex22'>L'insuline</option><option value = 'ex23'>Le glucagon</option><option value = 'ex24'>Libération du glucose</option>
+<option value = 'ex25'>Stockage du glucose</option></select></td>
+</tr>
+<tr>
+<td align="center">Le cortisol<br><select name = 'ex2'> <option value = 'ex20'></option> <option value = 'ex21'>L'adrénaline</option>
+<option value = 'ex22'>L'insuline</option><option value = 'ex23'>Le glucagon</option><option value = 'ex24'>Libération du glucose</option>
+<option value = 'ex25'>Stockage du glucose</option></select></td>
+<td align="center">Les glandes surrénales</td>
+<td align="center">Libération et production de glucose</td>
+</tr>
+<tr>
+<th>Hormone<br>Hypoglycémiante</th>
+<td align="center"><select name = 'ex2'> <option value = 'ex20'></option> <option value = 'ex21'>L'adrénaline</option>
+<option value = 'ex22'>L'insuline</option><option value = 'ex23'>Le glucagon</option><option value = 'ex24'>Libération du glucose</option>
+<option value = 'ex25'>Stockage du glucose</option></select></td>
+<td align="center">&nbsp;&nbsp;</td>
+<td align="center"><select name = 'ex2'> <option value = 'ex20'></option> <option value = 'ex21'>L'adrénaline</option>
+<option value = 'ex22'>L'insuline</option><option value = 'ex23'>Le glucagon</option><option value = 'ex24'>Libération du glucose</option>
+<option value = 'ex25'>Stockage du glucose</option></select></td>
+</tr>
+</table></center><br><br>
+</form>
+</h3>
+<center><sommaire><a href= "Glycemie.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<div id = "Part13">
+<h2><souligne>Activité 4 : Les hormones hypo et hyperglycémiantes</souligne></h2>
+</div>
+<h3>
+<center><p class="consigne">Travail à faire : Répondre aux questions suivantes à l’aide des documents ci-dessous.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</p></center>
+<center><table border="1" cellpadding="5" cellspacing="5" rules=none>
+<tr>
+<td><b><u>Document 1 : Mécanismes de régulation de la glycémie</u></b></td>
+</tr>
+<tr>
+<td>
+<center><img  src="images/Rglycemie2.JPG" alt="Rglycemie2.JPG" id="Rglycemie2"></center>
+</td>
+</tr>
+</table></center><br><br>
+<center><p class="consigne">1)	Compléter le schéma à l’aide des mots suivants : hyperglycémie, hypoglycémie, glucagon, insuline
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+<input value="Correction" onclick="correction6()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_glycemie.html#aide_glycemie_6')" type="button">
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form6">
+<center>1 - <select name = 'ex3'> <option value = 'ex30'></option> <option value = 'ex31'>glucagon</option>
+<option value = 'ex32'>hyperglycémie</option><option value = 'ex33'>hypoglycémie</option><option value = 'ex34'>insuline</option>
+</select>&nbsp;&nbsp;&nbsp;
+2 - <select name = 'ex3'> <option value = 'ex30'></option> <option value = 'ex31'>glucagon</option>
+<option value = 'ex32'>hyperglycémie</option><option value = 'ex33'>hypoglycémie</option><option value = 'ex34'>insuline</option>
+</select>&nbsp;&nbsp;&nbsp;
+3 - <select name = 'ex3'> <option value = 'ex30'></option> <option value = 'ex31'>glucagon</option>
+<option value = 'ex32'>hyperglycémie</option><option value = 'ex33'>hypoglycémie</option><option value = 'ex34'>insuline</option>
+</select>&nbsp;&nbsp;&nbsp;
+4 - <select name = 'ex3'> <option value = 'ex30'></option> <option value = 'ex31'>glucagon</option>
+<option value = 'ex32'>hyperglycémie</option><option value = 'ex33'>hypoglycémie</option><option value = 'ex34'>insuline</option>
+</select></center>
+</form><br><br>
+</h3>
+<center><sommaire><a href= "Glycemie.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<div id = "Part14">
+<h2><souligne>Travail à réaliser en autonomie pour évaluation</souligne></h2>
+</div>
+<h3>
+<rouge>Conseil: regarde la vidéo ci-dessous.</rouge><br>
+<a href="https://www.youtube.com/watch?v=2d0oDQizioI" title="Pourquoi les diabétiques ont-ils souvent envie d’uriner ?  C’est pas sorcier " target="_blank">Vidéo : Pourquoi les diabétiques ont-ils souvent envie d’uriner ?  C’est pas sorcier  (1 min 32)</a><br><br>
+<center><table border="1" cellpadding="5" cellspacing="5" rules=none>
+<tr>
+<td><b><u>Document : Qu’est-ce que le diabète ?</u></b></td>
+</tr>
+<tr>
+<td>
+Le diabète est une maladie endocrine caractérisée par un état d'hyperglycémie chronique. Le diabète de type 1, qui concerne 
+l'enfant et le jeune adulte, résulte d'une destruction des cellules insulino-sécrétrices par les cellules de défense de 
+l'organisme. Ce diabète est lié à l'hérédité, mais certains virus pourraient en être la cause. La polydipsie (soif intense), 
+La fatique et la polyurie (urines abondantes) peuvent témoigner de l'apparition d'un diabète de type 1.<br><br>
+Le diabète de type 2 touche l'adulte à partir de 45 ans, il est caractérisé par une sécrétion d'insuline insuffisante 
+ou inactive qui provoque une résistance des cellules au glucose. Ce diabète se manifeste par des tremblements, un surpoids, 
+des troubles de la parole, de l'équilibre et de l'humeur. Le surpoids, l'obésité et le manque d'activité physique sont la 
+cause révélatrice du diabète de type 2 chez des sujets génétiquement prédisposés.
+</td>
+</tr>
+</table></center><br><br>
+<center><p class="consigne">Travail à faire : Répondre aux questions suivantes à l’aide des documents.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</p></center>
+<center><p class="consigne">1)	Légender les 3 schémas ci-dessus à l’aide des mots suivants :
+Diabète type 1 – Diabète type 2 – Individu sain
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+<input value="Correction" onclick="correction7()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_glycemie.html#aide_glycemie_7')" type="button">
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form7">
+<center><table border="1" cellpadding="5" cellspacing="5">
+<tr>
+<td align="center"><img  src="images/Sain.JPG" alt="Sain.JPG" id="Sain"></td>
+<td align="center"><img  src="images/Diabete1.JPG" alt="Diabete1.JPG" id="Diabete1"></td>
+<td align="center"><img  src="images/Diabete2.JPG" alt="Diabete2.JPG" id="Diabete2"></td>
+</tr>
+<tr>
+<td align="center"><select name = 'ex4'> <option value = 'ex40'></option> <option value = 'ex41'>Diabète de type 1</option>
+<option value = 'ex42'>Diabète de type 2</option><option value = 'ex43'>Individu sain</option></select></td>
+<td align="center"><select name = 'ex4'> <option value = 'ex40'></option> <option value = 'ex41'>Diabète de type 1</option>
+<option value = 'ex42'>Diabète de type 2</option><option value = 'ex43'>Individu sain</option></select></td>
+<td align="center"><select name = 'ex4'> <option value = 'ex40'></option> <option value = 'ex41'>Diabète de type 1</option>
+<option value = 'ex42'>Diabète de type 2</option><option value = 'ex43'>Individu sain</option></select></td>
+</tr>
+</table></center><br><br>
+</form>
+<center><p class="consigne">2)	Compléter le tableau suivant :
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+<input value="Correction" onclick="correction8()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_glycemie.html#aide_glycemie_8')" type="button">
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form8">
+<center><table border="1" cellpadding="5" cellspacing="5">
+<tr>
+<th></th>
+<th>Diabète de type 1</th>
+<th>Diabète de type 2</th>
+</tr>
+<tr>
+<th>Définition</th>
+<td colspan = "2" align="center"><select name = 'ex5'> <option value = 'ex50'></option> <option value = 'ex51'>Des tremblements, un surpoids, des troubles de la parole, de l’équilibre et de l’humeur</option>
+<option value = 'ex52'>Hérédité Certain virus</option><option value = 'ex53'>Hérédité, manque d’activité physique, surpoids, obésité</option>
+<option value = 'ex54'>La polydipsie, la fatigue et la polyurie</option><option value = 'ex55'>L’adulte en général, parfois l’enfant</option>
+<option value = 'ex56'>L’enfant et le jeune adulte</option><option value = 'ex57'>Maladie endocrine caractérisée par un état d’hyperglycémie chronique</option>
+<option value = 'ex58'>Résulte d’une destruction des cellules insulino-sécrétrices par les cellules de défense de l’organisme.</option><option value = 'ex59'>Sécrétion d’insuline insuffisante ou inactive qui provoque une résistance des cellules au glucose.</option>
+</select></td>
+</tr>
+<tr>
+<th>Facteurs favorisants</th>
+<td align="center"><select name = 'ex5'> <option value = 'ex50'></option> <option value = 'ex51'>Des tremblements, un surpoids, des troubles de la parole, de l’équilibre et de l’humeur</option>
+<option value = 'ex52'>Hérédité Certain virus</option><option value = 'ex53'>Hérédité, manque d’activité physique, surpoids, obésité</option>
+<option value = 'ex54'>La polydipsie, la fatigue et la polyurie</option><option value = 'ex55'>L’adulte en général, parfois l’enfant</option>
+<option value = 'ex56'>L’enfant et le jeune adulte</option><option value = 'ex57'>Maladie endocrine caractérisée par un état d’hyperglycémie chronique</option>
+<option value = 'ex58'>Résulte d’une destruction des cellules insulino-sécrétrices par les cellules de défense de l’organisme.</option><option value = 'ex59'>Sécrétion d’insuline insuffisante ou inactive qui provoque une résistance des cellules au glucose.</option>
+</select></td>
+<td align="center"><select name = 'ex5'> <option value = 'ex50'></option> <option value = 'ex51'>Des tremblements, un surpoids, des troubles de la parole, de l’équilibre et de l’humeur</option>
+<option value = 'ex52'>Hérédité Certain virus</option><option value = 'ex53'>Hérédité, manque d’activité physique, surpoids, obésité</option>
+<option value = 'ex54'>La polydipsie, la fatigue et la polyurie</option><option value = 'ex55'>L’adulte en général, parfois l’enfant</option>
+<option value = 'ex56'>L’enfant et le jeune adulte</option><option value = 'ex57'>Maladie endocrine caractérisée par un état d’hyperglycémie chronique</option>
+<option value = 'ex58'>Résulte d’une destruction des cellules insulino-sécrétrices par les cellules de défense de l’organisme.</option><option value = 'ex59'>Sécrétion d’insuline insuffisante ou inactive qui provoque une résistance des cellules au glucose.</option>
+</select></td>
+</tr>
+<tr>
+<th>Signes cliniques</th>
+<td align="center"><select name = 'ex5'> <option value = 'ex50'></option> <option value = 'ex51'>Des tremblements, un surpoids, des troubles de la parole, de l’équilibre et de l’humeur</option>
+<option value = 'ex52'>Hérédité Certain virus</option><option value = 'ex53'>Hérédité, manque d’activité physique, surpoids, obésité</option>
+<option value = 'ex54'>La polydipsie, la fatigue et la polyurie</option><option value = 'ex55'>L’adulte en général, parfois l’enfant</option>
+<option value = 'ex56'>L’enfant et le jeune adulte</option><option value = 'ex57'>Maladie endocrine caractérisée par un état d’hyperglycémie chronique</option>
+<option value = 'ex58'>Résulte d’une destruction des cellules insulino-sécrétrices par les cellules de défense de l’organisme.</option><option value = 'ex59'>Sécrétion d’insuline insuffisante ou inactive qui provoque une résistance des cellules au glucose.</option>
+</select></td>
+<td align="center"><select name = 'ex5'> <option value = 'ex50'></option> <option value = 'ex51'>Des tremblements, un surpoids, des troubles de la parole, de l’équilibre et de l’humeur</option>
+<option value = 'ex52'>Hérédité Certain virus</option><option value = 'ex53'>Hérédité, manque d’activité physique, surpoids, obésité</option>
+<option value = 'ex54'>La polydipsie, la fatigue et la polyurie</option><option value = 'ex55'>L’adulte en général, parfois l’enfant</option>
+<option value = 'ex56'>L’enfant et le jeune adulte</option><option value = 'ex57'>Maladie endocrine caractérisée par un état d’hyperglycémie chronique</option>
+<option value = 'ex58'>Résulte d’une destruction des cellules insulino-sécrétrices par les cellules de défense de l’organisme.</option><option value = 'ex59'>Sécrétion d’insuline insuffisante ou inactive qui provoque une résistance des cellules au glucose.</option>
+</select></td>
+</tr>
+<tr>
+<th>Mécanismes d’apparition</th>
+<td align="center"><select name = 'ex5'> <option value = 'ex50'></option> <option value = 'ex51'>Des tremblements, un surpoids, des troubles de la parole, de l’équilibre et de l’humeur</option>
+<option value = 'ex52'>Hérédité Certain virus</option><option value = 'ex53'>Hérédité, manque d’activité physique, surpoids, obésité</option>
+<option value = 'ex54'>La polydipsie, la fatigue et la polyurie</option><option value = 'ex55'>L’adulte en général, parfois l’enfant</option>
+<option value = 'ex56'>L’enfant et le jeune adulte</option><option value = 'ex57'>Maladie endocrine caractérisée par un état d’hyperglycémie chronique</option>
+<option value = 'ex58'>Résulte d’une destruction des cellules insulino-sécrétrices par les cellules de défense de l’organisme.</option><option value = 'ex59'>Sécrétion d’insuline insuffisante ou inactive qui provoque une résistance des cellules au glucose.</option>
+</select></td>
+<td align="center"><select name = 'ex5'> <option value = 'ex50'></option> <option value = 'ex51'>Des tremblements, un surpoids, des troubles de la parole, de l’équilibre et de l’humeur</option>
+<option value = 'ex52'>Hérédité Certain virus</option><option value = 'ex53'>Hérédité, manque d’activité physique, surpoids, obésité</option>
+<option value = 'ex54'>La polydipsie, la fatigue et la polyurie</option><option value = 'ex55'>L’adulte en général, parfois l’enfant</option>
+<option value = 'ex56'>L’enfant et le jeune adulte</option><option value = 'ex57'>Maladie endocrine caractérisée par un état d’hyperglycémie chronique</option>
+<option value = 'ex58'>Résulte d’une destruction des cellules insulino-sécrétrices par les cellules de défense de l’organisme.</option><option value = 'ex59'>Sécrétion d’insuline insuffisante ou inactive qui provoque une résistance des cellules au glucose.</option>
+</select></td>
+</tr>
+<tr>
+<th>Personnes concernés</th>
+<td align="center"><select name = 'ex5'> <option value = 'ex50'></option> <option value = 'ex51'>Des tremblements, un surpoids, des troubles de la parole, de l’équilibre et de l’humeur</option>
+<option value = 'ex52'>Hérédité Certain virus</option><option value = 'ex53'>Hérédité, manque d’activité physique, surpoids, obésité</option>
+<option value = 'ex54'>La polydipsie, la fatigue et la polyurie</option><option value = 'ex55'>L’adulte en général, parfois l’enfant</option>
+<option value = 'ex56'>L’enfant et le jeune adulte</option><option value = 'ex57'>Maladie endocrine caractérisée par un état d’hyperglycémie chronique</option>
+<option value = 'ex58'>Résulte d’une destruction des cellules insulino-sécrétrices par les cellules de défense de l’organisme.</option><option value = 'ex59'>Sécrétion d’insuline insuffisante ou inactive qui provoque une résistance des cellules au glucose.</option>
+</select></td>
+<td align="center"><select name = 'ex5'> <option value = 'ex50'></option> <option value = 'ex51'>Des tremblements, un surpoids, des troubles de la parole, de l’équilibre et de l’humeur</option>
+<option value = 'ex52'>Hérédité Certain virus</option><option value = 'ex53'>Hérédité, manque d’activité physique, surpoids, obésité</option>
+<option value = 'ex54'>La polydipsie, la fatigue et la polyurie</option><option value = 'ex55'>L’adulte en général, parfois l’enfant</option>
+<option value = 'ex56'>L’enfant et le jeune adulte</option><option value = 'ex57'>Maladie endocrine caractérisée par un état d’hyperglycémie chronique</option>
+<option value = 'ex58'>Résulte d’une destruction des cellules insulino-sécrétrices par les cellules de défense de l’organisme.</option><option value = 'ex59'>Sécrétion d’insuline insuffisante ou inactive qui provoque une résistance des cellules au glucose.</option>
+</select></td>
+</tr>
+</table></center><br><br>
+</form>
+<center><p class="consigne">3)	Définir une maladie auto-immune, puis indiquer quel type de diabète peut être qualifié de maladie auto-immune.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</p></center>
+Maladie auto-immune : <span id="rouge">maladie caractérisée par une agression de l’organisme par son propre système 
+immunitaire.</span><br>
+<span id="rouge">Le diabète de type 1</span> peut être qualifié de maladie auto-immune car <span id="rouge">il résulte 
+d’une destruction des cellules insulino-sécrétrices par les cellules de défense de l’organisme.</span><br><br>
+<center><p class="consigne">La régulation de la glycémie: compléter le texte suivant.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+<input value="Correction" onclick="correction9()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_glycemie.html#aide_glycemie_9')" type="button">
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form9">
+La glycémie est le taux de <select name = 'ex6'> <option value = 'ex60'></option> <option value = 'ex61'>tissu</option>
+<option value = 'ex62'>hyperglycémie</option><option value = 'ex63'>muscles</option>
+<option value = 'ex64'>hypoglycémie</option><option value = 'ex65'>foie</option>
+<option value = 'ex66'>glucose</option></select> dans le sang. Sa valeur normale de référence est 0,8 à 1,10 g/L de sang. 
+L'alimentation va augmenter la glycémie, cela se nomme l'<select name = 'ex6'> <option value = 'ex60'></option> <option value = 'ex61'>tissu</option>
+<option value = 'ex62'>hyperglycémie</option><option value = 'ex63'>muscles</option>
+<option value = 'ex64'>hypoglycémie</option><option value = 'ex65'>foie</option>
+<option value = 'ex66'>glucose</option></select>. A l'inverse, l'activité physique va provoquer une <select name = 'ex6'> <option value = 'ex60'></option> <option value = 'ex61'>tissu</option>
+<option value = 'ex62'>hyperglycémie</option><option value = 'ex63'>muscles</option>
+<option value = 'ex64'>hypoglycémie</option><option value = 'ex65'>foie</option>
+<option value = 'ex66'>glucose</option></select>, c'est à dire une diminution de la glycémie.<br>
+Le glucose en excès est principalement stocké dans le <select name = 'ex6'> <option value = 'ex60'></option> <option value = 'ex61'>tissu</option>
+<option value = 'ex62'>hyperglycémie</option><option value = 'ex63'>muscles</option>
+<option value = 'ex64'>hypoglycémie</option><option value = 'ex65'>foie</option>
+<option value = 'ex66'>glucose</option></select>, les <select name = 'ex6'> <option value = 'ex60'></option> <option value = 'ex61'>tissu</option>
+<option value = 'ex62'>hyperglycémie</option><option value = 'ex63'>muscles</option>
+<option value = 'ex64'>hypoglycémie</option><option value = 'ex65'>foie</option>
+<option value = 'ex66'>glucose</option></select>, le <select name = 'ex6'> <option value = 'ex60'></option> <option value = 'ex61'>tissu</option>
+<option value = 'ex62'>hyperglycémie</option><option value = 'ex63'>muscles</option>
+<option value = 'ex64'>hypoglycémie</option><option value = 'ex65'>foie</option>
+<option value = 'ex66'>glucose</option></select> adipeux.
+</form><br><br>
+<center><p class="consigne">Cocher la (ou les) caractéristiques(s) du diabète de type 1 et du diabète de type 2.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+<input value="Correction" onclick="correction10()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_glycemie.html#aide_glycemie_10')" type="button">
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form10">
+<u>Le diabète de type 1:</u><br><br>
+<input type= "checkbox" name="qu_a1" value="qu_a1" id="qu_a1">Il est insulino-dépendant.<br>
+<input type= "checkbox" name="qu_a2" value="qu_a2" id="qu_a2">Il est non insulino-dépendant.<br>
+<input type= "checkbox" name="qu_a3" value="qu_a3" id="qu_a3">Il est entraîné par un manque d'activité physique, un surpoids, une obésité.<br>
+<input type= "checkbox" name="qu_a4" value="qu_a4" id="qu_a4">La fatigue en est un signe clinique.<br><br>
+<u>Le diabète de type 2:</u><br><br>
+<input type= "checkbox" name="qu_b1" value="qu_b1" id="qu_b1">Il est insulino-dépendant.<br>
+<input type= "checkbox" name="qu_b2" value="qu_b2" id="qu_b2">Il est non insulino-dépendant.<br>
+<input type= "checkbox" name="qu_b3" value="qu_b3" id="qu_b3">Il est entraîné par un manque d'activité physique, un surpoids, une obésité.<br>
+<input type= "checkbox" name="qu_b4" value="qu_b4" id="qu_b4">La fatigue en est un signe clinique.<br><br>
+</form>
+<br><br>
+</h3>
+<center><sommaire><a href= "Glycemie.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<div id = "Part15">
+<h2><souligne>A retenir</souligne></h2>
+</div>
+<h3>
+<center><img  src="images/Glycemie2.JPG" alt="Glycemie2.JPG" id="Glycemie2"><br><br>
+<img  src="images/Diabete3.JPG" alt="Diabete3.JPG" id="Diabete3"></center><br><br>
+<u>Quelques vidéos complémentaires:</U><br><br>
+<rouge>Conseil: regarde la vidéo.</rouge><br>
+<a href="https://www.youtube.com/watch?v=PkHwH-kBn5I" title="Qu’est-ce que le diabète ? par la Fédération française des diabétiques " target="_blank">Vidéo : Qu’est-ce que le diabète ? par la Fédération française des diabétiques  (6 min 29)</a><br><br>
+<rouge>Conseil: regarde la vidéo.</rouge><br>
+<a href="https://www.youtube.com/watch?v=Pr5pQ72QssI" title="Diabète : comprendre votre traitement par la Fédération française des diabétiques" target="_blank">Vidéo : Diabète : comprendre votre traitement par la Fédération française des diabétiques (10 min 57)</a><br><br>
+<rouge>Conseil: regarde la vidéo.</rouge><br>
+<a href="https://www.youtube.com/watch?v=j0-CBMWAZOg" title="Comprendre le diabète en 3D par Ivan Bien" target="_blank">Vidéo : Comprendre le diabète en 3D par Ivan Bien (2 min 59)</a><br><br>
+
+<rouge>Conseil: regarde la vidéo.</rouge><br>
+<a href="https://www.youtube.com/watch?v=6xI0XN7PksA" title="La régulation de la glycémie par Le cours de bio" target="_blank">Vidéo : La régulation de la glycémie par Le cours de bio (6 min 04)</a><br><br>
+
+<rouge>Conseil: regarde la vidéo.</rouge><br>
+<a href="https://www.youtube.com/watch?v=4qemnYlEzaI" title="Les diabètes sucrés (type 1 et type 2) par le cours de bio " target="_blank">Vidéo : Les diabètes sucrés (type 1 et type 2) par le cours de bio  (14 min 06)</a><br><br>
+
+<rouge>Conseil: regarde la vidéo.</rouge><br>
+<a href="https://www.youtube.com/watch?v=VtmC1Vikfts" title="Qu’est-ce que le diabète de type 1 ? par Diabète Québec " target="_blank">Vidéo : Qu’est-ce que le diabète de type 1 ? par Diabète Québec (2 min 39)</a><br><br>
+
+<rouge>Conseil: regarde la vidéo.</rouge><br>
+<a href="https://www.youtube.com/watch?v=USzEOlxLfJQ" title="Qu’est-ce que le diabète de type 2 ? par Diabète Québec " target="_blank">Vidéo : Qu’est-ce que le diabète de type 2 ? par Diabète Québec  (2 min 19)</a><br><br>
+
+<rouge>Conseil: regarde la vidéo.</rouge><br>
+<a href="https://www.femmeactuelle.fr/sante/sante-pratique/diabete-prediabete-03015" title="Prédiabète : comment repérer les signes pour éviter le diabète ? par Femme Actuelle " target="_blank">Vidéo : Prédiabète : comment repérer les signes pour éviter le diabète ? par Femme Actuelle   (0 min 55)</a><br><br>
+
+<rouge>Conseil: regarde la vidéo.</rouge><br>
+<a href="https://sante.journaldesfemmes.fr/fiches-maladies/2499922-diabete-type-1-2-definition-causes-symptomes-traitement-regime-complications/" title="Diabète : symptômes, causes, diagnostic, traitements par le journal des femmes " target="_blank">Vidéo : Diabète : symptômes, causes, diagnostic, traitements par le journal des femmes   (3 min 15)</a><br><br>
+
+</h3>
+<br><br><br><br><br><br>
+
+</body>
+</html>

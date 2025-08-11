@@ -1,0 +1,731 @@
+﻿<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html lang="fr">
+<?xml version="1.0" encoding="utf-8"?> 
+<head>
+ <meta charset="utf-8" />
+        <link rel="stylesheet" href="Stylematiere.css" />
+  <title>La matière à l'échelle microscopique et macroscopique.</title>
+
+  <script type="text/javascript">
+  
+  
+  function OnDragStart (target, evt)
+    {
+      evt.dataTransfer.effectAllowed = "copy";
+      evt.dataTransfer.setData("IdElement", target.id);
+      return false;
+    } 
+    function OnDropTarget (target, evt) {
+      var id = evt.dataTransfer.getData("IdElement");
+      evt.dataTransfer.dropEffect = "copy";
+      target.replaceChild(document.getElementById(id).cloneNode(true), target.childNodes[0]);
+      evt.preventDefault();
+      return false;  
+    }
+    function OnDropTargetOutils (target, evt){
+    	var image = new Image();
+    	image.src = localStorage.getItem('SrcCarte');
+    	image.id = localStorage.getItem('IdCarte');
+     	target.replaceChild(image, target.childNodes[0]);
+      	evt.preventDefault();
+      	return false;  
+    } 
+  
+function OuvrirFenetre(page) 
+	{
+	window.open(page,"popup","scrollbars=yes,left=50,width=400,height=500,");
+	}
+function fermer() { 
+	opener=self; 
+	self.close(); 
+	} 
+  
+function FuncBtnOver(Btn){
+if (Btn.className != 'FuncButtonDown'){Btn.className = 'FuncButtonUp';}
+}
+function FuncBtnOut(Btn){
+Btn.className = 'FuncButton';
+}
+function FuncBtnDown(Btn){
+Btn.className = 'FuncButtonDown';
+}
+function noVirgule(obj)
+{
+obj.value=obj.value.replace(/,/g,'.');
+obj.value=obj.value.replace(/ /g,'');
+}
+
+function correction1(){
+		if (document.form1.elements[0].value == 25.2) {document.form1.elements[0].style.color ="black"}
+		else {document.form1.elements[0].style.color ="red"};
+		if (document.form1.elements[1].value == 18) {document.form1.elements[1].style.color ="black"}
+		else {document.form1.elements[1].style.color ="red"};
+		if (document.form1.elements[2].value == 1.4) {document.form1.elements[2].style.color ="black"}
+		else {document.form1.elements[2].style.color ="red"};
+		if (document.form1.elements[3].value == "ex12") {document.form1.elements[3].style.color ="black"}
+		else {document.form1.elements[3].style.color ="red"};
+		if ((document.form1.elements[0].value == 25.2) && (document.form1.elements[1].value == 18)
+		&& (document.form1.elements[2].value == 1.4) && (document.form1.elements[3].value == "ex12")){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}	
+function correction2(){
+		if (document.form2.elements[0].value == "ex22") {document.form2.elements[0].style.color ="black"}
+		else {document.form2.elements[0].style.color ="red"};
+		if (document.form2.elements[1].value == 9650) {document.form2.elements[1].style.color ="black"}
+		else {document.form2.elements[1].style.color ="red"};
+		if ((document.form2.elements[0].value == "ex22") && (document.form2.elements[1].value == 9650)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}	
+function correction3(){
+		if (document.form3.elements[0].value == 0.8) {document.form3.elements[0].style.color ="black"}
+		else {document.form3.elements[0].style.color ="red"};
+		if (document.form3.elements[1].value == "ex31") {document.form3.elements[1].style.color ="black"}
+		else {document.form3.elements[1].style.color ="red"};
+		if (document.form3.elements[2].value == 2.33) {document.form3.elements[2].style.color ="black"}
+		else {document.form3.elements[2].style.color ="red"};
+		if (document.form3.elements[3].value == -5) {document.form3.elements[3].style.color ="black"}
+		else {document.form3.elements[3].style.color ="red"};
+		if (document.form3.elements[4].value == 0.8) {document.form3.elements[4].style.color ="black"}
+		else {document.form3.elements[4].style.color ="red"};
+		if (document.form3.elements[5].value == 20) {document.form3.elements[5].style.color ="black"}
+		else {document.form3.elements[5].style.color ="red"};
+		if (document.form3.elements[6].value == 3.728) {document.form3.elements[6].style.color ="black"}
+		else {document.form3.elements[6].style.color ="red"};
+		if (document.form3.elements[7].value == -4) {document.form3.elements[7].style.color ="black"}
+		else {document.form3.elements[7].style.color ="red"};
+		if (document.form3.elements[8].value == 0.3728) {document.form3.elements[8].style.color ="black"}
+		else {document.form3.elements[8].style.color ="red"};
+		if (document.form3.elements[9].value == 0.3728) {document.form3.elements[9].style.color ="black"}
+		else {document.form3.elements[9].style.color ="red"};
+		if ((document.form3.elements[0].value == 0.8) && (document.form3.elements[1].value == "ex31")
+		&& (document.form3.elements[2].value == 2.33) && (document.form3.elements[3].value == -5) 
+		&& (document.form3.elements[4].value == 0.8) && (document.form3.elements[5].value == 20)
+		&& (document.form3.elements[6].value == 3.728) && (document.form3.elements[7].value == -4) 
+		&& (document.form3.elements[8].value == 0.3728) && (document.form3.elements[9].value == 0.3728)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}	
+function correction4(){
+		if (document.form4.elements[0].value == 0.3) {document.form4.elements[0].style.color ="black"}
+		else {document.form4.elements[0].style.color ="red"};
+		if (document.form4.elements[1].value == 1) {document.form4.elements[1].style.color ="black"}
+		else {document.form4.elements[1].style.color ="red"};
+		if (document.form4.elements[2].value == -4) {document.form4.elements[2].style.color ="black"}
+		else {document.form4.elements[2].style.color ="red"};
+		if (document.form4.elements[3].value == "ex33") {document.form4.elements[3].style.color ="black"}
+		else {document.form4.elements[3].style.color ="red"};
+		if (document.form4.elements[4].value == 1) {document.form4.elements[4].style.color ="black"}
+		else {document.form4.elements[4].style.color ="red"};
+		if (document.form4.elements[5].value == -4) {document.form4.elements[5].style.color ="black"}
+		else {document.form4.elements[5].style.color ="red"};
+		if (document.form4.elements[6].value == 1.23) {document.form4.elements[6].style.color ="black"}
+		else {document.form4.elements[6].style.color ="red"};
+		if (document.form4.elements[7].value == -5) {document.form4.elements[7].style.color ="black"}
+		else {document.form4.elements[7].style.color ="red"};
+		if (document.form4.elements[8].value == 0.3) {document.form4.elements[8].style.color ="black"}
+		else {document.form4.elements[8].style.color ="red"};
+		if (document.form4.elements[9].value == 27) {document.form4.elements[9].style.color ="black"}
+		else {document.form4.elements[9].style.color ="red"};
+		if (document.form4.elements[10].value == 27) {document.form4.elements[10].style.color ="black"}
+		else {document.form4.elements[10].style.color ="red"};
+		if ((document.form4.elements[0].value == 0.3) && (document.form4.elements[1].value == 1)
+		&& (document.form4.elements[2].value == -4) && (document.form4.elements[3].value == "ex33") 
+		&& (document.form4.elements[4].value == 1) && (document.form4.elements[5].value == -4)
+		&& (document.form4.elements[6].value == 1.23) && (document.form4.elements[7].value == -5) 
+		&& (document.form4.elements[8].value == 0.3) && (document.form4.elements[9].value == 27) 
+		&& (document.form4.elements[10].value == 27)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction5(){
+		if (document.form5.elements[0].value == 0.4) {document.form5.elements[0].style.color ="black"}
+		else {document.form5.elements[0].style.color ="red"};
+		if (document.form5.elements[1].value == 1.79) {document.form5.elements[1].style.color ="black"}
+		else {document.form5.elements[1].style.color ="red"};
+		if (document.form5.elements[2].value == -5) {document.form5.elements[2].style.color ="black"}
+		else {document.form5.elements[2].style.color ="red"};
+		if (document.form5.elements[3].value == "ex34") {document.form5.elements[3].style.color ="black"}
+		else {document.form5.elements[3].style.color ="red"};
+		if (document.form5.elements[4].value == 1.79) {document.form5.elements[4].style.color ="black"}
+		else {document.form5.elements[4].style.color ="red"};
+		if (document.form5.elements[5].value == -5) {document.form5.elements[5].style.color ="black"}
+		else {document.form5.elements[5].style.color ="red"};
+		if (document.form5.elements[6].value == 0.4) {document.form5.elements[6].style.color ="black"}
+		else {document.form5.elements[6].style.color ="red"};
+		if (document.form5.elements[7].value == 15) {document.form5.elements[7].style.color ="black"}
+		else {document.form5.elements[7].style.color ="red"};
+		if (document.form5.elements[8].value == 2.98) {document.form5.elements[8].style.color ="black"}
+		else {document.form5.elements[8].style.color ="red"};
+		if (document.form5.elements[9].value == -6) {document.form5.elements[9].style.color ="black"}
+		else {document.form5.elements[9].style.color ="red"};
+		if (document.form5.elements[10].value == "ex59") {document.form5.elements[10].style.color ="black"}
+		else {document.form5.elements[10].style.color ="red"};
+		if ((document.form5.elements[0].value == 0.4) && (document.form5.elements[1].value == 1.79)
+		&& (document.form5.elements[2].value == -5) && (document.form5.elements[3].value == "ex34") 
+		&& (document.form5.elements[4].value == 1.79) && (document.form5.elements[5].value == -5)
+		&& (document.form5.elements[6].value == 0.4) && (document.form5.elements[7].value == 15) 
+		&& (document.form5.elements[8].value == 2.98) && (document.form5.elements[9].value == -6) 
+		&& (document.form5.elements[10].value == "ex59")){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}	
+function correction6(){
+		if (document.form6.elements[0].value == "ex31") {document.form6.elements[0].style.color ="black"}
+		else {document.form6.elements[0].style.color ="red"};
+		if (document.form6.elements[1].value == 1.23) {document.form6.elements[1].style.color ="black"}
+		else {document.form6.elements[1].style.color ="red"};
+		if (document.form6.elements[2].value == -5) {document.form6.elements[2].style.color ="black"}
+		else {document.form6.elements[2].style.color ="red"};
+		if (document.form6.elements[3].value == 307) {document.form6.elements[3].style.color ="black"}
+		else {document.form6.elements[3].style.color ="red"};
+		if (document.form6.elements[4].value == 40) {document.form6.elements[4].style.color ="black"}
+		else {document.form6.elements[4].style.color ="red"};
+		if (document.form6.elements[5].value == 0.15) {document.form6.elements[5].style.color ="black"}
+		else {document.form6.elements[5].style.color ="red"};
+		if (document.form6.elements[6].value == 307.15) {document.form6.elements[6].style.color ="black"}
+		else {document.form6.elements[6].style.color ="red"};
+		if ((document.form6.elements[0].value == "ex31") && (document.form6.elements[1].value == 1.23)
+		&& (document.form6.elements[2].value == -5) && (document.form6.elements[3].value == 307)
+		&& (document.form6.elements[4].value == 40) && (document.form6.elements[5].value == 0.15)
+		&& (document.form6.elements[6].value == 307.15)){
+			alert("Bien, vous venez de terminer la leçon.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}	
+
+
+		
+  </script>
+  
+</head>
+<body>
+<header>La matière à l'échelle microscopique et macroscopique.
+<h1>Auteur: Daniel GENELLE &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(Optimisé pour Mozilla Firefox.)&nbsp;&nbsp;
+	<div id="fermer"><input value="Fermer cette feuille de cours en action." onclick="window.close()"  type="button"></div>
+	</h1 >
+</header>
+
+<center><p class="consigne">Pour pouvoir lire les mots de vocabulaire cachés (fond jaune), il suffit de passer la souris sur le mot.<br>
+</center></p>
+<center><div id = "Part0">
+<h2><souligne>Sommaire</souligne></h2>
+</div></center>
+<h3>
+<sommaire><a href= "Matiere_action.html#Part1">I) La matière à l'échelle microscopique.</a></sommaire><br>
+<sommaire><a href= "Matiere_action.html#Part2">II)	La matière à l’échelle macroscopique.</a></sommaire><br>
+<sommaire1><a href= "Matiere_action.html#Part2">1)	Les différences de masse de la matière.</a></sommaire1><br>
+<sommaire2><a href= "Matiere_action.html#Part2">a)	La masse volumique :</a></sommaire2><br>
+<sommaire2><a href= "Matiere_action.html#Part3">b)	La densité :</a></sommaire2><br>
+<sommaire1><a href= "Matiere_action.html#Part4">2)	Pourquoi la taille de certains objets varie-t-elle ?</a></sommaire1><br>
+<sommaire2><a href= "Matiere_action.html#Part5">a)	Dilatation linéaire :</a></sommaire2><br>
+<sommaire2><a href= "Matiere_action.html#Part6">b)	Dilatation volumique :</a></sommaire2><br>
+<sommaire2><a href= "Matiere_action.html#Part7">c)	Exercices :</a></sommaire2><br>
+</h3>
+<div id = "Part1">
+<h2> <souligne>I) La matière à l'échelle microscopique.</souligne></h2>
+</div>
+<h3>
+La matière existe sous 3 états physiques, solide, liquide et gaz. Elle est composée comme nous le savons d’atomes, 
+de molécules et d’ions.<br><br>
+<center><img  src="images/Etat_matiere.JPG" alt="Etat_matiere.JPG" id="Etat_matiere"></center><br><br>
+<rouge>Conseil: regarde la vidéo ci-dessous par Profponsonnet.</rouge><br>
+<a href="https://www.youtube.com/watch?v=4nQPdW4BGXs" title="Interprétation d’un changement d’état d’un corps pur " target="_blank">Vidéo : Interprétation d’un changement d’état d’un corps pur : ( 4 min 44 )</a><br><br>
+<u>Rappels de 2nd:</u> Les propriétés chimiques des atomes sont déterminées par leur configuration électronique, 
+laquelle découle du nombre de protons de leur noyau. Ce nombre, appelé <span class="rouge">numéro atomique</span>, définit un élément chimique.<br> 
+Plusieurs atomes peuvent établir des liaisons  chimiques entre eux grâce à leurs électrons. Ils peuvent, de façon 
+générale, mettre chacun en commun un électron d'une de leurs couches externes afin de former un doublet d'électrons 
+leur permettant de se lier entre eux. Cette liaison ainsi formée est une liaison dite covalente (il peut y avoir 
+d’autres types de liaisons possibles). Les atomes liés entre eux forment alors <span class="rouge">des molécules</span>. <br>
+Une autre façon pour les atomes de s’associer est de perdre ou de gagner un ou plusieurs électrons. Ils deviennent 
+alors <span class="rouge">des ions</span> qui lorsqu’ils ne sont pas en solution forment des solides par des liaisons électrostatiques.<br>
+Il existe plus d’une centaine d’éléments chimiques qui sont rangés dans un tableau : <span class="rouge">la classification périodique des 
+éléments</span>. Cette classification a pour particularité que tous les éléments d’une même colonne <span class="rouge">ont des propriétés 
+chimiques semblables</span>. Ces propriétés  sont issues du fait que chaque élément d’une même colonne a <span class="rouge">le même nombre 
+d’électrons</span> sur leur dernière couche (on parle de même configuration électronique de valence).<br><br> 
+<rouge>Conseil: regarde la vidéo ci-dessous par Profponsonnet.</rouge><br>
+<a href="https://www.youtube.com/watch?v=fgzuJFGg4Ec" title="La classification périodique des éléments  " target="_blank">Vidéo : La classification périodique des éléments : ( 5 min 07 )</a><br><br>
+Les deux premières colonnes représentent les métaux alcalins pour la première (sauf l’hydrogène qui est une 
+particularité)  et les métaux alcalino-terreux pour la deuxième. <br><br>
+<center><img  src="images/Alcalins.JPG" alt="Alcalins.JPG" id="Alcalins"></center><br><br>
+<rouge>Conseil: regarde la vidéo ci-dessous par FuseSchool et Unisciel.</rouge><br>
+<a href="https://www.youtube.com/watch?v=fPloWuycAqo" title="Réactions entre les métaux et l’eau " target="_blank">Vidéo : Réactions entre les métaux et l’eau : ( 4 min 36 )</a><br><br>
+<rouge>Conseil: regarde la vidéo ci-dessous par Chimie Pagodes.</rouge><br>
+<a href="https://www.youtube.com/watch?v=lWcG9KZYWOc" title="Les alcalins et l’eau  " target="_blank">Vidéo : Les alcalins et l’eau : ( 1 min 53 )</a><br><br>
+L’avant dernière colonne représente les halogènes et la dernière les gaz rares ou gaz nobles dont la particularité 
+est qu’ils sont inertes chimiquement car leur dernière couche électronique est saturée.<br><br>
+<center><img  src="images/Halogenes.JPG" alt="Halogenes.JPG" id="Halogenes"></center><br><br>
+</h3>
+<center><sommaire><a href= "Matiere_action.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<div id = "Part2">
+<h2> <souligne>II)	La matière à l’échelle macroscopique :</souligne></h2>
+<h2> <souligne2>1)	Les différences de masse de la matière.</souligne2></h2>
+<h2> <souligne3>a)	La masse volumique :</souligne3></h2>
+</div>
+<h3>
+Qui ne s’est pas fait avoir par cette question : « Qui est le plus lourd entre 1 kg de plumes et 1 kg de plomb ? »<br><br>
+Prenons deux objets de même taille et de même apparence, l’un est en plastique et l’autre en métal. Mesurons à l’aide 
+d’une balance leur masse.<br><br>
+<center><img  src="images/Balance.JPG" alt="Balance.JPG" id="Balance"></center><br><br>
+On constate que les masses sont différentes, alors comment pourrait-on les distinguer si leur taille ou leur 
+apparence était différente ?<br><br>
+On mesure ce que l’on appelle <span class="rouge">la masse volumique</span>, c'est-à-dire <span class="rouge">la masse d’un objet divisé par son volume</span>. Cette 
+valeur appelée &#961; (rhô en grec) qui est une des propriétés physique d’une espèce chimique permettra d’identifier 
+les différents matériaux.<br><br>
+<center>&#961; = <table class = "fraction" id = "rouge">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">&nbsp;m<br>&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; ">V</td>
+        </tr>
+</table></center><br><br>
+La masse volumique peut avoir différentes unités qui sont les unités de masse divisées par les unités de volume. 
+Les plus utilisées sont le g/mL, le g/cm<sup>3</sup>, le g/L, le kg/m<sup>3</sup>.<br>
+Concernant les liquides, on préférera g/mL et pour  les solides g/cm<sup>3</sup>. En effet, il est plus facile de 
+mesurer un volume de liquide en L ou en mL, alors que l’on calculera le volume d’un solide en m<sup>3</sup>, cm<sup>3</sup> etc…<br>
+Les différents tableaux suivant indiquent des masses volumiques de liquides, solides et gaz.<br><br>
+<center><table border="1" cellpadding="2" cellspacing="2" >
+<caption>La masse volumique des liquides: </caption>
+	<tbody>
+	<tr>
+	<th>&nbsp;&nbsp;&nbsp;Liquide à 20°C&nbsp;&nbsp;&nbsp;</th>
+	<th>Masse volumique (g/ml)</th>
+	</tr>
+	<tr>
+	<td align="center">Mercure</td>
+	<td align="center">13,60</td>
+	</tr>
+	<tr>
+	<td align="center">Sirop de maïs</td>
+	<td align="center">1,38</td>
+	</tr>
+	<tr>
+	<td align="center">Glycérine</td>
+	<td align="center">1,26</td>
+	</tr>
+	<tr>
+	<td align="center">Eau de mer</td>
+	<td align="center">1,03</td>
+	</tr>
+	<tr>
+	<td align="center">Eau douce</td>
+	<td align="center">1,00</td>
+	</tr>
+	<tr>
+	<td align="center">Huile d'olive</td>
+	<td align="center">0,92</td>
+	</tr>
+	<tr>
+	<td align="center">Térébenthine</td>
+	<td align="center">0,87</td>
+	</tr>
+	<tr>
+	<td align="center">Essence</td>
+	<td align="center">0,69</td>
+	</tr>
+	</tbody>
+</table></center><br><br>
+<center><p class="consigne"><U>Exercice: </U>On pèse un liquide inconnu grâce à la technique de différence de pesée. 
+On obtient une masse de 25,2 g. Le volume qui correspond à la masse mesurée nous est fourni par une mesure directe à 
+l’aide d’un cylindre gradué. La lecture effectuée en tenant compte du ménisque est 18 mL. <br>Quelle est la masse 
+volumique de ce liquide ? Quel serait ce liquide ?&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction1()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_matiere.html#aide_matiere_1')" type="button"><br><rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form1">
+<center>&#961; = <table class = "fraction" >
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">&nbsp;m<br>&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; ">V</td>
+        </tr>
+</table> = <table class = "fraction" >
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);";><br>&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; "><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);";></td>
+        </tr>
+</table> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);";> g/mL.<br><br>
+Le liquide serait <select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex11'>le mercure</option>
+<option value = 'ex12'>le sirop de maïs</option><option value = 'ex13'>la glycérine</option><option value = 'ex14'>l'eau de mer</option>
+<option value = 'ex15'>l'eau douce</option><option value = 'ex16'>l'huile d'olive</option><option value = 'ex17'>la térébentine</option>
+<option value = 'ex18'>l'essence</option></select>.</center>
+</form><br><br>
+<center><table border="1" cellpadding="2" cellspacing="2" >
+<caption>La masse volumique des solides: </caption>
+	<tbody>
+	<tr>
+	<th>&nbsp;&nbsp;&nbsp;Solide à 20°C&nbsp;&nbsp;&nbsp;</th>
+	<th>Masse volumique (g/cm<sup>3</sup>)</th>
+	</tr>
+	<tr>
+	<td align="center">Or</td>
+	<td align="center">19,3</td>
+	</tr>
+	<tr>
+	<td align="center">Uranium</td>
+	<td align="center">18,7</td>
+	</tr>
+	<tr>
+	<td align="center">Plomb</td>
+	<td align="center">11,3</td>
+	</tr>
+	<tr>
+	<td align="center">Argent</td>
+	<td align="center">10,5</td>
+	</tr>
+	<tr>
+	<td align="center">Cuivre</td>
+	<td align="center">8,90</td>
+	</tr>
+	<tr>
+	<td align="center">Fer</td>
+	<td align="center">7,9</td>
+	</tr>
+	<tr>
+	<td align="center">Acier</td>
+	<td align="center">7,85</td>
+	</tr>
+	<tr>
+	<td align="center">Zinc</td>
+	<td align="center">7,1</td>
+	</tr>
+	<tr>
+	<td align="center">Aluminium</td>
+	<td align="center">2,7</td>
+	</tr>
+	<tr>
+	<td align="center">Magnésium</td>
+	<td align="center">1,7</td>
+	</tr>
+	<tr>
+	<td align="center">Plastique</td>
+	<td align="center">1,17</td>
+	</tr>
+	<tr>
+	<td align="center">Glace</td>
+	<td align="center">0,92</td>
+	</tr>
+	<tr>
+	<td align="center">Paraffine</td>
+	<td align="center">0,9</td>
+	</tr>
+	<tr>
+	<td align="center">Liège</td>
+	<td align="center">0,24</td>
+	</tr>
+	</tbody>
+</table></center><br><br>
+<center><p class="consigne"><U>Exercice: </U>Quelle est la masse d’un lingot d'or qui a un volume de 500 cm<sup>3</sup> ?&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction2()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_matiere.html#aide_matiere_2')" type="button"><br><rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form2">
+<center>&#961; = <table class = "fraction" >
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">&nbsp;m<br>&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; ">V</td>
+        </tr>
+</table>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;m = <select name = 'ex2'> <option value = 'ex20'></option> <option value = 'ex21'>&#961; / V</option>
+<option value = 'ex22'>&#961; . V</option><option value = 'ex23'>V / &#961;</option></select> = 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);";> g.<br><br>
+</center></form>
+<center><table border="1" cellpadding="2" cellspacing="2" >
+<caption>La masse volumique des gaz: </caption>
+	<tbody>
+	<tr>
+	<th>&nbsp;&nbsp;&nbsp;Gaz (à 0°C et 1 013 hPa)&nbsp;&nbsp;&nbsp;</th>
+	<th>Masse volumique (g/cm<sup>3</sup>)</th>
+	</tr>
+	<tr>
+	<td align="center">Dioxyde de carbone CO<sub>2</sub></td>
+	<td align="center">1,8.10<sup>-3</sup></td>
+	</tr>
+	<tr>
+	<td align="center">Oxygène O<sub>2</sub></td>
+	<td align="center">1,3.10<sup>-3</sup></td>
+	</tr>
+	<tr>
+	<td align="center">Air (mélange de gaz)</td>
+	<td align="center">1,29.10<sup>-3</sup></td>
+	</tr>
+	<tr>
+	<td align="center">Azote N<sub>2</sub></td>
+	<td align="center">1,25.10<sup>-3</sup></td>
+	</tr>
+	<tr>
+	<td align="center">Hélium He</td>
+	<td align="center">1,8.10<sup>-4</sup></td>
+	</tr>
+	<tr>
+	<td align="center">Hydrogène H<sub>2</sub></td>
+	<td align="center">8,4.10<sup>-5</sup></td>
+	</tr>
+	</tbody>
+</table></center><br><br>
+<rouge>Conseil: regarde la vidéo ci-dessous par m@th et tiques.</rouge><br>
+<a href="https://www.youtube.com/watch?v=LIbVWVN5J9w" title="Comprendre la masse volumique  " target="_blank">Vidéo : Comprendre la masse volumique  : ( 10 min 00 )</a><br><br>
+</h3>
+<center><sommaire><a href= "Matiere_action.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<div id = "Part3">
+<h2> <souligne3>b)	La densité :</souligne3></h2>
+</div>
+<h3>
+La densité pour les liquides et les solides correspond généralement au <span class="rouge">rapport de la masse d’un objet de volume V sur 
+le même volume V d’eau</span>, c’est donc le <span class="rouge">rapport de la masse volumique de l’objet divisé par la masse volumique de l’eau</span>. 
+On prend en général l’eau, mais on peut calculer une densité par rapport à n’importe lequel des matériaux, c’est 
+pourquoi on dit que la densité est une valeur relative. Etant donné que les masses volumiques de l’eau et de l’objet 
+ont les mêmes unités, la densité <span class="rouge">n’aura pas d’unité</span>.<br>
+Si on choisit une unité pour laquelle la masse volumique de l’eau est 1 (kg/L, g/mL, kg/dm<sup>3</sup>, 
+g/cm<sup>3</sup>) alors la densité possède la même valeur que la masse volumique ce qui peut-être une source 
+d’erreurs.<br><br>
+<center>d = <table class = "fraction" id = "rouge">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">&nbsp;&#961;<sub>objet</sub><br>&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; ">&#961;<sub>eau</sub></td>
+        </tr>
+</table></center><br><br>
+La densité de l’eau est 1, si un solide ou un liquide non miscible dans l’eau a une densité supérieure à 1, il coule 
+dans l’eau et flottera sinon.<br><br>
+La densité pour les gaz se calcule de la même manière, la référence n’étant pas l’eau mais l’air. La densité de l’air 
+est 1. Si un gaz a une densité d supérieure à 1, il «&nbsp;tombe&nbsp;» dans l’air, sinon il «&nbsp;remonte&nbsp;» dans l’air.<br><br>
+<rouge>Conseil: regarde la vidéo ci-dessous par Profponsonnet.</rouge><br>
+<a href="https://www.youtube.com/watch?v=OffhaySRm8A" title="Masse volumique et densité " target="_blank">Vidéo : Masse volumique et densité : ( 4 min 37 )</a><br><br>
+<rouge>Conseil: regarde la vidéo ci-dessous de c'est pas sorcier.</rouge><br>
+<a href="https://www.youtube.com/watch?v=8PNTSMY9ZYU" title="Qu’est-ce que la densité de l’eau ? " target="_blank">Vidéo : Qu’est-ce que la densité de l’eau ? : ( 1 min 40 )</a><br><br>
+</h3>
+<center><sommaire><a href= "Matiere_action.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<div id = "Part4">
+<h2> <souligne2>2)	Pourquoi la taille de certains objets varie-t-elle ?</souligne2></h2>
+</div>
+<h3>
+<center><table border="0" cellpadding="2" cellspacing="2" >
+<tr>
+<td><img  src="images/bouvigny3.jpg" alt="bouvigny3.jpg" id="bouvigny3"></td>
+<td>L'émetteur de Bouvigny-Boyeffles est un équipement de radiodiffusion constitué de matériel électronique et d'un 
+mât d'une hauteur de 307 mètres se trouvant sur le territoire de la commune de Bouvigny-Boyeffles dans le département 
+français du Pas-de-Calais, non loin de la limite avec Servins. <br>
+C'est l'un des émetteurs les plus puissants de France en TV analogique, TNT et Radios FM de Radio France. <br>
+L’émetteur héberge aussi les antennes mobiles de SFR en 2G et 3G, Bouygues Télécom en 2G, 3G et 4G, et Free Mobile en 
+3G et 4G.<br>
+Le pylône actuel date de 1990. L'ancien pylône construit en novembre 1959 fut détruit après la fin de la construction 
+du nouveau pylône en 1990 et la construction du nouveau pylône a commencé en 1989. <br><br>
+<rouge>Conseil: regarde la vidéo ci-dessous par FR3.</rouge><br>
+<a href="https://www.youtube.com/watch?v=uXViUbuOWh0" title="Au sommet de l’émetteur de Bouvigny " target="_blank">Vidéo : Au sommet de l’émetteur de Bouvigny  : ( 2 min 49 )</a><br><br>
+Sa taille peut varier d’une quinzaine de cm en plus l’été et en moins l’hiver. Quels sont les éléments qui permettent 
+cette variation ? De même, il est intéressant de se poser la question : « Pourquoi le niveau des mers augmente-t-il ? »<br><br>
+<rouge>Conseil: regarde la vidéo ci-dessous par Futura-sciences .</rouge><br>
+<a href="https://www.futura-sciences.com/planete/videos/interview-4-5-niveau-mers-monte-t-il-478/" title="Pourquoi le niveau des mers monte-t-il ? " target="_blank">Vidéo : Pourquoi le niveau des mers monte-t-il ? : ( 4 min 57 )</a><br><br>
+Il y a deux causes à l'élévation du niveau des mers. Le réchauffement, dû à la quantité de gaz à effet de serre 
+présente dans l'atmosphère, conduit à la fonte des glaciers et des calottes polaires. C'est l'effet le plus évident. 
+Si l'ensemble du Groenland et de l'Antarctique devait fondre, la montée du niveau des océans serait de plusieurs 
+dizaines de mètres. Ils ont bien commencé à fondre mais le phénomène est très lent. L'autre cause, et c'est la 
+principale, est que la mer se réchauffe. Or, lorsque l'on chauffe de l'eau, <span class="rouge">elle augmente de volume</span>. C'est l'effet 
+<span class="rouge">stérique</span>. Il peut paraître dérisoire, mais sur une masse très importante, comme celle des océans, le résultat est 
+tangible.
+</td>
+</tr>
+</table></center><br><br>
+<center><img  src="images/Mer.JPG" alt="Mer.JPG" id="Mer"></center><br><br>
+Ces deux phénomènes sont liés, il s’agit <span class="rouge">de la dilatation thermique des solides et des liquides</span>.<br><br>
+La dilation est liée au phénomène <span class="rouge">d’agitation thermique</span>, au niveau microscopique, quand la température augmente, 
+les atomes et les molécules qui composent les liquides et les solides s’agitent, s’écartent plus et occupent plus 
+d’espace.<br><br>
+<center><img  src="images/Chaleur.JPG" alt="Chaleur.JPG" id="Chaleur"></center><br><br>
+<center><img  src="images/dilatation-eps.jpg" alt="dilatation-eps.jpg" id="dilatation-eps"></center><br><br>
+<rouge>Conseil: regarde la vidéo ci-dessous par swisslearn.</rouge><br>
+<a href="https://www.youtube.com/watch?v=qn2Yf6E_EVU" title="La dilatation thermique  " target="_blank">Vidéo : La dilatation thermique  : ( 14 min 10 )</a><br><br>
+La dilatation est donc l’augmentation du volume d’un corps quand sa température augmente. Si le corps est long, sa 
+dilatation sera surtout visible dans le sens de la longueur, on a une dilatation linéaire.<br><br>
+</h3>
+<center><sommaire><a href= "Matiere_action.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<div id = "Part5">
+<h2> <souligne3>a)	Dilatation linéaire :</souligne3></h2>
+</div>
+<h3>
+<center><img  src="images/chal1.png" alt="chal1.png" id="chal1"></center><br><br>
+Dans le cas d’une tige de longueur l<sub>0</sub> à la température initiale t<sub>i</sub>, l’allongement &#8710;l à la température finale t<sub>f</sub> se calcule :<br><br>
+<center><grand>l – l<sub>0</sub> = &#955;.l<sub>0</sub>.(t<sub>f</sub> – t<sub>i</sub>)	&nbsp;&nbsp;&nbsp;ou&nbsp;&nbsp;&nbsp;  &#8710;l = &#955;.l<sub>0</sub>.&#8710;t </grand> <br> 
+t<sub>f</sub> et t<sub>i</sub> en °C<br>
+&#8710;l et l<sub>0</sub> en m<br>
+&#955; est le coefficient de dilatation linéaire qui s’exprime en °C<sup>-1</sup> et dépend du matériau.</center><br><br>
+<center><table border="1" cellpadding="2" cellspacing="2" >
+	<tbody>
+	<tr>
+	<th>&nbsp;&nbsp;&nbsp;Substance&nbsp;&nbsp;&nbsp;</th>
+	<th>Coefficient de dilatation linéaire &#955; en °C<sup>-1</sup></th>
+	</tr>
+	<tr>
+	<td align="center">Fer</td>
+	<td align="center">1,23.10<sup>-5</sup></td>
+	</tr>
+	<tr>
+	<td align="center">Aluminium</td>
+	<td align="center">2,33.10<sup>-5</sup></td>
+	</tr>
+	<tr>
+	<td align="center">Platine</td>
+	<td align="center">0,90.10<sup>-5</sup></td>
+	</tr>
+	<tr>
+	<td align="center">Cuivre</td>
+	<td align="center">1,67.10<sup>-5</sup></td>
+	</tr>
+	<tr>
+	<td align="center">Zinc</td>
+	<td align="center">2,90.10<sup>-5</sup></td>
+	</tr>
+	<tr>
+	<td align="center">Laiton (65% cuivre, 35% zinc)</td>
+	<td align="center">1,85.10<sup>-5</sup></td>
+	</tr>
+	<tr>
+	<td align="center">Acier Invar (36% nickel)</td>
+	<td align="center">1,2.10<sup>-6</sup></td>
+	</tr>
+	<tr>
+	<td align="center">Verre ordinaire</td>
+	<td align="center">7,0.10<sup>-6</sup></td>
+	</tr>
+	<tr>
+	<td align="center">Pyrex (verre dur)</td>
+	<td align="center">3,0.10<sup>-6</sup></td>
+	</tr>
+	<tr>
+	<td align="center">Quartz</td>
+	<td align="center">5,5.10<sup>-7</sup></td>
+	</tr>
+	</tbody>
+</table></center><br><br>
+<rouge>Conseil: regarde la vidéo ci-dessous par Unisciel.</rouge><br>
+<a href="https://www.youtube.com/watch?v=KMY-CTU0xj4" title="Le fil qui s’allonge   " target="_blank">Vidéo : Le fil qui s’allonge   : ( 1 min 29 )</a><br><br>
+</h3>
+<center><sommaire><a href= "Matiere_action.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<div id = "Part6">
+<h2> <souligne3>b)	Dilatation volumique :</souligne3></h2>
+</div>
+<h3>
+La dilation volumique touche aussi bien les solides que les liquides et les gaz (mais concernant les gaz, le facteur 
+pression intervient en plus).<br><br>
+<center><img  src="images/eau.png" alt="eau.png" id="eau"></center><br><br>
+<center><grand>V – V<sub>0</sub> = &#945;.V<sub>0</sub>.(t<sub>f</sub> – t<sub>i</sub>)	&nbsp;&nbsp;&nbsp;ou&nbsp;&nbsp;&nbsp;  &#8710;V = &#945;.V<sub>0</sub>.&#8710;t </grand><br>  
+t<sub>f</sub> et t<sub>i</sub> en °C<br>
+&#8710;V et V<sub>0</sub> en m<sup>3</sup> <br></center>
+&#945; est le coefficient de dilatation volumique  qui s’exprime en °C<sup>-1</sup> et dépend du matériau. On peut 
+admettre que &#945; = 3&#955; (le coefficient de dilatation volumique est égal à 3 fois le coefficient de dilatation linéaire).<br><BR>
+Si la dilatation thermique est de petite amplitude, elle développe toutefois une très grande force, qu’il est donc 
+nécessaire de prendre en compte dans les constructions, par exemple :<br><br>
+<ul>
+<li>les rails de chemin de fer ne sont pas soudés les uns contre les autres ou alors ils sont taillés à leurs 
+extrémités en biais.<br><br>
+<center><img  src="images/rail.jpg" alt="rail.jpg" id="rail"></center><br>
+</li>
+<li>
+les deux extrémités d'un pont ne sont pas scellées dans la maçonnerie mais reposent sur des galets de roulement.<br><br>
+<center><img  src="images/pont.png" alt="pont.png" id="pont.png"></center><br>
+</li>
+<li>
+entre les bâtiments existent des joints de dilatation.<br><br>
+<center><img  src="images/batiments.jpg" alt="batiments.jpg" id="batiments"></center><br>
+</li>
+</ul>
+</h3>
+<center><sommaire><a href= "Matiere_action.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<div id = "Part7">
+<h2> <souligne3>c)	Exercices :</souligne3></h2>
+</div>
+<h3>
+<center><p class="consigne"><U>Exercice 1: </U>Quelle est la variation de longueur d’une tige d’aluminium de 80 centimètres de long si l’on augmente sa température de 20°C ? 
+<rouge>(Donner le résultat en mm sans arrondir, écrire les valeurs dans l'ordre de la formule, respecter les puissances de 10.)<br></rouge>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction3()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_matiere.html#aide_matiere_3')" type="button"><br><rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form3">
+<center>80 cm = <td style="border: 0px ; "><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);";> m.<br><br>
+<select name = 'ex3'> <option value = 'ex30'></option> <option value = 'ex31'>&#8710;l = &#955;.l<sub>0</sub>.&#8710;t</option>
+<option value = 'ex32'>&#8710;V = &#945;.V<sub>0</sub>.&#8710;t</option><option value = 'ex33'>&#8710;t = &#8710;l / &#955;.l<sub>0</sub></option>
+<option value = 'ex34'>&#955; = &#8710;l / l<sub>0</sub>.&#8710;t</option></select> = 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);";>.10<sup><input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2" onkeyup="noVirgule(this);";></sup> x 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);";> x <input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);";> = 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);";>.10<sup><input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2" onkeyup="noVirgule(this);";></sup> m = 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8" onkeyup="noVirgule(this);";> mm.<br><br>
+La variation de la tige d'aluminium sera de <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8" onkeyup="noVirgule(this);";>mm.
+</center></form><br><br>
+<center><p class="consigne"><U>Exercice 2: </U>De combien faut-il chauffer une tige de fer de 30 centimètres pour qu’elle s’allonge de 0,1 mm ? (arrondir à l’unité) 
+<rouge>(Ecrire les valeurs dans l'ordre de la formule, respecter les puissances de 10.)<br></rouge>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction4()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_matiere.html#aide_matiere_4')" type="button"><br><rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form4"><center>
+30 cm = <td style="border: 0px ; "><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);";> m &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+0,1 mm = <input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);";>.10<sup><input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2" onkeyup="noVirgule(this);";></sup> m. <br><br>
+&#8710;l = &#955;.l<sub>0</sub>.&#8710;t <=> <select name = 'ex3'> <option value = 'ex30'></option> <option value = 'ex31'>&#8710;l = &#955;.l<sub>0</sub>.&#8710;t</option>
+<option value = 'ex32'>&#8710;V = &#945;.V<sub>0</sub>.&#8710;t</option><option value = 'ex33'>&#8710;t = &#8710;l / &#955;.l<sub>0</sub></option>
+<option value = 'ex34'>&#955; = &#8710;l / l<sub>0</sub>.&#8710;t</option></select> = 
+<table class = "fraction" >
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);";>.10<sup><input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2" onkeyup="noVirgule(this);";></sup><br>&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; "><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);";>.10<sup><input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2" onkeyup="noVirgule(this);";></sup> x <input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);";></td>
+        </tr>
+</table> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);";> °C.<br><br>
+Il faut augmenter la température de la tige de fer de <input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);";> °C.
+</center></form><br><br>
+<center><p class="consigne"><U>Exercice 3: </U>Une tige de 40 cm s’allonge de 0,0179 mm quand la température 
+augmente de 15°C. Quel est son coefficient de dilatation thermique ? (Donner le résultat sous forme d’une puissance de 10 avec deux décimales).  Quel est ce matériau ?
+<rouge>(Ecrire les valeurs dans l'ordre de la formule, respecter les puissances de 10.)<br></rouge>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction5()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_matiere.html#aide_matiere_5')" type="button"><br><rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form5"><center>
+40 cm = <td style="border: 0px ; "><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);";> m &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+0,0179 mm = <input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);";>.10<sup><input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2" onkeyup="noVirgule(this);";></sup> m. <br><br>
+&#8710;l = &#955;.l<sub>0</sub>.&#8710;t <=> <select name = 'ex3'> <option value = 'ex30'></option> <option value = 'ex31'>&#8710;l = &#955;.l<sub>0</sub>.&#8710;t</option>
+<option value = 'ex32'>&#8710;V = &#945;.V<sub>0</sub>.&#8710;t</option><option value = 'ex33'>&#8710;t = &#8710;l / &#955;.l<sub>0</sub></option>
+<option value = 'ex34'>&#955; = &#8710;l / l<sub>0</sub>.&#8710;t</option></select> = 
+<table class = "fraction" >
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);";>.10<sup><input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2" onkeyup="noVirgule(this);";></sup><br>&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; "><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);";> x <input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);";></td>
+        </tr>
+</table> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);";>
+.10<sup><input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2" onkeyup="noVirgule(this);";></sup> °C.<br><br>
+Le matériaux est  <select name = 'ex5'> <option value = 'ex50'></option> <option value = 'ex51'>le fer</option>
+<option value = 'ex52'>l'aluminium</option><option value = 'ex53'>le platine</option><option value = 'ex54'>le cuivre</option>
+<option value = 'ex55'>le zinc</option><option value = 'ex56'>le laiton</option><option value = 'ex57'>l'ivar</option>
+<option value = 'ex58'>le verre ordinaire</option><option value = 'ex59'>le pyrex</option>
+<option value = 'ex510'>le quarts</option></select>.
+</center></form><br><br>
+<center><p class="consigne"><U>Exercice 4: </U>L’émetteur de Bouvigny-Boyeffles  mesure 307 m à 0 °C. Quel sera sa hauteur à une température de 40°C si l’on considère qu’il est en fer ? (Arrondir au centième)
+<rouge>(Ecrire les valeurs dans l'ordre de la formule, respecter les puissances de 10.)<br></rouge>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction6()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_matiere.html#aide_matiere_6')" type="button"><br><rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form6">
+<center><select name = 'ex3'> <option value = 'ex30'></option> <option value = 'ex31'>&#8710;l = &#955;.l<sub>0</sub>.&#8710;t</option>
+<option value = 'ex32'>&#8710;V = &#945;.V<sub>0</sub>.&#8710;t</option><option value = 'ex33'>&#8710;t = &#8710;l / &#955;.l<sub>0</sub></option>
+<option value = 'ex34'>&#955; = &#8710;l / l<sub>0</sub>.&#8710;t</option></select> = 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);";>.10<sup><input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2" onkeyup="noVirgule(this);";></sup> x 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);";> x <input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);";> = 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8" onkeyup="noVirgule(this);";> m.<br><br>
+L’émetteur mesurera alors  <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8" onkeyup="noVirgule(this);";> m.
+</center></form><br><br>
+</h3>
+<center><sommaire><a href= "Matiere_action.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+
+
+<br><br><br><br><br><br><br>
+
+</body>
+</html>

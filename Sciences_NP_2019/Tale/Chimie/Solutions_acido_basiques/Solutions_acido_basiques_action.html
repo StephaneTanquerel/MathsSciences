@@ -1,0 +1,840 @@
+﻿<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html lang="fr">
+<?xml version="1.0" encoding="utf-8"?> 
+<head>
+ <meta charset="utf-8" />
+        <link rel="stylesheet" href="Stylesolutions_acido_basiques.css" />
+  <title>Solutions acido-basiques.</title>
+
+  <script type="text/javascript">
+  
+  
+  function OnDragStart (target, evt)
+    {
+      evt.dataTransfer.effectAllowed = "copy";
+      evt.dataTransfer.setData("IdElement", target.id);
+      return false;
+    } 
+    function OnDropTarget (target, evt) {
+      var id = evt.dataTransfer.getData("IdElement");
+      evt.dataTransfer.dropEffect = "copy";
+      target.replaceChild(document.getElementById(id).cloneNode(true), target.childNodes[0]);
+      evt.preventDefault();
+      return false;  
+    }
+    function OnDropTargetOutils (target, evt){
+    	var image = new Image();
+    	image.src = localStorage.getItem('SrcCarte');
+    	image.id = localStorage.getItem('IdCarte');
+     	target.replaceChild(image, target.childNodes[0]);
+      	evt.preventDefault();
+      	return false;  
+    } 
+  
+function OuvrirFenetre(page) 
+	{
+	window.open(page,"popup","scrollbars=yes,left=50,width=400,height=500,");
+	}
+function fermer() { 
+	opener=self; 
+	self.close(); 
+	} 
+  
+function FuncBtnOver(Btn){
+if (Btn.className != 'FuncButtonDown'){Btn.className = 'FuncButtonUp';}
+}
+function FuncBtnOut(Btn){
+Btn.className = 'FuncButton';
+}
+function FuncBtnDown(Btn){
+Btn.className = 'FuncButtonDown';
+}
+
+function noVirgule(obj)
+{
+obj.value=obj.value.replace(/,/g,'.');
+obj.value=obj.value.replace(/ /g,'');
+}
+
+function correction1(){
+		if (document.form1.elements[0].value == -3) {document.form1.elements[0].style.color ="black"}
+		else {document.form1.elements[0].style.color ="red"};
+		if (document.form1.elements[1].value == -2) {document.form1.elements[1].style.color ="black"}
+		else {document.form1.elements[1].style.color ="red"};
+		if (document.form1.elements[2].value == -1) {document.form1.elements[2].style.color ="black"}
+		else {document.form1.elements[2].style.color ="red"};
+		if (document.form1.elements[3].value == 0) {document.form1.elements[3].style.color ="black"}
+		else {document.form1.elements[3].style.color ="red"};
+		if (document.form1.elements[4].value == 1) {document.form1.elements[4].style.color ="black"}
+		else {document.form1.elements[4].style.color ="red"};
+		if (document.form1.elements[5].value == 2) {document.form1.elements[5].style.color ="black"}
+		else {document.form1.elements[5].style.color ="red"};
+		if (document.form1.elements[6].value == 3) {document.form1.elements[6].style.color ="black"}
+		else {document.form1.elements[6].style.color ="red"};
+		if (document.form1.elements[7].value == -3) {document.form1.elements[7].style.color ="black"}
+		else {document.form1.elements[7].style.color ="red"};
+		if (document.form1.elements[8].value == -2) {document.form1.elements[8].style.color ="black"}
+		else {document.form1.elements[8].style.color ="red"};
+		if (document.form1.elements[9].value == -1) {document.form1.elements[9].style.color ="black"}
+		else {document.form1.elements[9].style.color ="red"};
+		if (document.form1.elements[10].value == 0) {document.form1.elements[10].style.color ="black"}
+		else {document.form1.elements[10].style.color ="red"};
+		if (document.form1.elements[11].value == 1) {document.form1.elements[11].style.color ="black"}
+		else {document.form1.elements[11].style.color ="red"};
+		if (document.form1.elements[12].value == 2) {document.form1.elements[12].style.color ="black"}
+		else {document.form1.elements[12].style.color ="red"};
+		if (document.form1.elements[13].value == 3) {document.form1.elements[13].style.color ="black"}
+		else {document.form1.elements[13].style.color ="red"};
+		if (document.form1.elements[14].value == "sol3") {document.form1.elements[14].style.color ="black"}
+		else {document.form1.elements[14].style.color ="red"};
+		if ((document.form1.elements[0].value == -3) && (document.form1.elements[1].value == -2)
+		&& (document.form1.elements[2].value == -1) && (document.form1.elements[3].value == 0)
+		&& (document.form1.elements[4].value == 1) && (document.form1.elements[5].value == 2)
+		&& (document.form1.elements[6].value == 3) && (document.form1.elements[7].value == -3)
+		&& (document.form1.elements[8].value == -2) && (document.form1.elements[9].value == -1)
+		&& (document.form1.elements[10].value == 0) && (document.form1.elements[11].value == 1)
+		&& (document.form1.elements[12].value == 2) && (document.form1.elements[13].value == 3)
+		&& (document.form1.elements[14].value == "sol3")){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}	
+function correction2(){
+		var Reponse1 = document.getElementById("Reponse1").childNodes[0].id;
+		if (document.form2.elements[0].value == 0) {document.form2.elements[0].style.color ="black"}
+		else {document.form2.elements[0].style.color ="red"};
+		if (document.form2.elements[1].value == "+inf") {document.form2.elements[1].style.color ="black"}
+		else {document.form2.elements[1].style.color ="red"};
+		if (document.form2.elements[2].value == "") {document.form2.elements[2].style.color ="black"}
+		else {document.form2.elements[2].style.color ="red"};
+		if (document.form2.elements[3].value == "+inf") {document.form2.elements[3].style.color ="black"}
+		else {document.form2.elements[3].style.color ="red"};
+		if (document.form2.elements[4].value == "-inf") {document.form2.elements[4].style.color ="black"}
+		else {document.form2.elements[4].style.color ="red"};
+		if (document.form2.elements[5].value == "") {document.form2.elements[5].style.color ="black"}
+		else {document.form2.elements[5].style.color ="red"};
+		if (Reponse1 == "fc") {Rep1.style.display = "none";}
+		else {Rep1.style.display = "block";};
+		if ((document.form2.elements[0].value == 0 ) && (document.form2.elements[1].value  == "+inf")
+		&& (document.form2.elements[2].value  == "") && (document.form2.elements[3].value  == "+inf")
+		&& (Reponse1 == "fc")
+		&& (document.form2.elements[4].value  == "-inf") && (document.form2.elements[5].value  == "")) {
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction3(){
+		if (document.form3.elements[0].value == 2.4) {document.form3.elements[0].style.color ="black"}
+		else {document.form3.elements[0].style.color ="red"};
+		if (document.form3.elements[1].value == 3.4) {document.form3.elements[1].style.color ="black"}
+		else {document.form3.elements[1].style.color ="red"};
+		if (document.form3.elements[2].value == 4.4) {document.form3.elements[2].style.color ="black"}
+		else {document.form3.elements[2].style.color ="red"};
+		if (document.form3.elements[3].value == 5.4) {document.form3.elements[3].style.color ="black"}
+		else {document.form3.elements[3].style.color ="red"};
+		if (document.form3.elements[4].value == "sol4") {document.form3.elements[4].style.color ="black"}
+		else {document.form3.elements[4].style.color ="red"};
+		if (document.form3.elements[5].value == 1) {document.form3.elements[5].style.color ="black"}
+		else {document.form3.elements[5].style.color ="red"};
+		if ((document.form3.elements[0].value == 2.4) && (document.form3.elements[1].value == 3.4) 
+		 && (document.form3.elements[2].value == 4.4) && (document.form3.elements[3].value == 5.4) 
+		 && (document.form3.elements[4].value == "sol4") && (document.form3.elements[5].value == 1)) {
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}	
+function correction4(){
+		if (document.form4.elements[0].value == 3.98) {document.form4.elements[0].style.color ="black"}
+		else {document.form4.elements[0].style.color ="red"};
+		if (document.form4.elements[1].value == -4) {document.form4.elements[1].style.color ="black"}
+		else {document.form4.elements[1].style.color ="red"};
+		if (document.form4.elements[2].value == 2.51) {document.form4.elements[2].style.color ="black"}
+		else {document.form4.elements[2].style.color ="red"};
+		if (document.form4.elements[3].value == -5) {document.form4.elements[3].style.color ="black"}
+		else {document.form4.elements[3].style.color ="red"};
+		if (document.form4.elements[4].value == 5.01) {document.form4.elements[4].style.color ="black"}
+		else {document.form4.elements[4].style.color ="red"};
+		if (document.form4.elements[5].value == -9) {document.form4.elements[5].style.color ="black"}
+		else {document.form4.elements[5].style.color ="red"};
+		if (document.form4.elements[6].value == 3.98) {document.form4.elements[6].style.color ="black"}
+		else {document.form4.elements[6].style.color ="red"};
+		if (document.form4.elements[7].value == -13) {document.form4.elements[7].style.color ="black"}
+		else {document.form4.elements[7].style.color ="red"};
+		if (document.form4.elements[8].value == "sol12") {document.form4.elements[8].style.color ="black"}
+		else {document.form4.elements[8].style.color ="red"};
+		if (document.form4.elements[9].value == "sol12") {document.form4.elements[9].style.color ="black"}
+		else {document.form4.elements[9].style.color ="red"};
+		if (document.form4.elements[10].value == "sol13") {document.form4.elements[10].style.color ="black"}
+		else {document.form4.elements[10].style.color ="red"};
+		if (document.form4.elements[11].value == "sol15") {document.form4.elements[11].style.color ="black"}
+		else {document.form4.elements[11].style.color ="red"};
+		if ((document.form4.elements[0].value == 3.98) && (document.form4.elements[1].value == -4)
+		&& (document.form4.elements[2].value == 2.51) && (document.form4.elements[3].value == -5)
+		&& (document.form4.elements[4].value == 5.01) && (document.form4.elements[5].value == -9)
+		&& (document.form4.elements[6].value == 3.98) && (document.form4.elements[7].value == -13)
+		&& (document.form4.elements[8].value == "sol12") && (document.form4.elements[9].value == "sol12")
+		&& (document.form4.elements[10].value == "sol13") && (document.form4.elements[11].value == "sol15")){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}	
+function correction5(){
+		if (Q1b.checked == true) {Rep2.style.display = "none";}
+		else {Rep2.style.display = "block";};
+		if (Q2b.checked == true) {Rep3.style.display = "none";}
+		else {Rep3.style.display = "block";};
+		if (Q3b.checked == true) {Rep4.style.display = "none";}
+		else {Rep4.style.display = "block";};
+		if (Q4c.checked == true) {Rep5.style.display = "none";}
+		else {Rep5.style.display = "block";};
+		if (Q5a.checked == true) {Rep6.style.display = "none";}
+		else {Rep6.style.display = "block";};
+		if (Q6a.checked == true) {Rep7.style.display = "none";}
+		else {Rep7.style.display = "block";};
+		if (Q7c.checked == true) {Rep8.style.display = "none";}
+		else {Rep8.style.display = "block";};
+		if (Q8c.checked == true) {Rep9.style.display = "none";}
+		else {Rep9.style.display = "block";};
+		if (Q9b.checked == true) {Rep10.style.display = "none";}
+		else {Rep10.style.display = "block";};
+		if (Q10c.checked == true) {Rep11.style.display = "none";}
+		else {Rep11.style.display = "block";};
+		if ((Q1b.checked == true ) && (Q2b.checked  == true)
+		&& (Q3b.checked  == true) && (Q4c.checked  == true)
+		&& (Q5a.checked  == true) && (Q6a.checked  == true)
+		&& (Q7c.checked  == true) && (Q8c.checked  == true)
+		&& (Q9b.checked  == true) && (Q10c.checked  == true)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction6(){
+		if (document.form6.elements[0].value == 1.89) {document.form6.elements[0].style.color ="black"}
+		else {document.form6.elements[0].style.color ="red"};
+		if (document.form6.elements[1].value == "sol4") {document.form6.elements[1].style.color ="black"}
+		else {document.form6.elements[1].style.color ="red"};
+		if (document.form6.elements[2].value == 1) {document.form6.elements[2].style.color ="black"}
+		else {document.form6.elements[2].style.color ="red"};
+		if (document.form6.elements[3].value == 100) {document.form6.elements[3].style.color ="black"}
+		else {document.form6.elements[3].style.color ="red"};
+		if (document.form6.elements[4].value == 3.89) {document.form6.elements[4].style.color ="black"}
+		else {document.form6.elements[4].style.color ="red"};
+		if (document.form6.elements[5].value == 0.00013) {document.form6.elements[5].style.color ="black"}
+		else {document.form6.elements[5].style.color ="red"};
+		if ((document.form6.elements[0].value == 1.89) && (document.form6.elements[1].value == "sol4") 
+		 && (document.form6.elements[2].value == 1) && (document.form6.elements[3].value == 100) 
+		 && (document.form6.elements[4].value == 3.89) && (document.form6.elements[5].value == 0.00013)) {
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}	
+function correction7(){
+		if (document.form7.elements[0].value == 6.25) {document.form7.elements[0].style.color ="black"}
+		else {document.form7.elements[0].style.color ="red"};
+		if (document.form7.elements[1].value == -13) {document.form7.elements[1].style.color ="black"}
+		else {document.form7.elements[1].style.color ="red"};
+		if (document.form7.elements[2].value == 12.2) {document.form7.elements[2].style.color ="black"}
+		else {document.form7.elements[2].style.color ="red"};
+		if (document.form7.elements[3].value == "sol14") {document.form7.elements[3].style.color ="black"}
+		else {document.form7.elements[3].style.color ="red"};
+		if (document.form7.elements[4].value == 1.6) {document.form7.elements[4].style.color ="black"}
+		else {document.form7.elements[4].style.color ="red"};
+		if (document.form7.elements[5].value == -4) {document.form7.elements[5].style.color ="black"}
+		else {document.form7.elements[5].style.color ="red"};
+		if (document.form7.elements[6].value == 6.25) {document.form7.elements[6].style.color ="black"}
+		else {document.form7.elements[6].style.color ="red"};
+		if (document.form7.elements[7].value == -11) {document.form7.elements[7].style.color ="black"}
+		else {document.form7.elements[7].style.color ="red"};
+		if (document.form7.elements[8].value == 10.2) {document.form7.elements[8].style.color ="black"}
+		else {document.form7.elements[8].style.color ="red"};
+		if ((document.form7.elements[0].value == 6.25) && (document.form7.elements[1].value == -13)
+		&& (document.form7.elements[2].value == 12.2) && (document.form7.elements[3].value == "sol14")
+		&& (document.form7.elements[4].value == 1.6) && (document.form7.elements[5].value == -4)
+		&& (document.form7.elements[6].value == 6.25) && (document.form7.elements[7].value == -11)
+		&& (document.form7.elements[8].value == 10.2)){
+			alert("Bien, vous venez de terminer la leçon.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}	
+function cache()
+	{
+	Rep1.style.display = "none";
+	Rep2.style.display = "none";
+	Rep3.style.display = "none";
+	Rep4.style.display = "none";
+	Rep5.style.display = "none";
+	Rep6.style.display = "none";
+	Rep7.style.display = "none";
+	Rep8.style.display = "none";
+	Rep9.style.display = "none";
+	Rep10.style.display = "none";
+	Rep11.style.display = "none";
+	}
+		
+  </script>
+  
+</head>
+<body onload="cache();">
+<header>Solutions acido-basiques.
+<h1>Auteur: Daniel GENELLE &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(Optimisé pour Mozilla Firefox.)&nbsp;&nbsp;
+	<div id="fermer"><input value="Fermer cette feuille de cours en action." onclick="window.close()"  type="button"></div>
+	</h1 >
+</header>
+
+<center><p class="consigne">Pour pouvoir lire les mots de vocabulaire cachés (fond jaune), il suffit de passer la souris sur le mot.<br>
+</center></p>
+<center><div id = "Part0">
+<h2><souligne>Sommaire</souligne></h2>
+</div></center>
+<h3>
+<sommaire><a href= "Solutions_acido_basiques_action.html#Part1">I)	Caractère acide, basique ou neutre d’une solution (rappels de seconde).</a></sommaire><br>
+<sommaire1><a href= "Solutions_acido_basiques_action.html#Part2">a) Le pH.</a></sommaire1><br>
+<sommaire1><a href= "Solutions_acido_basiques_action.html#Part3">b) L'eau pure.</a></sommaire1><br>
+<sommaire1><a href= "Solutions_acido_basiques_action.html#Part4">c) La solution d'acide chlorhydrique.</a></sommaire1><br>
+<sommaire1><a href= "Solutions_acido_basiques_action.html#Part5">d) La solution de soude.</a></sommaire1><br>
+<sommaire><a href= "Solutions_acido_basiques_action.html#Part6">II)	Le logarithme décimal en physique chimie.</a></sommaire><br>
+<sommaire><a href= "Solutions_acido_basiques_action.html#Part7">III) Lien entre H<sub>3</sub>O<sup>+</sup> et log :</a></sommaire><br>
+<sommaire1><a href= "Solutions_acido_basiques_action.html#Part7">1)	Calcul du pH en fonction de la concentration en H<sub>3</sub>O<sup>+</sup> :</a></sommaire1><br>
+<sommaire1><a href= "Solutions_acido_basiques_action.html#Part8">2)	Calcul de la concentration en ions H<sub>3</sub>O<sup>+</sup> à partir du pH :</a></sommaire1><br>
+<sommaire><a href= "Solutions_acido_basiques_action.html#Part9">IV)	Exercices :</a></sommaire><br>
+</h3>
+<div id = "Part1">
+<h2> <souligne> I)	Caractère acide, basique ou neutre d’une solution (rappels de seconde).</souligne></h2>
+</div>
+<h3>
+Toutes les solutions contiennent des molécules d’eau <span class="rouge">&nbsp;H<sub>2</sub>O&nbsp;</span>, des ions <span class="rouge">&nbsp;H<sup>+</sup>&nbsp;</span> qui dans l’eau forment 
+des ions <span class="rouge">&nbsp;H<sub>3</sub>O<sup>+</sup>&nbsp;</span> et des ions <span class="rouge">&nbsp;OH<sup>-</sup>&nbsp;</span>. Le caractère acide, basique ou neutre d’une solution 
+se mesure par le <span class="rouge">&nbsp;pH&nbsp;</span> de cette solution (<span class="rouge">&nbsp;pH&nbsp;</span> signifie <span class="rouge">potentiel Hydrogène</span>).<br>
+On quantifie la valeur du pH sur une échelle allant de <span class="rouge">&nbsp;0&nbsp;</span> à <span class="rouge">&nbsp;14&nbsp;</span>. Le pH d’une solution aqueuse caractérise cette 
+solution de la façon suivante :<br>
+<decale>- 	pH 	&lt; 7	La solution est <span class="rouge">acide</span></decale><br>
+<decale>-	pH = 7 	La solution est <span class="rouge">neutre</span></decale><br>
+<decale>-	pH 	&gt; 7 	La solution est <span class="rouge">basique</span></decale><br>
+Le pH est très important, le sang a un pH compris entre 7,3 et 7,5. Si le pH du sang descend à 7, c’est la mort 
+par coma, s’il monte à 7,8 c’est la mort par tétanos.<br><br>
+Pour mesurer le pH, ils existent plusieurs méthodes :<br>
+<decale>- L’utilisation <span class="rouge">d’indicateurs colorés</span>.</decale><br>
+<decale>- L’utilisation <span class="rouge">de papier pH</span>. </decale><br>
+<decale>- L’utilisation <span class="rouge">du pH-mètre</span>.</decale><br>
+</h3>
+<div id = "Part2">
+<h2> <souligne2>a) Le pH:</souligne2></h2>
+</div>
+<h3>
+Afin de comparer l’acidité des solutions, on s’intéresse à la quantité d’ions  <span class="rouge">H<sub>3</sub>O<sup>+</sup></span>. 
+</h3>
+<center><sommaire><a href= "Solutions_acido_basiques_action.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<div id = "Part3">
+<h2> <souligne2>b) L'eau pure:</souligne2></h2>
+</div>
+<h3>
+L’eau pure est très légèrement conductrice d’électricité, elle contient donc des ions. En fait ces ions proviennent 
+de l’autoprotolyse de l’eau suivant la réaction :<br>
+<center><grand>H<sub>2</sub>O&nbsp;&nbsp;&nbsp;+&nbsp;&nbsp;&nbsp;H<sub>2</sub>O&nbsp;&nbsp;&nbsp;&rlarr;&nbsp;&nbsp;&nbsp;H<sub>3</sub>O<sup>+</sup>&nbsp;&nbsp;&nbsp;+&nbsp;&nbsp;&nbsp;OH<sup>-</sup></grand></center>	
+Cette réaction se fait dans d’infimes proportions, environ 2 pour 550 000 000.<br>
+</h3>
+<center><table>
+	<tr>
+	<td><img  src="images/AUTOPROTOLYSE_DE_L_EAU.jpg" alt="AUTOPROTOLYSE_DE_L_EAU.jpg" id="AUTOPROTOLYSE_DE_L_EAU"></td>
+	</tr>
+</table></center>
+<h3>
+Dans le cas de l’eau pure, il y a donc autant d’ions <span class="rouge">H<sub>3</sub>O<sup>+</sup></span> que d’ions <span class="rouge">OH<sup>-</sup></span>. <br>
+Ce qui explique que le pH de l’eau est <span class="rouge">&nbsp;&nbsp;7&nbsp;&nbsp;</span>.  <br>
+</h3>
+<center><sommaire><a href= "Solutions_acido_basiques_action.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<div id = "Part4">
+<h2> <souligne2>c) La solution d'acide chlohydrique:</souligne2></h2>
+</div>
+<h3>
+<center><grand>H<sub>2</sub>O&nbsp;&nbsp;&nbsp;+&nbsp;&nbsp;&nbsp;H<sub>2</sub>O&nbsp;&nbsp;&nbsp;&rlarr;&nbsp;&nbsp;&nbsp;<span class="rouge">H<sub>3</sub>O<sup>+</sup></span>&nbsp;&nbsp;&nbsp;+&nbsp;&nbsp;&nbsp;<span class="rouge">OH<sup>-</sup></span></grand><br>
+<h6><center><table>
+	<tr>
+	<td><img  src="images/H2OH3O+.jpg" alt="H2OH3O+.jpg" id="H2OH3O+"></td>
+	</tr>
+</table></center></h6>
+<grand>HCl&nbsp;&nbsp;&nbsp;+&nbsp;&nbsp;&nbsp;H<sub>2</sub>O&nbsp;&nbsp;&nbsp;&rlarr;&nbsp;&nbsp;&nbsp;<span class="rouge">H<sub>3</sub>O<sup>+</sup></span>&nbsp;&nbsp;&nbsp;+&nbsp;&nbsp;&nbsp;<span class="rouge">Cl<sup>-</sup></span></grand><br>
+<h6><center><table>
+	<tr>
+	<td><img  src="images/HClH2O.jpg" alt="HClH2O.jpg" id="HClH2O"></td>
+	</tr>
+</table></center></h6>
+_____________________________________________________________________<br>
+<grand>3&nbsp;H<sub>2</sub>O&nbsp;&nbsp;&nbsp;+&nbsp;&nbsp;&nbsp;HCl&nbsp;&nbsp;&nbsp;&rlarr;&nbsp;&nbsp;&nbsp;<span class="rouge">2&nbsp;H<sub>3</sub>O<sup>+</sup></span>&nbsp;&nbsp;&nbsp;+&nbsp;&nbsp;&nbsp;<span class="rouge">OH<sup>-</sup></span>&nbsp;&nbsp;&nbsp;+&nbsp;&nbsp;&nbsp;<span class="rouge">Cl<sup>-</sup></span></grand></center>	<br>		
+<h6><center><table>
+	<tr>
+	<td><img  src="images/Cl-H3O+.jpg" alt="Cl-H3O+.jpg" id="Cl-H3O+"></td>
+	</tr>
+</table></center></h6>
+<h1>* Schéma réalisé avec le logiciel Avogadro qui est un logiciel gratuit que l’on trouve sur internet.</h1>
+Cette réaction augmente le nombre d’ions <span class="rouge">H<sub>3</sub>O<sup>+</sup></span> par rapport au nombre d’ions <span class="rouge">OH<sup>-</sup></span>, la solution devient <span class="rouge">acide</span>.<br><br>
+</h3>
+<center><sommaire><a href= "Solutions_acido_basiques_action.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<div id = "Part5">
+<h2> <souligne2>d) La solution de soude:</souligne2></h2>
+</div>
+<h3>
+<center><grand>H<sub>2</sub>O&nbsp;&nbsp;&nbsp;+&nbsp;&nbsp;&nbsp;H<sub>2</sub>O&nbsp;&nbsp;&nbsp;&rlarr;&nbsp;&nbsp;&nbsp;<span class="rouge">H<sub>3</sub>O<sup>+</sup></span>&nbsp;&nbsp;&nbsp;+&nbsp;&nbsp;&nbsp;<span class="rouge">OH<sup>-</sup></span></grand><br>
+<h6><center><table>
+	<tr>
+	<td><img  src="images/H2OH3O+.jpg" alt="H2OH3O+.jpg" id="H2OH3O+"></td>
+	</tr>
+</table></center></h6>
+<grand>NaOH&nbsp;&nbsp;&nbsp;+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&rlarr;&nbsp;&nbsp;&nbsp;<span class="rouge">Na<sup>+</sup></span>&nbsp;&nbsp;&nbsp;+&nbsp;&nbsp;&nbsp;<span class="rouge">OH<sup>-</sup></span></grand><br>
+<h6><center><table>
+	<tr>
+	<td><img  src="images/NaOH.jpg" alt="NaOH.jpg" id="NaOH"></td>
+	</tr>
+</table></center></h6>
+_____________________________________________________________________<br>
+<grand>NaOH&nbsp;&nbsp;&nbsp;+&nbsp;&nbsp;&nbsp;2&nbsp;H<sub>2</sub>O&nbsp;&nbsp;&nbsp;&rlarr;&nbsp;&nbsp;&nbsp;<span class="rouge">Na<sup>+</sup></span>&nbsp;&nbsp;&nbsp;+&nbsp;&nbsp;&nbsp;<span class="rouge">H<sub>3</sub>O<sup>+</sup></span>&nbsp;&nbsp;&nbsp;+&nbsp;&nbsp;&nbsp;<span class="rouge">2&nbsp;OH<sup>-</sup></span></grand></center>	<br>		
+<h6><center><table>
+	<tr>
+	<td><img  src="images/NaOHH2O.jpg" alt="NaOHH2O.jpg" id="NaOHH2O"></td>
+	</tr>
+</table></center></h6>
+<h1>* Schéma réalisé avec le logiciel Avogadro qui est un logiciel gratuit que l’on trouve sur internet.</h1>
+Cette réaction augmente le nombre d’ions <span class="rouge">OH<sup>-</sup></span> par rapport au nombre d’ions <span class="rouge">H<sub>3</sub>O<sup>+</sup></span>, la solution devient <span class="rouge">basique</span>.<br><br>
+</h3>
+<rouge>Conseil: regarde la vidéo ci-dessous de Cécile Voinot.</rouge><br>
+<a href="https://www.youtube.com/watch?v=X87ph5XOxmg" title="C’est quoi le pH " target="_blank">Vidéo : C’est quoi le pH  : ( 7 min 19 )</a><br><br>
+<center><sommaire><a href= "Solutions_acido_basiques_action.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<div id = "Part6">
+<h2> <souligne>II)	Le logarithme décimal en physique chimie.</souligne></h2>
+</div>
+<h3>
+La fonction logarithme décimal est la fonction f définie pour tout x > 0 par f(x) = log(x).<br>
+Sur la calculatrice on utilise les touches <img  src="images/log.JPG" alt="log.JPG" id="log">  pour les calculatrices 
+plus récentes et  <img  src="images/log2.JPG" alt="log2.JPG" id="log2">  pour les plus anciennes (ne pas confondre 
+avec ln ou LN).<br><br>
+<center><p class="consigne">Compléter le tableau de valeurs après avoir écrit les nombres x du tableau sous la forme 
+d’une puissance de 10 et répondre à la question. <rouge>( On mettra les puissances de 10 dans les cases rouges.) </rouge>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction1()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_solutions_acido_basiques.html#aide_solutions_acido_basiques_1')" type="button"> 
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form1">
+<center><table border="2" cellpadding="2" cellspacing="2" >
+	<tr>
+	<th>x</th>
+	<th>0,001</th>
+	<th>0,01</th>
+	<th>0,1</th>
+	<th>1</th>
+	<th>10</th>
+	<th>100</th>
+	<th>1 000</th>
+	</tr>
+	<tr>
+	<th>x</th>
+	<td>10<sup><input style = "text-align: center; background-color:rgb(255, 127, 80)" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);"></sup></td>
+	<td>10<sup><input style = "text-align: center; background-color:rgb(255, 127, 80)" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);"></sup></td>
+	<td>10<sup><input style = "text-align: center; background-color:rgb(255, 127, 80)" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);"></sup></td>
+	<td>10<sup><input style = "text-align: center; background-color:rgb(255, 127, 80)" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);"></sup></td>
+	<td>10<sup><input style = "text-align: center; background-color:rgb(255, 127, 80)" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);"></sup></td>
+	<td>10<sup><input style = "text-align: center; background-color:rgb(255, 127, 80)" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);"></sup></td>
+	<td>10<sup><input style = "text-align: center; background-color:rgb(255, 127, 80)" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);"></sup></td>
+	</tr>
+	<tr>
+	<th>log(x)</th>
+	<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4" onkeyup="noVirgule(this);"></td>
+	<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4" onkeyup="noVirgule(this);"></td>
+	<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4" onkeyup="noVirgule(this);"></td>
+	<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4" onkeyup="noVirgule(this);"></td>
+	<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4" onkeyup="noVirgule(this);"></td>
+	<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4" onkeyup="noVirgule(this);"></td>
+	<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4" onkeyup="noVirgule(this);"></td>
+	</tr>
+</table></center><br><br>
+Pour chaque écriture obtenue, comparer l’exposant de x et son logarithme décimal.<br><br>
+<center>Le logarithme décimal est <select name = 'sol'><option value = 'sol0'></option>  <option value = 'sol1'>supérieur</option> 
+<option value = 'sol2'>inférieur</option><option value = 'sol3'>égal</option><option value = 'sol4'>augmente</option>
+<option value = 'sol5'>diminue</option></select> à l’exposant de la puissance de 10.</center>
+</form><br><br>
+A l’écran de la calculatrice, tracer la courbe représentative de f en tenant compte des paramètres suivants.<br>
+Fenêtre : <br>
+<decale2 	X<sub>min</sub> = 0  ; X<sub>max</sub> = 20 ; Pas = 1</decale2><br>
+<decale2>	Y<sub>min</sub> = -1 ; Y<sub>max</sub> = 2 ; Pas = 0,5.</decale2><br><br>
+<center><p class="consigne">A partir de l’observation du graphique, compléter le sens de variation de f pour tout x > 0. 
+<rouge>(On écrira dans les cases blanches et on effectuera un glissé déplacé des flèches dans les cases en pointillés.
+ On écrira +inf pour +&infin; et -inf pour -&infin;.) </rouge>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction2()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_solutions_acido_basiques.html#aide_solutions_acido_basiques_2')" type="button"> 
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci. Un bouton rouge 
+apparait sous les cases contenant des signes de variation faux...</rouge>
+</p></center>
+<form name="form2">
+<center><table border="2" cellpadding="2" cellspacing="2" >
+<tr>
+<th>&nbsp;&nbsp;x&nbsp;&nbsp;</th>
+<th><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></th>
+<th>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</th>
+<th><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></th>
+</tr>
+<tr>
+<th>&nbsp;&nbsp;&nbsp;</th>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+<td></td>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+</tr>
+<tr>
+<th>&nbsp;&nbsp;log(x)&nbsp;&nbsp;</th>
+<td></td>
+<td align="center"><div id="Reponse1" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+<td></td>
+</tr>
+<tr>
+<th>&nbsp;&nbsp;&nbsp;</th>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="20" height ="20" style ="border :0px solid black"> 
+<g id="Rep1" >
+<circle cx="10" cy="10" r="3" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+</tr>
+</table></center><br>
+</form>
+<center><table >
+	<tr>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images/fc.JPG" alt="fc.JPG" id="fc"></td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images/fd.JPG" alt="fd.JPG" id="fd"></td>
+	</tr>
+</table></center><br><br>
+<u>Propriétés de la fonction logarithme décimal.</u><br><br>
+<center><table border="0" cellpadding="2" cellspacing="2" >
+	<tr>
+	<td align="center">Quels que soient les nombres a et b strictement positifs.<br><br></td>
+	</tr>
+	<tr>
+	<td align="center"><grand>log (ab) = <span class="rouge">log(a) + log(b)</span></grand></td>
+	</tr>
+	<tr>
+	<td align="center"><grand>log(a<sup>n</sup>) = <span class="rouge">nlog(a)</span></grand></td>
+	</tr>
+	<tr>
+	<td align="center"><grand>log (<table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px"><grand>a</grand>
+				<br>&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; "><grand>b</grand></td>
+        </tr>
+	</table>) = <span class="rouge">log(a) – log(b)</span></grand></td>
+	</tr>
+	<tr>
+	<td align="center"><grand>log(<table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px"><grand>1</grand>
+				<br>&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; "><grand>b</grand></td>
+        </tr>
+	</table>) = <span class="rouge">- log(b)</span></grand></td>
+	</tr>
+	<tr>
+	<td align="center">Quelque soit le nombre x,&nbsp;&nbsp;<grand>log(10<sup>x</sup>) = <span class="rouge">&nbsp;&nbsp;x&nbsp;&nbsp;</span></grand>.</td>
+	</tr>
+</table></center><br><br>
+L’intérêt de cette fonction est que le résultat est pratiquement égal à la valeur de l’exposant de 10. En effet, 
+calculons une valeur approchée de log (1,5.10<sup>-7</sup>) sans la calculatrice.<br><br>
+log (1,5.10<sup>-7</sup>) = <rouge>log (1,5) + log (10<sup>-7</sup>) = log (1,5) – 7. <br>
+Puisque 0 < 1,5 < 10, log (1,5) est compris entre 0 et 1, de ce fait log (1,5.10<sup>-7</sup>)  = -7 auquel on ajoutera au maximum 1, donc sera 
+compris entre -7 et -6.<br> 
+En effet avec la calculatrice log (1,5.10<sup>-7</sup>)  = -6,82.</rouge><br><br>
+<rouge>Conseil: regarde la vidéo ci-dessous de Profcoudert</rouge><br>
+<a href="https://www.youtube.com/watch?v=QNqf-IxavNM" title="Le logarithme décimal en physique chimie  " target="_blank">Vidéo : Le logarithme décimal en physique chimie  : ( 8 min 02)</a><br><br>
+</h3>
+<center><sommaire><a href= "Solutions_acido_basiques_action.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<div id = "Part7">
+<h2> <souligne>III)	Lien entre H<sub>3</sub>O<sup>+</sup> et log :</souligne></h2>
+</div>
+<div id = "Part7">
+<h2> <souligne2>1)	Calcul du pH en fonction de la concentration en H<sub>3</sub>O<sup>+</sup> :</souligne2></h2>
+</div>
+<h3>
+Afin de comparer l’acidité des solutions, on s’intéresse à la concentration molaire en ions <span class="rouge">H<sub>3</sub>O<sup>+</sup></span>. 
+Cette concentration est souvent exprimée sous la forme 10<sup>-n</sup>, le pH sera alors calculé par la formule :<br><br>
+<center><grand>pH = <span class="rouge">-log[H<sub>3</sub>O<sup>+</sup>]</span></grand></center>
+L’écriture [H<sub>3</sub>O<sup>+</sup>] signifie la concentration molaire en ions H<sub>3</sub>O<sup>+</sup>, 
+cette concentration molaire est donnée en mol/L. Le pH est un nombre sans unité.<br><br>
+Le tableau suivant indique les concentrations en ions H<sub>3</sub>O<sup>+</sup> d’une solution de citron diluée 
+plusieurs fois avec de l’eau. Chaque solution a été diluée 10 fois par rapport à la solution mère précédente.<br><br>
+<u>Rappels:</u> On souhaite écrire 3,5.10<sup>-4</sup> avec une calculatrice Casio ou TI.<br><br>
+<h2>Avec la casio <img draggable="false"; src="images/casio1.jpg" alt="casio1.jpg" id="casio1"></h2><br>&nbsp;&nbsp; 
+<center>
+<img draggable="false"; src="images/Casio3.JPG" alt="Casio3.JPG" id="Casio3">&nbsp;&nbsp; 
+<img draggable="false"; src="images/Casiovirgule.JPG" alt="Casiovirgule.JPG" id="Casiovirgule">&nbsp;&nbsp;
+<img draggable="false"; src="images/Casio5.JPG" alt="Casio5.JPG" id="Casio5">&nbsp;&nbsp;
+<img draggable="false"; src="images/Casiopuissance.JPG" alt="Casiopuissance.JPG" id="Casiopuissance">&nbsp;&nbsp;
+<img draggable="false"; src="images/Casiomoins.JPG" alt="Casiomoins.JPG" id="Casiomoins">&nbsp;&nbsp;
+<img draggable="false"; src="images/Casio4.JPG" alt="Casio4.JPG" id="Casio4"><br><br>&nbsp;&nbsp; 
+Ce qui donne à l’affichage : <img draggable="false"; src="images/Casiofinal.JPG" alt="Casiofinal.JPG" id="Casiofinal">
+Certaine calculatrices Casio écriront le résultat sous la forme suivante : <img draggable="false"; src="images/Casiofinal2.JPG" alt="Casiofinal2.JPGg" id="Casiofinal2"><br><br>
+<rouge>(Attention, on n'utilise jamais la touche « multiplier » dans ce cas avec les Casios.)</rouge><br><br>
+</center>
+<h2>Avec la TI <img draggable="false"; src="images/TI1.jpg" alt="TI1.jpg" id="TI1"></h2><br>&nbsp;&nbsp; 
+<center>
+<img draggable="false"; src="images/TI3.JPG" alt="TI3.JPG" id="TI3">&nbsp;&nbsp; 
+<img draggable="false"; src="images/TIvirgule.JPG" alt="TIvirgule.JPG" id="TIvirgule">&nbsp;&nbsp;
+<img draggable="false"; src="images/TI5.JPG" alt="TI5.JPG" id="TI5">&nbsp;&nbsp;
+<img draggable="false"; src="images/TI2nd.JPG" alt="TI2nd.JPG" id="TI2nd">&nbsp;&nbsp;
+<img draggable="false"; src="images/TIEE.JPG" alt="TIEE.JPG" id="TIEE">&nbsp;&nbsp;
+<img draggable="false"; src="images/TImoins.JPG" alt="TImoins.JPG" id="TImoins">&nbsp;&nbsp;
+<img draggable="false"; src="images/TI4.JPG" alt="TI4.JPG" id="TI4"><br><br>&nbsp;&nbsp; 
+Ce qui donne à l’affichage : <img draggable="false"; src="images/TIfinal.JPG" alt="Casiofinal.JPG" id="Casiofinal"><br><br>
+<rouge>(On remarque que la puissance de 10 est la touche EE.)</rouge><br><br>
+</center>
+<center><p class="consigne">Calculer les valeurs du pH correspondant à ces solutions arrondies au dixième et compléter la phrase qui suit.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction3()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_solutions_acido_basiques.html#aide_solutions_acido_basiques_3')" type="button"> 
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form3">
+<center><table border="2" cellpadding="2" cellspacing="2" >
+	<th>[H<sub>3</sub>O<sup>+</sup>]  en mol/L</th>
+	<td>4.10<sup>-3</sup></td>
+	<td>4.10<sup>-4</sup></td>
+	<td>4.10<sup>-5</sup></td>
+	<td>4.10<sup>-6</sup></td>
+	</tr>
+	<tr>
+	<th>pH</th>
+	<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4" onkeyup="noVirgule(this);"></td>
+	<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4" onkeyup="noVirgule(this);"></td>
+	<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4" onkeyup="noVirgule(this);"></td>
+	<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4" onkeyup="noVirgule(this);"></td>
+	</tr>
+</table></center><br><br>
+Lorsque la concentration en ions H<sub>3</sub>O<sup>+</sup> est divisée par 10, la valeur du pH <select name = 'sol'><option value = 'sol0'></option>  <option value = 'sol1'>supérieur</option> 
+<option value = 'sol2'>inférieur</option><option value = 'sol3'>égal</option><option value = 'sol4'>augmente</option>
+<option value = 'sol5'>diminue</option></select> de 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4" onkeyup="noVirgule(this);">.<br><br>
+</form>
+Sachant que le pH est une échelle allant de 0 à 14, si on continue à diluer cette solution avec de l’eau, le pH tendra-t-il vers 14 ?<br><br>
+<span class="rouge">Non puisque l’eau à un pH de 7, la solution tendra vers un pH 7, il y a donc une différence entre les valeurs mesurées 
+et les valeurs calculées (Reportez-vous à votre T.P. de seconde).</span><br><br>
+</h3>
+<center><sommaire><a href= "Solutions_acido_basiques_action.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<div id = "Part8">
+<h2> <souligne2>2)	Calcul de la concentration en ions H<sub>3</sub>O<sup>+</sup> à partir du pH :</souligne2></h2>
+</div>
+<h3>
+La concentration en ions H<sub>3</sub>O<sup>+</sup> à partir du pH est donné par la relation :<br><br>
+<center><grand>[H<sub>3</sub>O<sup>+</sup>] = <span class="rouge">10<sup>-pH</sup></span></grand></center><br><br>
+<center><p class="consigne">Calculer les concentrations molaires en ions H<sub>3</sub>O<sup>+</sup> des solutions 
+dont le pH est donné. Les concentrations seront données en écriture scientifique avec une précision au centième du 
+nombre qui précède la puissance de 10 et compléter la phrase qui suit. <rouge>( On mettra les puissances de 10 dans les cases rouges.) </rouge>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction4()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_solutions_acido_basiques.html#aide_solutions_acido_basiques_4')" type="button"> 
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form4">
+<center><table border="2" cellpadding="2" cellspacing="2" >
+	<th>pH</th>
+	<td>3,4</td>
+	<td>4,6</td>
+	<td>8,3</td>
+	<td>12,4</td>
+	</tr>
+	<tr>
+	<th>[H<sub>3</sub>O<sup>+</sup>]  en mol/L</th>
+	<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4" onkeyup="noVirgule(this);">
+	.10<sup><input style = "text-align: center; background-color:rgb(255, 127, 80)" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);"></sup></td>
+	<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4" onkeyup="noVirgule(this);">
+	.10<sup><input style = "text-align: center; background-color:rgb(255, 127, 80)" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);"></sup></td>
+	<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4" onkeyup="noVirgule(this);">
+	.10<sup><input style = "text-align: center; background-color:rgb(255, 127, 80)" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);"></sup></td>
+	<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4" onkeyup="noVirgule(this);">
+	.10<sup><input style = "text-align: center; background-color:rgb(255, 127, 80)" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);"></sup></td>
+	</tr>
+</table></center><br><br>
+Plus le pH d’une solution augmente, plus la concentration en ions H<sub>3</sub>O<sup>+</sup> <select name = 'sol1'><option value = 'sol10'></option>  <option value = 'sol11'>augmente</option> 
+<option value = 'sol12'>diminue</option><option value = 'sol13'>acide</option><option value = 'sol14'>basique</option>
+<option value = 'sol15'>voisine</option><option value = 'sol16'>différente</option></select>. Une concentration en 
+ions H<sub>3</sub>O<sup>+</sup> qui augmente donne un pH qui <select name = 'sol1'><option value = 'sol10'></option>  <option value = 'sol11'>augmente</option> 
+<option value = 'sol12'>diminue</option><option value = 'sol13'>acide</option><option value = 'sol14'>basique</option>
+<option value = 'sol15'>voisine</option><option value = 'sol16'>différente</option></select> et donc une solution 
+de plus en plus <select name = 'sol1'><option value = 'sol10'></option>  <option value = 'sol11'>augmente</option> 
+<option value = 'sol12'>diminue</option><option value = 'sol13'>acide</option><option value = 'sol14'>basique</option>
+<option value = 'sol15'>voisine</option><option value = 'sol16'>différente</option></select>. La valeur du pH est 
+très <select name = 'sol1'><option value = 'sol10'></option>  <option value = 'sol11'>augmente</option> 
+<option value = 'sol12'>diminue</option><option value = 'sol13'>acide</option><option value = 'sol14'>basique</option>
+<option value = 'sol15'>voisine</option><option value = 'sol16'>différente</option></select> de l’opposé de la valeur 
+de la puissance de 10 de la concentration molaire correspondante (3,4 et -4 ; 4,6 et -5 etc.).<br><br>
+</form>
+<rouge>Conseil: regarde la vidéo ci-dessous de Profroques</rouge><br>
+<a href="https://www.youtube.com/watch?v=AQZvSbp94LE" title="Notion de pH " target="_blank">Vidéo : Notion de pH : ( 5 min 16)</a><br><br>
+</h3>
+</h3>
+<center><sommaire><a href= "Solutions_acido_basiques_action.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<div id = "Part9">
+<h2> <souligne>IV)	Exercices :</souligne></h2>
+</div>
+<h3>
+<center><p class="consigne"><u>Exercice N°1:</u> Cocher la réponse correcte :
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction5()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_solutions_acido_basiques.html#aide_solutions_acido_basiques_5')" type="button"> 
+<rouge>Les erreurs sont mises en évidence par un point rouge à coté de la question...</rouge>
+</p></center>
+<form name="form5">
+1-	Dans une solution aqueuse, <b>l’eau</b> est : <svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="20" height ="20" style ="border :0px solid black"> 
+<g id="Rep2" >
+<circle cx="10" cy="10" r="3" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td><br><br>
+<input type= "radio" name="Q1" value="Q1a" id="Q1a">le soluté.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input type= "radio" name="Q1" value="Q1b" id="Q1b">le solvant.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input type= "radio" name="Q1" value="Q1c" id="Q1c">la solution.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br><br>
+2-	La <b>concentration molaire</b> d’un soluté d’une solution est : <svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="20" height ="20" style ="border :0px solid black"> 
+<g id="Rep3" >
+<circle cx="10" cy="10" r="3" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td><br><br>
+<input type= "radio" name="Q2" value="Q2a" id="Q2a">le nombre de molécules du soluté dissoutes par litre de solution.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input type= "radio" name="Q2" value="Q2b" id="Q2b">le nombre de moles du soluté dissoutes par litre de solution.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input type= "radio" name="Q2" value="Q2c" id="Q2c">la masse de soluté dissoute par litre de solution.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br><br>
+3-	Pour un soluté, la <b>solubilité est la quantité maximale de ce soluté</b> que l’on peut dissoudre :<svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="20" height ="20" style ="border :0px solid black"> 
+<g id="Rep4" >
+<circle cx="10" cy="10" r="3" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td><br><br>
+<input type= "radio" name="Q3" value="Q3a" id="Q3a">dans un litre de solution.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input type= "radio" name="Q3" value="Q3b" id="Q3b">dans un litre de solvant.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input type= "radio" name="Q3" value="Q3c" id="Q3c">dans une solution.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br><br>
+4-	Pour un soluté, une <b>solution saturée</b> :<svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="20" height ="20" style ="border :0px solid black"> 
+<g id="Rep5" >
+<circle cx="10" cy="10" r="3" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td><br><br>
+<input type= "radio" name="Q4" value="Q4a" id="Q4a">forme un précipité.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input type= "radio" name="Q4" value="Q4b" id="Q4b">peut dissoudre une quantité plus grande de soluté.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input type= "radio" name="Q4" value="Q4c" id="Q4c">ne peut plus dissoudre de soluté.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br><br>
+5-	Pour <b>identifier certains ions en solution</b>, on utilise des réactions de :<svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="20" height ="20" style ="border :0px solid black"> 
+<g id="Rep6" >
+<circle cx="10" cy="10" r="3" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td><br><br>
+<input type= "radio" name="Q5" value="Q5a" id="Q5a">précipitation.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input type= "radio" name="Q5" value="Q5b" id="Q5b">concentration.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input type= "radio" name="Q5" value="Q5c" id="Q5c">solution.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br><br>
+6-	Une solution <b>acide</b> contient :<svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="20" height ="20" style ="border :0px solid black"> 
+<g id="Rep7" >
+<circle cx="10" cy="10" r="3" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td><br><br>
+<input type= "radio" name="Q6" value="Q6a" id="Q6a">plus d’ions H<sub>3</sub>O<sup>+</sup> que d’ions OH<sup>-</sup>.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input type= "radio" name="Q6" value="Q6b" id="Q6b">autant d’ions H<sub>3</sub>O<sup>+</sup> que d’ions OH<sup>-</sup>.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input type= "radio" name="Q6" value="Q6c" id="Q6c">moins d’ions H<sub>3</sub>O<sup>+</sup> que d’ions OH<sup>-</sup>.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br><br>
+7-	Le <b>pH d’une solution basique</b> est :<svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="20" height ="20" style ="border :0px solid black"> 
+<g id="Rep8" >
+<circle cx="10" cy="10" r="3" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td><br><br>
+<input type= "radio" name="Q7" value="Q7a" id="Q7a">inférieur à 7.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input type= "radio" name="Q7" value="Q7b" id="Q7b">égal à 7.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input type= "radio" name="Q7" value="Q7c" id="Q7c">supérieur à 7.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br><br>
+8-	Lorsque la concentration en ions <b>OH<sup>-</sup> diminue</b>, le pH :<svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="20" height ="20" style ="border :0px solid black"> 
+<g id="Rep9" >
+<circle cx="10" cy="10" r="3" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td><br><br>
+<input type= "radio" name="Q8" value="Q8a" id="Q8a">augmente.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input type= "radio" name="Q8" value="Q8b" id="Q8b">ne change pas.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input type= "radio" name="Q8" value="Q8c" id="Q8c">diminue.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br><br>
+9-	Le <b>pH est calculé</b> par la formule :<svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="20" height ="20" style ="border :0px solid black"> 
+<g id="Rep10" >
+<circle cx="10" cy="10" r="3" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td><br><br>
+<input type= "radio" name="Q9" value="Q9a" id="Q9a">pH = log[H<sub>3</sub>O<sup>+</sup>].&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input type= "radio" name="Q9" value="Q9b" id="Q9b">pH = -log[H<sub>3</sub>O<sup>+</sup>].&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input type= "radio" name="Q9" value="Q9c" id="Q9c">pH = log[OH<sup>-</sup>].&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br><br>
+10-	 La <b>concentration en ions H<sub>3</sub>O<sup>+</sup></b> à partir du pH est calculé par la formule :<svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="20" height ="20" style ="border :0px solid black"> 
+<g id="Rep11" >
+<circle cx="10" cy="10" r="3" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td><br><br>
+<input type= "radio" name="Q10" value="Q10a" id="Q10a">[H<sub>3</sub>O<sup>+</sup>] = pH<sup>10</sup>.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input type= "radio" name="Q10" value="Q10b" id="Q10b">[H<sub>3</sub>O<sup>+</sup>] = 10<sup>pH</sup>.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input type= "radio" name="Q10" value="Q10c" id="Q10c">[H<sub>3</sub>O<sup>+</sup>] = 10<sup>-pH</sup>.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br><br>
+</form>
+<center><p class="consigne"><u>Exercice N°2:</u> Utilisation d’un décapant.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction6()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_solutions_acido_basiques.html#aide_solutions_acido_basiques_6')" type="button"> 
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+Pour décaper des métaux ferreux, vous disposez d’une solution d’acide chlorhydrique HCl de concentration 0,013 mol/L. 
+Afin que le décapage soit optimum, il est recommandé d’utiliser une solution acide dont le pH est inférieur à 4. 
+Répondre aux questions.<br><br>
+<form name="form6">
+Donner le pH de cette solution arrondi au centième. <br><br>
+<center>Le pH de cette solution est pH = <input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);">.</center><br><br>
+Compléter la phrase :<br><br>
+<center>Lorsqu’une solution est dissoute 10 fois, son pH <select name = 'sol'><option value = 'sol0'></option>  <option value = 'sol1'>supérieur</option> 
+<option value = 'sol2'>inférieur</option><option value = 'sol3'>égal</option><option value = 'sol4'>augmente</option>
+<option value = 'sol5'>diminue</option></select> de 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4" onkeyup="noVirgule(this);">.</center><br><br>
+Afin d’économiser cette solution au maximum, jusque qu’elle fraction pouvez-vous dissoudre cette solution ?<br><br>
+<center>On peut dissoudre cette solution <input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4" onkeyup="noVirgule(this);"> 
+fois. Son pH sera alors de <input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);"> 
+et sa concentration en ions H<sub>3</sub>O<sup>+</sup> sera de <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8" onkeyup="noVirgule(this);">. 
+<rouge>(Ce résultat sera donné en écriture décimale avec une précision au cent millième.)</rouge></center><br><br>
+</form>
+<center><p class="consigne"><u>Exercice N°3:</u> Solution d’hydroxyde de sodium. &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<rouge>(Les puissances de 10 seront écrites dans les cases rouges.)</rouge>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction7()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_solutions_acido_basiques.html#aide_solutions_acido_basiques_7')" type="button"> 
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+La concentration en ions OH<sup>-</sup> d’une solution d’hydroxyde de sodium est : [OH<sup>-</sup>] = 1,6.10<sup>-2</sup> mol/L.<br><br>
+<form name="form7">
+Sachant que le produit ionique de l'eau [H<sub>3</sub>O<sup>+</sup>] x [OH<sup>-</sup>] = 10<sup>-14</sup>. Cette valeur est constante. 
+Calculer la concentration [H<sub>3</sub>O<sup>+</sup>], indiquer le pH de cette solution (le résultat sera arrondi au 
+dixième).<br><br>
+<center>[H<sub>3</sub>O<sup>+</sup>]  = <input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4" onkeyup="noVirgule(this);">
+	.10<sup><input style = "text-align: center; background-color:rgb(255, 127, 80)" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);"></sup>. 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Le pH est de <input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);">. 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Cette solution est une solution <select name = 'sol1'><option value = 'sol10'></option>  <option value = 'sol11'>augmente</option> 
+<option value = 'sol12'>diminue</option><option value = 'sol13'>acide</option><option value = 'sol14'>basique</option>
+<option value = 'sol15'>voisine</option><option value = 'sol16'>différente</option></select>.</center><br><br>
+On dilue cette solution 100 fois. Donner la nouvelle concentration [OH<sup>-</sup>], la nouvelle concentration [H<sub>3</sub>O<sup>+</sup>] et le pH de cette nouvelle solution (arrondi au dixième).<br><br>
+<center>[OH<sup>-</sup>] = <input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4" onkeyup="noVirgule(this);">
+	.10<sup><input style = "text-align: center; background-color:rgb(255, 127, 80)" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);"></sup>. 	
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[H<sub>3</sub>O<sup>+</sup>]  = <input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4" onkeyup="noVirgule(this);">
+	.10<sup><input style = "text-align: center; background-color:rgb(255, 127, 80)" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);"></sup>. 		
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;pH = <input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);">.</center><br><br>
+
+</form>
+</h3>
+
+
+<center><sommaire><a href= "Solutions_acido_basiques_action.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<br><br><br><br><br><br>
+</body>
+</html>

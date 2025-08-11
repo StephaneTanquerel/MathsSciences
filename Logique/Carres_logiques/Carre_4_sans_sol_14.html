@@ -1,0 +1,164 @@
+﻿<!-- saved from url=(0022)http://internet.e-mail -->
+<!DOCTYPE html>
+
+<html>
+    <head>
+        <meta charset="utf-8" />
+        <link rel="stylesheet" href="styleCarlog.css" />
+		<title>Les carrés logiques d'ordre quatre sans proposition de solution</title>
+
+		<script type="text/javascript">
+    function OnDragStart (target, evt)
+    {
+      evt.dataTransfer.effectAllowed = "copy";
+      evt.dataTransfer.setData("IdElement", target.id);
+      return false;
+    } 
+    function OnDropTarget (target, evt) {
+      var id = evt.dataTransfer.getData("IdElement");
+      evt.dataTransfer.dropEffect = "copy";
+      target.replaceChild(document.getElementById(id).cloneNode(true), target.childNodes[0]);
+      evt.preventDefault();
+	  /*alert(id);*/
+      return false;  
+    }
+	function FuncBtnOver(Btn){
+	if (Btn.className != 'FuncButtonDown'){Btn.className = 'FuncButtonUp';}
+	}
+	function FuncBtnOut(Btn){
+	Btn.className = 'FuncButton';
+	}
+	function FuncBtnDown(Btn){
+	Btn.className = 'FuncButtonDown';
+	}
+	
+	function fermer() { 
+	opener=self; 
+	self.close(); 
+	} 
+	function OuvrirFenetre(page) 
+	{
+	window.open(page,"popup","scrollbars=yes,left=100,width=550,height=350,");
+	}
+	
+	function changerCodeCouleur(targat) {
+		if (targat.parentElement.id != "ReponseA" && targat.parentElement.id != "ReponseB") {
+			if(targat.className == "vide"){
+				targat.className = "bon";
+				targat.style.border = "2px solid red";
+			}else if(targat.className == "bon"){
+				targat.className = "present";
+				targat.style.border = "0px solid red";
+				targat.style.borderBottom = "2px solid red";
+			}else if(targat.className == "present"){
+				targat.className = "absent";
+				targat.style.border = "0px solid red";
+				//targat.style.background-image = "images/cross.png";
+				targat.style.opacity = "0.4";
+			}else if(targat.className == "absent"){
+				targat.className = "vide";
+				targat.style.border = "0px solid red";
+				targat.style.opacity = "1";
+			}else{
+				targat.className = "vide";
+				changerCodeCouleur(targat);
+			}
+		}
+	}
+		
+	function correction(){
+		var ReponseA = document.getElementById("ReponseA").childNodes[0].id;// contenu de la premier case
+		var ReponseB = document.getElementById("ReponseB").childNodes[0].id;// contenu de la seconde
+		var ReponseC = document.getElementById("ReponseC").childNodes[0].id;// contenu de la troisième
+		var ReponseD = document.getElementById("ReponseD").childNodes[0].id;// contenu de la quatrième
+		if(ReponseA == "trois" && ReponseB == "sept" && ReponseC == "huit" && ReponseD == "cinq"){
+			alert("Bien, faites l'exercice suivant.");
+		}else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}	
+	}
+	
+		
+  </script>
+    </head>
+	
+	
+	<body>
+	
+	<h1>Les carrés logiques d'ordre quatre sans proposition de solution.</h1 >
+	<h1 id ="exercice_N">Exercice N°14:</h1 >
+	<p class = "espace_travail">
+	<center><table border="0" cellpadding="2" cellspacing="2" >
+	<tr>
+	<td><img draggable="false" onclick="changerCodeCouleur(this)" src="images/trois.jpg" alt="trois.jpg" id="trois"></td>
+	<td><img draggable="false" onclick="changerCodeCouleur(this)" src="images/sept.jpg" alt="sept.jpg" id="sept"></td>
+	<td><img draggable="false" onclick="changerCodeCouleur(this)" src="images/six.jpg" alt="six.jpg" id="six"></td>
+	<td><img draggable="false" onclick="changerCodeCouleur(this)" src="images/quatre.jpg" alt="quatre.jpg" id="quatre"></td>
+	<td><img draggable="false" src="images/accoladed.png" alt="accoladed.png" id="accoladed3"></td>
+	<td>2 bp</td>
+	</tr>
+    <tr>
+	<td><img draggable="false" onclick="changerCodeCouleur(this)" src="images/six.jpg" alt="six.jpg" id="six"></td>
+	<td><img draggable="false" onclick="changerCodeCouleur(this)" src="images/cinq.jpg" alt="cinq.jpg" id="cinq"></td>
+	<td><img draggable="false" onclick="changerCodeCouleur(this)" src="images/quatre.jpg" alt="quatre.jpg" id="quatre"></td>
+	<td><img draggable="false" onclick="changerCodeCouleur(this)" src="images/trois.jpg" alt="trois.jpg" id="trois"></td>
+	<td><img draggable="false" src="images/accoladed.png" alt="accoladed.png" id="accoladed3"></td>
+	<td>2 mp</td>
+	</tr>
+	<tr>
+	<td><img draggable="false" onclick="changerCodeCouleur(this)" src="images/cinq.jpg" alt="cinq.jpg" id="cinq"></td>
+	<td><img draggable="false" onclick="changerCodeCouleur(this)" src="images/huit.jpg" alt="huit.jpg" id="huit"></td>
+	<td><img draggable="false" onclick="changerCodeCouleur(this)" src="images/trois.jpg" alt="trois.jpg" id="trois"></td>
+	<td><img draggable="false" onclick="changerCodeCouleur(this)" src="images/six.jpg" alt="six.jpg" id="six"></td>
+	<td><img draggable="false" src="images/accoladed.png" alt="accoladed.png" id="accoladed3"></td>
+	<td>3 mp</td>
+	</tr>
+	<tr>
+	<td><img draggable="false" onclick="changerCodeCouleur(this)" src="images/trois.jpg" alt="trois.jpg" id="trois"></td>
+	<td><img draggable="false" onclick="changerCodeCouleur(this)" src="images/sept.jpg" alt="sept.jpg" id="sept"></td>
+	<td><img draggable="false" onclick="changerCodeCouleur(this)" src="images/quatre.jpg" alt="quatre.jpg" id="quatre"></td>
+	<td><img draggable="false" onclick="changerCodeCouleur(this)" src="images/cinq.jpg" alt="cinq.jpg" id="cinq"></td>
+	<td><img draggable="false" src="images/accoladed.png" alt="accoladed.png" id="accoladed3"></td>
+	<td>3 bp</td>
+	</tr>
+	</table>
+	</center>
+	
+	<center><table border="0" cellpadding="2" cellspacing="2" >
+	<tr>
+	<td> Solution: </td>
+	<td><div id="ReponseA" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	<td><div id="ReponseB" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	<td><div id="ReponseC" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	<td><div id="ReponseD" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	</table>
+	<tr>
+	
+	<div id = "instruction">Faites glisser les valeurs choisies parmi les valeurs proposées ci-dessous afin de donner la solution .</div>
+	<center><table border="0" cellpadding="5" cellspacing="5" >
+	<tr>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/deux.jpg" alt="deux.jpg" id="deux"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/trois.jpg" alt="trois.jpg" id="trois"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/quatre.jpg" alt="quatre.jpg" id="quatre"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/cinq.jpg" alt="cinq.jpg" id="cinq"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/six.jpg" alt="six.jpg" id="six"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/sept.jpg" alt="sept.jpg" id="sept"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/huit.jpg" alt="huit.jpg" id="huit"></td>
+    </tr>
+	<tr>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/Z.jpg" alt="Z.jpg" id="Z"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/O.jpg" alt="O.jpg" id="O"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/P.jpg" alt="P.jpg" id="P"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/T.jpg" alt="T.jpg" id="T"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/U.jpg" alt="U.jpg" id="U"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/V.jpg" alt="V.jpg" id="V"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/Q.jpg" alt="Q.jpg" id="Q"></td>
+    </tr>
+	</table>
+	</p>
+	<center><input value="Correction" onclick="correction()" type="button">
+	<input value="Méthode" onclick="javascript:OuvrirFenetre('Methode.html')"type="button" >
+	<input value="Aide" onclick="javascript:OuvrirFenetre('aide_4.html#aide4_s14')" type="button">
+	<input value="Fermer" onclick="fermer()" type="button">
+	</center>
+	</body>
+
+</html>

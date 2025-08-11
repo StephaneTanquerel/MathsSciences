@@ -1,0 +1,511 @@
+﻿<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html lang="fr">
+<?xml version="1.0" encoding="utf-8"?> 
+<head>
+ <meta charset="utf-8" />
+        <link rel="stylesheet" href="Stylestocker_energie.css" />
+  <title>Stocker l'énergie.</title>
+
+  <script type="text/javascript">
+   
+  function OnDragStart (target, evt)
+    {
+      evt.dataTransfer.effectAllowed = "copy";
+      evt.dataTransfer.setData("IdElement", target.id);
+      return false;
+    } 
+    function OnDropTarget (target, evt) {
+      var id = evt.dataTransfer.getData("IdElement");
+      evt.dataTransfer.dropEffect = "copy";
+      target.replaceChild(document.getElementById(id).cloneNode(true), target.childNodes[0]);
+      evt.preventDefault();
+      return false;  
+    }
+    function OnDropTargetOutils (target, evt){
+    	var image = new Image();
+    	image.src = localStorage.getItem('SrcCarte');
+    	image.id = localStorage.getItem('IdCarte');
+     	target.replaceChild(image, target.childNodes[0]);
+      	evt.preventDefault();
+      	return false;  
+    } 
+  
+function OuvrirFenetre(page) 
+	{
+	window.open(page,"popup","scrollbars=yes,left=50,width=400,height=500,");
+	}
+function fermer() { 
+	opener=self; 
+	self.close(); 
+	} 
+  
+function FuncBtnOver(Btn){
+if (Btn.className != 'FuncButtonDown'){Btn.className = 'FuncButtonUp';}
+}
+function FuncBtnOut(Btn){
+Btn.className = 'FuncButton';
+}
+function FuncBtnDown(Btn){
+Btn.className = 'FuncButtonDown';
+}
+
+function correction1(){
+		if (document.form1.elements[0].value == 0.34) {document.form1.elements[0].style.color ="black"}
+		else {document.form1.elements[0].style.color ="red"};
+		if (document.form1.elements[1].value == "-") {document.form1.elements[1].style.color ="black"}
+		else {document.form1.elements[1].style.color ="red"};
+		if (document.form1.elements[2].value == -0.76) {document.form1.elements[2].style.color ="black"}
+		else {document.form1.elements[2].style.color ="red"};
+		if (document.form1.elements[3].value == 1.1) {document.form1.elements[3].style.color ="black"}
+		else {document.form1.elements[3].style.color ="red"};
+		if ((document.form1.elements[0].value == 0.34) && (document.form1.elements[1].value == "-")
+		&& (document.form1.elements[2].value == -0.76) && (document.form1.elements[3].value == 1.1)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}	
+function correction2(){
+		if (document.form2.elements[0].value == "ex12") {document.form2.elements[0].style.color ="black"}
+		else {document.form2.elements[0].style.color ="red"};
+		if (document.form2.elements[1].value == "ex14") {document.form2.elements[1].style.color ="black"}
+		else {document.form2.elements[1].style.color ="red"};
+		if (document.form2.elements[2].value == "ex12") {document.form2.elements[2].style.color ="black"}
+		else {document.form2.elements[2].style.color ="red"};
+		if (document.form2.elements[3].value == "ex16") {document.form2.elements[3].style.color ="black"}
+		else {document.form2.elements[3].style.color ="red"};
+		if (document.form2.elements[4].value == "ex14") {document.form2.elements[4].style.color ="black"}
+		else {document.form2.elements[4].style.color ="red"};
+		if (document.form2.elements[5].value == "ex19") {document.form2.elements[5].style.color ="black"}
+		else {document.form2.elements[5].style.color ="red"};
+		if ((document.form2.elements[0].value == "ex12") && (document.form2.elements[1].value == "ex14") 
+		&& (document.form2.elements[2].value == "ex12") && (document.form2.elements[3].value == "ex16") 
+		&& (document.form2.elements[4].value == "ex14") && (document.form2.elements[5].value == "ex19")) {
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}	
+function correction3(){
+		if (document.form3.elements[0].value == "ex21") {document.form3.elements[0].style.color ="black"}
+		else {document.form3.elements[0].style.color ="red"};
+		if (document.form3.elements[1].value == "ex34") {document.form3.elements[1].style.color ="black"}
+		else {document.form3.elements[1].style.color ="red"};
+		if (document.form3.elements[2].value == 22) {document.form3.elements[2].style.color ="black"}
+		else {document.form3.elements[2].style.color ="red"};
+		if (document.form3.elements[3].value == "x") {document.form3.elements[3].style.color ="black"}
+		else {document.form3.elements[3].style.color ="red"};
+		if (document.form3.elements[4].value == 14.8) {document.form3.elements[4].style.color ="black"}
+		else {document.form3.elements[4].style.color ="red"};
+		if (document.form3.elements[5].value == 325.6) {document.form3.elements[5].style.color ="black"}
+		else {document.form3.elements[5].style.color ="red"};
+		if (document.form3.elements[6].value == 2.713) {document.form3.elements[6].style.color ="black"}
+		else {document.form3.elements[6].style.color ="red"};
+		if (document.form3.elements[7].value == 4.341) {document.form3.elements[7].style.color ="black"}
+		else {document.form3.elements[7].style.color ="red"};
+		if ((document.form3.elements[0].value == "ex21") && (document.form3.elements[1].value == "ex34")
+		&& (document.form3.elements[2].value == 22) && (document.form3.elements[3].value == "x")
+		&& (document.form3.elements[4].value == 14.8) && (document.form3.elements[5].value == 325.6)
+		&& (document.form3.elements[6].value == 2.713) && (document.form3.elements[7].value == 4.341)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}	
+function correction4(){
+		if (document.form4.elements[0].value == 3.6) {document.form4.elements[0].style.color ="black"}
+		else {document.form4.elements[0].style.color ="red"};
+		if (document.form4.elements[1].value == "ex41") {document.form4.elements[1].style.color ="black"}
+		else {document.form4.elements[1].style.color ="red"};
+		if (document.form4.elements[2].value == 600) {document.form4.elements[2].style.color ="black"}
+		else {document.form4.elements[2].style.color ="red"};
+		if (document.form4.elements[3].value == "ex45") {document.form4.elements[3].style.color ="black"}
+		else {document.form4.elements[3].style.color ="red"};
+		if (document.form4.elements[4].value == "ex34") {document.form4.elements[4].style.color ="black"}
+		else {document.form4.elements[4].style.color ="red"};
+		if (document.form4.elements[5].value == 0.6) {document.form4.elements[5].style.color ="black"}
+		else {document.form4.elements[5].style.color ="red"};
+		if (document.form4.elements[6].value == "x") {document.form4.elements[6].style.color ="black"}
+		else {document.form4.elements[6].style.color ="red"};
+		if (document.form4.elements[7].value == 3.6) {document.form4.elements[7].style.color ="black"}
+		else {document.form4.elements[7].style.color ="red"};
+		if (document.form4.elements[8].value == 2.16) {document.form4.elements[8].style.color ="black"}
+		else {document.form4.elements[8].style.color ="red"};
+		if ((document.form4.elements[0].value == 3.6) && (document.form4.elements[1].value == "ex41")
+		&& (document.form4.elements[2].value == 600) && (document.form4.elements[3].value == "ex45")
+		&& (document.form4.elements[4].value == "ex34") && (document.form4.elements[5].value == 0.6)
+		&& (document.form4.elements[6].value == "x") && (document.form4.elements[7].value == 3.6)
+		&& (document.form4.elements[8].value == 2.16)){
+			alert("Bien, vous venez de terminer la leçon.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}	
+
+		
+  </script>
+  
+</head>
+<body onload="cache()">
+<header>Stocker l'énergie à l'aide d'un système électrochimique..
+<h1>Auteur: Daniel GENELLE &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(Optimisé pour Mozilla Firefox.)&nbsp;&nbsp;
+	<div id="fermer"><input value="Fermer cette feuille de cours en action." onclick="window.close()"  type="button"></div>
+	</h1 >
+</header>
+<center><p class="consigne">Pour pouvoir lire les mots de vocabulaire cachés (fond jaune), il suffit de passer la souris sur le mot.<br>
+</center></p>
+<center><div id = "Part0">
+<h2><souligne>Sommaire</souligne></h2>
+</div></center>
+<h3>
+<sommaire><a href= "Stocker_energie_action.html#Part1">I)	Quels sont les principes des piles et des accumulateurs ?</a></sommaire><br>
+<sommaire1><a href= "Stocker_energie_action.html#Part2">1)	Fabriquer une pile :</a></sommaire1><br>
+<sommaire2><a href= "Stocker_energie_action.html#Part3">a)	Quelle différence entre une pile alcaline et saline ? </a></sommaire2><br>
+<sommaire2><a href= "Stocker_energie_action.html#Part4">b) Calculer la force électromotrice (f.e.m.) d’une pile.</a></sommaire2><br>
+<sommaire1><a href= "Stocker_energie_action.html#Part5">2)	Qu’est-ce qu’un accumulateur ?</a></sommaire1><br>
+<sommaire1><a href= "Stocker_energie_action.html#Part6">3)	Fabriquer un accumulateur :</a></sommaire1><br>
+<sommaire1><a href= "Stocker_energie_action.html#Part7">4)	Les accumulateurs au plomb des automobiles :</a></sommaire1><br>
+<sommaire><a href= "Stocker_energie_action.html#Part8">II)	Energie stockée par un accumulateur :</a></sommaire><br>
+<sommaire1><a href= "Stocker_energie_action.html#Part9">1)	Les caractéristiques d’un accumulateur :</a></sommaire1><br>
+<sommaire2><a href= "Stocker_energie_action.html#Part10">a)	Réaction d’oxydoréduction :</a></sommaire2><br>
+<sommaire2><a href= "Stocker_energie_action.html#Part11">b)	Un accumulateur est caractérisé par : </a></sommaire2><br>
+<sommaire2><a href= "Stocker_energie_action.html#Part12">c)	Capacité d’une association de batteries</a></sommaire2><br>
+<sommaire2><a href= "Stocker_energie_action.html#Part13">d)	La densité énergétique.</a></sommaire2><br>
+<sommaire><a href= "Stocker_energie_action.html#Part14">III) Supplément :</a></sommaire><br><br>
+
+<center><table border="1" cellpadding="2" cellspacing="2" >
+	<tr>
+	<td align="center"><img  src="images/Volta.png" alt="Volta.png" id="Volta"></td>
+	<td align="center">Dans les années 1800, le physicien <br>Alexandre Volta empila des rondelles de <br>cuivre et de zinc séparées 
+	par des linges <br>imbibés de solution d’acide sulfurique <br>(H<sup>+</sup>;SO<sub>4</sub><sup>2-</sup> ). Il 
+	découvrit ainsi que cette <br>pile de métaux produisait un courant <br>électrique. La première pile <br>
+	électrochimique venait de naître.</td>
+	<td align="center"><img  src="images/pile-volta.jpg" alt="pile-volta.jpg" id="pile-volta"></td>
+	</tr>
+</table></center><br>
+</h3>
+<center><sommaire><a href= "Stocker_energie_action.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<div id = "Part1">
+<h2><souligne>I)	Quels sont les principes des piles et des accumulateurs ?</souligne></h2>
+</div>
+<h3>
+Les piles convertissent l’énergie <span class="rouge">chimique</span> en énergie <span class="rouge">électrique</span> 
+grâce à un transfert spontané <span class="rouge">d’électrons</span> qui se produit entre deux couples oxydant-réducteur. 
+Les deux couples oxydant-réducteur n’étant pas en contact direct, le transfert d’électrons s’effectue par 
+l’intermédiaire du circuit électrique <span class="rouge">extérieur</span>. Les piles ou les accumulateurs sont 
+constitués de 3 éléments principaux conduisant le courant électrique : une électrode <span class="rouge">positive (la 
+cathode)</span>, une électrode <span class="rouge">négative (l’anode)</span> et un <span class="rouge">électrolyte</span>, 
+liquide ou gélifié contenant des <span class="rouge">ions</span>.<br><br>
+</h3>
+<center><sommaire><a href= "Stocker_energie_action.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<div id = "Part2">
+<h2><souligne2>1)	Fabriquer une pile :</souligne2></h2>
+</div>
+<h3>
+Voir T.P. N° 1 Comment fabriquer une pile ?<br><br>
+</h3>
+<center><sommaire><a href= "Stocker_energie_action.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<div id = "Part3">
+<h2><souligne3>a)	Quelle différence entre une pile alcaline et saline ? </souligne3></h2>
+</div>
+<center><table border="1" cellpadding="2" cellspacing="2" >
+	<tr>
+	<td align="center">La différence entre une pile alcaline et une pile saline se situe à plusieurs niveaux.
+Le premier, c'est la composition de l'électrolyte. L'électrolyte est une substance ou un composé qui, à l'état liquide ou en solution, permet le passage du courant électrique par déplacement d'ions. Les piles ont deux électrodes qui sont le pôle positif et le négatif et ces électrodes sont plongées dans l'électrolyte pour transformer l'énergie chimique en énergie électrique.	 
+Dans une pile alcaline, l'électrolyte est de la potasse ; le potassium est un métal alcalin ce qui donne le nom de pile alcaline. Dans une pile saline, l'électrolyte est du chlorure d'ammonium qui est un composé ionique que l'on appelait sel d'où le nom de pile saline.
+Une pile alcaline est plus chère car plus performante. Elle se décharge de manière progressive en 50 ou 60 heures, tandis qu'une pile saline va se décharger de manière régulière en environ 20 à 25 heures.<br><br>
+
+<a href="http://www.explic.com/15904-pile.htm" title="http://www.explic.com/15904-pile.htm" target="_blank">http://www.explic.com/15904-pile.htm</a>
+</td>
+	<td align="center"><img  src="images/Saline_Alcaline.png" alt="Saline_Alcaline.png" id="Saline_Alcaline"></td>
+	</tr>
+</table></center><br>
+</h3>
+<center><sommaire><a href= "Stocker_energie_action.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<div id = "Part4">
+<h2><souligne3>b) Calculer la force électromotrice (f.e.m.) d’une pile.</souligne3></h2>
+</div>
+<h3>
+Le transfert d’électrons dans une pile est spontané et se fait par le circuit extérieur de la pile. Il est dû à la 
+dissymétrie entre les couples rédox  Zn<sup>2+</sup>/Zn et Cu<sup>2+</sup>/Cu.<br>
+La force électromotrice (f.e.m.) de cette pile se calcule à l’aide de la table des potentiels standards de quelques 
+couples rédox suivante :<br><br>
+<center><img  src="images/Table.JPG" alt="Table.JPG" id="Table"></center><br><br>
+<center><p class="consigne">La force électromotrice E de la pile cuivre zinc étudiée en T.P. est : <rouge>Ecrire l'opération 
+telle qu'elle est proposée initialement, on mettra les opérateurs + ou - dans les cases vertes </rouge>
+<input value="Correction" onclick="correction1()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_stocker_energie.html#aide_stocker_energie_1')" type="button">
+<br><rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<h3>
+<form name="form1">
+<center>E = E<sup>0</sup><sub>Cu<sup>2+</sup>/Cu</sub> - E<sup>0</sup><sub>Zn<sup>2+</sup>/Zn</sub> = 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">
+&nbsp;<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> = 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> V.</center><br><br>
+</form>
+Lorsque la pile fonctionne, l’anode en Zinc s’use irréversiblement. Les piles hors d’usage doivent être recyclées.<br><br>
+<rouge>Conseil: regarde la vidéo ci-dessous par Profroques .</rouge><br>
+<a href="https://www.youtube.com/watch?v=qV7D0zsz844" title="Electrochimie : la pile  " target="_blank">Vidéo : Electrochimie : la pile   : ( 10 min 36 )</a><br><br>
+</h3>
+<div id = "Part5">
+<h2><souligne2>2)	Qu’est-ce qu’un accumulateur ?</souligne2></h2>
+</div>
+<h3>
+Un accumulateur est un dispositif destiné à stocker de l’énergie qui lui permettra de fournir un courant électrique. 
+Il est parfois appelé « à tort » pile rechargeable. Lorsque l’on parle d’éléments rechargeables, on utilise le terme 
+<span class="rouge">d’accumulateur</span>. On les distingue des piles électriques qui, par définition, ne sont pas 
+rechargeables. Les piles fournissent la quantité d’électricité prévue lors de leur fabrication. Après leur fin de vie, 
+il faut les recycler. En effet, les piles et les accumulateurs contiennent des métaux lourds (mercure, zinc, plomb, 
+cadmium) en grandes quantités. Ces métaux lourds sont connus pour être dangereux pour la santé et pour l’environnement : 
+une pile au mercure jetée dans la nature suffit pour contaminer 1m<sup>3</sup> de terre et 1 000 m<sup>3</sup> d’eau 
+pendant 50 ans !<br>
+En raison de la dangerosité des métaux lourds, la santé publique est également concernée par ces pollutions.<br>
+<decale>- Les intoxications au mercure sont possibles par inhalation ou ingestion. Manger des animaux contaminés par 
+le mercure est donc un vecteur d’intoxication. Ce métal est connu depuis l’antiquité pour provoquer des troubles 
+neurologiques : tremblements, difficultés d’élocution…</decale><br>
+<decale>- Les autres métaux lourds ont des effets tout aussi effrayants sur le système nerveux, le sang et les reins. </decale>
+</h3>
+<center><sommaire><a href= "Stocker_energie_action.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<div id = "Part6">
+<h2><souligne2>3)	Fabriquer un accumulateur :</souligne2></h2>
+</div>
+<h3>
+Voir le T.P. N° 2 Comment fabriquer un accumulateur au plomb ?<br><br>
+</h3>
+<center><sommaire><a href= "Stocker_energie_action.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<div id = "Part7">
+<h2><souligne2>4)	Les accumulateurs au plomb des automobiles :</souligne2></h2>
+</div>
+<h3>
+Les batteries d’automobile sont constituées d’accumulateurs au plomb. La tension mesurée aux bornes d’un accumulateur 
+est d’environ 2 V. Pour obtenir la tension recherchée (6V, 12 V, 24 V), Les accumulateurs sont montés en série et 
+constituent une batterie d’accumulateurs.<br>
+Chaque accumulateur comprend deux électrodes en plomb (Pb) dont l’une est recouverte de dioxyde de plomb (PbO<sub>2</sub>) 
+baignant dans une solution aqueuse d’acide sulfurique.<br><br>
+<decale><u>Au cours de la décharge</u>, l’accumulateur est un générateur de courant continu. Il se comporte comme une 
+pile. Les réactions sont spontanées : la borne négative est le siège d’une <span class="rouge">oxydation (perte d'
+électrons)</span>  </decale><br><br>
+<center><grand>Pb &#8594; Pb<sup>2+</sup> + 2 e<sup>–</sup></grand></center><br><br>
+tandis qu’une <span class="rouge">réduction (gain d'électrons)</span> se déroule à la borne positive.<br><br>
+<center><grand>PbO<sub>2</sub> + 4 H<sup>+</sup> + 2 e<sup>–</sup> &#8594; Pb<sup>2+</sup> + 2 H<sub>2</sub>O</grand></center><br><br>
+<decale><u>Au cours de la charge</u>, l’accumulateur fonctionne en récepteur : sa borne négative est reliée à la borne 
+négative d’un générateur et sa borne positive est reliée à la borne positive de ce générateur. Le générateur délivre 
+une tension continue supérieure à celle de l’accumulateur et impose le sens du courant. Les réactions chimiques sont 
+des réactions forcées, en sens inverse de celles observées au cours de la décharge.</decale><br><br> 
+<center><grand>Pb<sup>2+</sup> + 2 e<sup>–</sup> &#8594; Pb</grand><br> et <br>
+<grand>Pb<sup>2+</sup> + 2 H<sub>2</sub>O &#8594; PbO<sub>2</sub> + 4 H<sup>+</sup> + 2 e<sup>–</sup></grand></center><br><br>
+Les réactifs sont régénérés. À la fin de la charge, l’accumulateur peut être à nouveau utilisé en générateur de 
+courant continu.<br><br>
+<center><img  src="images/plomb-ouvertes.png" alt="plomb-ouvertes.png" id="plomb-ouvertes"></center><br><br>
+</h3>
+<center><sommaire><a href= "Stocker_energie_action.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<div id = "Part8">
+<h2><souligne>II)	Energie stockée par un accumulateur :</souligne></h2>
+</div>
+<div id = "Part9">
+<h2><souligne2>1)	Les caractéristiques d’un accumulateur :</souligne2></h2>
+</div>
+<h3>
+Les types d'accumulateur les plus courants sont de type Plomb-acide, Ni-Cd (nickel-cadnium), Ni-MH (nickel-métal 
+hydrure), Lithium-ion... <br><br>
+</h3>
+<center><sommaire><a href= "Stocker_energie_action.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<div id = "Part10">
+<h2><souligne3>a)	Réaction d’oxydoréduction :</souligne3></h2>
+</div>
+<h3>
+Lors de la transformation électrochimique, les réactions chimiques mises en jeu aux électrodes sont des réactions 
+<span class="rouge">d’oxydoréduction</span>. Le transfert d’électrons se fait par le circuit extérieur de la pile ou 
+de l’accumulateur.<br>
+Durant la décharge, l’anode (borne négative) subit une <span class="rouge">oxydation (perte d’électrons)</span> et la 
+cathode (borne positive) subit une <span class="rouge">réduction (gain d’électrons)</span>.<br><br>
+</h3>
+<center><sommaire><a href= "Stocker_energie_action.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<div id = "Part11">
+<h2><souligne3>b)	 Un accumulateur est caractérisé par :</souligne3></h2>
+</div>
+<h3>
+<decale>- Sa capacité Q à garder la charge dans le temps, ce qui correspond à la quantité d'électricité emmagasinée 
+par l'accumulateur.  Elle se mesure en Ah ou mAh , en multipliant un courant constant I par le temps de charge/décharge 
+t. Cette capacité diminue au fur et à mesure de la vie de l'accumulateur. </decale><br>
+<center><grand><span class="rouge">Q = I.t</span></grand></center><br>
+<decale>-	L'énergie stockée dans la batterie E (en Wh) est égale à sa charge électrique Q (en Ah) multipliée par la 
+tension moyenne U (en V) sous laquelle cette charge est déchargée. </decale><br>
+<center><grand><span class="rouge">E = Q.U</span></grand></center><br><br>
+<u>Exemple :</u> Batterie 12 V / 50 Ah / 420 A  (Tension / capacité / courant maxi)<br><br>
+</h3>
+<center><sommaire><a href= "Stocker_energie_action.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<div id = "Part12">
+<h2><souligne3>c)	Capacité d’une association de batteries :</souligne3></h2>
+</div>
+<h3>
+On distinguera les associations en série (l’intensité est constante, les tensions s’additionnent),  des associations 
+en parallèle (ou dérivation) ou c’est l’inverse (la tension est constante, les intensités s’additionnent.)<br><br>
+<center><img  src="images/Branchement.JPG" alt="Branchement.JPG" id="Branchement"></center><br><br>
+</h3>
+<center><sommaire><a href= "Stocker_energie_action.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<div id = "Part13">
+<h2><souligne3>d)	La densité énergétique :</souligne3></h2>
+</div>
+<h3>
+C’est la quantité d’énergie stockée par unité de masse ou de volume. Elle s’exprime en Wh/kg ou en Wh/L.<br><br>
+<center>Comparaison de différentes technologies utilisées dans les batteries.<br><br>
+<table border="1" cellpadding="2" cellspacing="2" >
+	<tr>
+	<th>Type de batterie</th>
+	<th>Densité énergétique<br>(Wh/kg)</th>
+	<th>Plage de puissance</th>
+	<th>Rendement</th>
+	<th>Utilisation</th>
+	</tr>
+	<tr>
+	<td align="center">Plomb</td>
+	<td align="center">50</td>
+	<td align="center">100 W à 10 MW</td>
+	<td align="center">70 à 85 %</td>
+	<td align="center">Véhicules routiers, véhicules <br>électriques, site isolé non raccordé au <br>réseau.</td>
+	</tr>
+	</tr>
+	<tr>
+	<td align="center">NiCd <br>Nickel-Cadmium</td>
+	<td align="center">50</td>
+	<td align="center">Quelques watts</td>
+	<td align="center">70 à 80 %</td>
+	<td align="center">Outillage portatif, rasoirs <br>électriques.</td>
+	</tr>
+	</tr>
+	<tr>
+	<td align="center">NiMH <br>Nickel Métal Hydrure</td>
+	<td align="center">75</td>
+	<td align="center">Quelques watts</td>
+	<td align="center">70 à 80 %</td>
+	<td align="center">Téléphones portables, appareils <br>photo, rasoirs électriques.</td>
+	</tr>
+	</tr>
+	<tr>
+	<td align="center">Li-ion <br>Lithium-ion</td>
+	<td align="center">300</td>
+	<td align="center">100 W à 10 MW</td>
+	<td align="center">85 à 90 %</td>
+	<td align="center">Téléphones portables, véhicules <br>électriques, appareils photo, <br>ordinateurs portables.</td>
+	</tr>
+	</tr>
+	<tr>
+	<td align="center">Li-Pol <br>Lithium polymère</td>
+	<td align="center">120</td>
+	<td align="center">100 W à 10 MW</td>
+	<td align="center">85 à 90 %</td>
+	<td align="center">Véhicules électriques légers, <br>téléphones portables.</td>
+	</tr>
+	</tr>
+	<tr>
+	<td align="center">Na-S <br>Sodium-Soufre</td>
+	<td align="center">100 à 120</td>
+	<td align="center">50 kW à 10 MW</td>
+	<td align="center">85 à 90 %</td>
+	<td align="center">Stockage d'énergie intégré à un <br>système de production d'électricité.</td>
+	</tr>
+</table>
+</center><br><br>
+<rouge>Conseil: regarde la vidéo ci-dessous par Bosch .</rouge><br>
+<a href="https://youtu.be/uyMA7padCKk" title="L’accumulateur au plomb (batterie de voiture) " target="_blank">Vidéo : L’accumulateur au plomb (batterie de voiture)   : ( 2 min 02 )</a><br><br>
+<rouge>Conseil: regarde la vidéo ci-dessous par ScienceLoop .</rouge><br>
+<a href="https://www.youtube.com/watch?v=VQyooUrr5B8" title="Les batteries Lithium-ion " target="_blank">Vidéo : Les batteries Lithium-ion   : ( 4 min 11 )</a><br><br>
+<center><p class="consigne"><u>Exercice N°1:</u> Citer deux critères et les commenter qui font que l’on choisisse plus facilement des 
+batteries Li-ion que des batteries au plomb. <rouge>Prendre les critères dans l'ordre d'apparition du tableau. </rouge>
+<input value="Correction" onclick="correction2()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_stocker_energie.html#aide_stocker_energie_2')" type="button">
+<br><rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<h3>
+<form name="form2">
+Les critères sont <select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex11'>le type de batterie</option>
+<option value = 'ex12'>la densité énergétique</option><option value = 'ex13'>La plage de puissance</option><option value = 'ex14'>rendement</option>
+<option value = 'ex15'>l'utilisation</option><option value = 'ex16'>supérieure</option><option value = 'ex17'>inférieure</option>
+<option value = 'ex18'>lourdes</option><option value = 'ex19'>légères</option></select>  et le 
+<select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex11'>le type de batterie</option>
+<option value = 'ex12'>la densité énergétique</option><option value = 'ex13'>La plage de puissance</option><option value = 'ex14'>rendement</option>
+<option value = 'ex15'>l'utilisation</option><option value = 'ex16'>supérieure</option><option value = 'ex17'>inférieure</option>
+<option value = 'ex18'>lourdes</option><option value = 'ex19'>légères</option></select> , en effet 
+<select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex11'>le type de batterie</option>
+<option value = 'ex12'>la densité énergétique</option><option value = 'ex13'>La plage de puissance</option><option value = 'ex14'>rendement</option>
+<option value = 'ex15'>l'utilisation</option><option value = 'ex16'>supérieure</option><option value = 'ex17'>inférieure</option>
+<option value = 'ex18'>lourdes</option><option value = 'ex19'>légères</option></select>  est nettement 
+<select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex11'>le type de batterie</option>
+<option value = 'ex12'>la densité énergétique</option><option value = 'ex13'>La plage de puissance</option><option value = 'ex14'>rendement</option>
+<option value = 'ex15'>l'utilisation</option><option value = 'ex16'>supérieure</option><option value = 'ex17'>inférieure</option>
+<option value = 'ex18'>lourdes</option><option value = 'ex19'>légères</option></select>  pour une batterie au Li-ion 
+que pour une batterie au plomb et son <select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex11'>le type de batterie</option>
+<option value = 'ex12'>la densité énergétique</option><option value = 'ex13'>La plage de puissance</option><option value = 'ex14'>rendement</option>
+<option value = 'ex15'>l'utilisation</option><option value = 'ex16'>supérieure</option><option value = 'ex17'>inférieure</option>
+<option value = 'ex18'>lourdes</option><option value = 'ex19'>légères</option></select>  est supérieur. 
+Les batteries Li-ion sont donc plus <select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex11'>le type de batterie</option>
+<option value = 'ex12'>la densité énergétique</option><option value = 'ex13'>La plage de puissance</option><option value = 'ex14'>rendement</option>
+<option value = 'ex15'>l'utilisation</option><option value = 'ex16'>supérieure</option><option value = 'ex17'>inférieure</option>
+<option value = 'ex18'>lourdes</option><option value = 'ex19'>légères</option></select>  que les batteries au plomb 
+pour une même énergie stockée.<br><br>
+</form>
+<center><p class="consigne"><u>Exercice N°2:</u> Les batteries d’accumulateurs Lithium Polymère (LiPo) équipent la plupart des drones. Répondre aux questions. 
+<input value="Correction" onclick="correction3()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_stocker_energie.html#aide_stocker_energie_3')" type="button">
+<br><rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<h3>
+<form name="form3">
+1)	Sous quelle forme est stockée l’énergie ?<br><br>
+<center>L’énergie est stockée sous forme d’énergie <select name = 'ex2'> <option value = 'ex20'></option> <option value = 'ex21'>chimique</option>
+<option value = 'ex22'>électrique</option><option value = 'ex23'>lumineuse</option><option value = 'ex24'>mécanique</option>
+<option value = 'ex25'>Thermique</option></select>.</center><br><br>
+2)	Les grandeurs inscrites sur la batterie sont : 4 cells, 14,8 V, 325,6 W.h et 22 000 mA.h.<br><br>
+<decale>a)	Vérifier que l’énergie E stockée dans la pile est bien 325,6 W.h.</decale><rouge>On remplacera les valeurs 
+de la formule choisie dans l'ordre d'apparition des lettres. On mettra l'opérateur +, -, x ou / dans la case verte.</rouge><br><br>
+<center>E = <select name = 'ex3'> <option value = 'ex30'></option> <option value = 'ex31'>I.t</option>
+<option value = 'ex32'>I/t</option><option value = 'ex33'>t/I</option><option value = 'ex34'>Q.U</option>
+<option value = 'ex35'>Q/U</option><option value = 'ex36'>U/Q</option></select> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);">
+&nbsp;<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);"> = 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);"> W.h.</center><br><br>
+<decale>b)	Les batteries LiPo et NiMh ont respectivement une densité énergétique de 120 W.h/kg et 75 W.h/kg. Calculer 
+la masse à 10<sup>-3</sup> près de chaque batterie pour la même énergie E stockée calculée précédemment.</decale><br><br>
+<center>Pour la batterie LiPo :	m<sub>LiPO</sub> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);"> kg.<br><br>
+Pour la batterie NiMh :	m<sub>NiMh</sub> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);"> kg.</center><br><br>
+</form>
+<center><p class="consigne"><u>Exercice N°3:</u> Voici une batterie de lampe à dynamo formé de plusieurs accumulateurs. Répondre aux questions. 
+<input value="Correction" onclick="correction4()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_stocker_energie.html#aide_stocker_energie_4')" type="button">
+<br><rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<h3>
+<center><img  src="images/NiMh.JPG" alt="NiMh.JPG" id="NiMh"></center><br><br>
+<form name="form4">
+1)	Pour cette batterie, donner :<br><br>
+<decale>a)	La tension disponible.</decale><br><br>
+<center>La tension disponible est <input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);"> 
+<select name = 'ex4'> <option value = 'ex40'></option> <option value = 'ex41'>V</option>
+<option value = 'ex42'>mV</option><option value = 'ex43'>A</option><option value = 'ex44'>A.h</option>
+<option value = 'ex45'>mA.h</option></select>.</center><br><br>
+<decale>b)	La capacité lue sur le document.</decale><br><br>
+<center>La capacité est de <input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);"> 
+<select name = 'ex4'> <option value = 'ex40'></option> <option value = 'ex41'>V</option>
+<option value = 'ex42'>mV</option><option value = 'ex43'>A</option><option value = 'ex44'>A.h</option>
+<option value = 'ex45'>mA.h</option></select>.</center><br><br>
+
+2)	Calculer l’énergie stockée E. <rouge>On remplacera les valeurs de la formule choisie dans l'ordre d'apparition 
+des lettres. On mettra l'opérateur +, -, x ou / dans la case verte.</rouge><br><br>
+<center>E = <select name = 'ex3'> <option value = 'ex30'></option> <option value = 'ex31'>I.t</option>
+<option value = 'ex32'>I/t</option><option value = 'ex33'>t/I</option><option value = 'ex34'>Q.U</option>
+<option value = 'ex35'>Q/U</option><option value = 'ex36'>U/Q</option></select> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);">
+&nbsp;<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);"> = 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);"> W.h.</center><br><br>
+
+
+</form>
+</h3>
+<center><sommaire><a href= "Stocker_energie_action.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<div id = "Part14">
+<h2><souligne>III) Supplément :</h2>
+</div>
+<h3>
+<rouge>Conseil: regarde la vidéo ci-dessous de C'est pas sorcier (26 min 01) .</rouge><br>
+<a href="https://www.youtube.com/watch?v=mItO3l82Ic0" title="Piles et batteries " target="_blank">Vidéo : Piles et batteries  ( 26 min 01 )</a><br><br>
+</h3>
+<center><sommaire><a href= "Stocker_energie_action.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<br><br><br><br><br><br><br><br><br>
+</body>
+</html>

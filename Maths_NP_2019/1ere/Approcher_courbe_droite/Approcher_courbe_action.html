@@ -1,0 +1,904 @@
+﻿<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html lang="fr">
+<?xml version="1.0" encoding="utf-8"?> 
+<head>
+ <meta charset="utf-8" />
+        <link rel="stylesheet" href="Style_approcher_courbe.css" />
+  <title>Approcher une courbe par une droite.</title>
+
+  <script type="text/javascript">
+   
+  function OnDragStart (target, evt)
+    {
+      evt.dataTransfer.effectAllowed = "copy";
+      evt.dataTransfer.setData("IdElement", target.id);
+      return false;
+    } 
+    function OnDropTarget (target, evt) {
+      var id = evt.dataTransfer.getData("IdElement");
+      evt.dataTransfer.dropEffect = "copy";
+      target.replaceChild(document.getElementById(id).cloneNode(true), target.childNodes[0]);
+      evt.preventDefault();
+      return false;  
+    }
+    function OnDropTargetOutils (target, evt){
+    	var image = new Image();
+    	image.src = localStorage.getItem('SrcCarte');
+    	image.id = localStorage.getItem('IdCarte');
+     	target.replaceChild(image, target.childNodes[0]);
+      	evt.preventDefault();
+      	return false;  
+    } 
+  
+function OuvrirFenetre(page) 
+	{
+	window.open(page,"popup","scrollbars=yes,left=50,width=400,height=500,");
+	}
+function fermer() { 
+	opener=self; 
+	self.close(); 
+	} 
+  
+function FuncBtnOver(Btn){
+if (Btn.className != 'FuncButtonDown'){Btn.className = 'FuncButtonUp';}
+}
+function FuncBtnOut(Btn){
+Btn.className = 'FuncButton';
+}
+function FuncBtnDown(Btn){
+Btn.className = 'FuncButtonDown';
+}
+function noVirgule(obj)
+{
+obj.value=obj.value.replace(/,/g,'.');
+obj.value=obj.value.replace(/ /g,'');
+}
+
+
+function correction1(){
+		if (document.form1.elements[0].value == -3) {document.form1.elements[0].style.color ="black"}
+		else {document.form1.elements[0].style.color ="red"};
+		if (document.form1.elements[1].value == "+") {document.form1.elements[1].style.color ="black"}
+		else {document.form1.elements[1].style.color ="red"};
+		if (document.form1.elements[2].value == "b") {document.form1.elements[2].style.color ="black"}
+		else {document.form1.elements[2].style.color ="red"};
+		if (document.form1.elements[3].value == -1) {document.form1.elements[3].style.color ="black"}
+		else {document.form1.elements[3].style.color ="red"};
+		if (document.form1.elements[4].value == 5) {document.form1.elements[4].style.color ="black"}
+		else {document.form1.elements[4].style.color ="red"};
+		if (document.form1.elements[5].value == 5) {document.form1.elements[5].style.color ="black"}
+		else {document.form1.elements[5].style.color ="red"};
+		if (document.form1.elements[6].value == -1) {document.form1.elements[6].style.color ="black"}
+		else {document.form1.elements[6].style.color ="red"};
+		if (document.form1.elements[7].value == 5) {document.form1.elements[7].style.color ="black"}
+		else {document.form1.elements[7].style.color ="red"};
+		if (document.form1.elements[8].value == 3) {document.form1.elements[8].style.color ="black"}
+		else {document.form1.elements[8].style.color ="red"};
+		if (document.form1.elements[9].value == 5) {document.form1.elements[9].style.color ="black"}
+		else {document.form1.elements[9].style.color ="red"};
+		if (document.form1.elements[10].value == "-") {document.form1.elements[10].style.color ="black"}
+		else {document.form1.elements[10].style.color ="red"};
+		if (document.form1.elements[11].value == 3) {document.form1.elements[11].style.color ="black"}
+		else {document.form1.elements[11].style.color ="red"};
+		if (document.form1.elements[12].value == 2) {document.form1.elements[12].style.color ="black"}
+		else {document.form1.elements[12].style.color ="red"};
+		if (document.form1.elements[13].value == -3) {document.form1.elements[13].style.color ="black"}
+		else {document.form1.elements[13].style.color ="red"};
+		if (document.form1.elements[14].value == "+") {document.form1.elements[14].style.color ="black"}
+		else {document.form1.elements[14].style.color ="red"};
+		if (document.form1.elements[15].value == 2) {document.form1.elements[15].style.color ="black"}
+		else {document.form1.elements[15].style.color ="red"};
+		if ((document.form1.elements[0].value == -3) && (document.form1.elements[1].value == "+")
+		&& (document.form1.elements[2].value == "b") && (document.form1.elements[3].value == -1) 
+		&& (document.form1.elements[4].value == 5) && (document.form1.elements[5].value == 5)
+		&& (document.form1.elements[6].value == -1) && (document.form1.elements[7].value == 5) 
+		&& (document.form1.elements[8].value == 3) && (document.form1.elements[9].value == 5) 
+		&& (document.form1.elements[10].value == "-") && (document.form1.elements[11].value == 3)
+		&& (document.form1.elements[12].value == 2) && (document.form1.elements[13].value == -3)
+		&& (document.form1.elements[14].value == "+") && (document.form1.elements[15].value == 2)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}	
+function correction2(){
+		if (document.form2.elements[0].value == 1) {document.form2.elements[0].style.color ="black"}
+		else {document.form2.elements[0].style.color ="red"};
+		if (document.form2.elements[1].value == 4) {document.form2.elements[1].style.color ="black"}
+		else {document.form2.elements[1].style.color ="red"};
+		if (document.form2.elements[2].value == 4) {document.form2.elements[2].style.color ="black"}
+		else {document.form2.elements[2].style.color ="red"};
+		if (document.form2.elements[3].value == 2) {document.form2.elements[3].style.color ="black"}
+		else {document.form2.elements[3].style.color ="red"};
+		if (document.form2.elements[4].value == -3) {document.form2.elements[4].style.color ="black"}
+		else {document.form2.elements[4].style.color ="red"};
+		if (document.form2.elements[5].value == 2) {document.form2.elements[5].style.color ="black"}
+		else {document.form2.elements[5].style.color ="red"};
+		if (document.form2.elements[6].value == -1.5) {document.form2.elements[6].style.color ="black"}
+		else {document.form2.elements[6].style.color ="red"};
+		if (document.form2.elements[7].value == -1.5) {document.form2.elements[7].style.color ="black"}
+		else {document.form2.elements[7].style.color ="red"};
+		if (document.form2.elements[8].value == "+") {document.form2.elements[8].style.color ="black"}
+		else {document.form2.elements[8].style.color ="red"};
+		if (document.form2.elements[9].value == "b") {document.form2.elements[9].style.color ="black"}
+		else {document.form2.elements[9].style.color ="red"};
+		if (document.form2.elements[10].value == 2) {document.form2.elements[10].style.color ="black"}
+		else {document.form2.elements[10].style.color ="red"};
+		if (document.form2.elements[11].value == 4) {document.form2.elements[11].style.color ="black"}
+		else {document.form2.elements[11].style.color ="red"};
+		if (document.form2.elements[12].value == 4) {document.form2.elements[12].style.color ="black"}
+		else {document.form2.elements[12].style.color ="red"};
+		if (document.form2.elements[13].value == -1.5) {document.form2.elements[13].style.color ="black"}
+		else {document.form2.elements[13].style.color ="red"};
+		if (document.form2.elements[14].value == 2) {document.form2.elements[14].style.color ="black"}
+		else {document.form2.elements[14].style.color ="red"};
+		if (document.form2.elements[15].value == 4) {document.form2.elements[15].style.color ="black"}
+		else {document.form2.elements[15].style.color ="red"};
+		if (document.form2.elements[16].value == -3) {document.form2.elements[16].style.color ="black"}
+		else {document.form2.elements[16].style.color ="red"};
+		if (document.form2.elements[17].value == 4) {document.form2.elements[17].style.color ="black"}
+		else {document.form2.elements[17].style.color ="red"};
+		if (document.form2.elements[18].value == "+") {document.form2.elements[18].style.color ="black"}
+		else {document.form2.elements[18].style.color ="red"};
+		if (document.form2.elements[19].value == 3) {document.form2.elements[19].style.color ="black"}
+		else {document.form2.elements[19].style.color ="red"};
+		if (document.form2.elements[20].value == 7) {document.form2.elements[20].style.color ="black"}
+		else {document.form2.elements[20].style.color ="red"};
+		if (document.form2.elements[21].value == -1.5) {document.form2.elements[21].style.color ="black"}
+		else {document.form2.elements[21].style.color ="red"};
+		if (document.form2.elements[22].value == "+") {document.form2.elements[22].style.color ="black"}
+		else {document.form2.elements[22].style.color ="red"};
+		if (document.form2.elements[23].value == 7) {document.form2.elements[23].style.color ="black"}
+		else {document.form2.elements[23].style.color ="red"};
+		if ((document.form2.elements[0].value == 1) && (document.form2.elements[1].value == 4)
+		&& (document.form2.elements[2].value == 4) && (document.form2.elements[3].value == 2) 
+		&& (document.form2.elements[4].value == -3) && (document.form2.elements[5].value == 2)
+		&& (document.form2.elements[6].value == -1.5) && (document.form2.elements[7].value == -1.5) 
+		&& (document.form2.elements[8].value == "+") && (document.form2.elements[9].value == "b") 
+		&& (document.form2.elements[10].value == 2) && (document.form2.elements[11].value == 4)
+		&& (document.form2.elements[12].value == 4) && (document.form2.elements[13].value == -1.5)
+		&& (document.form2.elements[14].value == 2) && (document.form2.elements[15].value == 4)
+		&& (document.form2.elements[16].value == -3) && (document.form2.elements[17].value == 4)
+		&& (document.form2.elements[18].value == "+") && (document.form2.elements[19].value == 3)
+		&& (document.form2.elements[20].value == 7) && (document.form2.elements[21].value == -1.5)
+		&& (document.form2.elements[22].value == "+") && (document.form2.elements[23].value == 7)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}	
+function correction3(){
+		if (document.form3.elements[0].value == "ex12") {document.form3.elements[0].style.color ="black"}
+		else {document.form3.elements[0].style.color ="red"};
+		if ((document.form3.elements[0].value == "ex12")){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction4(){
+		if (document.form4.elements[0].value == 6) {document.form4.elements[0].style.color ="black"}
+		else {document.form4.elements[0].style.color ="red"};
+		if (document.form4.elements[1].value == 4) {document.form4.elements[1].style.color ="black"}
+		else {document.form4.elements[1].style.color ="red"};
+		if (document.form4.elements[2].value == -2) {document.form4.elements[2].style.color ="black"}
+		else {document.form4.elements[2].style.color ="red"};
+		if (document.form4.elements[3].value == -4) {document.form4.elements[3].style.color ="black"}
+		else {document.form4.elements[3].style.color ="red"};
+		if (document.form4.elements[4].value == 0) {document.form4.elements[4].style.color ="black"}
+		else {document.form4.elements[4].style.color ="red"};
+		if ((document.form4.elements[0].value == 6) && (document.form4.elements[1].value == 4)
+		&& (document.form4.elements[2].value == -2) && (document.form4.elements[3].value == -4)
+		&& (document.form4.elements[4].value == 0)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}	
+function correction5(){
+		if (document.form5.elements[0].value == 3) {document.form5.elements[0].style.color ="black"}
+		else {document.form5.elements[0].style.color ="red"};
+		if (document.form5.elements[1].value == 3) {document.form5.elements[1].style.color ="black"}
+		else {document.form5.elements[1].style.color ="red"};
+		if (document.form5.elements[2].value == "+") {document.form5.elements[2].style.color ="black"}
+		else {document.form5.elements[2].style.color ="red"};
+		if (document.form5.elements[3].value == 2) {document.form5.elements[3].style.color ="black"}
+		else {document.form5.elements[3].style.color ="red"};
+		if (document.form5.elements[4].value == 3) {document.form5.elements[4].style.color ="black"}
+		else {document.form5.elements[4].style.color ="red"};
+		if (document.form5.elements[5].value == 3) {document.form5.elements[5].style.color ="black"}
+		else {document.form5.elements[5].style.color ="red"};
+		if (document.form5.elements[6].value == "-") {document.form5.elements[6].style.color ="black"}
+		else {document.form5.elements[6].style.color ="red"};
+		if (document.form5.elements[7].value == 2) {document.form5.elements[7].style.color ="black"}
+		else {document.form5.elements[7].style.color ="red"};
+		if ((document.form5.elements[0].value == 3) && (document.form5.elements[1].value == 3)
+		&& (document.form5.elements[2].value == "+") && (document.form5.elements[3].value == 2)
+		&& (document.form5.elements[4].value == 3) && (document.form5.elements[5].value == 3)
+		&& (document.form5.elements[6].value == "-") && (document.form5.elements[7].value == 2)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}		
+function correction6(){
+		if (document.form6.elements[0].value == "ex22") {document.form6.elements[0].style.color ="black"}
+		else {document.form6.elements[0].style.color ="red"};
+		if (document.form6.elements[1].value == 0) {document.form6.elements[1].style.color ="black"}
+		else {document.form6.elements[1].style.color ="red"};
+		if (document.form6.elements[2].value == -4) {document.form6.elements[2].style.color ="black"}
+		else {document.form6.elements[2].style.color ="red"};
+		if (document.form6.elements[3].value == "ex21") {document.form6.elements[3].style.color ="black"}
+		else {document.form6.elements[3].style.color ="red"};
+		if (document.form6.elements[4].value == "") {document.form6.elements[4].style.color ="black"}
+		else {document.form6.elements[4].style.color ="red"};
+		if (document.form6.elements[5].value == "ex21") {document.form6.elements[5].style.color ="black"}
+		else {document.form6.elements[5].style.color ="red"};
+		if (document.form6.elements[6].value == "") {document.form6.elements[6].style.color ="black"}
+		else {document.form6.elements[6].style.color ="red"};
+		if (document.form6.elements[7].value == "ex22") {document.form6.elements[7].style.color ="black"}
+		else {document.form6.elements[7].style.color ="red"};
+		if (document.form6.elements[8].value == -1) {document.form6.elements[8].style.color ="black"}
+		else {document.form6.elements[8].style.color ="red"};
+		if (document.form6.elements[9].value == "ex21") {document.form6.elements[9].style.color ="black"}
+		else {document.form6.elements[9].style.color ="red"};
+		if (document.form6.elements[10].value == "") {document.form6.elements[10].style.color ="black"}
+		else {document.form6.elements[10].style.color ="red"};
+		if (document.form6.elements[11].value == "") {document.form6.elements[11].style.color ="black"}
+		else {document.form6.elements[11].style.color ="red"};
+		if (document.form6.elements[12].value == "") {document.form6.elements[12].style.color ="black"}
+		else {document.form6.elements[12].style.color ="red"};
+		if (document.form6.elements[13].value == "ex22") {document.form6.elements[13].style.color ="black"}
+		else {document.form6.elements[13].style.color ="red"};
+		if (document.form6.elements[14].value == "") {document.form6.elements[14].style.color ="black"}
+		else {document.form6.elements[14].style.color ="red"};
+		if (document.form6.elements[15].value == "-") {document.form6.elements[15].style.color ="black"}
+		else {document.form6.elements[15].style.color ="red"};
+		if (document.form6.elements[16].value == 8) {document.form6.elements[16].style.color ="black"}
+		else {document.form6.elements[16].style.color ="red"};
+		if ((document.form6.elements[0].value == "ex22") && (document.form6.elements[1].value == 0)
+		&& (document.form6.elements[2].value == -4) && (document.form6.elements[3].value == "ex21") 
+		&& (document.form6.elements[4].value == "") && (document.form6.elements[5].value == "ex21")
+		&& (document.form6.elements[6].value == "") && (document.form6.elements[7].value == "ex22") 
+		&& (document.form6.elements[8].value == -1) && (document.form6.elements[9].value == "ex21") 
+		&& (document.form6.elements[10].value == "") && (document.form6.elements[11].value == "")
+		&& (document.form6.elements[12].value == "") && (document.form6.elements[13].value == "ex22")
+		&& (document.form6.elements[14].value == "") && (document.form6.elements[15].value == "-")
+		&& (document.form6.elements[16].value == 8)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}		
+function correction7(){
+		if (document.form7.elements[0].value == -4) {document.form7.elements[0].style.color ="black"}
+		else {document.form7.elements[0].style.color ="red"};
+		if (document.form7.elements[1].value == -2) {document.form7.elements[1].style.color ="black"}
+		else {document.form7.elements[1].style.color ="red"};
+		if (document.form7.elements[2].value == 0) {document.form7.elements[2].style.color ="black"}
+		else {document.form7.elements[2].style.color ="red"};
+		if (document.form7.elements[3].value == 2) {document.form7.elements[3].style.color ="black"}
+		else {document.form7.elements[3].style.color ="red"};
+		if (document.form7.elements[4].value == 4) {document.form7.elements[4].style.color ="black"}
+		else {document.form7.elements[4].style.color ="red"};
+		if ((document.form7.elements[0].value == -4) && (document.form7.elements[1].value == -2)
+		&& (document.form7.elements[2].value == 0) && (document.form7.elements[3].value == 2)
+		&& (document.form7.elements[4].value == 4)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction8(){
+		if (document.form8.elements[0].value == 93000) {document.form8.elements[0].style.color ="black"}
+		else {document.form8.elements[0].style.color ="red"};
+		if (document.form8.elements[1].value == 93080) {document.form8.elements[1].style.color ="black"}
+		else {document.form8.elements[1].style.color ="red"};
+		if (document.form8.elements[2].value == 1001) {document.form8.elements[2].style.color ="black"}
+		else {document.form8.elements[2].style.color ="red"};
+		if (document.form8.elements[3].value == "-") {document.form8.elements[3].style.color ="black"}
+		else {document.form8.elements[3].style.color ="red"};
+		if (document.form8.elements[4].value == 1000) {document.form8.elements[4].style.color ="black"}
+		else {document.form8.elements[4].style.color ="red"};
+		if (document.form8.elements[5].value == 93080) {document.form8.elements[5].style.color ="black"}
+		else {document.form8.elements[5].style.color ="red"};
+		if (document.form8.elements[6].value == "-") {document.form8.elements[6].style.color ="black"}
+		else {document.form8.elements[6].style.color ="red"};
+		if (document.form8.elements[7].value == 93000) {document.form8.elements[7].style.color ="black"}
+		else {document.form8.elements[7].style.color ="red"};
+		if (document.form8.elements[8].value == 80) {document.form8.elements[8].style.color ="black"}
+		else {document.form8.elements[8].style.color ="red"};
+		if (document.form8.elements[9].value == 80) {document.form8.elements[9].style.color ="black"}
+		else {document.form8.elements[9].style.color ="red"};
+		if (document.form8.elements[10].value == "ex32") {document.form8.elements[10].style.color ="black"}
+		else {document.form8.elements[10].style.color ="red"};
+		if ((document.form8.elements[0].value == 93000) && (document.form8.elements[1].value == 93080)
+		&& (document.form8.elements[2].value == 1001) && (document.form8.elements[3].value == "-") 
+		&& (document.form8.elements[4].value == 1000) && (document.form8.elements[5].value == 93080)
+		&& (document.form8.elements[6].value == "-") && (document.form8.elements[7].value == 93000) 
+		&& (document.form8.elements[8].value == 80) && (document.form8.elements[9].value == 80) 
+		&& (document.form8.elements[10].value == "ex32")){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction9(){
+		if (document.form9.elements[0].value == 0.5) {document.form9.elements[0].style.color ="black"}
+		else {document.form9.elements[0].style.color ="red"};
+		if (document.form9.elements[1].value == 0.25) {document.form9.elements[1].style.color ="black"}
+		else {document.form9.elements[1].style.color ="red"};
+		if (document.form9.elements[2].value == 0.5) {document.form9.elements[2].style.color ="black"}
+		else {document.form9.elements[2].style.color ="red"};
+		if (document.form9.elements[3].value == 0.25) {document.form9.elements[3].style.color ="black"}
+		else {document.form9.elements[3].style.color ="red"};
+		if (document.form9.elements[4].value == 0.5) {document.form9.elements[4].style.color ="black"}
+		else {document.form9.elements[4].style.color ="red"};
+		if (document.form9.elements[5].value == 0.25) {document.form9.elements[5].style.color ="black"}
+		else {document.form9.elements[5].style.color ="red"};
+		if (document.form9.elements[6].value == 0.5) {document.form9.elements[6].style.color ="black"}
+		else {document.form9.elements[6].style.color ="red"};
+		if (document.form9.elements[7].value == -1) {document.form9.elements[7].style.color ="black"}
+		else {document.form9.elements[7].style.color ="red"};
+		if (document.form9.elements[8].value == 0.5) {document.form9.elements[8].style.color ="black"}
+		else {document.form9.elements[8].style.color ="red"};
+		if (document.form9.elements[9].value == -1) {document.form9.elements[9].style.color ="black"}
+		else {document.form9.elements[9].style.color ="red"};
+		if (document.form9.elements[10].value == "ex32") {document.form9.elements[10].style.color ="black"}
+		else {document.form9.elements[10].style.color ="red"};
+		if (document.form9.elements[11].value == "ex33") {document.form9.elements[11].style.color ="black"}
+		else {document.form9.elements[11].style.color ="red"};
+		if (document.form9.elements[12].value == "ex35") {document.form9.elements[12].style.color ="black"}
+		else {document.form9.elements[12].style.color ="red"};
+		if (document.form9.elements[13].value == 0) {document.form9.elements[13].style.color ="black"}
+		else {document.form9.elements[13].style.color ="red"};
+		if (document.form9.elements[14].value == 0) {document.form9.elements[14].style.color ="black"}
+		else {document.form9.elements[14].style.color ="red"};
+		if (document.form9.elements[15].value == 0) {document.form9.elements[15].style.color ="black"}
+		else {document.form9.elements[15].style.color ="red"};
+		if (document.form9.elements[16].value == 0) {document.form9.elements[16].style.color ="black"}
+		else {document.form9.elements[16].style.color ="red"};
+		if (document.form9.elements[17].value == "ex41") {document.form9.elements[17].style.color ="black"}
+		else {document.form9.elements[17].style.color ="red"};
+		if (document.form9.elements[18].value == "ex45") {document.form9.elements[18].style.color ="black"}
+		else {document.form9.elements[18].style.color ="red"};
+		if (document.form9.elements[19].value == "ex43") {document.form9.elements[19].style.color ="black"}
+		else {document.form9.elements[19].style.color ="red"};
+		if ((document.form9.elements[0].value == 0.5) && (document.form9.elements[1].value == 0.25)
+		&& (document.form9.elements[2].value == 0.5) && (document.form9.elements[3].value == 0.25) 
+		&& (document.form9.elements[4].value == 0.5) && (document.form9.elements[5].value == 0.25)
+		&& (document.form9.elements[6].value == 0.5) && (document.form9.elements[7].value == -1) 
+		&& (document.form9.elements[8].value == 0.5) && (document.form9.elements[9].value == -1) 
+		&& (document.form9.elements[10].value == "ex32") && (document.form9.elements[11].value == "ex33")
+		&& (document.form9.elements[12].value == "ex35") && (document.form9.elements[13].value == 0)
+		&& (document.form9.elements[14].value == 0) && (document.form9.elements[15].value == 0)
+		&& (document.form9.elements[16].value == 0) && (document.form9.elements[17].value == "ex41")
+		&& (document.form9.elements[18].value == "ex45") && (document.form9.elements[19].value == "ex43")){
+			alert("Bien, vous venez de terminer la leçon.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+
+
+function cache()
+	{
+	Rep1.style.display = "none";
+	Rep2.style.display = "none";
+	Rep3.style.display = "none";
+	Rep4.style.display = "none";
+	Rep5.style.display = "none";
+	Rep6.style.display = "none";
+	Rep7.style.display = "none";
+	Rep8.style.display = "none";
+	Rep9.style.display = "none";
+	Rep10.style.display = "none";
+	Rep11.style.display = "none";
+	Rep12.style.display = "none";
+	Rep13.style.display = "none";
+	Rep14.style.display = "none";
+	Rep15.style.display = "none";
+	Rep16.style.display = "none";
+	Rep17.style.display = "none";
+	Rep18.style.display = "none";
+	Rep19.style.display = "none";
+	Rep20.style.display = "none";
+	}
+		
+  </script>
+  
+</head>
+<body onload="cache();">
+<header>Approcher une courbe par une droite .
+<h1>Auteur: Daniel GENELLE &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(Optimisé pour Mozilla Firefox.)&nbsp;&nbsp;
+	<div id="fermer"><input value="Fermer cette feuille de contrôle en action." onclick="window.close()"  type="button"></div>
+	</h1 >
+</header>
+
+<center><p class="consigne">Pour pouvoir lire les mots de vocabulaire cachés (fond jaune), il suffit de passer la souris sur le mot.<br>
+</center></p>
+<center><div id = "Part0">
+<h2><souligne>Sommaire</souligne></h2>
+</div></center>
+<h3>
+<sommaire><a href= "Approcher_courbe_action.html#Part1">I)	Droite et équation de droite :</a></sommaire><br>
+<sommaire1><a href= "Approcher_courbe_action.html#Part2">1)	Définition :</a></sommaire1><br>
+<sommaire1><a href= "Approcher_courbe_action.html#Part3">2)	Déterminer l’équation d’une droite :</a></sommaire1><br>
+<sommaire2><a href= "Approcher_courbe_action.html#Part4">a)	On connaît le coefficient directeur et les coordonnées d’un point de la droite :</a></sommaire2><br>
+<sommaire2><a href= "Approcher_courbe_action.html#Part5">b)	On connaît deux points de la droite :</a></sommaire2><br>
+<sommaire2><decale><a href= "Approcher_courbe_action.html#Part6">Détermination par le calcul :</a></decale></sommaire2><br>
+<sommaire2><decale><a href= "Approcher_courbe_action.html#Part7">Détermination graphique :</a></decale></sommaire2><br>
+<sommaire><a href= "Approcher_courbe_action.html#Part8">II)	Comment approcher une courbe par une droite ?</a></sommaire><br>
+<sommaire1><a href= "Approcher_courbe_action.html#Part9">1)	Activité N°1 : </a></sommaire1><br>
+<sommaire1><a href= "Approcher_courbe_action.html#Part10">2)	Activité N°2 :</a></sommaire1><br>
+<sommaire1><a href= "Approcher_courbe_action.html#Part11">3)	Exercices :</a></sommaire1><br>
+<sommaire><a href= "Approcher_courbe_action.html#Part12">III) Comment obtenir un nombre dérivé avec la calculatrice ?</a></sommaire><br>
+<sommaire1><a href= "Approcher_courbe_action.html#Part13">Problème 1: </a></sommaire1><br>
+<sommaire1><a href= "Approcher_courbe_action.html#Part14">Problème 2 : </a></sommaire1><br>
+</h3>
+<h3>
+<rouge>On rappelle qu’un nombre suivi d’une lettre, un nombre suivi d’une parenthèse ou une lettre suivi d’une autre 
+lettre n’accordent qu’une seule opération entre-eux, il s’agit d’une multiplication. (Exemple : 2a signifie 2 
+multiplié par a).</rouge>
+</h3>
+<div id = "Part1">
+<h2><souligne>I)	Droite et équation de droite :</souligne></h2>
+</div>
+<h3>
+<div id = "Part2">
+<h2><souligne2>1)	Définition :</souligne2></h2>
+</div>
+<h3>
+<grand>&#9786;</grand>Une droite caractérise une fonction affine dont l’équation est y = <span class="rouge">ax + b</span>.<br>  
+a et b sont deux nombres réels. a est appelé <span class="rouge">le coefficient directeur</span> de la droite et b <span class="rouge">l’ordonnée à l’origine</span>.  
+Si b = 0, on obtient une fonction <span class="rouge">linéaire a = ax</span>.
+</h3>
+<center><sommaire><a href= "Approcher_courbe_action.html#Part0">Retour au sommaire</a></sommaire><br></center>
+<div id = "Part3">
+<h2><souligne2>2)	Déterminer l’équation d’une droite :</souligne2></h2>
+</div>
+<div id = "Part4">
+<h2><souligne3>a)	On connaît le coefficient directeur et les coordonnées d’un point de la droite :</souligne3></h2>
+</div>
+<h3>
+<u>Exemple :</u> Recherchons l’équation de la droite passant par A(5 ; 2) et de coefficient directeur a = - 0,25.<br><br>
+--> L’équation générale de la droite est y = <span class="rouge">ax + b</span><br><br>
+--> Puisque que l’on connaît le coefficient directeur, on peut donc écrire y =<span class="rouge"> - 0,25x + b</span><br><br>
+--> Puisque la droite passe par le point A, remplaçons x par 5 et y par 2<br><br>
+<center><span class="rouge">
+2 = - 0,25 x 5 + b<br>
+b = 2 + 1,25<br>
+b = 3,25</span><br><br>
+</center>
+--> La droite a pour équation  y =<span class="rouge"> - 0,25x + 3,25</span><br><br>
+<center><p class="consigne"><u>Exercice:</u> Rechercher l’équation de la droite passant par B( -1 ; 5) et de coefficient directeur a = -3. 
+<rouge>On mettra les opérateurs + ou - dans les cases vertes et les puissances dans les cases rouges, 
+les lettres sont obligatoirement en minuscule.</rouge><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction1()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_approcher_courbe.html#aide_approcher_courbe_1')" type="button"> <rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<center><form name="form1">
+Puisque l’on connait le coefficient directeur, on peut écrire y = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> 
+<i>&#8569;</i> &nbsp;<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+ <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> .<br><br>
+Puisque la droite passe par le point B, remplaçons <i>&#8569;</i> par <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> 
+et y par <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"><br><br>
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> 
+= - 3 x <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> + b <br><br>
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> 
+= <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> + b<br><br>
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> 
+&nbsp;<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> = b<br><br>
+b = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"><br><br>
+L’équation de la droite est donc y = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> 
+<i>&#8569;</i> &nbsp;<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+ <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> .<br><br>
+</form></center></h3>
+<center><sommaire><a href= "Approcher_courbe_action.html#Part0">Retour au sommaire</a></sommaire><br></center>
+<div id = "Part5">
+<h2><souligne3>b)	On connaît deux points de la droite :</souligne3></h2>
+</div>
+<h3>
+Une droite passe par les points A(-2 ; -1) et B(2 ; 5). Quelle est cette droite ?<br><br>
+</h3>
+<div id = "Part6">
+<h2><souligne3><decale>Détermination par le calcul :</decale></souligne3></h2>
+</div>
+<h3>
+<rouge>Conseil: Regarde la vidéo ci-dessous.</rouge><br>
+<a href="https://www.youtube.com/watch?v=cXl6snfEJbg&feature=youtu.be" title="Déterminer une fonction affine à partir de deux nombres et leur image " target="_blank">Vidéo : Déterminer une fonction affine à partir de deux nombres et leur image  ( 7 min 17 )   m@aths et ticques</a><br><br>
+L’équation de la droite est y = a<i>&#8569;</i> + b.<br><br>
+On obtient le coefficient directeur a en calculant 
+<table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">y<sub>2</sub> - y<sub>1</sub><br>&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; "><i>&#8569;</i><sub>2</sub> - <i>&#8569;</i><sub>1</sub></td>
+		</tr>
+</table><br><br>
+On choisit d'affecter les valeurs de <i>&#8569;</i><sub>1</sub> et y<sub>1</sub> à un point et les valeurs de 
+<i>&#8569;</i><sub>2</sub> et y<sub>2</sub> à l'autre point. Le choix ici n'a pas d'importance, le calcul fonctionne dans les deux sens.<br><br>
+Choisissons poue A, <i>&#8569;</i><sub>1</sub> = -2 et y<sub>1</sub> = -1.<br><br>
+Choisissons poue B, <i>&#8569;</i><sub>2</sub> = 2 et y<sub>2</sub> = 5.<br><br>
+On calcul a = <table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">y<sub>2</sub> - y<sub>1</sub><br>&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; "><i>&#8569;</i><sub>2</sub> - <i>&#8569;</i><sub>1</sub></td>
+		</tr>
+</table> = <table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px"><span class="rouge">5 - (-1)<br>&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;</span></td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; "><span class="rouge">2 - (-2)</span></td>
+		</tr>
+</table>= <table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px"><span class="rouge">&nbsp;6&nbsp;<br>&#9473;&#9473;&#9473;</span></td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; "><span class="rouge">&nbsp;4&nbsp;</span></td>
+		</tr>
+</table> = <span class="rouge">1,5</span>.<br><br>
+L’équation de la droite devient y = <span class="rouge">1,5<i>&#8569;</i> + b </span>. Il nous reste à trouver la valeur de b. Cette droite 
+passe par le point A comme par le point B, on peut donc remplacer x et y par les coordonnées de A ou par ceux de B. On choisit ici 
+les coordonnées du point A.<br><br>
+<center><span class="rouge">-1 = 1,5 x (-2) + b<br>
+			-1 = -3 + b<br>
+			-1 + 3 = b<br>
+			b = 2	</span>	<br><br>
+L’équation est donc y = <span class="rouge">1,5x + 2 </span></center><br><br>
+<center><p class="consigne"><u>Exercice:</u> Donner l’équation de la droite passant les points A(2 ; 4) et B(4 ; 1).
+<rouge>On mettra les opérateurs + ou - dans les cases vertes et les puissances dans les cases rouges, 
+les lettres sont obligatoirement en minuscule.</rouge><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction2()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_approcher_courbe.html#aide_approcher_courbe_2')" type="button"> <rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<center><form name="form2">
+On choisit d'affecter les valeurs de <i>&#8569;</i><sub>1</sub> et y<sub>1</sub> au point A et les valeurs de 
+<i>&#8569;</i><sub>2</sub> et y<sub>2</sub> au point B.<br><br>
+a = <table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">y<sub>2</sub> - y<sub>1</sub><br>&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; "><i>&#8569;</i><sub>2</sub> - <i>&#8569;</i><sub>1</sub></td>
+		</tr>
+</table> = <table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> 
+				- <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"><br>&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; "><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> 
+				- <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+		</tr>
+</table>= <table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">&nbsp;<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">&nbsp;<br>&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; ">&nbsp;<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">&nbsp;</td>
+		</tr>
+</table> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">.<br><br>
+Puisque l’on connait le coefficient directeur, on peut écrire y = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> 
+<i>&#8569;</i> &nbsp;<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+ <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> .<br><br>
+Puisque la droite passe par le point A, remplaçons <i>&#8569;</i> par <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> 
+et y par <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"><br><br>
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> 
+= <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> 
+x <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> + b <rouge>(Mettre les valeurs dans l'ordre d'apparition a<i>&#8569;</i>)</rouge><br><br>
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> 
+= <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> + b<br><br>
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> 
+&nbsp;<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> = b<br><br>
+b = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"><br><br>
+L’équation de la droite est donc y = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> 
+<i>&#8569;</i> &nbsp;<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+ <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> .<br><br>
+</center></form>
+</h3>
+<center><sommaire><a href= "Approcher_courbe_action.html#Part0">Retour au sommaire</a></sommaire><br></center>
+<div id = "Part7">
+<h2><souligne3><decale>Détermination graphique :</decale></souligne3></h2>
+</div>
+<h3>
+<rouge>Conseil: Regarde la vidéo ci-dessous.</rouge><br>
+<a href="https://www.youtube.com/watch?v=bgySp9gT8kA&feature=youtu.be" title="Déterminer graphiquement l’expression d’une fonction linéaire " target="_blank">Vidéo : Déterminer graphiquement l’expression d’une fonction linéaire  ( 6 min 01 )   m@aths et ticques</a><br><br>
+<rouge>Conseil: Regarde la vidéo ci-dessous.</rouge><br>
+<a href="https://www.youtube.com/watch?v=E0NTyDRqWfM&feature=youtu.be" title="Déterminer graphiquement l’expression d’une fonction affine " target="_blank">Vidéo : Déterminer graphiquement l’expression d’une fonction affine  ( 11 min 55 )   m@aths et ticques</a><br><br>
+On trace la droite passant par les deux points A(-2 ; -1) et B(2 ; 5). L’équation de la droite est y = a<i>&#8569;</i> + b.<br>
+On mesure sur le graphique l’évolution de y lorsque <i>&#8569;</i> augmente de 1. Cette évolution correspond au coefficient 
+directeur a. <br><br>
+<center><img draggable="false"  src="images/Affine.JPG" alt="Affine.JPG" id="Affine"></center><br><br>
+Lorsque <i>&#8569;</i> augmente de 1, y augmente de <span class="rouge">&nbsp;1,5&nbsp;</span>		a = <span class="rouge">&nbsp;1,5&nbsp;</span><br>
+b se lit en prenant l’ordonnée à l’origine. L’ordonnée à l’origine est <span class="rouge">&nbsp;2&nbsp; </span>.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;b = <span class="rouge">&nbsp;2&nbsp;</span><br>
+La droite a pour équation y = <span class="rouge">1,5<i>&#8569;</i> + 2</span>.<br><br>
+<u>Exercice :</u> Télécharger et installer le logiciel de JC Meier « Reperage » à l’adresse :<br>
+<a href="http://jc.meier.free.fr/log_shar.php#reper2" title="Repérage" target="_blank">Repérage un logiciel de J.C. MEIER</a><br><br>
+<rouge>(Vous pouvez installer ce logiciel sans crainte même si votre ordinateur vous indique qu'il vient d'un site inconnu. J.C. MEIER est 
+un professeur de mathématiques et ce logiciel est installé au Lycée.)</rouge><br><br>
+Sélectionner l’onglet « Droites », puis « Équation d’une droite » et enfin « Module I » pour les fonctions linéaires 
+et « Module II » pour les fonctions affines.<br><br>
+<center><img draggable="false" src="images/Meier_1.JPG" alt="Meier_1.JPG" id="Meier_1"></center><br>
+L’exercice consiste à déterminer l’équation de la droite demandée. Pour le « Module II », il vous faudra au préalable 
+choisir le type de droite à déterminer.<br><br>
+<center><img draggable="false" src="images/Meier_2.JPG" alt="Meier_2.JPG" id="Meier_2"></center><br>
+S’il s’agit d’une fonction linéaire, on coche y = ax, s’il s’agit d’une fonction affine, on coche y = ax + b. Il 
+nous reste à donner la valeur du coefficient a et du coefficien b. Les droites y = k et x = k sont deux types de 
+droites particulières. La première y = k est une droite horizontale, par exemple y = -3, c’est la droite horizontale 
+qui coupe l’axe des y en -3. Le deuxième x = k est une droite verticale, par exemple x = 5 est la droite verticale 
+qui coupe l’axes des x en 5. Dans ces deux cas, il faut donner la valeur du coefficient k.<br><br>
+</h3>
+<center><sommaire><a href= "Approcher_courbe_action.html#Part0">Retour au sommaire</a></sommaire><br></center>
+<div id = "Part8">
+<h2><souligne>II) Comment approcher une courbe par une droite ?</souligne></h2>
+</div>
+<div id = "Part9">
+<h2><souligne2>1)	Activité N°1 : </souligne2></h2>
+</div>
+<h3>
+A l’aide d’un grapheur on trace la courbe représentative de la fonction f : <i>&#8569;</i> --> <i>&#8569;</i><sup>2</sup>.<br>
+On a placé le point de coordonnées (1 ; 1), puis on a réalisé plusieurs zooms successifs au voisinage de ce point.<br><br>
+<center><img draggable="false" src="images/Courbe.JPG" alt="Courbe.JPG" id="Courbe"></center><br>
+<center><p class="consigne">Que semble devenir, dans ces zooms successifs, l’allure de la courbe au voisinage du 
+point de coordonnées (1 ; 1) ?
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction3()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_approcher_courbe.html#aide_approcher_courbe_3')" type="button"> <rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<center><form name="form3">
+La courbe au voisinage de (1 ; 1) semble devenir 
+<select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex11'>une parabole</option>
+<option value = 'ex12'>une droite</option><option value = 'ex13'>une hyperbole</option></select>.
+</form></center></h3>
+<center><sommaire><a href= "Approcher_courbe_action.html#Part0">Retour au sommaire</a></sommaire><br></center>
+<div id = "Part10">
+<h2><souligne2>2) Activité N°2 :</souligne2>
+<img draggable="false" src="images/Geogebra.JPG" alt="Geogebra.JPG" id="Geogebra"></h2>
+</div>
+<h3>
+Pour la suite de ce cours, il faut que geogebra soit installé sur votre ordinateur.On prendra GeoGebra Classique 5 qui me parait plus simple dans sa présentation. 
+<a href="https://www.geogebra.org/download" title="Téléchargement de GeoGebra Classique 5." target="_blank">Téléchargement de GeoGebra Classique 5.</a><br>
+<rouge>Si la configuration a l'installation est correcte, lorsque vous cliquez sur le lien suivant, l'ordinateur doit vous 
+proposer d'ouvrir le fichier avec GeoGebra.exe. Si ce n'est pas le cas, enregistrer ce fichier sur votre disque dur 
+et cliquer deux fois desssus pour le lancer.</rouge><br><br>
+On ouvre le fichier suivant:
+<a href="../../../maths/cours/Bac_pro/1bacpro/Approcher_une_courbe.ggb" title="Approcher une courbe avec une droite." target="_blank">Approcher une courbe avec une droite.</a><br><br>
+Dans la fenêtre « saisie », on a tapé l’instruction y = x^2 qui permet de tracer la courbe de la fonction x --> x<sup>2</sup>.<br>
+On place un point A sur cette courbe, puis un point B, ces deux points sont mobiles sur la courbe. On trace la droite 
+(AB) en rouge, on met en évidence la pente de la droite qui correspond au coefficient directeur de celle-ci. <br>
+On positionne le point A sur la courbe de sorte que ses coordonnées deviennent (1 ; 1). On se propose ensuite de 
+faire glisser le plus prés possible de A le point B afin de pouvoir lire la valeur de la pente. Afin d’obtenir une 
+plus grande précision, il est possible de zoomer sur cette courbe.<br><br>
+<center><img draggable="false" src="images/Courbe_2.JPG" alt="Courbe_2.JPG" id="Courbe_2"></center><br>	
+En zoomant de plus en plus sur le point A et en approchant le plus possible le point B du point A, vers quelle 
+valeur tend le coefficient de la pente ? Il tend vers <span class="rouge">&nbsp;&nbsp;2&nbsp;&nbsp;</span>.<br><br>
+<grand>&#9786;</grand>La droite obtenue lorsque B se situe le plus prés possible de A s’appelle <span class="rouge">la tangente</span> à la 
+courbe au point A(1 ; 1). Son coefficient directeur s’appelle le <span class="rouge">nombre dérivé</span> de la fonction f au point d’abscisse 
+1. On le note <span class="rouge">f’(1)</span>. Dans ce cas f'(1) = 2.<br> 
+On approche une courbe en un point A(<i>&#8569;</i><sub>A</sub> ; y<sub>A</sub>) par une fonction affine. Le coefficient 
+directeur de la droite est le nombre dérivé au point d’abscisse <i>&#8569;</i><sub>A</sub>. On le note f’(<i>&#8569;</i><sub>A</sub>).<br><br>
+</h3>
+<center><sommaire><a href= "Approcher_courbe_action.html#Part0">Retour au sommaire</a></sommaire><br></center>
+<div id = "Part11">
+<h2><souligne2>3) Exercices :</souligne2>
+</div>
+<h3>
+<rouge>Conseil: Regarde la vidéo ci-dessous.</rouge><br>
+<a href="https://www.youtube.com/watch?v=0jhxK55jONs&feature=youtu.be" title="Déterminer graphiquement le nombre dérivé et l’équation de la tangente " target="_blank">Vidéo : Déterminer graphiquement le nombre dérivé et l’équation de la tangente   ( 8 min 06 )   m@aths et ticques</a><br><br>
+<center><p class="consigne"><u>Exercice:</u> On reprend la fonction <i>&#8569;</i><sup>2</sup> et l'application GeoGebra précédente. Dans le cas précédent, 
+on écrit f’(1) = 2. De la même manière, pour la fonction f(<i>&#8569;</i>) = <i>&#8569;</i><sup>2</sup>, chercher :
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction4()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_approcher_courbe.html#aide_approcher_courbe_4')" type="button"> <rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+Sans l'utilisation de GeoGebra, la courbe est représentée cidessous.<br><br>
+<center><img draggable="false" src="images/Courbe_3.JPG" alt="Courbe_3.JPG" id="Courbe_3"></center><br>	
+<center><form name="form4">
+<r1>f’(3) =	 </r1><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<v1>f’(2) =	 </v1><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<b1>f’(-1) = </b1><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<vi1>f’(-2) = </vi1><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+f’(0) = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"><br>
+</form></center>
+<center><p class="consigne"><u>Exercice:</u> La courbe est celle de la fonction f(x) = <i>&#8569;</i><sup>3</sup> sur [-2 ; 2].
+On a tracé deux tangentes à cette courbe, une au point d’abscisse –1 et l’autre au point d’abscisse 1.
+Déterminer les équations de ces deux tangentes.<rouge>On mettra les opérateurs + ou - dans les cases vertes, 
+les lettres sont obligatoirement en minuscule. Une équation de droite s'écrit le plus simplement possible y = -2<i>&#8569;</i> - 3 et non y = -2<i>&#8569;</i> + -3.</rouge><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction5()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_approcher_courbe.html#aide_approcher_courbe_5')" type="button"> <rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<center><img draggable="false" src="images/Courbe_4.JPG" alt="Courbe_4.JPG" id="Courbe_4"></center><br>	
+<center><form name="form5">
+Pour la tangente au point d'abscisse -1:  f'(-1) = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">. 
+L'équation de la tangente est: y = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> 
+<i>&#8569;</i> &nbsp;<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+ <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> .<br><br>
+Pour la tangente au point d'abscisse 1:  f'(1) = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">. 
+L'équation de la tangente est: y = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> 
+<i>&#8569;</i> &nbsp;<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+ <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> .<br><br>
+</form></center>
+
+<center><p class="consigne"><u>Exercice:</u> Soit f une fonction définie sur [-1 ; 4] et C sa courbe représentative dans le plan rapporté à un repère. 
+On donne le tableau de valeurs suivant. Pour chacune des affirmations suivantes, indiquer si elle est exacte, la corriger si elle ne l’est pas.
+<rouge>Ne rien écrire lorsque cela n'est pas nécessaire.Une équation de droite s'écrit le plus simplement possible y = -<i>&#8569;</i> - 3 et non y = -1<i>&#8569;</i> + -3.</rouge><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction6()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_approcher_courbe.html#aide_approcher_courbe_6')" type="button"> <rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<center><form name="form6">
+<center><table border="1" cellpadding="2" cellspacing="2" >
+<tr>
+<th>&nbsp;&nbsp;x&nbsp;&nbsp;</th>
+<td align="center">&nbsp;&nbsp;-1&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;0&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;1&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;2&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;3&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;4&nbsp;&nbsp;</td>
+</tr>
+<tr>
+<th>&nbsp;&nbsp;f(x)&nbsp;&nbsp;</th>
+<td align="center">&nbsp;&nbsp;0&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;-4&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;-6&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;-6&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;-4&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;0&nbsp;&nbsp;</td>
+</tr>
+<tr>
+<th>&nbsp;&nbsp;f'(x)&nbsp;&nbsp;</th>
+<td align="center">&nbsp;&nbsp;-5&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;-3&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;-1&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;1&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;3&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;5&nbsp;&nbsp;</td>
+</tr>
+</table></center><br><br>
+a) C passe par le point de coordonnées (0 ; -3). L'affirmation est <select name = 'ex2'> <option value = 'ex20'>
+</option> <option value = 'ex21'>vraie</option><option value = 'ex22'>fausse</option></select>,<br> elle passe par le point de coordonnées 
+(<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> ; 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">). <rouge>(Ne rien écrire si l'affirmation est vraie.)</rouge><br><br>
+b)	Le coefficient directeur de la tangente à C au point d’abscisse 3 est 3. L'affirmation est <select name = 'ex2'> <option value = 'ex20'>
+</option> <option value = 'ex21'>vraie</option><option value = 'ex22'>fausse</option></select>,<br>
+le coefficient directeur est <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">. <rouge>(Ne rien écrire si l'affirmation est vraie.)</rouge><br><br>
+c)	Le nombre dérivé de f en 4 est 5.  L'affirmation est <select name = 'ex2'> <option value = 'ex20'>
+</option> <option value = 'ex21'>vraie</option><option value = 'ex22'>fausse</option></select>,<br>
+le nombre dérivé est <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">. <rouge>(Ne rien écrire si l'affirmation est vraie.)</rouge><br><br>
+d)	La tangente à C au point d’abscisse 1 a son coefficient directeur égal à –6. L'affirmation est <select name = 'ex2'> <option value = 'ex20'>
+</option> <option value = 'ex21'>vraie</option><option value = 'ex22'>fausse</option></select>,<br>
+le coefficient directeur est <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">. <rouge>(Ne rien écrire si l'affirmation est vraie.)</rouge><br><br>
+e)	L’équation réduite de la tangente à  C au point d’abscisse 0 est y = -3x – 4. L'affirmation est <select name = 'ex2'> <option value = 'ex20'>
+</option> <option value = 'ex21'>vraie</option><option value = 'ex22'>fausse</option></select>,<br>
+l'équation de la tangente est: y = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> 
+<i>&#8569;</i> &nbsp;<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+ <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">.<rouge>(Ne rien écrire si l'affirmation est vraie.)</rouge><br><br>
+f)	L’équation réduite de la tangente à  C au point d’abscisse 2 est y = x – 5. L'affirmation est <select name = 'ex2'> <option value = 'ex20'>
+</option> <option value = 'ex21'>vraie</option><option value = 'ex22'>fausse</option></select>,<br>
+l'équation de la tangente est: y = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> 
+<i>&#8569;</i> &nbsp;<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+ <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">. <rouge>(Ne rien écrire si l'affirmation est vraie.)</rouge><br><br>
+</form></center>
+
+<center><p class="consigne"><u>Exercice:</u> Soit f la fonction définie sur [-3 ; 3] par f(x) = x<sup>2</sup> – 2.
+Calculer les nombres dérivés aux points  de coordonnées –2 ; -1 ; 0 ; 1 et 2. 
+<rouge>(L'exercice ne correspond pas au document papier car le tracé de segment n'est pas réalisable sur ce document.)</rouge><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction7()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_approcher_courbe.html#aide_approcher_courbe_7')" type="button"> <rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<center><form name="form7">
+<center><img draggable="false" src="images/Courbe_5.JPG" alt="Courbe_5.JPG" id="Courbe_5"></center><br>	
+<center><form name="form4">
+f’(-2) =	 <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+f’(-1) =	 <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+f’(0) = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+f’(1) = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+f’(2) = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"><br>
+</form></center>
+</h3>
+<center><sommaire><a href= "Approcher_courbe_action.html#Part0">Retour au sommaire</a></sommaire><br></center>
+<div id = "Part12">
+<h2><souligne>III) Comment obtenir le nombre dérivé à l’aide d’une calculatrice ?</souligne>
+</div>
+<h3>
+Le calcul d'un nombre dérivé à l'aide de la calculatrice est expliqué ci-dessous.<br><br>
+<center><img draggable="false" src="images/Calcu.JPG" alt="Calcu.JPG" id="Calcu"></center><br>	
+<rouge>Conseil: Regarde la vidéo ci-dessous.</rouge><br>
+<a href="https://www.youtube.com/watch?v=V7F7HwzZZ5I" title="Calculer un nombre dérivé avec la calculatrice Casio graph 35" target="_blank">Vidéo : Calculer un nombre dérivé avec la calculatrice Casio graph 35 ( 2 min 22 )</a><br><br>
+<rouge>Conseil: Regarde la vidéo ci-dessous.</rouge><br>
+<a href="https://www.youtube.com/watch?v=q2LK_KD-6r8" title="Calculer un nombre dérivé avec la calculatrice TI-83 Plus" target="_blank">Vidéo : Calculer un nombre dérivé avec la calculatrice TI-83 Plus ( 1 min 30 )</a><br><br>
+
+</h3>
+<center><sommaire><a href= "Approcher_courbe_action.html#Part0">Retour au sommaire</a></sommaire><br></center>
+<div id = "Part13">
+<h2><souligne2>Problème  1: </souligne2>
+</div>
+<h3>
+<center><p class="consigne"><u>Coût de fabrication.</u><br>Une entreprise fabrique du matériel informatique. 
+Si x désigne le nombre d’objets d’un certain type fabriqués, le coût de fabrication, en euros, de ces x objets est
+C(x) = -0,01x<sup>2</sup> + 100x + 3 000. Répondre aux questions. <rouge>On mettra les opérateurs + ou - dans les cases vertes.</rouge><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction8()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_approcher_courbe.html#aide_approcher_courbe_8')" type="button"> <rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<center><form name="form8">
+1) a) Quel est, en euros, le coût de fabrication de 1 000 objets, puis de 1 001 objets ?<br><br>
+C(1 000) = <input style = "text-align: center" onfocus='this.value = ""' maxlength="10" size="10"onkeyup="noVirgule(this);"> €&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+C(1 001) = <input style = "text-align: center" onfocus='this.value = ""' maxlength="10" size="10"onkeyup="noVirgule(this);"> € <rouge>(Arrondir à l'unité)</rouge><br><br>
+1) b) En déduire l’augmentation du coût entraîné par la fabrication de cet objet supplémentaire.<br><br>
+C(<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">) 
+&nbsp;<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+ C(<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">) =
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> 
+&nbsp;<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+ <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> = 
+ <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> €.<br><br>
+2)	a) A l’aide de la fonction « nombre  dérivé » de la calculatrice, calculer C’(1 000).<br><br> 
+C’(1 000) = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> €.<br><br>
+2) b) Comparer C’(1 000) avec la valeur trouvée en 1) b). <br><br>
+Les résultats sont <select name = 'ex3'> <option value = 'ex30'>
+</option> <option value = 'ex31'>différents</option><option value = 'ex32'>équivalents</option></select>.
+</form></center>
+<grand>&#9786;</grand><u>Coût marginal d’un produit :</u><br>
+Le coût marginal correspond au coût de production d’une unité supplémentaire. En pratique, on s’intéresse 
+généralement au coût d’une série supplémentaire. Le coût marginal aide à la recherche d’un optimum technique de 
+l’entreprise lorsqu’elle est dans une zone de bénéfice. En économie, on prend souvent C(x+1) – C(x) = C’(x).<br><br>
+</h3>
+<center><sommaire><a href= "Approcher_courbe_action.html#Part0">Retour au sommaire</a></sommaire><br></center>
+<div id = "Part14">
+<h2><souligne2>Problème  2: </souligne2>
+</div>
+<h3>
+<center><p class="consigne"><u>Rampe de franchissement. </u><br>Pour faire franchir une marche de 0,5 mètre à des 
+chariots, on installe une rampe métallique en pente douce. Pour l’installation, l’emprise au sol est 1 mètre et la 
+rampe est tangente au sol et au dessus de la marche. Un technicien propose la représentation ci-dessous : Répondre 
+aux questions. <rouge>On mettra les opérateurs + ou - dans les cases vertes.</rouge><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction9()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_approcher_courbe.html#aide_approcher_courbe_9')" type="button"> <rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<center><img draggable="false" src="images/Courbe_6.JPG" alt="Courbe_6.JPG" id="Courbe_6"></center><br>	
+<center><form name="form9">
+L’arc AI  est un arc de la courbe représentative de la fonction f définie [0 ; 0,5] par f(x) = -x<sup>2</sup> + 0,5.<br>
+L’arc IB  est un arc de la courbe représentative de la fonction g définie [0,5 ; 1] par g(x) = x<sup>2</sup> – 2x + 1.<br><br>
+1)	a) Lire les coordonnées de I.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Les coordonnées de I sont: I(<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> ; 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">)<br><br>
+1) b) Vérifier que f(x<sub>I</sub>) = g(x<sub>I</sub>).&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+f(<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">) = 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+g(<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">) = 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">.<br><br>
+2) a) A l’aide de la fonction « nombre dérivé » de la calculatrice, déterminer les nombres dérivés de f et g en x<sub>I</sub>.<br><br>
+f'(<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">) = 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+g'(<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">) = 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">.<br><br>
+2) b) Comparer f'(x<sub>I</sub>) et g'(x<sub>I</sub>)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+f'(x<sub>I</sub>) et g'(x<sub>I</sub>) sont <select name = 'ex3'> <option value = 'ex30'>
+</option> <option value = 'ex31'>différents</option><option value = 'ex32'>équivalents</option></select>.<br><br>
+2) c) Conclure sur la qualité du raccordement.<br><br>
+Les deux courbes ont <select name = 'ex3'> <option value = 'ex30'>
+</option> <option value = 'ex33'>la même tangente</option><option value = 'ex34'>des tangentes différentes</option></select> au point I. 
+Donc, le raccordement est <select name = 'ex3'> <option value = 'ex30'>
+</option> <option value = 'ex35'>sans angle</option><option value = 'ex36'>avec angle</option></select> au point I.<br><br>
+3) a) A l’aide de la fonction « nombre dérivé » de la calculatrice, déterminer les nombres dérivés de f en x<sub>A</sub> et g en x<sub>B</sub>.<br><br>
+f'(<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">) = 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+g'(<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">) = 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">.<br><br>
+3) b) La rampe est-elle bien tangente au sol et au-dessus de la marche comme prévu ?<br><br>
+<select name = 'ex4'> <option value = 'ex40'></option> <option value = 'ex41'>Oui</option>
+<option value = 'ex42'>Non</option><option value = 'ex43'>sont nulles</option><option value = 'ex44'>ne sont pas nulles</option>
+<option value = 'ex45'>est bien</option><option value = 'ex46'>n'est pas bien</option></select>, 
+en A et en B la rampe 
+<select name = 'ex4'> <option value = 'ex40'></option> <option value = 'ex41'>Oui</option>
+<option value = 'ex42'>Non</option><option value = 'ex43'>sont nulles</option><option value = 'ex44'>ne sont pas nulles</option>
+<option value = 'ex45'>est bien</option><option value = 'ex46'>n'est pas bien</option></select>
+ tangente au sol et au-dessus de la marche puisque les dérivées  
+<select name = 'ex4'> <option value = 'ex40'></option> <option value = 'ex41'>Oui</option>
+<option value = 'ex42'>Non</option><option value = 'ex43'>sont nulles</option><option value = 'ex44'>ne sont pas nulles</option>
+<option value = 'ex45'>est bien</option><option value = 'ex46'>n'est pas bien</option></select>.
+</form></center>
+</h3>
+<center><sommaire><a href= "Approcher_courbe_action.html#Part0">Retour au sommaire</a></sommaire><br></center>
+<br><br><br><br><br><br><br><br><br>
+</body>
+</html>

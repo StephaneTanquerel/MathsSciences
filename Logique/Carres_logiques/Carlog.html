@@ -1,0 +1,267 @@
+﻿<!DOCTYPE html>
+
+<html>
+    <head>
+        <meta charset="utf-8" />
+        <link rel="stylesheet" href="styleCarlog.css" />
+        <title>Les carrés logiques</title>
+		
+		<script type="text/javascript">
+		function changerCodeCouleur(targat) {
+		if(targat.className == "vide"){
+			targat.className = "bon";
+			targat.style.border = "2px solid red";
+		}else if(targat.className == "bon"){
+			targat.className = "present";
+			targat.style.border = "0px solid red";
+			targat.style.borderBottom = "2px solid red";
+		}else if(targat.className == "present"){
+			targat.className = "absent";
+			targat.style.border = "0px solid red";
+			//targat.style.background-image = "images/cross.png";
+			targat.style.opacity = "0.4";
+		}else if(targat.className == "absent"){
+			targat.className = "vide";
+			targat.style.border = "0px solid red";
+			targat.style.opacity = "1";
+		}else{
+			targat.className = "vide";
+			changerCodeCouleur(targat);
+			}
+	}
+		</script>
+		
+    </head>
+		
+<body>
+    
+	<header>
+	Les carrés logiques
+	<div id ="instruction" align="right">
+	Auteur: Daniel GENELLE avec l'aide ponctuelle de Benjamen LELONG&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(Optimisé pour Mozilla Firefox.)&nbsp;&nbsp;
+	</div>
+	</header>
+
+	<nav>
+		<ul>
+			<li><a href= "Carlog.html#presentation">Présentation</a></li></br>
+			<li><a href= "Carlog.html#resolution">Pincipe de résolution</a></li></br>
+			<li><a href= "Carlog.html#avec_solution">Carrés avec proposition de solution</a></li></br>
+			<li><a href= "Carlog.html#solution_ordre_2">Carrés sans solution d'ordre 2</a></li></br>
+			<li><a href= "Carlog.html#solution_ordre_3">Carrés sans solution d'ordre 3</a></li></br>
+			<li><a href= "Carlog.html#solution_ordre_4">Carrés sans solution d'ordre 4</a></li></br>
+			<li><a href= "Carlog.html#solution_ordre_5">Carrés sans solution d'ordre 5</a></li>
+		</ul>
+	</nav>
+	
+	<section>
+		<div id = "presentation">
+		<h1>Présentation</h1>
+		<h2>A qui sont destinés les carrés logiques ?</h2>
+		A toute personne qui doit maitriser ce type d'exercice afin de passer des concours et peut-être plus particulièrement celui des IFSI:
+	(Institut de formation aux soins infirmiers.)<br>
+	Aux amateurs de logique qui utilisent le jeux MASTER MIND (jeu qui consiste à trouver une combinaison de couleurs placées les unes à coté des autres.)
+		<h2>Que sont les carrés logiques ?</h2>
+	Les carrés logiques sont souvent constitués d'un nombre égal de lignes et de colonnes utilisant des chiffres, des lettres,
+	des symboles ou des couleurs.</br>
+	Chacune de ces lignes comportent plusieurs informations sur les éléments communs situés à la bonne place et sur ceux 
+	situés à la mauvaise place.</br>
+	<center><table id = "tabledemo" border="0" cellpadding="0" cellspacing="2" >
+	<tr>
+	<td><U>Exemple: </U>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </td>
+	<td>2</td>
+	<td>4</td>
+	<td>0</td>
+	<td rowspan="2"><img src="images/accoladed.png" alt="accoladed.png" id="accoladed3"></td>
+	<td rowspan="2">&nbsp;&nbsp;&nbsp;&nbsp;2 chiffres communs à la bonne place.</td>
+	</tr>
+    <tr>
+	<td></td>
+	<td>1</td>
+	<td>4</td>
+	<td>5</td>
+	</tr>
+	<tr>
+	<td></td>
+	<td>0</td>
+	<td>1</td>
+	<td>3</td>
+	<td></td>
+	<td>&nbsp;&nbsp;&nbsp;&nbsp;1 chiffre commun à la mauvaise place.</td>
+	</tr>
+	</table>
+	</center>
+	<U>Nota:</U> Il arrive que des carrés logiques ne soient pas carrés (nombres de lignes et de colonnes différents). Nous
+	appellerons "ordre", le nombre de chiffres, lettres ou symboles formant la solution.
+	<h2>Convention</h2>
+	<ol>
+	<li>
+	Théoriquement, les lettres, les chiffres ou les symboles ne se répètent pas. 
+	Cela peut cependant exister et le candidat serait prévenu...
+	</li>
+	<li>
+	A chaque ligne, on fait correspondre une information, lorsqu'une information concerne plusieurs lignes, 
+	on les regroupe à l'aide d'une accolade.
+	</li>
+	Chaque carré logique est bâti à partir d'une base initiale de lettres, chiffres ou symboles. Ce qui signifie qu'une partie de
+	la combinaison n'appartient pas au carré.
+	<table id = "tabledemo" border="0" cellpadding="0" cellspacing="2" >
+	<tr>
+	<td><U>Exemple: </U>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </td>
+	<td>5</td>
+	<td>0</td>
+	<td>2</td>
+		</tr>
+    <tr>
+	<td></td>
+	<td>4</td>
+	<td>0</td>
+	<td>5</td>
+	</tr>
+		</table>
+	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Est construit à partir de la suite de nombres 0 ; 2 ; 3 ; 4 et 5.
+	<li>
+	Résoudre un carré logique consiste à trouver la combinaison qui est censée être unique de lettres, chiffres ou symboles
+	qui vérifient strictement chaque information.
+	</li>
+	<li>
+	Les informations données sont: </br>
+	<ul>
+	<li>&nbsp;&nbsp;&nbsp;x chiffres, lettres ou symboles à la bonne place:  (x bp) </br></li>
+	<li>&nbsp;&nbsp;&nbsp;y chiffres, lettres ou symboles à la mauvaise place:  (y mp)</li>
+	</ul>
+	</li>
+	</ol>
+	</div>	
+	<div id = "resolution">
+		<h1>Principe de résolution</h1>
+	Il n'existe à priori pas de méthode type pour résoudre un carré logique. Par contre comme de nombreux exercices 
+	de logique, il convient de se créer des automatismes.</br>
+	Certains carrés sont donnés avec présentation de solution, il faut donc choisir la bonne solution. 
+	D'autres sont donnés sans solution. Dans les deux cas la démarche est sensiblement la même. Il est souvent plus rapide 
+	de retrouver une solution que d'essayer chaque solution afin de trouver la bonne.</br>
+	La résolution d'un carré logique est basée sur plusieurs idées simples que nous pouvons observer. Pour cela
+	nous utiliserons plusieurs conventions d'écriture.
+	<h2>Convention d'écriture N°1:</h2>
+	<p class = "espace_travail">
+	<table border="0" cellpadding="2" cellspacing="2" >
+	<tr>
+	<td><img onclick="changerCodeCouleur(this)" src="images/Z.jpg" alt="Z.jpg" id="Z"></td>
+	<td><img onclick="changerCodeCouleur(this)" src="images/O.jpg" alt="O.jpg" id="O"></td>
+	<td><img onclick="changerCodeCouleur(this)" src="images/P.jpg" alt="P.jpg" id="P"></td>
+	</tr>
+	<tr>
+	<td><img onclick="changerCodeCouleur(this)" src="images/T.jpg" alt="T.jpg" id="T"></td>
+	<td><img onclick="changerCodeCouleur(this)" src="images/Z.jpg" alt="Z.jpg" id="Z"></td>
+	<td><img onclick="changerCodeCouleur(this)" src="images/U.jpg" alt="U.jpg" id="U"></td>
+	</tr>
+	</table>
+	</p>
+	Une lettre, un chiffre ou un symbole que l'on a identifié comme étant bien placé sera encadré. 
+	Lorsque l'on résoud un carré logique sur papier, il est donc important d'avoir avec soit un crayon et une gomme. 
+	Pour cette version informatique, il faudra cliquer sur l'image autant de fois que nécessaire 
+	pour changer l'apparence de celle-ci en fonction du choix effectué, mal placé, éliminé, à garder...(Essayer sur
+	les lettres précédentes.)
+	<h2>Convention d'écriture N°2:</h2>
+	Une lettre, un chiffre ou un symbole mal placé sera souligné. Comme précédemment il faudra cliquer sur l'image pour
+	passer d'abord à l'état bien placé, puis à l'état mal placé...
+	<h2>Convention d'écriture N°3:</h2>
+	Une lettre ou un symbole que l'on souhaite éliminer peut être tout simplement barré. Pour cette version informatique,  
+	il faudra cliquer sur l'image pour la rendre plus opaque.
+	</div>
+		
+	<div id = "avec_solution">
+	<div id = "instruction">
+		<h1>Carrés avec proposition de solution:</h1>
+		<center>Dans ce type d'exercices, il faudra choisir la solution bien souvent parmi quatre proposées.</center>
+		</div><br/>
+		<h2>Carrés d'ordre 2.</h2>
+		<U>Exercices N°</U> &nbsp;&nbsp;&nbsp;  <a href= "Carre_2_avec_sol_1.html" target=blank>&nbsp;1&nbsp;</a> &nbsp;&nbsp;&nbsp; <a href= "Carre_2_avec_sol_2.html" target=blank>&nbsp;2&nbsp;</a> 
+		&nbsp;&nbsp;&nbsp; <a href= "Carre_2_avec_sol_3.html" target=blank>&nbsp;3&nbsp;</a> &nbsp;&nbsp;&nbsp; <a href= "Carre_2_avec_sol_4.html" target=blank>&nbsp;4&nbsp;</a> 
+		<h2>Carrés d'ordre 3.</h2>
+		<U>Exercices N°</U> &nbsp;&nbsp;&nbsp; <a href= "Carre_3_avec_sol_5.html" target=blank>&nbsp;5&nbsp;</a>  &nbsp;&nbsp;&nbsp; <a href= "Carre_3_avec_sol_6.html" target=blank>&nbsp;6&nbsp;</a>
+		 &nbsp;&nbsp;&nbsp; <a href= "Carre_3_avec_sol_7.html" target=blank>&nbsp;7&nbsp;</a> &nbsp;&nbsp;&nbsp; <a href= "Carre_3_avec_sol_8.html" target=blank>&nbsp;8&nbsp;</a> &nbsp;&nbsp;&nbsp; <a href= "Carre_3_avec_sol_9.html" target=blank>&nbsp;9&nbsp;</a>
+		 &nbsp;&nbsp;&nbsp; <a href= "Carre_3_avec_sol_10.html" target=blank>&nbsp;10&nbsp;</a> &nbsp;&nbsp;&nbsp; <a href= "Carre_3_avec_sol_11.html" target=blank>&nbsp;11&nbsp;</a>
+		  &nbsp;&nbsp;&nbsp; <a href= "Carre_3_avec_sol_12.html" target=blank>&nbsp;12&nbsp;</a> &nbsp;&nbsp;&nbsp; <a href= "Carre_3_avec_sol_13.html" target=blank>&nbsp;13&nbsp;</a> 
+		  &nbsp;&nbsp;&nbsp; <a href= "Carre_3_avec_sol_14.html" target=blank>&nbsp;14&nbsp;</a> &nbsp;&nbsp;&nbsp; <a href= "Carre_3_avec_sol_15.html" target=blank>&nbsp;15&nbsp;</a>
+		 <h2>Carrés d'ordre 4.</h2>
+		<U>Exercices N°</U> &nbsp;&nbsp;&nbsp; <a href= "Carre_4_avec_sol_16.html" target=blank>&nbsp;16&nbsp;</a> &nbsp;&nbsp;&nbsp; <a href= "Carre_4_avec_sol_17.html" target=blank>&nbsp;17&nbsp;</a>
+		 &nbsp;&nbsp;&nbsp; <a href= "Carre_4_avec_sol_18.html" target=blank>&nbsp;18&nbsp;</a> &nbsp;&nbsp;&nbsp; <a href= "Carre_4_avec_sol_19.html" target=blank>&nbsp;19&nbsp;</a> &nbsp;&nbsp;&nbsp;
+		 <a href= "Carre_4_avec_sol_20.html" target=blank>&nbsp;20&nbsp;</a> &nbsp;&nbsp;&nbsp; <a href= "Carre_4_avec_sol_21.html" target=blank>&nbsp;21&nbsp;</a> 
+		 <h2>Carrés d'ordre 5.</h2>
+		 <U>Exercices N°</U> &nbsp;&nbsp;&nbsp; <a href= "Carre_5_avec_sol_22.html" target=blank>&nbsp;22&nbsp;</a> &nbsp;&nbsp;&nbsp; <a href= "Carre_5_avec_sol_23.html" target=blank>&nbsp;23&nbsp;</a>
+		 &nbsp;&nbsp;&nbsp; <a href= "Carre_5_avec_sol_24.html" target=blank>&nbsp;24&nbsp;</a> &nbsp;&nbsp;&nbsp; <a href= "Carre_5_avec_sol_25.html" target=blank>&nbsp;25&nbsp;</a> 
+		 <br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/>
+	</div>
+	<div id = "solution_ordre_2">
+		<h1>Les carrés logiques d'ordre 2 sans proposition de solution:</h1>
+		<br/><br/><br/><br/><br/><br/>
+		<U>Exercices N°</U> &nbsp;&nbsp;&nbsp; <a href= "Carre_2_sans_sol_1.html" target=blank>1</a> &nbsp;&nbsp;&nbsp; <a href= "Carre_2_sans_sol_2.html" target=blank>2</a>  
+		&nbsp;&nbsp;&nbsp; <a href= "Carre_2_sans_sol_3.html" target=blank>3</a> &nbsp;&nbsp;&nbsp; <a href= "Carre_2_sans_sol_4.html" target=blank>4</a> &nbsp;&nbsp;&nbsp; <a href= "Carre_2_sans_sol_5.html" target=blank>5</a> &nbsp;&nbsp;&nbsp; 
+		<a href= "Carre_2_sans_sol_6.html" target=blank>6</a>  &nbsp;&nbsp;&nbsp; <a href= "Carre_2_sans_sol_7.html" target=blank>7</a> &nbsp;&nbsp;&nbsp; 	<a href= "Carre_2_sans_sol_8.html" target=blank>8</a> &nbsp;&nbsp;&nbsp; <a href= "Carre_2_sans_sol_9.html" target=blank>9</a> &nbsp;&nbsp;&nbsp;
+		 <a href= "Carre_2_sans_sol_10.html" target=blank>10</a> &nbsp;&nbsp;&nbsp; <a href= "Carre_2_sans_sol_11.html" target=blank>11</a> &nbsp;&nbsp;&nbsp; <a href= "Carre_2_sans_sol_12.html" target=blank>12</a> &nbsp;&nbsp;&nbsp; <a href= "Carre_2_sans_sol_13.html" target=blank>13</a> &nbsp;&nbsp;&nbsp; <a href= "Carre_2_sans_sol_14.html" target=blank>14</a> &nbsp;&nbsp;&nbsp; 
+		 <a href= "Carre_2_sans_sol_15.html" target=blank>15</a>
+		 <br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/>
+	</div>
+	<div id = "solution_ordre_3">
+		<h1>Les carrés logiques d'ordre 3 sans proposition de solution:</h1>
+		<br/><br/><br/><br/><br/><br/>
+		<U>Exercices N°</U> &nbsp;&nbsp;&nbsp; <a href= "Carre_3_sans_sol_1.html" target=blank>1</a> &nbsp;&nbsp;&nbsp; <a href= "Carre_3_sans_sol_2.html" target=blank>2</a> 
+		&nbsp;&nbsp;&nbsp; <a href= "Carre_3_sans_sol_3.html" target=blank>3</a> &nbsp;&nbsp;&nbsp; 
+		<a href= "Carre_3_sans_sol_4.html" target=blank>4</a> &nbsp;&nbsp;&nbsp; <a href= "Carre_3_sans_sol_5.html" target=blank>5</a> &nbsp;&nbsp;&nbsp;
+		<a href= "Carre_3_sans_sol_6.html" target=blank>6</a>  &nbsp;&nbsp;&nbsp; <a href= "Carre_3_sans_sol_7.html" target=blank>7</a> &nbsp;&nbsp;&nbsp; 
+		<a href= "Carre_3_sans_sol_8.html" target=blank>8</a> &nbsp;&nbsp;&nbsp; <a href= "Carre_3_sans_sol_9.html" target=blank>9</a> &nbsp;&nbsp;&nbsp;
+		 <a href= "Carre_3_sans_sol_10.html" target=blank>10</a> &nbsp;&nbsp;&nbsp; <a href= "Carre_3_sans_sol_11.html" target=blank>11</a> &nbsp;&nbsp;&nbsp; 
+		 <a href= "Carre_3_sans_sol_12.html" target=blank>12</a> &nbsp;&nbsp;&nbsp;<a href= "Carre_3_sans_sol_13.html" target=blank>13</a> &nbsp;&nbsp;&nbsp; <a href= "Carre_3_sans_sol_14.html" target=blank>14</a> &nbsp;&nbsp;&nbsp; 
+		 <a href= "Carre_3_sans_sol_15.html" target=blank>15</a><br/><br/> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+		 <a href= "Carre_3_sans_sol_16.html" target=blank>16</a> &nbsp;&nbsp;&nbsp; <a href= "Carre_3_sans_sol_17.html" target=blank>17</a>  &nbsp;&nbsp;&nbsp; <a href= "Carre_3_sans_sol_18.html" target=blank>18</a> &nbsp;&nbsp;&nbsp; 
+		<a href= "Carre_3_sans_sol_19.html" target=blank>19</a> &nbsp;&nbsp;&nbsp; <a href= "Carre_3_sans_sol_20.html" target=blank>20</a> &nbsp;&nbsp;&nbsp; <a href= "Carre_3_sans_sol_21.html" target=blank>21</a> &nbsp;&nbsp;&nbsp; 
+		<a href= "Carre_3_sans_sol_22.html" target=blank>22</a>  &nbsp;&nbsp;&nbsp; <a href= "Carre_3_sans_sol_23.html" target=blank>23</a> &nbsp;&nbsp;&nbsp; 
+		<a href= "Carre_3_sans_sol_24.html" target=blank>24</a> &nbsp;&nbsp;&nbsp; <a href= "Carre_3_sans_sol_25.html" target=blank>25</a> &nbsp;&nbsp;&nbsp;
+		 
+		 <br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/>
+	</div>
+	<div id = "solution_ordre_4">
+		<h1>Les carrés logiques d'ordre 4 sans proposition de solution:</h1>
+		<br/><br/><br/><br/><br/><br/>
+		<U>Exercices N°</U> &nbsp;&nbsp;&nbsp; <a href= "Carre_4_sans_sol_1.html" target=blank>1</a> &nbsp;&nbsp;&nbsp; <a href= "Carre_4_sans_sol_2.html" target=blank>2</a>  
+		&nbsp;&nbsp;&nbsp; <a href= "Carre_4_sans_sol_3.html" target=blank>3</a> &nbsp;&nbsp;&nbsp; 
+		<a href= "Carre_4_sans_sol_4.html" target=blank>4</a> &nbsp;&nbsp;&nbsp; <a href= "Carre_4_sans_sol_5.html" target=blank>5</a> 
+		&nbsp;&nbsp;&nbsp; <a href= "Carre_4_sans_sol_6.html" target=blank>6</a>  &nbsp;&nbsp;&nbsp; <a href= "Carre_4_sans_sol_7.html" target=blank>7</a> &nbsp;&nbsp;&nbsp; 
+		<a href= "Carre_4_sans_sol_8.html" target=blank>8</a> &nbsp;&nbsp;&nbsp; <a href= "Carre_4_sans_sol_9.html" target=blank>9</a> &nbsp;&nbsp;&nbsp;
+		 <a href= "Carre_4_sans_sol_10.html" target=blank>10</a> &nbsp;&nbsp;&nbsp;  <a href= "Carre_4_sans_sol_11.html" target=blank>11</a> &nbsp;&nbsp;&nbsp; <a href= "Carre_4_sans_sol_12.html" target=blank>12</a> &nbsp;&nbsp;&nbsp; 
+		 <a href= "Carre_4_sans_sol_13.html" target=blank>13</a> &nbsp;&nbsp;&nbsp; <a href= "Carre_4_sans_sol_14.html" target=blank>14</a> &nbsp;&nbsp;&nbsp; 
+		 <a href= "Carre_4_sans_sol_15.html" target=blank>15</a> <br/><br/> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+		 <a href= "Carre_4_sans_sol_16.html" target=blank>16</a> &nbsp;&nbsp;&nbsp; <a href= "Carre_4_sans_sol_17.html" target=blank>17</a>  &nbsp;&nbsp;&nbsp; <a href= "Carre_4_sans_sol_18.html" target=blank>18</a> &nbsp;&nbsp;&nbsp; 
+		<a href= "Carre_4_sans_sol_19.html" target=blank>19</a> &nbsp;&nbsp;&nbsp; <a href= "Carre_4_sans_sol_20.html" target=blank>20</a> &nbsp;&nbsp;&nbsp; <a href= "Carre_4_sans_sol_21.html" target=blank>21</a> &nbsp;&nbsp;&nbsp; 
+		<a href= "Carre_4_sans_sol_22.html" target=blank>22</a>   &nbsp;&nbsp;&nbsp; <a href= "Carre_4_sans_sol_23.html" target=blank>23</a>  &nbsp;&nbsp;&nbsp; 
+		<a href= "Carre_4_sans_sol_24.html" target=blank>24</a>  &nbsp;&nbsp;&nbsp; <a href= "Carre_4_sans_sol_25.html" target=blank>25</a>  &nbsp;&nbsp;&nbsp;
+		 
+		 <br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/>
+	</div>
+	<div id = "solution_ordre_5">
+		<h1>Les carrés logiques d'ordre 5 sans proposition de solution:</h1>
+		<br/><br/><br/><br/><br/><br/>
+		<U>Exercices N°</U> &nbsp;&nbsp;&nbsp; <a href= "Carre_5_sans_sol_1.html" target=blank>1</a>  &nbsp;&nbsp;&nbsp; <a href= "Carre_5_sans_sol_2.html" target=blank>2</a>  
+		&nbsp;&nbsp;&nbsp; <a href= "Carre_5_sans_sol_3.html" target=blank>3</a> &nbsp;&nbsp;&nbsp; <a href= "Carre_5_sans_sol_4.html" target=blank>4</a> &nbsp;&nbsp;&nbsp; <a href= "Carre_5_sans_sol_5.html" target=blank>5</a> &nbsp;&nbsp;&nbsp; 
+		<a href= "Carre_5_sans_sol_6.html" target=blank>6</a>  &nbsp;&nbsp;&nbsp; <a href= "Carre_5_sans_sol_7.html" target=blank>7</a> &nbsp;&nbsp;&nbsp; 	<a href= "Carre_5_sans_sol_8.html" target=blank>8</a>
+		&nbsp;&nbsp;&nbsp; <a href= "Carre_5_sans_sol_9.html" target=blank>9</a> &nbsp;&nbsp;&nbsp;
+		 <a href= "Carre_5_sans_sol_10.html" target=blank>10</a> &nbsp;&nbsp;&nbsp;
+		 <a href= "Carre_5_sans_sol_11.html" target=blank>11</a> &nbsp;&nbsp;&nbsp; <a href= "Carre_5_sans_sol_12.html" target=blank>12</a> 
+		 &nbsp;&nbsp;&nbsp; <a href= "Carre_5_sans_sol_13.html" target=blank>13</a> &nbsp;&nbsp;&nbsp; <a href= "Carre_5_sans_sol_14.html" target=blank>14</a> &nbsp;&nbsp;&nbsp; 
+		 <a href= "Carre_5_sans_sol_15.html" target=blank>15</a>
+		 <br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/>
+	</div>
+	</section>
+	
+
+     
+	 	
+	
+	 </body>	 
+    
+	
+</html>

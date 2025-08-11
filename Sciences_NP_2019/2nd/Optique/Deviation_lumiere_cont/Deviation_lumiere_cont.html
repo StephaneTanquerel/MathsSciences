@@ -1,0 +1,438 @@
+﻿<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html lang="fr">
+<?xml version="1.0" encoding="utf-8"?> 
+<head>
+ <meta charset="utf-8" />
+        <link rel="stylesheet" href="Style_Deviation_lumiere_cont.css" />
+  <title>La déviation de la lumière: Contrôle.</title>
+
+  <script type="text/javascript">
+   
+  function OnDragStart (target, evt)
+    {
+      evt.dataTransfer.effectAllowed = "copy";
+      evt.dataTransfer.setData("IdElement", target.id);
+      return false;
+    } 
+    function OnDropTarget (target, evt) {
+      var id = evt.dataTransfer.getData("IdElement");
+	  evt.dataTransfer.dropEffect = "copy";
+	  target.replaceChild(document.getElementById(id).cloneNode(true), target.childNodes[0]);
+	  evt.preventDefault();
+      return false;  
+    }
+	function OnBadDropTarget(target, evt) {
+      var id = evt.dataTransfer.getData("IdElement");
+      evt.dataTransfer.dropEffect = "copy";
+      //alert("vous ne pouvez pas le déposer ici");
+      evt.preventDefault();
+      return false;  
+    }
+	function OnDropTargetOutils (target, evt){
+    	var image = new Image();
+    	image.src = localStorage.getItem('SrcCarte');
+    	image.id = localStorage.getItem('IdCarte');
+     	target.replaceChild(image, target.childNodes[0]);
+      	evt.preventDefault();
+      	return false;  
+    }
+  
+function OuvrirFenetre(page) 
+	{
+	window.open(page,"popup","scrollbars=yes,left=300,width=400,height=500,");
+	}
+function fermer() { 
+	opener=self; 
+	self.close(); 
+	} 
+  
+function FuncBtnOver(Btn){
+if (Btn.className != 'FuncButtonDown'){Btn.className = 'FuncButtonUp';}
+}
+function FuncBtnOut(Btn){
+Btn.className = 'FuncButton';
+}
+function FuncBtnDown(Btn){
+Btn.className = 'FuncButtonDown';
+}
+function noVirgule(obj)
+{
+obj.value=obj.value.replace(/,/g,'.');
+obj.value=obj.value.replace(/ /g,'');
+}
+
+function correction1(){
+		if ((document.form1.elements[1].value >= 3) && (document.form1.elements[1].value <= 5))
+		{document.form1.elements[1].style.color ="black"}
+		else {document.form1.elements[1].style.color ="red"};
+		if ((document.form1.elements[2].value >= 7) && (document.form1.elements[2].value <= 9)) 
+		{document.form1.elements[2].style.color ="black"}
+		else {document.form1.elements[2].style.color ="red"};
+		if ((document.form1.elements[3].value >= 11) && (document.form1.elements[3].value <= 13))
+		{document.form1.elements[3].style.color ="black"}
+		else {document.form1.elements[3].style.color ="red"};
+		if ((document.form1.elements[4].value >= 14) && (document.form1.elements[4].value <= 16))
+		{document.form1.elements[4].style.color ="black"}
+		else {document.form1.elements[4].style.color ="red"};
+		if ((document.form1.elements[5].value >= 17) && (document.form1.elements[5].value <= 19))
+		{document.form1.elements[5].style.color ="black"}
+		else {document.form1.elements[5].style.color ="red"};
+		if ((document.form1.elements[6].value >= 20) && (document.form1.elements[6].value <= 22))
+		{document.form1.elements[6].style.color ="black"}
+		else {document.form1.elements[6].style.color ="red"};
+		if ((document.form1.elements[1].value >= 3) && (document.form1.elements[1].value <= 5)
+		&& (document.form1.elements[2].value >= 7) && (document.form1.elements[2].value <= 9)	
+		&& (document.form1.elements[3].value >= 11) && (document.form1.elements[3].value <= 13)
+		&& (document.form1.elements[4].value >= 14) && (document.form1.elements[4].value <= 16)
+		&& (document.form1.elements[5].value >= 17) && (document.form1.elements[5].value <= 19)
+		&& (document.form1.elements[6].value >= 20) && (document.form1.elements[6].value <= 22)){
+			alert("Bien, vous pouvez passer à la suite, n'oublier pas de noter l'indice B.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction2(){
+		if (document.form1.elements[8].value == 0.174) {document.form1.elements[8].style.color ="black"}
+		else {document.form1.elements[8].style.color ="red"};
+		if (document.form1.elements[9].value == 0.342) {document.form1.elements[9].style.color ="black"}
+		else {document.form1.elements[9].style.color ="red"};
+		if (document.form1.elements[10].value == 0.5) {document.form1.elements[10].style.color ="black"}
+		else {document.form1.elements[10].style.color ="red"};
+		if (document.form1.elements[11].value == 0.643) {document.form1.elements[11].style.color ="black"}
+		else {document.form1.elements[11].style.color ="red"};
+		if (document.form1.elements[12].value == 0.766) {document.form1.elements[12].style.color ="black"}
+		else {document.form1.elements[12].style.color ="red"};
+		if (document.form1.elements[13].value == 0.866) {document.form1.elements[13].style.color ="black"}
+		else {document.form1.elements[13].style.color ="red"};
+		if ((document.form1.elements[8].value == 0.174) && (document.form1.elements[9].value == 0.342)
+		&& (document.form1.elements[10].value == 0.5) && (document.form1.elements[11].value == 0.643)
+		&& (document.form1.elements[12].value == 0.766) && (document.form1.elements[13].value == 0.866)){
+			alert("Bien, vous pouvez passer à la suite, n'oublier pas de noter l'indice R.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction3(){
+		if ((document.form1.elements[15].value >= 0.052) && (document.form1.elements[15].value <= 0.087))
+		{document.form1.elements[15].style.color ="black"}
+		else {document.form1.elements[15].style.color ="red"};
+		if ((document.form1.elements[16].value >= 0.122) && (document.form1.elements[16].value <= 0.156)) 
+		{document.form1.elements[16].style.color ="black"}
+		else {document.form1.elements[16].style.color ="red"};
+		if ((document.form1.elements[17].value >= 0.191) && (document.form1.elements[17].value <= 0.225))
+		{document.form1.elements[17].style.color ="black"}
+		else {document.form1.elements[17].style.color ="red"};
+		if ((document.form1.elements[18].value >= 0.242) && (document.form1.elements[18].value <= 0.276))
+		{document.form1.elements[18].style.color ="black"}
+		else {document.form1.elements[18].style.color ="red"};
+		if ((document.form1.elements[19].value >= 0.292) && (document.form1.elements[19].value <= 0.326))
+		{document.form1.elements[19].style.color ="black"}
+		else {document.form1.elements[19].style.color ="red"};
+		if ((document.form1.elements[20].value >= 0.342) && (document.form1.elements[20].value <= 0.375))
+		{document.form1.elements[20].style.color ="black"}
+		else {document.form1.elements[20].style.color ="red"};
+		if ((document.form1.elements[15].value >= 0.052) && (document.form1.elements[15].value <= 0.087)
+		&& (document.form1.elements[16].value >= 0.122) && (document.form1.elements[16].value <= 0.156)	
+		&& (document.form1.elements[17].value >= 0.191) && (document.form1.elements[17].value <= 0.225)
+		&& (document.form1.elements[18].value >= 0.242) && (document.form1.elements[18].value <= 0.276)
+		&& (document.form1.elements[19].value >= 0.292) && (document.form1.elements[19].value <= 0.326)
+		&& (document.form1.elements[20].value >= 0.342) && (document.form1.elements[20].value <= 0.375)){
+			alert("Bien, vous pouvez passer à la suite, n'oublier pas de noter l'indice A.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction4(){
+		if ((document.form1.elements[22].value >= 2) && (document.form1.elements[22].value <= 3.346))
+		{document.form1.elements[22].style.color ="black"}
+		else {document.form1.elements[22].style.color ="red"};
+		if ((document.form1.elements[23].value >= 2.192) && (document.form1.elements[23].value <= 2.803)) 
+		{document.form1.elements[23].style.color ="black"}
+		else {document.form1.elements[23].style.color ="red"};
+		if ((document.form1.elements[24].value >= 2.222) && (document.form1.elements[24].value <= 2.618))
+		{document.form1.elements[24].style.color ="black"}
+		else {document.form1.elements[24].style.color ="red"};
+		if ((document.form1.elements[25].value >= 2.33) && (document.form1.elements[25].value <= 2.657))
+		{document.form1.elements[25].style.color ="black"}
+		else {document.form1.elements[25].style.color ="red"};
+		if ((document.form1.elements[26].value >= 2.35) && (document.form1.elements[26].value <= 2.623))
+		{document.form1.elements[26].style.color ="black"}
+		else {document.form1.elements[26].style.color ="red"};
+		if ((document.form1.elements[27].value >= 2.309) && (document.form1.elements[27].value <= 2.532))
+		{document.form1.elements[27].style.color ="black"}
+		else {document.form1.elements[27].style.color ="red"};
+		if ((document.form1.elements[22].value >= 2) && (document.form1.elements[22].value <= 3.346)
+		&& (document.form1.elements[23].value >= 2.192) && (document.form1.elements[23].value <= 2.803)	
+		&& (document.form1.elements[24].value >= 2.222) && (document.form1.elements[24].value <= 2.618)
+		&& (document.form1.elements[25].value >= 2.33) && (document.form1.elements[25].value <= 2.657)
+		&& (document.form1.elements[26].value >= 2.35) && (document.form1.elements[26].value <= 2.623)
+		&& (document.form1.elements[27].value >= 2.309) && (document.form1.elements[27].value <= 2.532)){
+			alert("Bien, vous pouvez passer à la suite, n'oublier pas de noter l'indice V.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}		
+function correction5(){
+		if ((document.form2.elements[0].value >= 2.234) && (document.form2.elements[0].value <= 2.763))
+		{document.form2.elements[0].style.color ="black"}
+		else {document.form2.elements[0].style.color ="red"};
+		if (document.form2.elements[1].value == "ex32") {document.form2.elements[1].style.color ="black"}
+		else {document.form2.elements[1].style.color ="red"};
+		if ((document.form2.elements[2].value >= 2.2) && (document.form2.elements[2].value <= 2.8))
+		{document.form2.elements[2].style.color ="black"}
+		else {document.form2.elements[2].style.color ="red"};
+		if ((document.form2.elements[3].value >= 2.2) && (document.form2.elements[3].value <= 2.8))
+		{document.form2.elements[3].style.color ="black"}
+		else {document.form2.elements[3].style.color ="red"};
+		if ((document.form2.elements[0].value >= 2.234) && (document.form2.elements[0].value <= 2.763)
+		&& (document.form2.elements[1].value == "ex32")
+		&& (document.form2.elements[2].value >= 2.2) && (document.form2.elements[2].value <= 2.8)
+		&& (document.form2.elements[3].value >= 2.2) && (document.form2.elements[3].value <= 2.8)){
+			alert("Bien, vous pouvez passer à la suite, n'oublier pas de noter l'indice 0.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction6(){
+		if (document.form3.elements[0].value == "B") {document.form3.elements[0].style.color ="black"}
+		else {document.form3.elements[0].style.color ="red"};
+		if (document.form3.elements[1].value == "R") {document.form3.elements[1].style.color ="black"}
+		else {document.form3.elements[1].style.color ="red"};
+		if (document.form3.elements[2].value == "A") {document.form3.elements[2].style.color ="black"}
+		else {document.form3.elements[2].style.color ="red"};
+		if (document.form3.elements[3].value == "V") {document.form3.elements[3].style.color ="black"}
+		else {document.form3.elements[3].style.color ="red"};
+		if (document.form3.elements[4].value == "O") {document.form3.elements[4].style.color ="black"}
+		else {document.form3.elements[4].style.color ="red"};
+		if ((document.form3.elements[0].value == "B") && (document.form3.elements[1].value == "R")
+		&& (document.form3.elements[2].value == "A") && (document.form3.elements[3].value == "V")	
+		&& (document.form3.elements[4].value == "O")){
+			alert("Bien, la phrase à envoyer se lit d'elle même au travers des indices: « Bravo, ce T.P. contrôle est réussi. »");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+
+		
+  </script>
+  
+</head>
+<body onload="cache()" ondragover="return false" ondrop="OnBadDropTarget(this, event);" >
+<header>Déviation de la lumière: Contrôle.
+<h1>Auteur: Daniel GENELLE (Maths-Sciences) &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(Optimisé pour Mozilla Firefox.)&nbsp;&nbsp;
+	<div id="fermer"><input value="Fermer cette feuille de cours en action." onclick="window.close()"  type="button"></div>
+	</h1 >
+</header>
+
+<center><p class="consigne">Pour pouvoir lire les mots de vocabulaire cachés (fond jaune), il suffit de passer la souris sur le mot.<br>
+</center></p>
+<h3>
+<sommaire><a href= "Deviation_lumiere_cont.html#Part1">I)	Ojectif:</a></sommaire><br>
+<sommaire><a href= "Deviation_lumiere_cont.html#Part2">II)	Matériel:</a></sommaire><br>
+<sommaire><a href= "Deviation_lumiere_cont.html#Part3">III) Données :</a></sommaire><br>
+<sommaire><a href= "Deviation_lumiere_cont.html#Part4">IV)	Protocole expérimental :</a></sommaire><br>
+<sommaire><a href= "Deviation_lumiere_cont.html#Part5">V) Observations :</a></sommaire><br>
+<sommaire><a href= "Deviation_lumiere_cont.html#Part6">VI)	Conclusion :</a></sommaire><br>
+<sommaire><a href= "Deviation_lumiere_cont.html#Part7">Report des indices:</a></sommaire><br>
+<br>
+Site d'entrainement <a href="http://phet.colorado.edu/sims/html/bending-light/latest/bending-light_fr.html" title="La déviation de la lumière" target="_blank">La déviation de la lumière</a><br>
+Il faut utiliser ce site de l'Université du Colorado qui fournit des simulations interractives pour les sciences et pour les maths. Ce site nous permettra de faire l'expérimentation.<br><br>
+</h3>
+<div id = "Part1">
+<h2><souligne>I)	Objectif :</souligne></h2>
+</div>
+<h3>
+L’objectif de ce T.P. est de déterminer la valeur d’un indice de réfraction. Cet indice de réfraction inconnu est 
+nommé mystère A. Il sera symbolisé par n<sub>A</sub>.</h3>
+<div id = "Part2">
+<h2><souligne>II)	Matériel :</souligne></h2>
+</div>
+<h3>
+Une source lumineuse<br>
+Un disque gradué<br>
+Un demi-cylindre transparent inconnu. <br><br>
+Pour le travail en ligne: <a href="http://phet.colorado.edu/sims/html/bending-light/latest/bending-light_fr.html" title="La déviation de la lumière" target="_blank">La déviation de la lumière</a><br><br>
+</h3>
+<div id = "Part3">
+<h2><souligne>III) Données :</souligne></h2>
+</div>
+<h3>
+Les sinus des angles d’incidence et de réfraction sont inversement proportionnels au indices de réfraction n<sub>1</sub> et 
+n<sub>2</sub> des milieux de propagation.<br><br>
+<center><table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">sin i<br>&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; ">sin r</td>
+		</tr>
+</table> = <table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">n<sub>2</sub><br>&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; ">n<sub>1</sub></td>
+		</tr>
+</table>.</center><br><br>
+</h3>
+<div id = "Part4">
+<h2><souligne>IV)	Protocole expérimental :</souligne></h2>
+</div>
+<h3>
+Il faut lancer l'application : <a href="http://phet.colorado.edu/sims/html/bending-light/latest/bending-light_fr.html" title="La déviation de la lumière" target="_blank">La déviation de la lumière</a> et choisir Intro.<br><br>
+<center><img  src="images/Intro.JPG" alt="Intro.JPG" id="Intro"></center><br><br>
+Le premier milieu est l'air, on voudrait que le deuxième milieu soit le verre.<rouge>Pour les étapes 1 à 4 on se réfère au schéma ci-dessous.)</rouge><br>
+<u>Etape 1:</u> On sélectionne le matériau du second milieu pour que celui-ci soit le Mystère A. <br>
+<u>Etape 2:</u> On déplace le raporteur pour que la base (ligne des 90°) soit sur le dioptre. La ligne passant par les 0° doit se située sur la normale au dioptre.<br>
+<u>Etape 3:</u> On allume la source lumineuse.<br>
+On obtient trois rayons, un rayon incident i, un rayon réfléchi i' et un rayon réfracté r.<br>
+<u>Etape 4:</u> On déplace le lazer de façon à obtenir un angle incident i = 10°.(Ceci permet de controler le bon placement du rapporteur en regardant l'angle du rayon réfléchi.)<br><br>
+<center><img  src="images/Etape1.JPG" alt="Etape1.JPG" id="Etape1"></center><br><br>
+Mesurer de façon très précise les angles réfractés pour les valeurs demandées dans le tableau puis faire les calculs. 
+Pour calculer les sinus, on utilise la fonction sinus de sa calculatrice. <rouge>Il faut cependant verifier que celle-ci est bien en degrés (voir ci-dessous).</rouge><br><br>
+<center><img  src="images/Calculatrice.JPG" alt="Calculatrice.JPG" id="Calculatrice"></center><br><br>
+<rouge><u>Aide:</u> Il n'est pas évident avec le logiciel de se positionner exactement sur un angle, pensez que l'angle réfléchi a la même valeur que l'angle incident. 
+Il est plus facile d'observer la position du rayon en regardant l'angle réfléchi...</rouge>
+</h3>
+<div id = "Part5">
+<h2><souligne>V)	Observation :</souligne></h2>
+</div>
+<h3>
+L’indice de réfraction de l’air est n<sub>1</sub> = 1, celui de l'élément inconnu est noté n<sub>A</sub>.<br><br>
+<center><p class="consigne">Remplir le tableau suivant donnant l'angle réfracté r à partir de l'angle incident i, 
+puis faire les calculs.&nbsp;&nbsp;<rouge>(Attention à la précision, ne mettre que des nombres dans le tableau. Un bouton correction permettra de corriger chaque ligne.)</rouge>
+&nbsp;&nbsp;&nbsp;&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_Deviation_lumiere_cont.html#aide_Deviation_lumière_cont_1')" type="button">
+ <rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form1">
+<center><table border="1" cellpadding="2" cellspacing="2" >
+<tr>
+<th>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</th>
+<th>&nbsp;&nbsp;&nbsp;i (en degré)&nbsp;&nbsp;&nbsp;</th>
+<td align="center">&nbsp;&nbsp;&nbsp;10&nbsp;&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;&nbsp;20&nbsp;&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;&nbsp;30&nbsp;&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;&nbsp;40&nbsp;&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;&nbsp;50&nbsp;&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;&nbsp;60&nbsp;&nbsp;&nbsp;</td>
+</tr>
+<tr>
+<th><input value="Correction" onclick="correction1()" type="button"></th>
+<th>&nbsp;&nbsp;&nbsp;r (en degré)&nbsp;&nbsp;&nbsp;</th>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+</tr>
+<tr>
+<th><input value="Correction" onclick="correction2()" type="button"></th>
+<th>&nbsp;&nbsp;&nbsp;sin i <rouge>(au millième)</rouge>&nbsp;&nbsp;&nbsp;</th>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+</tr>
+<tr>
+<th><input value="Correction" onclick="correction3()" type="button"></th>
+<th>&nbsp;&nbsp;&nbsp;sin r <rouge>(au millième)</rouge>&nbsp;&nbsp;&nbsp;</th>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+</tr>
+<tr>
+<th><input value="Correction" onclick="correction4()" type="button"></th>
+<th>&nbsp;&nbsp;&nbsp;<table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px;background-color:silver;">sin i<br>&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ;background-color:silver; ">sin r</td>
+		</tr>
+</table> <rouge>(au millième)</rouge>&nbsp;&nbsp;&nbsp;</th>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+</tr>
+</table></form></center><br><br>
+</h3>
+<div id = "Part6">
+<h2><souligne>VI)	Conclusion :</souligne></h2>
+</div>
+<h3>
+<center><p class="consigne">Compléter les phrases.&nbsp;&nbsp;<rouge>(Attention à la précision.)</rouge>
+&nbsp;&nbsp;&nbsp;&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<input value="Correction" onclick="correction5()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_Deviation_lumiere_cont.html#aide_Deviation_lumière_cont_2')" type="button">
+ <rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form2">
+Calculer la moyenne des rapports <table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px;">sin i<br>&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; ">sin r</td>
+		</tr>
+</table>. 
+Le rapport <table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px;">sin i<br>&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; ">sin r</td>
+		</tr>
+</table> moyen vaut <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"><rouge>(Arrondir au millième;)</rouge> <br><br>
+Le rapport <table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px;">sin i<br>&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; ">sin r</td>
+		</tr>
+</table> moyen est <select name = 'ex3'> <option value = 'ex30'></option> <option value = 'ex31'> trés différent de</option>
+<option value = 'ex32'>pratiquement égal à</option></select>  <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> <rouge>(Arrondir au millième)</rouge>.<br><br> 
+L'indice n<sub>A</sub> inconnu vaut donc <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> <rouge>(Arrondir au dixième)</rouge>.
+</form>
+</h3>
+<div id = "Part7">
+<h2><souligne>Report des indices :</souligne></h2>
+</div>
+<h3>
+<center><p class="consigne"> Ecrire les indices correspondant à chaque exercice pour obtenir la phrase à envoyer...<br><br> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction6()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_Deviation_lumiere_cont.html#aide_Deviation_lumière_cont_3')" type="button"> <rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form3">
+<center><table border="2" cellpadding="2" cellspacing="2" >
+<tr>
+<th>&nbsp;&nbsp;&nbsp;&nbsp;</th>
+<th>&nbsp;&nbsp;r&nbsp;&nbsp;</th>
+<th>&nbsp;&nbsp;sin i&nbsp;&nbsp;</th>
+<th>&nbsp;&nbsp;sin r&nbsp;&nbsp;</th>
+<th>&nbsp;&nbsp;<table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px;background-color:silver;">sin i<br>&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ;background-color:silver; ">sin r</td>
+		</tr>
+</table>&nbsp;&nbsp;</th>
+<th>&nbsp;&nbsp;Conclusion&nbsp;&nbsp;</th>
+</tr>
+<tr>
+<th>&nbsp;&nbsp;Indices&nbsp;&nbsp;</th>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);this.value=this.value.toUpperCase()"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);this.value=this.value.toUpperCase()"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);this.value=this.value.toUpperCase()"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);this.value=this.value.toUpperCase()"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);this.value=this.value.toUpperCase()"></td>
+</tr>
+</table></center></form></h3>
+
+
+
+<br><br><br><br><br><br><br><br><br>
+</body>
+</html>

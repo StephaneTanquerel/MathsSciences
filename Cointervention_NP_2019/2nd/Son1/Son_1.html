@@ -1,0 +1,306 @@
+﻿<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html lang="fr">
+<?xml version="1.0" encoding="utf-8"?> 
+<head>
+ <meta charset="utf-8" />
+        <link rel="stylesheet" href="Style_son_1.css" />
+  <title>L'origine du son et l'oreil.</title>
+
+  <script type="text/javascript">
+   
+  function OnDragStart (target, evt)
+    {
+      evt.dataTransfer.effectAllowed = "copy";
+      evt.dataTransfer.setData("IdElement", target.id);
+      return false;
+    } 
+    function OnDropTarget (target, evt) {
+      var id = evt.dataTransfer.getData("IdElement");
+	  evt.dataTransfer.dropEffect = "copy";
+	  target.replaceChild(document.getElementById(id).cloneNode(true), target.childNodes[0]);
+	  evt.preventDefault();
+      return false;  
+    }
+	function OnBadDropTarget(target, evt) {
+      var id = evt.dataTransfer.getData("IdElement");
+      evt.dataTransfer.dropEffect = "copy";
+      //alert("vous ne pouvez pas le déposer ici");
+      evt.preventDefault();
+      return false;  
+    }
+	function OnDropTargetOutils (target, evt){
+    	var image = new Image();
+    	image.src = localStorage.getItem('SrcCarte');
+    	image.id = localStorage.getItem('IdCarte');
+     	target.replaceChild(image, target.childNodes[0]);
+      	evt.preventDefault();
+      	return false;  
+    }
+  
+function OuvrirFenetre(page) 
+	{
+	window.open(page,"popup","scrollbars=yes,left=300,width=400,height=500,");
+	}
+function fermer() { 
+	opener=self; 
+	self.close(); 
+	} 
+  
+function FuncBtnOver(Btn){
+if (Btn.className != 'FuncButtonDown'){Btn.className = 'FuncButtonUp';}
+}
+function FuncBtnOut(Btn){
+Btn.className = 'FuncButton';
+}
+function FuncBtnDown(Btn){
+Btn.className = 'FuncButtonDown';
+}
+function noVirgule(obj)
+{
+obj.value=obj.value.replace(/,/g,'.');
+obj.value=obj.value.replace(/ /g,'');
+}
+
+function correction1(){
+		if (document.form1.elements[0].value == "ex12") {document.form1.elements[0].style.color ="black"}
+		else {document.form1.elements[0].style.color ="red"};
+		if (document.form1.elements[1].value == "ex11") {document.form1.elements[1].style.color ="black"}
+		else {document.form1.elements[1].style.color ="red"};
+		if ((document.form1.elements[0].value == "ex12") && (document.form1.elements[1].value == "ex11")){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction2(){
+		if (document.form2.elements[0].value == "ex23") {document.form2.elements[0].style.color ="black"}
+		else {document.form2.elements[0].style.color ="red"};
+		if (document.form2.elements[1].value == "ex21") {document.form2.elements[1].style.color ="black"}
+		else {document.form2.elements[1].style.color ="red"};
+		if (document.form2.elements[2].value == "ex22") {document.form2.elements[2].style.color ="black"}
+		else {document.form2.elements[2].style.color ="red"};
+		if (document.form2.elements[3].value == "ex26") {document.form2.elements[3].style.color ="black"}
+		else {document.form2.elements[3].style.color ="red"};
+		if (document.form2.elements[4].value == "ex24") {document.form2.elements[4].style.color ="black"}
+		else {document.form2.elements[4].style.color ="red"};
+		if (document.form2.elements[5].value == "ex211") {document.form2.elements[5].style.color ="black"}
+		else {document.form2.elements[5].style.color ="red"};
+		if (document.form2.elements[6].value == "ex27") {document.form2.elements[6].style.color ="black"}
+		else {document.form2.elements[6].style.color ="red"};
+		if (document.form2.elements[7].value == "ex25") {document.form2.elements[7].style.color ="black"}
+		else {document.form2.elements[7].style.color ="red"};
+		if (document.form2.elements[8].value == "ex210") {document.form2.elements[8].style.color ="black"}
+		else {document.form2.elements[8].style.color ="red"};
+		if (document.form2.elements[9].value == "ex29") {document.form2.elements[9].style.color ="black"}
+		else {document.form2.elements[9].style.color ="red"};
+		if (document.form2.elements[10].value == "ex28") {document.form2.elements[10].style.color ="black"}
+		else {document.form2.elements[10].style.color ="red"};
+		if ((document.form2.elements[0].value == "ex23") && (document.form2.elements[1].value == "ex21")
+		&& (document.form2.elements[2].value == "ex22") && (document.form2.elements[3].value == "ex26")
+		&& (document.form2.elements[4].value == "ex24") && (document.form2.elements[5].value == "ex211")
+		&& (document.form2.elements[6].value == "ex27") && (document.form2.elements[7].value == "ex25")
+		&& (document.form2.elements[8].value == "ex210") && (document.form2.elements[9].value == "ex29")
+		&& (document.form2.elements[10].value == "ex28")){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+		
+  </script>
+  
+</head>
+<body onload="cache()" ondragover="return false" ondrop="OnBadDropTarget(this, event);" >
+<header>L'origine du son et l'oreille.
+<h1>Auteurs: Rita SOUDANT (STMS) et Daniel GENELLE (Maths-Sciences) &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(Optimisé pour Mozilla Firefox.)&nbsp;&nbsp;
+	<div id="fermer"><input value="Fermer cette feuille de cours en action." onclick="window.close()"  type="button"></div>
+	</h1 >
+</header>
+
+<center><p class="consigne">Pour pouvoir lire les mots de vocabulaire cachés (fond jaune), il suffit de passer la souris sur le mot.<br>
+</center></p>
+<h3>
+<sommaire><a href= "Son_1.html#Part1">Les objectifs:</a></sommaire><br>
+<sommaire><a href= "Son_1.html#Part2">Activité 1: Comment se propage un son ?</a></sommaire><br>
+<sommaire1><a href= "Son_1.html#Part3">Le son se propage-t-il dans le vide ?</a></sommaire1><br>
+<sommaire><a href= "Son_1.html#Part4">Activité 2 : L’oreille, organe de perception du son :</a></sommaire><br>
+</h3><br>
+<div id = "Part1">
+<h2><souligne>Les objectifs:</souligne></h2>
+</div>
+<h3>
+<vert>Vous devez être capable de:<br><br>
+-	Annoter un schéma de l’oreille<br>
+-	Savoir comment se propage un son<br>
+</vert><br><br>
+<u>Situation professionnelle :</u><br>
+Vous évoluez au sein de la Pouponnière de Dainville comme auxiliaire de soins. Vous vous occupez des nouveaux nés 
+admis récemment. L’infirmière vous demande de porter une attention toute particulière à Manon qui souffre de son 
+oreille droite. Elle a du mal à dormir.
+</h3>
+<div id = "Part2">
+<h2><souligne>Activité 1: Comment se propage un son ?</souligne></h2>
+</div>
+<h3>
+<rouge>Conseil: regarde la vidéo ci-dessous.</rouge><br>
+<a href="https://www.youtube.com/watch?v=hmMak2lMJNs" title="Le son" target="_blank">Vidéo : Le son ScienceClic (6 min 17)</a><br><br>
+Le son se transmet au travers de tous les milieux matériels (qu’ils soient gazeux, liquides ou solides). La production 
+d’un son est due à la vibration d’une source (cordes, tuyaux, cordes vocales, etc…) Cette vibration entraîne une 
+variation de pression de l’air qui se propage et qui atteint le récepteur.<br><br>
+<center><img  src="images/Son_trans.JPG" alt="Son_trans.JPG" id="Son_trans"></center><br>
+<center><table border="0" cellpadding="5" cellspacing="5" >
+<tr>
+<td><img  src="images/Boule.JPG" alt="Boule.JPG" id="Boule"></td>
+<td>La boule d’un pendule approchée d’une des branches d’un diapason en vibration se met à <span id="rouge">osciller</span>. <br>
+Un transfert d’énergie <span id="rouge">mécanique</span> du diapason au pendule a provoqué la mise en mouvement de ce dernier.<br><br>
+Dans l’air, le diapason transmet de l’énergie <span id="rouge">mécanique</span> aux <span id="rouge">molécules</span> qui l’entourent, <br>
+celles-ci se mettent à vibrer et donnent naissance à un signal sonore.
+</td>
+</tr>
+</table></center><br><br>
+<center><p class="consigne">Répondre aux questions.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction1()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_son_1.html#aide_son_1')" type="button">
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<h3>
+<form name="form1">
+Citer un objet qui transforme de l’énergie électrique en signal sonore : 
+<select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex11'>le diapason</option>
+<option value = 'ex12'>le haut parleur</option></select><br><br>
+Citer un objet qui transforme de l’énergie mécanique en signal sonore :
+<select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex11'>le diapason</option>
+<option value = 'ex12'>le haut parleur</option></select>
+</form>
+</h3>
+<div id = "Part3">
+<h2><souligne2><h2><souligne>Le son se propage-t-il dans le vide ?</souligne2></h2>
+</div>
+<h3>
+<u>Expérience: </u><br><br>
+<center><table border="0" cellpadding="5" cellspacing="5" >
+<tr>
+<td><img  src="images/Cloche.JPG" alt="Cloche.JPG" id="Cloche"></td>
+<td>On dispose à l’intérieur d’une cloche à vide un appareil émettant une source sonore. <br>On effectue le vide dans 
+cette cloche.<br><br>
+Le son se propage-t-il ?<br><br>
+<span id="rouge">Plus le vide s’effectue sous la cloche, plus le son s’atténue jusqu'à devenir inaudible. <br>Le son ne 
+se propage pas dans le vide.</span></td>
+</tr>
+</table></center><br><br>
+</h3>
+<div id = "Part4">
+<h2><souligne>Activité 2 : L’oreille, organe de perception du son :</souligne></h2>
+</div>
+<h3>
+<rouge>Conseil: regarde la vidéo ci-dessous.</rouge><br>
+<a href="https://youtu.be/tGx1syJpp5k" title="Le système auditif Humain" target="_blank">Vidéo : Le système auditif humain (2 min 37)</a><br><br>
+<center><p class="consigne"><u>Travail à faire :</u> A partir du document ci-dessous, compléter le schéma de l’oreille.<br>
+<rouge>Il faut observer le schéma et inscrire le nombre correspondant à côté du mots ou du groupe de mots que vous souhaiteriez mettre sur ce schéma..<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction2()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_son_1.html#aide_son_2')" type="button">
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<h3>
+<form name="form2">
+<center><table border="1" cellpadding="5" cellspacing="5" >
+<tr>
+<td>L'oreille comprend trois parties.<br>
+&#9679; <rouge><b>L'oreille externe</b></rouge> <select name = 'ex2'> <option value = 'ex20'></option> <option value = 'ex21'>1</option>
+<option value = 'ex22'>2</option><option value = 'ex23'>3</option><option value = 'ex24'>4</option>
+<option value = 'ex25'>5</option><option value = 'ex26'>6</option><option value = 'ex27'>7</option>
+<option value = 'ex28'>8</option><option value = 'ex29'>9</option><option value = 'ex210'>10</option>
+<option value = 'ex211'>11</option></select> est composée du pavillon, du <br>
+conduit auditif externe et du tympan. Le <rouge><b>pavillon</rouge></b> <select name = 'ex2'> <option value = 'ex20'></option> <option value = 'ex21'>1</option>
+<option value = 'ex22'>2</option><option value = 'ex23'>3</option><option value = 'ex24'>4</option>
+<option value = 'ex25'>5</option><option value = 'ex26'>6</option><option value = 'ex27'>7</option>
+<option value = 'ex28'>8</option><option value = 'ex29'>9</option><option value = 'ex210'>10</option>
+<option value = 'ex211'>11</option></select> <br>
+de l'oreille possède des replis cartilagineux qui dirigent <br>
+les son vers le conduit auditif. Le <rouge><b>conduit auditif</b></rouge> <select name = 'ex2'> <option value = 'ex20'></option> <option value = 'ex21'>1</option>
+<option value = 'ex22'>2</option><option value = 'ex23'>3</option><option value = 'ex24'>4</option>
+<option value = 'ex25'>5</option><option value = 'ex26'>6</option><option value = 'ex27'>7</option>
+<option value = 'ex28'>8</option><option value = 'ex29'>9</option><option value = 'ex210'>10</option>
+<option value = 'ex211'>11</option></select><br>
+externe est situé dans l'os temporal. Il se termine par<br>
+la membrane du tympan. La peau du conduit auditif<br>
+est recouverte de poils et d'une sécrétion cireuse, le<br>
+cérumen, qui retiennent les poussières. Le <rouge><b>tympan</b></rouge> <select name = 'ex2'> <option value = 'ex20'></option> <option value = 'ex21'>1</option>
+<option value = 'ex22'>2</option><option value = 'ex23'>3</option><option value = 'ex24'>4</option>
+<option value = 'ex25'>5</option><option value = 'ex26'>6</option><option value = 'ex27'>7</option>
+<option value = 'ex28'>8</option><option value = 'ex29'>9</option><option value = 'ex210'>10</option>
+<option value = 'ex211'>11</option></select> est<br>
+une membrane fine, translucide, capable de vibrer.<br><br>
+&#9679; <rouge><b>L'oreille moyenne</b></rouge> <select name = 'ex2'> <option value = 'ex20'></option> <option value = 'ex21'>1</option>
+<option value = 'ex22'>2</option><option value = 'ex23'>3</option><option value = 'ex24'>4</option>
+<option value = 'ex25'>5</option><option value = 'ex26'>6</option><option value = 'ex27'>7</option>
+<option value = 'ex28'>8</option><option value = 'ex29'>9</option><option value = 'ex210'>10</option>
+<option value = 'ex211'>11</option></select> est située derrière le tympan.<br>
+C'est une cavaité remplie d'air, recouverte d'une<br>
+muqueuse. Sa paroi la plus interne est percée de</td>
+<td>deux orifices: la fenêtre ovale et la fenêtre ronde,<br>
+recouvertes d'une membrane. Un conduit aplati, la<br>
+<rouge><b>trompe d'Eustache</b></rouge> <select name = 'ex2'> <option value = 'ex20'></option> <option value = 'ex21'>1</option>
+<option value = 'ex22'>2</option><option value = 'ex23'>3</option><option value = 'ex24'>4</option>
+<option value = 'ex25'>5</option><option value = 'ex26'>6</option><option value = 'ex27'>7</option>
+<option value = 'ex28'>8</option><option value = 'ex29'>9</option><option value = 'ex210'>10</option>
+<option value = 'ex211'>11</option></select>, relie l'oreille moyenne au pha-<br>
+rynx. Son ouverture au cours de la déglutition ou<br>
+d'un baillement permet de rééquilibrer la pression<br>
+de l'air de chaque côté du tympan et ainsi de per-<br>
+mettre sa vibration. La chaîne des <rouge><b>osselets</b></rouge>: <select name = 'ex2'> <option value = 'ex20'></option> <option value = 'ex21'>1</option>
+<option value = 'ex22'>2</option><option value = 'ex23'>3</option><option value = 'ex24'>4</option>
+<option value = 'ex25'>5</option><option value = 'ex26'>6</option><option value = 'ex27'>7</option>
+<option value = 'ex28'>8</option><option value = 'ex29'>9</option><option value = 'ex210'>10</option>
+<option value = 'ex211'>11</option></select> le mar-<br>
+teau, l'enclume et l'étrier, relie le tympan à la fenêtre<br>
+ovale. Elle transmet les vibrations à la fenêtre ovale.<br><br>
+&#9679; <rouge><b>L'oreille interne</b></rouge> <select name = 'ex2'> <option value = 'ex20'></option> <option value = 'ex21'>1</option>
+<option value = 'ex22'>2</option><option value = 'ex23'>3</option><option value = 'ex24'>4</option>
+<option value = 'ex25'>5</option><option value = 'ex26'>6</option><option value = 'ex27'>7</option>
+<option value = 'ex28'>8</option><option value = 'ex29'>9</option><option value = 'ex210'>10</option>
+<option value = 'ex211'>11</option></select> est située à l'arrière de l'oeil. Elle<br>
+comprend la <rouge><b>cochlée</b></rouge> <select name = 'ex2'> <option value = 'ex20'></option> <option value = 'ex21'>1</option>
+<option value = 'ex22'>2</option><option value = 'ex23'>3</option><option value = 'ex24'>4</option>
+<option value = 'ex25'>5</option><option value = 'ex26'>6</option><option value = 'ex27'>7</option>
+<option value = 'ex28'>8</option><option value = 'ex29'>9</option><option value = 'ex210'>10</option>
+<option value = 'ex211'>11</option></select> (ou limaçon), contenant les cel-<br>
+lules sensorielles de l'audition, le <rouge><b>vestibule</b></rouge> <select name = 'ex2'> <option value = 'ex20'></option> <option value = 'ex21'>1</option>
+<option value = 'ex22'>2</option><option value = 'ex23'>3</option><option value = 'ex24'>4</option>
+<option value = 'ex25'>5</option><option value = 'ex26'>6</option><option value = 'ex27'>7</option>
+<option value = 'ex28'>8</option><option value = 'ex29'>9</option><option value = 'ex210'>10</option>
+<option value = 'ex211'>11</option></select> et les <rouge><b>canaux<br>
+semi-circulaires</b></rouge> <select name = 'ex2'> <option value = 'ex20'></option> <option value = 'ex21'>1</option>
+<option value = 'ex22'>2</option><option value = 'ex23'>3</option><option value = 'ex24'>4</option>
+<option value = 'ex25'>5</option><option value = 'ex26'>6</option><option value = 'ex27'>7</option>
+<option value = 'ex28'>8</option><option value = 'ex29'>9</option><option value = 'ex210'>10</option>
+<option value = 'ex211'>11</option></select> abritant, les récepteurs de l'équilibre.</td>
+</tr>
+<tr>
+<td colspan ="2"><b>Document 1: La structure de l'oreille <tdroit>Nathan technique</tdroit></b></td>
+</tr>
+<tr>
+<td colspan ="2"><img  src="images/Oreille_schema.JPG" alt="Oreille_schema.JPG" id="Oreille_schema"></td>
+</tr>
+<tr>
+<td colspan ="2"><b>Document 2: Le schéma de l'oreille</b></td>
+</tr>
+</table></form></center><br><br>
+<center><table border="1" cellpadding="5" cellspacing="5" >
+<tr>
+<th><rouge1><u>A retenir</u></rouge1></th>
+</tr>
+<tr>
+<td><span id="rouge">L’oreille est l’organe de perception des sens. Elle participe à l’ouïe.<br>
+Cet organe est indispensable au développement de la parole et permet la communication.</span><br><br>
+Vous devez être capable d’annoter le schéma précédent.
+</td>
+</tr>
+</table></center><br>
+</h3>
+<rouge>Conseil: regarde la vidéo ci-dessous.</rouge><br>
+<a href="https://www.youtube.com/watch?v=IlhJcfKNk3I" title="Le bruit: c'est pas sorcier" target="_blank">Vidéo : Le bruit: c'est pas sorcier (26 min 04)</a><br><br>
+
+
+
+</body>
+</html>

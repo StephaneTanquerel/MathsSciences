@@ -1,0 +1,1376 @@
+﻿<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html lang="fr">
+<?xml version="1.0" encoding="utf-8"?> 
+<head>
+ <meta charset="utf-8" />
+        <link rel="stylesheet" href="Style_CM_oreille.css" />
+  <title>La carte mentale de l'oreille.</title>
+
+  <script type="text/javascript">
+   
+  function OnDragStart (target, evt)
+    {
+      evt.dataTransfer.effectAllowed = "copy";
+      evt.dataTransfer.setData("IdElement", target.id);
+      return false;
+    } 
+    function OnDropTarget (target, evt) {
+      var id = evt.dataTransfer.getData("IdElement");
+	  evt.dataTransfer.dropEffect = "copy";
+	  target.replaceChild(document.getElementById(id).cloneNode(true), target.childNodes[0]);
+	  evt.preventDefault();
+      return false;  
+    }
+	function OnBadDropTarget(target, evt) {
+      var id = evt.dataTransfer.getData("IdElement");
+      evt.dataTransfer.dropEffect = "copy";
+      //alert("vous ne pouvez pas le déposer ici");
+      evt.preventDefault();
+      return false;  
+    }
+	function OnDropTargetOutils (target, evt){
+    	var image = new Image();
+    	image.src = localStorage.getItem('SrcCarte');
+    	image.id = localStorage.getItem('IdCarte');
+     	target.replaceChild(image, target.childNodes[0]);
+      	evt.preventDefault();
+      	return false;  
+    }
+  
+function OuvrirFenetre(page) 
+	{
+	window.open(page,"popup","scrollbars=yes,left=300,width=400,height=500,");
+	}
+function fermer() { 
+	opener=self; 
+	self.close(); 
+	} 
+  
+function FuncBtnOver(Btn){
+if (Btn.className != 'FuncButtonDown'){Btn.className = 'FuncButtonUp';}
+}
+function FuncBtnOut(Btn){
+Btn.className = 'FuncButton';
+}
+function FuncBtnDown(Btn){
+Btn.className = 'FuncButtonDown';
+}
+function noVirgule(obj)
+{
+obj.value=obj.value.replace(/,/g,'.');
+obj.value=obj.value.replace(/ /g,'');
+}
+
+function correction1(){
+		if (document.form1.elements[0].value == "ex14") {document.form1.elements[0].style.color ="black"}
+		else {document.form1.elements[0].style.color ="red"};
+		if (document.form1.elements[1].value == "ex17") {document.form1.elements[1].style.color ="black"}
+		else {document.form1.elements[1].style.color ="red"};
+		if (document.form1.elements[2].value == "ex15") {document.form1.elements[2].style.color ="black"}
+		else {document.form1.elements[2].style.color ="red"};
+		if (document.form1.elements[3].value == "ex12") {document.form1.elements[3].style.color ="black"}
+		else {document.form1.elements[3].style.color ="red"};
+		if (document.form1.elements[4].value == "ex13") {document.form1.elements[4].style.color ="black"}
+		else {document.form1.elements[4].style.color ="red"};
+		if (document.form1.elements[5].value == "ex16") {document.form1.elements[5].style.color ="black"}
+		else {document.form1.elements[5].style.color ="red"};
+		if (document.form1.elements[6].value == "ex11") {document.form1.elements[6].style.color ="black"}
+		else {document.form1.elements[6].style.color ="red"};
+		if ((document.form1.elements[0].value == "ex14") && (document.form1.elements[1].value == "ex17")
+		&& (document.form1.elements[2].value == "ex15") && (document.form1.elements[3].value == "ex12")
+		&& (document.form1.elements[4].value == "ex13") && (document.form1.elements[5].value == "ex16")
+		&& (document.form1.elements[6].value == "ex11")){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction2(){
+		if (document.form2.elements[0].value == "ex210") {document.form2.elements[0].style.color ="black"}
+		else {document.form2.elements[0].style.color ="red"};
+		if (document.form2.elements[1].value == "ex24") {document.form2.elements[1].style.color ="black"}
+		else {document.form2.elements[1].style.color ="red"};
+		if (document.form2.elements[2].value == "ex212") {document.form2.elements[2].style.color ="black"}
+		else {document.form2.elements[2].style.color ="red"};
+		if (document.form2.elements[3].value == "ex211") {document.form2.elements[3].style.color ="black"}
+		else {document.form2.elements[3].style.color ="red"};
+		if (document.form2.elements[4].value == "ex26") {document.form2.elements[4].style.color ="black"}
+		else {document.form2.elements[4].style.color ="red"};
+		if (document.form2.elements[5].value == "ex27") {document.form2.elements[5].style.color ="black"}
+		else {document.form2.elements[5].style.color ="red"};
+		if (document.form2.elements[6].value == "ex23") {document.form2.elements[6].style.color ="black"}
+		else {document.form2.elements[6].style.color ="red"};
+		if (document.form2.elements[7].value == "ex21") {document.form2.elements[7].style.color ="black"}
+		else {document.form2.elements[7].style.color ="red"};
+		if (document.form2.elements[8].value == "ex29") {document.form2.elements[8].style.color ="black"}
+		else {document.form2.elements[8].style.color ="red"};
+		if (document.form2.elements[9].value == "ex22") {document.form2.elements[9].style.color ="black"}
+		else {document.form2.elements[9].style.color ="red"};
+		if (document.form2.elements[10].value == "ex25") {document.form2.elements[10].style.color ="black"}
+		else {document.form2.elements[10].style.color ="red"};
+		if (document.form2.elements[11].value == "ex28") {document.form2.elements[11].style.color ="black"}
+		else {document.form2.elements[11].style.color ="red"};
+		if ((document.form2.elements[0].value == "ex210") && (document.form2.elements[1].value == "ex24")
+		&& (document.form2.elements[2].value == "ex212") && (document.form2.elements[3].value == "ex211")
+		&& (document.form2.elements[4].value == "ex26") && (document.form2.elements[5].value == "ex27")
+		&& (document.form2.elements[6].value == "ex23") && (document.form2.elements[7].value == "ex21")
+		&& (document.form2.elements[8].value == "ex29") && (document.form2.elements[9].value == "ex22")
+		&& (document.form2.elements[10].value == "ex25") && (document.form2.elements[11].value == "ex28")){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction3(){
+		if (((document.form3.elements[0].value == "ex34") && (document.form3.elements[1].value == "ex31")) ||
+		((document.form3.elements[0].value == "ex31") && (document.form3.elements[1].value == "ex34")))
+		{document.form3.elements[0].style.color ="black" ;document.form3.elements[1].style.color ="black" }
+		else {document.form3.elements[0].style.color ="red"; document.form3.elements[1].style.color ="red"};
+		if (document.form3.elements[2].value == "ex32") {document.form3.elements[2].style.color ="black"}
+		else {document.form3.elements[2].style.color ="red"};
+		if (document.form3.elements[3].value == "ex36") {document.form3.elements[3].style.color ="black"}
+		else {document.form3.elements[3].style.color ="red"};
+		if (document.form3.elements[4].value == "ex33") {document.form3.elements[4].style.color ="black"}
+		else {document.form3.elements[4].style.color ="red"};
+		if ((((document.form3.elements[0].value == "ex34") && (document.form3.elements[1].value == "ex31")) ||
+		((document.form3.elements[0].value == "ex31") && (document.form3.elements[1].value == "ex34")))
+		&& (document.form3.elements[2].value == "ex32") && (document.form3.elements[3].value == "ex36")
+		&& (document.form3.elements[4].value == "ex33")){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}		
+function correction4(){
+		if (document.form4.elements[0].value == "ex43") {document.form4.elements[0].style.color ="black"}
+		else {document.form4.elements[0].style.color ="red"};
+		if (document.form4.elements[1].value == "ex41") {document.form4.elements[1].style.color ="black"}
+		else {document.form4.elements[1].style.color ="red"};
+		if (document.form4.elements[2].value == "ex44") {document.form4.elements[2].style.color ="black"}
+		else {document.form4.elements[2].style.color ="red"};
+		if ((document.form4.elements[0].value == "ex43") && (document.form4.elements[1].value == "ex41")
+		&& (document.form4.elements[2].value == "ex44")){
+			alert("Bien, vous venez de terminer la leçon.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}		
+
+		
+  </script>
+  
+</head>
+<body onload="cache()" ondragover="return false" ondrop="OnBadDropTarget(this, event);" >
+<header>La carte mentale de l'oreille.
+<h1>Auteurs: Rita SOUDANT (STMS) et Daniel GENELLE (Maths-Sciences) &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(Optimisé pour Mozilla Firefox.)&nbsp;&nbsp;
+	<div id="fermer"><input value="Fermer cette feuille de cours en action." onclick="window.close()"  type="button"></div>
+	</h1 >
+</header>
+
+<center><p class="consigne">Pour pouvoir lire les mots de vocabulaire cachés (fond coloré), il suffit de passer la souris sur le mot.<br>
+</center></p>
+</h3><br>
+<center><div id = "Part0">
+<h2><souligne>Sommaire</souligne></h2>
+</div></center>
+<h3>
+<sommaire><a href= "CM_oreille.html#Part1">La carte mentale: carte entière</a></sommaire><br>
+<sommaire><a href= "CM_oreille.html#Part2">La carte mentale: apprentissage</a></sommaire><br>
+<sommaire><a href= "CM_oreille.html#Part3">Les pathologies ou dysfonctionnement de l'oreille: contrôle de connaissances</a></sommaire><br>
+<sommaire><a href= "CM_oreille.html#Part4">Anatomie de l'oreille: contrôle de connaissances</a></sommaire><br>
+<sommaire><a href= "CM_oreille.html#Part5">Fonctions et rôle des différentes parties de l'oreille: contrôle de connaissances</a></sommaire><br>
+<sommaire><a href= "CM_oreille.html#Part6">Les mécanismes de l'audition: contrôle de connaissances</a></sommaire><br>
+</h3><br>
+<div id = "Part1">
+<h2><souligne>La carte mentale: carte entière</souligne></h2>
+</div>
+<h3>
+C'est la carte proposée par Mme SOUDANT, elle synthétise l'ensemble du cours sur l'oreille.<br><br>
+<center><table border="0" cellpadding="5" cellspacing="5" >
+<tr>
+	<td style="background-color: lightblue; color: red;">Inflammation du conduit auditif.</td>
+	<td style ="background-color: lightblue; "><img style="width: 40px; height: 40px;" src="images/Fleche1g.JPG" alt="Fleche1g.JPG" id="Fleche1g"></td>
+	<td style="background-color: lightblue;color: red;">Externe</td>
+	<td style ="background-color: lightblue; "><img style="width: 40px; height: 40px;" src="images/Flechehg.JPG" alt="Flechehg.JPG" id="Flechehg"></td>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td rowspan = "4"  style ="background-color: lightblue; "><img style="width: 40px; height: 40px;" src="images/Flechehd.JPG" alt="Flechehd.JPG" id="Flechehd"></td>
+	<td rowspan = "2"  style="background-color: lightblue; color: blue;" >Oreille externe</td>
+	<td style ="background-color: lightblue; "><img style="width: 40px; height: 40px;" src="images/Flechehd.JPG" alt="Flechehd.JPG" id="Flechehd"></td>
+	<td style="background-color: lightblue; color: blue;" >Pavillon</td>
+	<td></td>
+	<td></td>
+</tr>
+<tr>
+	<td style="background-color: lightblue; color: red;">Infection de l'oreille moyenne.</td>
+	<td style ="background-color: lightblue; "><img style="width: 40px; height: 40px;" src="images/Fleche1g.JPG" alt="Fleche1g.JPG" id="Fleche1g"></td>
+	<td style="background-color: lightblue; color: red;">Moyenne aigue</td>
+	<td style ="background-color: lightblue; "><img style="width: 40px; height: 40px;" src="images/Fleche1g.JPG" alt="Fleche1g.JPG" id="Fleche1g"></td>
+	<td style="background-color: lightblue; color: red ;">Les otites</td>
+	<td style ="background-color: lightblue; " rowspan = "3"><img style="width: 40px; height: 40px;" src="images/Flechehg.JPG" alt="Flechehg.JPG" id="Flechehg"></td>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td></td>
+	
+	
+	<td style ="background-color: lightblue; "><img style="width: 40px; height: 40px;" src="images/Flechebd.JPG" alt="Flechebd.JPG" id="Flechebd"></td>
+	<td style="background-color: lightblue; color: blue;" >Conduit auditif</td>
+	<td></td>
+	<td></td>
+</tr>
+<tr>
+	<td style="background-color: lightblue; color: red;">Présence derrière le tympan d'un liquide séreux.</td>
+	<td style ="background-color: lightblue; "><img style="width: 40px; height: 40px;" src="images/Fleche1g.JPG" alt="Fleche1g.JPG" id="Fleche1g"></td>
+	<td style="background-color: lightblue; color: red;">Séreuse</td>
+	<td style ="background-color: lightblue; "><img style="width: 40px; height: 40px;" src="images/Flechebg.JPG" alt="Flechebg.JPG" id="Flechebg"></td>
+	<td></td>
+	
+	<td></td>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td></td>
+	
+	<td></td>
+	<td style ="background-color: darkkhaki; " rowspan = "2"><img style="width: 40px; height: 40px;" src="images/Flechehd.JPG" alt="Flechehd.JPG" id="Flechehd"></td>
+	<td style="background-color: darkkhaki; color: blue;" >Tympan</td>
+	<td></td>
+	<td></td>
+</tr>
+<tr>
+	<td style="background-color: darkkhaki; color: red;">Entrave le passage des ondes.</td>
+	<td style ="background-color: darkkhaki; "><img style="width: 40px; height: 40px;" src="images/Fleche1g.JPG" alt="Fleche1g.JPG" id="Fleche1g"></td>
+	<td style="background-color: darkkhaki; color: red;">De transmission</td>
+	<td style ="background-color: darkkhaki; "><img style="width: 40px; height: 40px;" src="images/Flechehg.JPG" alt="Flechehg.JPG" id="Flechehg"></td>
+	<td></td>
+	
+	<td></td>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td></td>
+	
+	<td></td>
+	
+	<td style ="background-color: darkkhaki; ">&nbsp;</td>
+	<td style ="background-color: darkkhaki; "><img style="width: 40px; height: 40px;" src="images/Flechehd.JPG" alt="Flechehd.JPG" id="Flecheh1d"></td>
+	<td style="background-color: darkkhaki; color: blue;" >Le marteau</td>
+</tr>
+<tr>
+	<td style="background-color: darkkhaki; color: red;">Atteinte des cellules ciliées ou du nerf auditif.</td>
+	<td style ="background-color: darkkhaki; "><img style="width: 40px; height: 40px;" src="images/Fleche1g.JPG" alt="Fleche1g.JPG" id="Fleche1g"></td>
+	<td style="background-color: darkkhaki; color: red;">De perception</td>
+	<td style ="background-color: darkkhaki; "><img style="width: 40px; height: 40px;" src="images/Fleche1g.JPG" alt="Fleche1g.JPG" id="Fleche1g"></td>
+	<td style="background-color: darkkhaki; color: red;">Les surdités</td>
+	<td style ="background-color: darkkhaki; "><img style="width: 40px; height: 40px;" src="images/Fleche1g.JPG" alt="Fleche1g.JPG" id="Fleche1g"></td>
+	<td style="color: red; " ><b>Les pathologies ou dysfonctonnements</b></td>
+	<td style ="background-color: blue " rowspan = "8"><img style="width: 40px; height: 40px;" src="images/Flechehg.JPG" alt="Flechehg.JPG" id="Flechehg"></td>
+	<td></td>
+	<td style ="background-color: blue " rowspan = "7"><img style="width: 40px; height: 40px;" src="images/Flechehd.JPG" alt="Flechehd.JPG" id="Flechehd"></td>
+	<td style="color: blue;" ><b>Anatomie</b></td>
+	<td style ="background-color: darkkhaki; "><img style="width: 40px; height: 40px;" src="images/Fleche1d.JPG" alt="Fleche1d.JPG" id="Fleche1d"></td>
+	<td  style="background-color: darkkhaki; color: blue;" >Oreille moyenne</td>
+	<td style ="background-color: darkkhaki; "><img style="width: 40px; height: 40px;" src="images/Fleche1d.JPG" alt="Fleche1d.JPG" id="Fleche1d"></td>
+	<td style="background-color: darkkhaki; color: blue;" >Osselets</td>
+	<td style ="background-color: darkkhaki; "><img style="width: 40px; height: 40px;" src="images/Fleche1d.JPG" alt="Fleche1d.JPG" id="Fleche1d"></td>
+	<td style="background-color: darkkhaki; color: blue;" >L'enclume</td>
+</tr>
+<tr>
+	<td style="background-color: darkkhaki; color: red;">&nbsp;</td>
+	<td style ="background-color: darkkhaki; ">&nbsp;</td>
+	<td style="background-color: darkkhaki; color: red;">&nbsp;</td>
+	<td style ="background-color: darkkhaki; ">&nbsp;</td>
+	<td></td>
+	<td style ="background-color: gainsboro; " rowspan = "4"><img style="width: 40px; height: 40px;" src="images/Flechebg.JPG" alt="Flechebg.JPG" id="Flechebg"></td>
+	<td></td>
+	
+	<td></td>
+	 
+	<td></td>
+	<td style ="background-color: gainsboro; " rowspan = "5"><img style="width: 40px; height: 40px;" src="images/Flechebd.JPG" alt="Flechebd.JPG" id="Flechebd"></td>
+	<td></td>
+	<td style ="background-color: darkkhaki; " rowspan = "2"><img style="width: 40px; height: 40px;" src="images/Flechebd.JPG" alt="Flechebd.JPG" id="Flechebd"></td>
+	<td style ="background-color: darkkhaki; ">&nbsp;</td>
+	<td style ="background-color: darkkhaki; "><img style="width: 40px; height: 40px;" src="images/Flechebd.JPG" alt="Flechebd.JPG" id="Flechebd"></td>
+	<td style="background-color: darkkhaki; color: blue;" >L'étrier</td>
+</tr>
+<tr>
+	<td style="background-color: darkkhaki; color: red;">Atteinte de l'aire auditive du cerveau.</td>
+	<td style ="background-color: darkkhaki; "><img style="width: 40px; height: 40px;" src="images/Fleche1g.JPG" alt="Fleche1g.JPG" id="Fleche1g"></td>
+	<td style="background-color: darkkhaki; color: red;">Centrale</td>
+	<td style ="background-color: darkkhaki; "><img style="width: 40px; height: 40px;" src="images/Flechebg.JPG" alt="Flechebg.JPG" id="Flechebg"></td>
+	<td></td>
+	
+	<td></td>
+	
+	<td></td>
+	
+	<td></td>
+	
+	<td></td>
+	
+	<td style="background-color: darkkhaki; color: blue;" >Fenêtre ovale</td>
+	<td></td>
+	<td></td>
+</tr>
+<tr>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td></td>
+		
+	<td></td>
+	
+	<td></td>
+	
+	<td></td>
+	
+	<td></td>
+	<td style ="background-color: gainsboro; "><img style="width: 40px; height: 40px;" src="images/Flechehd.JPG" alt="Flechehd.JPG" id="Flechehd"></td>
+	<td style="background-color: gainsboro; color: blue;" >Cochlée</td>
+	<td></td>
+	<td></td>
+</tr>
+<tr>
+	<td style ="background-color: gainsboro; ">&nbsp;</td>
+	<td style ="background-color: gainsboro; ">&nbsp;</td>
+	<td style="background-color: gainsboro; color: red;" >Instablilité lié à l'oreille interne ou au cervelet</td>
+	<td style ="background-color: gainsboro; "><img style="width: 40px; height: 40px;" src="images/Fleche1g.JPG" alt="Fleche1g.JPG" id="Fleche1g"></td>
+	<td  style="background-color: gainsboro; color: red;">Troubles de l'équilibre</td>
+	
+	<td></td>
+	
+	<td></td>
+	
+	<td></td>
+	
+	<td rowspan = "2" style="background-color: gainsboro; color: blue;" >Oreille interne</td>
+	<td style ="background-color: gainsboro; "><img style="width: 40px; height: 40px;" src="images/Flechehd.JPG" alt="Flechehd.JPG" id="Flechehd"></td>
+	<td style="background-color: gainsboro; color: blue;" >Canaux semi-circulaires</td>
+	<td></td>
+	<td></td>
+</tr>
+<tr>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td></td>
+	
+	<td></td>
+	
+	<td></td>
+	
+	
+	<td style ="background-color: gainsboro; "><img style="width: 40px; height: 40px;" src="images/Flechebd.JPG" alt="Flechebd.JPG" id="Flechebd"></td>
+	<td style="background-color: gainsboro; color: blue;" >Nerf auditif</td>
+	<td></td>
+	<td></td>
+</tr>
+<tr>
+	<td></td>
+	<td></td>
+	<td style="background-color: lightblue; color: green;">Le pavillon capte les sons et les dirige dans le conduit auditif</td>
+	<td style ="background-color: lightblue; "><img style="width: 40px; height: 40px;" src="images/Fleche1g.JPG" alt="Fleche1g.JPG" id="Fleche1g"></td>
+	<td style="background-color: lightblue; color: green ;">Oreille externe</td>
+	<td style ="background-color: lightblue; " rowspan = "2"><img style="width: 40px; height: 40px;" src="images/Flechehg.JPG" alt="Flechehg.JPG" id="Flechehg"></td>
+	<td></td>
+	
+	<td></td>
+	
+	<td></td>
+	<td></td>
+	<td></td>
+	<td style ="background-color: gainsboro; "><img style="width: 40px; height: 40px;" src="images/Flechebd.JPG" alt="Flechebd.JPG" id="Flechebd"></td>
+	<td style="background-color: gainsboro; color: blue;" >Fenêtre ronde</td>
+	<td></td>
+	<td></td>
+</tr>
+<tr>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td></td>
+	
+	<td></td>
+	<td></td>
+	
+	<td style ="background-color: blue " rowspan = "2"><img style="width: 40px; height: 40px;" src="images/Fleche1d.JPG" alt="Fleche1d.JPG" id="Fleche1d"></td>
+	<td rowspan = "2" ><b>Fonctions</b></td>
+	<td style ="background-color: lightblue; " ><img style="width: 40px; height: 40px;" src="images/Flechehd.JPG" alt="Flechehd.JPG" id="Flechehd"></td>
+	<td style="background-color: lightblue;">Permet d'entendre</td>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td></td>
+</tr>
+<tr>
+	<td></td>
+	<td></td>
+	<td style="background-color: darkkhaki; color: green;">Le tympan et les osselets vibrent sous l'effet des ondes sonores</td>
+	<td style ="background-color: darkkhaki; "><img style="width: 40px; height: 40px;" src="images/Fleche1g.JPG" alt="Fleche1g.JPG" id="Fleche1g"></td>
+	<td style="background-color: darkkhaki; color: green ;">Oreille moyenne</td>
+	<td style ="background-color: darkkhaki; "><img style="width: 40px; height: 40px;" src="images/Fleche1g.JPG" alt="Fleche1g.JPG" id="Fleche1g"></td>
+	<td style="color: green;"><b>Les mécanismes de l'audition</b></td>
+	<td style ="background-color: blue "><img style="width: 40px; height: 40px;" src="images/Fleche1g.JPG" alt="Fleche1g.JPG" id="Fleche1g"></td>
+	<td style="background-color: blue; color: white;"  ><b>L'oreille</b></td>
+	
+	
+	<td style ="background-color: lightblue; " ><img style="width: 40px; height: 40px;" src="images/Flechebd.JPG" alt="Flechebd.JPG" id="Flechebd"></td>
+	<td style="background-color: lightblue;">Permet le maintien de l'équilibre</td>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td></td>
+</tr>
+<tr>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td style ="background-color: gainsboro; "  rowspan = "2"><img style="width: 40px; height: 40px;" src="images/Flechebg.JPG" alt="Flechebg.JPG" id="Flechebg"></td>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td style ="background-color: blue " rowspan = "2"><img style="width: 40px; height: 40px;" src="images/Flechebd.JPG" alt="Flechebd.JPG" id="Flechebd"></td>
+	<td></td>
+	<td style ="background-color: darkkhaki; "><img style="width: 40px; height: 40px;" src="images/Flechehd.JPG" alt="Flechehd.JPG" id="Flechehd"></td>
+	<td  style="background-color: darkkhaki; color: brown;" >Oreille externe</td>
+	<td style ="background-color: darkkhaki; "><img style="width: 40px; height: 40px;" src="images/Fleche1d.JPG" alt="Fleche1d.JPG" id="Fleche1d"></td>
+	<td style="background-color: darkkhaki; color: brown;" >Capte le son et le transmet: transmission aérienne</td>
+	<td></td>
+	<td></td>
+</tr>
+<tr>
+	<td></td>
+	<td></td>
+	<td style="background-color: gainsboro; color: green;">Les cellules cilliées mises en mouvement fabriquent l'influx nerveux qui sera véhiculé par le nerf auditif au cerveau</td>
+	<td style ="background-color: gainsboro; " ><img style="width: 40px; height: 40px;" src="images/Fleche1g.JPG" alt="Fleche1g.JPG" id="Fleche1g"></td>
+	<td style="background-color: gainsboro; color: green ;">Oreille interne</td>
+	
+	<td></td>
+	<td></td>
+	<td></td>
+	
+	<td style="color: brown;" ><b>Rôle des différentes parties</b></td>
+	<td style ="background-color: darkkhaki; "><img style="width: 40px; height: 40px;" src="images/Fleche1d.JPG" alt="Fleche1d.JPG" id="Fleche1d"></td>
+	<td style="background-color: darkkhaki; color: brown;" >Oreille moyenne</td>
+	<td style ="background-color: darkkhaki; "><img style="width: 40px; height: 40px;" src="images/Fleche1d.JPG" alt="Fleche1d.JPG" id="Fleche1d"></td>
+	<td style="background-color: darkkhaki; color: brown;" >Transmet les vibrations: transmission mécanique</td>
+	<td></td>
+	<td></td>
+</tr>
+<tr>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td style ="background-color: darkkhaki; "><img style="width: 40px; height: 40px;" src="images/Flechebd.JPG" alt="Flechebd.JPG" id="Flechebd"></td>
+	<td style="background-color: darkkhaki; color: brown;" >Oreille interne</td>
+	<td style ="background-color: darkkhaki; "><img style="width: 40px; height: 40px;" src="images/Fleche1d.JPG" alt="Fleche1d.JPG" id="Fleche1d"></td>
+	<td style="background-color: darkkhaki; color: brown;" >Transmet les vibrations et crée l'influx nerveux: transmission liquidienne</td>
+	<td></td>
+	<td></td>
+</tr>
+</table></center>
+</h3>
+<center><sommaire><a href= "CM_oreille.html#Part0">Retour au sommaire</a></sommaire><br></center>
+<br><br><br><br><br><br><br><br><br><br><br><br><br><br>
+
+
+<div id = "Part2">
+<h2><souligne>La carte mentale: apprentissage</souligne></h2>
+</div>
+<h3>
+C'est la même carte que précédemment, les mots à retenir sont cachés. Il faut te souvenir de ce qui est caché, 
+tu peux vérifier que tes souvenirs sont bons en passant la souris sur l'emplacement des mots cherchés pour les faire 
+apparaitre.<br><br>
+<center><table border="0" cellpadding="5" cellspacing="5" >
+<tr>
+	<td style="background-color: lightblue; color: red;"><span id="bleu">Inflammation du conduit auditif.</span></td>
+	<td style ="background-color: lightblue; "><img style="width: 40px; height: 40px;" src="images/Fleche1g.JPG" alt="Fleche1g.JPG" id="Fleche1g"></td>
+	<td style="background-color: lightblue;color: red;"><span id="bleu">Externe</span></td>
+	<td style ="background-color: lightblue; "><img style="width: 40px; height: 40px;" src="images/Flechehg.JPG" alt="Flechehg.JPG" id="Flechehg"></td>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td rowspan = "4"  style ="background-color: lightblue; "><img style="width: 40px; height: 40px;" src="images/Flechehd.JPG" alt="Flechehd.JPG" id="Flechehd"></td>
+	<td rowspan = "2"  style="background-color: lightblue; color: blue;" ><span id="bleu2">Oreille externe</span></td>
+	<td style ="background-color: lightblue; "><img style="width: 40px; height: 40px;" src="images/Flechehd.JPG" alt="Flechehd.JPG" id="Flechehd"></td>
+	<td style="background-color: lightblue; color: blue;" ><span id="bleu2">Pavillon</span></td>
+	<td></td>
+	<td></td>
+</tr>
+<tr>
+	<td style="background-color: lightblue; color: red;"><span id="bleu">Infection de l'oreille moyenne.</span></td>
+	<td style ="background-color: lightblue; "><img style="width: 40px; height: 40px;" src="images/Fleche1g.JPG" alt="Fleche1g.JPG" id="Fleche1g"></td>
+	<td style="background-color: lightblue; color: red;"><span id="bleu">Moyenne aigue</span></td>
+	<td style ="background-color: lightblue; "><img style="width: 40px; height: 40px;" src="images/Fleche1g.JPG" alt="Fleche1g.JPG" id="Fleche1g"></td>
+	<td style="background-color: lightblue; color: red ;"><span id="bleu">Les otites</span></td>
+	<td style ="background-color: lightblue; " rowspan = "3"><img style="width: 40px; height: 40px;" src="images/Flechehg.JPG" alt="Flechehg.JPG" id="Flechehg"></td>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td></td>
+	
+	
+	<td style ="background-color: lightblue; "><img style="width: 40px; height: 40px;" src="images/Flechebd.JPG" alt="Flechebd.JPG" id="Flechebd"></td>
+	<td style="background-color: lightblue; color: blue;" ><span id="bleu2">Conduit auditif</span></td>
+	<td></td>
+	<td></td>
+</tr>
+<tr>
+	<td style="background-color: lightblue; color: red;"><span id="bleu">Présence derrière le tympan d'un liquide séreux.</span></td>
+	<td style ="background-color: lightblue; "><img style="width: 40px; height: 40px;" src="images/Fleche1g.JPG" alt="Fleche1g.JPG" id="Fleche1g"></td>
+	<td style="background-color: lightblue; color: red;"><span id="bleu">Séreuse</span></td>
+	<td style ="background-color: lightblue; "><img style="width: 40px; height: 40px;" src="images/Flechebg.JPG" alt="Flechebg.JPG" id="Flechebg"></td>
+	<td></td>
+	
+	<td></td>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td></td>
+	
+	<td></td>
+	<td style ="background-color: darkkhaki; " rowspan = "2"><img style="width: 40px; height: 40px;" src="images/Flechehd.JPG" alt="Flechehd.JPG" id="Flechehd"></td>
+	<td style="background-color: darkkhaki; color: blue;" ><span id="vert2">Tympan</span></td>
+	<td></td>
+	<td></td>
+</tr>
+<tr>
+	<td style="background-color: darkkhaki; color: red;"><span id="vert">Entrave le passage des ondes.</span></td>
+	<td style ="background-color: darkkhaki; "><img style="width: 40px; height: 40px;" src="images/Fleche1g.JPG" alt="Fleche1g.JPG" id="Fleche1g"></td>
+	<td style="background-color: darkkhaki; color: red;"><span id="vert">De transmission</span></td>
+	<td style ="background-color: darkkhaki; "><img style="width: 40px; height: 40px;" src="images/Flechehg.JPG" alt="Flechehg.JPG" id="Flechehg"></td>
+	<td></td>
+	
+	<td></td>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td></td>
+	
+	<td></td>
+	
+	<td style ="background-color: darkkhaki; ">&nbsp;</td>
+	<td style ="background-color: darkkhaki; "><img style="width: 40px; height: 40px;" src="images/Flechehd.JPG" alt="Flechehd.JPG" id="Flecheh1d"></td>
+	<td style="background-color: darkkhaki; color: blue;" ><span id="vert2">Le marteau</span></td>
+</tr>
+<tr>
+	<td style="background-color: darkkhaki; color: red;"><span id="vert">Atteinte des cellules ciliées ou du nerf auditif.</span></td>
+	<td style ="background-color: darkkhaki; "><img style="width: 40px; height: 40px;" src="images/Fleche1g.JPG" alt="Fleche1g.JPG" id="Fleche1g"></td>
+	<td style="background-color: darkkhaki; color: red;"><span id="vert">De perception</span></td>
+	<td style ="background-color: darkkhaki; "><img style="width: 40px; height: 40px;" src="images/Fleche1g.JPG" alt="Fleche1g.JPG" id="Fleche1g"></td>
+	<td style="background-color: darkkhaki; color: red;"><span id="vert">Les surdités</span></td>
+	<td style ="background-color: darkkhaki; "><img style="width: 40px; height: 40px;" src="images/Fleche1g.JPG" alt="Fleche1g.JPG" id="Fleche1g"></td>
+	<td style="color: red; " ><b>Les pathologies ou dysfonctonnements</b></td>
+	<td style ="background-color: blue " rowspan = "8"><img style="width: 40px; height: 40px;" src="images/Flechehg.JPG" alt="Flechehg.JPG" id="Flechehg"></td>
+	<td></td>
+	<td style ="background-color: blue " rowspan = "7"><img style="width: 40px; height: 40px;" src="images/Flechehd.JPG" alt="Flechehd.JPG" id="Flechehd"></td>
+	<td style="color: blue;" ><b>Anatomie</b></td>
+	<td style ="background-color: darkkhaki; "><img style="width: 40px; height: 40px;" src="images/Fleche1d.JPG" alt="Fleche1d.JPG" id="Fleche1d"></td>
+	<td  style="background-color: darkkhaki; color: blue;" ><span id="vert2">Oreille moyenne</span></td>
+	<td style ="background-color: darkkhaki; "><img style="width: 40px; height: 40px;" src="images/Fleche1d.JPG" alt="Fleche1d.JPG" id="Fleche1d"></td>
+	<td style="background-color: darkkhaki; color: blue;" ><span id="vert2">Osselets</span></td>
+	<td style ="background-color: darkkhaki; "><img style="width: 40px; height: 40px;" src="images/Fleche1d.JPG" alt="Fleche1d.JPG" id="Fleche1d"></td>
+	<td style="background-color: darkkhaki; color: blue;" ><span id="vert2">L'enclume</span></td>
+</tr>
+<tr>
+	<td style="background-color: darkkhaki; color: red;">&nbsp;</td>
+	<td style ="background-color: darkkhaki; ">&nbsp;</td>
+	<td style="background-color: darkkhaki; color: red;">&nbsp;</td>
+	<td style ="background-color: darkkhaki; ">&nbsp;</td>
+	<td></td>
+	<td style ="background-color: gainsboro; " rowspan = "4"><img style="width: 40px; height: 40px;" src="images/Flechebg.JPG" alt="Flechebg.JPG" id="Flechebg"></td>
+	<td></td>
+	
+	<td></td>
+	 
+	<td></td>
+	<td style ="background-color: gainsboro; " rowspan = "5"><img style="width: 40px; height: 40px;" src="images/Flechebd.JPG" alt="Flechebd.JPG" id="Flechebd"></td>
+	<td></td>
+	<td style ="background-color: darkkhaki; " rowspan = "2"><img style="width: 40px; height: 40px;" src="images/Flechebd.JPG" alt="Flechebd.JPG" id="Flechebd"></td>
+	<td style ="background-color: darkkhaki; ">&nbsp;</td>
+	<td style ="background-color: darkkhaki; "><img style="width: 40px; height: 40px;" src="images/Flechebd.JPG" alt="Flechebd.JPG" id="Flechebd"></td>
+	<td style="background-color: darkkhaki; color: blue;" ><span id="vert2">L'étrier</span></td>
+</tr>
+<tr>
+	<td style="background-color: darkkhaki; color: red;"><span id="vert">Atteinte de l'aire auditive du cerveau.</span></td>
+	<td style ="background-color: darkkhaki; "><img style="width: 40px; height: 40px;" src="images/Fleche1g.JPG" alt="Fleche1g.JPG" id="Fleche1g"></td>
+	<td style="background-color: darkkhaki; color: red;"><span id="vert">Centrale</span></td>
+	<td style ="background-color: darkkhaki; "><img style="width: 40px; height: 40px;" src="images/Flechebg.JPG" alt="Flechebg.JPG" id="Flechebg"></td>
+	<td></td>
+	
+	<td></td>
+	
+	<td></td>
+	
+	<td></td>
+	
+	<td></td>
+	
+	<td style="background-color: darkkhaki; color: blue;" ><span id="vert2">Fenêtre ovale</span></td>
+	<td></td>
+	<td></td>
+</tr>
+<tr>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td></td>
+		
+	<td></td>
+	
+	<td></td>
+	
+	<td></td>
+	
+	<td></td>
+	<td style ="background-color: gainsboro; "><img style="width: 40px; height: 40px;" src="images/Flechehd.JPG" alt="Flechehd.JPG" id="Flechehd"></td>
+	<td style="background-color: gainsboro; color: blue;" ><span id="mauve3">Cochlée</span></td>
+	<td></td>
+	<td></td>
+</tr>
+<tr>
+	<td style ="background-color: gainsboro; ">&nbsp;</td>
+	<td style ="background-color: gainsboro; ">&nbsp;</td>
+	<td style="background-color: gainsboro; color: red;" ><span id="mauve">Instablilité lié à l'oreille interne ou au cervelet</span></td>
+	<td style ="background-color: gainsboro; "><img style="width: 40px; height: 40px;" src="images/Fleche1g.JPG" alt="Fleche1g.JPG" id="Fleche1g"></td>
+	<td  style="background-color: gainsboro; color: red;"><span id="mauve">Troubles de l'équilibre</span></td>
+	
+	<td></td>
+	
+	<td></td>
+	
+	<td></td>
+	
+	<td rowspan = "2" style="background-color: gainsboro; color: blue;" ><span id="mauve3">Oreille interne</span></td>
+	<td style ="background-color: gainsboro; "><img style="width: 40px; height: 40px;" src="images/Flechehd.JPG" alt="Flechehd.JPG" id="Flechehd"></td>
+	<td style="background-color: gainsboro; color: blue;" ><span id="mauve3">Canaux semi-circulaires</span></td>
+	<td></td>
+	<td></td>
+</tr>
+<tr>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td></td>
+	
+	<td></td>
+	
+	<td></td>
+	
+	
+	<td style ="background-color: gainsboro; "><img style="width: 40px; height: 40px;" src="images/Flechebd.JPG" alt="Flechebd.JPG" id="Flechebd"></td>
+	<td style="background-color: gainsboro; color: blue;" ><span id="mauve3">Nerf auditif</span></td>
+	<td></td>
+	<td></td>
+</tr>
+<tr>
+	<td></td>
+	<td></td>
+	<td style="background-color: lightblue; color: green;"><span id="bleu3">Le pavillon capte les sons et les dirige dans le conduit auditif</span></td>
+	<td style ="background-color: lightblue; "><img style="width: 40px; height: 40px;" src="images/Fleche1g.JPG" alt="Fleche1g.JPG" id="Fleche1g"></td>
+	<td style="background-color: lightblue; color: green ;"><span id="bleu3">Oreille externe</span></td>
+	<td style ="background-color: lightblue; " rowspan = "2"><img style="width: 40px; height: 40px;" src="images/Flechehg.JPG" alt="Flechehg.JPG" id="Flechehg"></td>
+	<td></td>
+	
+	<td></td>
+	
+	<td></td>
+	<td></td>
+	<td></td>
+	<td style ="background-color: gainsboro; "><img style="width: 40px; height: 40px;" src="images/Flechebd.JPG" alt="Flechebd.JPG" id="Flechebd"></td>
+	<td style="background-color: gainsboro; color: blue;" ><span id="mauve3">Fenêtre ronde</span></td>
+	<td></td>
+	<td></td>
+</tr>
+<tr>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td></td>
+	
+	<td></td>
+	<td></td>
+	
+	<td style ="background-color: blue " rowspan = "2"><img style="width: 40px; height: 40px;" src="images/Fleche1d.JPG" alt="Fleche1d.JPG" id="Fleche1d"></td>
+	<td rowspan = "2" ><b>Fonctions</b></td>
+	<td style ="background-color: lightblue; " ><img style="width: 40px; height: 40px;" src="images/Flechehd.JPG" alt="Flechehd.JPG" id="Flechehd"></td>
+	<td style="background-color: lightblue;"><span id="bleu4">Permet d'entendre</span></td>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td></td>
+</tr>
+<tr>
+	<td></td>
+	<td></td>
+	<td style="background-color: darkkhaki; color: green;"><span id="vert3">Le tympan et les osselets vibrent sous l'effet des ondes sonores</span></td>
+	<td style ="background-color: darkkhaki; "><img style="width: 40px; height: 40px;" src="images/Fleche1g.JPG" alt="Fleche1g.JPG" id="Fleche1g"></td>
+	<td style="background-color: darkkhaki; color: green ;"><span id="vert3">Oreille moyenne</span></td>
+	<td style ="background-color: darkkhaki; "><img style="width: 40px; height: 40px;" src="images/Fleche1g.JPG" alt="Fleche1g.JPG" id="Fleche1g"></td>
+	<td style="color: green;"><b>Les mécanismes de l'audition</b></td>
+	<td style ="background-color: blue "><img style="width: 40px; height: 40px;" src="images/Fleche1g.JPG" alt="Fleche1g.JPG" id="Fleche1g"></td>
+	<td style="background-color: blue; color: white;"  ><b>L'oreille</b></td>
+	
+	
+	<td style ="background-color: lightblue; " ><img style="width: 40px; height: 40px;" src="images/Flechebd.JPG" alt="Flechebd.JPG" id="Flechebd"></td>
+	<td style="background-color: lightblue;"><span id="bleu4">Permet le maintien de l'équilibre</span></td>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td></td>
+</tr>
+<tr>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td style ="background-color: gainsboro; "  rowspan = "2"><img style="width: 40px; height: 40px;" src="images/Flechebg.JPG" alt="Flechebg.JPG" id="Flechebg"></td>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td style ="background-color: blue " rowspan = "2"><img style="width: 40px; height: 40px;" src="images/Flechebd.JPG" alt="Flechebd.JPG" id="Flechebd"></td>
+	<td></td>
+	<td style ="background-color: darkkhaki; "><img style="width: 40px; height: 40px;" src="images/Flechehd.JPG" alt="Flechehd.JPG" id="Flechehd"></td>
+	<td  style="background-color: darkkhaki; color: brown;" ><span id="vert4">Oreille externe</span></td>
+	<td style ="background-color: darkkhaki; "><img style="width: 40px; height: 40px;" src="images/Fleche1d.JPG" alt="Fleche1d.JPG" id="Fleche1d"></td>
+	<td style="background-color: darkkhaki; color: brown;" ><span id="vert4">Capte le son et le transmet: transmission aérienne</span></td>
+	<td></td>
+	<td></td>
+</tr>
+<tr>
+	<td></td>
+	<td></td>
+	<td style="background-color: gainsboro; color: green;"><span id="mauve2">Les cellules cilliées mises en mouvement fabriquent l'influx nerveux qui sera véhiculé par le nerf auditif au cerveau</span></td>
+	<td style ="background-color: gainsboro; " ><img style="width: 40px; height: 40px;" src="images/Fleche1g.JPG" alt="Fleche1g.JPG" id="Fleche1g"></td>
+	<td style="background-color: gainsboro; color: green ;"><span id="mauve2">Oreille interne</span></td>
+	
+	<td></td>
+	<td></td>
+	<td></td>
+	
+	<td style="color: brown;" ><b>Rôle des différentes parties</b></td>
+	<td style ="background-color: darkkhaki; "><img style="width: 40px; height: 40px;" src="images/Fleche1d.JPG" alt="Fleche1d.JPG" id="Fleche1d"></td>
+	<td style="background-color: darkkhaki; color: brown;" ><span id="vert4">Oreille moyenne</span></td>
+	<td style ="background-color: darkkhaki; "><img style="width: 40px; height: 40px;" src="images/Fleche1d.JPG" alt="Fleche1d.JPG" id="Fleche1d"></td>
+	<td style="background-color: darkkhaki; color: brown;" ><span id="vert4">Transmet les vibrations: transmission mécanique</span></td>
+	<td></td>
+	<td></td>
+</tr>
+<tr>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td style ="background-color: darkkhaki; "><img style="width: 40px; height: 40px;" src="images/Flechebd.JPG" alt="Flechebd.JPG" id="Flechebd"></td>
+	<td style="background-color: darkkhaki; color: brown;" ><span id="vert4">Oreille interne</span></td>
+	<td style ="background-color: darkkhaki; "><img style="width: 40px; height: 40px;" src="images/Fleche1d.JPG" alt="Fleche1d.JPG" id="Fleche1d"></td>
+	<td style="background-color: darkkhaki; color: brown;" ><span id="vert4">Transmet les vibrations et crée l'influx nerveux: transmission liquidienne</span></td>
+	<td></td>
+	<td></td>
+</tr>
+</table></center>
+</h3>
+<center><sommaire><a href= "CM_oreille.html#Part0">Retour au sommaire</a></sommaire><br></center>
+<br><br><br><br><br><br><br><br><br><br><br><br><br><br>
+
+<div id = "Part3">
+<h2><souligne>Les pathologies ou dysfonctionnement de l'oreille: contrôle de connaissances</souligne></h2>
+</div>
+Une partie de la carte est mise en évidence, à toi de retrouver l'expression manquante en sélectionnant le chiffre correspondant dans le tableau en dessous de celui à compléter.<br>
+Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...
+<center><p class="consigne"><u>Travail à faire :</u> A partir des phrases ci-dessous, compléter le tableau.<br>
+<rouge>Il faut observer le tableau et inscrire le nombre correspondant à la situation.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction1()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_CM_oreille.html#aide_CM_oreille_1')" type="button"> <vert>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</vert>
+</p></center>
+<h3>
+<form name="form1">
+<center><table border="0" cellpadding="5" cellspacing="5" >
+<tr>
+	<td style="background-color: lightblue; color: red;"><select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex11'>1</option>
+<option value = 'ex12'>2</option><option value = 'ex13'>3</option><option value = 'ex14'>4</option>
+<option value = 'ex15'>5</option><option value = 'ex16'>6</option><option value = 'ex17'>7</option>
+<option value = 'ex18'>8</option></select></td>
+	<td style ="background-color: lightblue; "><img style="width: 40px; height: 40px;" src="images/Fleche1g.JPG" alt="Fleche1g.JPG" id="Fleche1g"></td>
+	<td style="background-color: lightblue;color: red;">Externe</td>
+	<td style ="background-color: lightblue; "><img style="width: 40px; height: 40px;" src="images/Flechehg.JPG" alt="Flechehg.JPG" id="Flechehg"></td>
+	<td></td>
+	<td></td>
+	<td></td>
+	
+</tr>
+<tr>
+	<td style="background-color: lightblue; color: red;"><select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex11'>1</option>
+<option value = 'ex12'>2</option><option value = 'ex13'>3</option><option value = 'ex14'>4</option>
+<option value = 'ex15'>5</option><option value = 'ex16'>6</option><option value = 'ex17'>7</option>
+<option value = 'ex18'>8</option></select></td>
+	<td style ="background-color: lightblue; "><img style="width: 40px; height: 40px;" src="images/Fleche1g.JPG" alt="Fleche1g.JPG" id="Fleche1g"></td>
+	<td style="background-color: lightblue; color: red;">Moyenne aigue</td>
+	<td style ="background-color: lightblue; "><img style="width: 40px; height: 40px;" src="images/Fleche1g.JPG" alt="Fleche1g.JPG" id="Fleche1g"></td>
+	<td style="background-color: lightblue; color: red ;">Les otites</td>
+	<td style ="background-color: lightblue; " rowspan = "3"><img style="width: 40px; height: 40px;" src="images/Flechehg.JPG" alt="Flechehg.JPG" id="Flechehg"></td>
+	<td></td>
+	
+</tr>
+<tr>
+	<td style="background-color: lightblue; color: red;"><select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex11'>1</option>
+<option value = 'ex12'>2</option><option value = 'ex13'>3</option><option value = 'ex14'>4</option>
+<option value = 'ex15'>5</option><option value = 'ex16'>6</option><option value = 'ex17'>7</option>
+<option value = 'ex18'>8</option></select></td>
+	<td style ="background-color: lightblue; "><img style="width: 40px; height: 40px;" src="images/Fleche1g.JPG" alt="Fleche1g.JPG" id="Fleche1g"></td>
+	<td style="background-color: lightblue; color: red;">Séreuse</td>
+	<td style ="background-color: lightblue; "><img style="width: 40px; height: 40px;" src="images/Flechebg.JPG" alt="Flechebg.JPG" id="Flechebg"></td>
+	<td></td>
+	
+	<td></td>
+	
+</tr>
+<tr>
+	<td style="background-color: darkkhaki; color: red;"><select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex11'>1</option>
+<option value = 'ex12'>2</option><option value = 'ex13'>3</option><option value = 'ex14'>4</option>
+<option value = 'ex15'>5</option><option value = 'ex16'>6</option><option value = 'ex17'>7</option>
+<option value = 'ex18'>8</option></select></td>
+	<td style ="background-color: darkkhaki; "><img style="width: 40px; height: 40px;" src="images/Fleche1g.JPG" alt="Fleche1g.JPG" id="Fleche1g"></td>
+	<td style="background-color: darkkhaki; color: red;">De transmission</td>
+	<td style ="background-color: darkkhaki; "><img style="width: 40px; height: 40px;" src="images/Flechehg.JPG" alt="Flechehg.JPG" id="Flechehg"></td>
+	<td></td>
+	
+	<td></td>
+	
+</tr>
+<tr>
+	<td style="background-color: darkkhaki; color: red;"><select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex11'>1</option>
+<option value = 'ex12'>2</option><option value = 'ex13'>3</option><option value = 'ex14'>4</option>
+<option value = 'ex15'>5</option><option value = 'ex16'>6</option><option value = 'ex17'>7</option>
+<option value = 'ex18'>8</option></select></td>
+	<td style ="background-color: darkkhaki; "><img style="width: 40px; height: 40px;" src="images/Fleche1g.JPG" alt="Fleche1g.JPG" id="Fleche1g"></td>
+	<td style="background-color: darkkhaki; color: red;">De perception</td>
+	<td style ="background-color: darkkhaki; "><img style="width: 40px; height: 40px;" src="images/Fleche1g.JPG" alt="Fleche1g.JPG" id="Fleche1g"></td>
+	<td style="background-color: darkkhaki; color: red;">Les surdités</td>
+	<td style ="background-color: darkkhaki; "><img style="width: 40px; height: 40px;" src="images/Fleche1g.JPG" alt="Fleche1g.JPG" id="Fleche1g"></td>
+	<td style="color: red; " ><b>Les pathologies ou dysfonctonnements</b></td>
+	
+</tr>
+<tr>
+	<td style="background-color: darkkhaki; color: red;">&nbsp;</td>
+	<td style ="background-color: darkkhaki; ">&nbsp;</td>
+	<td style="background-color: darkkhaki; color: red;">&nbsp;</td>
+	<td style ="background-color: darkkhaki; ">&nbsp;</td>
+	<td></td>
+	<td style ="background-color: gainsboro; " rowspan = "4"><img style="width: 40px; height: 40px;" src="images/Flechebg.JPG" alt="Flechebg.JPG" id="Flechebg"></td>
+	<td></td>
+	
+</tr>
+<tr>
+	<td style="background-color: darkkhaki; color: red;"><select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex11'>1</option>
+<option value = 'ex12'>2</option><option value = 'ex13'>3</option><option value = 'ex14'>4</option>
+<option value = 'ex15'>5</option><option value = 'ex16'>6</option><option value = 'ex17'>7</option>
+<option value = 'ex18'>8</option></select></td>
+	<td style ="background-color: darkkhaki; "><img style="width: 40px; height: 40px;" src="images/Fleche1g.JPG" alt="Fleche1g.JPG" id="Fleche1g"></td>
+	<td style="background-color: darkkhaki; color: red;">Centrale</td>
+	<td style ="background-color: darkkhaki; "><img style="width: 40px; height: 40px;" src="images/Flechebg.JPG" alt="Flechebg.JPG" id="Flechebg"></td>
+	<td></td>
+	
+	<td></td>
+	
+</tr>
+<tr>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td></td>
+		
+	<td></td>
+	
+</tr>
+<tr>
+	<td style ="background-color: gainsboro; ">&nbsp;</td>
+	<td style ="background-color: gainsboro; ">&nbsp;</td>
+	<td style="background-color: gainsboro; color: red;" ><select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex11'>1</option>
+<option value = 'ex12'>2</option><option value = 'ex13'>3</option><option value = 'ex14'>4</option>
+<option value = 'ex15'>5</option><option value = 'ex16'>6</option><option value = 'ex17'>7</option>
+<option value = 'ex18'>8</option></select></td>
+	<td style ="background-color: gainsboro; "><img style="width: 40px; height: 40px;" src="images/Fleche1g.JPG" alt="Fleche1g.JPG" id="Fleche1g"></td>
+	<td  style="background-color: gainsboro; color: red;">Troubles de l'équilibre</td>
+	
+	<td></td>
+	
+</tr>
+</table></center></form><br><br>
+<center><table border="0" cellpadding="5" cellspacing="5" >
+<tr>
+<td align="left">1 Instablilité lié à l'oreille interne ou au cervelet.</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td align="left">2 Entrave le passage des ondes.</td>
+</tr>
+<tr>
+<td align="left">3 Atteinte des cellules ciliées ou du nerf auditif.</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td align="left">4 Inflammation du conduit auditif.</td>
+</tr>
+<tr>
+<td align="left">5 Présence derrière le tympan d'un liquide séreux.</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td align="left">6 Atteinte de l'aire auditive du cerveau.</td>
+</tr>
+<tr>
+<td align="left">7 Infection de l'oreille moyenne.</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td align="left">8 Transmet les vibrations: transmission mécanique</td>
+</tr>
+</table></center><br><br>
+</h3>
+<center><sommaire><a href= "CM_oreille.html#Part0">Retour au sommaire</a></sommaire><br></center>
+<br><br><br><br><br><br><br><br><br><br><br><br><br><br>
+
+<div id = "Part4">
+<h2><souligne>Anatomie de l'oreille: contrôle de connaissances</souligne></h2>
+</div>
+Une partie de la carte est mise en évidence, à toi de retrouver l'expression manquante en sélectionnant le chiffre correspondant dans le tableau en dessous de celui à compléter.<br>
+Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...
+<center><p class="consigne"><u>Travail à faire :</u> A partir des phrases ci-dessous, compléter le tableau.<br>
+<rouge>Il faut observer le tableau et inscrire le nombre correspondant à la situation. Respecter les consignes en mettant les solutions dans l'ordre aplpabétique lorsque cela est démandé.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction2()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_CM_oreille.html#aide_CM_oreille_2')" type="button"> <vert>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</vert>
+</p></center>
+<h3>
+<form name="form2">
+<center><table border="0" cellpadding="5" cellspacing="5" >
+<tr>
+	<td></td>
+	<td rowspan = "4"  style ="background-color: lightblue; "><img style="width: 40px; height: 40px;" src="images/Flechehd.JPG" alt="Flechehd.JPG" id="Flechehd"></td>
+	<td rowspan = "2"  style="background-color: lightblue; color: blue;" >Oreille externe <rouge> Mettre dans l'ordre alphabétique --></rouge></td>
+	<td style ="background-color: lightblue; "><img style="width: 40px; height: 40px;" src="images/Flechehd.JPG" alt="Flechehd.JPG" id="Flechehd"></td>
+	<td style="background-color: lightblue; color: blue;" ><select name = 'ex2'> <option value = 'ex20'></option> <option value = 'ex21'>1</option>
+<option value = 'ex22'>2</option><option value = 'ex23'>3</option><option value = 'ex24'>4</option>
+<option value = 'ex25'>5</option><option value = 'ex26'>6</option><option value = 'ex27'>7</option>
+<option value = 'ex28'>8</option><option value = 'ex29'>9</option><option value = 'ex210'>10</option>
+<option value = 'ex211'>11</option><option value = 'ex212'>12</option><option value = 'ex213'>13</option></select></td>
+	<td></td>
+	<td></td>
+</tr>
+<tr>
+	
+	<td></td>
+	
+	
+	<td style ="background-color: lightblue; "><img style="width: 40px; height: 40px;" src="images/Flechebd.JPG" alt="Flechebd.JPG" id="Flechebd"></td>
+	<td style="background-color: lightblue; color: blue;" ><select name = 'ex2'> <option value = 'ex20'></option> <option value = 'ex21'>1</option>
+<option value = 'ex22'>2</option><option value = 'ex23'>3</option><option value = 'ex24'>4</option>
+<option value = 'ex25'>5</option><option value = 'ex26'>6</option><option value = 'ex27'>7</option>
+<option value = 'ex28'>8</option><option value = 'ex29'>9</option><option value = 'ex210'>10</option>
+<option value = 'ex211'>11</option><option value = 'ex212'>12</option><option value = 'ex213'>13</option></select></td>
+	<td></td>
+	<td></td>
+</tr>
+<tr>
+	
+	<td></td>
+	
+	<td></td>
+	<td style ="background-color: darkkhaki; " rowspan = "2"><img style="width: 40px; height: 40px;" src="images/Flechehd.JPG" alt="Flechehd.JPG" id="Flechehd"></td>
+	<td style="background-color: darkkhaki; color: blue;" ><select name = 'ex2'> <option value = 'ex20'></option> <option value = 'ex21'>1</option>
+<option value = 'ex22'>2</option><option value = 'ex23'>3</option><option value = 'ex24'>4</option>
+<option value = 'ex25'>5</option><option value = 'ex26'>6</option><option value = 'ex27'>7</option>
+<option value = 'ex28'>8</option><option value = 'ex29'>9</option><option value = 'ex210'>10</option>
+<option value = 'ex211'>11</option><option value = 'ex212'>12</option><option value = 'ex213'>13</option></select></td>
+	<td></td>
+	<td></td>
+</tr>
+<tr>
+	
+	<td></td>
+	
+	<td></td>
+	
+	<td style ="background-color: darkkhaki; ">&nbsp;</td>
+	<td style ="background-color: darkkhaki; "><img style="width: 40px; height: 40px;" src="images/Flechehd.JPG" alt="Flechehd.JPG" id="Flecheh1d"></td>
+	<td style="background-color: darkkhaki; color: blue;" ><select name = 'ex2'> <option value = 'ex20'></option> <option value = 'ex21'>1</option>
+<option value = 'ex22'>2</option><option value = 'ex23'>3</option><option value = 'ex24'>4</option>
+<option value = 'ex25'>5</option><option value = 'ex26'>6</option><option value = 'ex27'>7</option>
+<option value = 'ex28'>8</option><option value = 'ex29'>9</option><option value = 'ex210'>10</option>
+<option value = 'ex211'>11</option><option value = 'ex212'>12</option><option value = 'ex213'>13</option></select></td>
+</tr>
+<tr>
+	<td style="color: blue;" ><b>Anatomie</b></td>
+	<td style ="background-color: darkkhaki; "><img style="width: 40px; height: 40px;" src="images/Fleche1d.JPG" alt="Fleche1d.JPG" id="Fleche1d"></td>
+	<td  style="background-color: darkkhaki; color: blue;" >Oreille moyenne <rouge> Mettre dans l'ordre alphabétique --></rouge></td>
+	<td style ="background-color: darkkhaki; "><img style="width: 40px; height: 40px;" src="images/Fleche1d.JPG" alt="Fleche1d.JPG" id="Fleche1d"></td>
+	<td style="background-color: darkkhaki; color: blue;" ><select name = 'ex2'> <option value = 'ex20'></option> <option value = 'ex21'>1</option>
+<option value = 'ex22'>2</option><option value = 'ex23'>3</option><option value = 'ex24'>4</option>
+<option value = 'ex25'>5</option><option value = 'ex26'>6</option><option value = 'ex27'>7</option>
+<option value = 'ex28'>8</option><option value = 'ex29'>9</option><option value = 'ex210'>10</option>
+<option value = 'ex211'>11</option><option value = 'ex212'>12</option><option value = 'ex213'>13</option></select><rouge> Mettre dans l'ordre alphabétique --></rouge></td>
+	<td style ="background-color: darkkhaki; "><img style="width: 40px; height: 40px;" src="images/Fleche1d.JPG" alt="Fleche1d.JPG" id="Fleche1d"></td>
+	<td style="background-color: darkkhaki; color: blue;" ><select name = 'ex2'> <option value = 'ex20'></option> <option value = 'ex21'>1</option>
+<option value = 'ex22'>2</option><option value = 'ex23'>3</option><option value = 'ex24'>4</option>
+<option value = 'ex25'>5</option><option value = 'ex26'>6</option><option value = 'ex27'>7</option>
+<option value = 'ex28'>8</option><option value = 'ex29'>9</option><option value = 'ex210'>10</option>
+<option value = 'ex211'>11</option><option value = 'ex212'>12</option><option value = 'ex213'>13</option></select></td>
+</tr>
+<tr>
+	
+	<td></td>
+	<td style ="background-color: gainsboro; " rowspan = "5"><img style="width: 40px; height: 40px;" src="images/Flechebd.JPG" alt="Flechebd.JPG" id="Flechebd"></td>
+	<td></td>
+	<td style ="background-color: darkkhaki; " rowspan = "2"><img style="width: 40px; height: 40px;" src="images/Flechebd.JPG" alt="Flechebd.JPG" id="Flechebd"></td>
+	<td style ="background-color: darkkhaki; ">&nbsp;</td>
+	<td style ="background-color: darkkhaki; "><img style="width: 40px; height: 40px;" src="images/Flechebd.JPG" alt="Flechebd.JPG" id="Flechebd"></td>
+	<td style="background-color: darkkhaki; color: blue;" ><select name = 'ex2'> <option value = 'ex20'></option> <option value = 'ex21'>1</option>
+<option value = 'ex22'>2</option><option value = 'ex23'>3</option><option value = 'ex24'>4</option>
+<option value = 'ex25'>5</option><option value = 'ex26'>6</option><option value = 'ex27'>7</option>
+<option value = 'ex28'>8</option><option value = 'ex29'>9</option><option value = 'ex210'>10</option>
+<option value = 'ex211'>11</option><option value = 'ex212'>12</option><option value = 'ex213'>13</option></select></td>
+</tr>
+<tr>
+	
+	<td></td>
+	
+	<td></td>
+	
+	<td style="background-color: darkkhaki; color: blue;" ><select name = 'ex2'> <option value = 'ex20'></option> <option value = 'ex21'>1</option>
+<option value = 'ex22'>2</option><option value = 'ex23'>3</option><option value = 'ex24'>4</option>
+<option value = 'ex25'>5</option><option value = 'ex26'>6</option><option value = 'ex27'>7</option>
+<option value = 'ex28'>8</option><option value = 'ex29'>9</option><option value = 'ex210'>10</option>
+<option value = 'ex211'>11</option><option value = 'ex212'>12</option><option value = 'ex213'>13</option></select></td>
+	<td></td>
+	<td></td>
+</tr>
+<tr>
+	
+	<td></td>
+	
+	<td></td>
+	<td style ="background-color: gainsboro; "><img style="width: 40px; height: 40px;" src="images/Flechehd.JPG" alt="Flechehd.JPG" id="Flechehd"></td>
+	<td style="background-color: gainsboro; color: blue;" ><select name = 'ex2'> <option value = 'ex20'></option> <option value = 'ex21'>1</option>
+<option value = 'ex22'>2</option><option value = 'ex23'>3</option><option value = 'ex24'>4</option>
+<option value = 'ex25'>5</option><option value = 'ex26'>6</option><option value = 'ex27'>7</option>
+<option value = 'ex28'>8</option><option value = 'ex29'>9</option><option value = 'ex210'>10</option>
+<option value = 'ex211'>11</option><option value = 'ex212'>12</option><option value = 'ex213'>13</option></select></td>
+	<td></td>
+	<td></td>
+</tr>
+<tr>
+	
+	<td></td>
+	
+	<td rowspan = "2" style="background-color: gainsboro; color: blue;" >Oreille interne <rouge> Mettre dans l'ordre alphabétique --></rouge></td>
+	<td style ="background-color: gainsboro; "><img style="width: 40px; height: 40px;" src="images/Flechehd.JPG" alt="Flechehd.JPG" id="Flechehd"></td>
+	<td style="background-color: gainsboro; color: blue;" ><select name = 'ex2'> <option value = 'ex20'></option> <option value = 'ex21'>1</option>
+<option value = 'ex22'>2</option><option value = 'ex23'>3</option><option value = 'ex24'>4</option>
+<option value = 'ex25'>5</option><option value = 'ex26'>6</option><option value = 'ex27'>7</option>
+<option value = 'ex28'>8</option><option value = 'ex29'>9</option><option value = 'ex210'>10</option>
+<option value = 'ex211'>11</option><option value = 'ex212'>12</option><option value = 'ex213'>13</option></select></td>
+	<td></td>
+	<td></td>
+</tr>
+<tr>
+	
+	<td></td>
+	
+	
+	<td style ="background-color: gainsboro; "><img style="width: 40px; height: 40px;" src="images/Flechebd.JPG" alt="Flechebd.JPG" id="Flechebd"></td>
+	<td style="background-color: gainsboro; color: blue;" ><select name = 'ex2'> <option value = 'ex20'></option> <option value = 'ex21'>1</option>
+<option value = 'ex22'>2</option><option value = 'ex23'>3</option><option value = 'ex24'>4</option>
+<option value = 'ex25'>5</option><option value = 'ex26'>6</option><option value = 'ex27'>7</option>
+<option value = 'ex28'>8</option><option value = 'ex29'>9</option><option value = 'ex210'>10</option>
+<option value = 'ex211'>11</option><option value = 'ex212'>12</option><option value = 'ex213'>13</option></select></td>
+	<td></td>
+	<td></td>
+</tr>
+<tr>
+	
+	<td></td>
+	<td></td>
+	<td></td>
+	<td style ="background-color: gainsboro; "><img style="width: 40px; height: 40px;" src="images/Flechebd.JPG" alt="Flechebd.JPG" id="Flechebd"></td>
+	<td style="background-color: gainsboro; color: blue;" ><select name = 'ex2'> <option value = 'ex20'></option> <option value = 'ex21'>1</option>
+<option value = 'ex22'>2</option><option value = 'ex23'>3</option><option value = 'ex24'>4</option>
+<option value = 'ex25'>5</option><option value = 'ex26'>6</option><option value = 'ex27'>7</option>
+<option value = 'ex28'>8</option><option value = 'ex29'>9</option><option value = 'ex210'>10</option>
+<option value = 'ex211'>11</option><option value = 'ex212'>12</option><option value = 'ex213'>13</option></select></td>
+	<td></td>
+	<td></td>
+</tr>
+
+</table></center></form><br><br>
+<center><table border="0" cellpadding="5" cellspacing="5" >
+<tr>
+<td align="left">1 Tympan</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td align="left">2 Cochlée</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td align="left">3 Le marteau</td>
+</tr>
+<tr>
+<td align="left">4 Pavillon</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td align="left">5 Fenêtre ronde</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td align="left">6 Osselets</td>
+</tr>
+<tr>
+<td align="left">7 L'étrier</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td align="left">8 Nerf auditif</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td align="left">9 Canaux semi-circulaires</td>
+</tr>
+<tr>
+<td align="left">10 Conduit auditif</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td align="left">11 L'enclume</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td align="left">12 Fenêtre ovale</td>
+</tr>
+</table></center><br><br>
+</h3>
+<center><sommaire><a href= "CM_oreille.html#Part0">Retour au sommaire</a></sommaire><br></center>
+<br><br><br><br><br><br><br><br><br><br><br><br><br><br>
+
+
+<div id = "Part5">
+<h2><souligne>Fonction et rôles des différentes parties de l'oreille: contrôle de connaissances</souligne></h2>
+</div>
+Une partie de la carte est mise en évidence, à toi de retrouver l'expression manquante en sélectionnant le chiffre correspondant dans le tableau en dessous de celui à compléter.<br>
+Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...
+<center><p class="consigne"><u>Travail à faire :</u> A partir des phrases ci-dessous, compléter le tableau.<br>
+<rouge>Il faut observer le tableau et inscrire le nombre correspondant à la situation. Respecter les consignes en mettant les solutions dans l'ordre aplpabétique lorsque cela est démandé.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction3()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_CM_oreille.html#aide_CM_oreille_3')" type="button"> <vert>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</vert>
+</p></center>
+<h3>
+<form name="form3">
+
+
+<center><table border="0" cellpadding="5" cellspacing="5" >
+
+<tr>
+	<td rowspan = "2" ><b>Fonctions</b></td>
+	<td style ="background-color: lightblue; " ><img style="width: 40px; height: 40px;" src="images/Flechehd.JPG" alt="Flechehd.JPG" id="Flechehd"></td>
+	<td style="background-color: lightblue;"><select name = 'ex3'> <option value = 'ex30'></option> <option value = 'ex31'>1</option>
+<option value = 'ex32'>2</option><option value = 'ex33'>3</option><option value = 'ex34'>4</option>
+<option value = 'ex35'>5</option><option value = 'ex36'>6</option></select></td>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td></td>
+</tr>
+<tr>
+	
+	
+	<td style ="background-color: lightblue; " ><img style="width: 40px; height: 40px;" src="images/Flechebd.JPG" alt="Flechebd.JPG" id="Flechebd"></td>
+	<td style="background-color: lightblue;"><select name = 'ex3'> <option value = 'ex30'></option> <option value = 'ex31'>1</option>
+<option value = 'ex32'>2</option><option value = 'ex33'>3</option><option value = 'ex34'>4</option>
+<option value = 'ex35'>5</option><option value = 'ex36'>6</option></select></td>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td></td>
+</tr>
+<tr>
+	<td></td>
+	<td style ="background-color: darkkhaki; "><img style="width: 40px; height: 40px;" src="images/Flechehd.JPG" alt="Flechehd.JPG" id="Flechehd"></td>
+	<td  style="background-color: darkkhaki; color: brown;" >Oreille externe</td>
+	<td style ="background-color: darkkhaki; "><img style="width: 40px; height: 40px;" src="images/Fleche1d.JPG" alt="Fleche1d.JPG" id="Fleche1d"></td>
+	<td style="background-color: darkkhaki; color: brown;" ><select name = 'ex3'> <option value = 'ex30'></option> <option value = 'ex31'>1</option>
+<option value = 'ex32'>2</option><option value = 'ex33'>3</option><option value = 'ex34'>4</option>
+<option value = 'ex35'>5</option><option value = 'ex36'>6</option></select></td>
+	<td></td>
+	<td></td>
+</tr>
+<tr>
+	
+	<td style="color: brown;" ><b>Rôle des différentes parties</b></td>
+	<td style ="background-color: darkkhaki; "><img style="width: 40px; height: 40px;" src="images/Fleche1d.JPG" alt="Fleche1d.JPG" id="Fleche1d"></td>
+	<td style="background-color: darkkhaki; color: brown;" >Oreille moyenne</td>
+	<td style ="background-color: darkkhaki; "><img style="width: 40px; height: 40px;" src="images/Fleche1d.JPG" alt="Fleche1d.JPG" id="Fleche1d"></td>
+	<td style="background-color: darkkhaki; color: brown;" ><select name = 'ex3'> <option value = 'ex30'></option> <option value = 'ex31'>1</option>
+<option value = 'ex32'>2</option><option value = 'ex33'>3</option><option value = 'ex34'>4</option>
+<option value = 'ex35'>5</option><option value = 'ex36'>6</option></select></td>
+	<td></td>
+	<td></td>
+</tr>
+<tr>
+	
+	<td></td>
+	<td style ="background-color: darkkhaki; "><img style="width: 40px; height: 40px;" src="images/Flechebd.JPG" alt="Flechebd.JPG" id="Flechebd"></td>
+	<td style="background-color: darkkhaki; color: brown;" >Oreille interne</td>
+	<td style ="background-color: darkkhaki; "><img style="width: 40px; height: 40px;" src="images/Fleche1d.JPG" alt="Fleche1d.JPG" id="Fleche1d"></td>
+	<td style="background-color: darkkhaki; color: brown;" ><select name = 'ex3'> <option value = 'ex30'></option> <option value = 'ex31'>1</option>
+<option value = 'ex32'>2</option><option value = 'ex33'>3</option><option value = 'ex34'>4</option>
+<option value = 'ex35'>5</option><option value = 'ex36'>6</option></select></td>
+	<td></td>
+	<td></td>
+</tr>
+</table></center></form>
+<center><table border="0" cellpadding="5" cellspacing="5" >
+<tr>
+<td align="left">1 Permet le maintien de l'équilibre.</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td align="left">2 Capte le son et le transmet: transmission aérienne.</td>
+</tr>
+<tr>
+<td align="left">3 Transmet les vibrations et crée l'influx nerveux: transmission liquidienne.</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td align="left">4 Permet d'entendre</td>
+</tr>
+<tr>
+<td align="left">5 Inflammation du conduit auditif</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td align="left">6 Transmet les vibrations: transmissions mécaniques</td>
+</tr>
+
+</table></center><br><br>
+</h3>
+<center><sommaire><a href= "CM_oreille.html#Part0">Retour au sommaire</a></sommaire><br></center>
+<br><br><br><br><br><br><br><br><br><br><br><br><br><br>
+
+<div id = "Part6">
+<h2><souligne>Les mécanismes de l'audition: contrôle de connaissances.</souligne></h2>
+</div>
+Une partie de la carte est mise en évidence, à toi de retrouver l'expression manquante en sélectionnant le chiffre correspondant dans le tableau en dessous de celui à compléter.<br>
+Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...
+<h3>
+<center><p class="consigne"><u>Travail à faire :</u> A partir des phrases ci-dessous, compléter le tableau.<br>
+<rouge>Il faut observer le tableau et inscrire le nombre correspondant à la situation. Respecter les consignes en mettant les solutions dans l'ordre aplpabétique lorsque cela est démandé.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction4()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_CM_oreille.html#aide_CM_oreille_4')" type="button"> <vert>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</vert>
+</p></center>
+<h3>
+<form name="form4">
+<center><table border="0" cellpadding="5" cellspacing="5" >
+
+<tr>
+	<td></td>
+	<td></td>
+	<td style="background-color: lightblue; color: green;"><select name = 'ex4'> <option value = 'ex40'></option> <option value = 'ex41'>1</option>
+<option value = 'ex42'>2</option><option value = 'ex43'>3</option><option value = 'ex44'>4</option></select></td>
+	<td style ="background-color: lightblue; "><img style="width: 40px; height: 40px;" src="images/Fleche1g.JPG" alt="Fleche1g.JPG" id="Fleche1g"></td>
+	<td style="background-color: lightblue; color: green ;">Oreille externe</td>
+	<td style ="background-color: lightblue; " rowspan = "2"><img style="width: 40px; height: 40px;" src="images/Flechehg.JPG" alt="Flechehg.JPG" id="Flechehg"></td>
+	<td></td>
+	
+</tr>
+<tr>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td></td>
+	
+	<td></td>
+	
+</tr>
+<tr>
+	<td></td>
+	<td></td>
+	<td style="background-color: darkkhaki; color: green;"><select name = 'ex4'> <option value = 'ex40'></option> <option value = 'ex41'>1</option>
+<option value = 'ex42'>2</option><option value = 'ex43'>3</option><option value = 'ex44'>4</option></select></td>
+	<td style ="background-color: darkkhaki; "><img style="width: 40px; height: 40px;" src="images/Fleche1g.JPG" alt="Fleche1g.JPG" id="Fleche1g"></td>
+	<td style="background-color: darkkhaki; color: green ;">Oreille moyenne</td>
+	<td style ="background-color: darkkhaki; "><img style="width: 40px; height: 40px;" src="images/Fleche1g.JPG" alt="Fleche1g.JPG" id="Fleche1g"></td>
+	<td style="color: green;"><b>Les mécanismes de l'audition</b></td>
+	
+</tr>
+<tr>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td style ="background-color: gainsboro; "  rowspan = "2"><img style="width: 40px; height: 40px;" src="images/Flechebg.JPG" alt="Flechebg.JPG" id="Flechebg"></td>
+	<td></td>
+	
+</tr>
+<tr>
+	<td></td>
+	<td></td>
+	<td style="background-color: gainsboro; color: green;"><select name = 'ex4'> <option value = 'ex40'></option> <option value = 'ex41'>1</option>
+<option value = 'ex42'>2</option><option value = 'ex43'>3</option><option value = 'ex44'>4</option></select></td>
+	<td style ="background-color: gainsboro; " ><img style="width: 40px; height: 40px;" src="images/Fleche1g.JPG" alt="Fleche1g.JPG" id="Fleche1g"></td>
+	<td style="background-color: gainsboro; color: green ;">Oreille interne</td>
+	
+	<td></td>
+	
+</tr>
+<tr>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td></td>
+	
+</tr>
+</table></center></form>
+<center><table border="0" cellpadding="5" cellspacing="5" >
+<tr>
+<td align="left">1 Le tympan et les osselets vibrent sous l'effet des onds sonores.</td>
+</tr>
+<tr>
+<td align="left">2 Instabilité liée à l'oreille interne ou au cervelet.</td>
+</tr>
+<tr>
+<td align="left">3 Le pavillon capte les sons et les dirige dans le conduit auditif.</td>
+</tr>
+<tr>
+<td align="left">4 Les cellules cillées mises en mouvement fabriquent l'influx nerveux qui sera véhiculé par le nerf auditif au cerveau.</td>
+</tr>
+</table></center><br><br>
+</h3>
+<center><sommaire><a href= "CM_oreille.html#Part0">Retour au sommaire</a></sommaire><br></center>
+<br><br><br><br><br><br><br><br><br><br><br><br><br><br>
+
+
+
+
+
+
+
+
+
+
+
+</body>
+</html>

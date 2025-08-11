@@ -1,0 +1,1179 @@
+﻿<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html lang="fr">
+<?xml version="1.0" encoding="utf-8"?> 
+<head>
+ <meta charset="utf-8" />
+        <link rel="stylesheet" href="Style_risque_pro.css" />
+  <title>Les risques et leurs statistiques</title>
+
+  <script type="text/javascript">
+   
+  function OnDragStart (target, evt)
+    {
+      evt.dataTransfer.effectAllowed = "copy";
+      evt.dataTransfer.setData("IdElement", target.id);
+      return false;
+    } 
+    function OnDropTarget (target, evt) {
+      var id = evt.dataTransfer.getData("IdElement");
+	  evt.dataTransfer.dropEffect = "copy";
+	  target.replaceChild(document.getElementById(id).cloneNode(true), target.childNodes[0]);
+	  evt.preventDefault();
+      return false;  
+    }
+	function OnBadDropTarget(target, evt) {
+      var id = evt.dataTransfer.getData("IdElement");
+      evt.dataTransfer.dropEffect = "copy";
+      //alert("vous ne pouvez pas le déposer ici");
+      evt.preventDefault();
+      return false;  
+    }
+	function OnDropTargetOutils (target, evt){
+    	var image = new Image();
+    	image.src = localStorage.getItem('SrcCarte');
+    	image.id = localStorage.getItem('IdCarte');
+     	target.replaceChild(image, target.childNodes[0]);
+      	evt.preventDefault();
+      	return false;  
+    }
+  
+function OuvrirFenetre(page) 
+	{
+	window.open(page,"popup","scrollbars=yes,left=300,width=400,height=500,");
+	}
+function fermer() { 
+	opener=self; 
+	self.close(); 
+	} 
+  
+function FuncBtnOver(Btn){
+if (Btn.className != 'FuncButtonDown'){Btn.className = 'FuncButtonUp';}
+}
+function FuncBtnOut(Btn){
+Btn.className = 'FuncButton';
+}
+function FuncBtnDown(Btn){
+Btn.className = 'FuncButtonDown';
+}
+function noVirgule(obj)
+{
+obj.value=obj.value.replace(/,/g,'.');
+obj.value=obj.value.replace(/ /g,'');
+}
+
+function correction1(){
+		if (document.form1.elements[0].value == "ex11") {document.form1.elements[0].style.color ="black"}
+		else {document.form1.elements[0].style.color ="red"};
+		if (document.form1.elements[1].value == "ex18") {document.form1.elements[1].style.color ="black"}
+		else {document.form1.elements[1].style.color ="red"};
+		if (document.form1.elements[2].value == "ex13") {document.form1.elements[2].style.color ="black"}
+		else {document.form1.elements[2].style.color ="red"};
+		if (document.form1.elements[3].value == "ex17") {document.form1.elements[3].style.color ="black"}
+		else {document.form1.elements[3].style.color ="red"};
+		if (document.form1.elements[4].value == "ex14") {document.form1.elements[4].style.color ="black"}
+		else {document.form1.elements[4].style.color ="red"};
+		if (document.form1.elements[5].value == "ex16") {document.form1.elements[5].style.color ="black"}
+		else {document.form1.elements[5].style.color ="red"};
+		if (document.form1.elements[6].value == "ex12") {document.form1.elements[6].style.color ="black"}
+		else {document.form1.elements[6].style.color ="red"};
+		if (document.form1.elements[7].value == "ex19") {document.form1.elements[7].style.color ="black"}
+		else {document.form1.elements[7].style.color ="red"};
+		if ((document.form1.elements[0].value == "ex11") && (document.form1.elements[1].value == "ex18")
+		&& (document.form1.elements[2].value == "ex13") && (document.form1.elements[3].value == "ex17") 
+		&& (document.form1.elements[4].value == "ex14") && (document.form1.elements[5].value == "ex16")
+		&& (document.form1.elements[6].value == "ex12") && (document.form1.elements[7].value == "ex19")){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction2(){
+		if (document.form2.elements[0].value == "ex22") {document.form2.elements[0].style.color ="black"}
+		else {document.form2.elements[0].style.color ="red"};
+		if (document.form2.elements[1].value == "ex28") {document.form2.elements[1].style.color ="black"}
+		else {document.form2.elements[1].style.color ="red"};
+		if (document.form2.elements[2].value == "ex293") {document.form2.elements[2].style.color ="black"}
+		else {document.form2.elements[2].style.color ="red"};
+		if (document.form2.elements[3].value == "ex21") {document.form2.elements[3].style.color ="black"}
+		else {document.form2.elements[3].style.color ="red"};
+		if (document.form2.elements[4].value == "ex27") {document.form2.elements[4].style.color ="black"}
+		else {document.form2.elements[4].style.color ="red"};
+		if (document.form2.elements[5].value == "ex293") {document.form2.elements[5].style.color ="black"}
+		else {document.form2.elements[5].style.color ="red"};
+		if (document.form2.elements[6].value == "ex24") {document.form2.elements[6].style.color ="black"}
+		else {document.form2.elements[6].style.color ="red"};
+		if (document.form2.elements[7].value == "ex26") {document.form2.elements[7].style.color ="black"}
+		else {document.form2.elements[7].style.color ="red"};
+		if (document.form2.elements[8].value == "ex293") {document.form2.elements[8].style.color ="black"}
+		else {document.form2.elements[8].style.color ="red"};
+		if (document.form2.elements[9].value == "ex23") {document.form2.elements[9].style.color ="black"}
+		else {document.form2.elements[9].style.color ="red"};
+		if (document.form2.elements[10].value == "ex29") {document.form2.elements[10].style.color ="black"}
+		else {document.form2.elements[10].style.color ="red"};
+		if (document.form2.elements[11].value == "ex293") {document.form2.elements[11].style.color ="black"}
+		else {document.form2.elements[11].style.color ="red"};
+		if ((document.form2.elements[0].value == "ex22") && (document.form2.elements[1].value == "ex28")
+		&& (document.form2.elements[2].value == "ex293")&& (document.form2.elements[3].value == "ex21")
+		&& (document.form2.elements[4].value == "ex27")&& (document.form2.elements[5].value == "ex293")
+		&& (document.form2.elements[6].value == "ex24")&& (document.form2.elements[7].value == "ex26")
+		&& (document.form2.elements[8].value == "ex293")&& (document.form2.elements[9].value == "ex23")
+		&& (document.form2.elements[10].value == "ex29")&& (document.form2.elements[11].value == "ex293")){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction3(){
+		var ReponseA = document.getElementById("ReponseA").childNodes[0].id;
+		var ReponseB = document.getElementById("ReponseB").childNodes[0].id;
+		var ReponseC = document.getElementById("ReponseC").childNodes[0].id;
+		var ReponseD = document.getElementById("ReponseD").childNodes[0].id;
+		var ReponseE = document.getElementById("ReponseE").childNodes[0].id;
+		var ReponseF = document.getElementById("ReponseF").childNodes[0].id;
+		var ReponseG = document.getElementById("ReponseG").childNodes[0].id;
+		var ReponseH = document.getElementById("ReponseH").childNodes[0].id;
+		var ReponseI = document.getElementById("ReponseI").childNodes[0].id;
+		if (ReponseA == "picto7") {Rep1.style.display = "none";}
+		else {Rep1.style.display = "block";};
+		if (ReponseB == "picto3") {Rep2.style.display = "none";}
+		else {Rep2.style.display = "block";};
+		if (ReponseC == "picto4") {Rep3.style.display = "none";}
+		else {Rep3.style.display = "block";};
+		if (ReponseD == "picto6") {Rep4.style.display = "none";}
+		else {Rep4.style.display = "block";};
+		if (ReponseE == "picto5") {Rep5.style.display = "none";}
+		else {Rep5.style.display = "block";};
+		if (ReponseF == "picto1") {Rep6.style.display = "none";}
+		else {Rep6.style.display = "block";};
+		if (ReponseG == "picto2") {Rep7.style.display = "none";}
+		else {Rep7.style.display = "block";};
+		if (ReponseH == "picto8") {Rep8.style.display = "none";}
+		else {Rep8.style.display = "block";};
+		if (ReponseI == "picto9") {Rep9.style.display = "none";}
+		else {Rep9.style.display = "block";};
+		
+		if ((ReponseA == "picto7") && (ReponseB == "picto3")
+		&& (ReponseC == "picto4") && (ReponseD == "picto6")
+		&& (ReponseE == "picto5") && (ReponseF == "picto1")
+		&& (ReponseG == "picto2") && (ReponseH == "picto8")
+		&& (ReponseI == "picto9")) {
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}	
+function correction4(){
+		if (document.form4.elements[0].value == 1) {document.form4.elements[0].style.color ="black"}
+		else {document.form4.elements[0].style.color ="red"};
+		if (document.form4.elements[1].value == 1) {document.form4.elements[1].style.color ="black"}
+		else {document.form4.elements[1].style.color ="red"};
+		if (document.form4.elements[2].value == 0) {document.form4.elements[2].style.color ="black"}
+		else {document.form4.elements[2].style.color ="red"};
+		if (document.form4.elements[3].value == 13) {document.form4.elements[3].style.color ="black"}
+		else {document.form4.elements[3].style.color ="red"};
+		if (document.form4.elements[4].value == 7) {document.form4.elements[4].style.color ="black"}
+		else {document.form4.elements[4].style.color ="red"};
+		if (document.form4.elements[5].value == 2) {document.form4.elements[5].style.color ="black"}
+		else {document.form4.elements[5].style.color ="red"};
+		if (document.form4.elements[6].value == 3) {document.form4.elements[6].style.color ="black"}
+		else {document.form4.elements[6].style.color ="red"};
+		if (document.form4.elements[7].value == 2) {document.form4.elements[7].style.color ="black"}
+		else {document.form4.elements[7].style.color ="red"};
+		if (document.form4.elements[8].value == 4) {document.form4.elements[8].style.color ="black"}
+		else {document.form4.elements[8].style.color ="red"};
+		if (document.form4.elements[9].value == 5) {document.form4.elements[9].style.color ="black"}
+		else {document.form4.elements[9].style.color ="red"};
+		if (document.form4.elements[10].value == 6) {document.form4.elements[10].style.color ="black"}
+		else {document.form4.elements[10].style.color ="red"};
+		if (document.form4.elements[11].value == 5) {document.form4.elements[11].style.color ="black"}
+		else {document.form4.elements[11].style.color ="red"};
+		if (document.form4.elements[12].value == 0) {document.form4.elements[12].style.color ="black"}
+		else {document.form4.elements[12].style.color ="red"};
+		if (document.form4.elements[13].value == 5) {document.form4.elements[13].style.color ="black"}
+		else {document.form4.elements[13].style.color ="red"};
+		if (document.form4.elements[14].value == 4) {document.form4.elements[14].style.color ="black"}
+		else {document.form4.elements[14].style.color ="red"};
+		if (document.form4.elements[15].value == 1) {document.form4.elements[15].style.color ="black"}
+		else {document.form4.elements[15].style.color ="red"};
+		if (document.form4.elements[16].value == 1) {document.form4.elements[16].style.color ="black"}
+		else {document.form4.elements[16].style.color ="red"};
+		if (document.form4.elements[17].value == 2) {document.form4.elements[17].style.color ="black"}
+		else {document.form4.elements[17].style.color ="red"};
+		if (document.form4.elements[18].value == 23) {document.form4.elements[18].style.color ="black"}
+		else {document.form4.elements[18].style.color ="red"};
+		if (document.form4.elements[19].value == 1) {document.form4.elements[19].style.color ="black"}
+		else {document.form4.elements[19].style.color ="red"};
+		if (document.form4.elements[20].value == 4) {document.form4.elements[20].style.color ="black"}
+		else {document.form4.elements[20].style.color ="red"};
+		if (document.form4.elements[21].value == 23) {document.form4.elements[21].style.color ="black"}
+		else {document.form4.elements[21].style.color ="red"};
+		if (document.form4.elements[22].value == 2) {document.form4.elements[22].style.color ="black"}
+		else {document.form4.elements[22].style.color ="red"};
+		if (document.form4.elements[23].value == 0) {document.form4.elements[23].style.color ="black"}
+		else {document.form4.elements[23].style.color ="red"};
+		if (document.form4.elements[24].value == 0) {document.form4.elements[24].style.color ="black"}
+		else {document.form4.elements[24].style.color ="red"};
+		if (document.form4.elements[25].value == 23) {document.form4.elements[25].style.color ="black"}
+		else {document.form4.elements[25].style.color ="red"};
+		if ((document.form4.elements[0].value == 1) && (document.form4.elements[1].value == 1)
+		&& (document.form4.elements[2].value == 0) && (document.form4.elements[3].value == 13)
+		&& (document.form4.elements[4].value == 7) && (document.form4.elements[5].value == 2)
+		&& (document.form4.elements[6].value == 3) && (document.form4.elements[7].value == 2)
+		&& (document.form4.elements[8].value == 4) && (document.form4.elements[9].value == 5)
+		&& (document.form4.elements[10].value == 6) && (document.form4.elements[11].value == 5)
+		&& (document.form4.elements[12].value == 0) && (document.form4.elements[13].value == 5)
+		&& (document.form4.elements[14].value == 4) && (document.form4.elements[15].value == 1)
+		&& (document.form4.elements[16].value == 1) && (document.form4.elements[17].value == 2)
+		&& (document.form4.elements[18].value == 23) && (document.form4.elements[19].value == 1)
+		&& (document.form4.elements[20].value == 4) && (document.form4.elements[21].value == 23)
+		&& (document.form4.elements[22].value == 2) && (document.form4.elements[23].value == 0)
+		&& (document.form4.elements[24].value == 0) && (document.form4.elements[25].value == 23)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction5(){
+		if (document.form5.elements[0].value == 1) {document.form5.elements[0].style.color ="black"}
+		else {document.form5.elements[0].style.color ="red"};
+		if (document.form5.elements[1].value == 16) {document.form5.elements[1].style.color ="black"}
+		else {document.form5.elements[1].style.color ="red"};
+		if (document.form5.elements[2].value == 13) {document.form5.elements[2].style.color ="black"}
+		else {document.form5.elements[2].style.color ="red"};
+		if (document.form5.elements[3].value == 203) {document.form5.elements[3].style.color ="black"}
+		else {document.form5.elements[3].style.color ="red"};
+		if (document.form5.elements[4].value == 3) {document.form5.elements[4].style.color ="black"}
+		else {document.form5.elements[4].style.color ="red"};
+		if (document.form5.elements[5].value == 47) {document.form5.elements[5].style.color ="black"}
+		else {document.form5.elements[5].style.color ="red"};
+		if (document.form5.elements[6].value == 5) {document.form5.elements[6].style.color ="black"}
+		else {document.form5.elements[6].style.color ="red"};
+		if (document.form5.elements[7].value == 78) {document.form5.elements[7].style.color ="black"}
+		else {document.form5.elements[7].style.color ="red"};
+		if (document.form5.elements[8].value == 0) {document.form5.elements[8].style.color ="black"}
+		else {document.form5.elements[8].style.color ="red"};
+		if (document.form5.elements[9].value == 0) {document.form5.elements[9].style.color ="black"}
+		else {document.form5.elements[9].style.color ="red"};
+		if (document.form5.elements[10].value == 1) {document.form5.elements[10].style.color ="black"}
+		else {document.form5.elements[10].style.color ="red"};
+		if (document.form5.elements[11].value == 16) {document.form5.elements[11].style.color ="black"}
+		else {document.form5.elements[11].style.color ="red"};
+		if (document.form5.elements[12].value == 23) {document.form5.elements[12].style.color ="black"}
+		else {document.form5.elements[12].style.color ="red"};
+		if (document.form5.elements[13].value == 360) {document.form5.elements[13].style.color ="black"}
+		else {document.form5.elements[13].style.color ="red"};
+		if ((document.form5.elements[0].value == 1) && (document.form5.elements[1].value == 16)
+		&& (document.form5.elements[2].value == 13) && (document.form5.elements[3].value == 203) 
+		&& (document.form5.elements[4].value == 3) && (document.form5.elements[5].value == 47)
+		&& (document.form5.elements[6].value == 5) && (document.form5.elements[7].value == 78)
+		&& (document.form5.elements[8].value == 0) && (document.form5.elements[9].value == 0)
+		&& (document.form5.elements[10].value == 1) && (document.form5.elements[11].value == 16)
+		&& (document.form5.elements[12].value == 23) && (document.form5.elements[13].value == 360)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+
+
+		
+function cache()
+	{diagrammeC.style.display = "none";
+	diagrammeB.style.display = "none";
+	diagrammeLB.style.display = "none";
+	Rep1.style.display = "none";
+	Rep2.style.display = "none";
+	Rep3.style.display = "none";
+	Rep4.style.display = "none";
+	Rep5.style.display = "none";
+	Rep6.style.display = "none";
+	Rep7.style.display = "none";
+	Rep8.style.display = "none";
+	Rep9.style.display = "none";
+	imagepara.style.display = "none";
+	}
+	
+function voir1()
+	{diagrammeC.style.display = "block"}
+function cache1()
+	{diagrammeC.style.display = "none"}
+function voir2()
+	{diagrammeB.style.display = "block"}
+function cache2()
+	{diagrammeB.style.display = "none"}
+function voir3()
+	{diagrammeLB.style.display = "block"}
+function cache3()
+	{diagrammeLB.style.display = "none"}
+
+
+		
+  </script>
+  
+</head>
+<body onload="cache()" ondragover="return false" ondrop="OnBadDropTarget(this, event);" >
+<header>Les statistiques au service de l’analyse et de la prévention des risques.
+<h1>Auteurs: Rita SOUDANT (STMS) et Daniel GENELLE (Maths-Sciences) &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(Optimisé pour Mozilla Firefox.)&nbsp;&nbsp;
+	<div id="fermer"><input value="Fermer cette feuille de cours en action." onclick="window.close()"  type="button"></div>
+	</h1 >
+</header>
+
+<center><p class="consigne">Pour pouvoir lire les mots de vocabulaire cachés (fond jaune), il suffit de passer la souris sur le mot.<br>
+</center></p>
+<h3>
+<sommaire><a href= "risque_pro_NP_2019.html#Part1">Les objectifs:</a></sommaire><br>
+<sommaire><a href= "risque_pro_NP_2019.html#Part2">1) Les situations à risques : Savoir observer une situation et en déduire les dangers et risques encourus.</a></sommaire><br>
+<sommaire1><a href= "risque_pro_NP_2019.html#Part2">A) Le milieu familial :</a></sommaire1><br>
+<sommaire1><a href= "risque_pro_NP_2019.html#Part3">B) Milieu professionnel :</a></sommaire1><br>
+<sommaire><a href= "risque_pro_NP_2019.html#Part4">2) Définir un risque et les différents types de risques :</a></sommaire><br>
+<sommaire><a href= "risque_pro_NP_2019.html#Part5">3) La sécurité dans les milieux de la chimie :</a></sommaire><br>
+<sommaire1><a href= "risque_pro_NP_2019.html#Part6">A) Les produits dangereux :</a></sommaire1><br>
+<sommaire2><a href= "risque_pro_NP_2019.html#Part7">a) L'étiquetage :</a></sommaire2><br>
+<sommaire2><a href= "risque_pro_NP_2019.html#Part8">b) Les pictogrammes :</a></sommaire2><br>
+<sommaire2><a href= "risque_pro_NP_2019.html#Part9">c) Les codes de sécurité et l’Europe :</a></sommaire2><br>
+<sommaire2><a href= "risque_pro_NP_2019.html#Part10">d) Pour information : les anciens pictogrammes</a></sommaire2><br>
+<sommaire><a href= "risque_pro_NP_2019.html#Part11">4) La sécurité et les statistiques :</a></sommaire><br>
+<sommaire><a href= "risque_pro_NP_2019.html#Part12">Annexe 1 : Les codes européens de sécurité (quelques exemples)</a></sommaire><br>
+</h3><br>
+<div id = "Part1">
+<h2><souligne>Les objectifs:</souligne></h2>
+</div>
+<h3>
+<vert>Vous devez être capable de:<br><br>
+- analyser une situation à risque<br>
+- organiser des données statistiques à partir d’une enquête, notion de pourcentage<br>
+- d’identifier les différents risques<br>
+- d’identifier les pictogrammes de sécurité<br>
+- de définir un accident de travail<br>
+- de définir le terme de prévention<br>
+- de proposer des mesures de prévention<br>
+- savoir identifier les différents acteurs de prévention</vert><br><br>
+<u>Situation professionnelle :</u><br>
+Le directeur de l’EHPAD fait le constat suivant : un grand nombre de salariés souffrent (douleurs articulaires, mal de dos…) et par conséquent s’absentent. Le bon fonctionnement de la structure pâtit de ses absences à répétition.
+Il se questionne également, sur la sécurité des enfants de l'école maternelle qui participent régulièrement aux activités intergénérationnelles. 
+Il tient donc à vous soumettre la problématique suivante : Comment pourrions-nous faire pour diminuer les arrêts de travail qui ont un impact négatif sur la structure et son image ? Pour répondre à cette problématique, vous réaliserez des statistiques afin de positionner la structure au regard des résultats nationaux.<br><br>
+<u>Problématique :</u><br>
+Comment pourrions-nous faire pour diminuer les arrêts de travail qui ont un impact négatif sur la structure et son image ?<br><br>
+</h3>
+<div id = "Part2">
+<h2><souligne>1) Les situations à risques : Savoir observer une situation et en déduire les dangers et risques encourus.</souligne></h2>
+<h2><souligne1>A) Le milieu familial :</souligne1></h2>
+</div>
+<h3>
+<rouge>Conseil: regarde la vidéo ci-dessous plusieurs fois pour bien distinguer les différents dangers.</rouge><br>
+<a href="https://www.bing.com/videos/search?q=accidents+domestiques+maison&qpvt=accidents+domestiques+maison&view=detail&mid=93916494F38807C08A6993916494F38807C08A69&&FORM=VRDGAR" title="Accidents domestiques" target="_blank">Vidéo : les accidents domestiques (en cuisine) : (2,25 min)</a><br><br>
+<u>Les différentes situations à risques:</u><br><br>
+S1: <span id="rouge">L’enfant est prés de la cuisinière, le manche de la casserole (qui est sur le feu) est à l’extérieur. <u>Risque de brûlure</u>.</span><br><br>
+S2: <span id="rouge">L’enfant dans la chaise haute, pousse le verre avec le pied. <u>Risque de coupure (plaie)</u> avec les débris de verre.</span><br><br>
+S3: <span id="rouge">La petite fille met les mains sur la vitre du four. <u>Risque de brûlure</u>.</span><br><br>
+S4: <span id="rouge">Les produits ménagers (donc chimiques) sont accessibles aux enfants. <u>Risque d’intoxication, de brûlure externe et interne</u>.</span><br><br>
+S5: <span id="rouge">L’enfant joue avec le fil électrique de la bouilloire. <u>Risque de brûlure</u> en raison de la chute de la bouilloire avec eau chaude ; <u>Risque d’électrisation</u> avec la prise.</span><br><br>
+S6: <span id="rouge">Un enfant joue avec un couteau. <u>Risque de coupure (plaie)</u>.</span><br><br>
+<center><table border="1" cellpadding="5" cellspacing="5" >
+<tr>
+<th><rouge1>A retenir</rouge1></th>
+</tr>
+<tr>
+<td><span id="rouge">-	Les risques mécaniques<br>
+-	Les risques électriques<br>
+-	Les risques d’origine thermique : brûlure, explosion<br>
+-	Les risques d’origine toxique : asphyxie</span><br>
+</td>
+</tr>
+</table></center>
+</h3>
+<div id = "Part3">
+<h2><souligne1>B) Milieu professionnel :</souligne1></h2>
+</div>
+<h3>
+<a href="https://www.youtube.com/watch?v=x2H0EdtaD2E" title="Risques de chutes" target="_blank">Vidéo : Les risques de chutes INRS Napo (1 min) Chantier</a><br><br>
+Les situations à risque dans le milieu professionnel : suite à la vidéo Napo :<br><br>
+<decale>S1: <span id="rouge">- Risque de chute de hauteur (tombe de l’échafaudage)</span></decale><br><br>
+<decale>S2: <span id="rouge">- Risque de traumatisme (reçoit un matériel sur la tête)</span></decale><br><br>
+<decale2><span id="rouge">Sur le lieu de travail donc on parle AT : Accident de travail</span></decale2><br><br>
+<center><table border="1" cellpadding="5" cellspacing="5" >
+<th><rouge1>A retenir</rouge1></th>
+<tr>
+<td><u>Accident de travail :</u><span id="rouge">accident survenu par le fait ou à l’occasion du travail à toute personne salariée que 
+ce soit pour un ou plusieurs employeurs.</span></td>
+</tr>
+</table></center>
+</h3>
+<div id = "Part4">
+<h2><souligne>2) Définir un risque et les différents types de risques :</souligne></h2>
+</div>
+<center><p class="consigne">Analyser chaque diapositive afin d’obtenir le risque et le dommage. 
+Comprendre l’importance de la prévention pour le bon fonctionnement des entreprises et la santé des salariés.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction1()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_risque_pro.html#aide_risque_pro_1')" type="button"> 
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form1">
+<center><table border="1" cellpadding="5" cellspacing="5" >
+<tr>
+<th>Il est probable <br>que cette personne...</th>
+<th>&nbsp;&nbsp;&nbsp;&nbsp;</th>
+<th>Et quelle ait un <br>dommage de type...</th>
+<tr>
+<tr>
+<td align="center"><select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex11'>glisse</option>
+<option value = 'ex12'>se coupe</option><option value = 'ex13'> trébuche</option>
+<option value = 'ex14'>se redresse</option></select></td>
+<td align="center"><img draggable="false" src="images/Tombe.JPG" alt="Tombe.JPG" id="Tombe"></td>
+<td align="center"><select name = 'ex1'> <option value = 'ex15'></option> <option value = 'ex16'>lumbago</option>
+<option value = 'ex17'>entorse</option><option value = 'ex18'>fracture</option>
+<option value = 'ex19'>coupure</option></select></td><br><br>
+</tr>
+<tr>
+<td align="center"><select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex11'>glisse</option>
+<option value = 'ex12'>se coupe</option><option value = 'ex13'> trébuche</option>
+<option value = 'ex14'>se redresse</option></select></td>
+<td align="center"><img draggable="false" src="images/Trebuche.JPG" alt="Trebuche.JPG" id="Trebuche"></td>
+<td align="center"><select name = 'ex1'> <option value = 'ex15'></option> <option value = 'ex16'>lumbago</option>
+<option value = 'ex17'>entorse</option><option value = 'ex18'>fracture</option>
+<option value = 'ex19'>coupure</option></select></td><br><br>
+</tr>
+<tr>
+<td align="center"><select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex11'>glisse</option>
+<option value = 'ex12'>se coupe</option><option value = 'ex13'> trébuche</option>
+<option value = 'ex14'>se redresse</option></select></td>
+<td align="center"><img draggable="false" src="images/Lumbago.JPG" alt="Lumbago.JPG" id="Lumbago"></td>
+<td align="center"><select name = 'ex1'> <option value = 'ex15'></option> <option value = 'ex16'>lumbago</option>
+<option value = 'ex17'>entorse</option><option value = 'ex18'>fracture</option>
+<option value = 'ex19'>coupure</option></select></td><br><br>
+</tr>
+<tr>
+<td align="center"><select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex11'>glisse</option>
+<option value = 'ex12'>se coupe</option><option value = 'ex13'> trébuche</option>
+<option value = 'ex14'>se redresse</option></select></td>
+<td align="center"><img draggable="false" src="images/Coupe.JPG" alt="Coupe.JPG" id="Coupe"></td>
+<td align="center"><select name = 'ex1'> <option value = 'ex15'></option> <option value = 'ex16'>lumbago</option>
+<option value = 'ex17'>entorse</option><option value = 'ex18'>fracture</option>
+<option value = 'ex19'>coupure</option></select></td><br><br>
+</tr>
+</table></center></form><br>
+<center><table border="1" cellpadding="5" cellspacing="5" >
+<th><rouge1>A retenir</rouge1></th>
+<tr>
+<td>Définition du risque: <span id="rouge">combinaison de la probabilité d’apparition d’un dommage 
+et de la gravité de celui-ci.</span></td>
+</tr>
+</table></center>
+<center><p class="consigne"><u>Les différentes origines du risque :</u> Analyser chaque diapositive et compléter.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction2()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_risque_pro.html#aide_risque_pro_2')" type="button">
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p>
+<form name="form2">
+<table border="1" cellpadding="5" cellspacing="5" >
+<tr>
+<th>Que s'est-il passé ?</th>
+<td align="center" rowspan="6"><img draggable="false" src="images/Coupe_2.JPG" alt="Coupe_2.JPG" id="Coupe_2"></td>
+</tr>
+<tr>
+<td align="center"><select name = 'ex2'> <option value = 'ex20'></option> <option value = 'ex21'>Un enfant joue avec une multiprise</option>
+<option value = 'ex22'>L'AVS s'est coupé</option><option value = 'ex23'>Le chimiste a perdu connaissance</option>
+<option value = 'ex24'>Un enfant est brûlé par le soleil</option></select></td>
+</tr>
+<tr>
+<th>Quelle est l'origine <br>de l'accident ?</th>
+</tr>
+<tr>
+<td align="center"><select name = 'ex2'> <option value = 'ex25'></option> <option value = 'ex26'>Soleil: origine thermique</option>
+<option value = 'ex27'>Multi-prise: origine électrique</option><option value = 'ex28'>Couteau: origine mécanique</option>
+<option value = 'ex29'>Produit chimique: origine vapeur toxique</option></select><br><br>
+<img draggable="false" src="images/Logo_1.JPG" alt="Logo_1.JPG" id="Logo_1"></td>
+</tr>
+<tr>
+<th>Le danger est-il persistant ?</th>
+</tr>
+<tr>
+<td align="center"><select name = 'ex2'> <option value = 'ex291'></option> <option value = 'ex292'>non</option>
+<option value = 'ex293'>oui</option></select></td>
+</tr>
+<tr>
+<th>Que s'est-il passé ?</th>
+<td align="center" rowspan="6"><img draggable="false" src="images/Electricite.JPG" alt="Electricite.JPG" id="Electricite"></td>
+</tr>
+<tr>
+<td align="center"><select name = 'ex2'> <option value = 'ex20'></option> <option value = 'ex21'>Un enfant joue avec une multiprise</option>
+<option value = 'ex22'>L'AVS s'est coupé</option><option value = 'ex23'>Le chimiste a perdu connaissance</option>
+<option value = 'ex24'>Un enfant est brûlé par le soleil</option></select></td>
+</tr>
+<tr>
+<th>Quelle est l'origine <br>de l'accident ?</th>
+</tr>
+<tr>
+<td align="center"><select name = 'ex2'> <option value = 'ex25'></option> <option value = 'ex26'>Soleil: origine thermique</option>
+<option value = 'ex27'>Multi-prise: origine électrique</option><option value = 'ex28'>Couteau: origine mécanique</option>
+<option value = 'ex29'>Produit chimique: origine vapeur toxique</option></select><br><br>
+<img draggable="false" src="images/Logo_2.JPG" alt="Logo_2.JPG" id="Logo_2"></td>
+</tr>
+<tr>
+<th>Le danger est-il persistant ?</th>
+</tr>
+<tr>
+<td align="center"><select name = 'ex2'> <option value = 'ex291'></option> <option value = 'ex292'>non</option>
+<option value = 'ex293'>oui</option></select></td>
+</tr>
+<tr>
+<th>Que s'est-il passé ?</th>
+<td align="center" rowspan="6"><img draggable="false" src="images/Soleil.JPG" alt="Soleil.JPG" id="Soleil"></td>
+</tr>
+<tr>
+<td align="center"><select name = 'ex2'> <option value = 'ex20'></option> <option value = 'ex21'>Un enfant joue avec une multiprise</option>
+<option value = 'ex22'>L'AVS s'est coupé</option><option value = 'ex23'>Le chimiste a perdu connaissance</option>
+<option value = 'ex24'>Un enfant est brûlé par le soleil</option></select></td>
+</tr>
+<tr>
+<th>Quelle est l'origine <br>de l'accident ?</th>
+</tr>
+<tr>
+<td align="center"><select name = 'ex2'> <option value = 'ex25'></option> <option value = 'ex26'>Soleil: origine thermique</option>
+<option value = 'ex27'>Multi-prise: origine électrique</option><option value = 'ex28'>Couteau: origine mécanique</option>
+<option value = 'ex29'>Produit chimique: origine vapeur toxique</option></select><br><br>
+<img draggable="false" src="images/Logo_3.JPG" alt="Logo_3.JPG" id="Logo_3"></td>
+</tr>
+<tr>
+<th>Le danger est-il persistant ?</th>
+</tr>
+<tr>
+<td align="center"><select name = 'ex2'> <option value = 'ex291'></option> <option value = 'ex292'>non</option>
+<option value = 'ex293'>oui</option></select></td>
+</tr>
+<tr>
+<th>Que s'est-il passé ?</th>
+<td align="center" rowspan="6"><img draggable="false" src="images/Labo.JPG" alt="Labo.JPG" id="Labo"></td>
+</tr>
+<tr>
+<td align="center"><select name = 'ex2'> <option value = 'ex20'></option> <option value = 'ex21'>Un enfant joue avec une multiprise</option>
+<option value = 'ex22'>L'AVS s'est coupé</option><option value = 'ex23'>Le chimiste a perdu connaissance</option>
+<option value = 'ex24'>Un enfant est brûlé par le soleil</option></select></td>
+</tr>
+<tr>
+<th>Quelle est l'origine <br>de l'accident ?</th>
+</tr>
+<tr>
+<td align="center"><select name = 'ex2'> <option value = 'ex25'></option> <option value = 'ex26'>Soleil: origine thermique</option>
+<option value = 'ex27'>Multi-prise: origine électrique</option><option value = 'ex28'>Couteau: origine mécanique</option>
+<option value = 'ex29'>Produit chimique: origine vapeur toxique</option></select><br><br>
+<img draggable="false" src="images/Logo_4.JPG" alt="Logo_4.JPG" id="Logo_4"></td>
+</tr>
+<tr>
+<th>Le danger est-il persistant ?</th>
+</tr>
+<tr>
+<td align="center"><select name = 'ex2'> <option value = 'ex291'></option> <option value = 'ex292'>non</option>
+<option value = 'ex293'>oui</option></select></td>
+</tr>
+</table></center></form><br>
+<center><table border="1" cellpadding="5" cellspacing="5" >
+<tr>
+<th><rouge1>A retenir</rouge1></th>
+</tr>
+<tr>
+<td><u>Les différentes origines du risque :</u><br><br> <span id="rouge">- les risques mécaniques<br>
+- les risques électriques<br>- les risques d’origine thermique : brûlure, explosion<br>
+- les risques d’origine toxique : asphyxie<br></span></td>
+</tr>
+</table></center><br><br>
+<h3>
+<u>Comment limiter les riques ?</u>
+<center><table border="1" cellpadding="5" cellspacing="5" >
+<tr>
+<th colspan="3"><rouge1>1<sup>ère</sup> phase</rouge1><br>Dite d'analyse</th>
+</tr>
+<tr>
+<td colspan="2"><b><br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Que s'est-il passé ?&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>&nbsp;&nbsp;</b></td>
+<td colspan="2"><b><br>Persiste-t-il un / des dangers ?<br>&nbsp;&nbsp;</b></td>
+</tr>
+<tr>
+<th><rouge1>2<sup>ème</sup> phase</rouge1><br>Dite d'action</th>
+<td><img draggable="false" src="images/Logo_5.JPG" alt="Logo_5.JPG" id="Logo_5"></td>
+<td><span id="rouge">SUPPRESSION DU DANGER<br>Action immédiate, <br>totale et <br>permanente</span></td>
+</tr>
+<tr>
+<td rowspan ="2"><b>Définir la bonne <br>action à <br>mettre en place.</b></td>
+<td><img draggable="false" src="images/Logo_6.JPG" alt="Logo_6.JPG" id="Logo_6"></td>
+<td><span id="rouge">ISOLER LE DANGER <br> Personnes, balisage, ...</span></td>
+</tr>
+<tr>
+<td><img draggable="false" src="images/Logo_7.JPG" alt="Logo_7.JPG" id="Logo_7"></td>
+<td><span id="rouge">DEGAGEMENT D'URGENCE <br> DE LA VICTIME <br> Si obligation et <br> sans risque.</span></td>
+</tr>
+</table></center>
+</h3><br>
+<center><table border="1" cellpadding="5" cellspacing="5" >
+<tr>
+<th><rouge1>A retenir</rouge1></th>
+</tr>
+<tr>
+<td><span id="rouge">Pour limiter les risques, il faut :<br><br>
+- savoir analyser toute situation <br>
+- afin de repérer les risques/ dangers potentiels<br>
+- dans le but de prendre la bonne décision<br>
+<decale>▪ supprimer le risque/danger</decale><br>
+<decale>▪ isoler le risque/danger&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</decale><br>
+- dans le but de prévenir l’accident.<br><br>
+<u>Prévention : </u>Ensemble de mesures prises en vue d’éviter des accidents, des inconvénients.<br>
+"La prévention routière, la prévention des incendies."</span></td>
+</tr>
+</table></center><br><br>
+<div id = "Part5">
+<h2><souligne>3) La sécurité dans les milieux de la chimie :</souligne></h2>
+</div>
+<h3>
+Le laboratoire de chimie est un lieu d'expériences où l'on retrouve de nombreux produits qui ne
+sont pas tous inoffensifs. Certains de ces produits sont parfois extrêmement dangereux pour soi et
+pour toute personne qui est présente avec soi. Il faut donc apprendre à être responsable envers
+toute personne susceptible de rencontrer ces produits et à être responsable envers son
+environnement.<br>
+En structure le personnel est amené à utiliser différents produits détergents désinfectant. Il est
+donc important de connaître les pictogrammes pour sa sécurité et celle des usagers.<br><br>
+<div id = "Part6">
+<h2><souligne1>A) Les produits dangereux :</souligne1></h2>
+</div>
+Les produits chimiques sont en grande majorité dangereux. Ils peuvent provoquer des lésions et
+des brûlures sur l'homme, mais aussi des incendies et des explosions. Il est donc nécessaire de
+connaître les risques encourus par les personnes utilisant ces produits, pour cela il faut être
+capable de lire les étiquettes correspondantes à ces produits.
+<div id = "Part7">
+<h2><souligne2>a) L'étiquetage :</souligne2></h2><br><br>
+</div>
+<center><img draggable="false" src="images/Etiquette.JPG" alt="Etiquette.JPG" id="Etiquette"></center><br><br>
+<div id = "Part8">
+<h2><souligne2>b) Les pictogrammes de sécurité :</souligne2></h2><br>
+</div>
+Les étiquettes des produits chimiques portent des pictogrammes normalisés, ils en existent de
+plusieurs types.<br><br>
+</h3>
+<center><p class="consigne">Replacer les pictogrammes en fonction de leur définition<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<rouge1>(Il suffit de faires glisser le pictogramme qui vous convient à son emplacement, après avoir cliqué sur le bouton "Pictogrammes".)
+	</rouge1><br><br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction3()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_risque_pro.html#aide_risque_pro_3')" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Pictogrammes" onclick="OuvrirFenetre('outils.html')" type="button">
+<rouge>Un bouton rouge apparait à côté des symboles faux...</rouge><br>&nbsp;&nbsp;
+</p>
+<table border="1" cellpadding="5" cellspacing="5" >
+<tr>
+<td align="center"><div id="ReponseA" class="caseReponse" ondragover="return false" ondrop="OnDropTargetOutils(this, event);"><img id=""></div></td>
+<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="20" height ="20" style ="border :0px solid black"> 
+<g id="Rep1" >
+<circle cx="10" cy="10" r="3" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+<td>Ces produits peuvent exploser au contact d'une flamme, d'une étincelle,<br>
+d'électricité statique, sous l'effet de la chaleur, d'un choc, de frottements...</td>
+</tr>
+<tr>
+<td align="center"><div id="ReponseB" class="caseReponse" ondragover="return false" ondrop="OnDropTargetOutils(this, event);"><img id=""></div></td>
+<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="20" height ="20" style ="border :0px solid black"> 
+<g id="Rep2" >
+<circle cx="10" cy="10" r="3" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+<td>Ces produits peuvent s'enflammer, suivant le cas:<br>
+✓ au contact d'une flamme, d'une étincelle, d'électricité statique... ;<br>
+✓ sous l'effet de la chaleur, de frottements... ;<br>
+✓ au contact de l'air ;<br>
+✓ au contact de l'eau, s'ils dégagent des gaz inflammables (certains gaz<br>
+s'enflamment spontanément, d'autres au contact d'une source<br>
+d'énergie flamme, étincelle...).</td>
+</tr>
+<tr>
+<td align="center"><div id="ReponseC" class="caseReponse" ondragover="return false" ondrop="OnDropTargetOutils(this, event);"><img id=""></div></td>
+<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="20" height ="20" style ="border :0px solid black"> 
+<g id="Rep3" >
+<circle cx="10" cy="10" r="3" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+<td>Ces produits peuvent provoquer ou aggraver un incendie, <br>
+ou même provoquer une explosion s'ils sont en présence de produits inflammables. <br>
+On les appelle des produits <b>comburants</b>.</td>
+</tr>
+<tr>
+<td align="center"><div id="ReponseD" class="caseReponse" ondragover="return false" ondrop="OnDropTargetOutils(this, event);"><img id=""></div></td>
+<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="20" height ="20" style ="border :0px solid black"> 
+<g id="Rep4" >
+<circle cx="10" cy="10" r="3" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+<td>Ces produits sont des <b>gaz sous pression</b> contenus dans un récipient. <br>
+Certains peuvent exploser sous l'effet de la chaleur : <br>
+il s'agit des gaz comprimés, des gaz liquéfiés et des gaz dissous.</td>
+</tr>
+<tr>
+<td align="center"><div id="ReponseE" class="caseReponse" ondragover="return false" ondrop="OnDropTargetOutils(this, event);"><img id=""></div></td>
+<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="20" height ="20" style ="border :0px solid black"> 
+<g id="Rep5" >
+<circle cx="10" cy="10" r="3" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+<td>Ces produits sont <b>corrosifs</b>, suivant les cas : <br>
+✓ ils attaquent ou détruisent les métaux <br>
+✓ ils peuvent ronger la peau et/ou les yeux en cas de contact ou de projection.</td>
+</tr>
+<tr>
+<td align="center"><div id="ReponseF" class="caseReponse" ondragover="return false" ondrop="OnDropTargetOutils(this, event);"><img id=""></div></td>
+<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="20" height ="20" style ="border :0px solid black"> 
+<g id="Rep6" >
+<circle cx="10" cy="10" r="3" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+<td>Ces produits <b>empoisonnent rapidement, même à faible dose</b>. <br>
+Ils peuvent provoquer des effets très variés sur l'organisme : <br>
+nausées, vomissements, maux de tête, perte de connaissance ou <br>
+d'autres troubles plus importants entraînant la mort.</td>
+</tr>
+<tr>
+<td align="center"><div id="ReponseG" class="caseReponse" ondragover="return false" ondrop="OnDropTargetOutils(this, event);"><img id=""></div></td>
+<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="20" height ="20" style ="border :0px solid black"> 
+<g id="Rep7" >
+<circle cx="10" cy="10" r="3" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+<td>Ces produits chimiques ont un ou plusieurs des effets suivants : <br>
+✓ ils empoisonnent à forte dose ; <br>
+✓ ils sont irritants pour les yeux, la gorge, le nez ou la peau ; <br>
+✓ ils peuvent provoquer des allergies cutanées (eczémas) ; <br>
+✓ ils peuvent provoquer une somnolence ou des vertiges.</td>
+</tr>
+<tr>
+<td align="center"><div id="ReponseH" class="caseReponse" ondragover="return false" ondrop="OnDropTargetOutils(this, event);"><img id=""></div></td>
+<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="20" height ="20" style ="border :0px solid black"> 
+<g id="Rep8" >
+<circle cx="10" cy="10" r="3" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+<td>Ces produits rentrent dans une ou plusieurs de ces catégories : <br>
+✓ produits cancérogènes : ils peuvent provoquer le cancer ; <br>
+✓ produits mutagènes : ils peuvent modifier l'ADN des cellules et peuvent alors entraîner des dommages <br>
+sur la personne exposée ou sur sa descendance; <br>
+✓ produits toxiques pour la reproduction : ils peuvent avoir des effets néfastes sur la fonction sexuelle, <br>
+diminuer la fertilité ou provoquer la mort du foetus ou des malformations chez l'enfant à naître; <br>
+✓ produits qui peuvent modifier le fonctionnement de certains organes comme le foie, le système nerveux... <br>
+Selon les produits, ces effets toxiques apparaissent si l'on a été exposé une seule fois ou bien à plusieurs reprises; <br>
+✓ produits qui peuvent entraîner de graves effets sur les poumons et qui peuvent être mortels s'ils pénètrent <br>
+dans les voies respiratoires (après être passés par la bouche ou le nez ou bien lorsqu'on les vomit); <br>
+✓ produits qui peuvent provoquer des allergies respiratoires (asthme, par exemple).</tgauche></td>
+</tr>
+<tr>
+<td align="center"><div id="ReponseI" class="caseReponse" ondragover="return false" ondrop="OnDropTargetOutils(this, event);"><img id=""></div></td>
+<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="20" height ="20" style ="border :0px solid black"> 
+<g id="Rep9" >
+<circle cx="10" cy="10" r="3" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+<td>Ces produits provoquent des effets néfastes sur les organismes du milieu aquatique <br>
+(poissons, crustacés, algues, autres plantes aquatiques...).</td>
+</tr>
+</table></center><br><br>
+<div id = "Part9">
+<h2><souligne2>c) Les codes de sécurité et l’Europe</souligne2></h2>
+</div>
+<h3>
+La Communauté Européenne a prescrit un système d'étiquetage codé comportant une lettre suivie d'un indice numérique :<br><br>
+➢ la lettre H (H pour Hazards "danger" en anglais) se rapporte au mentions de danger et le chiffre qui la suit le spécifie;<br>
+➢ la lettre P (P pour Prudence) se rapporte à des <b>conseils de prudence</b> et le chiffre qui la suit les précise.<br>
+➢ Des informations complémentaires sont codées avec les codes <b>EUH</b>000. Ces codes apportent des précisions sur les dangers propres au réactif ou mélange.<br>
+(Voir annexe 1)<br><br>
+Le mot "<b>ATTENTION</b>" ou "<b>DANGER</b>" apparaît en gras au centre de l'étiquette<br>
+• <b>ATTENTION</b> est utilisé pour désigner des réactifs ou des mélanges qui ne sont pas très agressifs<br>
+• <b>DANGER</b> est utilisé pour désigner des réactifs ou des mélanges plus agressifs nécessitant plus de précautions<br><br>
+</h3>
+<div id = "Part10">
+<h2><souligne2>d) Pour information : <b>les anciens pictogrammes</b></souligne2></h2>
+</div>
+<center><img draggable="false" src="images/ancien_picto.JPG" alt="ancien_picto.JPG" id="ancien_picto"></center><br><br>
+
+<div id = "Part11">
+<h2><souligne>4) La sécurité et les statistiques :</souligne></h2>
+</div>
+Le tableau ci-dessous représente les résultats d'une enquête concernant les arrêts maladies dans le Foyer 
+Logement/EHPAD « Les Alouettes ». Pour connaître l'avis de 23 personnels concernés, on leur pose les 3 questions 
+suivantes.<br><br>
+Question N° 1 : Quel est votre statut professionnel ?<br>
+Question N° 2 : Quel type de lésion a entrainé votre arrêt ?<br>
+Question N° 3 : Quel est votre âge ?<br><br>
+Les réponses de ces personnes sont regroupées dans le tableau suivant :<br><br>
+<center><table border="1" cellpadding="5" cellspacing="5" >
+<tr>
+<th>Réponse à la question N° 1</th>
+<th>Réponse à la question N° 2</th>
+<th>Réponse à la question N° 3</th>
+</tr>
+<tr>
+<td align="center">CDI</td>
+<td align="center">Fracture du bras</td>
+<td align="center">25</td>
+</tr>
+<tr>
+<td align="center">CDD</td>
+<td align="center">Douleur cervical (cou)</td>
+<td align="center">28</td>
+</tr>
+<tr>
+<td align="center">Intérimaire</td>
+<td align="center">Polytraumatisme</td>
+<td align="center">21</td>
+</tr>
+<tr>
+<td align="center">CDI</td>
+<td align="center">Épicondylite du coude</td>
+<td align="center">26</td>
+</tr>
+<tr>
+<td align="center">CDI</td>
+<td align="center">Douleur à l’épaule</td>
+<td align="center">34</td>
+</tr>
+<tr>
+<td align="center">&nbsp;&nbsp;</td>
+<td align="center">Jambe cassée</td>
+<td align="center">21</td>
+</tr>
+<tr>
+<td align="center">CDI</td>
+<td align="center">Cheville cassée</td>
+<td align="center">48</td>
+</tr>
+<tr>
+<td align="center">CDD</td>
+<td align="center">Doigts fracturés</td>
+<td align="center">23</td>
+</tr>
+<tr>
+<td align="center">CDD</td>
+<td align="center">Main cassée</td>
+<td align="center">24</td>
+</tr>
+<tr>
+<td align="center">CDI</td>
+<td align="center">Poignet cassé</td>
+<td align="center">45</td>
+</tr>
+<tr>
+<td align="center">Intérimaire</td>
+<td align="center">Entorse du poignet</td>
+<td align="center">19</td>
+</tr>
+<tr>
+<td align="center">CDI</td>
+<td align="center">Côte cassée</td>
+<td align="center">37</td>
+</tr>
+<tr>
+<td align="center">CDI</td>
+<td align="center">Lombalgie</td>
+<td align="center">45</td>
+</tr>
+<tr>
+<td align="center">CDI</td>
+<td align="center">Hernie discale lombaire</td>
+<td align="center">26</td>
+</tr>
+<tr>
+<td align="center">CDI</td>
+<td align="center">Scoliose</td>
+<td align="center">59</td>
+</tr>
+<tr>
+<td align="center">CDI</td>
+<td align="center">Traumatisme dorsal</td>
+<td align="center">30</td>
+</tr>
+<tr>
+<td align="center">Intérimaire</td>
+<td align="center">Lordose</td>
+<td align="center">51</td>
+</tr>
+<tr>
+<td align="center">Intérimaire</td>
+<td align="center">Cyphose</td>
+<td align="center">31</td>
+</tr>
+<tr>
+<td align="center">CDI</td>
+<td align="center">Entorse de la cheville</td>
+<td align="center">40</td>
+</tr>
+<tr>
+<td align="center">Autre contrat</td>
+<td align="center">Orteils cassés</td>
+<td align="center">29</td>
+</tr>
+<tr>
+<td align="center">Intérimaire</td>
+<td align="center">Fracture ouverte jambe</td>
+<td align="center">18</td>
+</tr>
+<tr>
+<td align="center">CDI</td>
+<td align="center">&nbsp;&nbsp;</td>
+<td align="center">38</td>
+</tr>
+<tr>
+<td align="center">CDI</td>
+<td align="center">Intoxication respiratoire</td>
+<td align="center">30</td>
+</tr>
+</table></center><br><br>
+<center><table border="1" cellpadding="5" cellspacing="5" >
+<tr>
+<th><rouge1>A retenir</rouge1></th>
+</tr>
+<tr>
+<td><tgauche><u>Effectif:</u></tgauche><br>
+Une série statistique associe à chaque valeur x<sub>i</sub> du caractère <span id="rouge">le nombre d’individus 
+correspondant</span> appelé <span id="rouge">effectif</span> qui est noté n<sub>i</sub>.</span></td>
+</tr>
+</table></center><br><br>
+<center><p class="consigne">A partir du tableau précédent, analyser les questions posées aux personnels concernés et compléter les tableaux avec ces données.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction4()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_risque_pro.html#aide_risque_pro_4')" type="button">
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p>
+<h3>
+<form name="form4">
+<table border="1" cellpadding="5" cellspacing="0" >
+<tr>
+<th colspan = "2">Analyse de la question 1</th>
+<td></td>
+<th colspan = "2">Analyse de la question 2</th>
+<td></td>
+<th colspan = "2">Analyse de la question 3</th>
+</tr>
+<tr>
+<th>Statut <br>professionnel</th>
+<th>Effectif n<sub>i</sub></th>
+<td align="center"></td>
+<th>Type de<br> lésion</th>
+<th>Effectif n<sub>i</sub></th>
+<td align="center"></td>
+<th>Âge</th>
+<th>Effectif n<sub>i</sub></th>
+</tr>
+<tr>
+<td align="center">Non Connu</td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4";></td>
+<td align="center"></td>
+<td align="center">Tête et cou <br>+ yeux</td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4";></td>
+<td align="center"></td>
+<td align="center">Non précisé</td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4";></td>
+</tr>
+<tr>
+<td align="center">CDI</td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4";></td>
+<td align="center"></td>
+<td align="center">Membres supérieurs <br>y compris doigts <br>et mains</td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4";></td>
+<td align="center"></td>
+<td align="center">Inférieur à <br>20 ans</td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4";></td>
+</tr>
+<tr>
+<td align="center">CDD</td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4";></td>
+<td align="center"></td>
+<td align="center">Torse et organes</td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4";></td>
+<td align="center"></td>
+<td align="center">De 20 à 24 ans</td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4";></td>
+</tr>
+<tr>
+<td align="center">Intérimaire</td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4";></td>
+<td align="center"></td>
+<td align="center">Dos</td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4";></td>
+<td align="center"></td>
+<td align="center">De 25 à 29 ans</td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4";></td>
+</tr>
+<tr>
+<td align="center">Apprentis / <br>élèves</td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4";></td>
+<td align="center"></td>
+<td align="center">Membres inférieurs</td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4";></td>
+<td align="center"></td>
+<td align="center">De 30 à 34 ans</td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4";></td>
+</tr>
+<tr>
+<td align="center">Autre contrat</td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4";></td>
+<td align="center"></td>
+<td align="center">Multiples endroits <br>du corps affectés</td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4";></td>
+<td align="center"></td>
+<td align="center">De 35 à 39 ans</td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4";></td>
+</tr>
+<tr>
+<td align="center">Total N =</td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4";></td>
+<td align="center"></td>
+<td align="center">Inconnue ou non <br>précisée</td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4";></td>
+<td align="center"></td>
+<td align="center">De 40 à 49 ans</td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4";></td>
+</tr>
+<tr>
+<td align="center"></td>
+<td align="center"></td>
+<td align="center"></td>
+<td align="center">Total N =</td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4";></td>
+<td align="center"></td>
+<td align="center">De 50 à 59 ans</td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4";></td>
+</tr>
+<tr>
+<td align="center"></td>
+<td align="center"></td>
+<td align="center"></td>
+<td align="center"></td>
+<td align="center"></td>
+<td align="center"></td>
+<td align="center">De 60 à 64 ans</td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4";></td>
+</tr>
+<tr>
+<td align="center"></td>
+<td align="center"></td>
+<td align="center"></td>
+<td align="center"></td>
+<td align="center"></td>
+<td align="center"></td>
+<td align="center">Supérieur ou égal<br> à 65 ans</td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4";></td>
+</tr>
+<tr>
+<td align="center"></td>
+<td align="center"></td>
+<td align="center"></td>
+<td align="center"></td>
+<td align="center"></td>
+<td align="center"></td>
+<td align="center">Total N =</td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4";></td>
+</tr>
+</table></center></form></h3><br><br>
+<h3>L’effectif total de la série correspond à la <span id="rouge">somme des effectifs</span>, on le note N.
+</h3><br><br>
+<center><p class="consigne">Représenter l'analyse de la question 1 par un diagramme circulaire après avoir compléter le tableau.<br>
+<rouge1>( Arrondir les angles au degré )</rouge1><br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction5()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_risque_pro.html#aide_risque_pro_5')" type="button">
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p>
+<h3>
+<form name="form5">
+<table border="1" cellpadding="5" cellspacing="0" >
+<tr>
+<th colspan = "3">Analyse de la question 1</th>
+</tr>
+<tr>
+<th>Statut <br>professionnel</th>
+<th>Effectif n<sub>i</sub></th>
+<th>Angles <br>en degrés</th>
+</tr>
+<tr>
+<td align="center">Non Connu</td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4";></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4";></td>
+</tr>
+<tr>
+<td align="center">CDI</td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4";></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4";></td>
+</tr>
+<tr>
+<td align="center">CDD</td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4";></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4";></td>
+</tr>
+<tr>
+<td align="center">Intérimaire</td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4";></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4";></td>
+</tr>
+<tr>
+<td align="center">Apprentis / élèves</td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4";></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4";></td>
+</tr>
+<tr>
+<td align="center">Autre contrat</td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4";></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4";></td>
+</tr>
+<tr>
+<td align="center">Total N =</td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4";></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4";></td>
+</tr>
+</table></center></form></h3>
+<center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="600" height ="500" style ="border :1px solid black">
+<g id = "diagrammeC"> 
+<image xlink:href="images/diagrammec.JPG"  id ="diagrammec" width="600" height="600"/> 
+</g>
+</svg><br><br>
+<input value="Faire apparaitre le diagramme en secteurs" onclick="voir1()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Cache le diagramme en secteurs" onclick="cache1()" type="button"></center><br><br>
+Représenter l'analyse de la question 2 par un diagramme en bâtons: <br><br>
+<center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="600" height ="500" style ="border :1px solid black">
+<g id = "diagrammeB"> 
+<image xlink:href="images/diagrammeb.JPG"  id ="diagrammeb" width="600" height="600"/> 
+</g>
+</svg><br><br>
+<input value="Faire apparaitre le diagramme en bâtons" onclick="voir2()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Cache le diagramme en bâtons" onclick="cache2()" type="button"></center><br><br>
+Représenter l'analyse de la question 3 par une ligne brisée: <br><br>
+<center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="600" height ="500" style ="border :1px solid black">
+<g id = "diagrammeLB"> 
+<image xlink:href="images/diagrammelb.JPG"  id ="diagrammelb" width="600" height="600"/> 
+</g>
+</svg><br><br>
+<input value="Faire apparaitre le diagramme en ligne brisée" onclick="voir3()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Cache le diagramme en ligne brisée" onclick="cache3()" type="button"></center><br><br>
+
+<div id = "Part12">
+<h2><souligne2>Annexe 1: Les codes européens de sécurité (quelques exemples)</souligne2></h2>
+</div>
+<h3>
+<u>Codes danger (code H)</u><br><br>
+<center><img draggable="false" src="images/codeh.JPG" alt="codeh.JPG" id="codeh"></center><br><br>
+<u>Informations additionnelles (code EUH)</u><br><br>
+<center><img draggable="false" src="images/codeeuh.JPG" alt="codeeuh.JPG" id="codeeuh"></center><br><br>
+<u>Codes de prudence (code P)</u><br><br>
+<center><img draggable="false" src="images/codep.JPG" alt="codep.JPG" id="codep"></center><br><br>
+</h3>
+
+</body>
+</html>

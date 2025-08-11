@@ -1,0 +1,1001 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html lang="fr">
+<?xml version="1.0" encoding="utf-8"?> 
+<head>
+ <meta charset="utf-8" />
+        <link rel="stylesheet" href="Style_statistique_2_variables.css" />
+		<link rel="stylesheet" type="text/css" href="http://jsxgraph.uni-bayreuth.de/distrib/jsxgraph.css" />
+		<script type="text/javascript" src="http://jsxgraph.uni-bayreuth.de/distrib/jsxgraphcore.js"></script>
+  <title>Statistique à deux variables NP 2020.</title>
+
+  <script type="text/javascript">
+   
+  function OnDragStart (target, evt)
+    {
+      evt.dataTransfer.effectAllowed = "copy";
+      evt.dataTransfer.setData("IdElement", target.id);
+      return false;
+    } 
+    function OnDropTarget (target, evt) {
+      var id = evt.dataTransfer.getData("IdElement");
+      evt.dataTransfer.dropEffect = "copy";
+      target.replaceChild(document.getElementById(id).cloneNode(true), target.childNodes[0]);
+      evt.preventDefault();
+      return false;  
+    }
+    function OnDropTargetOutils (target, evt){
+    	var image = new Image();
+    	image.src = localStorage.getItem('SrcCarte');
+    	image.id = localStorage.getItem('IdCarte');
+     	target.replaceChild(image, target.childNodes[0]);
+      	evt.preventDefault();
+      	return false;  
+    } 
+  
+function OuvrirFenetre(page) 
+	{
+	window.open(page,"popup","scrollbars=yes,left=50,width=400,height=500,");
+	}
+function fermer() { 
+	opener=self; 
+	self.close(); 
+	} 
+  
+function FuncBtnOver(Btn){
+if (Btn.className != 'FuncButtonDown'){Btn.className = 'FuncButtonUp';}
+}
+function FuncBtnOut(Btn){
+Btn.className = 'FuncButton';
+}
+function FuncBtnDown(Btn){
+Btn.className = 'FuncButtonDown';
+}
+function noVirgule(obj)
+{
+obj.value=obj.value.replace(/,/g,'.');
+obj.value=obj.value.replace(/ /g,'');
+}
+
+
+function correction1(){
+		if (document.form1.elements[0].value == 0.9) {document.form1.elements[0].style.color ="black"}
+		else {document.form1.elements[0].style.color ="red"};
+		if (document.form1.elements[1].value == 4.9) {document.form1.elements[1].style.color ="black"}
+		else {document.form1.elements[1].style.color ="red"};
+		if (document.form1.elements[2].value == "ex12") {document.form1.elements[2].style.color ="black"}
+		else {document.form1.elements[2].style.color ="red"};
+		if ((document.form1.elements[0].value == 0.9) && (document.form1.elements[1].value == 4.9)
+		&& (document.form1.elements[2].value == "ex12")){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}	
+function correction2(){
+		if ((document.form2.elements[0].value >= 4.5) && (document.form2.elements[0].value <= 5.5))
+		{document.form2.elements[0].style.color ="black"}
+		else {document.form2.elements[0].style.color ="red"};
+		if ((document.form2.elements[1].value >= 5) && (document.form2.elements[1].value <= 6)) 
+		{document.form2.elements[1].style.color ="black"}
+		else {document.form2.elements[1].style.color ="red"};
+		if ((document.form2.elements[0].value >= 4.5) && (document.form2.elements[0].value <= 5.5)
+		&& (document.form2.elements[1].value >= 5) && (document.form2.elements[1].value <= 6)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}	
+function correction3(){
+		if (document.form3.elements[0].value == -1) {document.form3.elements[0].style.color ="black"}
+		else {document.form3.elements[0].style.color ="red"};
+		if (document.form3.elements[1].value == 411.7) {document.form3.elements[1].style.color ="black"}
+		else {document.form3.elements[1].style.color ="red"};
+		if ((document.form3.elements[0].value == -1) && (document.form3.elements[1].value == 411.7)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction4(){
+		if (document.form4.elements[0].value == -24) {document.form4.elements[0].style.color ="black"}
+		else {document.form4.elements[0].style.color ="red"};
+		if (document.form4.elements[1].value == 388) {document.form4.elements[1].style.color ="black"}
+		else {document.form4.elements[1].style.color ="red"};
+		if (document.form4.elements[2].value == -24) {document.form4.elements[2].style.color ="black"}
+		else {document.form4.elements[2].style.color ="red"};
+		if (document.form4.elements[3].value == 388) {document.form4.elements[3].style.color ="black"}
+		else {document.form4.elements[3].style.color ="red"};
+		if ((document.form4.elements[0].value == -24) && (document.form4.elements[1].value == 388)
+		&& (document.form4.elements[2].value == -24) && (document.form4.elements[3].value == 388)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}	
+function correction5(){
+		if (document.form5.elements[0].value == 244) {document.form5.elements[0].style.color ="black"}
+		else {document.form5.elements[0].style.color ="red"};
+		if (document.form5.elements[1].value == "ex51") {document.form5.elements[1].style.color ="black"}
+		else {document.form5.elements[1].style.color ="red"};
+		if (document.form5.elements[2].value == -2) {document.form5.elements[2].style.color ="black"}
+		else {document.form5.elements[2].style.color ="red"};
+		if (document.form5.elements[3].value == "ex51") {document.form5.elements[3].style.color ="black"}
+		else {document.form5.elements[3].style.color ="red"};
+		if ((document.form5.elements[0].value == 244) && (document.form5.elements[1].value == "ex51")
+		&& (document.form5.elements[2].value == -2) && (document.form5.elements[3].value == "ex51")){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}		
+function correction6(){
+		if (document.form6.elements[0].value == 10.27) {document.form6.elements[0].style.color ="black"}
+		else {document.form6.elements[0].style.color ="red"};
+		if (document.form6.elements[1].value == 10.39) {document.form6.elements[1].style.color ="black"}
+		else {document.form6.elements[1].style.color ="red"};
+		if (document.form6.elements[2].value == 10.51) {document.form6.elements[2].style.color ="black"}
+		else {document.form6.elements[2].style.color ="red"};
+		if (document.form6.elements[3].value == 10.63) {document.form6.elements[3].style.color ="black"}
+		else {document.form6.elements[3].style.color ="red"};
+		if (document.form6.elements[4].value == 10.75) {document.form6.elements[4].style.color ="black"}
+		else {document.form6.elements[4].style.color ="red"};
+		if (document.form6.elements[5].value == 10.87) {document.form6.elements[5].style.color ="black"}
+		else {document.form6.elements[5].style.color ="red"};
+		if (document.form6.elements[6].value == 10.99) {document.form6.elements[6].style.color ="black"}
+		else {document.form6.elements[6].style.color ="red"};
+		if (document.form6.elements[7].value == 11.11) {document.form6.elements[7].style.color ="black"}
+		else {document.form6.elements[7].style.color ="red"};
+		if (document.form6.elements[8].value == 11.23) {document.form6.elements[8].style.color ="black"}
+		else {document.form6.elements[8].style.color ="red"};
+		if ((document.form6.elements[0].value == 10.27) && (document.form6.elements[1].value == 10.39)
+		&& (document.form6.elements[2].value == 10.51) && (document.form6.elements[3].value == 10.63) 
+		&& (document.form6.elements[4].value == 10.75) && (document.form6.elements[5].value == 10.87)
+		&& (document.form6.elements[6].value == 10.99) && (document.form6.elements[7].value == 11.11) 
+		&& (document.form6.elements[8].value == 11.23)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}		
+function correction7(){
+		if (document.form7.elements[0].value == 485987.08) {document.form7.elements[0].style.color ="black"}
+		else {document.form7.elements[0].style.color ="red"};
+		if (document.form7.elements[1].value == 531415.28) {document.form7.elements[1].style.color ="black"}
+		else {document.form7.elements[1].style.color ="red"};
+		if ((document.form7.elements[0].value == 485987.08) && (document.form7.elements[1].value == 531415.28)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction8(){
+		if (document.form8.elements[0].value == 11.23) {document.form8.elements[0].style.color ="black"}
+		else {document.form8.elements[0].style.color ="red"};
+		if (document.form8.elements[1].value == 10.27) {document.form8.elements[1].style.color ="black"}
+		else {document.form8.elements[1].style.color ="red"};
+		if (document.form8.elements[2].value == 10.27) {document.form8.elements[2].style.color ="black"}
+		else {document.form8.elements[2].style.color ="red"};
+		if (document.form8.elements[3].value == 100) {document.form8.elements[3].style.color ="black"}
+		else {document.form8.elements[3].style.color ="red"};
+		if (document.form8.elements[4].value == 9.35) {document.form8.elements[4].style.color ="black"}
+		else {document.form8.elements[4].style.color ="red"};
+		if ((document.form8.elements[0].value == 11.23) && (document.form8.elements[1].value == 10.27)
+		&& (document.form8.elements[2].value == 10.27) && (document.form8.elements[3].value == 100) 
+		&& (document.form8.elements[4].value == 9.35)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction9(){
+		if (document.form9.elements[0].value == "ex91") {document.form9.elements[0].style.color ="black"}
+		else {document.form9.elements[0].style.color ="red"};
+		if (document.form9.elements[1].value == "ex93") {document.form9.elements[1].style.color ="black"}
+		else {document.form9.elements[1].style.color ="red"};
+		if (document.form9.elements[2].value == 0.083) {document.form9.elements[2].style.color ="black"}
+		else {document.form9.elements[2].style.color ="red"};
+		if (document.form9.elements[3].value == 0.875) {document.form9.elements[3].style.color ="black"}
+		else {document.form9.elements[3].style.color ="red"};
+		if (document.form9.elements[4].value == -1.446) {document.form9.elements[4].style.color ="black"}
+		else {document.form9.elements[4].style.color ="red"};
+		if (document.form9.elements[5].value == 0.995) {document.form9.elements[5].style.color ="black"}
+		else {document.form9.elements[5].style.color ="red"};
+		if (document.form9.elements[6].value == 0.991) {document.form9.elements[6].style.color ="black"}
+		else {document.form9.elements[6].style.color ="red"};
+		if (document.form9.elements[7].value == "0.100") {document.form9.elements[7].style.color ="black"}
+		else {document.form9.elements[7].style.color ="red"};
+		if (document.form9.elements[8].value == "ex95") {document.form9.elements[8].style.color ="black"}
+		else {document.form9.elements[8].style.color ="red"};
+		if (document.form9.elements[9].value == 0.778) {document.form9.elements[9].style.color ="black"}
+		else {document.form9.elements[9].style.color ="red"};
+		if (document.form9.elements[10].value == "ex96") {document.form9.elements[10].style.color ="black"}
+		else {document.form9.elements[10].style.color ="red"};
+		if ((document.form9.elements[0].value == "ex91") && (document.form9.elements[1].value == "ex93")
+		&& (document.form9.elements[2].value == 0.083) && (document.form9.elements[3].value == 0.875) 
+		&& (document.form9.elements[4].value == -1.446) && (document.form9.elements[5].value == 0.995)
+		&& (document.form9.elements[6].value == 0.991) && (document.form9.elements[7].value == "0.100") 
+		&& (document.form9.elements[8].value == "ex95") && (document.form9.elements[9].value == 0.778) 
+		&& (document.form9.elements[10].value == "ex96")){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction10(){
+		if (document.form10.elements[0].value == 227.14) {document.form10.elements[0].style.color ="black"}
+		else {document.form10.elements[0].style.color ="red"};
+		if (document.form10.elements[1].value == 950) {document.form10.elements[1].style.color ="black"}
+		else {document.form10.elements[1].style.color ="red"};
+		if (document.form10.elements[2].value == 0.987) {document.form10.elements[2].style.color ="black"}
+		else {document.form10.elements[2].style.color ="red"};
+		if (document.form10.elements[3].value == 10) {document.form10.elements[3].style.color ="black"}
+		else {document.form10.elements[3].style.color ="red"};
+		if (document.form10.elements[4].value == 3221) {document.form10.elements[4].style.color ="black"}
+		else {document.form10.elements[4].style.color ="red"};
+		if ((document.form10.elements[0].value == 227.14) && (document.form10.elements[1].value == 950)
+		&& (document.form10.elements[2].value == 0.987) && (document.form10.elements[3].value == 10) 
+		&& (document.form10.elements[4].value == 3221)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction11(){
+		if (document.form11.elements[0].value == 52) {document.form11.elements[0].style.color ="black"}
+		else {document.form11.elements[0].style.color ="red"};
+		if (document.form11.elements[1].value == 2.96) {document.form11.elements[1].style.color ="black"}
+		else {document.form11.elements[1].style.color ="red"};
+		if (document.form11.elements[2].value == 0.042) {document.form11.elements[2].style.color ="black"}
+		else {document.form11.elements[2].style.color ="red"};
+		if (document.form11.elements[3].value == "0.770") {document.form11.elements[3].style.color ="black"}
+		else {document.form11.elements[3].style.color ="red"};
+		if (document.form11.elements[4].value == 0.989) {document.form11.elements[4].style.color ="black"}
+		else {document.form11.elements[4].style.color ="red"};
+		if (document.form11.elements[5].value == 3.97) {document.form11.elements[5].style.color ="black"}
+		else {document.form11.elements[5].style.color ="red"};
+		if (document.form11.elements[6].value == 101) {document.form11.elements[6].style.color ="black"}
+		else {document.form11.elements[6].style.color ="red"};
+		if ((document.form11.elements[0].value == 52) && (document.form11.elements[1].value == 2.96)
+		&& (document.form11.elements[2].value == 0.042) && (document.form11.elements[3].value == "0.770") 
+		&& (document.form11.elements[4].value == 0.989) && (document.form11.elements[5].value == 3.97)
+		&& (document.form11.elements[6].value == 101)){
+			alert("Bien, vous venez de terminer la leçon.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+
+		
+  </script>
+  
+</head>
+<body onload="cache();">
+<header>Statistique à deux variables (Programme 2020) .
+<h1>Auteur: Daniel GENELLE &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(Optimisé pour Mozilla Firefox.)&nbsp;&nbsp;
+	<div id="fermer"><input value="Fermer cette feuille de contrôle en action." onclick="window.close()"  type="button"></div>
+	</h1 >
+</header>
+
+<center><p class="consigne">Pour pouvoir lire les mots de vocabulaire cachés (fond jaune), il suffit de passer la souris sur le mot.<br>
+</center></p>
+<center><div id = "Part0">
+<h2><souligne>Sommaire</souligne></h2>
+</div></center>
+<h3>
+<sommaire><a href= "Statistique_2_variables_NP_2020.html#Part1">I) Activité: prévoir la consommation d'électricité :</a></sommaire><br>
+<sommaire><a href= "Statistique_2_variables_NP_2020.html#Part2">II)	Série statistique à deux variables et ajustement affine :</a></sommaire><br>
+<sommaire><a href= "Statistique_2_variables_NP_2020.html#Part2">Activité : Prévoir la consommation en fioul </a></sommaire><br>
+<sommaire1><a href= "Statistique_2_variables_NP_2020.html#Part3">1)	Utilisation de la calculatrice:</a></sommaire1><br>
+<sommaire1><a href= "Statistique_2_variables_NP_2020.html#Part4">2)	Calculer les valeurs de <dessus>x&nbsp;</dessus>  et de <dessus>y&nbsp;</dessus> </a></sommaire1><br>
+<sommaire1><a href= "Statistique_2_variables_NP_2020.html#Part5">3)	Utiliser la fonction graphique pour représenter la série statistique à 2 variables</a></sommaire1><br>
+<sommaire1><a href= "Statistique_2_variables_NP_2020.html#Part6">4) Equation de la droite d'ajustement :</a></sommaire1><br>
+<sommaire1><a href= "Statistique_2_variables_NP_2020.html#Part7">5) Méthode des moindres carré et coefficient de détermination r<sup>2</sup> :</a></sommaire1><br>
+<sommaire1><a href= "Statistique_2_variables_NP_2020.html#Part8">6)	Utilisation de la droite de régression :</a></sommaire1><br>
+<sommaire><a href= "Statistique_2_variables_NP_2020.html#Part9">III) Activité : Évolution de la masse salariale   </a></sommaire><br>
+<sommaire><a href= "Statistique_2_variables_NP_2020.html#Part10">IV)	Exercices :</a></sommaire><br>
+<sommaire1><a href= "Statistique_2_variables_NP_2020.html#Part11">Exercice N°1: </a></sommaire1><br>
+<sommaire1><a href= "Statistique_2_variables_NP_2020.html#Part12">Exercice N°2 : </a></sommaire1><br>
+<sommaire1><a href= "Statistique_2_variables_NP_2020.html#Part13">Exercice N°3 : </a></sommaire1><br>
+</h3>
+<div id = "Part1">
+<h2><souligne>I) Activité: prévoir la consommation d'électricité :</souligne></h2>
+</div>
+<h3>
+Dans une journée, le pic de consommation d’électricité est atteint vers 19 h. Au niveau national on a enregistré un 
+pic de consommation de 96 350 mégawatts le mercredi 15 décembre 2010 à 19 h 02. Vous travaillez à la centrale 
+hydroélectrique locale et vous désirez prévoir les pics de consommation du prochain week-end pour la zone directement 
+raccordée à votre centrale.<br>
+Pour établir cette prévision, vous disposez de dix relevés de consommations réalisés à 19h et présentés dans le 
+tableau ci-dessous.<br><br>
+<center><table border="2" cellpadding="2" cellspacing="2" >
+<tr>
+<th>Relevé</th>
+<th>Température <br>extérieure à<br>19 h (en °C)</th>
+<th>Consommation<br>à 19 h <br>(en MW)</th>
+<th>Relevé</th>
+<th>Température <br>extérieure à<br>19 h (en °C)</th>
+<th>Consommation<br>à 19 h <br>(en MW)</th>
+</tr>
+<tr>
+<td align="center">A</td>
+<td align="center">11</td>
+<td align="center">3</td>
+<td align="center">F</td>
+<td align="center">14</td>
+<td align="center">2,7</td>
+</tr>
+<tr>
+<td align="center">B</td>
+<td align="center">-5</td>
+<td align="center">5,7</td>
+<td align="center">H</td>
+<td align="center">4</td>
+<td align="center">4</td>
+</tr>
+<tr>
+<td align="center">C</td>
+<td align="center">-8</td>
+<td align="center">6,6</td>
+<td align="center">I</td>
+<td align="center">-1</td>
+<td align="center">5,1</td>
+</tr>
+<tr>
+<td align="center">D</td>
+<td align="center">-6</td>
+<td align="center">6,3</td>
+<td align="center">J</td>
+<td align="center">-12</td>
+<td align="center">7,1</td>
+</tr>
+<tr>
+<td align="center">E</td>
+<td align="center">9</td>
+<td align="center">3,4</td>
+<td align="center">K</td>
+<td align="center">3</td>
+<td align="center">4,6</td>
+</tr>
+</table></center><br><br>
+<rouge>Conseil: regarde la vidéo ci-dessous de la série m@ths et ticques.</rouge><br>
+<a href="https://www.youtube.com/watch?v=Nn6uckb3RvE&feature=youtu.be" title="Représenter un nuage de points et déterminer le point moyen " target="_blank">Vidéo : Représenter un nuage de points et déterminer le point moyen : ( 4 min 39 )</a><br><br>
+</h3>
+<h2><souligne2>Point moyen et tracé de courbe:</souligne2></h2>
+<h3>
+Soit G( <dessus>x&nbsp;</dessus> ; <dessus>y&nbsp;</dessus> ) le point moyen de cette série statistique à deux 
+variables. <dessus>x&nbsp;</dessus>  représente la moyenne des températures en °C et <dessus>x&nbsp;</dessus>  
+représente la moyenne de la consommation en MW, puis répondre aux questions..<br><br>
+<center><p class="consigne"><br>Déterminer les cordonnées de G( <dessus>x&nbsp;</dessus> ; <dessus>y&nbsp;</dessus> ) et 
+placer le point G sur le graphique ci-dessous (arrondir au dixième).  Répondre aux questions.<br>
+<rouge>(<dessus>x&nbsp;</dessus> et <dessus>y&nbsp;</dessus> seront arrondis au dixième.)</rouge>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction1()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_statistique_2_variables.html#aide_statistique_2_variables_1')" type="button"> <rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p>
+<form name="form1"> 
+a) Les coordonnées du point moyen sont <dessus>x&nbsp;</dessus> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> et 
+<dessus>y&nbsp;</dessus> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">. <br><br>
+b) Placer le point moyen ainsi que les points (x<sub>i</sub> ; y<sub>i</sub>) sur le repère ci-dessous. (<rouge>Cliquer sur les points et sans lacher le clic, les déplacer verticalement.)</rouge><br><br>
+c) De quel type de courbe se rapproche le nuage de points ?<br><br>
+Le nuage de points se rapproche <select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex11'>d'une parabole</option>
+<option value = 'ex12'>d'une droite</option><option value = 'ex13'>d'une hyperbole</option></select>.<br><br>
+d) Tracer une droite d’ajustement qui passe par le point moyen G. Cette droite passe le plus prés possible de la 
+plupart des points du nuage.<rouge>Cette droite est de la forme y = ax + b. Déplacer les curseurs correspondants à a et b de sorte 
+que la droite passe par le point moyen et soit le plus près possible des autres points.</rouge><br><br>
+</center></form>
+</h3>
+<center><div id="box" class="jxgbox" style="width:600px;  height:600px;"></div>
+<div><script>
+ var bd = JXG.JSXGraph.initBoard("box", {boundingbox: [-18, 18, 18, -18],  axis:true, grid:true, showFullscreen: true, });
+ 
+ 
+    a = bd.create('slider',[[5,-10],[12,-10],[-1,0,1]], {name:'a',snapWidth:0.1}),
+    b = bd.create('slider',[[5,-11],[12,-11],[0,0,10]], {name:'b',snapWidth:0.1}),
+    c = bd.create('functiongraph',[function(x){return a.Value()*x + b.Value();}]);
+ var  A = bd.create('point',[11,0], {name:'A', face:'x'});
+ var  B = bd.create('point',[-5,0], {name:'B',face:'x'});
+ var  C = bd.create('point',[-8,0], {name:'C',face:'x'});
+ var  D = bd.create('point',[-6,0], {name:'D',face:'x'});
+ var  E = bd.create('point',[9,0], {name:'E',face:'x'});
+ var  F = bd.create('point',[14,0], {name:'F',face:'x'});
+ var  G = bd.create('point',[0.9,0], {name:'G',face:'x',strokeColor: 'green'});
+ var  H = bd.create('point',[4,0], {name:'H',face:'x'});
+ var  I = bd.create('point',[-1,0], {name:'I',face:'x'});
+ var  J = bd.create('point',[-12,0], {name:'J',face:'x'});
+ var  K = bd.create('point',[3,0], {name:'K',face:'x'});
+ 
+
+	
+	bd.on('move', function(){
+        A.moveTo([11, A.Y()]);
+        B.moveTo([-5, B.Y()]);
+		C.moveTo([-8, C.Y()]);
+        D.moveTo([-6, D.Y()]);
+		E.moveTo([9, E.Y()]);
+        F.moveTo([14, F.Y()]);
+		G.moveTo([0.9, G.Y()]);
+		H.moveTo([4, H.Y()]);
+        I.moveTo([-1, I.Y()]);
+		J.moveTo([-12, J.Y()]);
+        K.moveTo([3, K.Y()]);
+		
+});
+bd.create('text',[-15,-13,
+  function() { 
+    return 'L\'équation de la droite est:';
+  }], {fontSize:16});
+bd.create('text',[-15,-15,
+  function() { 
+    return 'y = ' + a.Value() +'x + ' + b.Value();
+  }], {fontSize:24});
+  
+  function Valeur(){
+total=0;
+if ((A.Y() > 2.8) && (A.Y() < 3.2))
+{total+=1}
+else{alert("Le point A est mal placé...")};
+if ((B.Y() > 5.5) && (B.Y() < 5.9))
+{total+=1}
+else{alert("Le point B est mal placé...")};
+if ((C.Y() > 6.4) && (C.Y() < 6.8))
+{total+=1}
+else{alert("Le point C est mal placé...")};
+if ((D.Y() > 6.1) && (D.Y() < 6.5))
+{total+=1}
+else{alert("Le point D est mal placé...")};
+if ((E.Y() > 3.2) && (E.Y() < 3.6))
+{total+=1}
+else{alert("Le point E est mal placé...")};
+if ((F.Y() > 2.5) && (F.Y() < 2.9))
+{total+=1}
+else{alert("Le point F est mal placé...")};	
+if ((G.Y() > 4.7) && (G.Y() < 5.1))
+{total+=1}
+else{alert("Le point G est mal placé...")};
+if ((H.Y() > 3.8) && (H.Y() < 4.2))
+{total+=1}
+else{alert("Le point H est mal placé...")};
+if ((I.Y() > 4.9) && (I.Y() < 5.3))
+{total+=1}
+else{alert("Le point I est mal placé...")};
+if ((J.Y() > 6.9) && (J.Y() < 7.3))
+{total+=1}
+else{alert("Le point J est mal placé...")};
+if ((K.Y() > 4.4) && (K.Y() < 4.8))
+{total+=1}
+else{alert("Le point K est mal placé...")};
+if (total == 11)
+{alert("Bien, votre graphique est correct...")}
+else{alert("Il faut corriger le(s) point(s)  mal placé(s)...")};	
+}
+	
+</script><br>
+</div></center>
+<h3>
+<center><input value="Correction du graphique" onclick="Valeur()" type="button"></center><br><br>
+<center><p class="consigne">e) La météorologie nationale prévoit 0°C et –3°C respectivement pour samedi et 
+dimanche. En utilisant la droite d’ajustement que vous venez de tracer, prévoyez les pics de consommation du week-end prochain.<br>
+<rouge>(Les valeurs seront arrondies au dixième si nécessaire.)</rouge>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction2()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_statistique_2_variables.html#aide_statistique_2_variables_2')" type="button"> <rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p><form name="form2"> 
+Pour 0°C le pic de consommation sera de <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> MW.<br><br>
+Pour –3°C le pic de consommation sera de  <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> MW.<br><br>
+</form></center>
+<grand>&#9786;</grand>Une série statistique qui possède <span class="rouge">deux caractères quantitatifs</span> est 
+dite <span class="rouge">à deux variables</span>. Ces valeurs sont de la forme <span class="rouge">(x<sub>i</sub> ; y<sub>i</sub>)</span>.<br>
+Pour représenter graphiquement une série statistique à deux variables, on place les point <span class="rouge">M(x<sub>i</sub> ; y<sub>i</sub>)</span> 
+dans un <span class="rouge">repère orthogonal</span>.<br>
+L’ensemble des points est appelé <span class="rouge">nuage de points</span>. On peut déterminer un point moyen 
+G(<dessus>x&nbsp;</dessus> ; <dessus>y&nbsp;</dessus>).<br>
+Lorsque les points d’un nuage de points paraissent presque alignés, il existe une relation (<span class="rouge">corrélation</span>) 
+entre les deux variables. On peut réaliser un <span class="rouge">ajustement affine</span>, c'est-à-dire tracer 
+<span class="rouge">une droite</span> qui passe par <span class="rouge">le point moyen</span> et qui <span class="rouge">passe 
+au plus près de l’ensemble des points</span>.<br>
+</h3>
+<center><sommaire><a href= "Statistique_2_variables_NP_2020.html#Part0">Retour au sommaire</a></sommaire><br></center>
+<div id = "Part2">
+<h2><souligne>II)	Série statistique à deux variables et ajustement affine :</souligne></h2>
+<h2><souligne>Activité : Prévoir la consommation en fioul  :</souligne></h2>
+</div>
+<h3>
+Pendant 6 semaines d’hiver, chaque semaine, on a enregistré la température moyenne relevée à 7 heures du matin et la 
+consommation hebdomadaire de fioul d’un établissement scolaire. Les résultats sont les suivants :<br><br>
+<center><table border="2" cellpadding="2" cellspacing="2" >
+<tr>
+<th>Températures relevées en °C (x<sub>i</sub>)</th>
+<th>Consommation de fioul en L (y<sub>i</sub>)</th>
+</tr>
+<tr>
+<td align="center">-7</td>
+<td align="center">570</td>
+</tr>
+<tr>
+<td align="center">-4</td>
+<td align="center">435</td>
+</tr>
+<tr>
+<td align="center">0</td>
+<td align="center">390</td>
+</tr>
+<tr>
+<td align="center">-5</td>
+<td align="center">520</td>
+</tr>
+<tr>
+<td align="center">2</td>
+<td align="center">370</td>
+</tr>
+<tr>
+<td align="center">8</td>
+<td align="center">185</td>
+</tr>
+</table></center><br><br>
+<rouge>Conseil: regarde la vidéo ci-dessous de la série m@ths et ticques.</rouge><br>
+<a href="https://www.youtube.com/watch?v=vdEL0MOKAIg&feature=youtu.be" title="Déterminer et tracer la droite d’ajustement (moindres carrés) " target="_blank">Vidéo : Déterminer et tracer la droite d’ajustement (moindres carrés) : ( 10 min 10 )</a><br><br>
+</h3>
+<center><sommaire><a href= "Statistique_2_variables_NP_2020.html#Part0">Retour au sommaire</a></sommaire><br></center>
+<div id = "Part3">
+<h2><souligne2>1) Utilisation de la calculatrice :</souligne2></h2>
+</div>
+<h3>
+Entrer les données de ce tableau dans la calculatrice en mettant en liste 1 les valeurs des températures et en 
+liste 2 les consommations en fioul.<br><br>
+<center><img draggable="false" src="images/Calcu_1.JPG" alt="Calcu_1.JPG" id="Calcu_1"></center>
+</h3>
+<center><sommaire><a href= "Statistique_2_variables_NP_2020.html#Part0">Retour au sommaire</a></sommaire><br></center>
+<div id = "Part4">
+<h2><souligne2>2)	Calculer les valeurs de <dessus>x&nbsp;</dessus> et de <dessus>y&nbsp;</dessus> :</souligne2></h2>
+</div>
+<h3>
+<center><img draggable="false" src="images/Calcu_2.JPG" alt="Calcu_2.JPG" id="Calcu_2"></center>
+<center><p class="consigne">Calculer les valeurs de <dessus>x&nbsp;</dessus> et de <dessus>y&nbsp;</dessus> :<br>
+<rouge>(Les valeurs seront arrondies au dixième si nécessaire.)</rouge>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction3()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_statistique_2_variables.html#aide_statistique_2_variables_3')" type="button"> <rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p><form name="form3"> 
+<dessus>x&nbsp;</dessus> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> et 
+<dessus>y&nbsp;</dessus> =  <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">.<br><br>
+</form></center>
+</h3>
+<center><sommaire><a href= "Statistique_2_variables_NP_2020.html#Part0">Retour au sommaire</a></sommaire><br></center>
+<div id = "Part5">
+<h2><souligne2>3)	Utiliser la fonction graphique pour représenter la série statistique à 2 variables:</souligne2></h2>
+</div>
+<h3>
+<center><img draggable="false" src="images/Calcu_3.JPG" alt="Calcu_3.JPG" id="Calcu_3"><br>
+<img draggable="false" src="images/Calcu_4.JPG" alt="Calcu_4.JPG" id="Calcu_4"></center>
+</h3>
+<center><sommaire><a href= "Statistique_2_variables_NP_2020.html#Part0">Retour au sommaire</a></sommaire><br></center>
+<div id = "Part6">
+<h2><souligne2>4)	Le mode statistique de la calculatrice permet de connaître l’équation y = ax + b de la droite d’ajustement affine.</souligne2></h2>
+</div>
+<h3>
+<center><img draggable="false" src="images/Calcu_5.JPG" alt="Calcu_5.JPG" id="Calcu_5"></center><br><br>
+<rouge>Conseil: regarde la vidéo ci-dessous de la série m@ths et ticques.</rouge><br>
+<a href="https://www.youtube.com/watch?v=AYfsjiwsW00" title="Afficher la droite d’ajustement avec la Casio 35+" target="_blank">Vidéo : Afficher la droite d’ajustement avec la Casio 35+ : ( 4 min 06 )</a><br><br>
+<rouge>Conseil: regarde la vidéo ci-dessous de la série m@ths et ticques.</rouge><br>
+<a href="https://www.youtube.com/watch?v=lC1lfgYE51s" title="Afficher la droite d’ajustement avec une T.I. 83" target="_blank">Vidéo : Afficher la droite d’ajustement avec une T.I. 83 : ( 5 min 15 )</a><br><br>
+<rouge>Conseil: regarde la vidéo ci-dessous de la série m@ths et ticques.</rouge><br>
+<a href="https://youtu.be/jqH1YfL_CdU" title="Afficher la droite d’ajustement avec une Numworks" target="_blank">Vidéo : Afficher la droite d’ajustement avec une Numworks : ( 1 min 13 )</a><br><br>
+<center><p class="consigne">Indiquer les valeurs de a et de b et donner l'équation de la droite de régression :<br>
+<rouge>(Les valeurs seront arrondies à l'unité.)</rouge>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction4()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_statistique_2_variables.html#aide_statistique_2_variables_4')" type="button"> <rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p><form name="form4"> 
+a = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> et 
+b =  <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">.<br><br>
+L'équation de la droite sera alors y = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">x 
++ <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">.<br><br>
+</form></center>
+</h3>
+<center><sommaire><a href= "Statistique_2_variables_NP_2020.html#Part0">Retour au sommaire</a></sommaire><br></center>
+<div id = "Part7">
+<h2><souligne2>5)	Méthode des moindres carrés et coefficient de détermination r<sup>2</sup>:</souligne2></h2>
+</div>
+<h3>
+<grand>&#9786;</grand>En utilisant les TIC (techniques informatique de calculs), on peut juger de la qualité d’une <span class="rouge">corrélation</span> 
+en calculant <span class="rouge">le coefficient de détermination r<sup>2</sup></span>.<br>
+Une corrélation est forte quand r<sup>2</sup> se rapproche  de <span class="rouge">&nbsp;&nbsp;1&nbsp;&nbsp;</span>.<br><br>
+<rouge>En principe cette valeur apparait lorsque l’on calcule les coefficients a et b de la droite de régression. 
+Il arrive parfois que sur les anciennes T.I. celui-ci ne s’affiche pas, comment l’afficher.</rouge><br><br>
+<center><img draggable="false" src="images/Calcu_6.JPG" alt="Calcu_6.JPG" id="Calcu_6"><br>
+<img draggable="false" src="images/Calcu_7.JPG" alt="Calcu_7.JPG" id="Calcu_7"><br>
+<img draggable="false" src="images/Calcu_8.JPG" alt="Calcu_8.JPG" id="Calcu_8"></center><br><br>
+</h3>
+<center><sommaire><a href= "Statistique_2_variables_NP_2020.html#Part0">Retour au sommaire</a></sommaire><br></center>
+<div id = "Part8">
+<h2><souligne2>6)	Utilisation de la droite de régression :</souligne2></h2>
+</div>
+<h3>
+<grand>&#9786;</grand>L’ajustement affine donnant une <span class="rouge">tendance</span>, on peut l’utiliser pour faire <span class="rouge">des prévisions, 
+des estimations</span> sur d’autres valeurs que celles observées.<br>
+On dit qu’on <span class="rouge">extrapole</span> quand on cherche une valeur <span class="rouge">au delà</span> de l’intervalle des valeurs étudiées et qu’on 
+<span class="rouge">interpole</span> quand on cherche une valeur <span class="rouge">dans</span> l’intervalle des valeurs étudiées.<br><br>
+<center><p class="consigne">Utiliser l’équation de la droite d’ajustement pour répondre aux questions.<br>
+<rouge>(Les valeurs seront arrondies à l'unité si nécessaire.)</rouge>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction5()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_statistique_2_variables.html#aide_statistique_2_variables_5')" type="button"> <rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form5"> 
+Utiliser l’équation de la droite d’ajustement pour déterminer la consommation hebdomadaire de fioul lorsque la température est de 6°C. 
+Dire s’il s’agit d’une interpolation ou d’une extrapolation.<br><br>
+<center>La consommation en fioul pour une température de 6°C est de 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> L. 
+Il s'agit d'une <select name = 'ex5'> <option value = 'ex50'></option> <option value = 'ex51'>interpolation</option>
+<option value = 'ex52'>extrapolation</option></select>.</center><br><br> 
+La consommation en fioul était de 436 L. Quelle température faisait-il alors ? 
+Dire s’il s’agit d’une interpolation ou d’une extrapolation.<br><br>
+<center>La température pour une consommation de 436 L de fioul était de 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> °C. 
+Il s'agit d'une <select name = 'ex5'> <option value = 'ex50'></option> <option value = 'ex51'>interpolation</option>
+<option value = 'ex52'>extrapolation</option></select>.</center><br><br>
+</form>
+</h3>
+<center><sommaire><a href= "Statistique_2_variables_NP_2020.html#Part0">Retour au sommaire</a></sommaire><br></center>
+<div id = "Part9">
+<h2><souligne>III)	Activité : Évolution de la masse salariale: <img draggable="false" src="images/geogebra.JPG" alt="geogebra.JPG" id="geogebra"></souligne></h2>
+</div>
+<h3>
+Afin d’établir la masse salariale jusqu’en 2030, une entreprise a relevé, sur le site de l’INSEE, l’évolution du SMIC depuis 2010.<br><br>
+<center><table border="2" cellpadding="2" cellspacing="2" >
+<tr>
+<th>Année</th>
+<th>2010</th>
+<th>2011</th>
+<th>2012</th>
+<th>2013</th>
+<th>2014</th>
+<th>2015</th>
+<th>2016</th>
+<th>2017</th>
+<th>2018</th>
+<th>2019</th>
+<th>2020</th>
+</tr>
+<tr>
+<th>Rang</th>
+<td align="center">0</td>
+<td align="center">1</td>
+<td align="center">2</td>
+<td align="center">3</td>
+<td align="center">4</td>
+<td align="center">5</td>
+<td align="center">6</td>
+<td align="center">7</td>
+<td align="center">8</td>
+<td align="center">9</td>
+<td align="center">10</td>
+</tr>
+<tr>
+<th>SMIC horaire<br> brut en €.</th>
+<td align="center">8,86</td>
+<td align="center">9,00</td>
+<td align="center">9,22</td>
+<td align="center">9,43</td>
+<td align="center">9,53</td>
+<td align="center">9,61</td>
+<td align="center">9,67</td>
+<td align="center">9,76</td>
+<td align="center">9,88</td>
+<td align="center">10,03</td>
+<td align="center">10,15</td>
+</tr>
+</table></center><br><br>
+<grand>&#9786;</grand>Lorsque l’un des caractères est <span class="rouge">une mesure de temps</span>, la série est dite <span class="rouge">chronologique</span>.<br><br>
+Pour la suite de ce cours, il faut que geogebra soit installé sur votre ordinateur.On prendra GeoGebra Classique 5 qui me parait plus simple dans sa présentation. 
+<a href="https://www.geogebra.org/download" title="Téléchargement de GeoGebra Classique 5." target="_blank">Téléchargement de GeoGebra Classique 5.</a><br><br>
+1)	Ouvrir le logiciel Geogebra 5  Dans affichage, afficher le tableur.
+<center><img draggable="false" src="images/geogebra_1.JPG" alt="geogebra_1.JPG" id="geogebra_1"></center><br><br>
+2)	Dans la colonne A, noter le rang des années. Dans la colonne B, noter la valeur du SMIC horaire correspondante.<br><br>
+3)	Avec la souris, sélectionner le tableau créé, puis, avec un clic droit, créer une liste de points.<br><br>
+<center><img draggable="false" src="images/geogebra_2.JPG" alt="geogebra_2.JPG" id="geogebra_2"></center><br><br>
+4)	Cliquer sur la fenêtre graphique afin de pouvoir déplacer l’origine des axes pour faire apparaître les points créés.  (Faites tourner la molette de la souris dans un sens ou dans l’autre pour activer le zoom).
+Si vous souhaitez centrer votre représentation graphique, cliquer d’abord sur <br>
+<center><img draggable="false" src="images/geogebra_3.JPG" alt="geogebra_3.JPG" id="geogebra_3"></center><br>
+puis cliquer sur la figure et sans lâcher le clic, déplacer celle-ci.<br><br>
+<center><img draggable="false" src="images/geogebra_4.JPG" alt="geogebra_4.JPG" id="geogebra_4"></center><br><br>
+5)	Après avoir sélectionné les valeurs dans le tableau , cliquer sur la petite flèche en bas à droite de l’icône 
+“Statistique à une variable” et sélectionner “Statistique à deux variables”<br><br>
+<center><img draggable="false" src="images/geogebra_5.JPG" alt="geogebra_5.JPG" id="geogebra_5"></center><br><br>
+<rouge>On remarque que lorsque l’on clic sur le tableur, les icônes sont différentes que lorsque l’on clic sur la 
+partie graphique.</rouge><br><br>
+<center><img draggable="false" src="images/geogebra_6.JPG" alt="geogebra_6.JPG" id="geogebra_6"></center><br><br>
+Dans “source des données”, cliquer sur “Analyse”<br>
+<center><img draggable="false" src="images/geogebra_7.JPG" alt="geogebra_7.JPG" id="geogebra_7"></center><br><br>
+En fonction de l’aspect de la courbe, il faut choisir un modèle d’ajustement, ici on prendra ajustement linéaire.<br><br>
+<center><img draggable="false" src="images/geogebra_8.JPG" alt="geogebra_8.JPG" id="geogebra_8"></center><br><br>
+On arrondira les valeurs à deux décimales.<br><br>
+<center><img draggable="false" src="images/geogebra_21.JPG" alt="geogebra_21.JPG" id="geogebra_21"></center><br><br>
+En cliquant sur l’icône <img draggable="false" src="images/geogebra_14.JPG" alt="geogebra_14.JPG" id="geogebra_14">, 
+on obtient un certain nombre d’informations supplémentaires dont le point moyen et la valeur de r<sup>2</sup>.<br><br>
+6)	Après avoir fermé la fenêtre « Analyse des données », on veut afficher le point moyen M (la lettre G est déjà prise) sur le repère. <br>
+Nota : Si vous souhaitez faire réapparaître la fenêtre d’analyse des données, il suffit de resélectionner les valeurs dans le tableau pour à nouveau avoir accès à l’icône <br><br>
+<center><img draggable="false" src="images/geogebra_5.JPG" alt="geogebra_5.JPG" id="geogebra_5"></center><br><br>
+Pour faire apparaître le point moyen, cliquer dans la zone la zone de saisie et taper :<br>
+<center><img draggable="false" src="images/geogebra_9.JPG" alt="geogebra_9.JPG" id="geogebra_9">
+, la valeur a apparaît puis <img draggable="false" src="images/geogebra_10.JPG" alt="geogebra_10.JPG" id="geogebra_10">, 
+ce qui donne <img draggable="false" src="images/geogebra_11.JPG" alt="geogebra_11.JPG" id="geogebra_11"></center><br><br>
+<rouge><u>Attention:</u> le nom de la liste doit être écrit de la même façon que dans la fenêtre Algèbre.</rouge><br><br>
+Ensuite pour faire apparaître le point M, taper:  <img draggable="false" src="images/geogebra_15.JPG" alt="geogebra_15.JPG" id="geogebra_15">.
+On veut également afficher la droite de régression y = 0,12x + 8,95. Il suffit de taper l’équation de cette droite dans la zone de saisie 
+<img draggable="false" src="images/geogebra_12.JPG" alt="geogebra_12.JPG" id="geogebra_12">.<br><br>
+<rouge>Pour distinguer le point M sur le graphique, on l’affiche en rouge. Pour se faire, on effectue un clic droit 
+sur M (ou dans la fenêtre algèbre, ou dans la fenêtre graphique) et on affiche propriété. Il suffit alors de cliquer 
+sur l’onglet couleur et de choisir la couleur.</rouge><br><br>
+7)	Exploitation de cette courbe.<br><br>
+<decale>a)	Créer un curseur nommé « d » allant de 0 à 20 avec une incrémentation de 1. </decale><br><br>
+<center><img draggable="false" src="images/geogebra_16.JPG" alt="geogebra_16.JPG" id="geogebra_16"></center><br><br>
+Il suffit de cliquer sur l’emplacement ou l’on souhaite déposer ce curseur. La fenêtre suivante apparaît. On complète 
+le minimum, le maximum et l’incrémentation du curseur.<br><br>
+<center><img draggable="false" src="images/geogebra_13.JPG" alt="geogebra_13.JPG" id="geogebra_13"></center><br><br>
+<decale>b)	Dans la zone de saisie, saisir « x=d » <img draggable="false" src="images/geogebra_17.JPG" alt="geogebra_17.JPG" id="geogebra_17">	</decale><br><br>
+La droite d’équation x = d apparaît  (droite verticale).<br><br>
+<decale>c)	Créer un point d’intersection entre cette droite et la droite de régression linéaire. Vous pouvez déplacer 
+cette droite en x = 12 afin de ne pas être gêné par les précédents points. Pour déplacer le curseur, il faut d’abord cliquer sur l’icône 
+<img draggable="false" src="images/geogebra_18.JPG" alt="geogebra_18.JPG" id="geogebra_18"> puis cliquer sur 
+<img draggable="false" src="images/geogebra_19.JPG" alt="geogebra_19.JPG" id="geogebra_19">. 
+Le logiciel appelle ce point le point L .<br><br>
+<decale>d)	Déplacer le curseur et compléter le tableau suivant :</decale>
+<center><p class="consigne">Déplacer le curseur et compléter le tableau suivant :<br>
+<rouge>(Les valeurs seront arrondies au centième.)</rouge>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction6()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_statistique_2_variables.html#aide_statistique_2_variables_6')" type="button"> <rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<rouge>Il suffit à chaque fois de lire l’ordonnée du point L.</rouge><br>
+<form name="form6"> 
+<center><table border="2" cellpadding="2" cellspacing="2" >
+<tr>
+<th>Année</th>
+<th>2021</th>
+<th>2022</th>
+<th>2023</th>
+<th>2024</th>
+<th>2025</th>
+<th>2026</th>
+<th>2027</th>
+<th>2028</th>
+<th>2029</th>
+</tr>
+<tr>
+<th>Rang</th>
+<td align="center">11</td>
+<td align="center">12</td>
+<td align="center">13</td>
+<td align="center">14</td>
+<td align="center">15</td>
+<td align="center">16</td>
+<td align="center">17</td>
+<td align="center">18</td>
+<td align="center">19</td>
+</tr>
+<tr>
+<th>SMIC horaire<br> brut en €.</th>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+</tr>
+</table></center></form><br>
+<rouge>(Attention les valeurs obtenues dans ce tableau tiennent compte de l’arrondi au centième proposé, si on 
+utilise la fonction « Evaluer de l’onglet Analyse des données », l’arrondi se fait à la fin ne tenant pas compte de 
+l’arrondi initial de l’équation de la droite.)</rouge><br><br>
+<center><img draggable="false" src="images/geogebra_20.JPG" alt="geogebra_20.JPG" id="geogebra_20"></center><br><br>
+8)	L’entreprise compte 26 employés à temps plein (151,67 h mensuelles).<br><br>
+<center><p class="consigne">Calculer la masse salariale annuelle en 2021, puis en 2029.<br>
+<rouge>(Les valeurs seront arrondies au centième.)</rouge>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction7()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_statistique_2_variables.html#aide_statistique_2_variables_7')" type="button"> <rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form7"> <center>
+En 2021, la masse salariale sera de  <input style = "text-align: center" onfocus='this.value = ""' maxlength="11" size="11"onkeyup="noVirgule(this);"> €.<br><br>
+En 2029, la masse salariale sera de  <input style = "text-align: center" onfocus='this.value = ""' maxlength="11" size="11"onkeyup="noVirgule(this);"> €.<br><br>
+</center></form>
+9)	Quelle sera le taux d’augmentation prévisible entre ces deux dates ? <br><br>
+<center><p class="consigne">Quel sera le taux d’augmentation prévisible entre ces deux dates ? <br>
+<rouge>(Arrondir au centième.)</rouge>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction8()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_statistique_2_variables.html#aide_statistique_2_variables_8')" type="button"> <rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form8"> <center>
+t = <table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> - 
+				<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"><br>&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; "><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+        </tr>
+</table> x <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> = 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> %.
+</center></form>
+</h3>
+<center><sommaire><a href= "Statistique_2_variables_NP_2020.html#Part0">Retour au sommaire</a></sommaire><br></center>
+<div id = "Part10">
+<h2><souligne>IV)	Exercices :</souligne></h2>
+</div>
+<div id = "Part11">
+<h2><souligne2>Exercice N°1:</souligne2></h2>
+</div>
+<h3>
+Les données d’une série statistique à deux variables ont été enregistrées dans le tableau ci-dessous.<br><br>
+<center><table border="2" cellpadding="2" cellspacing="2" >
+<tr>
+<th>&nbsp;&nbsp;Valeurs de x<sub>i</sub>&nbsp;&nbsp;</th>
+<th>&nbsp;&nbsp;Valeurs de y<sub>i</sub>&nbsp;&nbsp;</th>
+</tr>
+<tr>
+<td align="center">0,054</td>
+<td align="center">0,919</td>
+</tr>
+<tr>
+<td align="center">0,061</td>
+<td align="center">0,908</td>
+</tr>
+<tr>
+<td align="center">0,074</td>
+<td align="center">0,882</td>
+</tr>
+<tr>
+<td align="center">0,057</td>
+<td align="center">0,915</td>
+</tr>
+<tr>
+<td align="center">0,085</td>
+<td align="center">0,873</td>
+</tr>
+<tr>
+<td align="center">0,092</td>
+<td align="center">0,857</td>
+</tr>
+<tr>
+<td align="center">0,114</td>
+<td align="center">0,835</td>
+</tr>
+<tr>
+<td align="center">0,125</td>
+<td align="center">0,814</td>
+</tr>
+</table></center>
+<center><p class="consigne">Entrer ces données dans la calculatrice et répondre aux questions.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction9()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_statistique_2_variables.html#aide_statistique_2_variables_9')" type="button"> <rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form9"> 
+a)	Pour déterminer qu’un ajustement affine est possible, on représente le graphique associé à cette série statistique. 
+Quel type de représentation doit-on choisir ?<br><br>
+<center>La série de point <select name = 'ex9'> <option value = 'ex90'></option> <option value = 'ex91'>parait</option>
+<option value = 'ex92'>ne parait pas</option></select> alignée, il est <select name = 'ex9'> <option value = 'ex90'></option> <option value = 'ex93'>possible</option>
+<option value = 'ex94'>impossible</option></select> de faire un ajustement affine.</center><br><br>
+b)	Donner les valeurs du point moyen M(arrondir les valeurs au millième).<br><br>
+<center>M(<input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);"> ; 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);">)</center><br><br>
+c)	Écrire l’équation y = ax + b de la droite d’ajustement affine. On prendra les valeurs de a et de b à 10<sup>-3</sup> prés. 
+Donner la valeur de r<sup>2</sup> avec la même précision.<br><br>
+<center>y = <input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);">x + 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);">.  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;r<sup>2</sup> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);">.</center><br><br>
+d)	A l’aide de l’équation de la droite d’ajustement affine, calculer la valeur de x à 10<sup>-3</sup> prés si y = 0,85.   
+ Dire s’il s’agit d’une extrapolation ou d’une interpolation.<br><br>
+<center>Si y = 0,85, x = <input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);">. 
+Il s'agit d'une <select name = 'ex9'> <option value = 'ex90'></option> <option value = 'ex95'>interpolation</option>
+<option value = 'ex96'>extrapolation</option></select>.</center><br><br>
+e)	Calculer la valeur de y à 10<sup>-3</sup> prés si x = 0,15. Dire s’il s’agit d’une extrapolation ou d’une interpolation.<br><br>
+<center>Si x = 0,85, y = <input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);">. 
+Il s'agit d'une <select name = 'ex9'> <option value = 'ex90'></option> <option value = 'ex95'>interpolation</option>
+<option value = 'ex96'>extrapolation</option></select>.</center><br><br>
+</form>
+</h3>
+<center><sommaire><a href= "Statistique_2_variables_NP_2020.html#Part0">Retour au sommaire</a></sommaire><br></center>
+<div id = "Part12">
+<h2><souligne2>Exercice N°2:</souligne2></h2>
+</div>
+<h3>
+Lorsque l’on a une série chronologique.<br><br>
+L’étude durant les six derniers mois du nombre de passagers transportés sur une ligne intérieure d’une compagnie « low 
+cost » a donné les résultats suivants :<br><br>
+<center><table border="2" cellpadding="2" cellspacing="2" >
+<tr>
+<th>&nbsp;&nbsp;Mois&nbsp;&nbsp;</th>
+<th>&nbsp;&nbsp;Nombre de passagers&nbsp;&nbsp;</th>
+</tr>
+<tr>
+<td align="center">Février</td>
+<td align="center">1 220</td>
+</tr>
+<tr>
+<td align="center">Mars</td>
+<td align="center">1 400</td>
+</tr>
+<tr>
+<td align="center">Avril</td>
+<td align="center">1 610</td>
+</tr>
+<tr>
+<td align="center">Mai</td>
+<td align="center">1 815</td>
+</tr>
+<tr>
+<td align="center">Juin</td>
+<td align="center">2 040</td>
+</tr>
+<tr>
+<td align="center">Juillet</td>
+<td align="center">2 385</td>
+</tr>
+</table></center><br><br>
+On souhaite répondre à la question: Quelle prévision peut-on faire en termes de passager pour le mois de novembre ?<br><br>
+Aide : les deux variables doivent être quantitatives, il faut donc attribuer x = 1 pour le mois de février etc…<br><br>
+<center><p class="consigne">Entrer ces données dans la calculatrice et répondre aux questions.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction10()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_statistique_2_variables.html#aide_statistique_2_variables_10')" type="button"> <rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form10"> 
+a)	Ecrire l’équation de la droite de régression, ainsi que la valeur de r<sup>2</sup>. (a sera arrondi au centième, b à la 
+l’unité et r<sup>2</sup> au millième.)<br><br>
+<center>La droite de régression est y = <input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);">x + 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);">.  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;r<sup>2</sup> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);">.</center><br><br>
+b)	Calculer la prévision de passagers pour novembre.<br><br>
+<center>Pour novembre, x = <input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);">.<br><br>
+Le nombre de passagers sera de <input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);"> passagers.</center>
+</form>
+</h3>
+<center><sommaire><a href= "Statistique_2_variables_NP_2020.html#Part0">Retour au sommaire</a></sommaire><br></center>
+<div id = "Part13">
+<h2><souligne2>Exercice N°3:</souligne2></h2>
+</div>
+<h3>
+On a mesuré la résistance thermique d’un isolant appliqué sur le mur d’une habitation. Des mesures ont été effectuées 
+pour différentes épaisseurs d’isolant.<br>
+Les résultats suivants ont été obtenus.<br><br>
+<center><table border="2" cellpadding="2" cellspacing="2" >
+<tr>
+<th>&nbsp;&nbsp;Epaisseur de l'isolant<br>en mm&nbsp;&nbsp;</th>
+<th>&nbsp;&nbsp;Résistance thermique<br>en m<sup>2</sup>.°C/W&nbsp;&nbsp;</th>
+</tr>
+<tr>
+<td align="center">25</td>
+<td align="center">1,80</td>
+</tr>
+<tr>
+<td align="center">30</td>
+<td align="center">2,05</td>
+</tr>
+<tr>
+<td align="center">40</td>
+<td align="center">2,30</td>
+</tr>
+<tr>
+<td align="center">50</td>
+<td align="center">2,96</td>
+</tr>
+<tr>
+<td align="center">60</td>
+<td align="center">3,45</td>
+</tr>
+<tr>
+<td align="center">70</td>
+<td align="center">3,70</td>
+</tr>
+<tr>
+<td align="center">90</td>
+<td align="center">4,48</td>
+</tr>
+</table></center><br><br>
+<center><p class="consigne">Entrer ces données dans la calculatrice et répondre aux questions.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction11()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_statistique_2_variables.html#aide_statistique_2_variables_11')" type="button"> <rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form11"> 
+a)	Donner les coordonnées du point moyen du nuage de points. (arrondir <dessus>x&nbsp;</dessus> à l’unité et <dessus>y&nbsp;</dessus> au centième)<br><br>
+<center>M(<input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);"> ; 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);">)</center><br><br>
+b)	 Écrire l’équation de la droite d’ajustement affine et du coefficient r<sup>2</sup> en donnant les valeurs à 10<sup>-3</sup> prés.<br><br>
+<center>y = <input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);">x + 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);">.  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;r<sup>2</sup> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);">.</center><br><br>
+c)	Estimer la résistance thermique obtenue si on prend un isolant de 80 mm d’épaisseur. On prendra comme équation de la droite d’ajustement y = 0,04x + 0,77.<br><br>
+<center>Résistance = <input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);"> m<sup>2</sup>.°C/W.</center><br><br>
+d)	Estimer l’épaisseur d’isolant nécessaire pour une obtenir une résistance thermique d’environ 4,8 m<sup>2</sup>.°C/W. (Donner le résultat au cm prés)<br><br>
+<center>L'épaisseur d'isolant sera de <input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);"> mm.</center>
+</form>
+</h3>
+<center><sommaire><a href= "Statistique_2_variables_NP_2020.html#Part0">Retour au sommaire</a></sommaire><br></center>
+<br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
+</body>
+</html>

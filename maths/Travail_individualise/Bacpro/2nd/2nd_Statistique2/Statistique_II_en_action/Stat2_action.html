@@ -1,0 +1,1004 @@
+﻿<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html lang="fr">
+<?xml version="1.0" encoding="utf-8"?> 
+<head>
+ <meta charset="utf-8" />
+        <link rel="stylesheet" href="Stylestat2.css" />
+  <title>Statistique II: les indiacteurs de tendance centrale et de dispersion.</title>
+
+  <script type="text/javascript">
+   
+  function OnDragStart (target, evt)
+    {
+      evt.dataTransfer.effectAllowed = "copy";
+      evt.dataTransfer.setData("IdElement", target.id);
+      return false;
+    } 
+    function OnDropTarget (target, evt) {
+      var id = evt.dataTransfer.getData("IdElement");
+      evt.dataTransfer.dropEffect = "copy";
+      target.replaceChild(document.getElementById(id).cloneNode(true), target.childNodes[0]);
+      evt.preventDefault();
+      return false;  
+    }
+    function OnDropTargetOutils (target, evt){
+    	var image = new Image();
+    	image.src = localStorage.getItem('SrcCarte');
+    	image.id = localStorage.getItem('IdCarte');
+     	target.replaceChild(image, target.childNodes[0]);
+      	evt.preventDefault();
+      	return false;  
+    } 
+  
+function OuvrirFenetre(page) 
+	{
+	window.open(page,"popup","scrollbars=yes,left=50,width=400,height=500,");
+	}
+function fermer() { 
+	opener=self; 
+	self.close(); 
+	} 
+  
+function FuncBtnOver(Btn){
+if (Btn.className != 'FuncButtonDown'){Btn.className = 'FuncButtonUp';}
+}
+function FuncBtnOut(Btn){
+Btn.className = 'FuncButton';
+}
+function FuncBtnDown(Btn){
+Btn.className = 'FuncButtonDown';
+}
+
+function correction1(){
+		if ((document.form1.elements[0].value == "404") 
+		&& ((document.form1.elements[1].value == "23.765") || (document.form1.elements[1].value == "23,765"))
+		&& (document.form1.elements[2].value == "17")){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}	
+function correction2(){
+		if (((document.form2.elements[0].value == "6.125") || (document.form2.elements[0].value == "6,125")) 
+		&& ((document.form2.elements[1].value == "4.875") || (document.form2.elements[1].value == "4,875")) 
+		&& ((document.form2.elements[2].value == "8.5") || (document.form2.elements[2].value == "8,5"))
+		&& ((document.form2.elements[3].value == "2.5") || (document.form2.elements[3].value == "2,5"))) {
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}	
+function correction3(){
+		if ((document.form3.elements[0].value == "16") && (document.form3.elements[1].value == "3")
+		&& (document.form3.elements[2].value == "16") && (document.form3.elements[3].value == "3")
+		&& (document.form3.elements[4].value == "13"))
+		{	alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}	
+function correction4(){
+		if ((document.form4.elements[0].value == "9") && (document.form4.elements[1].value == "13"))
+		{	alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}	
+function correction5(){
+		if ((document.form5.elements[0].value == "13") && (document.form5.elements[1].value == "9")
+		&& (document.form5.elements[2].value == "4") ){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction6(){
+		if ((document.form6.elements[0].value == "0") && (document.form6.elements[1].value == "2")
+		&& (document.form6.elements[2].value == "1") && (document.form6.elements[3].value == "300")
+		&& (document.form6.elements[4].value == "2") && (document.form6.elements[5].value == "4")
+		&& (document.form6.elements[6].value == "3") && (document.form6.elements[7].value == "270")
+		&& (document.form6.elements[8].value == "4") && (document.form6.elements[9].value == "6")
+		&& (document.form6.elements[10].value == "5") && (document.form6.elements[11].value == "150")
+		&& (document.form6.elements[12].value == "6") && (document.form6.elements[13].value == "8")
+		&& (document.form6.elements[14].value == "7") && (document.form6.elements[15].value == "180")
+		&& (document.form6.elements[16].value == "8") && (document.form6.elements[17].value == "10")
+		&& (document.form6.elements[18].value == "9") && (document.form6.elements[19].value == "540")
+		&& (document.form6.elements[20].value == "10") && (document.form6.elements[21].value == "12")
+		&& (document.form6.elements[22].value == "11") && (document.form6.elements[23].value == "60")){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction7(){
+		if (((document.form7.elements[0].value == "5.76") || (document.form7.elements[0].value == "5,76"))
+		&& ((document.form7.elements[1].value == "1500") || (document.form7.elements[1].value == "1 500"))
+		&& ((document.form7.elements[2].value == "5.76") || (document.form7.elements[2].value == "5.76"))){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction8(){
+		if ((document.form8.elements[0].value == "7") && (document.form8.elements[1].value == "13") 
+		&& (document.form8.elements[2].value == "19")){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction9(){
+		if (((document.form9.elements[0].value == "119.4") || (document.form9.elements[0].value == "119,4"))
+		&& ((document.form9.elements[1].value == "115.2") || (document.form9.elements[1].value == "115,2"))
+		&& (document.form9.elements[2].value == "46") && (document.form9.elements[3].value == "203")
+		&& (document.form9.elements[4].value == "109") && (document.form9.elements[5].value == "23") 
+		&& (document.form9.elements[6].value == "130") && (document.form9.elements[7].value == "183")){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction10(){
+		if (((document.form10.elements[0].value == "v1") && (document.form10.elements[1].value == "v4")
+		&& (document.form10.elements[2].value == "v7") && (document.form10.elements[3].value == "160")) 
+		|| ((document.form10.elements[0].value == "v2") && (document.form10.elements[1].value == "v4")
+		&& (document.form10.elements[2].value == "v8") && (document.form10.elements[3].value == "203"))){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction11(){
+		if ((document.form11.elements[0].value == "v2") && ((document.form11.elements[1].value == "126.5")
+		|| (document.form11.elements[1].value == "165")) && (document.form11.elements[2].value == "120")
+		&& (document.form11.elements[3].value == "v8")){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction12(){
+		if ((document.form12.elements[0].value == "v4") && (document.form12.elements[1].value == "183")
+		&& (document.form12.elements[2].value == "130") && (document.form12.elements[3].value == "v7")){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction13(){
+		if (((document.form13.elements[0].value == "11.5") || (document.form13.elements[0].value == "11,5"))
+		&& ((document.form13.elements[1].value == "11.5") || (document.form13.elements[1].value == "11,5"))){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction14(){
+		if (((document.form14.elements[0].value == "12.6") || (document.form14.elements[0].value == "12,6"))
+		&& (document.form14.elements[1].value == "14")){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction15(){
+		if (((document.form15.elements[0].value == "13.2") || (document.form15.elements[0].value == "13,2"))
+		&& (document.form15.elements[1].value == "13")){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction16(){
+		if (((document.form16.elements[0].value == "13.9") || (document.form16.elements[0].value == "13,9"))
+		&& ((document.form16.elements[1].value == "9.3") || (document.form16.elements[1].value == "9,3"))
+		&& (((document.form16.elements[2].value == "v2") && (document.form16.elements[3].value == "v5")
+		&& (document.form16.elements[4].value == "v7") && (document.form16.elements[5].value == "v11")
+		&& (document.form16.elements[6].value == "v14")) || ((document.form16.elements[2].value == "v2") 
+		&& (document.form16.elements[3].value == "v4") && (document.form16.elements[4].value == "v8") 
+		&& (document.form16.elements[5].value == "v11")  && (document.form16.elements[6].value == "v15")))){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}	
+function correction17(){
+		if (((document.form17.elements[0].value == "11,5") ||  (document.form17.elements[0].value == "11.5"))
+		&& ((document.form17.elements[1].value == "29.4") ||  (document.form17.elements[1].value == "29,4"))){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}	
+function correction18(){
+		if (((document.form18.elements[0].value == "8.1") ||  (document.form18.elements[0].value == "8,1"))
+		&& ((document.form18.elements[1].value == "21.9") ||  (document.form18.elements[1].value == "21,9"))){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}	
+function correction19(){
+		if (((document.form19.elements[0].value == "v1") &&  (document.form19.elements[1].value == "v4")
+		&& (document.form19.elements[2].value == "v8")) ||  ((document.form19.elements[0].value == "v2") 
+		&&  (document.form19.elements[1].value == "v5") && (document.form19.elements[2].value == "v7"))){
+			alert("Bien, vous avez terminé la leçon.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}			
+  </script>
+  
+</head>
+<body>
+<header>CH IV  Statistique II: les indicateurs de tendance centrale et de dispersion.
+<h1>Auteur: Daniel GENELLE &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(Optimisé pour Mozilla Firefox.)&nbsp;&nbsp;
+	<div id="fermer"><input value="Fermer cette feuille de cours en action." onclick="window.close()"  type="button"></div>
+	</h1 >
+</header>
+
+<center><p class="consigne">Pour pouvoir lire les mots de vocabulaire cachés (fond jaune), il suffit de passer la souris sur le mot.<br>
+</center></p>
+<h3>
+<sommaire><a href= "Stat2_action.html#Part1">I) Les indicateurs de tendance centrale.</a></sommaire><br>
+<sommaire1><a href= "Stat2_action.html#Part1">1) La moyenne d'une série statistique.</a></sommaire1><br>
+<sommaire1><a href= "Stat2_action.html#Part2">2) La médiane d'une série statistique.</a></sommaire1><br>
+<sommaire1><a href= "Stat2_action.html#Part3">3) Comparer la moyenne et la médiane pour une série statistique donnée.</a></sommaire1><br>
+<sommaire><a href= "Stat2_action.html#Part4">II) Les indicateurs de dispersion..</a></sommaire><br>
+<sommaire1><a href= "Stat2_action.html#Part4">1) L'étendue.</a></sommaire1><br>
+<sommaire1><a href= "Stat2_action.html#Part5">2) Le 1<sup>er</sup> et le 3<sup>ème</sup> quartile.</a></sommaire1><br>
+<sommaire1><a href= "Stat2_action.html#Part6">3) Interprétation des indicateurs de dispersion.</a></sommaire1><br>
+<sommaire><a href= "Stat2_action.html#Part7">III) Exercices.</a></sommaire><br>
+<sommaire1><a href= "Stat2_action.html#Part7">Exercice N°1:</a></sommaire1><br>
+<sommaire1><a href= "Stat2_action.html#Part8">Exercice N°2:</a></sommaire1><br>
+<sommaire><a href= "Stat2_action.html#Part9">IV) Comment comparer et interpréter des indicateurs de tendance centrale.</a></sommaire><br>
+<sommaire><a href= "Stat2_action.html#Part10">V) Comparer deux séries statistiques à l'aide d'indicateurs de dispersion.</a></sommaire><br>
+
+</h3>
+<div id = "Part1">
+<h2><souligne>I) Les indicateurs de tendance centrale. </souligne></h2>
+<h2><souligne2>1) La moyenne d'une série statistique. </souligne2></h2>
+</div>
+<h3>
+On a relevé les âges des participants à une manifestation sportive :<br><br>
+<center><table>
+	<tr>
+	<th>&Acirc;ges x<sub>i</sub></th>
+	<td>14</td>
+	<td>17</td>
+	<td>19</td>
+	<td>20</td>
+	<td>25</td>
+	<td>38</td>
+	<td>43</td>
+	<td>50</td>
+	</tr>
+	<tr>
+	<th>Effectifs n<sub>i</sub></th>
+	<td>2</td>
+	<td>3</td>
+	<td>1</td>
+	<td>5</td>
+	<td>3</td>
+	<td>1</td>
+	<td>1</td>
+	<td>1</td>
+	</tr>
+</table></center></h3>
+<span class="rouge">La moyenne <dessus>x&nbsp;</dessus> de cette série est obtenue en divisant la somme des valeurs n<sub>i</sub>&nbsp;.&nbsp;x<sub>i</sub> par l’effectif total N.</span>
+<center><p class="consigne">Calculer la moyenne de cette série statistique. <rouge>Donner le résultat au millième près.</rouge>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction1()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_stat2.html#aide_stat2_1')" type="button">
+</p></center>
+<form name="form1">
+<h3><center><table class = "fraction">
+        <tr>
+                <td rowspan="2" style="border:0px; "><dessus>x&nbsp;</dessus> = </td>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">&nbsp;<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3";><br>&#9473;&#9473;&#9473;</td>
+				<td rowspan="2" style="border:0px; ">&nbsp;=&nbsp;<input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6";></td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; "><input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2";></td>
+        </tr>
+</h3></table></center></form><br>
+<h3>
+Lorsque les valeurs sont regroupées en classes, <span class="rouge">la somme des valeurs est obtenue en multipliant chaque valeur centrale 
+par l’effectif de la classe</span>.<br><br>
+On peut obtenir la moyenne directement à l’aide de la calculatrice :  Voir <a href="../../../../../cours/Bac_pro/2bacpro/Cours_Bac_Pro_2nd_CH_IV_Stat2_Utilisation_de_la_calculatrice.pdf" title="En utilisant la calculatrice" target="_blank">CH IV Statistique II Utilisation de la calculatrice. </a><br> <br>
+On peut également utiliser un tableur pour obtenir cette moyenne. Voir <a href="../../../../../cours/Bac_pro/2bacpro/Cours_Bac_Pro_2nd_CH_IV_Aide_Calcul_a_l_aide_du_tableur_calc.pdf" title="En utilisant le tableur" target="_blank">Fiche Calcul des paramètres statistiques à l’aide du tableur.</a><br><br>
+L’interprétation de la moyenne est la suivante : <span class="rouge">L’âge moyen des participants à cette manifestation est de 23,765 ans</span>.<br><br>
+</h3>
+<div id = "Part2">
+<h2><souligne2>2) La médiane d’une série statistique. </souligne2></h2>
+</div>
+<h3>
+La médiane Me de la série est un nombre qui découpe la liste des âges, rangée dans l’ordre croissant, en deux listes. 
+Si l’effectif total est impair, on obtient la médiane en prenant la valeur correspondant à l’effectif + 1 divisé par 2.<br>
+<table class = "fraction">
+        <tr>
+                <td rowspan="2" style="border:0px; ">La médiane correspond ici à la &nbsp;&nbsp;</td>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">&nbsp;17 + 1<br>&#9473;&#9473;&#9473;</td>
+				<td rowspan="2" style="border:0px; ">&nbsp;&nbsp; = 9<sup>ième</sup> valeur.</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; ">2</td>
+        </tr>
+</table><br>
+On place les âges des 17 participants à la manifestation sportive dans l’ordre croissant :<br><br>
+<center><table>
+	<tr>
+	<td><img  src="images/mediane1.jpg" alt="mediane1.jpg" id="mediane1"></td>
+	</tr>
+</table></center><br>
+Lorsque l’effectif est pair, la médiane sera la moyenne des deux valeurs correspondantes aux rangs 
+<center><table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">&nbsp;effectif<br>&#9473;&#9473;&#9473;</td>
+				<td rowspan="2" style="border:0px; ">&nbsp;&nbsp;et&nbsp;&nbsp;</td>
+				<td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">&nbsp;effectif<br>&#9473;&#9473;&#9473;</td>
+				<td rowspan="2" style="border:0px; ">&nbsp;+ 1.</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; ">2</td>
+				<td style="border: 0px ; ">2</td>
+        </tr>
+</table></center>
+<h3>
+On peut obtenir la médiane directement à l’aide de la calculatrice : Voir <a href="../../../../../cours/Bac_pro/2bacpro/Cours_Bac_Pro_2nd_CH_IV_Stat2_Utilisation_de_la_calculatrice.pdf" title="En utilisant la calculatrice" target="_blank">CH IV Statistique II Utilisation de la calculatrice. </a><br> <br>
+On peut également utiliser un tableur pour obtenir cette médiane: Voir <a href="../../../../../cours/Bac_pro/2bacpro/Cours_Bac_Pro_2nd_CH_IV_Aide_Calcul_a_l_aide_du_tableur_calc.pdf" title="En utilisant le tableur" target="_blank">Fiche Calcul des paramètres statistiques à l’aide du tableur.</a><br><br>
+L’interprétation de la médiane est la suivante : <span class="rouge">« La moitié des participants a 20 ans et moins de 20 ans et l’autre moitié a 20 ans et plus de 20 ans. »</span>
+</h3>
+<div id = "Part3">
+<h2><souligne2>3) Comparer la moyenne et la médiane pour une série statistique donnée. </souligne2></h2>
+</div>
+<h3>
+Les diagrammes en bâtons suivants donnent la répartition des notes au dernier contrôle sur 10 de deux groupes de 8 élèves.
+<h6><center><table>
+	<tr>
+	<td><img  src="images/moimed1.jpg" alt="moimed1.jpg" id="moimed1"></td>
+	<td><img  src="images/moimed2.jpg" alt="moimed2.jpg" id="moimed2"></td>
+	</tr>
+</table></center></h6><br>
+<center><p class="consigne">A l’aide de la calculatrice, déterminer la moyenne et la médiane pour chacun des groupes. <rouge>Donner le résultat au millième près pour la moyenne et au dixième pour la médiane.</rouge>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction2()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_stat2.html#aide_stat2_2')" type="button">
+</p></center>
+<form name="form2">
+<h3><center><table class = "fraction2">
+	<tr>
+	<th colspan ="2">Groupe 1</th>
+	<th colspan ="2">Groupe 2</th>
+	</tr>
+	<tr>
+	<th><dessus>x&nbsp;</dessus> = </th>
+	<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5";></td>
+	<th><dessus>x&nbsp;</dessus> = </th>
+	<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5";></td>
+	</tr>
+	<tr>
+	<th>Me = </th>
+	<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3";></td>
+	<th>Me = </th>
+	<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3";></td>
+	</tr>
+</table></center></form><br>
+Faites une conclusion pour chacun des groupes.<br><br>
+Pour le groupe 1, <span class="rouge">la moyenne des notes est 6,125 sur 10 alors que la moitié des élèves a 8,5 sur 10 et plus.</span><br><br>
+Pour le groupe 2, <span class="rouge">la moyenne des notes est 4,875 sur 10 alors que la moitié des élèves a 2,5 sur 10 et moins.</span><br><br>
+</h3>
+<div id = "Part4">
+<h2><souligne>II) Les indicateurs de dispersion :</souligne></h2>
+</div>
+<h3>
+Voici la liste des notes en mathématiques, sur 20, de 28 élèves de 2<sup>nd</sup> Bac Pro. Les notes sont rangées dans 
+l’ordre croissant.<br><br>
+<center><table>
+	<tr>
+	<td>3</td>
+	<td>8</td>
+	<td>8</td>
+	<td>8</td>
+	<td>9</td>
+	<td>9</td>
+	<td>9</td>
+	<td>10</td>
+	<td>10</td>
+	<td>10</td>
+	<td>11</td>
+	<td>11</td>
+	<td>11</td>
+	<td>11</td>
+	</tr>
+	<tr>
+	<td>12</td>
+	<td>12</td>
+	<td>12</td>
+	<td>13</td>
+	<td>13</td>
+	<td>13</td>
+	<td>13</td>
+	<td>14</td>
+	<td>14</td>
+	<td>14</td>
+	<td>15</td>
+	<td>16</td>
+	<td>16</td>
+	<td>16</td>
+	</tr>
+</table></center></h3>
+<div id = "Part4">
+<h2><souligne2>1) L’étendue :</souligne2></h2>
+</div>
+<center><p class="consigne">Répondre aux question:
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction3()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_stat2.html#aide_stat2_3')" type="button">
+</p></center>
+<h3><form name="form3">
+Quelle est la note la plus grande ? <input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2";><br>
+Quelle est la note la plus petite ? <input style = "text-align: center" onfocus='this.value = ""' maxlength="1" size="1";><br>
+Calculer la différence entre ces deux notes ? <input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2";> – 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="1" size="1";> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2";><br><br>
+L’étendue d’une série statistique est <span class="rouge">la différence entre la plus grande et la plus petite des valeurs de la série</span>.
+</form></h3>
+<div id = "Part5">
+<h2><souligne2>2) Le 1<sup>er</sup> et le 3<sup>ème</sup> quartile :</souligne2></h2>
+</div>
+<h3>
+Les quartiles Q<sub>1</sub> et Q<sub>3</sub> de la série de l’exemple précédent sont deux nombres qui découpent chacun la liste des notes, rangées en ordre croissant, sur 2 lignes.<br>
+Le premier quartile Q<sub>1</sub> est <span class="rouge">la plus petite valeur de la série telle qu’au moins 25 % des valeurs lui soient inférieures ou égales et donc 75 % supérieures ou égales</span>.<br>
+Le troisième quartile Q<sub>3</sub> est <span class="rouge">la plus petite valeur de la série telle qu’au moins 75 % des valeurs lui soient inférieures ou égales et donc 25 % supérieures ou égales</span>.<br>
+On peut obtenir les quartiles directement à l’aide de la calculatrice : Voir <a href="../../../../../cours/Bac_pro/2bacpro/Cours_Bac_Pro_2nd_CH_IV_Stat2_Utilisation_de_la_calculatrice.pdf" title="En utilisant la calculatrice" target="_blank">CH IV Statistique II Utilisation de la calculatrice. </a><br><br>
+On peut également utiliser un tableur pour obtenir les quartiles. Voir <a href="../../../../../cours/Bac_pro/2bacpro/Cours_Bac_Pro_2nd_CH_IV_Aide_Calcul_a_l_aide_du_tableur_calc.pdf" title="En utilisant le tableur" target="_blank">Fiche Calcul des paramètres statistiques à l’aide du tableur.</a><br><br>
+</h3>
+<center><p class="consigne">Dans l’exemple précédent concernant les 28 élèves de 2<sup>nd</sup> Bac Pro, quels sont les quartiles Q<sub>1</sub> et Q<sub>3</sub> ?
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+<input value="Correction" onclick="correction4()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_stat2.html#aide_stat2_4')" type="button">
+</p>
+<h3><form name="form4">
+Q<sub>1</sub> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="1" size="1";> et Q<sub>3</sub> = 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2";>
+</form></h3></center><br>
+<div id = "Part6">
+<h2><souligne2>3) Interprétation des indicateurs de dispersion :</souligne2></h2>
+</div>
+<h3>
+Ces indicateurs vont nous renseigner sur la dispersion des valeurs.
+Plus l’étendue est importante plus la dispersion sera grande. <br>
+<center><p class="consigne">Calculer :  Q<sub>3</sub> - Q<sub>1</sub> ?
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction5()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_stat2.html#aide_stat2_5')" type="button">
+</p>
+<h3><form name="form5">
+Q<sub>3</sub> - Q<sub>1</sub>= <input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2";> - 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="1" size="1";> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="1" size="1";>
+</form></h3></center><br>
+Plus l’écart entre Q<sub>1</sub> et Q<sub>3</sub> est <span class="rouge">important, plus la dispersion est grande</span>.
+</h3>
+<div id = "Part7">
+<h2><souligne>III) Exercices :</souligne></h2>
+<h2><souligne2>Exercice N°1 : </souligne2></h2>
+</div>
+<h3>
+La répartition de près de 1 500 articles scolaires vendus ce jour dans une grande surface est illustrée par l’histogramme suivant :<br>
+<h6><center><table>
+	<tr>
+	<td><img  src="images/Ex1.jpg" alt="Ex1.jpg" id="Ex1"></td>
+	</tr>
+</table></center></h6><br>
+<center><p class="consigne">1) Établir le tableau statistique correspondant à l’histogramme et ajouter le centre des classes.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction6()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_stat2.html#aide_stat2_6')" type="button">
+</p></center>
+<h3><form name="form6">
+<center><table>
+	<tr>
+	<th>&nbsp;&nbsp;&nbsp;&nbsp;</th>
+	<th>Centres de classes</th>
+	<th>Effectifs</th>
+	</tr>
+	<tr>
+	<td>[<input style = "text-align: center" onfocus='this.value = ""' maxlength="1" size="1";>&nbsp;;&nbsp;
+	<input style = "text-align: center" onfocus='this.value = ""' maxlength="1" size="1";>[</td>
+	<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="1" size="1";></td>
+	<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3";></td>
+	</tr>
+	<tr>
+	<td>[<input style = "text-align: center" onfocus='this.value = ""' maxlength="1" size="1";>&nbsp;;&nbsp;
+	<input style = "text-align: center" onfocus='this.value = ""' maxlength="1" size="1";>[</td>
+	<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="1" size="1";></td>
+	<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3";></td>
+	</tr>
+	<tr>
+	<td>[<input style = "text-align: center" onfocus='this.value = ""' maxlength="1" size="1";>&nbsp;;&nbsp;
+	<input style = "text-align: center" onfocus='this.value = ""' maxlength="1" size="1";>[</td>
+	<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="1" size="1";></td>
+	<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3";></td>
+	</tr>
+	<tr>
+	<td>[<input style = "text-align: center" onfocus='this.value = ""' maxlength="1" size="1";>&nbsp;;&nbsp;
+	<input style = "text-align: center" onfocus='this.value = ""' maxlength="1" size="1";>[</td>
+	<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="1" size="1";></td>
+	<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3";></td>
+	</tr>
+	<tr>
+	<td>[<input style = "text-align: center" onfocus='this.value = ""' maxlength="1" size="1";>&nbsp;;&nbsp;
+	<input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2";>[</td>
+	<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="1" size="1";></td>
+	<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3";></td>
+	</tr>
+	<tr>
+	<td>[<input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2";>&nbsp;;&nbsp;
+	<input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2";>[</td>
+	<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2";></td>
+	<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2";></td>
+	</tr>
+</table></center></form></h3>
+<center><p class="consigne">2) Déterminer à l’aide de la calculatrice, la moyenne de cette série. Conclure par une phrase.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction7()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_stat2.html#aide_stat2_7')" type="button">
+</p></center>
+<h3><form name="form7">
+<dessus>x&nbsp;</dessus> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4";>. 
+La moyenne des prix des <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5";> articles 
+scolaires vendus ce jour dans une grand surface est <input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4";> €.
+</form></h3>
+<div id = "Part8">
+<h2><souligne2>Exercice N°2 : </souligne2></h2>
+</div>
+<h3>
+Les tableaux ci-dessous présentent les mesures de la concentration horaire moyenne en ozone (mesurée en microgrammes par m<sup>3</sup> 
+d’air) durant une journée d’été, pour 2 stations, l’une située dans le Cantal, l’autre à Nimes.<br><br>
+<center><table>
+	<tr>
+	<th>Heures</th>
+	<td>1</td>
+	<td>2</td>
+	<td>3</td>
+	<td>4</td>
+	<td>5</td>
+	<td>6</td>
+	<td>7</td>
+	<td>8</td>
+	<td>9</td>
+	<td>10</td>
+	<td>11</td>
+	<td>12</td>
+	</tr>
+	<tr>
+	<th>Cantal</th>
+	<td>110</td>
+	<td>120</td>
+	<td>120</td>
+	<td>117</td>
+	<td>108</td>
+	<td>106</td>
+	<td>109</td>
+	<td>120</td>
+	<td>131</td>
+	<td>138</td>
+	<td>137</td>
+	<td>135</td>
+	</tr>
+	<tr>
+	<th>Nimes</th>
+	<td>23</td>
+	<td>21</td>
+	<td>15</td>
+	<td>12</td>
+	<td>17</td>
+	<td>21</td>
+	<td>36</td>
+	<td>87</td>
+	<td>119</td>
+	<td>142</td>
+	<td>161</td>
+	<td>179</td>
+	</tr>
+</table></center><br>
+<center><table>
+	<tr>
+	<th>Heures</th>
+	<td>13</td>
+	<td>14</td>
+	<td>15</td>
+	<td>16</td>
+	<td>17</td>
+	<td>18</td>
+	<td>19</td>
+	<td>20</td>
+	<td>21</td>
+	<td>22</td>
+	<td>23</td>
+	<td>24</td>
+	</tr>
+	<tr>
+	<th>Cantal</th>
+	<td>128</td>
+	<td>138</td>
+	<td>140</td>
+	<td>126</td>
+	<td>112</td>
+	<td>94</td>
+	<td>95</td>
+	<td>98</td>
+	<td>110</td>
+	<td>129</td>
+	<td>130</td>
+	<td>115</td>
+	</tr>
+	<tr>
+	<th>Nimes</th>
+	<td>184</td>
+	<td>190</td>
+	<td>190</td>
+	<td>198</td>
+	<td>215</td>
+	<td>212</td>
+	<td>183</td>
+	<td>160</td>
+	<td>134</td>
+	<td>109</td>
+	<td>89</td>
+	<td>68</td>
+	</tr>
+</table></center></h3><br>
+<center><p class="consigne">1) Pendant combien d’heures consécutives a-t-on dépassé à Nîmes le seuil d’information, fixé à 180 &gamma;g/m<sup>3</sup> .  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction8()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_stat2.html#aide_stat2_8')" type="button">
+</p></center>
+<h3><form name="form8">
+Le seuil d'information a été dépassé pendant <input style = "text-align: center" onfocus='this.value = ""' maxlength="1" size="1";> heures, 
+de <input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2";> h à <input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2";> h.
+</form></h3>
+<center><p class="consigne">2) Pour chacune des deux stations, déterminer à l’aide du tableau ordonné ci-dessous la médiane, l’étendue, le premier et le troisième quartile. <rouge> On arrondira au dixième si nécessaire.</rouge> 
+(On utilisera suivant les possibilités, le tableur ou la calculatrice).  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction9()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_stat2.html#aide_stat2_9')" type="button">
+</p></center>
+<h3><form name="form9">
+<center><table>
+	<tr>
+	<th>Cantal</th>
+	<td>94</td>
+	<td>95</td>
+	<td>98</td>
+	<td>106</td>
+	<td>108</td>
+	<td>109</td>
+	<td>110</td>
+	<td>110</td>
+	<td>112</td>
+	<td>115</td>
+	<td>117</td>
+	<td>120</td>
+	</tr>
+	<tr>
+	<th>&nbsp;&nbsp;</th>
+	<td>120</td>
+	<td>120</td>
+	<td>126</td>
+	<td>128</td>
+	<td>129</td>
+	<td>130</td>
+	<td>131</td>
+	<td>135</td>
+	<td>137</td>
+	<td>138</td>
+	<td>138</td>
+	<td>140</td>
+	</tr>
+</table></center><br>
+<center><table>
+	<tr>
+	<th>Nîmes</th>
+	<td>12</td>
+	<td>15</td>
+	<td>17</td>
+	<td>21</td>
+	<td>21</td>
+	<td>23</td>
+	<td>36</td>
+	<td>68</td>
+	<td>87</td>
+	<td>89</td>
+	<td>109</td>
+	<td>119</td>
+	</tr>
+	<tr>
+	<th>&nbsp;&nbsp;</th>
+	<td>134</td>
+	<td>142</td>
+	<td>160</td>
+	<td>161</td>
+	<td>179</td>
+	<td>183</td>
+	<td>184</td>
+	<td>190</td>
+	<td>190</td>
+	<td>198</td>
+	<td>212</td>
+	<td>215</td>
+	</tr>
+</table></center><br>
+<h3><center><table class = "fraction2">
+	<tr>
+	<th colspan ="2">Cantal</th>
+	<th colspan ="2">Nîmes</th>
+	</tr>
+	<tr>
+	<th><dessus>x&nbsp;</dessus> = </th>
+	<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5";></td>
+	<th><dessus>x&nbsp;</dessus> = </th>
+	<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5";></td>
+	</tr>
+	<tr>
+	<th>Etendue = </th>
+	<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2";></td>
+	<th>Etendue = </th>
+	<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3";></td>
+	</tr>
+	<tr>
+	<th>Q<sub>1</sub> = </th>
+	<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3";></td>
+	<th>Q<sub>1</sub> = </th>
+	<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2";></td>
+	</tr>
+	<tr>
+	<th>Q<sub>3</sub> = </th>
+	<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3";></td>
+	<th>Q<sub>3</sub> = </th>
+	<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3";></td>
+	</tr>
+</table></center></form></h3>
+<center><p class="consigne">3) Indiquer, en précisant les indicateurs statistiques utilisés, sur quelle(s) station(s), ce jour-là :  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</p></center>
+<center><p class="consigne">a) La dispersion des mesures a été la plus importante ?
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction10()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_stat2.html#aide_stat2_10')" type="button">
+</p></center>
+<h3><form name="form10">
+Si on prend <select name = 'ex23a'> <option value = 'v0'></option> <option value = 'v1'>l'écart interquartile</option><option value = 'v2'>l'étendue</option></select>, on trouve 
+<select name = 'ex23a'> <option value = 'v0'></option> <option value = 'v4'>Nîmes</option><option value = 'v5'>le cantal</option></select> avec 
+<select name = 'ex23a'> <option value = 'v0'></option> <option value = 'v7'>l'écart interquartile</option><option value = 'v8'>l'étendue</option></select> = 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3";>.<br><br>
+</form></h3>
+<center><p class="consigne">b) La moitié des mesures au moins ont été inférieures ou égales à 127 &gamma;g/m<sup>3</sup> ?
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction11()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_stat2.html#aide_stat2_11')" type="button">
+</p></center>
+<h3><form name="form11">
+Il faut prendre <select name = 'ex23b'> <option value = 'v0'></option> <option value = 'v1'>la moyenne</option><option value = 'v2'>la médiane</option> 
+<option value = 'v3'>le 1<sup>er</sup> quartile</option><option value = 'v4'>le 3<sup>ème</sup> quartile</option></select>
+On trouve Nîmes avec <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5";> &gamma;g/m<sup>3</sup> et le Cantal avec 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3";> &gamma;g/m<sup>3</sup>.
+La réponse correspond <select name = 'ex23b'> <option value = 'v5'></option> <option value = 'v6'>à Nîmes</option><option value = 'v7'>au Cantal</option> 
+<option value = 'v8'>aux deux endroits</option></select>.<br>
+</form></h3>
+<center><p class="consigne">c) 75 % des mesures au moins ont été inférieures ou égales à 132 &gamma;g/m<sup>3</sup> ?
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction12()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_stat2.html#aide_stat2_12')" type="button">
+</p></center>
+<h3><form name="form12">
+Il faut prendre <select name = 'ex23c'> <option value = 'v0'></option> <option value = 'v1'>la moyenne</option><option value = 'v2'>la médiane</option> 
+<option value = 'v3'>le 1<sup>er</sup> quartile</option><option value = 'v4'>le 3<sup>ème</sup> quartile</option></select>
+On trouve Nîmes avec <input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3";> &gamma;g/m<sup>3</sup> et le Cantal avec 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3";> &gamma;g/m<sup>3</sup>.
+La réponse correspond <select name = 'ex23c'> <option value = 'v5'></option> <option value = 'v6'>à Nîmes</option><option value = 'v7'>au Cantal</option> 
+<option value = 'v8'>aux deux endroits</option></select>.<br>
+</form></h3>
+<div id = "Part9">
+<h2><souligne>IV) Comment comparer et interpréter les indicateurs de tendance centrale : </souligne></h2>
+</div>
+<h3>
+Reprenons la liste des notes en mathématiques, sur 20, des 28 élèves de 2<sup>nd</sup> Bac Pro. Les notes sont rangées dans 
+l’ordre croissant.<br><br>
+<center><table>
+	<tr>
+	<td>3</td>
+	<td>8</td>
+	<td>8</td>
+	<td>8</td>
+	<td>9</td>
+	<td>9</td>
+	<td>9</td>
+	<td>10</td>
+	<td>10</td>
+	<td>10</td>
+	<td>11</td>
+	<td>11</td>
+	<td>11</td>
+	<td>11</td>
+	</tr>
+	<tr>
+	<td>12</td>
+	<td>12</td>
+	<td>12</td>
+	<td>13</td>
+	<td>13</td>
+	<td>13</td>
+	<td>13</td>
+	<td>14</td>
+	<td>14</td>
+	<td>14</td>
+	<td>15</td>
+	<td>16</td>
+	<td>16</td>
+	<td>16</td>
+	</tr>
+</table></center></h3>
+<center><p class="consigne">Contrôle n°1: Calculer la moyenne et la médiane (en arrondissant au dixième) :
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction13()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_stat2.html#aide_stat2_13')" type="button">
+</p></center>
+<h3><form name="form13">
+<center> La moyenne <dessus>x&nbsp;</dessus> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4";> et la 
+médiane Me = <input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4";>. <br>
+</form></h3></center><br>
+Voici les notes d’un deuxième contrôle, puis d’un troisième.<br>
+<h3><center><table>
+	<tr>
+	<td>3</td>
+	<td>3</td>
+	<td>8</td>
+	<td>9</td>
+	<td>10</td>
+	<td>10</td>
+	<td>10</td>
+	<td>11</td>
+	<td>12</td>
+	<td>13</td>
+	<td>13</td>
+	<td>13</td>
+	<td>13</td>
+	<td>14</td>
+	</tr>
+	<tr>
+	<td>14</td>
+	<td>14</td>
+	<td>14</td>
+	<td>14</td>
+	<td>15</td>
+	<td>15</td>
+	<td>15</td>
+	<td>15</td>
+	<td>15</td>
+	<td>16</td>
+	<td>16</td>
+	<td>16</td>
+	<td>16</td>
+	<td>16</td>
+	</tr>
+</table></center></h3>
+<center><p class="consigne">Contrôle n°2: Calculer la moyenne et la médiane (en arrondissant au dixième) :
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction14()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_stat2.html#aide_stat2_14')" type="button">
+</p></center>
+<h3><form name="form14">
+<center> La moyenne <dessus>x&nbsp;</dessus> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4";> et la 
+médiane Me = <input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4";>. <br>
+</form></h3></center><br>
+<h3><center><table>
+	<tr>
+	<td>3</td>
+	<td>8</td>
+	<td>9</td>
+	<td>9</td>
+	<td>10</td>
+	<td>11</td>
+	<td>11</td>
+	<td>11</td>
+	<td>11</td>
+	<td>12</td>
+	<td>12</td>
+	<td>12</td>
+	<td>13</td>
+	<td>13</td>
+	</tr>
+	<tr>
+	<td>13</td>
+	<td>13</td>
+	<td>14</td>
+	<td>14</td>
+	<td>15</td>
+	<td>15</td>
+	<td>16</td>
+	<td>16</td>
+	<td>16</td>
+	<td>16</td>
+	<td>19</td>
+	<td>19</td>
+	<td>19</td>
+	<td>19</td>
+	</tr>
+</table></center></h3>
+<center><p class="consigne">Contrôle n°3: Calculer la moyenne et la médiane (en arrondissant au dixième) :
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction15()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_stat2.html#aide_stat2_15')" type="button">
+</p></center>
+<h3><form name="form15">
+<center> La moyenne <dessus>x&nbsp;</dessus> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4";> et la 
+médiane Me = <input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4";>. <br>
+</form></h3></center><br>
+<h3>
+<U>Conclusion :</U><br><br>
+<span class="rouge">La moyenne ne cesse d’augmenter, ce qui n’est pas le cas de la médiane.</span><br><br>
+<span class="rouge">La moyenne est influencée par les valeurs extrêmes. Ce n’est pas le cas de la médiane.</span><br><br>
+</h3>
+<div id = "Part10">
+<h2><souligne>V) Comparer deux séries statistiques à l’aide d’indicateurs de dispersion : </souligne></h2>
+</div>
+<h3>
+Voici les températures mensuelles moyennes relevées à Brest et à Moscou durant une année.<br>
+<center><table>
+	<tr>
+	<th>Mois</th>
+	<th>J</th>
+	<th>F</th>
+	<th>M</th>
+	<th>A</th>
+	<th>M</th>
+	<th>J</th>
+	<th>J</th>
+	<th>A</th>
+	<th>S</th>
+	<th>O</th>
+	<th>N</th>
+	<th>D</th>
+	<tr/>
+	<tr>
+	<th>Brest (°C)</th>
+	<td>9,1</td>
+	<td>9,4</td>
+	<td>11</td>
+	<td>12,5</td>
+	<td>15,6</td>
+	<td>18,1</td>
+	<td>20,4</td>
+	<td>20,6</td>
+	<td>18,7</td>
+	<td>15,3</td>
+	<td>11,9</td>
+	<td>10</td>
+	</tr>
+	<tr>
+	<th>Moscou (°C)</th>
+	<td>-6,3</td>
+	<td>-4,2</td>
+	<td>1,5</td>
+	<td>10,4</td>
+	<td>18,4</td>
+	<td>21,7</td>
+	<td>23,1</td>
+	<td>21,5</td>
+	<td>15,4</td>
+	<td>8,2</td>
+	<td>1,1</td>
+	<td>-3,5</td>
+	</tr>
+</table></center></h3>
+<center><p class="consigne">a) Déterminer pour chaque ville la température médiane annuelle (arrondir au dixième). Comparer.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction16()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_stat2.html#aide_stat2_16')" type="button">
+</p></center>
+<h3><form name="form16">
+<center>Brest: Me = <input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4";> et  
+Moscou: Me = <input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4";>. </center><br><br>
+<select name = 'exVa'> <option value = 'v0'></option> <option value = 'v1'>Le quart</option><option value = 'v2'>La moitié</option> 
+<option value = 'v3'>Les trois quarts</option></select> des température à <select name = 'exVa'> <option value = 'v3'></option> <option value = 'v4'>Brest</option>
+<option value = 'v5'>Moscou</option></select> est <select name = 'exVa'> <option value = 'v6'></option> <option value = 'v7'>inférieure</option>
+<option value = 'v8'>supérieure</option></select> à <select name = 'exVa'> <option value = 'v9'></option> <option value = 'v10'>Le quart</option><option value = 'v11'>La moitié</option> 
+<option value = 'v12'>Les trois quarts</option></select> des températures à <select name = 'exVa'><option value = 'v13'></option> <option value = 'v14'>Brest</option>
+<option value = 'v15'>Moscou</option></select>.
+</form></h3></center><br>
+<center><p class="consigne">b) Calculer l’étendue des températures de chaque ville (arrondir au dixième). 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction17()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_stat2.html#aide_stat2_17')" type="button">
+</p></center>
+<h3><form name="form17">
+<center>Brest: Etendue = <input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4";> et  
+Moscou: Etendue = <input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4";>. </center><br><br>
+</form></h3></center>
+<center><p class="consigne">c) Pour chaque ville, déterminer l’écart inter quartile Q<sub>3</sub> – Q<sub>1</sub>. (arrondir au dixième). 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction18()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_stat2.html#aide_stat2_18')" type="button">
+</p></center>
+<h3><form name="form18">
+<center>Brest: Q<sub>3</sub> – Q<sub>1</sub> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3";> et  
+Moscou: Q<sub>3</sub> – Q<sub>1</sub> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4";>. </center><br><br>
+</form></h3></center>
+<center><p class="consigne">d) Analyser la dispersion à l’aide des résultats précédents.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction19()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_stat2.html#aide_stat2_19')" type="button">
+</p></center>
+<h3><form name="form19">
+<center>La température est <select name = 'exVd'> <option value = 'v0'></option> <option value = 'v1'>plus</option><option value = 'v2'>moins</option></select> 
+homogène à <select name = 'exVd'> <option value = 'v3'></option> <option value = 'v4'>Brest</option>
+<option value = 'v5'>Moscou</option></select> qu'à  <select name = 'exVd'><option value = 'v6'></option> <option value = 'v7'>Brest</option>
+<option value = 'v8'>Moscou</option></select>.
+</form></h3></center><br>
+
+</body>
+</html>

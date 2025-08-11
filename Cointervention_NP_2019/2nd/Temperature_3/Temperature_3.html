@@ -1,0 +1,455 @@
+﻿<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html lang="fr">
+<?xml version="1.0" encoding="utf-8"?> 
+<head>
+ <meta charset="utf-8" />
+        <link rel="stylesheet" href="Style_temperature_3.css" />
+  <title>Les dangers de la température.</title>
+
+  <script type="text/javascript">
+   
+  function OnDragStart (target, evt)
+    {
+      evt.dataTransfer.effectAllowed = "copy";
+      evt.dataTransfer.setData("IdElement", target.id);
+      return false;
+    } 
+    function OnDropTarget (target, evt) {
+      var id = evt.dataTransfer.getData("IdElement");
+	  evt.dataTransfer.dropEffect = "copy";
+	  target.replaceChild(document.getElementById(id).cloneNode(true), target.childNodes[0]);
+	  evt.preventDefault();
+      return false;  
+    }
+	function OnBadDropTarget(target, evt) {
+      var id = evt.dataTransfer.getData("IdElement");
+      evt.dataTransfer.dropEffect = "copy";
+      //alert("vous ne pouvez pas le déposer ici");
+      evt.preventDefault();
+      return false;  
+    }
+	function OnDropTargetOutils (target, evt){
+    	var image = new Image();
+    	image.src = localStorage.getItem('SrcCarte');
+    	image.id = localStorage.getItem('IdCarte');
+     	target.replaceChild(image, target.childNodes[0]);
+      	evt.preventDefault();
+      	return false;  
+    }
+  
+function OuvrirFenetre(page) 
+	{
+	window.open(page,"popup","scrollbars=yes,left=300,width=400,height=500,");
+	}
+function fermer() { 
+	opener=self; 
+	self.close(); 
+	} 
+  
+function FuncBtnOver(Btn){
+if (Btn.className != 'FuncButtonDown'){Btn.className = 'FuncButtonUp';}
+}
+function FuncBtnOut(Btn){
+Btn.className = 'FuncButton';
+}
+function FuncBtnDown(Btn){
+Btn.className = 'FuncButtonDown';
+}
+function noVirgule(obj)
+{
+obj.value=obj.value.replace(/,/g,'.');
+obj.value=obj.value.replace(/ /g,'');
+}
+
+function correction1(){
+		if (document.form1.elements[0].value == "y") {document.form1.elements[0].style.color ="black"}
+		else {document.form1.elements[0].style.color ="red"};
+		if (document.form1.elements[1].value == "1.8x") {document.form1.elements[1].style.color ="black"}
+		else {document.form1.elements[1].style.color ="red"};
+		if (document.form1.elements[2].value == "+") {document.form1.elements[2].style.color ="black"}
+		else {document.form1.elements[2].style.color ="red"};
+		if (document.form1.elements[3].value == 32) {document.form1.elements[3].style.color ="black"}
+		else {document.form1.elements[3].style.color ="red"};
+		if ((document.form1.elements[0].value == "y") && (document.form1.elements[1].value == "1.8x")
+		&& (document.form1.elements[2].value == "+") && (document.form1.elements[3].value == 32)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction2(){
+		if (document.form2.elements[0].value == 14) {document.form2.elements[0].style.color ="black"}
+		else {document.form2.elements[0].style.color ="red"};
+		if (document.form2.elements[1].value == 23) {document.form2.elements[1].style.color ="black"}
+		else {document.form2.elements[1].style.color ="red"};
+		if (document.form2.elements[2].value == 32) {document.form2.elements[2].style.color ="black"}
+		else {document.form2.elements[2].style.color ="red"};
+		if (document.form2.elements[3].value == 41) {document.form2.elements[3].style.color ="black"}
+		else {document.form2.elements[3].style.color ="red"};
+		if (document.form2.elements[4].value == 50) {document.form2.elements[4].style.color ="black"}
+		else {document.form2.elements[4].style.color ="red"};
+		if (document.form2.elements[5].value == 59) {document.form2.elements[5].style.color ="black"}
+		else {document.form2.elements[5].style.color ="red"};
+		if (document.form2.elements[6].value == 68) {document.form2.elements[6].style.color ="black"}
+		else {document.form2.elements[6].style.color ="red"};
+		if (document.form2.elements[7].value == 77) {document.form2.elements[7].style.color ="black"}
+		else {document.form2.elements[7].style.color ="red"};
+		if (document.form2.elements[8].value == 86) {document.form2.elements[8].style.color ="black"}
+		else {document.form2.elements[8].style.color ="red"};
+		if ((document.form2.elements[0].value == 14) && (document.form2.elements[1].value == 23)
+		&& (document.form2.elements[2].value == 32) && (document.form2.elements[3].value == 41)
+		&& (document.form2.elements[4].value == 50) && (document.form2.elements[5].value == 59)
+		&& (document.form2.elements[6].value == 68) && (document.form2.elements[7].value == 77)
+		&& (document.form2.elements[8].value == 86)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction3(){
+		if (document.form3.elements[0].value == "ex12") {document.form3.elements[0].style.color ="black"}
+		else {document.form3.elements[0].style.color ="red"};
+		if (document.form3.elements[1].value == "ex14") {document.form3.elements[1].style.color ="black"}
+		else {document.form3.elements[1].style.color ="red"};
+		if (document.form3.elements[2].value == "ex17") {document.form3.elements[2].style.color ="black"}
+		else {document.form3.elements[2].style.color ="red"};
+		if ((document.form3.elements[0].value == "ex12") && (document.form3.elements[1].value == "ex14")
+		&& (document.form3.elements[2].value == "ex17") ){
+			alert("Bien, vous pouvez passer à la suite. Observez auparavant la courbe obtenue...");
+			voircourbe();}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+		
+		
+function cache()
+	{Courbe.style.display = "none";	}
+	
+function voircourbe()
+	{Points.style.display = "none";
+	Courbe.style.display = "block"}
+
+		
+  </script>
+  
+</head>
+<body onload="cache()" ondragover="return false" ondrop="OnBadDropTarget(this, event);" >
+<header>Les dangers de la température.
+<h1>Auteurs: Rita SOUDANT (STMS) et Daniel GENELLE (Maths-Sciences) &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(Optimisé pour Mozilla Firefox.)&nbsp;&nbsp;
+	<div id="fermer"><input value="Fermer cette feuille de cours en action." onclick="window.close()"  type="button"></div>
+	</h1 >
+</header>
+
+<center><p class="consigne">Pour pouvoir lire les mots de vocabulaire cachés (fond jaune), il suffit de passer la souris sur le mot.<br>
+</center></p>
+<h3>
+<sommaire><a href= "Temperature_3.html#Part1">Les objectifs:</a></sommaire><br>
+<sommaire><a href= "Temperature_3.html#Part2">Activité 1: Les dangers de la température.</a></sommaire><br>
+<sommaire><a href= "Temperature_3.html#Part3">Activité 2 : La conversion Celsius à Fahrenheit</a></sommaire><br>
+<sommaire><a href= "Temperature_3.html#Part4">Activité 3 : Plaie et brûlure</a></sommaire><br>
+</h3><br>
+<div id = "Part1">
+<h2><souligne>Les objectifs:</souligne></h2>
+</div>
+<h3>
+<vert>-	Surveiller l’état de santé de la personne<br>
+-	Reconnaitre une fonction affine (tableau de valeurs, courbe représentative, coefficient directeur et ordonnée à 
+l’origine)<br>
+-	Définir plaies, brûlures<br>
+-	Citer l’agent responsable ou les mécanismes d’apparitiondes plaies, brûlures<br>
+-	Enoncer les signes cliniques, les conséquences et évolutions potentielles.</vert><br><br>
+<u>Situation professionnelle :</u><br>
+Vous évoluez au sein de la Pouponnière de Dainville comme auxiliaire de soins. Vous vous occupez des nouveaux nés 
+admis récemment. L’infirmière attache beaucoup d’importance à la surveillance de la température des nouveau-nés ainsi 
+que de l’environnement dans lequel ils se situent. Elle vous informe sur les mesures à prendre en conséquence. Vous 
+vous interrogez sur la façon de faire ce travail au Royaume-Uni où vous devez prochainement faire votre PFMP dans le 
+cadre d’ERASMUS +.
+</h3>
+<div id = "Part2">
+<h2><souligne>Activité 1: Les dangers de la température.</souligne></h2>
+</div>
+<h3>
+<rouge>Conseil: regarde la vidéo ci-dessous.</rouge><br>
+<a href="https://www.youtube.com/watch?v=mnrIsSdtDZw" title="Les essentiels de Jamy" target="_blank">Vidéo : Les essentiels de Jamy : (2 min 46)</a><br><br>
+<center><p class="consigne"><u>Travail à faire:</u> A l’aide de la vidéo et du document 1, donner les différents risques liés à des 
+températures élevées et indiquer les publics à risques (travail à réaliser en binôme).
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</p></center>
+<center><table border="1" cellpadding="5" cellspacing="5" >
+<tr>
+<th><rouge1><u>Document 1: Les risques de la température pour le corps humain. Extrait magazine de la santé 26/07/2018.</u></rouge1></th>
+</tr>
+<tr>
+<td><u><b>Quels sont les risques liés à des températures élevées ?</b></u><br><br> 
+…/…<br><br>
+<b>Un risque d'hyperthermie</b><br><br>
+Également appelée "coup de chaleur", l'hyperthermie est l'une des affections les plus courantes liées à l’exposition 
+prolongée à une forte chaleur. Une urgence médicale caractérisée par des symptômes spécifiques : température 
+corporelle supérieure ou égale à 40 °C, troubles de la conscience marqués (perte de connaissance, convulsions 
+fréquentes,) et chute importante de la tension artérielle.<br><br>
+Les personnes les plus à risque de coup de chaleur :<br>
+<ul>
+<li>les personnes  âgées,</li>
+<li><u>les patients prenant certains médicaments</u> (diurétiques…),</li>
+<li>les sportifs ou toute personne effectuant un gros effort physique par temps chaud.</li>
+</ul>
+
+<b>Quand le corps perd trop d'eau et de sels minéraux</b><br><br>
+Une <u>longue exposition au soleil</u> peut aussi provoquer d'autres affections que sont <b>l'épuisement et la déshydratation</b>, 
+notamment chez les personnes âgées, les <u>nourrissons</u> et les jeunes enfants, et les sportifs.<br>
+<ul>
+<li><u>L'épuisement</u> est causé par une perte excessive d’eau et de sels minéraux et peut se manifester par une <b>température 
+corporelle comprise entre 38 et 40 °C</b>, une sensation de faiblesse, des maux de tête, des vertiges, des nausées et/ou 
+des vomissements et une respiration rapide. </li>
+<li><u>La déshydratation</u> correspond elle aussi à un manque d’eau et de sels minéraux dans l’organisme, dont les premiers 
+signes sont la soif, une sécheresse des lèvres et une <b>fatigue anormale</b> et/ou un affaiblissement. </li>
+</ul>
+Selon le ministère de la Santé, "la déshydratation s’observe plus fréquemment chez les <u><b>travailleurs en plein air</b></u> et 
+les sportifs, les nourrissons et les personnes âgées. <br><br>
+<b>Ne pas trop s'exposer avant de se baigner</b><br><br>
+<b>L'hydrocution</b> est aussi un <u>accident fréquent en été</u> qui correspond à un refroidissement brutal de l'organisme.<br><br>
+Ce phénomène intervenant souvent à la suite d'une entrée trop rapide dans l’eau et dû à une trop grande différence de 
+température entre la peau et l'eau. Ce choc thermique peut entraîner <b>une perte de connaissance dans l'eau</b> et entraîner 
+la noyade. Les <b>causes de l'hydrocution</b> peuvent être de différentes natures, mais elles sont toutes liées à une 
+activité qui augmente la température du corps (bronzage prolongé, sport intensif, repas copieux ou alcoolisé).<br><br>
+<b>Sans oublier les risques d'insolation, de crampes, de dermite</b><br><br>
+Outre ces pathologies dues à la canicule, celle-ci cause parfois des affections révélant une mauvaise adaptation à la 
+chaleur. <u>La plus connue est l'<b>insolation</b></u>, liée à une <b>exposition directe au soleil</b>, qui se 
+manifeste par des maux de tête violents, un état de somnolence, des nausées et une fièvre élevée. <br><br>
+Une urgence médicale également car elle peut entraîner une perte de connaissance. Les sportifs et travailleurs en 
+extérieur, des personnes qui ont beaucoup transpiré en raison d'une activité soutenue, sont également susceptibles de 
+présenter <u><b>des crampes musculaires</b></u>, surtout au niveau des muscles des bras et des jambes. Un état qui nécessite de se 
+reposer dans un lieu frais et de <b>boire fréquemment</b> (un jus de fruits dilué dans de l’eau ou une boisson de 
+réhydratation).<br><br>
+Enfin, une <b>dermite (éruption cutanée de plaques rouges)</b> liée à <b>une transpiration excessive</b> peut causer des 
+démangeaisons, notamment chez les enfants.
+<br><br>
+</td>
+</tr>
+</table></center><br><br>
+<center><table border="1" cellpadding="5" cellspacing="5" >
+<tr>
+<th>Risques liés à la température</th>
+<th>Publics à risque</th>
+</tr>
+<tr>
+<td><b>Un risque d'hyperthermie:</b><br><br>
+<span id="rouge">« <u>le coup de chaleur »</u> : <br>température corporelle supérieure à 40°C</span></td>
+<td><span id="rouge">-	Personnes âgées,<br>
+-	Patients prenant certains médicaments (diurétiques par exemple)<br>
+-	Sportifs ou toute personne effectuant un gros effort physique par temps chaud.<br>
+-	Nourrissons et jeunes enfants<br></span></td>
+</tr>
+<tr>
+<td><b>Quand le corps perd trop d'eau et de sels minéraux:</b><br><br>
+<span id="rouge">-	<u>Epuisement, déshydratation :</u> perte <br>excessive d’eau et de sels minéraux</span></td>
+<td><span id="rouge">-	Personnes âgées<br>
+-	Jeunes enfants<br>
+-	Nourrissons<br>
+-	Sportifs<br>
+</span></td>
+</tr>
+<tr>
+<td><b>Ne pas trop s'exposer avant de se baigner:</b><br><br>
+<span id="rouge">-	<u>Hydrocution :</u> refroidissement <br>brutal de l’organisme</span></td>
+<td><span id="rouge">-	Tout le monde</span></td>
+</tr>
+<tr>
+<td><b>Risques d'insolation, de crampes, de dermite:</b><br><br>
+<span id="rouge">- Insolation: exposition directe au soleil.<br>
+- Dermite: éruption cutanée de plaques rouges.</td>
+<td><span id="rouge">-	Sportifs<br>
+-	Travailleurs en extérieur<br>
+-	Enfants<br>
+</span></td>
+</tr>
+<tr>
+<td><b><span id="rouge">Hypothermie:</span></b><br><br>
+-	Le corps n’assure plus les fonctions vitales
+</td>
+<td>- Tout le monde<br>
+</td>
+</tr>
+</table></center><br><br>
+</h3>
+<div id = "Part3">
+<h2><souligne>Activité 2 : La conversion Celsius à Fahrenheit</souligne></h2>
+</div>
+<h3>
+<u>Situation professionnelle :</u><br>
+Lors de votre prochaine PFMP qui s’effectuera au Royaume-Uni dans le cadre d’Erasmus +, vous serez amené à prendre 
+des températures et vous n’êtes pas sans savoir que l’unité n’est pas la même qu’en France.<br><br>
+La conversion d’une température exprimée en degré Celsius en degré Fahrenheit demande un peu de technique.  
+Pour obtenir le degré Fahrenheit à partir du degré Celsius, il faut multiplier le degré Celsius par 1,8 et ajouter 
+32 au résultat.<br><br>
+<u><decale>1)	Programme de calcul :</u></decale><br><br>
+</h3>
+<center><p class="consigne">Si x correspond à la température en °C et y la température en °F, écrire le programme 
+de calcul permettant d’obtenir y en fonction de x.<br>
+<rouge>Les opérateurs seront écrits dans les cases vertes. Il faut respecter majuscules et minuscules pour les inconnues.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction1()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_temperature_3.html#aide_temperature_1')" type="button"> 
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<h3>
+<form name="form1">
+<center><input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2" onkeyup="noVirgule(this);"> = 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);">
+&nbsp; <input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);"></center>
+</form><br>
+<u><decale>2)	Tableau de valeurs :</u></decale><br><br>
+</h3>
+<center><p class="consigne">Compléter le tableau de valeurs en utilisant la calculatrice graphique :<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction2()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_temperature_3.html#aide_temperature_2')" type="button"> 
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<h3>
+<form name="form2">
+<center><table border="1" cellpadding="5" cellspacing="5" >
+<tr>
+<td align="center">&nbsp;&nbsp;x&nbsp;&nbsp;</td>
+<td align="center">-10</td>
+<td align="center">-5</td>
+<td align="center">0</td>
+<td align="center">5</td>
+<td align="center">10</td>
+<td align="center">15</td>
+<td align="center">20</td>
+<td align="center">25</td>
+<td align="center">30</td>
+</tr>
+<tr>
+<td align="center">&nbsp;&nbsp;y&nbsp;&nbsp;</td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3" onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3" onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3" onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3" onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3" onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3" onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3" onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3" onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3" onkeyup="noVirgule(this);"></td>
+</tr>
+</table></center></form><br>
+<u><decale>3)	Représentation graphique :</u></decale><br><br>
+</h3>
+<center><p class="consigne">Représenter graphiquement les valeurs précédentes dans le repère suivant. Répondre aux questions. <br>
+Quelle série de points obtient-on ? peut-on relier les points ? <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction3()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_temperature_3.html#aide_temperature_3')" type="button"> 
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<h3>
+<form name="form3">
+La série de points correspondante est la série de couleur <select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex11'>rouge</option>
+<option value = 'ex12'>bleue</option><option value = 'ex13'>noire</option></select> .
+On <select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex14'>peut</option>
+<option value = 'ex15'>ne peut pas</option></select> relier ces points car il 
+<select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex16'>n'existe pas de points entre-eux</option>
+<option value = 'ex17'>existe une infinité de points entre-eux</option></select>.
+</form></h3>
+<center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="600" height ="600" style ="border :1px solid black">
+<g id = "courbe"> 
+<image xlink:href="images/Courbe.JPG"  id ="Courbe" width="600" height="600"/> 
+</g>
+<g id = "points"> 
+<image xlink:href="images/Points.JPG"  id ="Points" width="600" height="600"/> 
+</g>
+</svg></center><br><br>
+<h3>
+Quelle courbe obtient-on ?<br><br>
+<span id="rouge">On obtient une droite qui ne passe pas par l’origine du repère. Cette fonction est appelée fonction affine et a pour équation générale y = ax + b.</span><br><br>
+Dans le cas présent a vaut <span id="rouge">&nbsp;&nbsp;1,8&nbsp;&nbsp;</span>.  On appelle a <span id="rouge">le coefficient directeur de la droite</span>.<br>
+b vaut <span id="rouge">&nbsp;&nbsp;32&nbsp;&nbsp;</span>. On appelle b <span id="rouge">l’ordonnée à l’origine</span>. <br> 
+En effet, lorsque x vaut 0, y = 1,8(0) + 32 = 32.<br><br>
+N.B.  Pour convertir de degré Fahrenheit en degrés Celsius, on applique la formule.
+Degré Celsius = (degré Fahrenheit - 32) / 1,8 .
+</h3>
+<div id = "Part4">
+<h2><souligne>Activité 3 : Plaie et brûlure </souligne></h2>
+</div>
+<h3>
+Les dangers peuvent devenir extrêmes avec une température supérieure à 65 °C, c’est la brûlure.<br><br>
+<center><p class="consigne"><u>Travail à faire:</u> Après lecture des documents, répondre aux questions suivantes.
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</p></center>
+1)	<u>Définir une plaie et une brûlure, à l’aide du document 1.</u><br><br>
+Plaie : <span id="rouge">C’est une interruption de la continuité des tissus. Il y a plaie quand la peau ou une muqueuse est éraflée, 
+coupée ou arrachée.</span><br><br>
+Brûlure : <span id="rouge">C’est une destruction du tissu cutanée et éventuellement des tissus sous-jacents. Les brûlures peuvent 
+être d’origines variées : agent chimique, agent thermique… </span><br><br>
+<center><table border="1" cellpadding="5" cellspacing="5" >
+<tr>
+<th><rouge1><u>Document 1: Les lésions de la peau</u></rouge1></th>
+</tr>
+<tr>
+<td>Interruption dans la continuité des tissus : provoquée par la chaleur ou par d’autres agents physiques ou 
+chimiques (froid, électricité, acide…).<br>
+Lésion cutanée ou muqueuse.<br>
+Déterminer par une cause externe.<br>
+</td>
+</tr>
+</table></center><br><br>
+2)	<u>Compléter le tableau ci-dessous en vous aidant du document 2.</u><br><br>
+<center><table border="1" cellpadding="5" cellspacing="5" >
+<tr>
+<th>Type de brûlure</th>
+<th>Couches de la peau et <br>éléments atteints</th>
+<th>Aspects, signes</th>
+</tr>
+<tr>
+<td>Brûlure du 1<sup>er</sup> degré</td>
+<td><span id="rouge">Surface de l’épiderme.</span></td>
+<td>Erythème sans phlyctène. <br>Douleur</td>
+</tr>
+<tr>
+<td>Brûlure du 2<sup>ème</sup> degré <br>(superficiel et profond)</td>
+<td><span id="rouge">L’épiderme et les couches supérieures du derme.<br>
+Destruction des vaisseaux sanguins.</span></td>
+<td>Erythème important, phlyctène. <br>Douleur intense.</td>
+</tr>
+<tr>
+<td>Brûlure du 3<sup>ème</sup> degré</td>
+<td><span id="rouge">Destruction de l’épiderme, <br>du derme et des tissus sous-jacents (nerfs, <br>vaisseaux sanguins, muscles, os)</span></td>
+<td>Aspect jaunâtre, nécrosé. <br>Plaques noires ou rouge vif.</td>
+</tr>
+</table></center><br><br>
+<center><table border="1" cellpadding="5" cellspacing="5" >
+<th>document 2 : Les différents types de brûlures</th>
+<tr>
+<td align="center"><img draggable="false" ; src="images/brulure.JPG" alt="brulure.JPG" id="brulure"></td>
+</tr>
+</table></center>
+<center><p class="consigne">3)	Souligner dans le document 3 ci-dessous les facteurs de gravité des brûlures.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<rouge>Rechercher les réponses dans le texte. Si votre réponse est bonne, elle changera de couleur en passant la souris devant...</rouge>
+</p></center><br>
+<center><table border="1" cellpadding="5" cellspacing="5" >
+<tr>
+<th><rouge1><u>Document 3 : Les différents facteurs de gravité d’une brûlure</u></rouge1></th>
+</tr>
+<tr>
+<td>Plus <span id="noire">la surface brûlée</span> est importante, plus la brûlure est grave. La surface brûlée s’exprime en pourcentage de 
+la surface corporelle. Une brûlure est grave quand elle dépasse 15 % de la surface corporelle chez l’adulte, et 5 % 
+de la surface du corps de l’enfant.<br><br>
+<span id="noire">La profondeur de la brûlure</span> est un autre facteur de gravité. Une brûlure du 3<sup>ème</sup> degré est toujours grave, notamment 
+en raison de l’atteinte des tissus sous-jacents, des risques infectieux et des éventuelles difficultés de 
+cicatrisation. Les brûlures <span id="noire">au visage, aux mains, aux organes génitaux</span> et au niveau <span id="noire">des articulations</span> présentent une 
+gravité particulière en raison des risques infectieux et/ou fonctionnels.<br><br>
+<span id="noire">L’agent causal (chaleur, acide…)</span> a également une influence sur la sévérité des brûlures. Par exemple, une brûlure due 
+à un courant électrique de forte intensité est souvent très grave à cause des lésions profondes au niveau musculaire.<br><br>
+<span id="noire">L’état de santé du sujet</span> est aussi à prendre en considération : une brûlure est toujours plus grave chez un jeune 
+enfant, une personne âgée ou une personne malade (personne diabétique, immuno-déprimée…).
+</td>
+</tr>
+</table></center><br>
+</h3>
+
+<br><br><br><br>
+
+</body>
+</html>

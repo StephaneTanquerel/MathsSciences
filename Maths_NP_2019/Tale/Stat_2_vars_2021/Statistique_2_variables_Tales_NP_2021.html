@@ -1,0 +1,875 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html lang="fr">
+<?xml version="1.0" encoding="utf-8"?> 
+<head>
+ <meta charset="utf-8" />
+        <link rel="stylesheet" href="Style_statistique_2_variables_Tales.css" />
+		
+  <title>Statistique à deux variables NP 2021.</title>
+
+  <script type="text/javascript">
+   
+  function OnDragStart (target, evt)
+    {
+      evt.dataTransfer.effectAllowed = "copy";
+      evt.dataTransfer.setData("IdElement", target.id);
+      return false;
+    } 
+    function OnDropTarget (target, evt) {
+      var id = evt.dataTransfer.getData("IdElement");
+      evt.dataTransfer.dropEffect = "copy";
+      target.replaceChild(document.getElementById(id).cloneNode(true), target.childNodes[0]);
+      evt.preventDefault();
+      return false;  
+    }
+    function OnDropTargetOutils (target, evt){
+    	var image = new Image();
+    	image.src = localStorage.getItem('SrcCarte');
+    	image.id = localStorage.getItem('IdCarte');
+     	target.replaceChild(image, target.childNodes[0]);
+      	evt.preventDefault();
+      	return false;  
+    } 
+  
+function OuvrirFenetre(page) 
+	{
+	window.open(page,"popup","scrollbars=yes,left=50,width=400,height=500,");
+	}
+function fermer() { 
+	opener=self; 
+	self.close(); 
+	} 
+  
+function FuncBtnOver(Btn){
+if (Btn.className != 'FuncButtonDown'){Btn.className = 'FuncButtonUp';}
+}
+function FuncBtnOut(Btn){
+Btn.className = 'FuncButton';
+}
+function FuncBtnDown(Btn){
+Btn.className = 'FuncButtonDown';
+}
+function noVirgule(obj)
+{
+obj.value=obj.value.replace(/,/g,'.');
+obj.value=obj.value.replace(/ /g,'');
+}
+
+
+function correction1(){
+		if (document.form1.elements[0].value == 24.2) {document.form1.elements[0].style.color ="black"}
+		else {document.form1.elements[0].style.color ="red"};
+		if (document.form1.elements[1].value == 42.6) {document.form1.elements[1].style.color ="black"}
+		else {document.form1.elements[1].style.color ="red"};
+		if (document.form1.elements[2].value == 0.9898) {document.form1.elements[2].style.color ="black"}
+		else {document.form1.elements[2].style.color ="red"};
+		if ((document.form1.elements[0].value == 24.2) && (document.form1.elements[1].value == 42.6)
+		&& (document.form1.elements[2].value == 0.9898)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}	
+function correction2(){
+		if (document.form2.elements[0].value == 212) {document.form2.elements[0].style.color ="black"}
+		else {document.form2.elements[0].style.color ="red"};
+		if (document.form2.elements[1].value == 284.6) {document.form2.elements[1].style.color ="black"}
+		else {document.form2.elements[1].style.color ="red"};
+		if ((document.form2.elements[0].value == 212) && (document.form2.elements[1].value == 284.6)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}	
+function correction3(){
+		if (document.form3.elements[0].value == 0.9993) {document.form3.elements[0].style.color ="black"}
+		else {document.form3.elements[0].style.color ="red"};
+		if (document.form3.elements[1].value == 0.9995) {document.form3.elements[1].style.color ="black"}
+		else {document.form3.elements[1].style.color ="red"};
+		if (document.form3.elements[2].value == "ex12") {document.form3.elements[2].style.color ="black"}
+		else {document.form3.elements[2].style.color ="red"};
+		if ((document.form3.elements[0].value == 0.9993) && (document.form3.elements[1].value == 0.9995)
+		&& (document.form3.elements[2].value == "ex12")){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction4(){
+		if (document.form4.elements[0].value == -0.33) {document.form4.elements[0].style.color ="black"}
+		else {document.form4.elements[0].style.color ="red"};
+		if (document.form4.elements[1].value == "+") {document.form4.elements[1].style.color ="black"}
+		else {document.form4.elements[1].style.color ="red"};
+		if (document.form4.elements[2].value == 5) {document.form4.elements[2].style.color ="black"}
+		else {document.form4.elements[2].style.color ="red"};
+		if (document.form4.elements[3].value == "+") {document.form4.elements[3].style.color ="black"}
+		else {document.form4.elements[3].style.color ="red"};
+		if (document.form4.elements[4].value == 4.33) {document.form4.elements[4].style.color ="black"}
+		else {document.form4.elements[4].style.color ="red"};
+		if (document.form4.elements[5].value == "+") {document.form4.elements[5].style.color ="black"}
+		else {document.form4.elements[5].style.color ="red"};
+		if (document.form4.elements[6].value == 62.2) {document.form4.elements[6].style.color ="black"}
+		else {document.form4.elements[6].style.color ="red"};
+		if ((document.form4.elements[0].value == -0.33) && (document.form4.elements[1].value == "+")
+		&& (document.form4.elements[2].value == 5) && (document.form4.elements[3].value == "+") 
+		&& (document.form4.elements[4].value == 4.33) && (document.form4.elements[5].value == "+")
+		&& (document.form4.elements[6].value == 62.2)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}	
+function correction5(){
+		if (document.form5.elements[0].value == 224.32) {document.form5.elements[0].style.color ="black"}
+		else {document.form5.elements[0].style.color ="red"};
+		if (document.form5.elements[1].value == 275.5) {document.form5.elements[1].style.color ="black"}
+		else {document.form5.elements[1].style.color ="red"};
+		if ((document.form5.elements[0].value == 224.32) && (document.form5.elements[1].value == 275.5)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}		
+function correction6(){
+		if (document.form6.elements[0].value == "ex22") {document.form6.elements[0].style.color ="black"}
+		else {document.form6.elements[0].style.color ="red"};
+		if (document.form6.elements[1].value == "") {document.form6.elements[1].style.color ="black"}
+		else {document.form6.elements[1].style.color ="red"};
+		if (document.form6.elements[2].value == "") {document.form6.elements[2].style.color ="black"}
+		else {document.form6.elements[2].style.color ="red"};
+		if (document.form6.elements[3].value == -6.46) {document.form6.elements[3].style.color ="black"}
+		else {document.form6.elements[3].style.color ="red"};
+		if (document.form6.elements[4].value == "+") {document.form6.elements[4].style.color ="black"}
+		else {document.form6.elements[4].style.color ="red"};
+		if (document.form6.elements[5].value == 7.08) {document.form6.elements[5].style.color ="black"}
+		else {document.form6.elements[5].style.color ="red"};
+		if (document.form6.elements[6].value == "+") {document.form6.elements[6].style.color ="black"}
+		else {document.form6.elements[6].style.color ="red"};
+		if (document.form6.elements[7].value == 25.2) {document.form6.elements[7].style.color ="black"}
+		else {document.form6.elements[7].style.color ="red"};
+		if (document.form6.elements[8].value == 0.995) {document.form6.elements[8].style.color ="black"}
+		else {document.form6.elements[8].style.color ="red"};
+		if ((document.form6.elements[0].value == "ex22") && (document.form6.elements[1].value == "")
+		&& (document.form6.elements[2].value == "") && (document.form6.elements[3].value == -6.46) 
+		&& (document.form6.elements[4].value == "+") && (document.form6.elements[5].value == 7.08)
+		&& (document.form6.elements[6].value == "+") && (document.form6.elements[7].value == 25.2) 
+		&& (document.form6.elements[8].value == 0.995)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}		
+function correction7(){
+		if (document.form7.elements[0].value == 27.12) {document.form7.elements[0].style.color ="black"}
+		else {document.form7.elements[0].style.color ="red"};
+		if (document.form7.elements[1].value == 24.39) {document.form7.elements[1].style.color ="black"}
+		else {document.form7.elements[1].style.color ="red"};
+		if ((document.form7.elements[0].value == 27.12) && (document.form7.elements[1].value == 24.39)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction8(){
+		if (document.form8.elements[0].value == 0.13) {document.form8.elements[0].style.color ="black"}
+		else {document.form8.elements[0].style.color ="red"};
+		if (document.form8.elements[0].value == 0.13){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction9(){
+		if (document.form9.elements[0].value == "ex22") {document.form9.elements[0].style.color ="black"}
+		else {document.form9.elements[0].style.color ="red"};
+		if (document.form9.elements[1].value == "") {document.form9.elements[1].style.color ="black"}
+		else {document.form9.elements[1].style.color ="red"};
+		if (document.form9.elements[2].value == "") {document.form9.elements[2].style.color ="black"}
+		else {document.form9.elements[2].style.color ="red"};
+		if (document.form9.elements[3].value == 782.54) {document.form9.elements[3].style.color ="black"}
+		else {document.form9.elements[3].style.color ="red"};
+		if (document.form9.elements[4].value == "-") {document.form9.elements[4].style.color ="black"}
+		else {document.form9.elements[4].style.color ="red"};
+		if (document.form9.elements[5].value == 2932.32) {document.form9.elements[5].style.color ="black"}
+		else {document.form9.elements[5].style.color ="red"};
+		if (document.form9.elements[6].value == "+") {document.form9.elements[6].style.color ="black"}
+		else {document.form9.elements[6].style.color ="red"};
+		if (document.form9.elements[7].value == 3352) {document.form9.elements[7].style.color ="black"}
+		else {document.form9.elements[7].style.color ="red"};
+		if (document.form9.elements[8].value == 0.998) {document.form9.elements[8].style.color ="black"}
+		else {document.form9.elements[8].style.color ="red"};
+		if ((document.form9.elements[0].value == "ex22") && (document.form9.elements[1].value == "")
+		&& (document.form9.elements[2].value == "") && (document.form9.elements[3].value == 782.54) 
+		&& (document.form9.elements[4].value == "-") && (document.form9.elements[5].value == 2932.32)
+		&& (document.form9.elements[6].value == "+") && (document.form9.elements[7].value == 3352) 
+		&& (document.form9.elements[8].value == 0.998)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction10(){
+		if (document.form10.elements[0].value == 8) {document.form10.elements[0].style.color ="black"}
+		else {document.form10.elements[0].style.color ="red"};
+		if (document.form10.elements[1].value == 29976) {document.form10.elements[1].style.color ="black"}
+		else {document.form10.elements[1].style.color ="red"};
+		if ((document.form10.elements[0].value == 8) && (document.form10.elements[1].value == 29976)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction11(){
+		if (document.form11.elements[0].value == 12) {document.form11.elements[0].style.color ="black"}
+		else {document.form11.elements[0].style.color ="red"};
+		if (document.form11.elements[1].value == 80850) {document.form11.elements[1].style.color ="black"}
+		else {document.form11.elements[1].style.color ="red"};
+		if (document.form11.elements[2].value == "ex32") {document.form11.elements[2].style.color ="black"}
+		else {document.form11.elements[2].style.color ="red"};
+		if ((document.form11.elements[0].value == 12) && (document.form11.elements[1].value == 80850)
+		&& (document.form11.elements[2].value == "ex32")){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction12(){
+		if (qu_d1.checked==true){ 
+			if (document.form12.elements[1].value == 405.77) {document.form12.elements[1].style.color ="black"}
+			else {document.form12.elements[1].style.color ="red"};
+			if (document.form12.elements[2].value == 0.57) {document.form12.elements[2].style.color ="black"}
+			else {document.form12.elements[2].style.color ="red"};
+			if ((document.form12.elements[1].value == 405.77) && (document.form12.elements[2].value == 0.57)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+			}
+		if (qu_d2.checked==true){ 
+			if (document.form12.elements[4].value == 405.77) {document.form12.elements[4].style.color ="black"}
+			else {document.form12.elements[4].style.color ="red"};
+			if (document.form12.elements[5].value == 1.77) {document.form12.elements[5].style.color ="black"}
+			else {document.form12.elements[5].style.color ="red"};
+			if ((document.form12.elements[4].value == 405.77) && (document.form12.elements[5].value == 1.77)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+			else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+			}
+		}
+function correction13(){
+		if (document.form13.elements[0].value == 379188) {document.form13.elements[0].style.color ="black"}
+		else {document.form13.elements[0].style.color ="red"};
+		if (document.form13.elements[1].value == "ex31") {document.form13.elements[1].style.color ="black"}
+		else {document.form13.elements[1].style.color ="red"};
+		if ((document.form13.elements[0].value == 379188) && (document.form13.elements[1].value == "ex31")){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction14(){
+		if (document.form14.elements[0].value == 36.6) {document.form14.elements[0].style.color ="black"}
+		else {document.form14.elements[0].style.color ="red"};
+		if (document.form14.elements[1].value == 108.4) {document.form14.elements[1].style.color ="black"}
+		else {document.form14.elements[1].style.color ="red"};
+		if (document.form14.elements[2].value == 0.988) {document.form14.elements[2].style.color ="black"}
+		else {document.form14.elements[2].style.color ="red"};
+		if ((document.form14.elements[0].value == 36.6) && (document.form14.elements[1].value == 108.4)
+		&& (document.form14.elements[2].value == 0.988)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction15(){
+		if (document.form15.elements[0].value == 328) {document.form15.elements[0].style.color ="black"}
+		else {document.form15.elements[0].style.color ="red"};
+		if (document.form15.elements[0].value == 328) {
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction16(){
+		if (document.form16.elements[0].value == 11) {document.form16.elements[0].style.color ="black"}
+		else {document.form16.elements[0].style.color ="red"};
+		if (document.form16.elements[0].value == 11) {
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction17(){
+		if (document.form17.elements[0].value == 3.14) {document.form17.elements[0].style.color ="black"}
+		else {document.form17.elements[0].style.color ="red"};
+		if (document.form17.elements[1].value == "+") {document.form17.elements[1].style.color ="black"}
+		else {document.form17.elements[1].style.color ="red"};
+		if (document.form17.elements[2].value == 17.74) {document.form17.elements[2].style.color ="black"}
+		else {document.form17.elements[2].style.color ="red"};
+		if (document.form17.elements[3].value == "+") {document.form17.elements[3].style.color ="black"}
+		else {document.form17.elements[3].style.color ="red"};
+		if (document.form17.elements[4].value == 130.4) {document.form17.elements[4].style.color ="black"}
+		else {document.form17.elements[4].style.color ="red"};
+		if (document.form17.elements[5].value == 0.998) {document.form17.elements[5].style.color ="black"}
+		else {document.form17.elements[5].style.color ="red"};
+		if ((document.form17.elements[0].value == 3.14) && (document.form17.elements[1].value == "+")
+		&& (document.form17.elements[2].value == 17.74) && (document.form17.elements[3].value == "+") 
+		&& (document.form17.elements[4].value == 130.4) && (document.form17.elements[5].value == 0.998)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction18(){
+		if (document.form18.elements[0].value == 9) {document.form18.elements[0].style.color ="black"}
+		else {document.form18.elements[0].style.color ="red"};
+		if (document.form18.elements[0].value == 9) {
+			alert("Bien, vous venez de terminer la leçon.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}		
+  </script>
+  
+</head>
+<body onload="cache();">
+<header>Statistique à deux variables en terminale (Programme 2021) .
+<h1>Auteur: Daniel GENELLE &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(Optimisé pour Mozilla Firefox.)&nbsp;&nbsp;
+	<div id="fermer"><input value="Fermer cette feuille de cours en action." onclick="window.close()"  type="button"></div>
+	</h1 >
+</header>
+
+<center><p class="consigne">Pour pouvoir lire les mots de vocabulaire cachés (fond jaune), il suffit de passer la souris sur le mot.<br>
+</center></p>
+<center><div id = "Part0">
+<h2><souligne>Sommaire</souligne></h2>
+</div></center>
+<h3>
+<sommaire><a href= "Statistique_2_variables_Tales_NP_2021.html#Part1">I) Rappels de première :</a></sommaire><br>
+<sommaire><a href= "Statistique_2_variables_Tales_NP_2021.html#Part2">II)	Courbe de tendance :</a></sommaire><br>
+<sommaire><a href= "Statistique_2_variables_Tales_NP_2021.html#Part3">III)	Modèle d’ajustement :</a></sommaire><br>
+<sommaire><a href= "Statistique_2_variables_Tales_NP_2021.html#Part4">IV)	Exercices :</a></sommaire><br>
+<sommaire1><a href= "Statistique_2_variables_Tales_NP_2021.html#Part4">Exercice résolu :</a></sommaire1><br>
+<sommaire1><a href= "Statistique_2_variables_Tales_NP_2021.html#Part5">Exercice N°1: </a></sommaire1><br>
+<sommaire1><a href= "Statistique_2_variables_Tales_NP_2021.html#Part6">Exercice N°2 : </a></sommaire1><br>
+<sommaire1><a href= "Statistique_2_variables_Tales_NP_2021.html#Part7">Exercice N°3 : </a></sommaire1><br>
+</h3>
+<div id = "Part1">
+<h2><souligne>I)	Rappels de première :</souligne></h2>
+</div>
+<h3>
+
+<center><table border="2" cellpadding="2" cellspacing="2" >
+<tr>
+<td><grand>&#9786;</grand> Une série statistique qui possède <span class="rouge">deux caractères quantitatifs</span> est 
+dite <span class="rouge">à deux variables</span>. Ces valeurs sont de la forme <span class="rouge">(x<sub>i</sub> ; y<sub>i</sub>)</span>.<br>
+Pour représenter graphiquement une série statistique à deux variables, on place les points <span class="rouge">M(x<sub>i</sub> ; y<sub>i</sub>)</span> 
+dans <span class="rouge">un repère orthogonal</span>.<br>
+L’ensemble des points est appelé <span class="rouge">nuage de points</span>. On peut déterminer un point moyen 
+G(<dessus>x</dessus> ; <dessus>y</dessus>).<br>
+Lorsque les points d’un nuage de points paraissent presque alignés, il existe une relation (<span class="rouge">corrélation</span>) 
+entre les deux variables. On peut réaliser <span class="rouge">un ajustement affine</span>, c'est-à-dire tracer 
+<span class="rouge">une droite</span> qui passe par <span class="rouge">le point moyen</span> et qui passe <span class="rouge"> 
+au plus près de l’ensemble des points</span>.
+</td>
+</tr>
+</table></center><br><br>
+<rouge>Conseil: regarde la vidéo ci-dessous de la série m@ths et ticques.</rouge><br>
+<a href="https://www.youtube.com/watch?v=vdEL0MOKAIg" title="Déterminer et tracer la droite d'ajustement" target="_blank">Vidéo : Déterminer et tracer la droite d'ajustement : ( 10 min 10 )</a><br><br>
+<center><table border="2" cellpadding="2" cellspacing="2" >
+<tr>
+<td><grand>&#9786;</grand> En utilisant les TIC (techniques informatique de calculs), on peut juger de la qualité 
+d’une <span class="rouge">corrélation</span> en calculant <span class="rouge">le coefficient de détermination r<sup>2</sup></span>.
+Une corrélation est forte quand r<sup>2</sup> se rapproche  de <span class="rouge">&nbsp;&nbsp;1&nbsp;&nbsp;</span>.
+</td>
+</tr>
+</table></center><br><br>
+<center><table border="2" cellpadding="2" cellspacing="2" >
+<tr>
+<td><grand>&#9786;</grand> L’ajustement affine donnant une <span class="rouge">tendance</span>, on peut l’utiliser pour 
+faire <span class="rouge">des prévisions, des estimations</span> sur d’autres valeurs que celles observées.<br>
+On dit qu’on <span class="rouge">extrapole</span> quand on cherche une valeur <span class="rouge">au delà</span> de 
+l’intervalle des valeurs étudiées et qu’on <span class="rouge">interpole</span> quand on cherche une valeur <span class="rouge">dans</span> 
+l’intervalle des valeurs étudiées.
+</td>
+</tr>
+</table></center><br><br>
+</h3>
+<center><sommaire><a href= "Statistique_2_variables_Tales_NP_2021.html#Part0">Retour au sommaire</a></sommaire><br></center>
+<div id = "Part2">
+<h2><souligne>II)	Courbe de tendance :</souligne></h2>
+<h3>
+Une plate forme de films en streaming vient d’entamer sa cinquième année. L’évolution du nombre d’abonnés dans le 
+monde est donnée dans le tableau suivant :<br><br>
+<center><table border="2" cellpadding="2" cellspacing="2" >
+<tr>
+<th>Rang de l'année (x<sub>i</sub>)</th>
+<th>Nombre d'abonnées<br> (en millions) (y<sub>i</sub>)</th>
+</tr>
+<tr>
+<td align="center">1</td>
+<td align="center">71</td>
+</tr>
+<tr>
+<td align="center">2</td>
+<td align="center">89</td>
+</tr>
+<tr>
+<td align="center">3</td>
+<td align="center">110</td>
+</tr>
+<tr>
+<td align="center">4</td>
+<td align="center">139</td>
+</tr>
+<tr>
+<td align="center">5</td>
+<td align="center">167</td>
+</tr>
+</table></center><br><br>
+<center><p class="consigne">A partir de la calculatrice, faire apparaitre le nuage de points correspondant à cette 
+série statistique à deux variables. Donner l’équation de la droite de régression ainsi que le coefficient r<sup>2</sup> 
+(Arrondir r<sup>2</sup> au dix millième).<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction1()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_statistique_2_variables_Tales.html#aide_statistique_2_variables_Tales_1')" type="button"> <rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<rouge>Conseil: regarde la vidéo ci-dessous de la série m@ths et ticques.</rouge><br>
+<a href="https://www.youtube.com/watch?v=AYfsjiwsW00" title="Afficher la droite d’ajustement avec la Casio 35+" target="_blank">Vidéo : Afficher la droite d’ajustement avec la Casio 35+ : ( 4 min 06 )</a><br><br>
+<rouge>Conseil: regarde la vidéo ci-dessous de la série m@ths et ticques.</rouge><br>
+<a href="https://www.youtube.com/watch?v=lC1lfgYE51s" title="Afficher la droite d’ajustement avec une T.I. 83" target="_blank">Vidéo : Afficher la droite d’ajustement avec une T.I. 83 : ( 5 min 15 )</a><br><br>
+<rouge>Conseil: regarde la vidéo ci-dessous.</rouge><br>
+<a href="https://youtu.be/jqH1YfL_CdU" title="Afficher la droite d’ajustement avec une Numworks" target="_blank">Vidéo : Afficher la droite d’ajustement avec une Numworks : ( 1 min 13 )</a><br><br>
+<form name="form1"> 
+<center>L’équation de la droite de régression est y = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">x 
++ <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">   
+avec r<sup>2</sup> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);">.<br></br>
+</center></form>
+<center><p class="consigne">Si la courbe d’abonnés se poursuit en ce sens quel pourrait être le nombre d’abonnés :<br>
+- dans deux ans ?<br>
+- dans cinq ans ?<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction2()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_statistique_2_variables_Tales.html#aide_statistique_2_variables_Tales_2')" type="button"> <rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p><form name="form2"> 
+Dans deux ans le nombre d’abonnés sera de <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);"> millions.<br>
+Dans cinq ans le nombre d’abonnés sera de <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);"> millions.<br><br>
+</form></center>
+<center><p class="consigne">Le choix de ce mode d’ajustement était-il le meilleur ?
+Déterminer r<sup>2</sup> pour un ajustement polynomial de degré 2 et de debré 3. Quel est le meilleur ajustement ?  
+<rouge>(Les valeurs seront arrondies au dix millième.)</rouge><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction3()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_statistique_2_variables_Tales.html#aide_statistique_2_variables_Tales_3')" type="button"> <rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<rouge>Conseil: regarde la vidéo ci-dessous.</rouge><br>
+<a href="https://youtu.be/5BhuuU2Gouk" title="Afficher d'autres modèles d'ajustement avec une Numworks" target="_blank">Vidéo : Afficher d'autres modèles d’ajustement avec une Numworks : ( 1 min 17 )</a><br><br>
+On identifie le symbole d’ajustement polynomial de degré 2 sur :<br><br>
+-	Une Casio par le symbole  <img draggable="false" src="images/Casio_2.JPG" alt="Casio_2.JPG" id="Casio_2"><br>
+-	Une T.I. par le symbole <img draggable="false" src="images/TI_2.JPG" alt="TI_2.JPG" id="TI_2"><br><br>  
+On identifie le symbole d’ajustement polynomial de degré 3 sur :<br><br>
+-	Une Casio par le symbole  <img draggable="false" src="images/Casio_3.JPG" alt="Casio_3.JPG" id="Casio_3"><br>
+-	Une T.I. par le symbole <img draggable="false" src="images/TI_3.JPG" alt="TI_3.JPG" id="TI_3"><br><br>    
+<center><form name="form3"> 
+Pour un ajustement polynomial de degré 2:  r<sup>2</sup> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);"><br><br>
+Pour un ajustement polynomial de degré 3:  r<sup>2</sup> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);"><br><br>
+Le meilleur ajustement est l’ajustement <select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex11'>polynomial de degré 2</option>
+<option value = 'ex12'>polynomial de degré 3</option></select>.<br><br>
+</form></center>
+<center><p class="consigne">Ecrire l’équation de la courbe d’ajustement choisi  (arrondir les coefficients au centième si nécessaire):<br>
+<rouge>(Ne rien écrire dans les cases inutiles, on mettra les opérateurs + ou - dans les cases vertes...)</rouge><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction4()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_statistique_2_variables_Tales.html#aide_statistique_2_variables_Tales_4')" type="button"> <rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p><form name="form4"> 
+y = <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);">x<sup>3</sup> 
+&nbsp;<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1"onkeyup="noVirgule(this);">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);">x<sup>2</sup> 
+&nbsp;<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1"onkeyup="noVirgule(this);">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);">x 
+&nbsp;<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1"onkeyup="noVirgule(this);">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);">.<br><br>
+</form></center>
+<center><p class="consigne">Puisque la courbe d’abonnés ne correspond pas à une régression linéaire. Refaire les 
+calculs afin d’obtenir le nombre d’abonnés dans deux ans puis dans cinq ans (Penser à utiliser le mode tableau de 
+votre calculatrice).<br>
+<rouge>(Les valeurs seront arrondies à l'unité si nécessaire.)</rouge>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction5()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_statistique_2_variables_Tales.html#aide_statistique_2_variables_Tales_5')" type="button"> <rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p>
+<form name="form5"> 
+Dans deux ans le nombre d’abonnés sera de <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);"> millions.<br>
+Dans cinq ans le nombre d’abonnés sera de <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);"> millions.<br><br>
+</form></center>
+On constate que les valeurs sont différentes des précédentes, il est donc nécessaire d’obtenir une courbe de tendance 
+pour laquelle le coefficient r<sup>2</sup> est le plus proche possible de 1.<br><br>
+</h3>
+<center><sommaire><a href= "Statistique_2_variables_Tales_NP_2021.html#Part0">Retour au sommaire</a></sommaire><br></center>
+<div id = "Part3">
+<h2><souligne>III)	Modèle d’ajustement :</souligne></h2>
+</div>
+<h3>
+L’observation des points tracés par un outil graphique (calculatrice ou logiciel) nous permet de déterminer le modèle 
+d’ajustement le plus approprié. Ce modèle est choisi en observant la forme du nuage de points parmi les ajustements 
+suivants :<br><br>
+<center><table border="2" cellpadding="2" cellspacing="2" >
+<tr>
+<th>Affine : y = ax + b</th>
+<th>Polynomial d’ordre 2 : y = ax<sup>2</sup> + bx + c</th>
+</tr>
+<tr>
+<td align="center"><img draggable="false" src="images/Lineaire.JPG" alt="Lineaire.JPG" id="Lineaire"></td>
+<td align="center"><img draggable="false" src="images/Ordre2.JPG" alt="Ordre2.JPG" id="Ordre2"></td>
+</tr>
+<tr>
+<th>Polynomial d’ordre 3 : y = ax<sup>3</sup> + bx<sup>2</sup> + cx + d</th>
+<th>Logarithmique : y = a.lnx + b</th>
+</tr>
+<tr>
+<td align="center"><img draggable="false" src="images/Ordre3.JPG" alt="Ordre3.JPG" id="Ordre3"></td>
+<td align="center"><img draggable="false" src="images/Logarithmique.JPG" alt="Logarithmique.JPG" id="Logarithmique"></td>
+</tr>
+<tr>
+<th>Exponentiel : y = a.b<sup>x</sup> ou y = a.e<sup>bx</sup></th>
+<th>Puissance : y = a<sup>x</sup></th>
+</tr>
+<tr>
+<td align="center"><img draggable="false" src="images/Exponentiel.JPG" alt="Exponentiel.JPG" id="Exponentiel"></td>
+<td align="center"><img draggable="false" src="images/Puissance.JPG" alt="Puissance.JPG" id="Puissance"></td>
+</tr>
+</table></center><br><br>
+<u>Remarque :</u> Lorsque l’on choisit un ajustement polynomial, on peut remarquer que plus l’ordre grandit, plus la 
+valeur de r<sup>2</sup> se rapproche de 1. On obtient de ce fait des fonctions plus compliquées. Il faudra plus 
+regarder l’allure de la courbe pour faire son choix.<br><br>
+</h3>
+<center><sommaire><a href= "Statistique_2_variables_Tales_NP_2021.html#Part0">Retour au sommaire</a></sommaire><br></center>
+<div id = "Part4">
+<h2><souligne>IV)	Exercices :</souligne></h2>
+<h2><souligne2>Exercice résolu : </souligne2></h2>
+</div>
+<h3>
+On donne la série statistique quantitative à deux variables suivante.<br><br>
+<center><table border="2" cellpadding="2" cellspacing="2" >
+<tr>
+<th>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;x<sub>i</sub>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</th>
+<td align="center">2</td>
+<td align="center">3</td>
+<td align="center">4</td>
+<td align="center">7</td>
+<td align="center">11</td>
+<td align="center">14</td>
+</tr>
+<tr>
+<th>y<sub>i</sub></th>
+<td align="center">12</td>
+<td align="center">14,8</td>
+<td align="center">17,3</td>
+<td align="center">22,8</td>
+<td align="center">24,2</td>
+<td align="center">21,8</td>
+</tr>
+</table></center><br><br>
+a)	Représenter la série statistique par un nuage de points à l’aide de la calculatrice.<br><br>
+<center><table border="2" cellpadding="2" cellspacing="2" >
+<tr>
+<th>CASIO</th>
+<th>T.I.</th>
+<th>NUMWORKS</th>
+</tr>
+<tr>
+<td align="center"><img draggable="false" src="images/Casio_1.JPG" alt="Casio_1.JPG" id="Casio_1"></td>
+<td align="center"><img draggable="false" src="images/TI_1.JPG" alt="TI_1.JPG" id="TI_1"></td>
+<td align="center"><h1>Cette calculatrice propose une régression linéaire<br> par défaut.</h1><img draggable="false" src="images/Numworks_1.JPG" alt="Numworks_1.JPG" id="Numworks_1"></td>
+</tr>
+</table></center><br><br>
+b)	Choisir l’ajustement le plus approprié pour cette série.<br><br>
+<span class="rouge">L’allure de la courbe nous incite à choisir une fonction polynomiale d’ordre deux.</span><br><br>
+c)	Donner l’expression de cette fonction en arrondissant les coefficients de la fonction au centième. Donner la 
+valeur de r<sup>2</sup> (arrondir au millième).<br><br>
+<center><table border="2" cellpadding="2" cellspacing="2" >
+<tr>
+<th>CASIO</th>
+<th>T.I.</th>
+<th>NUMWORKS</th>
+</tr>
+<tr>
+<td align="center"><img draggable="false" src="images/Casio_4.JPG" alt="Casio_4.JPG" id="Casio_4"></td>
+<td align="center"><img draggable="false" src="images/TI_4.JPG" alt="TI_4.JPG" id="TI_4"></td>
+<td align="center"><img draggable="false" src="images/Numworks_4.JPG" alt="Numworks_4.JPG" id="Numworks_4"></td>
+</tr>
+</table></center><br><br>
+<span class="rouge">y = -0,19x<sup>2</sup> + 3,82x + 5,07&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;r<sup>2</sup> = 0,999.</span><br><br>
+d)	Déterminer la valeur de y (arrondie au dixième) si x vaut 9. Précisez s’il s’agit d’une interpolation ou d’une 
+extrapolation.<br><br>
+<span class="rouge">Il s’agit d’une interpolation (x se situe à l’interrieur du tableau). En effet, utilisons le mode 
+tableau de la calculatrice afin d’éviter de nombreux calculs.</span><br><br>
+<center><table border="2" cellpadding="2" cellspacing="2" >
+<tr>
+<th>CASIO</th>
+<th>T.I.</th>
+<th>NUMWORKS</th>
+</tr>
+<tr>
+<td align="center"><img draggable="false" src="images/Casio_5.JPG" alt="Casio_5.JPG" id="Casio_5"></td>
+<td align="center"><img draggable="false" src="images/TI_5.JPG" alt="TI_5.JPG" id="TI_5"></td>
+<td align="center"><img draggable="false" src="images/Numworks_5.JPG" alt="Numworks_5.JPG" id="Numworks_5"></td>
+</tr>
+</table></center><br><br>
+<span class="rouge">Si x = 9 alors y = 24,1.</span> <br><br>
+e)	Déterminer la valeur de x inférieure à 10 (arrondie au dixième) si y = 20. Pour cela tracer la fonction obtenue 
+précédemment et déterminer le point d’intersection avec la fonction y = 20.<br><br>
+<rouge>Conseil: Regarde la vidéo ci-dessous.</rouge><br>
+<a href="https://www.youtube.com/watch?v=BVf0eNnVNEc&feature=youtu.be" title="Déterminer une intersection avec une T.I.  " target="_blank">Vidéo : Déterminer une intersection avec une T.I.  (6 min 16) m@ths et ticques</a><br><br>
+<rouge>Conseil: Regarde la vidéo ci-dessous.</rouge><br>
+<a href="https://www.youtube.com/watch?v=CMbGipTptMA&feature=youtu.be" title="Déterminer une intersection avec une Casio " target="_blank">Vidéo : Déterminer une intersection avec une Casio  (6 min 13) m@ths et ticques</a><br><br>
+<center><table border="2" cellpadding="2" cellspacing="2" >
+<tr>
+<th>CASIO</th>
+<th>T.I.</th>
+<th>NUMWORKS</th>
+</tr>
+<tr>
+<td align="center"><img draggable="false" src="images/Casio_6.JPG" alt="Casio_6.JPG" id="Casio_6"></td>
+<td align="center"><img draggable="false" src="images/TI_6.JPG" alt="TI_6.JPG" id="TI_6"></td>
+<td align="center"><img draggable="false" src="images/Numworks_6.JPG" alt="Numworks_6.JPG" id="Numworks_6"></td>
+</tr>
+</table></center><br><br>
+<span class="rouge">Si y = 20 alors x = 5,3. (Résolution graphique)</span><br><br>
+</h3>
+</h3>
+<center><sommaire><a href= "Statistique_2_variables_Tales_NP_2021.html#Part0">Retour au sommaire</a></sommaire><br></center>
+<div id = "Part5">
+<h2><souligne2>Exercice N°1: </souligne2></h2>
+</div>
+<h3>
+On donne la série statistique quantitative à deux variables suivante.<br><br>
+<center><table border="2" cellpadding="2" cellspacing="2" >
+<tr>
+<th>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;x<sub>i</sub>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</th>
+<td align="center">0,1</td>
+<td align="center">0,3</td>
+<td align="center">0,5</td>
+<td align="center">0,7</td>
+<td align="center">0,9</td>
+</tr>
+<tr>
+<th>y<sub>i</sub></th>
+<td align="center">25,85</td>
+<td align="center">26,71</td>
+<td align="center">27,18</td>
+<td align="center">26,95</td>
+<td align="center">26,35</td>
+</tr>
+</table></center><br><br>
+<center><p class="consigne">a)	Représenter la série statistique par un nuage de points à l’aide de la calculatrice.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</p></center>
+<center><p class="consigne">b)	Choisir l’ajustement le plus approprié pour cette série, vous indiquerez la valeur de 
+r<sup>2</sup>. Les coefficients seronts arrondis au centième et r<sup>2</sup> au millième. 
+<rouge>(Attention toutes les cases ne sont pas nécessaires, ne rien écrire dans les cases inutiles, on mettra les 
+opérateurs + ou - dans les cases vertes, sauf s'il s'agit d'un signe pour le premier terme par exemple...)</rouge><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction6()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_statistique_2_variables_Tales.html#aide_statistique_2_variables_Tales_6')" type="button"> <rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p>
+<form name="form6"> 
+L’allure de la courbe nous incite à choisir une fonction <select name = 'ex2'> <option value = 'ex20'></option> <option value = 'ex21'>affine: y = ax + b</option>
+<option value = 'ex22'>polynomial d'ordre 2: y = ax^2 + bx + c</option>
+<option value = 'ex23'>polynomial d'ordre 3: y = ax^3 + bx^2 + cx + d</option>
+<option value = 'ex24'>logarithmique: y = a.lnx + b</option>
+<option value = 'ex25'>exponentielle: y = a.e^bx</option>
+<option value = 'ex26'>puissance: y = a^x</option></select>.<br><br>
+y = <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);">x<sup>3</sup> 
+&nbsp;<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1"onkeyup="noVirgule(this);">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);">x<sup>2</sup> 
+&nbsp;<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1"onkeyup="noVirgule(this);">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);">x 
+&nbsp;<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1"onkeyup="noVirgule(this);">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);">.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; r<sup>2</sup> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);">.<br><br>
+</form></center>
+<center><p class="consigne">c)	Par interpollation, déterminer la valeur de y (arrondie au centième) qui correspond à 
+x = 0,6. Par extrapollation, déterminer la valeur de y (arrondie au centième) qui correspond à x = 1,2.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction7()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_statistique_2_variables_Tales.html#aide_statistique_2_variables_Tales_7')" type="button"> <rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p>
+<form name="form7"> 
+Si x = 0,6 alors y = <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);"><br><br>
+Si x = 1,2 alors y = <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);"><br><br>
+</form></center>
+<center><p class="consigne">d)	Représenter graphiquement la fonction précédente sur [0 ; 1,6]. Déterminer sur 
+[0 ; 0,7] la valeur de x (arrondie au centième) qui correspond à y = 26.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction8()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_statistique_2_variables_Tales.html#aide_statistique_2_variables_Tales_8')" type="button"> <rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p>
+<form name="form8"> 
+Si y = 26 alors x = <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);"><br><br>
+</form></center>
+</h3>
+<center><sommaire><a href= "Statistique_2_variables_Tales_NP_2021.html#Part0">Retour au sommaire</a></sommaire><br></center>
+<div id = "Part6">
+<h2><souligne2>Exercice N°2: </souligne2></h2>
+</div>
+<h3>
+L’accompagnement du « très grand âge » devient un problème de société. Si en 2020 en France, on compte environ 21 000 centenaires, une étude prévoit qu’ils seront plus de 
+270 000 à l’horizon 2070.<br>
+On dispose des statistiques suivantes :<br><br>
+<center><table border="2" cellpadding="2" cellspacing="2" >
+<tr>
+<th>Années</th>
+<td align="center">1960</td>
+<td align="center">1970</td>
+<td align="center">1980</td>
+<td align="center">1990</td>
+<td align="center">2000</td>
+<td align="center">2010</td>
+<td align="center">2020</td>
+</tr>
+<tr>
+<th>Rang de l'année</th>
+<td align="center">1</td>
+<td align="center">2</td>
+<td align="center">3</td>
+<td align="center">4</td>
+<td align="center">5</td>
+<td align="center">6</td>
+<td align="center">7</td>
+</tr>
+<tr>
+<th>Nombre de centenaires</th>
+<td align="center">976</td>
+<td align="center">1 123</td>
+<td align="center">1 544</td>
+<td align="center">3 761</td>
+<td align="center">8 062</td>
+<td align="center">14 505</td>
+<td align="center">20 943</td>
+</tr>
+</table></center><br><br>
+<center><p class="consigne">a)	Représenter graphiquement le nuage de points (Rang de l’année ; Nombre de centenaires).
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</p></center>
+<center><p class="consigne">b)	Déterminer le meilleur ajustement après avoir précisé sa nature (arrondir les coefficients 
+au centième et r<sup>2</sup> au millième).
+<rouge>(Attention toutes les cases ne sont pas nécessaires, ne rien écrire dans les cases inutiles, on mettra les 
+opérateurs + ou - dans les cases vertes, sauf s'il s'agit d'un signe pour le premier terme par exemple...)</rouge><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction9()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_statistique_2_variables_Tales.html#aide_statistique_2_variables_Tales_9')" type="button"> <rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p>
+<form name="form9"> 
+L’allure de la courbe nous incite à choisir une fonction <select name = 'ex2'> <option value = 'ex20'></option> <option value = 'ex21'>affine: y = ax + b</option>
+<option value = 'ex22'>polynomial d'ordre 2: y = ax^2 + bx + c</option>
+<option value = 'ex23'>polynomial d'ordre 3: y = ax^3 + bx^2 + cx + d</option>
+<option value = 'ex24'>logarithmique: y = a.lnx + b</option>
+<option value = 'ex25'>exponentielle: y = a.e^bx</option>
+<option value = 'ex26'>puissance: y = a^x</option></select>.<br><br>
+y = <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);">x<sup>3</sup> 
+&nbsp;<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1"onkeyup="noVirgule(this);">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);">x<sup>2</sup> 
+&nbsp;<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1"onkeyup="noVirgule(this);">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);">x 
+&nbsp;<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1"onkeyup="noVirgule(this);">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);">.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; r<sup>2</sup> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);">.<br><br>
+</form></center>
+<center><p class="consigne">c)	Calculer le nombre de centenaires en 2030. 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction10()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_statistique_2_variables_Tales.html#aide_statistique_2_variables_Tales_10')" type="button"> <rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p>
+<form name="form10"> 
+En 2030, x = <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);">.
+Le nombre de centenaires sera <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);"><br><br>
+</form></center>
+<center><p class="consigne">d)	Cet ajustement confirme-t-il la prévision de 270 000 centenaire en 2070 ? <rouge>
+(Attention avec la casio, il vaut mieux se positionner sur le nombre affiché dans le tableau car cette dernière fait 
+une troncature et non un arrondi.)</rouge><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction11()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_statistique_2_variables_Tales.html#aide_statistique_2_variables_Tales_11')" type="button"> <rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p>
+<form name="form11"> 
+En 2070, x = <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);">.
+Le nombre de centenaires sera <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);">. 
+La prévision de 270 000 centenaires <select name = 'ex3'> <option value = 'ex30'></option> <option value = 'ex31'>est</option>
+<option value = 'ex32'>n'est pas</option></select> atteinte.<br><br>
+</form></center>
+<center><p class="consigne">e)	Les statisticiens préfèrent utiliser un ajustement exponentiel de la forme y = ae<sup>bx</sup>. 
+(avec la Casio et la Numworks) et de la forme y = a(b<sup>x</sup>) (avec la Casio ou la T.I.). 
+Donner l’équation de cet ajustement (les coefficients seront arrondis au centième) après avoir cocher le type de calculatrice utilisé.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction12()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_statistique_2_variables_Tales.html#aide_statistique_2_variables_Tales_12')" type="button"> <rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p>
+<form name="form12"> <input type= "radio" name="qu_d" value="qu_d1" id="qu_d1">Avec la Casio ou la Numworks&nbsp;&nbsp;&nbsp;&nbsp;
+L’équation de la courbe d’ajustement exponentiel est y = <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);">
+e<sup><input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);">x</sup>.<br><br>
+<input type= "radio" name="qu_d" value="qu_d2" id="qu_d2">Avec la Casio ou la T.I.&nbsp;&nbsp;&nbsp;
+L’équation de la courbe d’ajustement exponentiel est y = <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);">
+(<input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);"><sup>x</sup>).<br><br>
+</form></center>
+<center><p class="consigne">f)	Combien la France comptera de centenaires en utilisant le modèle y = ae<sup>0,57x</sup>. <rouge>
+(Attention avec la casio, il vaut mieux se positionner sur le nombre affiché dans le tableau car cette dernière fait 
+une troncature et non un arrondi.)</rouge><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction13()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_statistique_2_variables_Tales.html#aide_statistique_2_variables_Tales_13')" type="button"> <rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+Utiliser la fonction tableau de la calculatrice. (Avec une Casio, on exprime e<sup>x</sup> avec les touches 
+<img draggable="false" src="images/Casio_7.JPG" alt="Casio_7.JPG" id="Casio_7">. Avec une T.I., on utilise les touches
+<img draggable="false" src="images/TI_7.JPG" alt="TI_7.JPG" id="TI_7">. Avec la numworks 
+<img draggable="false" src="images/Numworks_7.JPG" alt="Numworks_7.JPG" id="Numworks_7">.)<br><br>
+<center><form name="form13"> 
+Avec ce modèle, la France comptera <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);"> centenaires. 
+La prévision de 270 000 centenaires <select name = 'ex3'> <option value = 'ex30'></option> <option value = 'ex31'>est</option>
+<option value = 'ex32'>n'est pas</option></select> dépassée.<br><br>
+</form></center>
+</h3>
+<center><sommaire><a href= "Statistique_2_variables_Tales_NP_2021.html#Part0">Retour au sommaire</a></sommaire><br></center>
+<div id = "Part7">
+<h2><souligne2>Exercice N°3: </souligne2></h2>
+</div>
+<h3>
+Le tableau suivant donne l’évolution du nombre d’abonnés d’un compte que Jules a créé sur les réseaux sociaux.<br><br>
+<center><table border="2" cellpadding="2" cellspacing="2" >
+<tr>
+<th>Nombre de semaines</th>
+<td align="center">1</td>
+<td align="center">2</td>
+<td align="center">3</td>
+<td align="center">4</td>
+<td align="center">5</td>
+</tr>
+<tr>
+<th>Nombre d'abonnés</th>
+<td align="center">152</td>
+<td align="center">178</td>
+<td align="center">209</td>
+<td align="center">256</td>
+<td align="center">296</td>
+</tr>
+</table></center><br><br>
+<center><p class="consigne">a)	Réaliser l’ajustement affine du nuage de points (Nombre de semaines ; Nombre d’abonnés). 
+Donner l’équation de la droite d’ajustement et la valeur de r<sup>2</sup> arrondie au millième.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction14()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_statistique_2_variables_Tales.html#aide_statistique_2_variables_Tales_14')" type="button"> <rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<center><form name="form14">
+L’équation de la droite d’ajustement est y = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">x 
++ <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">   
+avec r<sup>2</sup> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);">.<br></br>
+</form></center>
+<center><p class="consigne">b)	Selon cette tendance, Jules aura combien d’abonnés la sixième semaine ?<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction15()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_statistique_2_variables_Tales.html#aide_statistique_2_variables_Tales_15')" type="button"> <rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<center><form name="form15">
+La sixième semaine, il aura <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);"> abonnés.<br></br>
+</form></center>
+<center><p class="consigne">c)	Dans combien de semaines les 500 abonnés pourraient être dépassés ?<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction16()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_statistique_2_variables_Tales.html#aide_statistique_2_variables_Tales_16')" type="button"> <rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<center><form name="form16">
+Jules pourrait dépasser les 500 abonnés au bout de <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);"> semaines.<br></br>
+</form></center>
+<center><p class="consigne">d)	Son amie pense qu’un ajustement parabolique est plus adapté. Réaliser l’ajustement 
+parabolique en donnant les coefficients au centième près et la valeur de r<sup>2</sup> au millième. <rouge>On mettra les opérateurs + et - dans les cases vertes.</rouge><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction17()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_statistique_2_variables_Tales.html#aide_statistique_2_variables_Tales_17')" type="button"> <rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<center><form name="form17">
+y = <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);">x<sup>2</sup> 
+&nbsp;<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1"onkeyup="noVirgule(this);">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);">x 
+&nbsp;<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1"onkeyup="noVirgule(this);">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);">.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; r<sup>2</sup> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);">.<br><br>
+</form></center>
+<center><p class="consigne">e)	Avec ce nouvel ajustement, dire quant Jules pourra dépasser les 500 abonnés.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction18()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_statistique_2_variables_Tales.html#aide_statistique_2_variables_Tales_18')" type="button"> <rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<center><form name="form18">
+Il aurra dépassé les 500 abonnés dès la <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);"> semaine.<br></br>
+</form></center>
+
+
+</h3>
+<center><sommaire><a href= "Statistique_2_variables_Tales_NP_2021.html#Part0">Retour au sommaire</a></sommaire><br></center>
+<br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
+</body>
+</html>

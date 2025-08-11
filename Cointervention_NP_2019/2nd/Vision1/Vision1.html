@@ -1,0 +1,637 @@
+﻿<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html lang="fr">
+<?xml version="1.0" encoding="utf-8"?> 
+<head>
+ <meta charset="utf-8" />
+        <link rel="stylesheet" href="Style_Vision1.css" />
+  <title>Voir grâce à la lumière.</title>
+
+  <script type="text/javascript">
+   
+  function OnDragStart (target, evt)
+    {
+      evt.dataTransfer.effectAllowed = "copy";
+      evt.dataTransfer.setData("IdElement", target.id);
+      return false;
+    } 
+    function OnDropTarget (target, evt) {
+      var id = evt.dataTransfer.getData("IdElement");
+	  evt.dataTransfer.dropEffect = "copy";
+	  target.replaceChild(document.getElementById(id).cloneNode(true), target.childNodes[0]);
+	  evt.preventDefault();
+      return false;  
+    }
+	function OnBadDropTarget(target, evt) {
+      var id = evt.dataTransfer.getData("IdElement");
+      evt.dataTransfer.dropEffect = "copy";
+      //alert("vous ne pouvez pas le déposer ici");
+      evt.preventDefault();
+      return false;  
+    }
+	function OnDropTargetOutils (target, evt){
+    	var image = new Image();
+    	image.src = localStorage.getItem('SrcCarte');
+    	image.id = localStorage.getItem('IdCarte');
+     	target.replaceChild(image, target.childNodes[0]);
+      	evt.preventDefault();
+      	return false;  
+    }
+  
+function OuvrirFenetre(page) 
+	{
+	window.open(page,"popup","scrollbars=yes,left=300,width=400,height=500,");
+	}
+function fermer() { 
+	opener=self; 
+	self.close(); 
+	} 
+  
+function FuncBtnOver(Btn){
+if (Btn.className != 'FuncButtonDown'){Btn.className = 'FuncButtonUp';}
+}
+function FuncBtnOut(Btn){
+Btn.className = 'FuncButton';
+}
+function FuncBtnDown(Btn){
+Btn.className = 'FuncButtonDown';
+}
+function noVirgule(obj)
+{
+obj.value=obj.value.replace(/,/g,'.');
+obj.value=obj.value.replace(/ /g,'');
+}
+
+function correction1(){
+		if (document.form1.elements[0].value == "ex120") {document.form1.elements[0].style.color ="black"}
+		else {document.form1.elements[0].style.color ="red"};
+		if (document.form1.elements[1].value == "ex15") {document.form1.elements[1].style.color ="black"}
+		else {document.form1.elements[1].style.color ="red"};
+		if (document.form1.elements[2].value == "ex11") {document.form1.elements[2].style.color ="black"}
+		else {document.form1.elements[2].style.color ="red"};
+		if (document.form1.elements[3].value == "ex14") {document.form1.elements[3].style.color ="black"}
+		else {document.form1.elements[3].style.color ="red"};
+		if (document.form1.elements[4].value == "ex123") {document.form1.elements[4].style.color ="black"}
+		else {document.form1.elements[4].style.color ="red"};
+		if (document.form1.elements[5].value == "ex18") {document.form1.elements[5].style.color ="black"}
+		else {document.form1.elements[5].style.color ="red"};
+		if (document.form1.elements[6].value == "ex12") {document.form1.elements[6].style.color ="black"}
+		else {document.form1.elements[6].style.color ="red"};
+		if (document.form1.elements[7].value == "ex121") {document.form1.elements[7].style.color ="black"}
+		else {document.form1.elements[7].style.color ="red"};
+		if (document.form1.elements[8].value == "ex13") {document.form1.elements[8].style.color ="black"}
+		else {document.form1.elements[8].style.color ="red"};
+		if (document.form1.elements[9].value == "ex19") {document.form1.elements[9].style.color ="black"}
+		else {document.form1.elements[9].style.color ="red"};
+		if (document.form1.elements[10].value == "ex16") {document.form1.elements[10].style.color ="black"}
+		else {document.form1.elements[10].style.color ="red"};
+		if (document.form1.elements[11].value == "ex122") {document.form1.elements[11].style.color ="black"}
+		else {document.form1.elements[11].style.color ="red"};
+		if (document.form1.elements[12].value == "ex17") {document.form1.elements[12].style.color ="black"}
+		else {document.form1.elements[12].style.color ="red"};
+		if ((document.form1.elements[0].value == "ex120") && (document.form1.elements[1].value == "ex15")
+		&& (document.form1.elements[2].value == "ex11") && (document.form1.elements[3].value == "ex14") 
+		&& (document.form1.elements[4].value == "ex123") && (document.form1.elements[5].value == "ex18")
+		&& (document.form1.elements[6].value == "ex12") && (document.form1.elements[7].value == "ex121") 
+		&& (document.form1.elements[8].value == "ex13") && (document.form1.elements[9].value == "ex19") 
+		&& (document.form1.elements[10].value == "ex16") && (document.form1.elements[11].value == "ex122")
+		&& (document.form1.elements[12].value == "ex17")){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction2(){
+		if (document.form2.elements[0].value == 2) {document.form2.elements[0].style.color ="black"}
+		else {document.form2.elements[0].style.color ="red"};
+		if (document.form2.elements[1].value == 0) {document.form2.elements[1].style.color ="black"}
+		else {document.form2.elements[1].style.color ="red"};
+		if (document.form2.elements[2].value == 0) {document.form2.elements[2].style.color ="black"}
+		else {document.form2.elements[2].style.color ="red"};
+		if (document.form2.elements[3].value == 0) {document.form2.elements[3].style.color ="black"}
+		else {document.form2.elements[3].style.color ="red"};
+		if (document.form2.elements[4].value == 0) {document.form2.elements[4].style.color ="black"}
+		else {document.form2.elements[4].style.color ="red"};
+		if (document.form2.elements[5].value == 0) {document.form2.elements[5].style.color ="black"}
+		else {document.form2.elements[5].style.color ="red"};
+		if (document.form2.elements[6].value == 0) {document.form2.elements[6].style.color ="black"}
+		else {document.form2.elements[6].style.color ="red"};
+		if (document.form2.elements[7].value == 0) {document.form2.elements[7].style.color ="black"}
+		else {document.form2.elements[7].style.color ="red"};
+		if (document.form2.elements[8].value == 0) {document.form2.elements[8].style.color ="black"}
+		else {document.form2.elements[8].style.color ="red"};
+		if (document.form2.elements[9].value == 0) {document.form2.elements[9].style.color ="black"}
+		else {document.form2.elements[9].style.color ="red"};
+		if (document.form2.elements[10].value == 0) {document.form2.elements[10].style.color ="black"}
+		else {document.form2.elements[10].style.color ="red"};
+		if (document.form2.elements[11].value == 0) {document.form2.elements[11].style.color ="black"}
+		else {document.form2.elements[11].style.color ="red"};
+		if (document.form2.elements[12].value == 0) {document.form2.elements[12].style.color ="black"}
+		else {document.form2.elements[12].style.color ="red"};
+		if (document.form2.elements[13].value == 2000000000000) {document.form2.elements[13].style.color ="black"}
+		else {document.form2.elements[13].style.color ="red"};
+		if (document.form2.elements[14].value == 2) {document.form2.elements[14].style.color ="black"}
+		else {document.form2.elements[14].style.color ="red"};
+		if (document.form2.elements[15].value == 12) {document.form2.elements[15].style.color ="black"}
+		else {document.form2.elements[15].style.color ="red"};
+		if ((document.form2.elements[0].value == 2) && (document.form2.elements[1].value == 0)
+		&& (document.form2.elements[2].value == 0) && (document.form2.elements[3].value == 0) 
+		&& (document.form2.elements[4].value == 0) && (document.form2.elements[5].value == 0)
+		&& (document.form2.elements[6].value == 0) && (document.form2.elements[7].value == 0) 
+		&& (document.form2.elements[8].value == 0) && (document.form2.elements[9].value == 0) 
+		&& (document.form2.elements[10].value == 0) && (document.form2.elements[11].value == 0)
+		&& (document.form2.elements[12].value == 0) && (document.form2.elements[13].value == 2000000000000)
+		&& (document.form2.elements[14].value == 2) && (document.form2.elements[15].value == 12)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction3(){
+		if (document.form3.elements[0].value == 6.62) {document.form3.elements[0].style.color ="black"}
+		else {document.form3.elements[0].style.color ="red"};
+		if (document.form3.elements[1].value == -34) {document.form3.elements[1].style.color ="black"}
+		else {document.form3.elements[1].style.color ="red"};
+		if (document.form3.elements[2].value == 2) {document.form3.elements[2].style.color ="black"}
+		else {document.form3.elements[2].style.color ="red"};
+		if (document.form3.elements[3].value == 12) {document.form3.elements[3].style.color ="black"}
+		else {document.form3.elements[3].style.color ="red"};
+		if (document.form3.elements[4].value == 1.324) {document.form3.elements[4].style.color ="black"}
+		else {document.form3.elements[4].style.color ="red"};
+		if (document.form3.elements[5].value == -21) {document.form3.elements[5].style.color ="black"}
+		else {document.form3.elements[5].style.color ="red"};
+		if ((document.form3.elements[0].value == 6.62) && (document.form3.elements[1].value == -34)
+		&& (document.form3.elements[2].value == 2) && (document.form3.elements[3].value == 12) 
+		&& (document.form3.elements[4].value == 1.324) && (document.form3.elements[5].value == -21)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}		
+function correction4(){
+		if (document.form4.elements[0].value == 0) {document.form4.elements[0].style.color ="black"}
+		else {document.form4.elements[0].style.color ="red"};
+		if (document.form4.elements[1].value == 0) {document.form4.elements[1].style.color ="black"}
+		else {document.form4.elements[1].style.color ="red"};
+		if (document.form4.elements[2].value == 0) {document.form4.elements[2].style.color ="black"}
+		else {document.form4.elements[2].style.color ="red"};
+		if (document.form4.elements[3].value == 0) {document.form4.elements[3].style.color ="black"}
+		else {document.form4.elements[3].style.color ="red"};
+		if (document.form4.elements[4].value == 0) {document.form4.elements[4].style.color ="black"}
+		else {document.form4.elements[4].style.color ="red"};
+		if (document.form4.elements[5].value == 0) {document.form4.elements[5].style.color ="black"}
+		else {document.form4.elements[5].style.color ="red"};
+		if (document.form4.elements[6].value == 0) {document.form4.elements[6].style.color ="black"}
+		else {document.form4.elements[6].style.color ="red"};
+		if (document.form4.elements[7].value == 4) {document.form4.elements[7].style.color ="black"}
+		else {document.form4.elements[7].style.color ="red"};
+		if (document.form4.elements[8].value == 5) {document.form4.elements[8].style.color ="black"}
+		else {document.form4.elements[8].style.color ="red"};
+		if (document.form4.elements[9].value == 0) {document.form4.elements[9].style.color ="black"}
+		else {document.form4.elements[9].style.color ="red"};
+		if (document.form4.elements[10].value == "") {document.form4.elements[10].style.color ="black"}
+		else {document.form4.elements[10].style.color ="red"};
+		if (document.form4.elements[11].value == "") {document.form4.elements[11].style.color ="black"}
+		else {document.form4.elements[11].style.color ="red"};
+		if (document.form4.elements[12].value == "") {document.form4.elements[12].style.color ="black"}
+		else {document.form4.elements[12].style.color ="red"};
+		if (document.form4.elements[13].value == 0.00000045) {document.form4.elements[13].style.color ="black"}
+		else {document.form4.elements[13].style.color ="red"};
+		if (document.form4.elements[14].value == 4.5) {document.form4.elements[14].style.color ="black"}
+		else {document.form4.elements[14].style.color ="red"};
+		if (document.form4.elements[15].value == -7) {document.form4.elements[15].style.color ="black"}
+		else {document.form4.elements[15].style.color ="red"};
+		if (document.form4.elements[16].value == 3) {document.form4.elements[16].style.color ="black"}
+		else {document.form4.elements[16].style.color ="red"};
+		if (document.form4.elements[17].value == 8) {document.form4.elements[17].style.color ="black"}
+		else {document.form4.elements[17].style.color ="red"};
+		if ((document.form4.elements[0].value == 0) && (document.form4.elements[1].value == 0)
+		&& (document.form4.elements[2].value == 0) && (document.form4.elements[3].value == 0)
+		&& (document.form4.elements[4].value == 0) && (document.form4.elements[5].value == 0)
+		&& (document.form4.elements[6].value == 0) && (document.form4.elements[7].value == 4)
+		&& (document.form4.elements[8].value == 5) && (document.form4.elements[9].value == 0)
+		&& (document.form4.elements[10].value == "") && (document.form4.elements[11].value == "")
+		&& (document.form4.elements[12].value == "") && (document.form4.elements[13].value == 0.00000045)
+		&& (document.form4.elements[14].value == 4.5) && (document.form4.elements[15].value == -7)
+		&& (document.form4.elements[16].value == 3) && (document.form4.elements[17].value == 8)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}		
+function correction5(){
+		if (document.form5.elements[0].value == 6.62) {document.form5.elements[0].style.color ="black"}
+		else {document.form5.elements[0].style.color ="red"};
+		if (document.form5.elements[1].value == -34) {document.form5.elements[1].style.color ="black"}
+		else {document.form5.elements[1].style.color ="red"};
+		if (document.form5.elements[2].value == 3) {document.form5.elements[2].style.color ="black"}
+		else {document.form5.elements[2].style.color ="red"};
+		if (document.form5.elements[3].value == 8) {document.form5.elements[3].style.color ="black"}
+		else {document.form5.elements[3].style.color ="red"};
+		if (document.form5.elements[4].value == 4.5) {document.form5.elements[4].style.color ="black"}
+		else {document.form5.elements[4].style.color ="red"};
+		if (document.form5.elements[5].value == -7) {document.form5.elements[5].style.color ="black"}
+		else {document.form5.elements[5].style.color ="red"};
+		if (document.form5.elements[6].value == 4.41) {document.form5.elements[6].style.color ="black"}
+		else {document.form5.elements[6].style.color ="red"};
+		if (document.form5.elements[7].value == -19) {document.form5.elements[7].style.color ="black"}
+		else {document.form5.elements[7].style.color ="red"};
+		if ((document.form5.elements[0].value == 6.62) && (document.form5.elements[1].value == -34)
+		&& (document.form5.elements[2].value == 3) && (document.form5.elements[3].value == 8)
+		&& (document.form5.elements[4].value == 4.5) && (document.form5.elements[5].value == -7)
+		&& (document.form5.elements[6].value == 4.41) && (document.form5.elements[7].value == -19)){
+			alert("Bien, vous venez de terminer la leçon.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}		
+		
+  </script>
+  
+</head>
+<body onload="cache()" ondragover="return false" ondrop="OnBadDropTarget(this, event);" >
+<header>Voir grâce à la lumière.
+<h1>Auteurs: Rita SOUDANT (STMS) et Daniel GENELLE (Maths-Sciences) &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(Optimisé pour Mozilla Firefox.)&nbsp;&nbsp;
+	<div id="fermer"><input value="Fermer cette feuille de cours en action." onclick="window.close()"  type="button"></div>
+	</h1 >
+</header>
+
+<center><p class="consigne">Pour pouvoir lire les mots de vocabulaire cachés (fond coloré), il suffit de passer la souris sur le mot.<br>
+</center></p>
+<br>
+<center><div id = "Part0">
+<h2><souligne>Sommaire</souligne></h2>
+</div></center>
+<h3>
+<sommaire><a href= "Vision1.html#Part1">Les objectifs.</a></sommaire><br>
+<sommaire><a href= "Vision1.html#Part2">Activité 1: La lumière une forme d'énergie.</a></sommaire><br>
+<sommaire><a href= "Vision1.html#Part3">Activité 2: L'anatomie de l'oeil.</a></sommaire><br>
+<sommaire><a href= "Vision1.html#Part4">Activité 3: Calcul de l'énergie d'un photon.</a></sommaire><br>
+</h3><br>
+<div id = "Part1">
+<h2><souligne>Les objectifs.</souligne></h2>
+</div>
+<h3>
+<vert>Vous devez être capable de:<br><br>
+- Indiquer, sur un schéma, les différents éléments anatomiques de l’œil.<br>
+- Découvrir que la lumière est une forme d’énergie.<br>
+- Utiliser un tableau de conversion de grande dimension et l’écriture scientifique d’un nombre.</vert><br><br>
+<u>Situation professionnelle :</u><br>
+Vous travaillez comme auxiliaire de soins. Vous vous occupez des usagers admis récemment. L’infirmière vous demande 
+de porter une attention toute particulière à Manon qui souffre d’un trouble visuel. Elle a du mal à se repérer dans 
+l’établissement. 
+</h3>
+<center><sommaire><a href= "Vision1.html#Part0">Retour au sommaire</a></sommaire><br></center>
+<div id = "Part2">
+<h2><souligne>Activité 1 : La lumière : une forme d’énergie </souligne></h2>
+</div>
+<h3>
+<rouge>Conseil: regarde la vidéo ci-dessous.</rouge><br>
+<a href="https://www.youtube.com/watch?v=e8J_HrHz31Y" title="Qu’est-ce que la lumière ? " target="_blank">Vidéo : Qu’est-ce que la lumière ? Université Paris Diderot : (3 min 29)</a><br><br>
+La lumière est une forme d'énergie produite par la matière. Pour comprendre comment elle est générée, il faut 
+examiner les constituants mêmes de la matière, c'est-à-dire les atomes.<br>
+Les atomes sont composés d’un noyau autour duquel gravitent des électrons (chargés négativement), ces électrons sont 
+répartis autour du noyau sur des couches électroniques. En effet les électrons subissent la force d’attraction du 
+noyau (à cause des protons, chargés positivement) et seules certaines « orbites » spécifiques situées à des distances 
+précises leur sont permises. Si un électron ne peut occuper n’importe quelle position autour du noyau, il peut 
+cependant modifier la distance qui l’en sépare en changeant d’orbitale (parce qu’on l’aura chauffé par exemple).<br>
+Pour passer d’une orbitale éloignée à une orbitale plus rapprochée, l’électron doit se défaire d’une partie de son 
+énergie. L’énergie libérée aura une composante électrique mais aussi magnétique. C’est sous la forme de petits 
+« paquets d’énergie », appelés <span class="rouge">photons</span>, que l’électron se débarrasse de son surplus d’énergie.<br><br>
+<b>On dit d’un atome qu’il est dans un état excité lorsqu’un des électrons d’une couche électrique inférieure passe, 
+grâce à de l’énergie reçue par l’atome, à une couche électronique supérieure. L’état excité étant instable, 
+l’électron va, tôt ou tard, revenir à sa couche électronique initiale. Ce faisant, il libère l’énergie qui lui a 
+été nécessaire pour changer de couche électronique sous forme d’un photon. </b><br><br>
+</h3>
+<center><img draggable="false" ; src="images/Photon.JPG" alt="Photon.JPG" id="Photon"></center><br>
+<h3>
+<u><b>1ère étape :</b></u> L'atome absorbe de l'énergie, par exemple de la lumière (photon).<br>
+<u><b>2ème étape :</b></u> L'absorption d'un photon suffisamment énergétique fait monter l'électron sur un niveau 
+d'énergie supérieure : l’atome est alors dans un état excité instable.<br>
+<u><b>3ème étape :</b></u> L’état excité étant instable, l’électron va retourner à sa couche électronique initiale, 
+niveau de moindre énergie. La désexcitation d'un électron et son retour vers un niveau inférieur entraîne l'émission 
+d'un photon et l'énergie restituée sous forme de photon est égale à celle absorbée.<br>
+Un photon est une particule d’énergie qui n’a pas de masse et qui se déplace très rapidement. Fait étrange d’ailleurs, 
+un photon en mouvement a la particularité d’interagir avec la matière comme le fait une onde, c'est-à-dire une vague 
+à la surface de l’eau. Puisque l’onde a à la fois une composante électrique et une composante magnétique, on parle 
+« d’onde électromagnétique », c’est <span class="rouge">la lumière</span>. En fait un photon est une « particule de lumière », et une onde 
+électromagnétique est une « onde lumineuse ».
+</h3>
+<center><sommaire><a href= "Vision1.html#Part0">Retour au sommaire</a></sommaire><br></br></center>
+<div id = "Part3">
+<h2><souligne>Activité 2: L'anatomie de l'oeil.</souligne></h2>
+</div>
+<center><p class="consigne"><u>Travail à faire :</u> Après lecture du document 1, annoter le schéma ci-dessous et 
+surligner les milieux transparents de l’œil. <rouge>Rechercher les réponses dans le texte. Si votre réponse est bonne, 
+elle changera de couleur en passant la souris devant...</rouge><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction1()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_Vision1.html#aide_Vision1_1')" type="button"> 
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<h3>
+<rouge>Conseil: regarde la vidéo ci-dessous.</rouge><br>
+<a href="https://www.youtube.com/watch?v=vQi3VMuzVjY" title="Oeil pour oeil" target="_blank">Vidéo : Oeil pour oeil: C'est pas sorcier : (25 min 59)</a><br><br>
+<form name="form1">
+<center><table border="1" cellpadding="5" cellspacing="5" >
+<tr>
+<th><rouge1><u>Document 1: L’anatomie du globe oculaire.</u></rouge1></th>
+</tr>
+<tr>
+<td align="left">L’œil se compose :<br>
+- <b>La sclérotique</b> <select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex11'>&nbsp;1&nbsp;</option>
+<option value = 'ex12'>&nbsp;2&nbsp;</option><option value = 'ex13'>&nbsp;3&nbsp;</option><option value = 'ex14'>&nbsp;4&nbsp;</option>
+<option value = 'ex15'>&nbsp;5&nbsp;</option><option value = 'ex16'>&nbsp;6&nbsp;</option><option value = 'ex17'>&nbsp;7&nbsp;</option>
+<option value = 'ex18'>&nbsp;8&nbsp;</option><option value = 'ex19'>&nbsp;9&nbsp;</option><option value = 'ex120'>&nbsp;10&nbsp;</option>
+<option value = 'ex121'>&nbsp;11&nbsp;</option><option value = 'ex122'>&nbsp;12&nbsp;</option><option value = 'ex123'>&nbsp;13&nbsp;</option>
+</select> : enveloppe de protection qui recouvre l’œil et lui donne sa couleur blanche et sa rigidité.<br>
+- <b>La rétine</b> <select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex11'>&nbsp;1&nbsp;</option>
+<option value = 'ex12'>&nbsp;2&nbsp;</option><option value = 'ex13'>&nbsp;3&nbsp;</option><option value = 'ex14'>&nbsp;4&nbsp;</option>
+<option value = 'ex15'>&nbsp;5&nbsp;</option><option value = 'ex16'>&nbsp;6&nbsp;</option><option value = 'ex17'>&nbsp;7&nbsp;</option>
+<option value = 'ex18'>&nbsp;8&nbsp;</option><option value = 'ex19'>&nbsp;9&nbsp;</option><option value = 'ex120'>&nbsp;10&nbsp;</option>
+<option value = 'ex121'>&nbsp;11&nbsp;</option><option value = 'ex122'>&nbsp;12&nbsp;</option><option value = 'ex123'>&nbsp;13&nbsp;</option>
+</select> : couche à l’intérieur de l’œil qui contient les cellules nerveuses visuelles et qui se prolonge par 
+<b>le nerf optique</b> <select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex11'>&nbsp;1&nbsp;</option>
+<option value = 'ex12'>&nbsp;2&nbsp;</option><option value = 'ex13'>&nbsp;3&nbsp;</option><option value = 'ex14'>&nbsp;4&nbsp;</option>
+<option value = 'ex15'>&nbsp;5&nbsp;</option><option value = 'ex16'>&nbsp;6&nbsp;</option><option value = 'ex17'>&nbsp;7&nbsp;</option>
+<option value = 'ex18'>&nbsp;8&nbsp;</option><option value = 'ex19'>&nbsp;9&nbsp;</option><option value = 'ex120'>&nbsp;10&nbsp;</option>
+<option value = 'ex121'>&nbsp;11&nbsp;</option><option value = 'ex122'>&nbsp;12&nbsp;</option><option value = 'ex123'>&nbsp;13&nbsp;</option>
+</select>. <br>
+- <b>La macula</b> <select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex11'>&nbsp;1&nbsp;</option>
+<option value = 'ex12'>&nbsp;2&nbsp;</option><option value = 'ex13'>&nbsp;3&nbsp;</option><option value = 'ex14'>&nbsp;4&nbsp;</option>
+<option value = 'ex15'>&nbsp;5&nbsp;</option><option value = 'ex16'>&nbsp;6&nbsp;</option><option value = 'ex17'>&nbsp;7&nbsp;</option>
+<option value = 'ex18'>&nbsp;8&nbsp;</option><option value = 'ex19'>&nbsp;9&nbsp;</option><option value = 'ex120'>&nbsp;10&nbsp;</option>
+<option value = 'ex121'>&nbsp;11&nbsp;</option><option value = 'ex122'>&nbsp;12&nbsp;</option><option value = 'ex123'>&nbsp;13&nbsp;</option>
+</select> est une zone particulière dans le prolongement de l’axe visuel où la vision des détails 
+est la plus précise.<br>
+- <b>La tâche aveugle</b> <select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex11'>&nbsp;1&nbsp;</option>
+<option value = 'ex12'>&nbsp;2&nbsp;</option><option value = 'ex13'>&nbsp;3&nbsp;</option><option value = 'ex14'>&nbsp;4&nbsp;</option>
+<option value = 'ex15'>&nbsp;5&nbsp;</option><option value = 'ex16'>&nbsp;6&nbsp;</option><option value = 'ex17'>&nbsp;7&nbsp;</option>
+<option value = 'ex18'>&nbsp;8&nbsp;</option><option value = 'ex19'>&nbsp;9&nbsp;</option><option value = 'ex120'>&nbsp;10&nbsp;</option>
+<option value = 'ex121'>&nbsp;11&nbsp;</option><option value = 'ex122'>&nbsp;12&nbsp;</option><option value = 'ex123'>&nbsp;13&nbsp;</option>
+</select> est un disque correspondant au départ du nerf optique.<br>
+- <span id="noire"><b>La cornée</b></span> <select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex11'>&nbsp;1&nbsp;</option>
+<option value = 'ex12'>&nbsp;2&nbsp;</option><option value = 'ex13'>&nbsp;3&nbsp;</option><option value = 'ex14'>&nbsp;4&nbsp;</option>
+<option value = 'ex15'>&nbsp;5&nbsp;</option><option value = 'ex16'>&nbsp;6&nbsp;</option><option value = 'ex17'>&nbsp;7&nbsp;</option>
+<option value = 'ex18'>&nbsp;8&nbsp;</option><option value = 'ex19'>&nbsp;9&nbsp;</option><option value = 'ex120'>&nbsp;10&nbsp;</option>
+<option value = 'ex121'>&nbsp;11&nbsp;</option><option value = 'ex122'>&nbsp;12&nbsp;</option><option value = 'ex123'>&nbsp;13&nbsp;</option>
+</select> : membrane solide et transparente à l’avant de l’œil qui fait converger les rayons lumineux extérieurs 
+sur la rétine.<br>
+- <b>La choroïde</b> <select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex11'>&nbsp;1&nbsp;</option>
+<option value = 'ex12'>&nbsp;2&nbsp;</option><option value = 'ex13'>&nbsp;3&nbsp;</option><option value = 'ex14'>&nbsp;4&nbsp;</option>
+<option value = 'ex15'>&nbsp;5&nbsp;</option><option value = 'ex16'>&nbsp;6&nbsp;</option><option value = 'ex17'>&nbsp;7&nbsp;</option>
+<option value = 'ex18'>&nbsp;8&nbsp;</option><option value = 'ex19'>&nbsp;9&nbsp;</option><option value = 'ex120'>&nbsp;10&nbsp;</option>
+<option value = 'ex121'>&nbsp;11&nbsp;</option><option value = 'ex122'>&nbsp;12&nbsp;</option><option value = 'ex123'>&nbsp;13&nbsp;</option>
+</select> : enveloppe tapissant la face postérieure du globe oculaire. Elle apparaît noire et irisée, très 
+riche en vaisseaux sanguins, elle assure la nutrition de la rétine.<br>
+- <span id="noire"><b>L’humeur aqueuse</b></span> <select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex11'>&nbsp;1&nbsp;</option>
+<option value = 'ex12'>&nbsp;2&nbsp;</option><option value = 'ex13'>&nbsp;3&nbsp;</option><option value = 'ex14'>&nbsp;4&nbsp;</option>
+<option value = 'ex15'>&nbsp;5&nbsp;</option><option value = 'ex16'>&nbsp;6&nbsp;</option><option value = 'ex17'>&nbsp;7&nbsp;</option>
+<option value = 'ex18'>&nbsp;8&nbsp;</option><option value = 'ex19'>&nbsp;9&nbsp;</option><option value = 'ex120'>&nbsp;10&nbsp;</option>
+<option value = 'ex121'>&nbsp;11&nbsp;</option><option value = 'ex122'>&nbsp;12&nbsp;</option><option value = 'ex123'>&nbsp;13&nbsp;</option>
+</select> : liquide transparent qui nourrit la cornée.<br>
+- <span id="noire"><b>L’humeur vitrée</b></span> <select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex11'>&nbsp;1&nbsp;</option>
+<option value = 'ex12'>&nbsp;2&nbsp;</option><option value = 'ex13'>&nbsp;3&nbsp;</option><option value = 'ex14'>&nbsp;4&nbsp;</option>
+<option value = 'ex15'>&nbsp;5&nbsp;</option><option value = 'ex16'>&nbsp;6&nbsp;</option><option value = 'ex17'>&nbsp;7&nbsp;</option>
+<option value = 'ex18'>&nbsp;8&nbsp;</option><option value = 'ex19'>&nbsp;9&nbsp;</option><option value = 'ex120'>&nbsp;10&nbsp;</option>
+<option value = 'ex121'>&nbsp;11&nbsp;</option><option value = 'ex122'>&nbsp;12&nbsp;</option><option value = 'ex123'>&nbsp;13&nbsp;</option>
+</select> : gelée transparente qui donne à l’œil sa forme et sa consistance.<br>
+- <span id="noire"><b>Le cristallin</b></span> <select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex11'>&nbsp;1&nbsp;</option>
+<option value = 'ex12'>&nbsp;2&nbsp;</option><option value = 'ex13'>&nbsp;3&nbsp;</option><option value = 'ex14'>&nbsp;4&nbsp;</option>
+<option value = 'ex15'>&nbsp;5&nbsp;</option><option value = 'ex16'>&nbsp;6&nbsp;</option><option value = 'ex17'>&nbsp;7&nbsp;</option>
+<option value = 'ex18'>&nbsp;8&nbsp;</option><option value = 'ex19'>&nbsp;9&nbsp;</option><option value = 'ex120'>&nbsp;10&nbsp;</option>
+<option value = 'ex121'>&nbsp;11&nbsp;</option><option value = 'ex122'>&nbsp;12&nbsp;</option><option value = 'ex123'>&nbsp;13&nbsp;</option>
+</select> : lentille translucide qui se déforme sous l’action <b>du muscle ciliaire</b> <select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex11'>&nbsp;1&nbsp;</option>
+<option value = 'ex12'>&nbsp;2&nbsp;</option><option value = 'ex13'>&nbsp;3&nbsp;</option><option value = 'ex14'>&nbsp;4&nbsp;</option>
+<option value = 'ex15'>&nbsp;5&nbsp;</option><option value = 'ex16'>&nbsp;6&nbsp;</option><option value = 'ex17'>&nbsp;7&nbsp;</option>
+<option value = 'ex18'>&nbsp;8&nbsp;</option><option value = 'ex19'>&nbsp;9&nbsp;</option><option value = 'ex120'>&nbsp;10&nbsp;</option>
+<option value = 'ex121'>&nbsp;11&nbsp;</option><option value = 'ex122'>&nbsp;12&nbsp;</option><option value = 'ex123'>&nbsp;13&nbsp;</option>
+</select> et permet la convergence de la lumière.<br>
+- <b>L’iris</b> <select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex11'>&nbsp;1&nbsp;</option>
+<option value = 'ex12'>&nbsp;2&nbsp;</option><option value = 'ex13'>&nbsp;3&nbsp;</option><option value = 'ex14'>&nbsp;4&nbsp;</option>
+<option value = 'ex15'>&nbsp;5&nbsp;</option><option value = 'ex16'>&nbsp;6&nbsp;</option><option value = 'ex17'>&nbsp;7&nbsp;</option>
+<option value = 'ex18'>&nbsp;8&nbsp;</option><option value = 'ex19'>&nbsp;9&nbsp;</option><option value = 'ex120'>&nbsp;10&nbsp;</option>
+<option value = 'ex121'>&nbsp;11&nbsp;</option><option value = 'ex122'>&nbsp;12&nbsp;</option><option value = 'ex123'>&nbsp;13&nbsp;</option>
+</select> : partie colorée de l’œil. L’iris est percé en son centre par <b>la pupille</b> <select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex11'>&nbsp;1&nbsp;</option>
+<option value = 'ex12'>&nbsp;2&nbsp;</option><option value = 'ex13'>&nbsp;3&nbsp;</option><option value = 'ex14'>&nbsp;4&nbsp;</option>
+<option value = 'ex15'>&nbsp;5&nbsp;</option><option value = 'ex16'>&nbsp;6&nbsp;</option><option value = 'ex17'>&nbsp;7&nbsp;</option>
+<option value = 'ex18'>&nbsp;8&nbsp;</option><option value = 'ex19'>&nbsp;9&nbsp;</option><option value = 'ex120'>&nbsp;10&nbsp;</option>
+<option value = 'ex121'>&nbsp;11&nbsp;</option><option value = 'ex122'>&nbsp;12&nbsp;</option><option value = 'ex123'>&nbsp;13&nbsp;</option>
+</select>.<br>
+<tdroit>Source: Delagrave</tdroit>
+</td>
+</tr>
+</table></center></form>
+</h3>
+<center><img draggable="false" ; src="images/Oeil.JPG" alt="Oeil.JPG" id="Oeil"></center>
+<center><sommaire><a href= "Vision1.html#Part0">Retour au sommaire</a></sommaire><br><br></center>
+<div id = "Part4">
+<h2><souligne>Activité 3 : Calcul de l’énergie d’un photon </souligne></h2>
+</div>
+<h3>
+<rouge>Conseil: regarde la vidéo ci-dessous de la série m@ths et ticques.</rouge><br>
+<a href="https://www.youtube.com/watch?v=D5Fe9Fv6CqQ&feature=youtu.be" title="Ecrire un nombre avec des puissances de 10" target="_blank">Vidéo : Ecrire un nombre avec des puissances de 10 : (5 min 57)</a><br><br>
+<rouge>Conseil: regarde la vidéo ci-dessous de la série m@ths et ticques.</rouge><br>
+<a href="https://www.youtube.com/watch?v=vRPOgw3Sfnk&feature=youtu.be" title="Ecrire sous forme décimale un nombre contenant des puissances de 10" target="_blank">Vidéo : Ecrire sous forme décimale un nombre contenant des puissances de 10: (6 min 16)</a><br><br>
+<rouge>Conseil: regarde la vidéo ci-dessous de la série m@ths et ticques.</rouge><br>
+<a href="https://www.youtube.com/watch?v=tzhNCpLRtCY&feature=youtu.be" title="Ecrire un nombre sous la forme scientifique" target="_blank">Vidéo : Ecrire un nombre sous la forme scientifique: (13 min 30)</a><br><br>
+L’énergie d’un photon peut se calculer de deux façons :<br><br>
+<h2><souligne2>1)	La première utilise une formule qui fait intervenir la fréquence du photon. E = hf.</souligne2></h2>
+<h3>
+Lorsque nous recevons les rayons lumineux du Soleil sur notre peau, nous nous rendons bien compte que les photons 
+transportent de l'énergie. Mais combien d'énergie transporte un photon ?<br>
+Tout dépend du photon ou plutôt tout dépend de la fréquence du photon.<br><br>
+C'est la formule <b>E = hf</b> qui permet de calculer l'<b>énergie d'un photon</b>.<br><br>
+- E est l'énergie exprimée en joule (J).<br>
+- h est la constante de Planck (6,62 x 10<sup>-34</sup>).<br>
+- f est la fréquence en hertz (Hz).<br><br>
+<center><p class="consigne">Calculons l’énergie d’un photon dont la fréquence est 2 000 GHz.
+GHz se lit gigahertz. Il faut donc transformer ces GHz en Hz en utilisant le tableau suivant :
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction2()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_Vision1.html#aide_Vision1_2')" type="button"> 
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form2">
+<center><table border="1" cellpadding="5" cellspacing="5" >
+<tr>
+<th>THz<bleu>*</bleu></th>
+<th>&nbsp;</th>
+<th>&nbsp;</th>
+<th>GHz</th>
+<th>&nbsp;</th>
+<th>&nbsp;</th>
+<th>MHz</th>
+<th>&nbsp;</th>
+<th>&nbsp;</th>
+<th>kHz</th>
+<th>hHz</th>
+<th>daHz</th>
+<th>Hz</th>
+</tr>
+<tr>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="1" size="1" onkeyup="noVirgule(this);"></td>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="1" size="1" onkeyup="noVirgule(this);"></td>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="1" size="1" onkeyup="noVirgule(this);"></td>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="1" size="1" onkeyup="noVirgule(this);"></td>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="1" size="1" onkeyup="noVirgule(this);"></td>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="1" size="1" onkeyup="noVirgule(this);"></td>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="1" size="1" onkeyup="noVirgule(this);"></td>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="1" size="1" onkeyup="noVirgule(this);"></td>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="1" size="1" onkeyup="noVirgule(this);"></td>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="1" size="1" onkeyup="noVirgule(this);"></td>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="1" size="1" onkeyup="noVirgule(this);"></td>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="1" size="1" onkeyup="noVirgule(this);"></td>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="1" size="1" onkeyup="noVirgule(this);"></td>
+</tr>
+</table></center><br>
+<bleu>THz* se lit terahertz.</bleu><br><br>
+Convertissons notre résultat en écriture scientifique. <rouge>On mettra les les puissances dans les cases rouges.</rouge><br><br>
+<center>2 000 GHz = <input style = "text-align: center" onfocus='this.value = ""' maxlength="15" size="15" onkeyup="noVirgule(this);"> Hz 
+soit <input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4" onkeyup="noVirgule(this);">.
+10<sup><input style = "text-align: center; background-color:rgb(255, 127, 80)" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);"></sup> Hz.
+</center></form><br><br>
+<u>Utilisation de la calculatrice:</u> On souhaite écrire 3,5.10<sup>-4</sup> avec une calculatrice Casio ou TI.<br><br>
+Avec la casio <img draggable="false"; src="images/casio1.jpg" alt="casio1.jpg" id="casio1"><br>&nbsp;&nbsp; 
+<center>
+<img draggable="false"; src="images/Casio3.JPG" alt="Casio3.JPG" id="Casio3">&nbsp;&nbsp; 
+<img draggable="false"; src="images/Casiovirgule.JPG" alt="Casiovirgule.JPG" id="Casiovirgule">&nbsp;&nbsp;
+<img draggable="false"; src="images/Casio5.JPG" alt="Casio5.JPG" id="Casio5">&nbsp;&nbsp;
+<img draggable="false"; src="images/Casiopuissance.JPG" alt="Casiopuissance.JPG" id="Casiopuissance">&nbsp;&nbsp;
+<img draggable="false"; src="images/Casiomoins.JPG" alt="Casiomoins.JPG" id="Casiomoins">&nbsp;&nbsp;
+<img draggable="false"; src="images/Casio4.JPG" alt="Casio4.JPG" id="Casio4"><br><br>&nbsp;&nbsp; 
+Ce qui donne à l’affichage : <img draggable="false"; src="images/Casiofinal.JPG" alt="Casiofinal.JPG" id="Casiofinal">
+Certaine calculatrices Casio écriront le résultat sous la forme suivante : <img draggable="false"; src="images/Casiofinal2.JPG" alt="Casiofinal2.JPGg" id="Casiofinal2"><br><br>
+<rouge>(Attention, on n'utilise jamais la touche « multiplier » dans ce cas avec les Casios.)</rouge><br><br>
+</center>
+Avec la TI <img draggable="false"; src="images/TI1.jpg" alt="TI1.jpg" id="TI1"><br>&nbsp;&nbsp; 
+<center>
+<img draggable="false"; src="images/TI3.JPG" alt="TI3.JPG" id="TI3">&nbsp;&nbsp; 
+<img draggable="false"; src="images/TIvirgule.JPG" alt="TIvirgule.JPG" id="TIvirgule">&nbsp;&nbsp;
+<img draggable="false"; src="images/TI5.JPG" alt="TI5.JPG" id="TI5">&nbsp;&nbsp;
+<img draggable="false"; src="images/TI2nd.JPG" alt="TI2nd.JPG" id="TI2nd">&nbsp;&nbsp;
+<img draggable="false"; src="images/TIEE.JPG" alt="TIEE.JPG" id="TIEE">&nbsp;&nbsp;
+<img draggable="false"; src="images/TImoins.JPG" alt="TImoins.JPG" id="TImoins">&nbsp;&nbsp;
+<img draggable="false"; src="images/TI4.JPG" alt="TI4.JPG" id="TI4"><br><br>&nbsp;&nbsp; 
+Ce qui donne à l’affichage : <img draggable="false"; src="images/TIfinal.JPG" alt="Casiofinal.JPG" id="Casiofinal"><br><br>
+<rouge>(On remarque que la puissance de 10 est la touche EE.)</rouge><br><br>
+<center><p class="consigne">Calculer l’énergie du photon. On rappelle que h = 6,62 x 10<sup>-34</sup>. <rouge>On remplacera les valeurs de la formule dans l'ordre d'apparition, on mettra les puissances dans les cases rouges.</rouge>
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction3()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_Vision1.html#aide_Vision1_3')" type="button"> 
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center><br><br>
+<form name="form3">
+L’énergie du photon est donc : E = hf = <input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);">.
+10<sup><input style = "text-align: center; background-color:rgb(255, 127, 80)" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);"></sup> x 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);">.
+10<sup><input style = "text-align: center; background-color:rgb(255, 127, 80)" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);"></sup> = 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);">.
+10<sup><input style = "text-align: center; background-color:rgb(255, 127, 80)" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);"></sup> J.
+</form><br>
+</h3>
+<h2><souligne2>2)	La deuxième utilise une formule qui fait intervenir la longueur d’onde E = 
+<table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">&nbsp;hc<br>&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; ">&lambda;</td>
+		</tr>
+</table>.</souligne2></h2>
+<h3>
+C'est la formule <b>E =</b> <table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">&nbsp;<b>hc</b><br>&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; "><b>&lambda;</b></td>
+		</tr>
+</table> qui permet de calculer l'énergie d'un photon.<br><br>
+- E est l'énergie exprimée en joule (J).<br>
+- h est la constante de Planck (6,62 x 10<sup>-34</sup>).<br>
+- c est la vitesse de la lumière dans le vide (300 000 000 m/s).<br>
+- &lambda; est la longueur d’onde (en m).<br><br>
+<center><p class="consigne">Calculons l’énergie d’un photon dont la longueur d’onde est 450 nm.
+450 nm se lit 450 nanomètres. Il faut donc transformer ces nm en m en utilisant le tableau suivant: <rouge>(Ne rien mettre dans les cases non concernées.)</rouge> 
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction4()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_Vision1.html#aide_Vision1_4')" type="button"> 
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form4">
+<center><table border="1" cellpadding="5" cellspacing="5" >
+<tr>
+<th><br>m</th>
+<th><br>dm</th>
+<th><br>cm</th>
+<th><br>mm</th>
+<th>&nbsp;</th>
+<th>&nbsp;</th>
+<th>micro<br>&mu;m</th>
+<th>&nbsp;</th>
+<th>&nbsp;</th>
+<th>nano<br>nm</th>
+<th>&nbsp;</th>
+<th>&nbsp;</th>
+<th>pico<br>pm</th>
+</tr>
+<tr>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="1" size="1" onkeyup="noVirgule(this);"></td>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="1" size="1" onkeyup="noVirgule(this);"></td>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="1" size="1" onkeyup="noVirgule(this);"></td>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="1" size="1" onkeyup="noVirgule(this);"></td>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="1" size="1" onkeyup="noVirgule(this);"></td>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="1" size="1" onkeyup="noVirgule(this);"></td>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="1" size="1" onkeyup="noVirgule(this);"></td>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="1" size="1" onkeyup="noVirgule(this);"></td>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="1" size="1" onkeyup="noVirgule(this);"></td>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="1" size="1" onkeyup="noVirgule(this);"></td>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="1" size="1" onkeyup="noVirgule(this);"></td>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="1" size="1" onkeyup="noVirgule(this);"></td>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="1" size="1" onkeyup="noVirgule(this);"></td>
+</tr>
+</table></center><br>
+<center>450 nm = <input style = "text-align: center" onfocus='this.value = ""' maxlength="15" size="15" onkeyup="noVirgule(this);"> m 
+soit <input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4" onkeyup="noVirgule(this);">.
+10<sup><input style = "text-align: center; background-color:rgb(255, 127, 80)" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);"></sup> m.<br><br>
+De même qu’il faudra écrire 300 000 000 m/s en écriture scientifique soit 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4" onkeyup="noVirgule(this);">.
+10<sup><input style = "text-align: center; background-color:rgb(255, 127, 80)" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);"></sup> m/s.
+</center></form><br><br>
+<center><p class="consigne">Calculer l’énergie du photon. On rappelle que h = 6,62 x 10<sup>-34</sup>. <rouge>On remplacera les valeurs de la formule dans l'ordre d'apparition, on mettra les puissances dans les cases rouges.</rouge>
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction5()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_Vision1.html#aide_Vision1_5')" type="button"> 
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center><br><br>
+<form name="form5">
+<center>
+<table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">&nbsp;hc<br>&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; ">&lambda;</td>
+		</tr>
+</table> = 
+<table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">&nbsp;<input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);">.
+10<sup><input style = "text-align: center; background-color:rgb(255, 127, 80)" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);"></sup> x 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);">.
+10<sup><input style = "text-align: center; background-color:rgb(255, 127, 80)" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);"></sup><br>&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; "><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);">.
+10<sup><input style = "text-align: center; background-color:rgb(255, 127, 80)" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);"></sup></td>
+		</tr>
+</table> = 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);">.
+10<sup><input style = "text-align: center; background-color:rgb(255, 127, 80)" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);"></sup> J. <rouge>(Arrondir le nombre à 2 chiffres après la virgule.)</rouge><br><br>
+</center></form>
+</h3>
+<center><sommaire><a href= "Vision1.html#Part0">Retour au sommaire</a></sommaire><br></br></center>
+
+<br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
+
+
+
+
+
+</body>
+</html>

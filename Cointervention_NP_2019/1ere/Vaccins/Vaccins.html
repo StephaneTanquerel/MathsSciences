@@ -1,0 +1,660 @@
+﻿<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html lang="fr">
+<?xml version="1.0" encoding="utf-8"?> 
+<head>
+ <meta charset="utf-8" />
+        <link rel="stylesheet" href="Style_Vaccins.css" />
+  <title>La vaccination, une aide essentielle.</title>
+
+  <script type="text/javascript">
+   
+  function OnDragStart (target, evt)
+    {
+      evt.dataTransfer.effectAllowed = "copy";
+      evt.dataTransfer.setData("IdElement", target.id);
+      return false;
+    } 
+    function OnDropTarget (target, evt) {
+      var id = evt.dataTransfer.getData("IdElement");
+	  evt.dataTransfer.dropEffect = "copy";
+	  target.replaceChild(document.getElementById(id).cloneNode(true), target.childNodes[0]);
+	  evt.preventDefault();
+      return false;  
+    }
+	function OnBadDropTarget(target, evt) {
+      var id = evt.dataTransfer.getData("IdElement");
+      evt.dataTransfer.dropEffect = "copy";
+      //alert("vous ne pouvez pas le déposer ici");
+      evt.preventDefault();
+      return false;  
+    }
+	function OnDropTargetOutils (target, evt){
+    	var image = new Image();
+    	image.src = localStorage.getItem('SrcCarte');
+    	image.id = localStorage.getItem('IdCarte');
+     	target.replaceChild(image, target.childNodes[0]);
+      	evt.preventDefault();
+      	return false;  
+    }
+  
+function OuvrirFenetre(page) 
+	{
+	window.open(page,"popup","scrollbars=yes,left=300,width=400,height=500,");
+	}
+function fermer() { 
+	opener=self; 
+	self.close(); 
+	} 
+  
+function FuncBtnOver(Btn){
+if (Btn.className != 'FuncButtonDown'){Btn.className = 'FuncButtonUp';}
+}
+function FuncBtnOut(Btn){
+Btn.className = 'FuncButton';
+}
+function FuncBtnDown(Btn){
+Btn.className = 'FuncButtonDown';
+}
+function noVirgule(obj)
+{
+obj.value=obj.value.replace(/,/g,'.');
+obj.value=obj.value.replace(/ /g,'');
+}
+
+function correction1(){
+		if (document.form1.elements[0].value == 324) {document.form1.elements[0].style.color ="black"}
+		else {document.form1.elements[0].style.color ="red"};
+		if (document.form1.elements[1].value == 168) {document.form1.elements[1].style.color ="black"}
+		else {document.form1.elements[1].style.color ="red"};
+		if (document.form1.elements[2].value == 1512) {document.form1.elements[2].style.color ="black"}
+		else {document.form1.elements[2].style.color ="red"};
+		if (document.form1.elements[3].value == 36) {document.form1.elements[3].style.color ="black"}
+		else {document.form1.elements[3].style.color ="red"};
+		if (document.form1.elements[4].value == 340) {document.form1.elements[4].style.color ="black"}
+		else {document.form1.elements[4].style.color ="red"};
+		if (document.form1.elements[5].value == 112) {document.form1.elements[5].style.color ="black"}
+		else {document.form1.elements[5].style.color ="red"};
+		if (document.form1.elements[6].value == 488) {document.form1.elements[6].style.color ="black"}
+		else {document.form1.elements[6].style.color ="red"};
+		if (document.form1.elements[7].value == 1360) {document.form1.elements[7].style.color ="black"}
+		else {document.form1.elements[7].style.color ="red"};
+		if (document.form1.elements[8].value == 2000) {document.form1.elements[8].style.color ="black"}
+		else {document.form1.elements[8].style.color ="red"};
+		if (document.form1.elements[9].value == "ex12") {document.form1.elements[9].style.color ="black"}
+		else {document.form1.elements[9].style.color ="red"};
+		if (document.form1.elements[10].value == 1360) {document.form1.elements[10].style.color ="black"}
+		else {document.form1.elements[10].style.color ="red"};
+		if (document.form1.elements[11].value == 2000) {document.form1.elements[11].style.color ="black"}
+		else {document.form1.elements[11].style.color ="red"};
+		if (document.form1.elements[12].value == 0.68) {document.form1.elements[12].style.color ="black"}
+		else {document.form1.elements[12].style.color ="red"};
+		if (document.form1.elements[13].value == "ex14") {document.form1.elements[13].style.color ="black"}
+		else {document.form1.elements[13].style.color ="red"};
+		if (document.form1.elements[14].value == 1512) {document.form1.elements[14].style.color ="black"}
+		else {document.form1.elements[14].style.color ="red"};
+		if (document.form1.elements[15].value == 2000) {document.form1.elements[15].style.color ="black"}
+		else {document.form1.elements[15].style.color ="red"};
+		if (document.form1.elements[16].value == 0.756) {document.form1.elements[16].style.color ="black"}
+		else {document.form1.elements[16].style.color ="red"};
+		if (document.form1.elements[17].value == "ex16") {document.form1.elements[17].style.color ="black"}
+		else {document.form1.elements[17].style.color ="red"};
+		if (document.form1.elements[18].value == 324) {document.form1.elements[18].style.color ="black"}
+		else {document.form1.elements[18].style.color ="red"};
+		if (document.form1.elements[19].value == 2000) {document.form1.elements[19].style.color ="black"}
+		else {document.form1.elements[19].style.color ="red"};
+		if (document.form1.elements[20].value == 0.162) {document.form1.elements[20].style.color ="black"}
+		else {document.form1.elements[20].style.color ="red"};
+		if (document.form1.elements[21].value == "ex120") {document.form1.elements[21].style.color ="black"}
+		else {document.form1.elements[21].style.color ="red"};
+		if (document.form1.elements[22].value == 340) {document.form1.elements[22].style.color ="black"}
+		else {document.form1.elements[22].style.color ="red"};
+		if (document.form1.elements[23].value == 2000) {document.form1.elements[23].style.color ="black"}
+		else {document.form1.elements[23].style.color ="red"};
+		if (document.form1.elements[24].value == 0.17) {document.form1.elements[24].style.color ="black"}
+		else {document.form1.elements[24].style.color ="red"};
+		if (document.form1.elements[25].value == "ex13") {document.form1.elements[25].style.color ="black"}
+		else {document.form1.elements[25].style.color ="red"};
+		if (document.form1.elements[26].value == "ex15") {document.form1.elements[26].style.color ="black"}
+		else {document.form1.elements[26].style.color ="red"};
+		if (document.form1.elements[27].value == 112) {document.form1.elements[27].style.color ="black"}
+		else {document.form1.elements[27].style.color ="red"};
+		if (document.form1.elements[28].value == 280) {document.form1.elements[28].style.color ="black"}
+		else {document.form1.elements[28].style.color ="red"};
+		if (document.form1.elements[29].value == 0.4) {document.form1.elements[29].style.color ="black"}
+		else {document.form1.elements[29].style.color ="red"};
+		if (document.form1.elements[30].value == "ex14") {document.form1.elements[30].style.color ="black"}
+		else {document.form1.elements[30].style.color ="red"};
+		if (document.form1.elements[31].value == "ex12") {document.form1.elements[31].style.color ="black"}
+		else {document.form1.elements[31].style.color ="red"};
+		if (document.form1.elements[32].value == 1020) {document.form1.elements[32].style.color ="black"}
+		else {document.form1.elements[32].style.color ="red"};
+		if (document.form1.elements[33].value == 1512) {document.form1.elements[33].style.color ="black"}
+		else {document.form1.elements[33].style.color ="red"};
+		if (document.form1.elements[34].value == 0.675) {document.form1.elements[34].style.color ="black"}
+		else {document.form1.elements[34].style.color ="red"};
+		if ((document.form1.elements[0].value == 324) && (document.form1.elements[1].value == 168)
+		&& (document.form1.elements[2].value == 1512) && (document.form1.elements[3].value == 36)
+		&& (document.form1.elements[4].value == 340) && (document.form1.elements[5].value == 112)
+		&& (document.form1.elements[6].value == 488) && (document.form1.elements[7].value == 1360)
+		&& (document.form1.elements[8].value == 2000) && (document.form1.elements[9].value == "ex12")
+		&& (document.form1.elements[10].value == 1360)  && (document.form1.elements[11].value == 2000)
+		&& (document.form1.elements[12].value == 0.68) && (document.form1.elements[13].value == "ex14")
+		&& (document.form1.elements[14].value == 1512) && (document.form1.elements[15].value == 2000)
+		&& (document.form1.elements[16].value == 0.756) && (document.form1.elements[17].value == "ex16")
+		&& (document.form1.elements[18].value == 324) && (document.form1.elements[19].value == 2000)
+		&& (document.form1.elements[20].value == 0.162) && (document.form1.elements[21].value == "ex120")
+		&& (document.form1.elements[22].value == 340) && (document.form1.elements[23].value == 2000)
+		&& (document.form1.elements[24].value == 0.17) && (document.form1.elements[25].value == "ex13")
+		&& (document.form1.elements[26].value == "ex15")  && (document.form1.elements[27].value == 112)
+		&& (document.form1.elements[28].value == 280) && (document.form1.elements[29].value == 0.4)
+		&& (document.form1.elements[30].value == "ex14") && (document.form1.elements[31].value == "ex12")
+		&& (document.form1.elements[32].value == 1020) && (document.form1.elements[33].value == 1512)
+		&& (document.form1.elements[34].value == 0.675)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction2(){
+		if (document.form2.elements[0].value == "ex24") {document.form2.elements[0].style.color ="black"}
+		else {document.form2.elements[0].style.color ="red"};
+		if (document.form2.elements[1].value == "ex220") {document.form2.elements[1].style.color ="black"}
+		else {document.form2.elements[1].style.color ="red"};
+		if (document.form2.elements[2].value == "ex221") {document.form2.elements[2].style.color ="black"}
+		else {document.form2.elements[2].style.color ="red"};
+		if (document.form2.elements[3].value == "ex22") {document.form2.elements[3].style.color ="black"}
+		else {document.form2.elements[3].style.color ="red"};
+		if (document.form2.elements[4].value == "ex28") {document.form2.elements[4].style.color ="black"}
+		else {document.form2.elements[4].style.color ="red"};
+		if (document.form2.elements[5].value == "ex29") {document.form2.elements[5].style.color ="black"}
+		else {document.form2.elements[5].style.color ="red"};
+		if (document.form2.elements[6].value == "ex26") {document.form2.elements[6].style.color ="black"}
+		else {document.form2.elements[6].style.color ="red"};
+		if (document.form2.elements[7].value == "ex27") {document.form2.elements[7].style.color ="black"}
+		else {document.form2.elements[7].style.color ="red"};
+		if (document.form2.elements[8].value == "ex21") {document.form2.elements[8].style.color ="black"}
+		else {document.form2.elements[8].style.color ="red"};
+		if (document.form2.elements[9].value == "ex25") {document.form2.elements[9].style.color ="black"}
+		else {document.form2.elements[9].style.color ="red"};
+		if (document.form2.elements[10].value == "ex23") {document.form2.elements[10].style.color ="black"}
+		else {document.form2.elements[10].style.color ="red"};
+		if ((document.form2.elements[0].value == "ex24") && (document.form2.elements[1].value == "ex220")
+		&& (document.form2.elements[2].value == "ex221") && (document.form2.elements[3].value == "ex22") 
+		&& (document.form2.elements[4].value == "ex28") && (document.form2.elements[5].value == "ex29")
+		&& (document.form2.elements[6].value == "ex26") && (document.form2.elements[7].value == "ex27") 
+		&& (document.form2.elements[8].value == "ex21") && (document.form2.elements[9].value == "ex25") 
+		&& (document.form2.elements[10].value == "ex23")){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+		
+		
+		
+	
+  </script>
+  
+</head>
+<body onload="cache()" ondragover="return false" ondrop="OnBadDropTarget(this, event);" >
+<header>La vaccination, une aide essentielle.
+<h1>Auteurs: Rita SOUDANT (STMS) et Daniel GENELLE (Maths-Sciences) &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(Optimisé pour Mozilla Firefox.)&nbsp;&nbsp;
+	<div id="fermer"><input value="Fermer cette feuille de cours en action." onclick="window.close()"  type="button"></div>
+	</h1 >
+</header>
+
+<center><p class="consigne">Pour pouvoir lire les mots de vocabulaire cachés (fond coloré), il suffit de passer la souris sur le mot.<br>
+</center></p>
+<br>
+<center><div id = "Part0">
+<h2><souligne>Sommaire</souligne></h2>
+</div></center>
+<h3>
+<sommaire><a href= "Vaccins.html#Part1">Les objectifs.</a></sommaire><br>
+<sommaire><a href= "Vaccins.html#Part2">Activité 1: Les vaccins. </a></sommaire><br>
+<sommaire><a href= "Vaccins.html#Part3">Activité 2: Du vaccin à la fabrication d'anticorps.</a></sommaire><br>
+<sommaire1><a href= "Vaccins.html#Part4">1) La vaccination:</a></sommaire1><br>
+<sommaire2><a href= "Vaccins.html#Part4">a) Le but de la vaccination:</a></sommaire2><br>
+<sommaire2><a href= "Vaccins.html#Part5">b) Exemples de vaccination et techniques utilisées:</a></sommaire2><br>
+<sommaire2><a href= "Vaccins.html#Part6">c) Les vaccins obligatoires et conseillés:</a></sommaire2><br>
+<sommaire2><a href= "Vaccins.html#Part7">d) Les règles à tenir dans le cadre des vaccinations:</a></sommaire2><br>
+<sommaire1><a href= "Vaccins.html#Part8">2) la sérothérapie:</a></sommaire1><br>
+</h3><br>
+<div id = "Part1">
+<h2><souligne>Les objectifs.</souligne></h2>
+</div>
+<h3>
+<vert>Vous devez être capable de:<br><br>
+-	Compléter ou exploiter des représentations : tableaux croisés d’effectifs, diagrammes.<br>
+-	Calculer la probabilité de la réunion, de l’intersection de deux évènements.<br>
+-	Déterminer une probabilité conditionnelle.<br>
+-	Énoncer le principe de la vaccination<br>
+-	Indiquer les caractéristiques de l’immunité conférée par les vaccins et les sérums.<br>
+-	Présenter et classer les différents vaccins.<br>
+-	Indiquer les vaccinations obligatoires et conseillés.<br>
+-	Indiquer et justifier les règles de conduite à observer dans le cadre des vaccinations.<br>
+</vert><br><br>
+<u><b>Introduction:</b></u><br><br>
+<b>La vaccination : un succès qui s’affaiblit</b><br>
+La mise au point des vaccins a incontestablement permis d’éradiquer certaines maladies de la surface de la Terre. 
+Poliomyélite, diphtérie, rougeole, variole, tétanos, qui causaient un grand nombre de victimes, ont disparu. 
+Aujourd’hui, les campagnes de vaccination n’ont pas le même succès que par le passé et exposent les populations au 
+retour de certaines épidémies. Pour Jean-François Bach, secrétaire perpétuel de l’Académie des sciences, l’heure est 
+au sursaut.<br><br>
+<a href="https://www.reseau-canope.fr/corpus/video/la-vaccination-75.html" title="La vaccination : un succès qui s’affaiblit" target="_blank">Vidéo : La vaccination : un succès qui s’affaiblit (2 min 06)</a><br><br>
+
+<u>Situation professionnelle :</u><br>
+Vous travaillez comme auxiliaire de soins. Vous vous occupez des usagers admis récemment. L’infirmière vous demande 
+de porter une attention toute particulière sur la vérification des vaccinations concernant la grippe et la COVID 
+dans le but de gérer, au mieux, si une épidémie se déclarait. Chaque résident doit être à jour des vaccins 
+obligatoires. Concernant les vaccins conseillés, chaque usager doit être libre de faire son choix, c'est-à-dire de se 
+faire vacciner ou non. L’usager doit faire un choix « libre et éclairé ».<br><br>	
+</h3>
+<center><sommaire><a href= "Vaccins.html#Part0">Retour au sommaire</a></sommaire><br></center>
+<div id = "Part2">
+<h2><souligne>Activité 1 : Les vaccins. </souligne></h2>
+</div>
+<h3>
+Les vaccins sauvent des millions de vies chaque année. Leur mode d’action consiste à entraîner et à préparer le 
+système immunitaire (défenses naturelles de l’organisme) à reconnaître et à combattre les bactéries ou les virus 
+qu’ils ciblent. Ainsi, si l’organisme se trouve par la suite exposé à ces mêmes agents pathogènes, il est 
+immédiatement prêt à les détruire, ce qui permet de prévenir la maladie.<br>  
+Chaque année, la vaccination permet d’éviter 2 à 3 millions de décès dus à des maladies comme la diphtérie, le 
+tétanos, la coqueluche, la grippe et la rougeole. Il existe aujourd’hui des vaccins pour prévenir plus de 20 
+maladies potentiellement mortelles, et des travaux sont actuellement menés à un rythme sans précédent pour faire 
+également de la COVID-19 une maladie évitable par la vaccination. <br><br>
+Trois firmes ont développés des vaccins contre la Covid-19 avec des résultats d’efficacité différents. La fabrication 
+de ces vaccins entraine des retards dans les disponibilités des vaccins les plus efficaces, il a été décidé pour 
+combattre le virus  d’utiliser tous les vaccins disponibles sur le marché.<br>
+La firme A a un taux d’efficacité de 90 %, la firme B de 75 % et la firme C de 60 %. Soit A, B et C la provenance des 
+vaccins et E l’évènement le vaccin est efficace. Un certain nombre d’habitants volontaires des environs de Bully-les-Mines 
+se sont fait vacciner.<br><br>
+<center><p class="consigne"><u>Travail à faire :</u> A l’aide des informations ci-dessus, compléter le tableau suivant, puis calculer les probabilités. <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction1()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_Vaccins.html#aide_Vaccins_1')" type="button"> 
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form1">
+<center><table border="1" cellpadding="5" cellspacing="5" >
+<tr>
+<th>&nbsp;&nbsp;&nbsp;</th>
+<th>A</th>
+<th>B</th>
+<th>C</th>
+<th>Total</th>
+</tr>
+<tr>
+<th>E</th>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7" onkeyup="noVirgule(this);"></td>
+<td align="center">1 020</td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7" onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7" onkeyup="noVirgule(this);"></td>
+</tr>
+<tr>
+<th><dessus>E</dessus></th>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7" onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7" onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7" onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7" onkeyup="noVirgule(this);"></td>
+</tr>
+<tr>
+<th>Total</th>
+<td align="center">360</td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7" onkeyup="noVirgule(this);"></td>
+<td align="center">280</td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7" onkeyup="noVirgule(this);"></td>
+</tr>
+</table></center><br><br>
+<u>Calculer les probabilités :</u> Ecrire chaque probabilité à partir des informations du tableau avant d’en réaliser 
+le calcul (Exemple : p(x) = p(A &#8899;<!-- Union --> B) ). Les résultats seront arrondis au millième si nécessaire.<br><br>
+Calculer la probabilité p(1) qu’un habitant soit vacciné par la firme B.<br><br>
+<center>p(1) = p(<select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex11'>A</option>
+<option value = 'ex12'>B</option><option value = 'ex13'>C</option><option value = 'ex14'>E</option>
+<option value = 'ex15'>E&#772;<!-- barre --></option><option value = 'ex16'>A &#8898;<!-- Inter --> E</option>
+<option value = 'ex17'>B &#8898;<!-- Inter --> E</option><option value = 'ex18'>C &#8898;<!-- Inter --> E</option>
+<option value = 'ex19'>A &#8898;<!-- Inter --> E&#772;<!-- barre --></option><option value = 'ex120'>B &#8898;<!-- Inter --> E&#772;<!-- barre --></option>
+<option value = 'ex121'>C &#8898;<!-- Inter --> E&#772;<!-- barre --></option></select>) = <table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px"><input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);"><br>&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; "><input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);"></td>
+		</tr>
+</table> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);">.</center><br><br>
+Calculer la probabilité p(2) qu’un habitant soit vacciné et que le vaccin soit efficace.<br><br>
+<center>p(2) = p(<select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex11'>A</option>
+<option value = 'ex12'>B</option><option value = 'ex13'>C</option><option value = 'ex14'>E</option>
+<option value = 'ex15'>E&#772;<!-- barre --></option><option value = 'ex16'>A &#8898;<!-- Inter --> E</option>
+<option value = 'ex17'>B &#8898;<!-- Inter --> E</option><option value = 'ex18'>C &#8898;<!-- Inter --> E</option>
+<option value = 'ex19'>A &#8898;<!-- Inter --> E&#772;<!-- barre --></option><option value = 'ex120'>B &#8898;<!-- Inter --> E&#772;<!-- barre --></option>
+<option value = 'ex121'>C &#8898;<!-- Inter --> E&#772;<!-- barre --></option></select>) = <table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px"><input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);"><br>&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; "><input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);"></td>
+		</tr>
+</table> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);">.</center><br><br>
+Calculer la probabilité p(3) qu’un habitant soit vacciné par la firme A et que le vaccin soit efficace.<br><br>
+<center>p(3) = p(<select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex11'>A</option>
+<option value = 'ex12'>B</option><option value = 'ex13'>C</option><option value = 'ex14'>E</option>
+<option value = 'ex15'>E&#772;<!-- barre --></option><option value = 'ex16'>A &#8898;<!-- Inter --> E</option>
+<option value = 'ex17'>B &#8898;<!-- Inter --> E</option><option value = 'ex18'>C &#8898;<!-- Inter --> E</option>
+<option value = 'ex19'>A &#8898;<!-- Inter --> E&#772;<!-- barre --></option><option value = 'ex120'>B &#8898;<!-- Inter --> E&#772;<!-- barre --></option>
+<option value = 'ex121'>C &#8898;<!-- Inter --> E&#772;<!-- barre --></option></select>) = <table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px"><input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);"><br>&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; "><input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);"></td>
+		</tr>
+</table> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);">.</center><br><br>
+Calculer la probabilité p(4) qu’un habitant soit vacciné par la firme B et que le vaccin soit inefficace.<br><br>
+<center>p(4) = p(<select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex11'>A</option>
+<option value = 'ex12'>B</option><option value = 'ex13'>C</option><option value = 'ex14'>E</option>
+<option value = 'ex15'>E&#772;<!-- barre --></option><option value = 'ex16'>A &#8898;<!-- Inter --> E</option>
+<option value = 'ex17'>B &#8898;<!-- Inter --> E</option><option value = 'ex18'>C &#8898;<!-- Inter --> E</option>
+<option value = 'ex19'>A &#8898;<!-- Inter --> E&#772;<!-- barre --></option><option value = 'ex120'>B &#8898;<!-- Inter --> E&#772;<!-- barre --></option>
+<option value = 'ex121'>C &#8898;<!-- Inter --> E&#772;<!-- barre --></option></select>) = <table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px"><input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);"><br>&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; "><input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);"></td>
+		</tr>
+</table> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);">.</center><br><br>
+Calculer la probabilité p(5) qu’un habitant soit vacciné et que le vaccin soit inefficace sachant qu’il a été vacciné par la firme C.<br><br>
+<center>p(5) = p<sub><select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex11'>A</option>
+<option value = 'ex12'>B</option><option value = 'ex13'>C</option><option value = 'ex14'>E</option>
+<option value = 'ex15'>E&#772;<!-- barre --></option><option value = 'ex16'>A &#8898;<!-- Inter --> E</option>
+<option value = 'ex17'>B &#8898;<!-- Inter --> E</option><option value = 'ex18'>C &#8898;<!-- Inter --> E</option>
+<option value = 'ex19'>A &#8898;<!-- Inter --> E&#772;<!-- barre --></option><option value = 'ex120'>B &#8898;<!-- Inter --> E&#772;<!-- barre --></option>
+<option value = 'ex121'>C &#8898;<!-- Inter --> E&#772;<!-- barre --></option></select></sub>(<select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex11'>A</option>
+<option value = 'ex12'>B</option><option value = 'ex13'>C</option><option value = 'ex14'>E</option>
+<option value = 'ex15'>E&#772;<!-- barre --></option><option value = 'ex16'>A &#8898;<!-- Inter --> E</option>
+<option value = 'ex17'>B &#8898;<!-- Inter --> E</option><option value = 'ex18'>C &#8898;<!-- Inter --> E</option>
+<option value = 'ex19'>A &#8898;<!-- Inter --> E&#772;<!-- barre --></option><option value = 'ex120'>B &#8898;<!-- Inter --> E&#772;<!-- barre --></option>
+<option value = 'ex121'>C &#8898;<!-- Inter --> E&#772;<!-- barre --></option></select>) = <table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px"><input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);"><br>&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; "><input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);"></td>
+		</tr>
+</table> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);">.</center><br><br>
+Calculer la probabilité p(6) qu’un habitant soit vacciné par la firme B sachant que le vaccin est efficace.<br><br>
+<center>p(6) = p<sub><select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex11'>A</option>
+<option value = 'ex12'>B</option><option value = 'ex13'>C</option><option value = 'ex14'>E</option>
+<option value = 'ex15'>E&#772;<!-- barre --></option><option value = 'ex16'>A &#8898;<!-- Inter --> E</option>
+<option value = 'ex17'>B &#8898;<!-- Inter --> E</option><option value = 'ex18'>C &#8898;<!-- Inter --> E</option>
+<option value = 'ex19'>A &#8898;<!-- Inter --> E&#772;<!-- barre --></option><option value = 'ex120'>B &#8898;<!-- Inter --> E&#772;<!-- barre --></option>
+<option value = 'ex121'>C &#8898;<!-- Inter --> E&#772;<!-- barre --></option></select></sub>(<select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex11'>A</option>
+<option value = 'ex12'>B</option><option value = 'ex13'>C</option><option value = 'ex14'>E</option>
+<option value = 'ex15'>E&#772;<!-- barre --></option><option value = 'ex16'>A &#8898;<!-- Inter --> E</option>
+<option value = 'ex17'>B &#8898;<!-- Inter --> E</option><option value = 'ex18'>C &#8898;<!-- Inter --> E</option>
+<option value = 'ex19'>A &#8898;<!-- Inter --> E&#772;<!-- barre --></option><option value = 'ex120'>B &#8898;<!-- Inter --> E&#772;<!-- barre --></option>
+<option value = 'ex121'>C &#8898;<!-- Inter --> E&#772;<!-- barre --></option></select>) = <table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px"><input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);"><br>&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; "><input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);"></td>
+		</tr>
+</table> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);">.</center><br><br>
+</form>
+</h3>
+<center><sommaire><a href= "Vaccins.html#Part0">Retour au sommaire</a></sommaire><br><br></center>
+<div id = "Part3">
+<h2><souligne>Activité 2 : du vaccin à la fabrication d’anticorps</souligne></h2>
+</div>
+<h3>
+<a href="https://www.reseau-canope.fr/corpus/video/un-nouveau-vaccin-contre-la-tuberculose-63.html" title="Un nouveau vaccin contre la tuberculose" target="_blank">Vidéo : Un nouveau vaccin contre la tuberculose (3 min 10)</a><br><br>
+</h3>
+<div id = "Part4">
+<h2><souligne2>1) La vaccination :</souligne2></h2>
+<h2><souligne3>a) Le but de la vaccination:</souligne3></h2>
+</div>
+<h3>
+Comme nous l’avons vu précédemment, elle a pour but la protection de l’être humain contre une maladie donnée.<br>
+Elle consiste à introduire des agents pathogènes ou antigènes morts ou atténués dans l’organisme mais il existe 
+également, aujourd’hui, des vaccins porteurs d’un ARN messager modifié.<br>
+Nous allons nous intéresser au procédé « ancien » c’est-à-dire un vaccin comportant des agents pathogènes ou antigènes 
+morts ou atténués.<br>
+Cette injection provoque une réaction immunitaire capable de protéger l’individu sans que la maladie se développe.<br>
+L’injection de ces antigènes provoque la production d’anticorps spécifiques de la maladie infectieuse.<br>
+L’immunité est active (c’est l’organisme qui fabrique ses propres anticorps), durable et retardée (efficace au bout 
+de quelques semaines).<br>
+C’est une méthode préventive.<br><br>
+<b>La mémoire immunitaire</b><br>
+Tout au long de la vie, le système immunitaire garde la mémoire des agressions virales ou bactériennes passées. 
+Chaque fois qu’un nouvel antigène se présente, certaines cellules immunitaires sont chargées de déterminer sa fiche 
+d’identité et de la conserver dans l’attente d’une future agression. La vaccination prend appui sur ce mécanisme pour 
+enrayer les antigènes les plus fulgurants.<br><br>
+<a href="https://www.reseau-canope.fr/corpus/video/la-memoire-immunitaire-44.html" title="La mémoire immunitaire" target="_blank">Vidéo : La mémoire immunitaire (3 min 49)</a><br><br>
+<b>L'immunité adaptative</b><br>
+Lorsque virus et bactéries ont réussi à franchir la première barrière de défense de l’organisme (la réaction 
+inflammatoire), une deuxième ligne se met en action : c’est l’immunité adaptative. Ce deuxième bouclier protecteur 
+est spécifique aux vertébrés. Il met en œuvre un mécanisme complexe faisant appel à des globules blancs particuliers : 
+les lymphocytes…<br><br>
+<a href="https://www.reseau-canope.fr/corpus/video/l-immunite-adaptative-43.html" title="L'immunité adaptative" target="_blank">Vidéo : L'immunité adaptative (6 min 29)</a><br><br>
+</h3>
+<center><sommaire><a href= "Vaccins.html#Part0">Retour au sommaire</a></sommaire><br><br></center>
+<div id = "Part5">
+<h2><souligne3>b) Exemples de vaccination et techniques utilées:</souligne3></h2>
+</div>
+<h3>
+<center><table border="1" cellpadding="5" cellspacing="5" >
+<tr>
+<th colspan = "2">VACCINS À MICROBES<br> VIVANTS ATTÉNUÉS
+</th>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<th colspan = "2">VACCINS À MICROBES <br>TUÉS
+</th>
+</tr>
+<tr>
+<td align="center">Les microbes sont <br>des bactéries</td>
+<td align="center">Les microbes sont <br>des virus</td>
+<td align="center">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td align="center">Les microbes sont <br>des bactéries</td>
+<td align="center">Les microbes sont <br>des virus</td>
+</tr>
+<tr>
+<td align="center"><b>BCG</b> (vaccin <br>antituberculeux)<br><br><br><br><br>
+<img draggable="false" ; src="images/Fleche_bas.JPG" alt="Fleche_bas.JPG" id="Fleche_bas"><br>
+Les bactéries sont <br>vieillies et perdent <br>leur pouvoir pathogène.<br><br><br><br><br></td>
+<td align="center">Vaccin contre <br>la variole<br><br><br><br><br>
+<img draggable="false" ; src="images/Fleche_bas.JPG" alt="Fleche_bas.JPG" id="Fleche_bas"><br>
+Emploi d’un virus <br>voisin moins <br>pathogène (virus de <br>la vaccine, maladie <br>des vaches, d’où on <br>a tiré le terme <br>« vaccination ».</td>
+<td align="center">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td align="center">Vaccins contre <br>- la typhoïde, <br>- la <b>coqueluche</b>, <br>- Le typhus.<br><br><br>
+<img draggable="false" ; src="images/Fleche_bas.JPG" alt="Fleche_bas.JPG" id="Fleche_bas"><br>
+Les microbes sont <br>tués par la chaleur <br>(typhoïde) ou par <br>le formol (coqueluche,<br> typhus)<br><br><br></td>
+<td align="center">Vaccins contre <br>- la <b>poliomyélite</b>,<br> - La rage,<br>- la grippe,<br>- la rougeole,<br>- la rubéole.<br>
+<img draggable="false" ; src="images/Fleche_bas.JPG" alt="Fleche_bas.JPG" id="Fleche_bas"><br>
+Microbes tués par <br>la chaleur, les <br>ultraviolets, le formol.<br><br><br><br><br></td>
+</tr>
+</table></center><br><br>
+</h3>
+<center><sommaire><a href= "Vaccins.html#Part0">Retour au sommaire</a></sommaire><br><br></center>
+<div id = "Part6">
+<h2><souligne3>c) Les vaccins obligatoires et conseillés:</souligne3></h2>
+</div>
+<h3>
+<center><p class="consigne"><u>Travail à faire :</u> A l’aide du calendrier vaccinal simplifié (ci-dessous), donner les vaccins obligatoires et les vaccins conseillés.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<rouge>Vous indiquerez les vaccins dans l'ordre d'apparition du document.</rouge>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction2()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_Vaccins.html#aide_Vaccins_2')" type="button"> <br>
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<center><img draggable="false" ; src="images/Calendrier_v.JPG" alt="Calendrier_v.JPG" id="Calendrier_v"></center><br><br>
+<form name="form2">
+<u>Les vaccins obligatoires sont:</u> <select name = 'ex2'> <option value = 'ex20'></option> 
+<option value = 'ex21'>Papillomavirus humain (HPV)</option>
+<option value = 'ex22'>Hépatite B</option>
+<option value = 'ex23'>Zona</option>
+<option value = 'ex24'>Diphtérie - Tétanos - Poliomyélite</option>
+<option value = 'ex25'>Grippe</option>
+<option value = 'ex26'>Rougeole - Oreillons - Rubéole</option>
+<option value = 'ex27'>BCG</option>
+<option value = 'ex28'>Pneumocoque</option>
+<option value = 'ex29'>Méningocoque C</option>
+<option value = 'ex220'>Coqueluche</option>
+<option value = 'ex221'>Haemophilus Influenzae de type b (HIB)</option></select>, 
+<select name = 'ex2'> <option value = 'ex20'></option> 
+<option value = 'ex21'>Papillomavirus humain (HPV)</option>
+<option value = 'ex22'>Hépatite B</option>
+<option value = 'ex23'>Zona</option>
+<option value = 'ex24'>Diphtérie - Tétanos - Poliomyélite</option>
+<option value = 'ex25'>Grippe</option>
+<option value = 'ex26'>Rougeole - Oreillons - Rubéole</option>
+<option value = 'ex27'>BCG</option>
+<option value = 'ex28'>Pneumocoque</option>
+<option value = 'ex29'>Méningocoque C</option>
+<option value = 'ex220'>Coqueluche</option>
+<option value = 'ex221'>Haemophilus Influenzae de type b (HIB)</option></select>, 
+<select name = 'ex2'> <option value = 'ex20'></option> 
+<option value = 'ex21'>Papillomavirus humain (HPV)</option>
+<option value = 'ex22'>Hépatite B</option>
+<option value = 'ex23'>Zona</option>
+<option value = 'ex24'>Diphtérie - Tétanos - Poliomyélite</option>
+<option value = 'ex25'>Grippe</option>
+<option value = 'ex26'>Rougeole - Oreillons - Rubéole</option>
+<option value = 'ex27'>BCG</option>
+<option value = 'ex28'>Pneumocoque</option>
+<option value = 'ex29'>Méningocoque C</option>
+<option value = 'ex220'>Coqueluche</option>
+<option value = 'ex221'>Haemophilus Influenzae de type b (HIB)</option></select>, 
+<select name = 'ex2'> <option value = 'ex20'></option> 
+<option value = 'ex21'>Papillomavirus humain (HPV)</option>
+<option value = 'ex22'>Hépatite B</option>
+<option value = 'ex23'>Zona</option>
+<option value = 'ex24'>Diphtérie - Tétanos - Poliomyélite</option>
+<option value = 'ex25'>Grippe</option>
+<option value = 'ex26'>Rougeole - Oreillons - Rubéole</option>
+<option value = 'ex27'>BCG</option>
+<option value = 'ex28'>Pneumocoque</option>
+<option value = 'ex29'>Méningocoque C</option>
+<option value = 'ex220'>Coqueluche</option>
+<option value = 'ex221'>Haemophilus Influenzae de type b (HIB)</option></select>, 
+<select name = 'ex2'> <option value = 'ex20'></option> 
+<option value = 'ex21'>Papillomavirus humain (HPV)</option>
+<option value = 'ex22'>Hépatite B</option>
+<option value = 'ex23'>Zona</option>
+<option value = 'ex24'>Diphtérie - Tétanos - Poliomyélite</option>
+<option value = 'ex25'>Grippe</option>
+<option value = 'ex26'>Rougeole - Oreillons - Rubéole</option>
+<option value = 'ex27'>BCG</option>
+<option value = 'ex28'>Pneumocoque</option>
+<option value = 'ex29'>Méningocoque C</option>
+<option value = 'ex220'>Coqueluche</option>
+<option value = 'ex221'>Haemophilus Influenzae de type b (HIB)</option></select>, 
+<select name = 'ex2'> <option value = 'ex20'></option> 
+<option value = 'ex21'>Papillomavirus humain (HPV)</option>
+<option value = 'ex22'>Hépatite B</option>
+<option value = 'ex23'>Zona</option>
+<option value = 'ex24'>Diphtérie - Tétanos - Poliomyélite</option>
+<option value = 'ex25'>Grippe</option>
+<option value = 'ex26'>Rougeole - Oreillons - Rubéole</option>
+<option value = 'ex27'>BCG</option>
+<option value = 'ex28'>Pneumocoque</option>
+<option value = 'ex29'>Méningocoque C</option>
+<option value = 'ex220'>Coqueluche</option>
+<option value = 'ex221'>Haemophilus Influenzae de type b (HIB)</option></select> et 
+<select name = 'ex2'> <option value = 'ex20'></option> 
+<option value = 'ex21'>Papillomavirus humain (HPV)</option>
+<option value = 'ex22'>Hépatite B</option>
+<option value = 'ex23'>Zona</option>
+<option value = 'ex24'>Diphtérie - Tétanos - Poliomyélite</option>
+<option value = 'ex25'>Grippe</option>
+<option value = 'ex26'>Rougeole - Oreillons - Rubéole</option>
+<option value = 'ex27'>BCG</option>
+<option value = 'ex28'>Pneumocoque</option>
+<option value = 'ex29'>Méningocoque C</option>
+<option value = 'ex220'>Coqueluche</option>
+<option value = 'ex221'>Haemophilus Influenzae de type b (HIB)</option></select>.<br><br>
+<u>Les vaccins conseillés sont :</u> <select name = 'ex2'> <option value = 'ex20'></option> 
+<option value = 'ex21'>Papillomavirus humain (HPV)</option>
+<option value = 'ex22'>Hépatite B</option>
+<option value = 'ex23'>Zona</option>
+<option value = 'ex24'>Diphtérie - Tétanos - Poliomyélite</option>
+<option value = 'ex25'>Grippe</option>
+<option value = 'ex26'>Rougeole - Oreillons - Rubéole</option>
+<option value = 'ex27'>BCG</option>
+<option value = 'ex28'>Pneumocoque</option>
+<option value = 'ex29'>Méningocoque C</option>
+<option value = 'ex220'>Coqueluche</option>
+<option value = 'ex221'>Haemophilus Influenzae de type b (HIB)</option></select> ,
+<select name = 'ex2'> <option value = 'ex20'></option> 
+<option value = 'ex21'>Papillomavirus humain (HPV)</option>
+<option value = 'ex22'>Hépatite B</option>
+<option value = 'ex23'>Zona</option>
+<option value = 'ex24'>Diphtérie - Tétanos - Poliomyélite</option>
+<option value = 'ex25'>Grippe</option>
+<option value = 'ex26'>Rougeole - Oreillons - Rubéole</option>
+<option value = 'ex27'>BCG</option>
+<option value = 'ex28'>Pneumocoque</option>
+<option value = 'ex29'>Méningocoque C</option>
+<option value = 'ex220'>Coqueluche</option>
+<option value = 'ex221'>Haemophilus Influenzae de type b (HIB)</option></select>, 
+<select name = 'ex2'> <option value = 'ex20'></option> 
+<option value = 'ex21'>Papillomavirus humain (HPV)</option>
+<option value = 'ex22'>Hépatite B</option>
+<option value = 'ex23'>Zona</option>
+<option value = 'ex24'>Diphtérie - Tétanos - Poliomyélite</option>
+<option value = 'ex25'>Grippe</option>
+<option value = 'ex26'>Rougeole - Oreillons - Rubéole</option>
+<option value = 'ex27'>BCG</option>
+<option value = 'ex28'>Pneumocoque</option>
+<option value = 'ex29'>Méningocoque C</option>
+<option value = 'ex220'>Coqueluche</option>
+<option value = 'ex221'>Haemophilus Influenzae de type b (HIB)</option></select>, 
+<select name = 'ex2'> <option value = 'ex20'></option> 
+<option value = 'ex21'>Papillomavirus humain (HPV)</option>
+<option value = 'ex22'>Hépatite B</option>
+<option value = 'ex23'>Zona</option>
+<option value = 'ex24'>Diphtérie - Tétanos - Poliomyélite</option>
+<option value = 'ex25'>Grippe</option>
+<option value = 'ex26'>Rougeole - Oreillons - Rubéole</option>
+<option value = 'ex27'>BCG</option>
+<option value = 'ex28'>Pneumocoque</option>
+<option value = 'ex29'>Méningocoque C</option>
+<option value = 'ex220'>Coqueluche</option>
+<option value = 'ex221'>Haemophilus Influenzae de type b (HIB)</option></select> et Covid-19.<br><br>
+</form>
+Certaines catégories de professionnels doivent obligatoirement effectuer certains vaccins pour occuper le poste.<br>
+L’entrée en collectivité (crèches, écoles…) sont également conditionnées par des obligations vaccinales.<br><br>
+</h3>
+<center><sommaire><a href= "Vaccins.html#Part0">Retour au sommaire</a></sommaire><br></br></center>
+<div id = "Part7">
+<h2><souligne3>d) Les règles à tenir dans le cadre des vaccinations:</souligne3></h2>
+</div>
+<h3>
+En France, l’obligation vaccinale concerne tout le monde. Un calendrier précis doit être respecté pour l’efficacité 
+de la vaccination.<br>
+Le suivi des vaccins s’effectue grâce au carnet de santé.<br>
+La température de l’enfant, de l’adolescent, de l’adulte doit être surveillée durant les heures qui suivent la 
+vaccination ou un rappel, pour prévenir toute complication éventuelle.<br><br>
+<center><p class="consigne"><u>Travail à faire :</u> Réaliser le TD 32 p 221 Nathan technique
+</p></center>
+</h3>
+<center><sommaire><a href= "Vaccins.html#Part0">Retour au sommaire</a></sommaire><br></br></center>
+<div id = "Part8">
+<h2><souligne2>2) La sérothérapie :</souligne2></h2>
+</div>
+<h3>
+C’est l’injection d’un sérum qui contient des anticorps spécifiques tout prêt.<br>
+Le sérum apporte une immunité passive (car ce n’est pas l’organisme qui fabrique ses propres anticorps puisqu’ils 
+sont injectés dans l’organisme tout prêts), immédiate, de courte durée (15 à 20 jours).<br>
+On l’emploie comme une méthode curative pour protéger un individu exposé à un antigène spécifique, personne qui n’est 
+pas ou qui n’est plus immunisée.<br><br>
+<a href="https://www.youtube.com/watch?v=scAtl1HIToQ" title="La sérothérapie et la COVID-19" target="_blank">Vidéo : La sérothérapie et la COVID-19 (3 min 53)</a><br><br>
+
+
+</h3>
+<center><sommaire><a href= "Vaccins.html#Part0">Retour au sommaire</a></sommaire><br></br></center>
+<br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
+
+
+
+
+
+</body>
+</html>

@@ -1,0 +1,827 @@
+﻿<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html lang="fr">
+<?xml version="1.0" encoding="utf-8"?> 
+<head>
+ <meta charset="utf-8" />
+        <link rel="stylesheet" href="Styleenergie.css" />
+  <title>Puissance et énergie électrique.</title>
+
+  <script type="text/javascript">
+  
+  
+  function OnDragStart (target, evt)
+    {
+      evt.dataTransfer.effectAllowed = "copy";
+      evt.dataTransfer.setData("IdElement", target.id);
+      return false;
+    } 
+    function OnDropTarget (target, evt) {
+      var id = evt.dataTransfer.getData("IdElement");
+      evt.dataTransfer.dropEffect = "copy";
+      target.replaceChild(document.getElementById(id).cloneNode(true), target.childNodes[0]);
+      evt.preventDefault();
+      return false;  
+    }
+    function OnDropTargetOutils (target, evt){
+    	var image = new Image();
+    	image.src = localStorage.getItem('SrcCarte');
+    	image.id = localStorage.getItem('IdCarte');
+     	target.replaceChild(image, target.childNodes[0]);
+      	evt.preventDefault();
+      	return false;  
+    } 
+  
+function OuvrirFenetre(page) 
+	{
+	window.open(page,"popup","scrollbars=yes,left=50,width=400,height=500,");
+	}
+function fermer() { 
+	opener=self; 
+	self.close(); 
+	} 
+  
+function FuncBtnOver(Btn){
+if (Btn.className != 'FuncButtonDown'){Btn.className = 'FuncButtonUp';}
+}
+function FuncBtnOut(Btn){
+Btn.className = 'FuncButton';
+}
+function FuncBtnDown(Btn){
+Btn.className = 'FuncButtonDown';
+}
+function noVirgule(obj)
+{
+obj.value=obj.value.replace(/,/g,'.');
+obj.value=obj.value.replace(/ /g,'');
+}
+
+function correction1(){
+		if (document.form1.elements[0].value == "ex13") {document.form1.elements[0].style.color ="black"}
+		else {document.form1.elements[0].style.color ="red"};
+		if (document.form1.elements[1].value == "ex19") {document.form1.elements[1].style.color ="black"}
+		else {document.form1.elements[1].style.color ="red"};
+		if (document.form1.elements[2].value == "ex16") {document.form1.elements[2].style.color ="black"}
+		else {document.form1.elements[2].style.color ="red"};
+		if (document.form1.elements[3].value == "ex1b4") {document.form1.elements[3].style.color ="black"}
+		else {document.form1.elements[4].style.color ="red"};
+		if (document.form1.elements[4].value == "ex1b7") {document.form1.elements[4].style.color ="black"}
+		else {document.form1.elements[3].style.color ="red"};
+		if ((document.form1.elements[0].value == "ex13") && (document.form1.elements[1].value == "ex19")
+		&& (document.form1.elements[2].value == "ex16") && (document.form1.elements[3].value == "ex1b4")
+		&& (document.form1.elements[4].value == "ex1b7")){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}	
+function correction2(){
+		if (document.form2.elements[0].value == 3600) {document.form2.elements[0].style.color ="black"}
+		else {document.form2.elements[0].style.color ="red"};
+		if (document.form2.elements[1].value == 3000) {document.form2.elements[1].style.color ="black"}
+		else {document.form2.elements[1].style.color ="red"};
+		if (document.form2.elements[2].value == 50) {document.form2.elements[2].style.color ="black"}
+		else {document.form2.elements[2].style.color ="red"};
+		if (document.form2.elements[3].value == 2000) {document.form2.elements[3].style.color ="black"}
+		else {document.form2.elements[3].style.color ="red"};
+		if (document.form2.elements[4].value == 150) {document.form2.elements[4].style.color ="black"}
+		else {document.form2.elements[4].style.color ="red"};
+		if (document.form2.elements[5].value == 8800) {document.form2.elements[5].style.color ="black"}
+		else {document.form2.elements[5].style.color ="red"};
+		if (document.form2.elements[6].value == "ex23") {document.form2.elements[6].style.color ="black"}
+		else {document.form2.elements[6].style.color ="red"};
+		if ((document.form2.elements[0].value == 3600) && (document.form2.elements[1].value == 3000)
+		&& (document.form2.elements[2].value == 50) && (document.form2.elements[3].value == 2000) 
+		&& (document.form2.elements[4].value == 150) && (document.form2.elements[5].value == 8800)
+		&& (document.form2.elements[6].value == "ex23")){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}	
+function correction3(){
+		if (document.form3.elements[0].value == "ex37") {document.form3.elements[0].style.color ="black"}
+		else {document.form3.elements[0].style.color ="red"};
+		if (document.form3.elements[1].value == "ex13") {document.form3.elements[1].style.color ="black"}
+		else {document.form3.elements[1].style.color ="red"};
+		if (document.form3.elements[2].value == "ex3b4") {document.form3.elements[2].style.color ="black"}
+		else {document.form3.elements[2].style.color ="red"};
+		if (document.form3.elements[3].value == "ex3c2") {document.form3.elements[3].style.color ="black"}
+		else {document.form3.elements[3].style.color ="red"};
+		if (document.form3.elements[4].value == 0.0567) {document.form3.elements[4].style.color ="black"}
+		else {document.form3.elements[4].style.color ="red"};
+		if (document.form3.elements[5].value == 0.0916) {document.form3.elements[5].style.color ="black"}
+		else {document.form3.elements[5].style.color ="red"};
+		if (document.form3.elements[6].value == "CREUSES") {document.form3.elements[6].style.color ="black"}
+		else {document.form3.elements[6].style.color ="red"};
+		if (document.form3.elements[7].value == "PLEINES") {document.form3.elements[7].style.color ="black"}
+		else {document.form3.elements[7].style.color ="red"};
+		if (document.form3.elements[8].value == "ex3d2") {document.form3.elements[8].style.color ="black"}
+		else {document.form3.elements[8].style.color ="red"};
+		if (document.form3.elements[9].value == 157.23) {document.form3.elements[9].style.color ="black"}
+		else {document.form3.elements[9].style.color ="red"};
+		if ((document.form3.elements[0].value == "ex37") && (document.form3.elements[1].value == "ex13")
+		&& (document.form3.elements[2].value == "ex3b4") && (document.form3.elements[3].value == "ex3c2") 
+		&& (document.form3.elements[4].value == 0.0567) && (document.form3.elements[5].value == 0.0916)
+		&& (document.form3.elements[6].value == "CREUSES") && (document.form3.elements[7].value == "PLEINES") 
+		&& (document.form3.elements[8].value == "ex3d2") && (document.form3.elements[9].value == 157.23)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}	
+function correction4(){
+		if (document.form4.elements[0].value == 750) {document.form4.elements[0].style.color ="black"}
+		else {document.form4.elements[0].style.color ="red"};
+		if (document.form4.elements[1].value == 1500) {document.form4.elements[1].style.color ="black"}
+		else {document.form4.elements[1].style.color ="red"};
+		if (document.form4.elements[2].value == 2250) {document.form4.elements[2].style.color ="black"}
+		else {document.form4.elements[2].style.color ="red"};
+		if (document.form4.elements[3].value == 3000) {document.form4.elements[3].style.color ="black"}
+		else {document.form4.elements[3].style.color ="red"};
+		if (document.form4.elements[4].value == 150) {document.form4.elements[4].style.color ="black"}
+		else {document.form4.elements[4].style.color ="red"};
+		if (document.form4.elements[5].value == 300) {document.form4.elements[5].style.color ="black"}
+		else {document.form4.elements[5].style.color ="red"};
+		if (document.form4.elements[6].value == 450) {document.form4.elements[6].style.color ="black"}
+		else {document.form4.elements[6].style.color ="red"};
+		if (document.form4.elements[7].value == 600) {document.form4.elements[7].style.color ="black"}
+		else {document.form4.elements[7].style.color ="red"};
+		if (document.form4.elements[8].value == "ex42") {document.form4.elements[8].style.color ="black"}
+		else {document.form4.elements[8].style.color ="red"};
+		if ((document.form4.elements[0].value == 750) && (document.form4.elements[1].value == 1500)
+		&& (document.form4.elements[2].value == 2250) && (document.form4.elements[3].value == 3000) 
+		&& (document.form4.elements[4].value == 150) && (document.form4.elements[5].value == 300)
+		&& (document.form4.elements[6].value == 450) && (document.form4.elements[7].value == 600) 
+		&& (document.form4.elements[8].value == "ex42")){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction5(){
+		if (document.form5.elements[0].value == 3600) {document.form5.elements[0].style.color ="black"}
+		else {document.form5.elements[0].style.color ="red"};
+		if (document.form5.elements[1].value == 1000) {document.form5.elements[1].style.color ="black"}
+		else {document.form5.elements[1].style.color ="red"};
+		if (document.form5.elements[2].value == 3600000) {document.form5.elements[2].style.color ="black"}
+		else {document.form5.elements[2].style.color ="red"};
+		if ((document.form5.elements[0].value == 3600) && (document.form5.elements[1].value == 1000)
+		&& (document.form5.elements[2].value == 3600000)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}	
+function correction6(){
+		if (document.form6.elements[0].value == 704) {document.form6.elements[0].style.color ="black"}
+		else {document.form6.elements[0].style.color ="red"};
+		if (document.form6.elements[1].value == 652) {document.form6.elements[1].style.color ="black"}
+		else {document.form6.elements[1].style.color ="red"};
+		if (document.form6.elements[2].value == 39.92) {document.form6.elements[2].style.color ="black"}
+		else {document.form6.elements[2].style.color ="red"};
+		if (document.form6.elements[3].value == 59.72) {document.form6.elements[3].style.color ="black"}
+		else {document.form6.elements[3].style.color ="red"};
+		if (document.form6.elements[4].value == 99.64) {document.form6.elements[4].style.color ="black"}
+		else {document.form6.elements[4].style.color ="red"};
+		if ((document.form6.elements[0].value == 704) && (document.form6.elements[1].value == 652)
+		&& (document.form6.elements[2].value == 39.92) && (document.form6.elements[3].value == 59.72)
+		&& (document.form6.elements[4].value == 99.64)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}	
+function correction7(){
+		if (document.form7.elements[0].value == "ex53") {document.form7.elements[0].style.color ="black"}
+		else {document.form7.elements[0].style.color ="red"};
+		if (document.form7.elements[1].value == "ex13") {document.form7.elements[1].style.color ="black"}
+		else {document.form7.elements[1].style.color ="red"};
+		if (document.form7.elements[2].value == "ex51") {document.form7.elements[2].style.color ="black"}
+		else {document.form7.elements[2].style.color ="red"};
+		if (document.form7.elements[3].value == "ex12") {document.form7.elements[3].style.color ="black"}
+		else {document.form7.elements[3].style.color ="red"};
+		if (document.form7.elements[4].value == "ex63") {document.form7.elements[4].style.color ="black"}
+		else {document.form7.elements[4].style.color ="red"};
+		if (document.form7.elements[5].value == "ex65") {document.form7.elements[5].style.color ="black"}
+		else {document.form7.elements[5].style.color ="red"};
+		if (document.form7.elements[6].value == "ex72") {document.form7.elements[6].style.color ="black"}
+		else {document.form7.elements[6].style.color ="red"};
+		if (document.form7.elements[7].value == 30) {document.form7.elements[7].style.color ="black"}
+		else {document.form7.elements[7].style.color ="red"};
+		if (document.form7.elements[8].value == 4) {document.form7.elements[8].style.color ="black"}
+		else {document.form7.elements[8].style.color ="red"};
+		if (document.form7.elements[9].value == "ex84") {document.form7.elements[9].style.color ="black"}
+		else {document.form7.elements[9].style.color ="red"};
+		if (document.form7.elements[10].value == 3220) {document.form7.elements[10].style.color ="black"}
+		else {document.form7.elements[10].style.color ="red"};
+		if (document.form7.elements[11].value == 3.22) {document.form7.elements[11].style.color ="black"}
+		else {document.form7.elements[11].style.color ="red"};
+		if (document.form7.elements[12].value == 1.75) {document.form7.elements[12].style.color ="black"}
+		else {document.form7.elements[12].style.color ="red"};
+		if (document.form7.elements[13].value == 5.635) {document.form7.elements[13].style.color ="black"}
+		else {document.form7.elements[13].style.color ="red"};
+		if (document.form7.elements[14].value == 0.61) {document.form7.elements[14].style.color ="black"}
+		else {document.form7.elements[14].style.color ="red"};
+		if ((document.form7.elements[0].value == "ex53") && (document.form7.elements[1].value == "ex13")
+		&& (document.form7.elements[2].value == "ex51") && (document.form7.elements[3].value == "ex12") 
+		&& (document.form7.elements[4].value == "ex63") && (document.form7.elements[5].value == "ex65")
+		&& (document.form7.elements[6].value == "ex72") && (document.form7.elements[7].value == 30) 
+		&& (document.form7.elements[8].value == 4) && (document.form7.elements[9].value == "ex84") 
+		&& (document.form7.elements[10].value == 3220) && (document.form7.elements[11].value == 3.22)
+		&& (document.form7.elements[12].value == 1.75) && (document.form7.elements[13].value == 5.635)
+		&& (document.form7.elements[14].value == 0.61)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction8(){
+		if (document.form8.elements[0].value == 330) {document.form8.elements[0].style.color ="black"}
+		else {document.form8.elements[0].style.color ="red"};
+		if (document.form8.elements[1].value == 1500) {document.form8.elements[1].style.color ="black"}
+		else {document.form8.elements[1].style.color ="red"};
+		if (document.form8.elements[2].value == 45) {document.form8.elements[2].style.color ="black"}
+		else {document.form8.elements[2].style.color ="red"};
+		if (document.form8.elements[3].value == 460) {document.form8.elements[3].style.color ="black"}
+		else {document.form8.elements[3].style.color ="red"};
+		if (document.form8.elements[4].value == 12000) {document.form8.elements[4].style.color ="black"}
+		else {document.form8.elements[4].style.color ="red"};
+		if (document.form8.elements[5].value == 14335) {document.form8.elements[5].style.color ="black"}
+		else {document.form8.elements[5].style.color ="red"};
+		if (document.form8.elements[6].value == 14.335) {document.form8.elements[6].style.color ="black"}
+		else {document.form8.elements[6].style.color ="red"};
+		if (document.form8.elements[7].value == 860.1) {document.form8.elements[7].style.color ="black"}
+		else {document.form8.elements[7].style.color ="red"};
+		if (document.form8.elements[8].value == 10.3) {document.form8.elements[8].style.color ="black"}
+		else {document.form8.elements[8].style.color ="red"};
+		if (document.form8.elements[9].value == 93.32) {document.form8.elements[9].style.color ="black"}
+		else {document.form8.elements[9].style.color ="red"};
+		if (document.form8.elements[10].value == 103.62) {document.form8.elements[10].style.color ="black"}
+		else {document.form8.elements[10].style.color ="red"};
+		if ((document.form8.elements[0].value == 330) && (document.form8.elements[1].value == 1500)
+		&& (document.form8.elements[2].value == 45) && (document.form8.elements[3].value == 460) 
+		&& (document.form8.elements[4].value == 12000) && (document.form8.elements[5].value == 14335)
+		&& (document.form8.elements[6].value == 14.335) && (document.form8.elements[7].value == 860.1) 
+		&& (document.form8.elements[8].value == 10.3) && (document.form8.elements[9].value == 93.32) 
+		&& (document.form8.elements[10].value == 103.62)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction9(){
+		if (document.form9.elements[0].value == "ex94") {document.form9.elements[0].style.color ="black"}
+		else {document.form9.elements[0].style.color ="red"};
+		if (document.form9.elements[1].value == "ex99") {document.form9.elements[1].style.color ="black"}
+		else {document.form9.elements[1].style.color ="red"};
+		if (document.form9.elements[2].value == "ex95") {document.form9.elements[2].style.color ="black"}
+		else {document.form9.elements[2].style.color ="red"};
+		if (document.form9.elements[3].value == "ex910") {document.form9.elements[3].style.color ="black"}
+		else {document.form9.elements[3].style.color ="red"};
+		if (document.form9.elements[4].value == "ex92") {document.form9.elements[4].style.color ="black"}
+		else {document.form9.elements[4].style.color ="red"};
+		if (document.form9.elements[5].value == "ex97") {document.form9.elements[5].style.color ="black"}
+		else {document.form9.elements[5].style.color ="red"};
+		if (document.form9.elements[6].value == "ex93") {document.form9.elements[6].style.color ="black"}
+		else {document.form9.elements[6].style.color ="red"};
+		if (document.form9.elements[7].value == "ex98") {document.form9.elements[7].style.color ="black"}
+		else {document.form9.elements[7].style.color ="red"};
+		if (document.form9.elements[8].value == 2080) {document.form9.elements[8].style.color ="black"}
+		else {document.form9.elements[8].style.color ="red"};
+		if (document.form9.elements[9].value == "ex15") {document.form9.elements[9].style.color ="black"}
+		else {document.form9.elements[9].style.color ="red"};
+		if ((document.form9.elements[0].value == "ex94") && (document.form9.elements[1].value == "ex99")
+		&& (document.form9.elements[2].value == "ex95") && (document.form9.elements[3].value == "ex910")
+		&& (document.form9.elements[4].value == "ex92") && (document.form9.elements[5].value == "ex97")
+		&& (document.form9.elements[6].value == "ex93") && (document.form9.elements[7].value == "ex98")
+		&& (document.form9.elements[8].value == 2080) && (document.form9.elements[9].value == "ex15")){
+			alert("Bien, vous venez de terminer la leçon.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}		
+  </script>
+  
+</head>
+<body>
+<header>Puissance et énergie électrique.
+<h1>Auteur: Daniel GENELLE &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(Optimisé pour Mozilla Firefox.)&nbsp;&nbsp;
+	<div id="fermer"><input value="Fermer cette feuille de cours en action." onclick="window.close()"  type="button"></div>
+	</h1 >
+</header>
+
+<center><p class="consigne">Pour pouvoir lire les mots de vocabulaire cachés (fond jaune), il suffit de passer la souris sur le mot.<br>
+</center></p>
+<center><div id = "Part0">
+<h2><souligne>Sommaire</souligne></h2>
+</div></center>
+<h3>
+<sommaire><a href= "Energie_action.html#Part1">I) Energie et puissance électrique:</a></sommaire><br>
+<sommaire><a href= "Energie_action.html#Part2">II)	Puissance disponible:</a></sommaire><br>
+<sommaire><a href= "Energie_action.html#Part3">III) L’énergie électrique :</a></sommaire><br>
+<sommaire><a href= "Energie_action.html#Part4">IV)	Exercices :</a></sommaire><br>
+<sommaire1><a href= "Energie_action.html#Part4">Exercice N°1:</a></sommaire1><br>
+<sommaire1><a href= "Energie_action.html#Part5">Exercice N°2:</a></sommaire1><br>
+<sommaire1><a href= "Energie_action.html#Part6">Exercice N°3:</a></sommaire1><br>
+<sommaire1><a href= "Energie_action.html#Part7">Exercice N°4:</a></sommaire1><br>
+</h3>
+<div id = "Part1">
+<h2> <souligne>I) Energie et puissance électrique</souligne></h2>
+</div>
+<h3>
+Analysons le document suivant : LED, ampoules basse consommation et ampoules classiques.<br><br>
+<center><table border="1" cellpadding="2" cellspacing="2" >
+<tr>
+<td>
+Les ampoules classiques à incandescence, économiques à l’achat, produisaient beaucoup plus de chaleur que de lumière. 
+(Elles ne sont plus commercialisées depuis 2012.)<br><br>
+<center><table border="2" cellpadding="2" cellspacing="2" >
+<tr>
+<td align="center" rowspan = "5"><img  src="images/Ampoules.JPG" alt="Ampoules.JPG" id="Ampoules"></td>
+<th align="center" colspan = "3">Correspondance des puissances en <br>watt pour un éclairage équivalent</th>
+</tr>
+<tr>
+<th align="center">Ampoule <br>classique</th>
+<th align="center">L.B.C.</th>
+<th align="center">LED</th>
+</tr>
+<tr>
+<td align="center">25 W</td>
+<td align="center">5 W</td>
+<td align="center">0,5 W</td>
+</tr>
+<tr>
+<td align="center">75 W</td>
+<td align="center">15 W</td>
+<td align="center">1,5 W</td>
+</tr>
+<tr>
+<td align="center">100 W</td>
+<td align="center">20 W</td>
+<td align="center">2 W</td>
+</tr>
+</table></center><br><br>
+Les lampes basses consommations (L.B.C.) consomment 5 fois moins d’électricité et durent 10 fois plus longtemps que 
+les lampes classiques. Les LED consomment 10 fois moins que les L.B.C. et leur durée de vie est 5 fois voire 10 fois 
+supérieure aux L.B.C.<br>
+Par exemple, Lorsque vous changiez 4 ampoules classiques de puissance P = 75 W par 4 L.B.C. de puissance 15 W, vous 
+faites une économie d’énergie annuelle de 196 kWh. Cette économie est multipliée par 10 avec les LED.
+</td>
+</tr>
+</table></center><br><br>
+<center><p class="consigne">Répondre aux questions :&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction1()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_energie.html#aide_energie_1')" type="button"><br><rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form1">
+-	Quelle est l’unité employée pour mesurer la puissance P des lampes ? 
+<select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex11'>l'ampère</option>
+<option value = 'ex12'>le volt</option><option value = 'ex13'>le watt</option><option value = 'ex14'>le joule</option>
+</select><br><br>
+-	Quel est le symbole de cette unité ? 
+<select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex15'>J</option>
+<option value = 'ex16'>kWh</option><option value = 'ex17'>V</option><option value = 'ex18'>A</option>
+<option value = 'ex19'>W</option></select>.<br><br>
+-	Quelle est le symbole de l’unité d’énergie utilisée dans le document ? 
+<select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex15'>J</option>
+<option value = 'ex16'>kWh</option><option value = 'ex17'>V</option><option value = 'ex18'>A</option>
+<option value = 'ex19'>W</option></select>.<br><br>
+-	Le nom de l’unité d’énergie est composé à partir des unités de deux autres grandeurs. Quelles sont ces unités ? 
+<select name = 'ex1b'> <option value = 'ex1b0'></option> <option value = 'ex1b1'>Le joule et la seconde</option>
+<option value = 'ex1b2'>Le volt et l'heure</option><option value = 'ex1b3'>L'ampère et la seconde</option>
+<option value = 'ex1b4'>Le watt et l'heure</option></select>.<br><br>
+-	Quelles sont les grandeurs correspondant à ces unités ? 
+<select name = 'ex1b'> <option value = 'ex1b0'></option> <option value = 'ex1b5'>Energie et temps</option>
+<option value = 'ex1b6'>Intensité et temps</option><option value = 'ex1b7'>Puissance et temps</option>
+<option value = 'ex1b8'>Tension et temps</option></select>.<br><br>
+</form>
+</h3>
+<center><sommaire><a href= "Energie_action.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<div id = "Part2">
+<h2> <souligne>II)	Puissance disponible :</souligne></h2>
+</div>
+<h3>
+Lorsque l’on souscrit un abonnement auprès d’un fournisseur d’électricité, le prix dépend de la puissance désirée. 
+Les particuliers ont le choix entre 3 kW, 6 kW, 9 kW et 12 kW.<br><br>
+a) Comment va-t-on savoir de quelle puissance on a besoin ?<br><br>
+Un particulier possède :<br>
+<center><table border="2" cellpadding="2" cellspacing="2" >
+<tr>
+<td>- 3 radiateurs électriques de 1 200 W chacun </td>
+<td>- 1 four électrique de 3 kW</td>
+</tr>
+<tr>
+<td>- 1 réfrigérateur de 50 W</td>
+<td>- 1 lave-linge de 2 kW</td>
+</tr>
+<tr>
+<td>- 1 téléviseur de 150 W</td>
+<td>&nbsp;&nbsp;&nbsp;</td>
+</tr>
+</table></center><br><br>
+<center><p class="consigne">Sachant que les puissances consommées par plusieurs appareils fonctionnant simultanément s’ajoutent. Répondre aux questions :&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction2()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_energie.html#aide_energie_2')" type="button"><br><rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form2">
+A quelle puissance va-t-il souscrire ? <br><br>
+<center><table border="2" cellpadding="2" cellspacing="2" >
+<tr>
+<td>3 radiateurs électriques de 1 200 W chacun </td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);";> W</td>
+</tr>
+<tr>
+<td>1 four électrique de 3 kW</td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);";> W</td>
+<tr>
+</tr>
+<tr>
+<td>1 réfrigérateur de 50 W</td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);";> W</td>
+</tr>
+<td>1 lave-linge de 2 kW</td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);";> W</td>
+<tr>
+</tr>
+<tr>
+<td>1 téléviseur de 150 W</td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);";> W</td>
+</tr>
+<tr>
+<th>Total :</th>
+<th align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);";> W</th>
+</tr>
+</table></center><br><br>
+Il va souscrire à une puissance de <select name = 'ex2'> <option value = 'ex20'></option> <option value = 'ex21'>3 kW</option>
+<option value = 'ex22'>6 kW</option><option value = 'ex23'>9 kW</option>
+<option value = 'ex24'>12 kW</option></select>.<br><br>
+</form>
+b) Observer cette vieille facture d’électricité suivante et répondre aux questions.<br><br>
+<center><img  src="images/Facture.JPG" alt="Facture.JPG" id="Facture"></center><br><br>
+<center><p class="consigne">Répondre aux questions :&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction3()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_energie.html#aide_energie_3')" type="button"><br><rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form3">
+1)	On retrouve la puissance fournie par EDF dans la partie consommation, après la date. Quelle est cette valeur ? <br><br>
+<center>Cette valeur est <select name = 'ex3'> <option value = 'ex30'></option> <option value = 'ex31'>3 kW</option>
+<option value = 'ex32'>6 kW</option><option value = 'ex33'>9 kW</option><option value = 'ex34'>12 kW</option>
+<option value = 'ex35'>03 kVA</option><option value = 'ex36'>06 kVA</option><option value = 'ex37'>09 kVA</option>
+<option value = 'ex38'>12 kVA</option></select>.</center><br><br>
+2)	L’unité correspond-elle à celle décrite au  II) Début de paragraphe ? <br><br>
+<center>L'unité précédente était <select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex11'>l'ampère</option>
+<option value = 'ex12'>le volt</option><option value = 'ex13'>le watt</option><option value = 'ex14'>le joule</option>
+</select></center><br><br>
+3)	Quelle relation peut-on écrire entre VA et W ?    <br><br>
+<center>On peut écrire <select name = 'ex3b'> <option value = 'ex3b0'></option> <option value = 'ex3b1'>1 V = 1 W</option>
+<option value = 'ex3b2'>1 A = 1 W</option><option value = 'ex3b3'>1 V/A = 1 W</option><option value = 'ex3b4'>1 VA = 1 W</option>
+</select>.</center><br><br>
+4)	Si la puissance P est donnée en watt (W), la tension U en volt (V) et l’intensité I en ampère (A), quelle 
+relation peut on écrire entre P, U et I ?<br><br>
+<center><select name = 'ex3c'> <option value = 'ex3c0'></option> <option value = 'ex3c1'>U = R.I</option>
+<option value = 'ex3c2'>P = U.I</option><option value = 'ex3c3'>U = P.I</option><option value = 'ex3c4'>I = P.U</option>
+</select>.</center><br><br>
+5)	Deux tarifs sont proposés pour la consommation électrique. Quelles sont les valeurs des deux tarifs ? <rouge>Ecrire les tarifs dans l'ordre croissant sans arrondir...</rouge><br><br>
+<center>Les deux tarifs sont <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8" onkeyup="noVirgule(this);";> €/kWh et 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8" onkeyup="noVirgule(this);";> €/kWh.</center><br><br>
+6)	A quoi correspondent ces deux tarifs ?<br><br>
+<center>Le premier tarif correspond aux heures <input style = "text-align: center" onfocus='this.value = ""' maxlength="10" size="10" onkeyup="noVirgule(this);this.value=this.value.toUpperCase()"> et 
+le second aux heures <input style = "text-align: center" onfocus='this.value = ""' maxlength="10" size="10" onkeyup="noVirgule(this);this.value=this.value.toUpperCase()">.</center><br><br>
+7)	La facture indique que l’on paie un abonnement. A quoi cela correspond-il ?<br><br>
+<center>L'abonnement sert à payer <select name = 'ex3d'> <option value = 'ex3d0'></option> <option value = 'ex3d1'>les taxes</option>
+<option value = 'ex3d2'>la location du compteur et l'acheminement du courant</option><option value = 'ex3d3'>la personne qui relève le compteur</option>
+<option value = 'ex3d4'>le courant qui n'est pas consommé</option></select>.</center><br><br>
+8)	Quel sera le montant à payer pour cette facture ?<br><br>
+<center>Le montant à payer pour cette facture sera de <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8" onkeyup="noVirgule(this);";> €.</center><br><br>
+</form>
+<rouge>Conseil: regarde la vidéo ci-dessous de Paul Olivier.</rouge><br>
+<a href="https://www.youtube.com/watch?v=88JSFDvhX94" title="La puissance électrique  " target="_blank">Vidéo : La puissance électrique  : ( 2 min 48 )</a><br><br>
+</h3>
+<center><sommaire><a href= "Energie_action.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<div id = "Part3">
+<h2> <souligne>III)	L’énergie électrique :</souligne></h2>
+</div>
+<h3>
+Pour mesurer la consommation d’énergie électrique d’une lampe, on utilise un <span class="rouge">joulemètre</span>.<br><br>
+<center><img  src="images/Joulemetre.JPG" alt="Joulemetre.JPG" id="Joulemetre">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<img  src="images/Joulemetre_initio.jpg"  height="400" width="500" alt="Joulemetre_initio.jpg" id="Joulemetre_initio"></center><br><br>
+Son branchement nécessite deux circuits. On le branche en série pour mesurer <span class="rouge">l’intensité électrique</span> qui la traverse 
+et en dérivation pour mesurer <span class="rouge">la tension électrique</span>.<br><br>
+<center><img  src="images/Joulemetreb.JPG" alt="Joulemetreb.JPG" id="Joulemetreb"></center><br><br>
+De ce fait on obtient directement la puissance traversée par la lampe. L’appareil permet donc de mesurer l’intensité 
+I en ampère, la tension U en volt, la puissance P en watt. Ces mesures peuvent se faire pendant une durée déterminée 
+en seconde et on obtient l’énergie en joule.</br></br>
+<center><p class="consigne">On effectue différentes mesures avec deux ampoules, une ampoule classique de 25 W et une 
+ampoule basse consommation de 5 W. On reporte les mesures dans les tableaux suivants que vous compléterez.<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction4()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_energie.html#aide_energie_4')" type="button"><br><rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center><br>
+<form name="form4">
+Avec l'ampoule classique:<br><br>
+<center><table border="2" cellpadding="2" cellspacing="2" >
+<tr>
+<th>Puissance P (W)</th>
+<th>25 W</th>
+<th>25 W</th>
+<th>25 W</th>
+<th>25 W</th>
+</tr>
+<tr>
+<th>Temps t (s)</th>
+<td align="center">30 s</td>
+<td align="center">60 s</td>
+<td align="center">90 s</td>
+<td align="center">120 s</td>
+</tr>
+<tr>
+<th>Energie E (J)</th>
+<td align="center">747 J</td>
+<td align="center">1 498 J</td>
+<td align="center">2 252 J</td>
+<td align="center">3 001 J</td>
+</tr>
+<tr>
+<th>P x t (W.s)</th>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);";></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);";></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);";></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);";></td>
+</tr>
+</table></center><br><br>
+Avec l'ampoule basse consommation:<br><br>
+<center><table border="2" cellpadding="2" cellspacing="2" >
+<tr>
+<th>Puissance P (W)</th>
+<th>5 W</th>
+<th>5 W</th>
+<th>5 W</th>
+<th>5 W</th>
+</tr>
+<tr>
+<th>Temps t (s)</th>
+<td align="center">30 s</td>
+<td align="center">60 s</td>
+<td align="center">90 s</td>
+<td align="center">120 s</td>
+</tr>
+<tr>
+<th>Energie E (J)</th>
+<td align="center">149 J</td>
+<td align="center">302 J</td>
+<td align="center">451 J</td>
+<td align="center">603 J</td>
+</tr>
+<tr>
+<th>P x t (W.s)</th>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);";></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);";></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);";></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);";></td>
+</tr>
+</table></center><br><br>
+A partir des résultats précédents, établir une relation entre l’énergie E en joule, la puissance P en watt et le 
+temps t en seconde.<br><br>
+<center><select name = 'ex4'> <option value = 'ex40'></option> <option value = 'ex41'>P = E.t</option>
+<option value = 'ex42'>E = P.t</option><option value = 'ex43'>t = P.E</option><option value = 'ex44'>E = P/t</option></select>.</center><br><br>
+</form>
+<center><p class="consigne">L’énergie mesurée par EDF n’est pas donnée en J, mais en kWh. L’unité de temps n’est pas 
+la seconde mais l’heure. Quelle relation existe entre le kWh et le J ?<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction5()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_energie.html#aide_energie_5')" type="button"><br><rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center><br>
+<center><form name="form5">
+1 h = <input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);";> s.<br>
+1 kWh = <input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);";> Wh.<br>
+Si on remplace les heures par les secondes.<br>
+1 kWh = <input style = "text-align: center" onfocus='this.value = ""' maxlength="10" size="10" onkeyup="noVirgule(this);";> J.
+</form></center><br><br>
+<rouge>Conseil: regarde la vidéo ci-dessous de Paul Olivier.</rouge><br>
+<a href="https://www.youtube.com/watch?v=whcfTtK7SWM" title="L’énergie électrique  " target="_blank">Vidéo : L’énergie électrique   : ( 2 min 48 )</a><br><br>
+<grand>&#9786;</grand>La puissance électrique P (<span class="rouge">en watt</span>) reçue par un appareil soumis à une tension U (<span class="rouge">en volt</span>) et traversé par un courant I (<span class="rouge">en ampère</span>) est donnée par :<br>
+<center><grand><span class="rouge">P = U.I</span></grand></center><br><br>
+<grand>&#9786;</grand>L’énergie électrique E (<span class="rouge">en joule</span>) reçue par un appareil de puissance P (<span class="rouge">en watt</span>) pendant une durée t (<span class="rouge">en seconde</span>) est donnée par :<br>
+<center><grand><span class="rouge">E = P.t</span></grand></center><br>
+Si le temps est donné en heure, l’énergie sera donnée en wattheure.<br><br>
+</h3>
+<center><sommaire><a href= "Energie_action.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<div id = "Part4">
+<h2> <souligne>IV)	Exercices :</souligne></h2>
+<h2> <souligne2>Exercice N°1 :</souligne2></h2>
+</div>
+<h3>
+Voici l’écran d’un ancien compteur électrique.<br><br>
+<center><img  src="images/Compteur.JPG" alt="Compteur.JPG" id="Compteur"></center><br><br>
+<center><p class="consigne">Répondre aux questions.<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction6()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_energie.html#aide_energie_6')" type="button"><br><rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center><br>
+<form name="form6">
+Deux mois avant la prise de cette photo, il affichait en heures creuses 25 147 kWh et 79 752 kWh en heures pleines.<br><br>
+Quelle était la consommation en heures creuses et en heures pleines deux mois plus tard du propriétaire du compteur ?<br><br>
+<center>Heures creuses = <input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);";> kWh.<br><br>
+Heures pleines = <input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);";> kWh.</center><br><br>
+En reprenant le tarif de la facture précédente, calculez le montant hors taxe de sa consommation.</center><br><br>
+<center>Montant des heures creuses = <input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);";> €.<br><br>
+Montant des heures pleines = <input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);";> €.<br><br>
+Montant Total hors taxe = <input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);";> €.</center><br><br>
+</form>
+</h3>
+<center><sommaire><a href= "Energie_action.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<div id = "Part5">
+<h2> <souligne2>Exercice N°2 :</souligne2></h2>
+</div>
+<h3>
+<center><p class="consigne">Une cuisinière électrique est constituée de 4 plaques et d’un four. Dans la notice d’utilisation figure le tableau suivant : Répondre aux questions.<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction7()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_energie.html#aide_energie_7')" type="button"><br><rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center><br>
+<center><table border="2" cellpadding="2" cellspacing="2" >
+<tr>
+<th></th>
+<th colspan = "5">Cuisinière : 6,90 kW ; 230 V</th>
+</tr>
+<tr>
+<th></th>
+<th>Four</th>
+<th>Plaque 1</th>
+<th>Plaque 2</th>
+<th>Plaque 3</th>
+<th>Plaque 4</th>
+</tr>
+<tr>
+<th>Puissance (W)</th>
+<td align="center">1 840 W</td>
+<td align="center">920 W</td>
+<td align="center">1 150 W</td>
+<td align="center">1 380 W</td>
+<td align="center">1 610 W</td>
+</tr>
+<tr>
+<th>Intensité (A)</th>
+<td align="center">8 A</td>
+<td align="center">4 A</td>
+<td align="center">5 A</td>
+<td align="center">6 A</td>
+<td align="center">7 A</td>
+</tr>
+</table></center><br><br>
+<form name="form7">
+a)	Indiquer les grandeurs et les unités correspondantes figurant sur la première ligne du tableau.	(Répondre dans l'ordre d'apparition des valeurs.)<br><br>
+<center>La première grandeur est <select name = 'ex5'> <option value = 'ex50'></option> <option value = 'ex51'>la tension</option>
+<option value = 'ex52'>l'énergie</option><option value = 'ex53'>la puissance</option><option value = 'ex54'>l'intensité</option></select>  
+dont l'unité est <select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex11'>l'ampère</option>
+<option value = 'ex12'>le volt</option><option value = 'ex13'>le watt</option><option value = 'ex14'>le joule</option>
+</select>.<br><br>
+La deuxième grandeur est <select name = 'ex5'> <option value = 'ex50'></option> <option value = 'ex51'>la tension</option>
+<option value = 'ex52'>l'énergie</option><option value = 'ex53'>la puissance</option><option value = 'ex54'>l'intensité</option></select> 
+dont l'unité est <select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex11'>l'ampère</option>
+<option value = 'ex12'>le volt</option><option value = 'ex13'>le watt</option><option value = 'ex14'>le joule</option>
+</select>.<br><br> </center>
+b)	Que représente la valeur 6,90 kW ? Comment est-il possible de retrouver cette valeur?  <br><br>
+<center>Cette valeur représente <select name = 'ex6'><option value = 'ex60'></option> <option value = 'ex61'>une norme de sécurité pour la cuisinière électrique</option>
+<option value = 'ex62'>le poids de la cuisinière électrique</option><option value = 'ex63'>la puissance consommée par la cuisinière électrique</option><option value = 'ex64'>la température de fonctionnement de la cuisinière électrique</option></select> .<br><br>
+Il est possible de retrouver cette valeur <select name = 'ex6'><option value = 'ex60'></option> <option value = 'ex65'>en additionnant les puissances de chaque élément du four</option>
+<option value = 'ex66'>en utilisant la formule E = P.t</option><option value = 'ex67'>en divisant 1 000 W par 230 v</option><option value = 'ex68'>en multipliant toutes les intensités en ampère</option></select>.</center><br><br>
+c)	Calculer l’intensité maximale absorbée par la cuisinière lorsque le four et les quatre plaques fonctionnent simultanément.<br><br>
+<center>P = U.I <=> <select name = 'ex7'><option value = 'ex70'></option> <option value = 'ex71'>I = P.U</option>
+<option value = 'ex72'>I = P/U</option><option value = 'ex73'>I = U/P</option><option value = 'ex74'>I = E/t</option></select> = 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);";> A.</center><br><br>
+d)	Avec quelle cartouche coupe circuit (fusible) doit-on protéger l’installation ? Pourquoi ?<br><br>
+<center><img  src="images/Fusible.JPG" alt="Fusible.JPG" id="Fusible"><br><br>
+Avec le fusible N° <input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);";> 
+<select name = 'ex8'><option value = 'ex80'></option> <option value = 'ex81'>car on met toujours le plus gros</option>
+<option value = 'ex82'>car il correspond au boitier des fusibles</option><option value = 'ex83'>car il indique 400 V</option><option value = 'ex84'>qui est juste au dessus des 30 A</option></select>. </center><br><br>
+e)	La plaque 3 et le four fonctionnent simultanément pendant 1 h 45 min. Calculer :<br>
+-	la puissance utilisée par la cuisinière en kW.<br><br>
+<center>P = <input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);";> W = 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);";> kW.</center>
+-	L’énergie consommée en kWh.<br><br>
+<center>1 h 45 min = <input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);";> h &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+E = <input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);";> kWh</center><br><br>
+f)	Le fournisseur facture l’énergie électrique 0,1085 € le kilowattheure, calculer la dépense occasionnée par le fonctionnement de la plaque 3 et du four pendant 1 h 45 min.<br><br>
+<center>Dépense = <input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);";> €.</center><br><br>
+</form>
+</h3>
+<center><sommaire><a href= "Energie_action.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<div id = "Part6">
+<h2> <souligne2>Exercice N°3 :</souligne2></h2>
+</div>
+<h3>
+<center><p class="consigne">Le tableau suivant donne la puissance moyenne des appareils d’un salon et la durée d’utilisation pendant une journée. Répondre aux questions.<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction8()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_energie.html#aide_energie_8')" type="button"><br><rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center><br>
+<form name="form8">
+a)	Compléter le tableau :<br><br>
+<center><table border="2" cellpadding="2" cellspacing="2" >
+<tr>
+<th>Appareils</th>
+<th>Puissance moyenne<br> (W)</th>
+<th>Durée d'utilisation <br>(h)</th>
+<th>Energie consommée<br> (Wh)</th>
+</tr>
+<tr>
+<th>Chaîne hi-fi</th>
+<td align="center">110</td>
+<td align="center">3</td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);";></td>
+</tr>
+<tr>
+<th>Lampe halogène</th>
+<td align="center">500</td>
+<td align="center">3</td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);";></td>
+</tr>
+<tr>
+<th>Lampe basse consommation</th>
+<td align="center">15</td>
+<td align="center">3</td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);";></td>
+</tr>
+<tr>
+<th>Téléviseur</th>
+<td align="center">115</td>
+<td align="center">4</td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);";></td>
+</tr>
+<tr>
+<th>Climatiseur</th>
+<td align="center">2 000</td>
+<td align="center">6</td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);";></td>
+</tr>
+</table></center><br><br>
+b)	Calculer l’énergie consommée pendant la journée en Wh puis en kWh.<br><br>
+<center>Energie consommée = <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8" onkeyup="noVirgule(this);";> Wh 
+= <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8" onkeyup="noVirgule(this);";> kWh.<br><br></center>
+c)	Sachant que la facture d’électricité comprend le prix de l’abonnement, soit 5,15 € par mois (option de base et 
+puissance souscrite de 6 kW), et le prix du kWh à 0,1085 €. Calculer le coût de la consommation h.t. pour les mois de 
+janvier et février de l’année 2020.<br><br>
+<center>Consommation = <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8" onkeyup="noVirgule(this);";> kWh.<br><br>
+Abonnement = <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8" onkeyup="noVirgule(this);";> €.<br><br>
+Montant consommation = <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8" onkeyup="noVirgule(this);";> €.<br><br>
+Total = <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8" onkeyup="noVirgule(this);";> €.<br><br>
+</center>
+</form>
+</h3>
+<center><sommaire><a href= "Energie_action.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<div id = "Part7">
+<h2> <souligne2>Exercice N°4 :</souligne2></h2>
+</div>
+<h3>
+<center><p class="consigne">Lire avec un joulemètre – wattmètre.. Répondre aux questions.<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction9()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_energie.html#aide_energie_9')" type="button"><br><rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center><br>
+Avec un joulemètre – wattmètre, on mesure différentes grandeurs électriques lorsqu’une lampe de scooter éclaire. 
+On obtient :<br><br>
+<center><table border="2" cellpadding="2" cellspacing="2" >
+<tr>
+<td align="center">&nbsp;&nbsp;&nbsp;11,9 V&nbsp;&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;&nbsp;1,76 A&nbsp;&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;&nbsp;100 s&nbsp;&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;&nbsp;20,8 W&nbsp;&nbsp;&nbsp;</td>
+</tr>
+</table></center><br><br>
+<form name="form9">
+a)	A quelles grandeurs physiques et à quelles unités correspondent ces valeurs ?<br><br>
+<center><table border="2" cellpadding="2" cellspacing="2" >
+<tr>
+<th>Mesure</th>
+<th>Grandeur</th>
+<th>Unité</th>
+</tr>
+<tr>
+<td align="center">&nbsp;&nbsp;&nbsp;11,9 V&nbsp;&nbsp;&nbsp;</td>
+<td align="center"><select name = 'ex9'><option value = 'ex90'></option> <option value = 'ex91'>Energie</option>
+<option value = 'ex92'>Temps</option><option value = 'ex93'>Puissance </option>
+<option value = 'ex94'>Tension </option><option value = 'ex95'>Intensité </option></select></td>
+<td align="center"><select name = 'ex9'><option value = 'ex90'></option> <option value = 'ex96'>en joules</option>
+<option value = 'ex97'>en secondes</option><option value = 'ex98'>en watts</option>
+<option value = 'ex99'>en volts</option><option value = 'ex910'>en ampères</option></select></td>
+</tr>
+<tr>
+<td align="center">&nbsp;&nbsp;&nbsp;1,76 A&nbsp;&nbsp;&nbsp;</td>
+<td align="center"><select name = 'ex9'><option value = 'ex90'></option> <option value = 'ex91'>Energie</option>
+<option value = 'ex92'>Temps</option><option value = 'ex93'>Puissance </option>
+<option value = 'ex94'>Tension </option><option value = 'ex95'>Intensité </option></select></td>
+<td align="center"><select name = 'ex9'><option value = 'ex90'></option> <option value = 'ex96'>en joules</option>
+<option value = 'ex97'>en secondes</option><option value = 'ex98'>en watts</option>
+<option value = 'ex99'>en volts</option><option value = 'ex910'>en ampères</option></select></td>
+</tr>
+<tr>
+<td align="center">&nbsp;&nbsp;&nbsp;100 s&nbsp;&nbsp;&nbsp;</td>
+<td align="center"><select name = 'ex9'><option value = 'ex90'></option> <option value = 'ex91'>Energie</option>
+<option value = 'ex92'>Temps</option><option value = 'ex93'>Puissance </option>
+<option value = 'ex94'>Tension </option><option value = 'ex95'>Intensité </option></select></td>
+<td align="center"><select name = 'ex9'><option value = 'ex90'></option> <option value = 'ex96'>en joules</option>
+<option value = 'ex97'>en secondes</option><option value = 'ex98'>en watts</option>
+<option value = 'ex99'>en volts</option><option value = 'ex910'>en ampères</option></select></td>
+</tr>
+<tr>
+<td align="center">&nbsp;&nbsp;&nbsp;20,8 W&nbsp;&nbsp;&nbsp;</td>
+<td align="center"><select name = 'ex9'><option value = 'ex90'></option> <option value = 'ex91'>Energie</option>
+<option value = 'ex92'>Temps</option><option value = 'ex93'>Puissance </option>
+<option value = 'ex94'>Tension </option><option value = 'ex95'>Intensité </option></select></td>
+<td align="center"><select name = 'ex9'><option value = 'ex90'></option> <option value = 'ex96'>en joules</option>
+<option value = 'ex97'>en secondes</option><option value = 'ex98'>en watts</option>
+<option value = 'ex99'>en volts</option><option value = 'ex910'>en ampères</option></select></td>
+</tr>
+</table></center><br><br>
+b)	Quel nombre s’affiche lorsque le sélecteur est placé en mode « énergie » ?<br><br>
+<center>En mode « énergie » , le joulemètre affichera <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8" onkeyup="noVirgule(this);";> 
+<select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex15'>J</option>
+<option value = 'ex16'>kWh</option><option value = 'ex17'>V</option><option value = 'ex18'>A</option>
+<option value = 'ex19'>W</option></select>.</center><br><br>
+</form>
+</h3>
+<center><sommaire><a href= "Energie_action.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+
+
+<br><br><br><br><br><br><br>
+
+</body>
+</html>

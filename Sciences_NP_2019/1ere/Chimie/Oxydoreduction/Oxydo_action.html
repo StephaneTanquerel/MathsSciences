@@ -1,0 +1,590 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html lang="fr"><head>
+
+ 
+
+ <meta charset="utf-8">
+        <link rel="stylesheet" href="Styleoxydo.css"><title>Oxydoréduction et corrosion.</title>
+  
+
+  <script type="text/javascript">
+  
+  
+  function OnDragStart (target, evt)
+    {
+      evt.dataTransfer.effectAllowed = "copy";
+      evt.dataTransfer.setData("IdElement", target.id);
+      return false;
+    } 
+    function OnDropTarget (target, evt) {
+      var id = evt.dataTransfer.getData("IdElement");
+      evt.dataTransfer.dropEffect = "copy";
+      target.replaceChild(document.getElementById(id).cloneNode(true), target.childNodes[0]);
+      evt.preventDefault();
+      return false;  
+    }
+    function OnDropTargetOutils (target, evt){
+    	var image = new Image();
+    	image.src = localStorage.getItem('SrcCarte');
+    	image.id = localStorage.getItem('IdCarte');
+     	target.replaceChild(image, target.childNodes[0]);
+      	evt.preventDefault();
+      	return false;  
+    } 
+  
+function OuvrirFenetre(page) 
+	{
+	window.open(page,"popup","scrollbars=yes,left=50,width=400,height=500,");
+	}
+function fermer() { 
+	opener=self; 
+	self.close(); 
+	} 
+  
+function FuncBtnOver(Btn){
+if (Btn.className != 'FuncButtonDown'){Btn.className = 'FuncButtonUp';}
+}
+function FuncBtnOut(Btn){
+Btn.className = 'FuncButton';
+}
+function FuncBtnDown(Btn){
+Btn.className = 'FuncButtonDown';
+}
+function noVirgule(obj)
+{
+obj.value=obj.value.replace(/,/g,'.');
+obj.value=obj.value.replace(/ /g,'');
+}
+
+function correction1(){
+		if ((FeCu.checked==true) && (HFe.checked==false) && (CuAl.checked==false) && 
+		(ZnAg.checked==true)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}	
+function correction2(){
+		if (document.form2.elements[0].value == "ex12") {document.form2.elements[0].style.color ="black"}
+		else {document.form2.elements[0].style.color ="red"};
+		if (document.form2.elements[1].value == "ex21") {document.form2.elements[1].style.color ="black"}
+		else {document.form2.elements[1].style.color ="red"};
+		if (document.form2.elements[2].value == "") {document.form2.elements[2].style.color ="black"}
+		else {document.form2.elements[2].style.color ="red"};
+		if (document.form2.elements[3].value == "") {document.form2.elements[3].style.color ="black"}
+		else {document.form2.elements[3].style.color ="red"};
+		if (document.form2.elements[4].value == "") {document.form2.elements[4].style.color ="black"}
+		else {document.form2.elements[4].style.color ="red"};
+		if (document.form2.elements[5].value == "") {document.form2.elements[5].style.color ="black"}
+		else {document.form2.elements[5].style.color ="red"};
+		if (document.form2.elements[6].value == "") {document.form2.elements[6].style.color ="black"}
+		else {document.form2.elements[6].style.color ="red"};
+		if (document.form2.elements[7].value == "") {document.form2.elements[7].style.color ="black"}
+		else {document.form2.elements[7].style.color ="red"};
+		if (document.form2.elements[8].value == "") {document.form2.elements[8].style.color ="black"}
+		else {document.form2.elements[8].style.color ="red"};
+		if (document.form2.elements[9].value == "") {document.form2.elements[9].style.color ="black"}
+		else {document.form2.elements[9].style.color ="red"};
+		if (document.form2.elements[10].value == "") {document.form2.elements[10].style.color ="black"}
+		else {document.form2.elements[10].style.color ="red"};
+		if (document.form2.elements[11].value == "") {document.form2.elements[11].style.color ="black"}
+		else {document.form2.elements[11].style.color ="red"};
+		if (document.form2.elements[12].value == "") {document.form2.elements[12].style.color ="black"}
+		else {document.form2.elements[12].style.color ="red"};
+		if (document.form2.elements[13].value == "") {document.form2.elements[13].style.color ="black"}
+		else {document.form2.elements[13].style.color ="red"};
+		if ((document.form2.elements[0].value == "ex12") && (document.form2.elements[1].value == "ex21")
+		&& (document.form2.elements[2].value == "") && (document.form2.elements[3].value == "") 
+		&& (document.form2.elements[4].value == "") && (document.form2.elements[5].value == "")
+		&& (document.form2.elements[6].value == "") && (document.form2.elements[7].value == "") 
+		&& (document.form2.elements[8].value == "") && (document.form2.elements[9].value == "") 
+		&& (document.form2.elements[10].value == "") && (document.form2.elements[11].value == "")
+		&& (document.form2.elements[12].value == "") && (document.form2.elements[13].value == "")){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}	
+function correction3(){
+		if (document.form3.elements[0].value == "ex11") {document.form3.elements[0].style.color ="black"}
+		else {document.form3.elements[0].style.color ="red"};
+		if (document.form3.elements[1].value == "ex23") {document.form3.elements[1].style.color ="black"}
+		else {document.form3.elements[1].style.color ="red"};
+		if (document.form3.elements[2].value == 2) {document.form3.elements[2].style.color ="black"}
+		else {document.form3.elements[2].style.color ="red"};
+		if (document.form3.elements[3].value == "Ag") {document.form3.elements[3].style.color ="black"}
+		else {document.form3.elements[3].style.color ="red"};
+		if (document.form3.elements[4].value == "+") {document.form3.elements[4].style.color ="black"}
+		else {document.form3.elements[4].style.color ="red"};
+		if (document.form3.elements[5].value == "") {document.form3.elements[5].style.color ="black"}
+		else {document.form3.elements[5].style.color ="red"};
+		if (document.form3.elements[6].value == "Cu") {document.form3.elements[6].style.color ="black"}
+		else {document.form3.elements[6].style.color ="red"};
+		if (document.form3.elements[7].value == "") {document.form3.elements[7].style.color ="black"}
+		else {document.form3.elements[7].style.color ="red"};
+		if (document.form3.elements[8].value == "") {document.form3.elements[8].style.color ="black"}
+		else {document.form3.elements[8].style.color ="red"};
+		if (document.form3.elements[9].value == "Cu") {document.form3.elements[9].style.color ="black"}
+		else {document.form3.elements[9].style.color ="red"};
+		if (document.form3.elements[10].value == "2+") {document.form3.elements[10].style.color ="black"}
+		else {document.form3.elements[10].style.color ="red"};
+		if (document.form3.elements[11].value == "2") {document.form3.elements[11].style.color ="black"}
+		else {document.form3.elements[11].style.color ="red"};
+		if (document.form3.elements[12].value == "Ag") {document.form3.elements[12].style.color ="black"}
+		else {document.form3.elements[12].style.color ="red"};
+		if (document.form3.elements[13].value == "") {document.form3.elements[13].style.color ="black"}
+		else {document.form3.elements[13].style.color ="red"};
+		if ((document.form3.elements[0].value == "ex11") && (document.form3.elements[1].value == "ex23")
+		&& (document.form3.elements[2].value == 2) && (document.form3.elements[3].value == "Ag") 
+		&& (document.form3.elements[4].value == "+") && (document.form3.elements[5].value == "")
+		&& (document.form3.elements[6].value == "Cu") && (document.form3.elements[7].value == "") 
+		&& (document.form3.elements[8].value == "") && (document.form3.elements[9].value == "Cu") 
+		&& (document.form3.elements[10].value == "2+") && (document.form3.elements[11].value == 2)
+		&& (document.form3.elements[12].value == "Ag") && (document.form3.elements[13].value == "")){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}	
+function correction4(){
+		if (document.form4.elements[0].value == "ex11") {document.form4.elements[0].style.color ="black"}
+		else {document.form4.elements[0].style.color ="red"};
+		if (document.form4.elements[1].value == "ex22") {document.form4.elements[1].style.color ="black"}
+		else {document.form4.elements[1].style.color ="red"};
+		if (document.form4.elements[2].value == "") {document.form4.elements[2].style.color ="black"}
+		else {document.form4.elements[2].style.color ="red"};
+		if (document.form4.elements[3].value == "Cu") {document.form4.elements[3].style.color ="black"}
+		else {document.form4.elements[3].style.color ="red"};
+		if (document.form4.elements[4].value == "2+") {document.form4.elements[4].style.color ="black"}
+		else {document.form4.elements[4].style.color ="red"};
+		if (document.form4.elements[5].value == "") {document.form4.elements[5].style.color ="black"}
+		else {document.form4.elements[5].style.color ="red"};
+		if (document.form4.elements[6].value == "Fe") {document.form4.elements[6].style.color ="black"}
+		else {document.form4.elements[6].style.color ="red"};
+		if (document.form4.elements[7].value == "") {document.form4.elements[7].style.color ="black"}
+		else {document.form4.elements[7].style.color ="red"};
+		if (document.form4.elements[8].value == "") {document.form4.elements[8].style.color ="black"}
+		else {document.form4.elements[8].style.color ="red"};
+		if (document.form4.elements[9].value == "Fe") {document.form4.elements[9].style.color ="black"}
+		else {document.form4.elements[9].style.color ="red"};
+		if (document.form4.elements[10].value == "2+") {document.form4.elements[10].style.color ="black"}
+		else {document.form4.elements[10].style.color ="red"};
+		if (document.form4.elements[11].value == "") {document.form4.elements[11].style.color ="black"}
+		else {document.form4.elements[11].style.color ="red"};
+		if (document.form4.elements[12].value == "Cu") {document.form4.elements[12].style.color ="black"}
+		else {document.form4.elements[12].style.color ="red"};
+		if (document.form4.elements[13].value == "") {document.form4.elements[13].style.color ="black"}
+		else {document.form4.elements[13].style.color ="red"};
+		if ((document.form4.elements[0].value == "ex11") && (document.form4.elements[1].value == "ex22")
+		&& (document.form4.elements[2].value == "") && (document.form4.elements[3].value == "Cu") 
+		&& (document.form4.elements[4].value == "2+") && (document.form4.elements[5].value == "")
+		&& (document.form4.elements[6].value == "Fe") && (document.form4.elements[7].value == "") 
+		&& (document.form4.elements[8].value == "") && (document.form4.elements[9].value == "Fe") 
+		&& (document.form4.elements[10].value == "2+") && (document.form4.elements[11].value == "")
+		&& (document.form4.elements[12].value == "Cu") && (document.form4.elements[13].value == "")){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction5(){
+		if (document.form5.elements[0].value == "ex11") {document.form5.elements[0].style.color ="black"}
+		else {document.form5.elements[0].style.color ="red"};
+		if (document.form5.elements[1].value == "ex25") {document.form5.elements[1].style.color ="black"}
+		else {document.form5.elements[1].style.color ="red"};
+		if (document.form5.elements[2].value == "") {document.form5.elements[2].style.color ="black"}
+		else {document.form5.elements[2].style.color ="red"};
+		if (document.form5.elements[3].value == "Fe") {document.form5.elements[3].style.color ="black"}
+		else {document.form5.elements[3].style.color ="red"};
+		if (document.form5.elements[4].value == "2+") {document.form5.elements[4].style.color ="black"}
+		else {document.form5.elements[4].style.color ="red"};
+		if (document.form5.elements[5].value == "") {document.form5.elements[5].style.color ="black"}
+		else {document.form5.elements[5].style.color ="red"};
+		if (document.form5.elements[6].value == "Zn") {document.form5.elements[6].style.color ="black"}
+		else {document.form5.elements[6].style.color ="red"};
+		if (document.form5.elements[7].value == "") {document.form5.elements[7].style.color ="black"}
+		else {document.form5.elements[7].style.color ="red"};
+		if (document.form5.elements[8].value == "") {document.form5.elements[8].style.color ="black"}
+		else {document.form5.elements[8].style.color ="red"};
+		if (document.form5.elements[9].value == "Zn") {document.form5.elements[9].style.color ="black"}
+		else {document.form5.elements[9].style.color ="red"};
+		if (document.form5.elements[10].value == "2+") {document.form5.elements[10].style.color ="black"}
+		else {document.form5.elements[10].style.color ="red"};
+		if (document.form5.elements[11].value == "") {document.form5.elements[11].style.color ="black"}
+		else {document.form5.elements[11].style.color ="red"};
+		if (document.form5.elements[12].value == "Fe") {document.form5.elements[12].style.color ="black"}
+		else {document.form5.elements[12].style.color ="red"};
+		if (document.form5.elements[13].value == "") {document.form5.elements[13].style.color ="black"}
+		else {document.form5.elements[13].style.color ="red"};
+		if ((document.form5.elements[0].value == "ex11") && (document.form5.elements[1].value == "ex25")
+		&& (document.form5.elements[2].value == "") && (document.form5.elements[3].value == "Fe") 
+		&& (document.form5.elements[4].value == "2+") && (document.form5.elements[5].value == "")
+		&& (document.form5.elements[6].value == "Zn") && (document.form5.elements[7].value == "") 
+		&& (document.form5.elements[8].value == "") && (document.form5.elements[9].value == "Zn") 
+		&& (document.form5.elements[10].value == "2+") && (document.form5.elements[11].value == "")
+		&& (document.form5.elements[12].value == "Fe") && (document.form5.elements[13].value == "")){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}	
+function correction6(){
+		if (document.form6.elements[0].value == "ex31") {document.form6.elements[0].style.color ="black"}
+		else {document.form6.elements[0].style.color ="red"};
+		if (document.form6.elements[1].value == 1.23) {document.form6.elements[1].style.color ="black"}
+		else {document.form6.elements[1].style.color ="red"};
+		if (document.form6.elements[2].value == -5) {document.form6.elements[2].style.color ="black"}
+		else {document.form6.elements[2].style.color ="red"};
+		if (document.form6.elements[3].value == 307) {document.form6.elements[3].style.color ="black"}
+		else {document.form6.elements[3].style.color ="red"};
+		if (document.form6.elements[4].value == 40) {document.form6.elements[4].style.color ="black"}
+		else {document.form6.elements[4].style.color ="red"};
+		if (document.form6.elements[5].value == 0.15) {document.form6.elements[5].style.color ="black"}
+		else {document.form6.elements[5].style.color ="red"};
+		if (document.form6.elements[6].value == 307.15) {document.form6.elements[6].style.color ="black"}
+		else {document.form6.elements[6].style.color ="red"};
+		if ((document.form6.elements[0].value == "ex31") && (document.form6.elements[1].value == 1.23)
+		&& (document.form6.elements[2].value == -5) && (document.form6.elements[3].value == 307)
+		&& (document.form6.elements[4].value == 40) && (document.form6.elements[5].value == 0.15)
+		&& (document.form6.elements[6].value == 307.15)){
+			alert("Bien, vous venez de terminer la leçon.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}	
+
+
+		
+  </script></head><body>
+<header>Oxydoréduction et corrosion.
+<h1>Auteur: Daniel GENELLE
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(Optimisé pour Mozilla Firefox.)&nbsp;&nbsp; <div id="fermer"><input value="Fermer cette feuille de cours en action." onclick="window.close()" type="button"></div>
+	</h1>
+</header>
+
+<center><p class="consigne">Pour pouvoir lire les mots de vocabulaire cachés (fond jaune), il suffit de passer la souris sur le mot.<br>
+</p></center><p></p>
+<center><div id="Part0">
+<h2><souligne>Sommaire</souligne></h2>
+</div></center>
+<h3>
+<sommaire><a href="Oxydo_action.html#Part1">I)	La corrosion :</a></sommaire><br>
+<sommaire><a href="Oxydo_action.html#Part2">II)	La réaction d’oxydo-réduction :</a></sommaire><br>
+<sommaire><a href="Oxydo_action.html#Part3">III)	Réaliser et interpréter des réactions d’oxydoréduction :</a></sommaire><br>
+<sommaire><a href="Oxydo_action.html#Part4">IV)	Classer expérimentalement des couples rédox :</a></sommaire><br>
+<sommaire><a href="Oxydo_action.html#Part5">V)	Prévoir le sens d’une réaction d’oxydoréduction :</a></sommaire><br>
+<sommaire><a href="Oxydo_action.html#Part6">VI)	La protection contre la corrosion des métaux : </a></sommaire><br>
+<sommaire1><a href="Oxydo_action.html#Part7">1)	Par un métal plus réducteur que le fer</a></sommaire1><br>
+<sommaire1><a href="Oxydo_action.html#Part8">2)	Protection cathodique</a></sommaire1><br>
+<sommaire1><a href="Oxydo_action.html#Part9">3)	Dépôt métallique</a></sommaire1><br>
+</h3>
+<div id="Part1">
+<h2> <souligne>I)	La corrosion :</souligne></h2>
+</div>
+<h3>
+Observer les images suivantes et les décrire en faisant abstraction des objets qu’elles représentent mais de l’état 
+dans lequel se trouvent ces objets.<br><br>
+<center><img src="images/Rouille.JPG" alt="Rouille.JPG" id="Rouille"></center><br><br>
+La corrosion désigne l'altération d'un matériau par réaction chimique. Les exemples les plus connus sont les 
+altérations chimiques des métaux, telles <span class="rouge">la rouille</span> du fer et de l'acier ou la formation de <span class="rouge">vert-de-gris</span> sur 
+le cuivre et ses alliages (bronze, laiton). Cependant, la corrosion est un domaine bien plus vaste qui touche 
+toutes sortes de matériaux (métaux, céramiques, polymères) dans des environnements variables (milieu aqueux, 
+atmosphère, hautes températures). <br>
+L'étude fondamentale des phénomènes de corrosion relève essentiellement de <span class="rouge">l'électrochimie</span>. 
+L'étude appliquée des phénomènes de corrosion est un domaine de la science des matériaux, qui comporte à la fois des 
+notions de chimie et de physique (physico-chimie).<br>
+La corrosion est un problème industriel important : le coût de la corrosion, qui recouvre l'ensemble des moyens de 
+lutte contre la corrosion, le remplacement des pièces ou ouvrages corrodés et les conséquences directes et indirectes 
+des accidents dus à la corrosion, est estimé à 2 % du produit brut mondial. Chaque seconde, ce sont quelque 5 tonnes 
+d'acier qui sont ainsi transformées en oxydes de fer…<br>
+Dans l'écrasante majorité des cas, le métal est présent sur Terre sous forme <span class="rouge">d'oxyde</span>, dans 
+les minerais : bauxite pour l'aluminium, hématite pour le fer, chalcopyrite pour le cuivre, rutile pour le titane… 
+Depuis la préhistoire, le travail de métallurgie a consisté à réduire ces oxydes dans des bas-fourneaux puis des 
+hauts-fourneaux pour fabriquer le <span class="rouge">métal</span>. La corrosion n'est qu'un retour à l'état d'oxyde 
+naturel.<br>
+La corrosion des métaux est dans la grande majorité des cas une réaction électrochimique (une oxydoréduction) qui 
+fait intervenir la pièce manufacturée et l'environnement.<br><br>
+<rouge>Conseil: regarde la vidéo ci-dessous par Anne-Caroline BANFI .</rouge><br>
+<a href="https://www.youtube.com/watch?v=kCaleA2eats" title="Oxydation et corrosion " target="_blank">Vidéo : Oxydation et corrosion  : ( 4 min 05 )</a><br><br>
+<rouge>Conseil: regarde la vidéo ci-dessous par FuseSchool et Unisciel  .</rouge><br>
+<a href="https://www.youtube.com/watch?v=YvsQrkyjMoI" title="Rouille : prévention et traitement" target="_blank">Vidéo : Rouille : prévention et traitement : ( 4 min 24 )</a><br><br>
+Voir le T.P. N°1 Quels facteurs favorisent la corrosion du fer ?<br><br>
+</h3>
+<center><sommaire><a href="Oxydo_action.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<div id="Part2">
+<h2> <souligne>II)	La réaction d’oxydo-réduction :</souligne></h2>
+</div>
+<h3>
+Une réaction d'oxydoréduction ou rédox est une réaction chimique au cours de laquelle se produit un échange 
+d'<span class="rouge">électrons</span>. L'espèce chimique qui capte les électrons est appelée « <span class="rouge">oxydant</span> » ; celle qui les cède, 
+« <span class="rouge">réducteur</span> ».<br>
+Lors de la réaction lorsque l’on immerge de la paille fer dans une solution de sulfate de cuivre (II):<br>
+<decale>  - Au bout de quelques secondes on observe alors sur la paille de fer un dépôt brun rouge.</decale><br>
+<decale>  - Au bout d'une durée suffisamment longue on observe la décoloration de la solution de sulfate de cuivre (II).</decale><br><br>
+<center><img src="images/Limaille.JPG" alt="Limaille.JPG" id="Limaille"></center><br><br>
+Le fer cède deux électrons. C'est un réducteur. &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Fe(s) --&gt; Fe<sup>2+</sup>(aq) + 2e<sup>-</sup><br><br>
+L'ion cuivre (II) capte deux électrons. C'est un oxydant.&nbsp;&nbsp;&nbsp;Cu<sup>2+</sup>(aq) + 2 e<sup>-</sup> --&gt; Cu(s)<br><br>
+Il apparaît donc que cette réaction mettant en jeu un oxydant et un réducteur, ou réaction rédox, consiste en un 
+transfert de deux électrons du réducteur Fe(s) à l'oxydant Cu<sup>2+</sup>(aq).	<br>
+<center>Fe(s) + Cu<sup>2+</sup>(aq) --&gt; Fe<sup>2+</sup>(aq) + Cu(s)</center><br><br>
+Lors de la réaction d’oxydoréduction le réducteur Fe(s) est <span class="rouge">oxydé</span> et l'oxydant Cu<sup>2+</sup>(aq) est <span class="rouge">réduit</span>.<br><br>
+<rouge>Conseil: regarde la vidéo ci-dessous par Profcoudert.</rouge><br>
+<a href="https://www.youtube.com/watch?v=nKJRZeWa9mo" title="L’oxydoréduction, c’est quoi" target="_blank">Vidéo : L’oxydoréduction, c’est quoi  : ( 6 min 46 )</a><br><br>
+</h3>
+<center><sommaire><a href="Oxydo_action.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<div id="Part3">
+<h2> <souligne>III)	Réaliser et interpréter des réactions d’oxydoréduction :</souligne></h2>
+</div>
+<h3>
+Certaines réactions chimiques peuvent être qualifiées de réactions d’oxydoréduction. Ce type de transformation est 
+caractérisé par un transfert d’électrons entre deux réactifs de départ : un oxydant et un réducteur. Un oxydant est 
+une espèce capable <span class="rouge">de capter des électrons</span>. Un réducteur est à l’inverse capable de <span class="rouge">céder des électrons</span>. Ces derniers 
+ne pouvant exister libres en solution aqueuse, tout électron perdu par un réducteur est automatiquement capté par un 
+oxydant.<br><br>
+Les oxydants et les réducteurs peuvent être des atomes, des ions ou des molécules. Un métal comme le zinc Zn, un ion 
+tel que le manganèse Mn<sup>2+</sup> en solution aqueuse, ou une molécule comme le méthane CH<sub>4</sub>, sont des 
+réducteurs. Les ions cuivre Cu<sup>2+</sup> ou le dioxygène gazeux O<sub>2</sub> sont par contre de très bons 
+oxydants.<br><br>
+Par exemple, en plongeant une lame de zinc (métal Zn) dans une solution de sulfate de cuivre CuSO<sub>4</sub> 
+(composée d’ions Cu<sup>2+</sup>), la couleur bleue caractéristique des ions cuivre Cu<sup>2+</sup> disparaît, un 
+dépôt rouge de cuivre métallique Cu et des ions zinc Zn<sup>2+</sup> se forment alors.<br><br>
+<center><img src="images/CuZn.JPG" alt="CuZn.JPG" id="CuZn"></center><br><br>
+Les ions cuivre Cu<sup>2+</sup> ont réagi selon la demi-équation électronique suivante : <br>
+<center><grand>Cu<sup>2+</sup> + 2 e<sup>-</sup> --&gt; Cu.</grand></center><br>
+En captant deux électrons, les ions Cu<sup>2+</sup> jouent le rôle d’<span class="rouge">oxydant</span>, ils subissent donc une <span class="rouge">réduction</span> (gain d’électrons).<br>
+Le zinc métallique Zn a lui été transformé en ions Zn<sup>2+</sup> selon la demi-équation électronique suivante : <br>
+<center><grand>Zn --&gt; Zn<sup>2+</sup> + 2 e<sup>-</sup>.</grand></center><br>
+En cédant deux électrons, Zn joue le rôle de <span class="rouge">réducteur</span> et subit une <span class="rouge">oxydation</span> (perte d’électrons).<br><br>
+L’équation générale de cette réaction d’oxydoréduction est la superposition des deux demi-équations électroniques précédentes : <br>
+<center><grand> Cu<sup>2+</sup>   +    Zn   --&gt;   Cu    +   Zn<sup>2+</sup></grand></center><br> 
+Cu<sup>2+</sup>/Cu, tout comme Zn<sup>2+</sup>/Zn, constituent des couples oxydant/réducteur. Chaque oxydant possède 
+en effet son réducteur conjugué, il existe ainsi un nombre important de couples, tous répertoriés dans des tables.<br><br>
+Pour comprendre le vocabulaire et si on reprend l’équation précédente.<br><br>
+<center><img src="images/Oxred.JPG" alt="Oxred.JPG" id="Oxred"></center><br><br>
+L’oxydant se transforme en réducteur, il a donc subit une réduction et le réducteur se transforme en oxydant, il a 
+donc subit une oxydation. D’où l’expression, l’oxydant se réduit et le réducteur s’oxyde.<br><br>
+<rouge>Conseil: regarde la vidéo ci-dessous par Laurent Morey .</rouge><br>
+<a href="https://www.youtube.com/watch?v=Cs7k6QhDi3I" title="Qu’est-ce qu’une réaction d’oxydoréduction  " target="_blank">Vidéo : Qu’est-ce qu’une réaction d’oxydoréduction : ( 5 min 18 )</a><br><br>
+</h3>
+<center><sommaire><a href="Oxydo_action.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<div id="Part4">
+<h2> <souligne>IV)	Classer expérimentalement des couples rédox :</souligne></h2>
+</div>
+<h3>
+Si à l’inverse de la réaction précédente, on plonge une lame de cuivre (métal Cu) dans une solution de sulfate de 
+zinc ZnSO<sub>4</sub> (composée d’ions Zn<sup>2+</sup>), il ne se passe rien.<br><br> 
+<center><img src="images/CuZN2.JPG" alt="CuZN2.JPG" id="CuZN2"></center><br><br>
+Un atome de cuivre ne peut pas céder deux électrons à un ion Zn<sup>2+</sup> . Les ions Zn<sup>2+</sup> n’oxydent pas le cuivre Cu.<br>
+D’après les deux expériences précédentes, on constate :<br><br>
+a)	Zn réduit Cu<sup>2+</sup><br>
+<decale>mais Cu ne peut réduire Zn<sup>2+</sup>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Zn est plus <span class="rouge">réducteur</span> que Cu</decale><br><br>
+b)  Cu<sup>2+</sup> oxyde Zn<br>
+<decale>mais Zn<sup>2+</sup> ne peut oxyder Cu&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Cu<sup>2+</sup> est plus <span class="rouge">oxydant</span> que Zn<sup>2+</sup></decale><br><br>
+On peut donc classer ces deux couples suivant leur pouvoir oxydant et réducteur croissant.<br><br>
+<center><img src="images/Poxred.JPG" alt="Poxred.JPG" id="Poxred"></center><br><br>
+Le classement des différents couples oxydoréducteurs permet de prévoir quel est le sens de la réaction 
+d'oxydoréduction qui a lieu entre deux couples oxydoréducteurs.<br><br>
+</h3>
+<center><sommaire><a href="Oxydo_action.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<div id="Part5">
+<h2> <souligne>V)	Prévoir le sens d’une réaction d’oxydoréduction :</souligne></h2>
+</div>
+<h3>
+Une oxydoréduction se traduit par un transfert d'électrons. Dans ce transfert, un atome cède un ou plusieurs  
+électrons, il devient un ion positif et on dit qu'il a été <span class="rouge">oxydé</span>. Ces électrons sont captés par un ion en solution, 
+cet ion redevient atome et se dépose sur l’élément dont sont issus les électrons. On dit qu'il a été <span class="rouge">réduit</span>.  
+Cette réaction ne peut avoir lieu que si l'électropositivité de l'élément qui perd ses électrons est plus grande  
+que celle de l'élément qui les gagne. On peut donc classer les atomes par électropositivité croissante, c’est à dire 
+par <span class="rouge">réducteur croissant</span>.<br><br>
+Voir le <a href="../TP_Electropositivite/Electropositivite.html" target="_blank">T.P. N° 2  Oxydoréduction – Classement électrochimique des métaux.</a> (Afin de pouvoir effectuer toutes les 
+réactions dans un minimum de temps. Ce T.P. s’effectuera en simulation informatique.) <br><br>
+Les couples oxydant réducteurs sont classés en fonction de leur pouvoir oxydant ou réducteur.<br><br>
+<center><table border="1" cellpadding="2" cellspacing="2">
+<tr>
+<td>C'est l'<span class="rouge">oxydant</span> le plus fort qui réagit avec le <span class="rouge">réducteur</span> le plus fort.</td>
+</tr>
+</table></center><br><br>
+La règle du gamma permet de déterminer le sens de la réaction.<br><br>
+<center><img src="images/Gamma.JPG" alt="Gamma.JPG" id="Gamma"></center><br><br>
+<center><table border="0" cellpadding="2" cellspacing="2">
+<tr>
+<td><img src="images/Classification_e.JPG" alt="Classification_e.JPG" id="Classification_e"></td>
+<td>Le schéma ci-contre représente une classification électrochimique plus complète.<br><br>
+A l’aide de la règle du Gamma, on peut voir que les ions cuivre Cu<sup>2+</sup> réagissent avec les atomes de zinc Zn<br> 
+pour donner des atomes de cuivre Cu et des ions zinc Zn<sup>2+</sup>.<br>
+L’ion « plus haut » réagit avec l’atome « plus bas » que lui.)<br><br>
+On peut grâce à cette règle affirmer par exemple que l’ion zinc Zn<sup>2+</sup> ne réagira pas avec l’atome de fer Fe.<br>
+En effet l’ion Zn<sup>2+</sup> est « plus bas » que l’atome Fe dans la classification.)
+</td>
+</tr>
+</table></center><br>
+<center><p class="consigne"><u>Exercice 1: </u>En appliquant la règle du Gamma et en utilisant la classification précédente, cocher les réactions possibles.<br></rouge>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction1()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_oxydo.html#aide_oxydo_1')" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Voir la classification électrochimique" onclick="OuvrirFenetre('Classification_electro.html')" type="button"><br>
+</p></center>
+<form name="form1"><center>
+<input name="FeCu" type="checkbox" id="FeCu"> <grand>Fe + Cu<sup>2+</sup> --> Fe<sup>2+</sup> + Cu</grand><br><br>
+<input name="HFe" type="checkbox" id="HFe"> <grand>H<sub>2</sub> + Fe<sup>2+</sup> --> 2 H<sup>+</sup> + Fe</grand><br><br>
+<input name="CuAl" type="checkbox" id="CuAl"> <grand>3 Cu + 2 Al<sup>3+</sup> --> 3 Cu<sup>2+</sup> + 2 Al</grand><br><br>
+<input name="ZnAg" type="checkbox" id="ZnAg"> <grand>Zn + 2 Ag<sup>+</sup> --> Zn<sup>2+</sup> + 2 Ag</grand><br><br>
+</center></form><br><br>
+<center><p class="consigne"><u>Exercice 2: </u>Au cours d’une séance de travaux pratiques, Virginie réalise les expériences décrites par les schémas ci-dessous. Répondre aux questions.<br></rouge>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_oxydo.html#aide_oxydo_2')" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Voir la classification électrochimique" onclick="OuvrirFenetre('Classification_electro.html')" type="button">
+<br><rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<center><img src="images/Exo2.JPG" alt="Exo2.JPG" id="Exo2"></center><br><br>
+a)	Pour chaque cas 1 à 4, en consultant la classification électrochimique, indiquer si la lame se recouvre d’un 
+dépôt métallique. Dans le cas positif, indiquer la nature du dépôt.<br><br>
+b)	Écrire pour chaque réaction positive l’équation de la réaction d’oxydoréduction.<rouge> On respectera la règle d'écriture 
+Ox<sub>1</sub> + Red<sub>2</sub> --> Ox<sub>2</sub> + Red<sub>1</sub>, on mettra les coefficients stochiométriques 
+dans les cases vertes et les charges dans les cases rouges. Ne rien écrire dans les cases inutiles.</rouge><br>
+<center><table width = "800px"  border="1" cellpadding="2" cellspacing="2">
+<tr>
+<td><rouge><u>Exemple: </u></rouge><grand>
+<center><input style = "text-align: center; background-color:rgb(100, 255, 0)"  placeholder="3" maxlength="1" size="1";> 
+<input style = "text-align: center" placeholder="Pb" maxlength="2" size="2" ;>
+<sup><input style = "text-align: center ; background-color:rgb(255, 127, 80)" placeholder="2+" maxlength="2" size="2";></sup> + 
+<input style = "text-align: center; background-color:rgb(100, 255, 0)"  placeholder="2" maxlength="1" size="1";> 
+<input style = "text-align: center" placeholder="Al" maxlength="2" size="2";>
+<sup><input style = "text-align: center ; background-color:rgb(255, 127, 80)" placeholder="" maxlength="2" size="2";></sup>&nbsp;&nbsp;	&rarr; &nbsp;&nbsp;
+<input style = "text-align: center; background-color:rgb(100, 255, 0)"  placeholder="2" maxlength="1" size="1";> 
+<input style = "text-align: center" placeholder="Al" maxlength="2" size="2";>
+<sup><input style = "text-align: center ; background-color:rgb(255, 127, 80)" placeholder="3+" maxlength="2" size="2";></sup> + 
+<input style = "text-align: center; background-color:rgb(100, 255, 0)"  placeholder="3" maxlength="1" size="1";> 
+<input style = "text-align: center" placeholder="Pb" maxlength="2" size="2";>
+<sup><input style = "text-align: center; background-color:rgb(255, 127, 80)" placeholder="" maxlength="2" size="2";></sup>
+</center></grand></td>
+</tr>
+</table></center><br><br>
+<input value="Voir la classification électrochimique" onclick="OuvrirFenetre('Classification_electro.html')" type="button">
+<form name="form2">
+<center>1-&nbsp;&nbsp;&nbsp;dépot métallique <select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex11'>oui</option>
+<option value = 'ex12'>non</option></select>&nbsp;&nbsp;&nbsp;
+nature du dépot : <select name = 'ex2'> <option value = 'ex20'></option> <option value = 'ex21'>Aucun</option>
+<option value = 'ex22'>Cuivre</option><option value = 'ex23'>Argent</option><option value = 'ex24'>Or</option>
+<option value = 'ex25'>Fer</option><option value = 'ex26'>Aluminium</option></select><br><br>
+<grand> 
+<input style = "text-align: center; background-color:rgb(100, 255, 0)"  onfocus='this.value = ""' maxlength="2" size="2";> 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2";>
+<sup><input style = "text-align: center; background-color:rgb(255, 127, 80)" onfocus='this.value = ""' maxlength="2" size="2";></sup> + 
+<input style = "text-align: center; background-color:rgb(100, 255, 0)"  onfocus='this.value = ""' maxlength="2" size="2";> 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2";>
+<sup><input style = "text-align: center; background-color:rgb(255, 127, 80)" onfocus='this.value = ""' maxlength="2" size="2";></sup>&nbsp;&nbsp;	&rarr; &nbsp;&nbsp;
+<input style = "text-align: center; background-color:rgb(100, 255, 0)"  onfocus='this.value = ""' maxlength="2" size="2";> 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2";>
+<sup><input style = "text-align: center; background-color:rgb(255, 127, 80)" onfocus='this.value = ""' maxlength="2" size="2";></sup> + 
+<input style = "text-align: center; background-color:rgb(100, 255, 0)"  onfocus='this.value = ""' maxlength="2" size="2";> 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2";>
+<sup><input style = "text-align: center; background-color:rgb(255, 127, 80)" onfocus='this.value = ""' maxlength="2" size="2";></sup>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<input value="Correction" onclick="correction2()" type="button"></grand></form><br><br><br><br>
+<form name="form3">
+2-&nbsp;&nbsp;&nbsp;dépot métallique <select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex11'>oui</option>
+<option value = 'ex12'>non</option></select>&nbsp;&nbsp;&nbsp;
+nature du dépot : <select name = 'ex2'> <option value = 'ex20'></option> <option value = 'ex21'>Aucun</option>
+<option value = 'ex22'>Cuivre</option><option value = 'ex23'>Argent</option><option value = 'ex24'>Or</option>
+<option value = 'ex25'>Fer</option><option value = 'ex26'>Aluminium</option></select><br><br>
+<grand> 
+<input style = "text-align: center; background-color:rgb(100, 255, 0)"  onfocus='this.value = ""' maxlength="2" size="2";> 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2";>
+<sup><input style = "text-align: center; background-color:rgb(255, 127, 80)" onfocus='this.value = ""' maxlength="2" size="2";></sup> + 
+<input style = "text-align: center; background-color:rgb(100, 255, 0)"  onfocus='this.value = ""' maxlength="2" size="2";> 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2";>
+<sup><input style = "text-align: center; background-color:rgb(255, 127, 80)" onfocus='this.value = ""' maxlength="2" size="2";></sup>&nbsp;&nbsp;	&rarr; &nbsp;&nbsp;
+<input style = "text-align: center; background-color:rgb(100, 255, 0)"  onfocus='this.value = ""' maxlength="2" size="2";> 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2";>
+<sup><input style = "text-align: center; background-color:rgb(255, 127, 80)" onfocus='this.value = ""' maxlength="2" size="2";></sup> + 
+<input style = "text-align: center; background-color:rgb(100, 255, 0)"  onfocus='this.value = ""' maxlength="2" size="2";> 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2";>
+<sup><input style = "text-align: center; background-color:rgb(255, 127, 80)" onfocus='this.value = ""' maxlength="2" size="2";></sup>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<input value="Correction" onclick="correction3()" type="button"></grand></form><br><br><br>
+<form name="form4">
+3-&nbsp;&nbsp;&nbsp;dépot métallique <select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex11'>oui</option>
+<option value = 'ex12'>non</option></select>&nbsp;&nbsp;&nbsp;
+nature du dépot : <select name = 'ex2'> <option value = 'ex20'></option> <option value = 'ex21'>Aucun</option>
+<option value = 'ex22'>Cuivre</option><option value = 'ex23'>Argent</option><option value = 'ex24'>Or</option>
+<option value = 'ex25'>Fer</option><option value = 'ex26'>Aluminium</option></select><br><br>
+<grand> 
+<input style = "text-align: center; background-color:rgb(100, 255, 0)"  onfocus='this.value = ""' maxlength="2" size="2";> 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2";>
+<sup><input style = "text-align: center; background-color:rgb(255, 127, 80)" onfocus='this.value = ""' maxlength="2" size="2";></sup> + 
+<input style = "text-align: center; background-color:rgb(100, 255, 0)"  onfocus='this.value = ""' maxlength="2" size="2";> 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2";>
+<sup><input style = "text-align: center; background-color:rgb(255, 127, 80)" onfocus='this.value = ""' maxlength="2" size="2";></sup>&nbsp;&nbsp;	&rarr; &nbsp;&nbsp;
+<input style = "text-align: center; background-color:rgb(100, 255, 0)"  onfocus='this.value = ""' maxlength="2" size="2";> 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2";>
+<sup><input style = "text-align: center; background-color:rgb(255, 127, 80)" onfocus='this.value = ""' maxlength="2" size="2";></sup> + 
+<input style = "text-align: center; background-color:rgb(100, 255, 0)"  onfocus='this.value = ""' maxlength="2" size="2";> 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2";>
+<sup><input style = "text-align: center; background-color:rgb(255, 127, 80)" onfocus='this.value = ""' maxlength="2" size="2";></sup>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<input value="Correction" onclick="correction4()" type="button"></grand></form><br><br><br>
+<form name="form5">
+4-&nbsp;&nbsp;&nbsp;dépot métallique <select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex11'>oui</option>
+<option value = 'ex12'>non</option></select>&nbsp;&nbsp;&nbsp;
+nature du dépot : <select name = 'ex2'> <option value = 'ex20'></option> <option value = 'ex21'>Aucun</option>
+<option value = 'ex22'>Cuivre</option><option value = 'ex23'>Argent</option><option value = 'ex24'>Or</option>
+<option value = 'ex25'>Fer</option><option value = 'ex26'>Aluminium</option></select><br><br>
+<grand> 
+<input style = "text-align: center; background-color:rgb(100, 255, 0)"  onfocus='this.value = ""' maxlength="2" size="2";> 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2";>
+<sup><input style = "text-align: center; background-color:rgb(255, 127, 80)" onfocus='this.value = ""' maxlength="2" size="2";></sup> + 
+<input style = "text-align: center; background-color:rgb(100, 255, 0)"  onfocus='this.value = ""' maxlength="2" size="2";> 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2";>
+<sup><input style = "text-align: center; background-color:rgb(255, 127, 80)" onfocus='this.value = ""' maxlength="2" size="2";></sup>&nbsp;&nbsp;	&rarr; &nbsp;&nbsp;
+<input style = "text-align: center; background-color:rgb(100, 255, 0)"  onfocus='this.value = ""' maxlength="2" size="2";> 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2";>
+<sup><input style = "text-align: center; background-color:rgb(255, 127, 80)" onfocus='this.value = ""' maxlength="2" size="2";></sup> + 
+<input style = "text-align: center; background-color:rgb(100, 255, 0)"  onfocus='this.value = ""' maxlength="2" size="2";> 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2";>
+<sup><input style = "text-align: center; background-color:rgb(255, 127, 80)" onfocus='this.value = ""' maxlength="2" size="2";></sup>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<input value="Correction" onclick="correction5()" type="button"></grand></form><br><br><br>
+</center>
+</h3>
+<center><sommaire><a href="Oxydo_action.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<div id="Part6">
+<h2> <souligne>VI)	La protection contre la corrosion des métaux : </souligne></h2>
+</div>
+<h3>
+<center>(Document issu de l’académie de Besançon)</center>
+</h3>
+<div id="Part7">
+<h2> <souligne2>1)	Par un métal plus réducteur que le fer:</souligne2></h2>
+</div>
+<h3>
+<center><img src="images/Metal.JPG" alt="Metal.JPG" id="Metal"></center><br><br>
+<u>Interprétation:</u><br><br>
+Fer + cuivre : le fer étant plus réducteur que le cuivre, c’est le fer qui s’oxyde.<br>
+Fer + zinc : le zinc étant plus réducteur que le fer, c’est le zinc qui s’oxyde.<br>
+<decale2><B>C’est donc le métal le plus réducteur qui s’oxyde.</B></decale2><br>
+La formation de la rouille (oxyde de fer) est évitée par la présence d’un métal plus réducteur que le fer : par 
+exemple Zn ou Mg.<br>
+<u>Application :</u> bloc de Zn ou Mg pour protéger la coque d’un navire contre la corrosion.<br><br>
+</h3>
+<center><sommaire><a href="Oxydo_action.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<div id="Part8">
+<h2> <souligne2>2)	Protection cathodique :</souligne2></h2>
+</div>
+<h3>
+<center><table border="0" cellpadding="2" cellspacing="2">
+<tr>
+<td><img src="images/Cathodique.JPG" alt="Cathodique.JPG" id="Cathodique"></td>
+<td>Le fer ne se corrode pas quand <br>il est relié à la borne négative  <br>de la pile (l’afflux d’électrons  <br>
+provoque une réduction et non   <br>une oxydation)<br>
+Si on inverse les polarités, la  <br>corrosion du clou est immédiate.
+</td>
+</tr>
+</table></center>
+</h3>
+<center><sommaire><a href="Oxydo_action.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<div id="Part9">
+<h2> <souligne2>3)	Dépôt métallique :</souligne2></h2>
+</div>
+<h3>
+Si on utilise un métal plus réducteur que le fer (Zn), la protection est assurée même si le revêtement n’est pas 
+uniforme. (Galvanisation)<br>
+Si on utilise un métal moins réducteur que le fer (Cr, Ni), la protection est assurée seulement si le revêtement est 
+uniforme. (Chromage, nickelage)<br>
+On peut aussi protéger par peinture à base de plomb (minium), ou par revêtement plastique.<br><br>
+<rouge>Conseil: regarde la vidéo ci-dessous par Tiphaine Roland .</rouge><br>
+<a href="https://www.youtube.com/watch?v=u0fHCssmRpI" title="Les méthodes de protection du métal" target="_blank">Vidéo : Les méthodes de protection du métal : ( 2 min 52 )</a><br><br>
+<rouge>Conseil: regarde la vidéo ci-dessous par Profroques .</rouge><br>
+<a href="https://www.youtube.com/watch?v=0XJPgFv_6SQ" title="Electrochimie (oxydoréduction…) " target="_blank">Vidéo : Electrochimie (oxydoréduction…)  : ( 10 min 33 )</a><br><br>
+</h3>
+<center><sommaire><a href="Oxydo_action.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+
+
+
+<br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
+
+</body></html>

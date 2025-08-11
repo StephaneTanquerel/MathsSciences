@@ -1,0 +1,810 @@
+﻿<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html lang="fr">
+<?xml version="1.0" encoding="utf-8"?> 
+<head>
+ <meta charset="utf-8" />
+        <link rel="stylesheet" href="Style_stat_2_vars_exo.css" />
+		<link rel="stylesheet" type="text/css" href="http://jsxgraph.uni-bayreuth.de/distrib/jsxgraph.css" />
+		<script type="text/javascript" src="http://jsxgraph.uni-bayreuth.de/distrib/jsxgraphcore.js"></script>
+  <title> Statistique à deux variables: Exercices complémentaires.</title>
+
+  <script type="text/javascript">
+   
+  function OnDragStart (target, evt)
+    {
+      evt.dataTransfer.effectAllowed = "copy";
+      evt.dataTransfer.setData("IdElement", target.id);
+      return false;
+    } 
+    function OnDropTarget (target, evt) {
+      var id = evt.dataTransfer.getData("IdElement");
+      evt.dataTransfer.dropEffect = "copy";
+      target.replaceChild(document.getElementById(id).cloneNode(true), target.childNodes[0]);
+      evt.preventDefault();
+      return false;  
+    }
+    function OnDropTargetOutils (target, evt){
+    	var image = new Image();
+    	image.src = localStorage.getItem('SrcCarte');
+    	image.id = localStorage.getItem('IdCarte');
+     	target.replaceChild(image, target.childNodes[0]);
+      	evt.preventDefault();
+      	return false;  
+    } 
+  
+function OuvrirFenetre(page) 
+	{
+	window.open(page,"popup","scrollbars=yes,left=50,width=400,height=500,");
+	}
+function fermer() { 
+	opener=self; 
+	self.close(); 
+	} 
+  
+function FuncBtnOver(Btn){
+if (Btn.className != 'FuncButtonDown'){Btn.className = 'FuncButtonUp';}
+}
+function FuncBtnOut(Btn){
+Btn.className = 'FuncButton';
+}
+function FuncBtnDown(Btn){
+Btn.className = 'FuncButtonDown';
+}
+function noVirgule(obj)
+{
+obj.value=obj.value.replace(/,/g,'.');
+obj.value=obj.value.replace(/ /g,'');
+}
+
+
+function correction1(){
+		if (document.form1.elements[0].value == 28) {document.form1.elements[0].style.color ="black"}
+		else {document.form1.elements[0].style.color ="red"};
+		if (document.form1.elements[1].value == 5) {document.form1.elements[1].style.color ="black"}
+		else {document.form1.elements[1].style.color ="red"};
+		if (E1_a2.checked==true) {Rep1.style.display = "none";}
+		else {Rep1.style.display = "block";};
+		if (E1_b2.checked==true) {Rep2.style.display = "none";}
+		else {Rep2.style.display = "block";};
+		if ((document.form1.elements[0].value == 28) && (document.form1.elements[1].value == 5)
+		&& (E1_a2.checked==true) && (E1_b2.checked==true)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}	
+function correction2(){
+		if (document.form2.elements[0].value == 3) {document.form2.elements[0].style.color ="black"}
+		else {document.form2.elements[0].style.color ="red"};
+		if (document.form2.elements[1].value == 344) {document.form2.elements[1].style.color ="black"}
+		else {document.form2.elements[1].style.color ="red"};
+		if (document.form2.elements[2].value == 2.5) {document.form2.elements[2].style.color ="black"}
+		else {document.form2.elements[2].style.color ="red"};
+		if (document.form2.elements[3].value == 336.5) {document.form2.elements[3].style.color ="black"}
+		else {document.form2.elements[3].style.color ="red"};
+		if (document.form2.elements[4].value == 0.95) {document.form2.elements[4].style.color ="black"}
+		else {document.form2.elements[4].style.color ="red"};
+		if (document.form2.elements[5].value == 351.5) {document.form2.elements[5].style.color ="black"}
+		else {document.form2.elements[5].style.color ="red"};
+		if (document.form2.elements[6].value == 2023) {document.form2.elements[6].style.color ="black"}
+		else {document.form2.elements[6].style.color ="red"};
+		if ((document.form2.elements[0].value == 3) && (document.form2.elements[1].value == 344)
+		&& (document.form2.elements[2].value == 2.5) && (document.form2.elements[3].value == 336.5)
+		&& (document.form2.elements[4].value == 0.95) && (document.form2.elements[5].value == 351.5)
+		&& (document.form2.elements[6].value == 2023)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}	
+function correction3(){
+		if (document.form3.elements[0].value == 22.44) {document.form3.elements[0].style.color ="black"}
+		else {document.form3.elements[0].style.color ="red"};
+		if (document.form3.elements[1].value == "45.70") {document.form3.elements[1].style.color ="black"}
+		else {document.form3.elements[1].style.color ="red"};
+		if (document.form3.elements[2].value == 0.998) {document.form3.elements[2].style.color ="black"}
+		else {document.form3.elements[2].style.color ="red"};
+		if (E3_b3.checked==true) {Rep3.style.display = "none";}
+		else {Rep3.style.display = "block";};
+		if (document.form3.elements[6].value == 136) {document.form3.elements[6].style.color ="black"}
+		else {document.form3.elements[6].style.color ="red"};
+		if (document.form3.elements[7].value == 2022) {document.form3.elements[7].style.color ="black"}
+		else {document.form3.elements[7].style.color ="red"};
+		if ((document.form3.elements[0].value == 22.44) && (document.form3.elements[1].value == "45.70")
+		&& (document.form3.elements[2].value == 0.998) && (E3_b3.checked==true)
+		&& (document.form3.elements[6].value == 136) && (document.form3.elements[7].value == 2022)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction4(){
+		if (document.form4.elements[0].value == 4.91) {document.form4.elements[0].style.color ="black"}
+		else {document.form4.elements[0].style.color ="red"};
+		if (document.form4.elements[1].value == 18.04) {document.form4.elements[1].style.color ="black"}
+		else {document.form4.elements[1].style.color ="red"};
+		if (document.form4.elements[2].value == 0.995) {document.form4.elements[2].style.color ="black"}
+		else {document.form4.elements[2].style.color ="red"};
+		if (document.form4.elements[3].value == 10.16) {document.form4.elements[3].style.color ="black"}
+		else {document.form4.elements[3].style.color ="red"};
+		if (document.form4.elements[4].value == -39.39) {document.form4.elements[4].style.color ="black"}
+		else {document.form4.elements[4].style.color ="red"};
+		if (document.form4.elements[5].value == 0.999) {document.form4.elements[5].style.color ="black"}
+		else {document.form4.elements[5].style.color ="red"};
+		if (document.form4.elements[6].value == "10.16x") {document.form4.elements[6].style.color ="black"}
+		else {document.form4.elements[6].style.color ="red"};
+		if (document.form4.elements[7].value == "-") {document.form4.elements[7].style.color ="black"}
+		else {document.form4.elements[7].style.color ="red"};
+		if (document.form4.elements[8].value == 39.39) {document.form4.elements[8].style.color ="black"}
+		else {document.form4.elements[8].style.color ="red"};
+		if (document.form4.elements[9].value == "4.91x") {document.form4.elements[9].style.color ="black"}
+		else {document.form4.elements[9].style.color ="red"};
+		if (document.form4.elements[10].value == "+") {document.form4.elements[10].style.color ="black"}
+		else {document.form4.elements[10].style.color ="red"};
+		if (document.form4.elements[11].value == 18.04) {document.form4.elements[11].style.color ="black"}
+		else {document.form4.elements[11].style.color ="red"};
+		if ((document.form4.elements[0].value == 4.91) && (document.form4.elements[1].value == 18.04)
+		&& (document.form4.elements[2].value == 0.995) && (document.form4.elements[3].value == 10.16) 
+		&& (document.form4.elements[4].value == -39.39) && (document.form4.elements[5].value == 0.999)
+		&& (document.form4.elements[6].value == "10.16x") && (document.form4.elements[7].value == "-") 
+		&& (document.form4.elements[8].value == 39.39) && (document.form4.elements[9].value == "4.91x") 
+		&& (document.form4.elements[10].value == "+") && (document.form4.elements[11].value == 18.04)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}	
+function correction5(){
+		if (document.form5.elements[0].value == "10.16x") {document.form5.elements[0].style.color ="black"}
+		else {document.form5.elements[0].style.color ="red"};
+		if (document.form5.elements[1].value == "-") {document.form5.elements[1].style.color ="black"}
+		else {document.form5.elements[1].style.color ="red"};
+		if (document.form5.elements[2].value == 39.39) {document.form5.elements[2].style.color ="black"}
+		else {document.form5.elements[2].style.color ="red"};
+		if (document.form5.elements[3].value == "4.91x") {document.form5.elements[3].style.color ="black"}
+		else {document.form5.elements[3].style.color ="red"};
+		if (document.form5.elements[4].value == "+") {document.form5.elements[4].style.color ="black"}
+		else {document.form5.elements[4].style.color ="red"};
+		if (document.form5.elements[5].value == 18.04) {document.form5.elements[5].style.color ="black"}
+		else {document.form5.elements[5].style.color ="red"};
+		if (document.form5.elements[6].value == "10.16x") {document.form5.elements[6].style.color ="black"}
+		else {document.form5.elements[6].style.color ="red"};
+		if (document.form5.elements[7].value == "-") {document.form5.elements[7].style.color ="black"}
+		else {document.form5.elements[7].style.color ="red"};
+		if (document.form5.elements[8].value == "4.91x") {document.form5.elements[8].style.color ="black"}
+		else {document.form5.elements[8].style.color ="red"};
+		if (document.form5.elements[9].value == "ex12") {document.form5.elements[9].style.color ="black"}
+		else {document.form5.elements[9].style.color ="red"};
+		if (document.form5.elements[10].value == 18.04) {document.form5.elements[10].style.color ="black"}
+		else {document.form5.elements[10].style.color ="red"};
+		if (document.form5.elements[11].value == "+") {document.form5.elements[11].style.color ="black"}
+		else {document.form5.elements[11].style.color ="red"};
+		if (document.form5.elements[12].value == 39.39) {document.form5.elements[12].style.color ="black"}
+		else {document.form5.elements[12].style.color ="red"};
+		if (document.form5.elements[13].value == "5.25x") {document.form5.elements[13].style.color ="black"}
+		else {document.form5.elements[13].style.color ="red"};
+		if (document.form5.elements[14].value == "ex12") {document.form5.elements[14].style.color ="black"}
+		else {document.form5.elements[14].style.color ="red"};
+		if (document.form5.elements[15].value == 57.43) {document.form5.elements[15].style.color ="black"}
+		else {document.form5.elements[15].style.color ="red"};
+		if (document.form5.elements[16].value == "x") {document.form5.elements[16].style.color ="black"}
+		else {document.form5.elements[16].style.color ="red"};
+		if (document.form5.elements[17].value == "ex12") {document.form5.elements[17].style.color ="black"}
+		else {document.form5.elements[17].style.color ="red"};
+		if (document.form5.elements[18].value == 57.43) {document.form5.elements[18].style.color ="black"}
+		else {document.form5.elements[18].style.color ="red"};
+		if (document.form5.elements[19].value == "/") {document.form5.elements[19].style.color ="black"}
+		else {document.form5.elements[19].style.color ="red"};
+		if (document.form5.elements[20].value == 5.25) {document.form5.elements[20].style.color ="black"}
+		else {document.form5.elements[20].style.color ="red"};
+		if (document.form5.elements[21].value == "x") {document.form5.elements[21].style.color ="black"}
+		else {document.form5.elements[21].style.color ="red"};
+		if (document.form5.elements[22].value == "ex12") {document.form5.elements[22].style.color ="black"}
+		else {document.form5.elements[22].style.color ="red"};
+		if (document.form5.elements[23].value == 11) {document.form5.elements[23].style.color ="black"}
+		else {document.form5.elements[23].style.color ="red"};
+		if (document.form5.elements[24].value == 2023) {document.form5.elements[24].style.color ="black"}
+		else {document.form5.elements[24].style.color ="red"};
+		if ((document.form5.elements[0].value == "10.16x") && (document.form5.elements[1].value == "-")
+		&& (document.form5.elements[2].value == 39.39) && (document.form5.elements[3].value == "4.91x")
+		&& (document.form5.elements[4].value == "+") && (document.form5.elements[5].value == 18.04)
+		&& (document.form5.elements[6].value == "10.16x") && (document.form5.elements[7].value == "-")
+		&& (document.form5.elements[8].value == "4.91x") && (document.form5.elements[9].value == "ex12")
+		&& (document.form5.elements[10].value == 18.04)  && (document.form5.elements[11].value == "+")
+		&& (document.form5.elements[12].value == 39.39) && (document.form5.elements[13].value == "5.25x")
+		&& (document.form5.elements[14].value == "ex12") && (document.form5.elements[15].value == 57.43)
+		&& (document.form5.elements[16].value == "x") && (document.form5.elements[17].value == "ex12")
+		&& (document.form5.elements[18].value == 57.43) && (document.form5.elements[19].value == "/")
+		&& (document.form5.elements[20].value == 5.25) && (document.form5.elements[21].value == "x")
+		&& (document.form5.elements[22].value == "ex12") && (document.form5.elements[23].value == 11)
+		&& (document.form5.elements[24].value == 2023)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}		
+function correction6(){
+		if (document.form6.elements[0].value == 280) {document.form6.elements[0].style.color ="black"}
+		else {document.form6.elements[0].style.color ="red"};
+		if (document.form6.elements[1].value == 0.11) {document.form6.elements[1].style.color ="black"}
+		else {document.form6.elements[1].style.color ="red"};
+		if (document.form6.elements[2].value == 0.07) {document.form6.elements[2].style.color ="black"}
+		else {document.form6.elements[2].style.color ="red"};
+		if (document.form6.elements[3].value == 0.999) {document.form6.elements[3].style.color ="black"}
+		else {document.form6.elements[3].style.color ="red"};
+		if (document.form6.elements[4].value == 3.7) {document.form6.elements[4].style.color ="black"}
+		else {document.form6.elements[4].style.color ="red"};
+		if (document.form6.elements[5].value == "ex52") {document.form6.elements[5].style.color ="black"}
+		else {document.form6.elements[5].style.color ="red"};
+		if (document.form6.elements[6].value == 370) {document.form6.elements[6].style.color ="black"}
+		else {document.form6.elements[6].style.color ="red"};
+		if (document.form6.elements[7].value == "ex53") {document.form6.elements[7].style.color ="black"}
+		else {document.form6.elements[7].style.color ="red"};
+		if ((document.form6.elements[0].value == 280) && (document.form6.elements[1].value == 0.11)
+		&& (document.form6.elements[2].value == 0.07) && (document.form6.elements[3].value == 0.999) 
+		&& (document.form6.elements[4].value == 3.7) && (document.form6.elements[5].value == "ex52")
+		&& (document.form6.elements[6].value == 370) && (document.form6.elements[7].value == "ex53")){
+			alert("Bien, vous venez de terminer la série d'exercices.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}		
+
+
+function cache()
+	{
+	Rep1.style.display = "none";
+	Rep2.style.display = "none";
+	Rep3.style.display = "none";
+	Rep4.style.display = "none";
+	Rep5.style.display = "none";
+	Rep6.style.display = "none";
+	Rep7.style.display = "none";
+	Rep8.style.display = "none";
+	Rep9.style.display = "none";
+	Rep10.style.display = "none";	
+	}
+		
+  </script>
+  
+</head>
+<body onload="cache();">
+<header>Statistique à deux variables: Exercices complémentaires .
+<h1>Auteur: Daniel GENELLE &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(Optimisé pour Mozilla Firefox.)&nbsp;&nbsp;
+	<div id="fermer"><input value="Fermer cette feuille de contrôle en action." onclick="window.close()"  type="button"></div>
+	</h1 >
+</header>
+
+<center><p class="consigne">Pour pouvoir lire les mots de vocabulaire cachés (fond jaune), il suffit de passer la souris sur le mot.<br>
+</center></p>
+<center><div id = "Part0">
+<h2><souligne>Sommaire</souligne></h2>
+</div></center>
+<h3>
+<sommaire><a href= "Stat_2_vars_exo_NP_2020.html#Part1">Exercice N°1 : Représenter et exploiter un nuage de points.</a></sommaire><br>
+<sommaire><a href= "Stat_2_vars_exo_NP_2020.html#Part2">Exercice N°2 : Evolution d’un chiffre d’affaires.</a></sommaire><br>
+<sommaire><a href= "Stat_2_vars_exo_NP_2020.html#Part3">Exercice N°3 : Adhésions dans un club sportif.</a></sommaire><br>
+<sommaire><a href= "Stat_2_vars_exo_NP_2020.html#Part4">Exercice N°4 : Etude de marché.</a></sommaire><br>
+<sommaire><a href= "Stat_2_vars_exo_NP_2020.html#Part5">Exercice N°5 : Stockage des produits.</a></sommaire><br>
+</h3>
+<div id = "Part1">
+<h2><souligne>Exercice N°1 : Représenter et exploiter un nuage de points.</souligne></h2>
+</div>
+<h3>
+<center><p class="consigne">Le graphique ci-dessous représente le prix de location d’un aspirateur industriel en 
+fonction du nombre d’heures de location. Répondre aux questions.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction1()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_stat_2_vars_exo.html#aide_stat_2_vars_exo_1')" type="button"> 
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci ou par un point rouge qui apparait à la question à corriger...</rouge>
+</p></center>
+<center><img draggable="false" src="images/Stat2vars_1.JPG" alt="Stat2vars_1.JPG" id="Stat2vars_1"></center><br><br>
+<form name="form1">
+a)	Donner le prix à payer si on loue l’aspirateur 6 h.<br><br>
+<center>Le prix à payer sera de <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> €.</center><br><br>
+b)	Déterminer de combien d’heures il est possible de louer cet aspirateur avec une somme de 25 €.<br><br>
+<center>Il est possible de louer l’aspirateur <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> heures.</center><br><br>
+c)	Le type de représentation graphique correspond à une fonction : 
+<svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="20" height ="20" style ="border :0px solid black"> 
+<g id="Rep1" >
+<circle cx="10" cy="10" r="3" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg><br><br>
+<center>
+<input type= "radio" name="E1_a" value="E1_a1" id="E1_a1">linéaire&nbsp;&nbsp;&nbsp;&nbsp;
+<input type= "radio" name="E1_a" value="E1_a2" id="E1_a2">affine&nbsp;&nbsp;&nbsp;
+<input type= "radio" name="E1_a" value="E1_a3" id="E1_a3">du second degré&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br><br>
+</center>
+d)	La courbe représentative de cette fonction est une droite dont l’équation est :
+<svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="20" height ="20" style ="border :0px solid black"> 
+<g id="Rep2" >
+<circle cx="10" cy="10" r="3" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg><br><br>
+<center>
+<input type= "radio" name="E1_b" value="E1_b1" id="E1_b1">y = ax&nbsp;&nbsp;&nbsp;&nbsp;
+<input type= "radio" name="E1_b" value="E1_b2" id="E1_b2">y = ax + b&nbsp;&nbsp;&nbsp;
+<input type= "radio" name="E1_b" value="E1_b3" id="E1_b3">y = ax<sup>2</sup> + bx + c&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br><br>
+</center>
+</form>
+</h3>
+<center><sommaire><a href= "Stat_2_vars_exo_NP_2020.html#Part0">Retour au sommaire</a></sommaire><br></center>
+<div id = "Part2">
+<h2><souligne>Exercice N°2 : Evolution d’un chiffre d’affaires.</souligne></h2>
+</div>
+<h3>
+<center><p class="consigne">Le tableau suivant donne l’évolution du chiffre d’affaires d’une entreprise, en milliers d’euros. Répondre aux questions.<br></rouge>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction2()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_stat_2_vars_exo.html#aide_stat_2_vars_exo_2')" type="button"> <rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<center><table border="1" cellpadding="2" cellspacing="2" >
+<tr>
+<th>&nbsp;&nbsp;&nbsp;Années&nbsp;&nbsp;&nbsp;</th>
+<td align="center">&nbsp;&nbsp;&nbsp;2016&nbsp;&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;&nbsp;2017&nbsp;&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;&nbsp;2018&nbsp;&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;&nbsp;2019&nbsp;&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;&nbsp;2020&nbsp;&nbsp;&nbsp;</td>
+</tr>
+<tr>
+<th>&nbsp;&nbsp;&nbsp;Rang de l'année: x<sub>i</sub>&nbsp;&nbsp;&nbsp;</th>
+<td align="center">&nbsp;&nbsp;&nbsp;1&nbsp;&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;&nbsp;2&nbsp;&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;&nbsp;3&nbsp;&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;&nbsp;4&nbsp;&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;&nbsp;5&nbsp;&nbsp;&nbsp;</td>
+</tr>
+<tr>
+<th>&nbsp;&nbsp;&nbsp;Chiffre d'affaires: y<sub>i</sub>&nbsp;&nbsp;&nbsp;</th>
+<td align="center">&nbsp;&nbsp;&nbsp;340&nbsp;&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;&nbsp;341&nbsp;&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;&nbsp;343&nbsp;&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;&nbsp;346&nbsp;&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;&nbsp;350&nbsp;&nbsp;&nbsp;</td>
+</tr>
+</table></center><br><br>
+<form name="form2">
+a)	A l’aide de la calculatrice donner la valeur du point moyen M.<br><br>
+<center>M(<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> ; 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">)<br><br></center>
+b)	Donner l’équation de la droite d’ajustement du nuage de points obtenu, ainsi que la valeur du coefficient r<sup>2</sup> 
+arrondi au centième.<br><br>
+<center>y = <input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);">x + 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);">.  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;r<sup>2</sup> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);">.</center><br><br>
+c)	A partir de l’équation réduite de la droite, estimer le chiffre d’affaires pour 2021.<br><br>
+<center>En 2021, le chiffre d'affaires sera de <input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);"> milliers d’euros.</center><br><br>
+d)	En quelle année peut-on espérer avoir un chiffre d’affaires de 357 milliers d’euros ?<br><br>
+<center>Le chiffre d’affaire atteindra 357 milliers d’euros en <input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);">.</center><br><br>
+</form><br><br>
+</h3>
+<center><sommaire><a href= "Stat_2_vars_exo_NP_2020.html#Part0">Retour au sommaire</a></sommaire><br></center>
+<div id = "Part3">
+<h2><souligne>Exercice N°3 : Adhésions dans un club sportif.</souligne></h2>
+</div>
+<h3>
+Le tableau ci-dessous donne l’évolution du nombre d’adhérents d’un club de sport.<br><br>
+<center><table border="1" cellpadding="2" cellspacing="2" >
+<tr>
+<th>&nbsp;&nbsp;&nbsp;Années&nbsp;&nbsp;&nbsp;</th>
+<td align="center">&nbsp;&nbsp;&nbsp;2015&nbsp;&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;&nbsp;2016&nbsp;&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;&nbsp;2017&nbsp;&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;&nbsp;2019&nbsp;&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;&nbsp;2020&nbsp;&nbsp;&nbsp;</td>
+</tr>
+<tr>
+<th>&nbsp;&nbsp;&nbsp;Rang de l'année: x<sub>i</sub>&nbsp;&nbsp;&nbsp;</th>
+<td align="center">&nbsp;&nbsp;&nbsp;1&nbsp;&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;&nbsp;2&nbsp;&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;&nbsp;3&nbsp;&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;&nbsp;5&nbsp;&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;&nbsp;6&nbsp;&nbsp;&nbsp;</td>
+</tr>
+<tr>
+<th>&nbsp;&nbsp;&nbsp;Nombre d'adhérents: y<sub>i</sub>&nbsp;&nbsp;&nbsp;</th>
+<td align="center">&nbsp;&nbsp;&nbsp;70&nbsp;&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;&nbsp;90&nbsp;&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;&nbsp;110&nbsp;&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;&nbsp;160&nbsp;&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;&nbsp;180&nbsp;&nbsp;&nbsp;</td>
+</tr>
+</table></center><br><br>
+a)	Tracer le nuage de points, afin de s’assurer que l’on peut faire un ajustement affine. <rouge>Faire glisser les points 
+le plus près possible de leur emplacement.</rouge><br><br>
+</h3>
+<center><div id="box" class="jxgbox" style="width:600px;  height:600px;"></div>
+<div><script>
+ var bd = JXG.JSXGraph.initBoard("box", {boundingbox: [-1, 200, 8, -20],  axis:true, grid:true, showFullscreen: true, });
+ 
+ 
+    
+ var  A2 = bd.create('point',[1,0], {name:'A', face:'x'});
+ var  B2 = bd.create('point',[2,0], {name:'B',face:'x'});
+ var  C2 = bd.create('point',[3,0], {name:'C',face:'x'});
+ var  D2 = bd.create('point',[5,0], {name:'D',face:'x'});
+ var  E2 = bd.create('point',[6,0], {name:'E',face:'x'});
+ 	
+	bd.on('move', function(){
+        A2.moveTo([1, A2.Y()]);
+        B2.moveTo([2, B2.Y()]);
+		C2.moveTo([3, C2.Y()]);
+        D2.moveTo([5, D2.Y()]);
+		E2.moveTo([6, E2.Y()]);
+ 		
+});
+  
+  function Valeur(){
+total=0;
+if ((A2.Y() > 69) && (A2.Y() < 71))
+{total+=1}
+else{alert("Le point A est mal placé...")};
+if ((B2.Y() > 89) && (B2.Y() < 91))
+{total+=1}
+else{alert("Le point B est mal placé...")};
+if ((C2.Y() > 109) && (C2.Y() < 111))
+{total+=1}
+else{alert("Le point C est mal placé...")};
+if ((D2.Y() > 159) && (D2.Y() < 161))
+{total+=1}
+else{alert("Le point D est mal placé...")};
+if ((E2.Y() > 179) && (E2.Y() < 181))
+{total+=1}
+else{alert("Le point E est mal placé...")};
+if (total == 5)
+{alert("Bien, votre graphique est correct...")}
+else{alert("Il faut corriger le(s) point(s)  mal placé(s)...")};	
+}
+	
+</script><br>
+</div></center>
+<h3>
+<center><input value="Correction du graphique" onclick="Valeur()" type="button"></center><br><br>
+<center><p class="consigne">Répondre aux questions.<br></rouge>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction3()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_stat_2_vars_exo.html#aide_stat_2_vars_exo_3')" type="button"> <rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci  
+ou par un point rouge qui apparait à la question à corriger...</rouge>
+</p></center>
+<form name="form3">
+b)	Donner l’équation de la droite d’ajustement affine correspondante (arrondir les coefficients au centième) ainsi 
+que le coefficient de détermination r<sup>2</sup> (arrondir au millième).<br><br>
+<center>y = <input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);">x + 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);">.  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;r<sup>2</sup> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);">.</center><br><br>
+c)	Ce coefficient de détermination permet-il de dire que l’ajustement affine est :<svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="20" height ="20" style ="border :0px solid black"> 
+<g id="Rep3" >
+<circle cx="10" cy="10" r="3" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg><br><br>
+<center>
+<input type= "radio" name="E3_b" value="E3_b1" id="E3_b1">peu pertinent&nbsp;&nbsp;&nbsp;&nbsp;
+<input type= "radio" name="E3_b" value="E3_b2" id="E3_b2">pertinent&nbsp;&nbsp;&nbsp;
+<input type= "radio" name="E3_b" value="E3_b3" id="E3_b3">très pertinent&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br><br>
+</center>
+d)	Estimer le nombre d’adhérents qu’il y a eu en 2018.<br><br>
+<center>Le nombre d’adhérents en 2018 était de <input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);">.</center><br><br>
+e)	Estimer en quelle année le club atteindra 225 adhérents.<br><br>
+<center>Le club atteindra 225 adhérents en <input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);">.</center><br><br>
+</form>
+</h3>
+<center><sommaire><a href= "Stat_2_vars_exo_NP_2020.html#Part0">Retour au sommaire</a></sommaire><br></center>
+<div id = "Part4">
+<h2><souligne>Exercice N°4 : Etude de marché.</souligne></h2>
+</div>
+<h3>
+L’ARCEP, l’autorité de régulation des communications étudie le développement des réseaux 3G et 4G. Elle publie le 
+tableau suivant :<br><br>
+<center><table border="1" cellpadding="2" cellspacing="2" >
+<tr>
+<th>&nbsp;&nbsp;&nbsp;Années&nbsp;&nbsp;&nbsp;</th>
+<td align="center">&nbsp;&nbsp;&nbsp;2013&nbsp;&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;&nbsp;2014&nbsp;&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;&nbsp;2015&nbsp;&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;&nbsp;2016&nbsp;&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;&nbsp;2017&nbsp;&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;&nbsp;2018&nbsp;&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;&nbsp;2019&nbsp;&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;&nbsp;2020&nbsp;&nbsp;&nbsp;</td>
+</tr>
+<tr>
+<th>&nbsp;&nbsp;&nbsp;Rang de l'année: x<sub>i</sub>&nbsp;&nbsp;&nbsp;</th>
+<td align="center">&nbsp;&nbsp;&nbsp;1&nbsp;&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;&nbsp;2&nbsp;&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;&nbsp;3&nbsp;&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;&nbsp;4&nbsp;&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;&nbsp;5&nbsp;&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;&nbsp;6&nbsp;&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;&nbsp;7&nbsp;&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;&nbsp;8&nbsp;&nbsp;&nbsp;</td>
+</tr>
+<tr>
+<th>&nbsp;&nbsp;&nbsp;Cartes 3G actives (en millions): y<sub>i</sub>&nbsp;&nbsp;&nbsp;</th>
+<td align="center" style="color:red">&nbsp;&nbsp;&nbsp;23&nbsp;&nbsp;&nbsp;</td>
+<td align="center" style="color:red">&nbsp;&nbsp;&nbsp;27,7&nbsp;&nbsp;&nbsp;</td>
+<td align="center" style="color:red">&nbsp;&nbsp;&nbsp;32,8&nbsp;&nbsp;&nbsp;</td>
+<td align="center" style="color:red">&nbsp;&nbsp;&nbsp;36,5&nbsp;&nbsp;&nbsp;</td>
+<td align="center" style="color:red">&nbsp;&nbsp;&nbsp;43,3&nbsp;&nbsp;&nbsp;</td>
+<td align="center" style="color:red">&nbsp;&nbsp;&nbsp;48,7&nbsp;&nbsp;&nbsp;</td>
+<td align="center" style="color:red">&nbsp;&nbsp;&nbsp;52,9&nbsp;&nbsp;&nbsp;</td>
+<td align="center" style="color:red">&nbsp;&nbsp;&nbsp;56,1&nbsp;&nbsp;&nbsp;</td>
+</tr>
+<tr>
+<th>&nbsp;&nbsp;&nbsp;Cartes 4G actives (en millions): y<sub>i</sub>&nbsp;&nbsp;&nbsp;</th>
+<td align="center">&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;</td>
+<td align="center" style="color:green">&nbsp;&nbsp;&nbsp;11&nbsp;&nbsp;&nbsp;</td>
+<td align="center" style="color:green">&nbsp;&nbsp;&nbsp;22,1&nbsp;&nbsp;&nbsp;</td>
+<td align="center" style="color:green">&nbsp;&nbsp;&nbsp;31,9&nbsp;&nbsp;&nbsp;</td>
+<td align="center" style="color:green">&nbsp;&nbsp;&nbsp;41,6&nbsp;&nbsp;&nbsp;</td>
+</tr>
+</table></center><br><br>
+1)<br>
+a)	Tracer les deux nuages de points sur le graphique ci-dessous. <rouge>Faire glisser les points 
+le plus près possible de leur emplacement (En rouge, la 3G et en vert la 4G). </rouge><br><br>
+</h3>
+<center><div id="box1" class="jxgbox" style="width:600px;  height:600px;"></div>
+<div><script>
+ var bd1 = JXG.JSXGraph.initBoard("box1", {boundingbox: [-1, 60, 11, -10],  axis:true, grid:true, showFullscreen: true, });
+     
+ var  A1 = bd1.create('point',[1,0], {name:'A', face:'x'});
+ var  B1 = bd1.create('point',[2,0], {name:'B',face:'x'});
+ var  C1 = bd1.create('point',[3,0], {name:'C',face:'x'});
+ var  D1 = bd1.create('point',[4,0], {name:'D',face:'x'});
+ var  E1 = bd1.create('point',[5,0], {name:'E',face:'x'});
+ var  F1 = bd1.create('point',[6,0], {name:'F', face:'x'});
+ var  G1 = bd1.create('point',[7,0], {name:'G',face:'x'});
+ var  H1 = bd1.create('point',[8,0], {name:'H',face:'x'});
+ var  I1 = bd1.create('point',[5,-5], {name:'I',face:'x',strokeColor: 'green'});
+ var  J1 = bd1.create('point',[6,-5], {name:'J',face:'x',strokeColor: 'green'});
+ var  K1 = bd1.create('point',[7,-5], {name:'K',face:'x',strokeColor: 'green'});
+ var  L1 = bd1.create('point',[8,-5], {name:'L',face:'x',strokeColor: 'green'});
+ 	
+	bd1.on('move', function(){
+        A1.moveTo([1, A1.Y()]);
+        B1.moveTo([2, B1.Y()]);
+		C1.moveTo([3, C1.Y()]);
+        D1.moveTo([4, D1.Y()]);
+		E1.moveTo([5, E1.Y()]);
+		F1.moveTo([6, F1.Y()]);
+        G1.moveTo([7, G1.Y()]);
+		H1.moveTo([8, H1.Y()]);
+        I1.moveTo([5, I1.Y()]);
+		J1.moveTo([6, J1.Y()]);
+		K1.moveTo([7, K1.Y()]);
+		L1.moveTo([8, L1.Y()]);
+ 		
+});
+  
+  function Valeur1(){
+total=0;
+if ((A1.Y() > 22) && (A1.Y() < 24))
+{total+=1}
+else{alert("Le point A est mal placé...")};
+if ((B1.Y() > 27) && (B1.Y() < 29))
+{total+=1}
+else{alert("Le point B est mal placé...")};
+if ((C1.Y() > 32) && (C1.Y() < 34))
+{total+=1}
+else{alert("Le point C est mal placé...")};
+if ((D1.Y() > 35.5) && (D1.Y() < 37.5))
+{total+=1}
+else{alert("Le point D est mal placé...")};
+if ((E1.Y() > 42.5) && (E1.Y() < 44.5))
+{total+=1}
+else{alert("Le point E est mal placé...")};
+if ((F1.Y() > 48) && (F1.Y() < 50))
+{total+=1}
+else{alert("Le point F est mal placé...")};
+if ((G1.Y() > 52) && (G1.Y() < 54))
+{total+=1}
+else{alert("Le point G est mal placé...")};
+if ((H1.Y() > 55) && (H1.Y() < 57))
+{total+=1}
+else{alert("Le point H est mal placé...")};
+if ((I1.Y() > 10) && (I1.Y() < 12))
+{total+=1}
+else{alert("Le point I est mal placé...")};
+if ((J1.Y() > 21) && (J1.Y() < 23))
+{total+=1}
+else{alert("Le point J est mal placé...")};
+if ((K1.Y() > 31) && (K1.Y() < 33))
+{total+=1}
+else{alert("Le point K est mal placé...")};
+if ((L1.Y() > 40.5) && (L1.Y() < 42.5))
+{total+=1}
+else{alert("Le point L est mal placé...")};
+if (total == 12)
+{alert("Bien, votre graphique est correct...")}
+else{alert("Il faut corriger le(s) point(s)  mal placé(s)...")};	
+}
+</script><br>
+</div></center>
+<h3>
+<center><input value="Correction du graphique" onclick="Valeur1()" type="button"></center><br><br>
+<center><p class="consigne">Répondre aux questions.<br></rouge>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction4()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_stat_2_vars_exo.html#aide_stat_2_vars_exo_4')" type="button"> 
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form4">
+b)	A l’aide d’un ajustement affine, établir la relation entre le rang de l’année et le nombre de cartes 3G actives (arrondir les valeurs au centième). 
+Donner le coefficient de détermination r<sup>2</sup> (arrondir au millième).
+<center>y = <input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);">x + 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);">.  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;r<sup>2</sup> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);">.</center><br><br>
+c)	De la même manière, établir la relation entre le rang de l’année et le nombre de cartes 3G actives (arrondir les valeurs au centième). 
+Donner le coefficient de détermination r<sup>2</sup> (arrondir au millième).
+<center>y = <input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);">x + 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);">.  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;r<sup>2</sup> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);">.</center><br><br>
+d)	Ecrire l’inéquation qui permet de chercher le rang de l’année pour lequel le marché des cartes 4G dépassera le 
+marché des cartes 3G.<br><rouge>On mettra les opérateurs dans les cases rouges.</rouge><br><br>
+<center><input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);"> <input style = "text-align: center; background-color:rgb(255, 127, 80)" onfocus='this.value = ""' maxlength="1" size="1"onkeyup="noVirgule(this);"> 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);"> >
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);"> <input style = "text-align: center; background-color:rgb(255, 127, 80)" onfocus='this.value = ""' maxlength="1" size="1"onkeyup="noVirgule(this);"> 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);"></center><br><br>
+</form>
+2)<br>
+<center><p class="consigne">a) Résoudre cette inéquation après l'avoir recopiée. <rouge>On écrit jamais le terme "multiplier" pour ne pas le confondre avec x, 
+parfois on met un point, ici on écrit rien. Si je veux écrire 5 fois x, j'écris 5x. On utilisera / pour l'opérateur diviser. 
+Les symboles d'inéquations seront mis dans les cases vertes et les opérateurs dans les cases rouges.</rouge>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+<input value="Correction" onclick="correction5()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_stat_2_vars_exo.html#aide_stat_2_vars_exo_5')" type="button"> 
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+Avant tout, vous devez respecter les consignes et les règles de résolution suivantes. En effet, il est possible de 
+résoudre une inéquation d'une multitude de façons, ce qui entraine le même nombre de corrections possibles.<br>
+Pour éviter cette multitude de corrections, des règles ont été imposées. Dans la colonne de gauche, vous trouverez ce 
+qu'il faut faire et dans la colonne de droite, ce qu'il ne faut pas faire.<br><br>
+<center><table border="1" cellpadding="5" cellspacing="5" >
+<tr>
+<td align ="center"><bleu>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Ce qu'il faut faire.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</rouge></td>
+<td align ="center"><rouge>Ce qu'il ne faut pas faire.</rouge></td>
+</tr>
+<tr>
+<td align ="center">5x - 6 <= 3 - 4x<br>
+<bleu>5x + 4x <= 3 + 6</bleu><br>
+9x <= 9<br>
+x <= 9/9<br>
+x <= 1</td>
+<td align ="center">5x - 6 <= 3 - 4x<br>
+<rouge>4x + 5x <= 6 + 3</rouge><br>
+9x <= 9<br>
+x <= 9/9<br>
+x <= 1</td>
+</tr>
+<tr>
+<td colspan ="2" align ="left">Les deux résultats <u>sont bons</u>, or pour simplifier le nombre <u>de cas possibles</u>, j'ai 
+décidé qu'il fallait recopier en premier les valeurs qui <u>ne changeaient pas de place</u>, dans <u>l'ordre d'apparition</u>. Nous 
+ne retiendrons donc que <u>la version de gauche</u>... Il faut donc respecter <u>obligatoirement</u> cette consigne afin que l'ordinateur n'indique pas «faux».</td>
+</tr>
+</table></center><br>
+<form name="form5">
+ <center><rouge>On met les inconnues à gauche.</rouge><br><br>
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);"> <input style = "text-align: center; background-color:rgb(255, 127, 80)" onfocus='this.value = ""' maxlength="1" size="1"onkeyup="noVirgule(this);"> 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);"> >
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);"> <input style = "text-align: center; background-color:rgb(255, 127, 80)" onfocus='this.value = ""' maxlength="1" size="1"onkeyup="noVirgule(this);"> 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);"><br><br>
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);"> <input style = "text-align: center; background-color:rgb(255, 127, 80)" onfocus='this.value = ""' maxlength="1" size="1"onkeyup="noVirgule(this);"> 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);"> 
+<select name = 'ex1' style="background-color:rgb(100, 255, 0);"> <option value = 'ex10'></option> <option value = 'ex11'><</option>
+<option value = 'ex12'>></option><option value = 'ex13'><=</option><option value = 'ex14'>>=</option></select>
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);"> <input style = "text-align: center; background-color:rgb(255, 127, 80)" onfocus='this.value = ""' maxlength="1" size="1"onkeyup="noVirgule(this);"> 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);"><br><br>
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);">  
+<select name = 'ex1' style="background-color:rgb(100, 255, 0);"> <option value = 'ex10'></option> <option value = 'ex11'><</option>
+<option value = 'ex12'>></option><option value = 'ex13'><=</option><option value = 'ex14'>>=</option></select>
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);"> <br><br>
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);"> 
+<select name = 'ex1' style="background-color:rgb(100, 255, 0);"> <option value = 'ex10'></option> <option value = 'ex11'><</option>
+<option value = 'ex12'>></option><option value = 'ex13'><=</option><option value = 'ex14'>>=</option></select>
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);"> <input style = "text-align: center; background-color:rgb(255, 127, 80)" onfocus='this.value = ""' maxlength="1" size="1"onkeyup="noVirgule(this);"> 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);"><br><br>
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);"> 
+<select name = 'ex1' style="background-color:rgb(100, 255, 0);"> <option value = 'ex10'></option> <option value = 'ex11'><</option>
+<option value = 'ex12'>></option><option value = 'ex13'><=</option><option value = 'ex14'>>=</option></select>
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);"></center><br><br>
+b)	En déduire à quelle année cela correspond.<br><br>
+<center>La 4G dépassera la 3G en <input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);">.<br><br>
+</form></center>
+</h3>
+<center><sommaire><a href= "Stat_2_vars_exo_NP_2020.html#Part0">Retour au sommaire</a></sommaire><br></center>
+<div id = "Part5">
+<h2><souligne>Exercice N°5 : Stockage des produits.</souligne></h2>
+</div>
+<h3>
+L’organisation des nations unies diffuse des informations auprès des pêcheurs artisanaux pour améliorer les moyens de 
+préserver les poissons commercialisables dans de bonnes conditions.<br>
+Dans un document technique, elle indique la quantité de glace (en kg) nécessaire pour réfrigérer 10 kg de poisson à 
+0°C en fonction de la température initiale du poisson.<br><br>
+<center><table border="1" cellpadding="2" cellspacing="2" >
+<tr>
+<th>&nbsp;&nbsp;&nbsp;T (°C)&nbsp;&nbsp;&nbsp;</th>
+<td align="center">&nbsp;&nbsp;&nbsp;5&nbsp;&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;&nbsp;10&nbsp;&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;&nbsp;15&nbsp;&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;&nbsp;20&nbsp;&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;&nbsp;25&nbsp;&nbsp;&nbsp;</td>
+</tr>
+<tr>
+<th>&nbsp;&nbsp;&nbsp;m (kg)&nbsp;&nbsp;&nbsp;</th>
+<td align="center">&nbsp;&nbsp;&nbsp;0,6&nbsp;&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;&nbsp;1,2&nbsp;&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;&nbsp;1,7&nbsp;&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;&nbsp;2,3&nbsp;&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;&nbsp;2,8&nbsp;&nbsp;&nbsp;</td>
+</tr>
+</table></center><br><br>
+a)	Représenter le nuage de points sur le graphique ci-dessous. <rouge>Faire glisser les points 
+le plus près possible de leur emplacement. </rouge><br><br>
+</h3>
+<center><div id="box2" class="jxgbox" style="width:600px;  height:600px;"></div>
+<div><script>
+ var bd2 = JXG.JSXGraph.initBoard("box2", {boundingbox: [-1, 5, 30, -1],  axis:true, grid:true, showFullscreen: true, });
+     
+ var  A = bd2.create('point',[5,0], {name:'A', face:'x'});
+ var  B = bd2.create('point',[10,0], {name:'B',face:'x'});
+ var  C = bd2.create('point',[15,0], {name:'C',face:'x'});
+ var  D = bd2.create('point',[20,0], {name:'D',face:'x'});
+ var  E = bd2.create('point',[25,0], {name:'E',face:'x'});
+ 	
+	bd2.on('move', function(){
+        A.moveTo([5, A.Y()]);
+        B.moveTo([10, B.Y()]);
+		C.moveTo([15, C.Y()]);
+        D.moveTo([20, D.Y()]);
+		E.moveTo([25, E.Y()]);
+ 		
+});
+  
+  function Valeur2(){
+total=0;
+if ((A.Y() > 0.5) && (A.Y() < 0.7))
+{total+=1}
+else{alert("Le point A est mal placé...")};
+if ((B.Y() > 1.1) && (B.Y() < 1.3))
+{total+=1}
+else{alert("Le point B est mal placé...")};
+if ((C.Y() > 1.6) && (C.Y() < 1.8))
+{total+=1}
+else{alert("Le point C est mal placé...")};
+if ((D.Y() > 2.2) && (D.Y() < 2.4))
+{total+=1}
+else{alert("Le point D est mal placé...")};
+if ((E.Y() > 2.7) && (E.Y() < 2.9))
+{total+=1}
+else{alert("Le point E est mal placé...")};
+if (total == 5)
+{alert("Bien, votre graphique est correct...")}
+else{alert("Il faut corriger le(s) point(s)  mal placé(s)...")};	
+}
+	
+</script><br>
+</div></center>
+<h3>
+<center><input value="Correction du graphique" onclick="Valeur2()" type="button"></center><br><br>
+<center><p class="consigne">Répondre aux questions.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+<input value="Correction" onclick="correction6()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_stat_2_vars_exo.html#aide_stat_2_vars_exo_6')" type="button"> 
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form6">
+b)	Quelle quantité de glace est nécessaire pour porter à 0°C   1 000 kg de poisson mis en cale à une température de 
+25°C ?<br><br>
+<center>La quantité de glace nécessaire est <input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);"> kg.</center><br><br>
+c)	Donner l’équation de la droite d’ajustement affine correspondante (arrondir les coefficients au centième) ainsi 
+que le coefficient de détermination r<sup>2</sup> (arrondir au millième).<br><br>
+<center>y = <input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);">x + 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);">.  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;r<sup>2</sup> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);">.</center><br><br>
+d)	Un pêcheur peut disposer de 400 kg de glace. Pourra-t-il conserver une tonne de poisson mis en cale à 33 °C ?<br><br>
+<center>La quantité de glace pour conserver 10 kg de poisson mis en cale à 33 °C est de 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);"> kg.<br><br>
+<select name = 'ex5'> <option value = 'ex50'></option> <option value = 'ex51'>Non</option>
+<option value = 'ex52'>Oui</option><option value = 'ex53'>inférieur</option><option value = 'ex14'>supérieur</option></select> la quantité sera suffisante 
+car la quantité de glace nécessaire est de <input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);"> 
+kg, ce qui est <select name = 'ex5'> <option value = 'ex50'></option> <option value = 'ex51'>Non</option>
+<option value = 'ex52'>Oui</option><option value = 'ex53'>inférieur</option><option value = 'ex14'>supérieur</option></select> aux 400 kg présents dans la cale.</center><br><br>
+</form>
+</h3>
+<center><sommaire><a href= "Stat_2_vars_exo_NP_2020.html#Part0">Retour au sommaire</a></sommaire><br></center>
+<br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
+</body>
+</html>

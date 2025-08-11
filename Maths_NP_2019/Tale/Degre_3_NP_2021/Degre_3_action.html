@@ -1,0 +1,1932 @@
+﻿<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html lang="fr">
+<?xml version="1.0" encoding="utf-8"?> 
+<head>
+ <meta charset="utf-8" />
+        <link rel="stylesheet" href="Styledegre_3.css" />
+		<link rel="stylesheet" type="text/css" href="http://jsxgraph.uni-bayreuth.de/distrib/jsxgraph.css" />
+		<script type="text/javascript" src="http://jsxgraph.uni-bayreuth.de/distrib/jsxgraphcore.js"></script>
+  <title> Fonctions polynômes de degré 3 NP 2021.</title>
+
+  <script type="text/javascript">
+   
+  function OnDragStart (target, evt)
+    {
+      evt.dataTransfer.effectAllowed = "copy";
+      evt.dataTransfer.setData("IdElement", target.id);
+      return false;
+    } 
+    function OnDropTarget (target, evt) {
+      var id = evt.dataTransfer.getData("IdElement");
+      evt.dataTransfer.dropEffect = "copy";
+      target.replaceChild(document.getElementById(id).cloneNode(true), target.childNodes[0]);
+      evt.preventDefault();
+      return false;  
+    }
+    function OnDropTargetOutils (target, evt){
+    	var image = new Image();
+    	image.src = localStorage.getItem('SrcCarte');
+    	image.id = localStorage.getItem('IdCarte');
+     	target.replaceChild(image, target.childNodes[0]);
+      	evt.preventDefault();
+      	return false;  
+    } 
+  
+function OuvrirFenetre(page) 
+	{
+	window.open(page,"popup","scrollbars=yes,left=50,width=400,height=500,");
+	}
+function fermer() { 
+	opener=self; 
+	self.close(); 
+	} 
+  
+function FuncBtnOver(Btn){
+if (Btn.className != 'FuncButtonDown'){Btn.className = 'FuncButtonUp';}
+}
+function FuncBtnOut(Btn){
+Btn.className = 'FuncButton';
+}
+function FuncBtnDown(Btn){
+Btn.className = 'FuncButtonDown';
+}
+function noVirgule(obj)
+{
+obj.value=obj.value.replace(/,/g,'.');
+obj.value=obj.value.replace(/ /g,'');
+}
+
+
+function correction1(){
+		if (document.form1.elements[0].value == "ex12") {document.form1.elements[0].style.color ="black"}
+		else {document.form1.elements[0].style.color ="red"};
+		if (document.form1.elements[0].value == "ex12"){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction2(){
+		if (document.form2.elements[0].value == 0) {document.form2.elements[0].style.color ="black"}
+		else {document.form2.elements[0].style.color ="red"};
+		if (document.form2.elements[1].value == -4) {document.form2.elements[1].style.color ="black"}
+		else {document.form2.elements[1].style.color ="red"};
+		if (document.form2.elements[2].value == -2) {document.form2.elements[2].style.color ="black"}
+		else {document.form2.elements[2].style.color ="red"};
+		if (document.form2.elements[3].value == 0) {document.form2.elements[3].style.color ="black"}
+		else {document.form2.elements[3].style.color ="red"};
+		if (document.form2.elements[4].value == 2) {document.form2.elements[4].style.color ="black"}
+		else {document.form2.elements[4].style.color ="red"};
+		if (document.form2.elements[5].value == 4) {document.form2.elements[5].style.color ="black"}
+		else {document.form2.elements[5].style.color ="red"};
+		if (document.form2.elements[6].value == 6) {document.form2.elements[6].style.color ="black"}
+		else {document.form2.elements[6].style.color ="red"};
+		if (document.form2.elements[7].value == "2x") {document.form2.elements[7].style.color ="black"}
+		else {document.form2.elements[7].style.color ="red"};
+		if ((document.form2.elements[0].value == 0) && (document.form2.elements[1].value == -4)
+		&& (document.form2.elements[2].value == -2) && (document.form2.elements[3].value == 0) 
+		&& (document.form2.elements[4].value == 2) && (document.form2.elements[5].value == 4)
+		&& (document.form2.elements[6].value == 6) && (document.form2.elements[7].value == "2x")){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}	
+function correction3(){
+		if (document.form3.elements[0].value == -216) {document.form3.elements[0].style.color ="black"}
+		else {document.form3.elements[0].style.color ="red"};
+		if (document.form3.elements[1].value == -64) {document.form3.elements[1].style.color ="black"}
+		else {document.form3.elements[1].style.color ="red"};
+		if (document.form3.elements[2].value == -8) {document.form3.elements[2].style.color ="black"}
+		else {document.form3.elements[2].style.color ="red"};
+		if (document.form3.elements[3].value == -1) {document.form3.elements[3].style.color ="black"}
+		else {document.form3.elements[3].style.color ="red"};
+		if (document.form3.elements[4].value == 0) {document.form3.elements[4].style.color ="black"}
+		else {document.form3.elements[4].style.color ="red"};
+		if (document.form3.elements[5].value == 1) {document.form3.elements[5].style.color ="black"}
+		else {document.form3.elements[5].style.color ="red"};
+		if (document.form3.elements[6].value == 8) {document.form3.elements[6].style.color ="black"}
+		else {document.form3.elements[6].style.color ="red"};
+		if (document.form3.elements[7].value == 64) {document.form3.elements[7].style.color ="black"}
+		else {document.form3.elements[7].style.color ="red"};
+		if (document.form3.elements[8].value == 216) {document.form3.elements[8].style.color ="black"}
+		else {document.form3.elements[8].style.color ="red"};
+		if ((document.form3.elements[0].value == -216) && (document.form3.elements[1].value == -64)
+		&& (document.form3.elements[2].value == -8) && (document.form3.elements[3].value == -1) 
+		&& (document.form3.elements[4].value == 0) && (document.form3.elements[5].value == 1)
+		&& (document.form3.elements[6].value == 8) && (document.form3.elements[7].value == 64) 
+		&& (document.form3.elements[8].value == 216)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction4(){
+		var Reponse1 = document.getElementById("Reponse1").childNodes[0].id;
+		if (document.form4.elements[0].value == -6) {document.form4.elements[0].style.color ="black"}
+		else {document.form4.elements[0].style.color ="red"};
+		if (document.form4.elements[1].value == 6) {document.form4.elements[1].style.color ="black"}
+		else {document.form4.elements[1].style.color ="red"};
+		if (document.form4.elements[2].value == "+") {document.form4.elements[2].style.color ="black"}
+		else {document.form4.elements[2].style.color ="red"};
+		if (document.form4.elements[3].value == "") {document.form4.elements[3].style.color ="black"}
+		else {document.form4.elements[3].style.color ="red"};
+		if (document.form4.elements[4].value == 216) {document.form4.elements[4].style.color ="black"}
+		else {document.form4.elements[4].style.color ="red"};
+		if (document.form4.elements[5].value == -216) {document.form4.elements[5].style.color ="black"}
+		else {document.form4.elements[5].style.color ="red"};
+		if (document.form4.elements[6].value == "") {document.form4.elements[6].style.color ="black"}
+		else {document.form4.elements[6].style.color ="red"};
+		if (Reponse1 == "fc") {Rep1.style.display = "none";}
+		else {Rep1.style.display = "block";};
+		if ((document.form4.elements[0].value == -6 ) && (document.form4.elements[1].value  == 6)
+		&& (document.form4.elements[2].value  == "+")&& (document.form4.elements[3].value  == "")
+		&& (document.form4.elements[4].value  == 216)&& (document.form4.elements[5].value  == -216)
+		&& (document.form4.elements[6].value  == "")&& (Reponse1 == "fc")){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}		
+function correction5(){
+		if (document.form5.elements[0].value == "-15x") {document.form5.elements[0].style.color ="black"}
+		else {document.form5.elements[0].style.color ="red"};
+		if (document.form5.elements[1].value == 2) {document.form5.elements[1].style.color ="black"}
+		else {document.form5.elements[1].style.color ="red"};
+		if (document.form5.elements[2].value == "+") {document.form5.elements[2].style.color ="black"}
+		else {document.form5.elements[2].style.color ="red"};
+		if (document.form5.elements[3].value == "x") {document.form5.elements[3].style.color ="black"}
+		else {document.form5.elements[3].style.color ="red"};
+		if (document.form5.elements[4].value == "-") {document.form5.elements[4].style.color ="black"}
+		else {document.form5.elements[4].style.color ="red"};
+		if (document.form5.elements[5].value == 12) {document.form5.elements[5].style.color ="black"}
+		else {document.form5.elements[5].style.color ="red"};
+		if (document.form5.elements[6].value == "750x") {document.form5.elements[6].style.color ="black"}
+		else {document.form5.elements[6].style.color ="red"};
+		if (document.form5.elements[7].value == "2") {document.form5.elements[7].style.color ="black"}
+		else {document.form5.elements[7].style.color ="red"};
+		if (document.form5.elements[8].value == "-") {document.form5.elements[8].style.color ="black"}
+		else {document.form5.elements[8].style.color ="red"};
+		if (document.form5.elements[9].value == 45) {document.form5.elements[9].style.color ="black"}
+		else {document.form5.elements[9].style.color ="red"};
+		if (document.form5.elements[10].value == "") {document.form5.elements[10].style.color ="black"}
+		else {document.form5.elements[10].style.color ="red"};
+		if (document.form5.elements[11].value == "") {document.form5.elements[11].style.color ="black"}
+		else {document.form5.elements[11].style.color ="red"};
+		if (document.form5.elements[12].value == "1.5x") {document.form5.elements[12].style.color ="black"}
+		else {document.form5.elements[12].style.color ="red"};
+		if (document.form5.elements[13].value == 2) {document.form5.elements[13].style.color ="black"}
+		else {document.form5.elements[13].style.color ="red"};
+		if (document.form5.elements[14].value == "+") {document.form5.elements[14].style.color ="black"}
+		else {document.form5.elements[14].style.color ="red"};
+		if (document.form5.elements[15].value == "36x") {document.form5.elements[15].style.color ="black"}
+		else {document.form5.elements[15].style.color ="red"};
+		if (document.form5.elements[16].value == "") {document.form5.elements[16].style.color ="black"}
+		else {document.form5.elements[16].style.color ="red"};
+		if (document.form5.elements[17].value == "") {document.form5.elements[17].style.color ="black"}
+		else {document.form5.elements[17].style.color ="red"};
+		if (document.form5.elements[18].value == "0.03x") {document.form5.elements[18].style.color ="black"}
+		else {document.form5.elements[18].style.color ="red"};
+		if (document.form5.elements[19].value == 2) {document.form5.elements[19].style.color ="black"}
+		else {document.form5.elements[19].style.color ="red"};
+		if (document.form5.elements[20].value == "+") {document.form5.elements[20].style.color ="black"}
+		else {document.form5.elements[20].style.color ="red"};
+		if (document.form5.elements[21].value == "0.3x") {document.form5.elements[21].style.color ="black"}
+		else {document.form5.elements[21].style.color ="red"};
+		if (document.form5.elements[22].value == "-") {document.form5.elements[22].style.color ="black"}
+		else {document.form5.elements[22].style.color ="red"};
+		if (document.form5.elements[23].value == 0.4) {document.form5.elements[23].style.color ="black"}
+		else {document.form5.elements[23].style.color ="red"};
+		if (document.form5.elements[24].value == "-36x") {document.form5.elements[24].style.color ="black"}
+		else {document.form5.elements[24].style.color ="red"};
+		if (document.form5.elements[25].value == 2) {document.form5.elements[25].style.color ="black"}
+		else {document.form5.elements[25].style.color ="red"};
+		if (document.form5.elements[26].value == "-") {document.form5.elements[26].style.color ="black"}
+		else {document.form5.elements[26].style.color ="red"};
+		if (document.form5.elements[27].value == "5x") {document.form5.elements[27].style.color ="black"}
+		else {document.form5.elements[27].style.color ="red"};
+		if (document.form5.elements[28].value == "+") {document.form5.elements[28].style.color ="black"}
+		else {document.form5.elements[28].style.color ="red"};
+		if (document.form5.elements[29].value == 3) {document.form5.elements[29].style.color ="black"}
+		else {document.form5.elements[29].style.color ="red"};
+		if ((document.form5.elements[0].value == "-15x") && (document.form5.elements[1].value == 2)
+		&& (document.form5.elements[2].value == "+") && (document.form5.elements[3].value == "x")
+		&& (document.form5.elements[4].value == "-") && (document.form5.elements[5].value == 12)
+		&& (document.form5.elements[6].value == "750x") && (document.form5.elements[7].value == 2)
+		&& (document.form5.elements[8].value == "-") && (document.form5.elements[9].value == 45)
+		&& (document.form5.elements[10].value == "")  && (document.form5.elements[11].value == "")
+		&& (document.form5.elements[12].value == "1.5x") && (document.form5.elements[13].value == 2)
+		&& (document.form5.elements[14].value == "+") && (document.form5.elements[15].value == "36x")
+		&& (document.form5.elements[16].value == "") && (document.form5.elements[17].value == "")
+		&& (document.form5.elements[18].value == "0.03x") && (document.form5.elements[19].value == 2)
+		&& (document.form5.elements[20].value == "+") && (document.form5.elements[21].value == "0.3x")
+		&& (document.form5.elements[22].value == "-") && (document.form5.elements[23].value == 0.4)
+		&& (document.form5.elements[24].value == "-36x") && (document.form5.elements[25].value == 2)
+		&& (document.form5.elements[26].value == "-")  && (document.form5.elements[27].value == "5x")
+		&& (document.form5.elements[28].value == "+") && (document.form5.elements[29].value == 3)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}		
+function correction6(){
+		if (document.form6.elements[0].value == "3x") {document.form6.elements[0].style.color ="black"}
+		else {document.form6.elements[0].style.color ="red"};
+		if (document.form6.elements[1].value == 2) {document.form6.elements[1].style.color ="black"}
+		else {document.form6.elements[1].style.color ="red"};
+		if (document.form6.elements[2].value == "+") {document.form6.elements[2].style.color ="black"}
+		else {document.form6.elements[2].style.color ="red"};
+		if (document.form6.elements[3].value == "6x") {document.form6.elements[3].style.color ="black"}
+		else {document.form6.elements[3].style.color ="red"};
+		if (document.form6.elements[4].value == "-") {document.form6.elements[4].style.color ="black"}
+		else {document.form6.elements[4].style.color ="red"};
+		if (document.form6.elements[5].value == 9) {document.form6.elements[5].style.color ="black"}
+		else {document.form6.elements[5].style.color ="red"};
+		if (document.form6.elements[6].value == -3) {document.form6.elements[6].style.color ="black"}
+		else {document.form6.elements[6].style.color ="red"};
+		if (document.form6.elements[7].value == 1) {document.form6.elements[7].style.color ="black"}
+		else {document.form6.elements[7].style.color ="red"};
+		if ((document.form6.elements[0].value == "3x") && (document.form6.elements[1].value == 2)
+		&& (document.form6.elements[2].value == "+") && (document.form6.elements[3].value == "6x") 
+		&& (document.form6.elements[4].value == "-") && (document.form6.elements[5].value == 9)
+		&& (document.form6.elements[6].value == -3) && (document.form6.elements[7].value == 1)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}		
+function correction7(){
+		var Reponse2 = document.getElementById("Reponse2").childNodes[0].id;
+		var Reponse3 = document.getElementById("Reponse3").childNodes[0].id;
+		var Reponse4 = document.getElementById("Reponse4").childNodes[0].id;
+		var Reponse5 = document.getElementById("Reponse5").childNodes[0].id;
+		var Reponse6 = document.getElementById("Reponse6").childNodes[0].id;
+		if (document.form7.elements[0].value == -4) {document.form7.elements[0].style.color ="black"}
+		else {document.form7.elements[0].style.color ="red"};
+		if (document.form7.elements[1].value == -3) {document.form7.elements[1].style.color ="black"}
+		else {document.form7.elements[1].style.color ="red"};
+		if (document.form7.elements[2].value == 1) {document.form7.elements[2].style.color ="black"}
+		else {document.form7.elements[2].style.color ="red"};
+		if (document.form7.elements[3].value == 2) {document.form7.elements[3].style.color ="black"}
+		else {document.form7.elements[3].style.color ="red"};
+		if (Reponse2 == "Plus") {Rep2.style.display = "none";}
+		else {Rep2.style.display = "block";};
+		if (Reponse3 == "Nulle") {Rep3.style.display = "none";}
+		else {Rep3.style.display = "block";};
+		if (Reponse4 == "Moins") {Rep4.style.display = "none";}
+		else {Rep4.style.display = "block";};
+		if (Reponse5 == "Nulle") {Rep5.style.display = "none";}
+		else {Rep5.style.display = "block";};
+		if (Reponse6 == "Plus") {Rep6.style.display = "none";}
+		else {Rep6.style.display = "block";};
+		if ((document.form7.elements[0].value == -4) && (document.form7.elements[1].value == -3)
+		&& (document.form7.elements[2].value == 1) && (document.form7.elements[3].value == 2)
+		&& (Reponse2 == "Plus")&& (Reponse3 == "Nulle") && (Reponse4 == "Moins")&& (Reponse5 == "Nulle")
+		&& (Reponse6 == "Plus")){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction8(){
+		var Reponse7 = document.getElementById("Reponse7").childNodes[0].id;
+		var Reponse8 = document.getElementById("Reponse8").childNodes[0].id;
+		var Reponse9 = document.getElementById("Reponse9").childNodes[0].id;
+		var Reponse10 = document.getElementById("Reponse10").childNodes[0].id;
+		var Reponse11 = document.getElementById("Reponse11").childNodes[0].id;
+		var Reponse12 = document.getElementById("Reponse12").childNodes[0].id;
+		var Reponse13 = document.getElementById("Reponse13").childNodes[0].id;
+		var Reponse14 = document.getElementById("Reponse14").childNodes[0].id;
+		if (document.form8.elements[0].value == -4) {document.form8.elements[0].style.color ="black"}
+		else {document.form8.elements[0].style.color ="red"};
+		if (document.form8.elements[1].value == -3) {document.form8.elements[1].style.color ="black"}
+		else {document.form8.elements[1].style.color ="red"};
+		if (document.form8.elements[2].value == 1) {document.form8.elements[2].style.color ="black"}
+		else {document.form8.elements[2].style.color ="red"};
+		if (document.form8.elements[3].value == 2) {document.form8.elements[3].style.color ="black"}
+		else {document.form8.elements[3].style.color ="red"};
+		if (document.form8.elements[4].value == "") {document.form8.elements[4].style.color ="black"}
+		else {document.form8.elements[4].style.color ="red"};
+		if (document.form8.elements[5].value == 28) {document.form8.elements[5].style.color ="black"}
+		else {document.form8.elements[5].style.color ="red"};
+		if (document.form8.elements[6].value == "") {document.form8.elements[6].style.color ="black"}
+		else {document.form8.elements[6].style.color ="red"};
+		if (document.form8.elements[7].value == 3) {document.form8.elements[7].style.color ="black"}
+		else {document.form8.elements[7].style.color ="red"};
+		if (document.form8.elements[8].value == 21) {document.form8.elements[8].style.color ="black"}
+		else {document.form8.elements[8].style.color ="red"};
+		if (document.form8.elements[9].value == "") {document.form8.elements[9].style.color ="black"}
+		else {document.form8.elements[9].style.color ="red"};
+		if (document.form8.elements[10].value == -4) {document.form8.elements[10].style.color ="black"}
+		else {document.form8.elements[10].style.color ="red"};
+		if (document.form8.elements[11].value == "") {document.form8.elements[11].style.color ="black"}
+		else {document.form8.elements[11].style.color ="red"};
+		if (Reponse7 == "Plus") {Rep7.style.display = "none";}
+		else {Rep7.style.display = "block";};
+		if (Reponse8 == "Nulle") {Rep8.style.display = "none";}
+		else {Rep8.style.display = "block";};
+		if (Reponse9 == "Moins") {Rep9.style.display = "none";}
+		else {Rep9.style.display = "block";};
+		if (Reponse10 == "Nulle") {Rep10.style.display = "none";}
+		else {Rep10.style.display = "block";};
+		if (Reponse11 == "Plus") {Rep11.style.display = "none";}
+		else {Rep11.style.display = "block";};
+		if (Reponse12 == "fc") {Rep12.style.display = "none";}
+		else {Rep12.style.display = "block";};
+		if (Reponse13 == "fd") {Rep13.style.display = "none";}
+		else {Rep13.style.display = "block";};
+		if (Reponse14 == "fc") {Rep14.style.display = "none";}
+		else {Rep14.style.display = "block";};
+		if ((document.form8.elements[0].value == -4) && (document.form8.elements[1].value == -3)
+		&& (document.form8.elements[2].value == 1) && (document.form8.elements[3].value == 2) 
+		&& (document.form8.elements[4].value == "") && (document.form8.elements[5].value == 28)
+		&& (document.form8.elements[6].value == "") && (document.form8.elements[7].value == 3) 
+		&& (document.form8.elements[8].value == 21) && (document.form8.elements[9].value == "") 
+		&& (document.form8.elements[10].value == -4) && (document.form8.elements[11].value == "")
+		&& (Reponse7 == "Plus")&& (Reponse8 == "Nulle") && (Reponse9 == "Moins")&& (Reponse10 == "Nulle")
+		&& (Reponse11 == "Plus") && (Reponse12 == "fc") && (Reponse13 == "fd")&& (Reponse14 == "fc")){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}	
+function correction9(){
+		var Reponse15 = document.getElementById("Reponse15").childNodes[0].id;
+		var Reponse16 = document.getElementById("Reponse16").childNodes[0].id;
+		var Reponse17 = document.getElementById("Reponse17").childNodes[0].id;
+		var Reponse18 = document.getElementById("Reponse18").childNodes[0].id;
+		var Reponse19 = document.getElementById("Reponse19").childNodes[0].id;
+		if (document.form9.elements[0].value == -5) {document.form9.elements[0].style.color ="black"}
+		else {document.form9.elements[0].style.color ="red"};
+		if (document.form9.elements[1].value == -1.5) {document.form9.elements[1].style.color ="black"}
+		else {document.form9.elements[1].style.color ="red"};
+		if (document.form9.elements[2].value == 3) {document.form9.elements[2].style.color ="black"}
+		else {document.form9.elements[2].style.color ="red"};
+		if (document.form9.elements[3].value == 5) {document.form9.elements[3].style.color ="black"}
+		else {document.form9.elements[3].style.color ="red"};
+		if (Reponse15 == "Plus") {Rep15.style.display = "none";}
+		else {Rep15.style.display = "block";};
+		if (Reponse16 == "Nulle") {Rep16.style.display = "none";}
+		else {Rep16.style.display = "block";};
+		if (Reponse17 == "Moins") {Rep17.style.display = "none";}
+		else {Rep17.style.display = "block";};
+		if (Reponse18 == "Nulle") {Rep18.style.display = "none";}
+		else {Rep18.style.display = "block";};
+		if (Reponse19 == "Plus") {Rep19.style.display = "none";}
+		else {Rep19.style.display = "block";};
+		if ((document.form9.elements[0].value == -5) && (document.form9.elements[1].value == -1.5)
+		&& (document.form9.elements[2].value == 3) && (document.form9.elements[3].value == 5)
+		&& (Reponse15 == "Plus")&& (Reponse16 == "Nulle") && (Reponse17 == "Moins")&& (Reponse18 == "Nulle")
+		&& (Reponse19 == "Plus")){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction10(){
+		var Reponse20 = document.getElementById("Reponse20").childNodes[0].id;
+		var Reponse21 = document.getElementById("Reponse21").childNodes[0].id;
+		var Reponse22 = document.getElementById("Reponse22").childNodes[0].id;
+		var Reponse23 = document.getElementById("Reponse23").childNodes[0].id;
+		var Reponse24 = document.getElementById("Reponse24").childNodes[0].id;
+		if (document.form10.elements[0].value == -5) {document.form10.elements[0].style.color ="black"}
+		else {document.form10.elements[0].style.color ="red"};
+		if (document.form10.elements[1].value == -1) {document.form10.elements[1].style.color ="black"}
+		else {document.form10.elements[1].style.color ="red"};
+		if (document.form10.elements[2].value == 2) {document.form10.elements[2].style.color ="black"}
+		else {document.form10.elements[2].style.color ="red"};
+		if (document.form10.elements[3].value == 5) {document.form10.elements[3].style.color ="black"}
+		else {document.form10.elements[3].style.color ="red"};
+		if (Reponse20 == "Moins") {Rep20.style.display = "none";}
+		else {Rep20.style.display = "block";};
+		if (Reponse21 == "Nulle") {Rep21.style.display = "none";}
+		else {Rep21.style.display = "block";};
+		if (Reponse22 == "Plus") {Rep22.style.display = "none";}
+		else {Rep22.style.display = "block";};
+		if (Reponse23 == "Nulle") {Rep23.style.display = "none";}
+		else {Rep23.style.display = "block";};
+		if (Reponse24 == "Moins") {Rep24.style.display = "none";}
+		else {Rep24.style.display = "block";};
+		if ((document.form10.elements[0].value == -5) && (document.form10.elements[1].value == -1)
+		&& (document.form10.elements[2].value == 2) && (document.form10.elements[3].value == 5)
+		&& (Reponse20 == "Moins")&& (Reponse21 == "Nulle") && (Reponse22 == "Plus")&& (Reponse23 == "Nulle")
+		&& (Reponse24 == "Moins")){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction11(){
+	
+		var Reponse25 = document.getElementById("Reponse25").childNodes[0].id;
+		var Reponse26 = document.getElementById("Reponse26").childNodes[0].id;
+		var Reponse27 = document.getElementById("Reponse27").childNodes[0].id;
+		var Reponse28 = document.getElementById("Reponse28").childNodes[0].id;
+		var Reponse29 = document.getElementById("Reponse29").childNodes[0].id;
+		var Reponse30 = document.getElementById("Reponse30").childNodes[0].id;
+		var Reponse31 = document.getElementById("Reponse31").childNodes[0].id;
+		var Reponse32 = document.getElementById("Reponse32").childNodes[0].id;
+		if (document.form11.elements[0].value == "3x") {document.form11.elements[0].style.color ="black"}
+		else {document.form11.elements[0].style.color ="red"};
+		if (document.form11.elements[1].value == 2) {document.form11.elements[1].style.color ="black"}
+		else {document.form11.elements[1].style.color ="red"};
+		if (document.form11.elements[2].value == "-") {document.form11.elements[2].style.color ="black"}
+		else {document.form11.elements[2].style.color ="red"};
+		if (document.form11.elements[3].value == "9x") {document.form11.elements[3].style.color ="black"}
+		else {document.form11.elements[3].style.color ="red"};
+		if (document.form11.elements[4].value == "+") {document.form11.elements[4].style.color ="black"}
+		else {document.form11.elements[4].style.color ="red"};
+		if (document.form11.elements[5].value == 6) {document.form11.elements[5].style.color ="black"}
+		else {document.form11.elements[5].style.color ="red"};
+		if (document.form11.elements[6].value == -1) {document.form11.elements[6].style.color ="black"}
+		else {document.form11.elements[6].style.color ="red"};
+		if (document.form11.elements[7].value == 1) {document.form11.elements[7].style.color ="black"}
+		else {document.form11.elements[7].style.color ="red"};
+		if (document.form11.elements[8].value == 2) {document.form11.elements[8].style.color ="black"}
+		else {document.form11.elements[8].style.color ="red"};
+		if (document.form11.elements[9].value == 3) {document.form11.elements[9].style.color ="black"}
+		else {document.form11.elements[9].style.color ="red"};
+		if (document.form11.elements[10].value == "") {document.form11.elements[10].style.color ="black"}
+		else {document.form11.elements[10].style.color ="red"};
+		if (document.form11.elements[11].value == 2.5) {document.form11.elements[11].style.color ="black"}
+		else {document.form11.elements[11].style.color ="red"};
+		if (document.form11.elements[12].value == "") {document.form11.elements[12].style.color ="black"}
+		else {document.form11.elements[12].style.color ="red"};
+		if (document.form11.elements[13].value == 4.5) {document.form11.elements[13].style.color ="black"}
+		else {document.form11.elements[13].style.color ="red"};
+		if (document.form11.elements[14].value == -11.5) {document.form11.elements[14].style.color ="black"}
+		else {document.form11.elements[14].style.color ="red"};
+		if (document.form11.elements[15].value == "") {document.form11.elements[15].style.color ="black"}
+		else {document.form11.elements[15].style.color ="red"};
+		if (document.form11.elements[16].value == 2) {document.form11.elements[16].style.color ="black"}
+		else {document.form11.elements[16].style.color ="red"};
+		if (document.form11.elements[17].value == "") {document.form11.elements[17].style.color ="black"}
+		else {document.form11.elements[17].style.color ="red"};
+		if (Reponse25 == "Plus") {Rep25.style.display = "none";}
+		else {Rep25.style.display = "block";};
+		if (Reponse26 == "Nulle") {Rep26.style.display = "none";}
+		else {Rep26.style.display = "block";};
+		if (Reponse27 == "Moins") {Rep27.style.display = "none";}
+		else {Rep27.style.display = "block";};
+		if (Reponse28 == "Nulle") {Rep28.style.display = "none";}
+		else {Rep28.style.display = "block";};
+		if (Reponse29 == "Plus") {Rep29.style.display = "none";}
+		else {Rep29.style.display = "block";};
+		if (Reponse30 == "fc") {Rep30.style.display = "none";}
+		else {Rep30.style.display = "block";};
+		if (Reponse31 == "fd") {Rep31.style.display = "none";}
+		else {Rep31.style.display = "block";};
+		if (Reponse32 == "fc") {Rep32.style.display = "none";}
+		else {Rep32.style.display = "block";};
+		if ((document.form11.elements[0].value == "3x") && (document.form11.elements[1].value == 2)
+		&& (document.form11.elements[2].value == "-") && (document.form11.elements[3].value == "9x")
+		&& (document.form11.elements[4].value == "+") && (document.form11.elements[5].value == 6)
+		&& (document.form11.elements[6].value == -1) && (document.form11.elements[7].value == 1)
+		&& (document.form11.elements[8].value == 2) && (document.form11.elements[9].value == 3)
+		&& (document.form11.elements[10].value == "")  && (document.form11.elements[11].value == 2.5)
+		&& (document.form11.elements[12].value == "") && (document.form11.elements[13].value == 4.5)
+		&& (document.form11.elements[14].value == -11.5) && (document.form11.elements[15].value == "")
+		&& (document.form11.elements[16].value == 2) && (document.form11.elements[17].value == "")
+		&& (Reponse25 == "Plus")&& (Reponse26 == "Nulle") && (Reponse27 == "Moins")&& (Reponse28 == "Nulle")
+		&& (Reponse29 == "Plus") && (Reponse30 == "fc") && (Reponse31 == "fd")&& (Reponse32 == "fc")){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction12(){
+		var Reponse33 = document.getElementById("Reponse33").childNodes[0].id;
+		var Reponse34 = document.getElementById("Reponse34").childNodes[0].id;
+		var Reponse35 = document.getElementById("Reponse35").childNodes[0].id;
+		var Reponse36 = document.getElementById("Reponse36").childNodes[0].id;
+		var Reponse37 = document.getElementById("Reponse37").childNodes[0].id;
+		var Reponse38 = document.getElementById("Reponse38").childNodes[0].id;
+		var Reponse39 = document.getElementById("Reponse39").childNodes[0].id;
+		var Reponse40 = document.getElementById("Reponse40").childNodes[0].id;
+		if (document.form12.elements[0].value == 5) {document.form12.elements[0].style.color ="black"}
+		else {document.form12.elements[0].style.color ="red"};
+		if (document.form12.elements[1].value == 17) {document.form12.elements[1].style.color ="black"}
+		else {document.form12.elements[1].style.color ="red"};
+		if (document.form12.elements[2].value == "0.3x") {document.form12.elements[2].style.color ="black"}
+		else {document.form12.elements[2].style.color ="red"};
+		if (document.form12.elements[3].value == 2) {document.form12.elements[3].style.color ="black"}
+		else {document.form12.elements[3].style.color ="red"};
+		if (document.form12.elements[4].value == "-") {document.form12.elements[4].style.color ="black"}
+		else {document.form12.elements[4].style.color ="red"};
+		if (document.form12.elements[5].value == "7.2x") {document.form12.elements[5].style.color ="black"}
+		else {document.form12.elements[5].style.color ="red"};
+		if (document.form12.elements[6].value == "+") {document.form12.elements[6].style.color ="black"}
+		else {document.form12.elements[6].style.color ="red"};
+		if (document.form12.elements[7].value == 40.5) {document.form12.elements[7].style.color ="black"}
+		else {document.form12.elements[7].style.color ="red"};
+		if (document.form12.elements[8].value == 5) {document.form12.elements[8].style.color ="black"}
+		else {document.form12.elements[8].style.color ="red"};
+		if (document.form12.elements[9].value == 9) {document.form12.elements[9].style.color ="black"}
+		else {document.form12.elements[9].style.color ="red"};
+		if (document.form12.elements[10].value == 15) {document.form12.elements[10].style.color ="black"}
+		else {document.form12.elements[10].style.color ="red"};
+		if (document.form12.elements[11].value == 17) {document.form12.elements[11].style.color ="black"}
+		else {document.form12.elements[11].style.color ="red"};
+		if (document.form12.elements[12].value == "") {document.form12.elements[12].style.color ="black"}
+		else {document.form12.elements[12].style.color ="red"};
+		if (document.form12.elements[13].value == 24.8) {document.form12.elements[13].style.color ="black"}
+		else {document.form12.elements[13].style.color ="red"};
+		if (document.form12.elements[14].value == "") {document.form12.elements[14].style.color ="black"}
+		else {document.form12.elements[14].style.color ="red"};
+		if (document.form12.elements[15].value == 18.4) {document.form12.elements[15].style.color ="black"}
+		else {document.form12.elements[15].style.color ="red"};
+		if (document.form12.elements[16].value == 4) {document.form12.elements[16].style.color ="black"}
+		else {document.form12.elements[16].style.color ="red"};
+		if (document.form12.elements[17].value == "") {document.form12.elements[17].style.color ="black"}
+		else {document.form12.elements[17].style.color ="red"};
+		if (document.form12.elements[18].value == 14) {document.form12.elements[18].style.color ="black"}
+		else {document.form12.elements[18].style.color ="red"};
+		if (document.form12.elements[19].value == "") {document.form12.elements[19].style.color ="black"}
+		else {document.form12.elements[19].style.color ="red"};
+		if (Reponse33 == "Plus") {Rep33.style.display = "none";}
+		else {Rep33.style.display = "block";};
+		if (Reponse34 == "Nulle") {Rep34.style.display = "none";}
+		else {Rep34.style.display = "block";};
+		if (Reponse35 == "Moins") {Rep35.style.display = "none";}
+		else {Rep35.style.display = "block";};
+		if (Reponse36 == "Nulle") {Rep36.style.display = "none";}
+		else {Rep36.style.display = "block";};
+		if (Reponse37 == "Plus") {Rep37.style.display = "none";}
+		else {Rep37.style.display = "block";};
+		if (Reponse38 == "fc") {Rep38.style.display = "none";}
+		else {Rep38.style.display = "block";};
+		if (Reponse39 == "fd") {Rep39.style.display = "none";}
+		else {Rep39.style.display = "block";};
+		if (Reponse40 == "fc") {Rep40.style.display = "none";}
+		else {Rep40.style.display = "block";};
+		if ((document.form12.elements[0].value == 5) && (document.form12.elements[1].value == 17)
+		&& (document.form12.elements[2].value == "0.3x") && (document.form12.elements[3].value == 2) 
+		&& (document.form12.elements[4].value == "-") && (document.form12.elements[5].value == "7.2x")
+		&& (document.form12.elements[6].value == "+") && (document.form12.elements[7].value == 40.5) 
+		&& (document.form12.elements[8].value == 5) && (document.form12.elements[9].value == 9) 
+		&& (document.form12.elements[10].value == 15) && (document.form12.elements[11].value == 17)
+		&& (document.form12.elements[12].value == "") && (document.form12.elements[13].value == 24.8)
+		&& (document.form12.elements[14].value == "") && (document.form12.elements[15].value == 18.4)
+		&& (document.form12.elements[16].value == 4) && (document.form12.elements[17].value == "")
+		&& (document.form12.elements[18].value == 14) && (document.form12.elements[19].value == "")
+		&& (Reponse33 == "Plus")&& (Reponse34 == "Nulle") && (Reponse35 == "Moins")&& (Reponse36 == "Nulle")
+		&& (Reponse37 == "Plus") && (Reponse38 == "fc") && (Reponse39 == "fd")&& (Reponse40 == "fc")){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction13(){
+		if (document.form13.elements[0].value == 25) {document.form13.elements[0].style.color ="black"}
+		else {document.form13.elements[0].style.color ="red"};
+		if (document.form13.elements[1].value == 9) {document.form13.elements[1].style.color ="black"}
+		else {document.form13.elements[1].style.color ="red"};
+		if (document.form13.elements[2].value == 0) {document.form13.elements[2].style.color ="black"}
+		else {document.form13.elements[2].style.color ="red"};
+		if (document.form13.elements[3].value == 21) {document.form13.elements[3].style.color ="black"}
+		else {document.form13.elements[3].style.color ="red"};
+		if (document.form13.elements[4].value == 7) {document.form13.elements[4].style.color ="black"}
+		else {document.form13.elements[4].style.color ="red"};
+		if (document.form13.elements[5].value == 0) {document.form13.elements[5].style.color ="black"}
+		else {document.form13.elements[5].style.color ="red"};
+		if (document.form13.elements[6].value == 11) {document.form13.elements[6].style.color ="black"}
+		else {document.form13.elements[6].style.color ="red"};
+		if (document.form13.elements[7].value == 30) {document.form13.elements[7].style.color ="black"}
+		else {document.form13.elements[7].style.color ="red"};
+		if (document.form13.elements[8].value == 19) {document.form13.elements[8].style.color ="black"}
+		else {document.form13.elements[8].style.color ="red"};
+		if (document.form13.elements[9].value == 6) {document.form13.elements[9].style.color ="black"}
+		else {document.form13.elements[9].style.color ="red"};
+		if (document.form13.elements[10].value == 30) {document.form13.elements[10].style.color ="black"}
+		else {document.form13.elements[10].style.color ="red"};
+		if (document.form13.elements[11].value == 12) {document.form13.elements[11].style.color ="black"}
+		else {document.form13.elements[11].style.color ="red"};
+		if (document.form13.elements[12].value == 30) {document.form13.elements[12].style.color ="black"}
+		else {document.form13.elements[12].style.color ="red"};
+		if ((document.form13.elements[0].value == 25) && (document.form13.elements[1].value == 9)
+		&& (document.form13.elements[2].value == 0) && (document.form13.elements[3].value == 21) 
+		&& (document.form13.elements[4].value == 7) && (document.form13.elements[5].value == 0)
+		&& (document.form13.elements[6].value == 11) && (document.form13.elements[7].value == 30) 
+		&& (document.form13.elements[8].value == 19) && (document.form13.elements[9].value == 6) 
+		&& (document.form13.elements[10].value == 30) && (document.form13.elements[11].value == 12)
+		&& (document.form13.elements[12].value == 30)){
+			alert("Bien, vous venez de terminer la leçon.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+
+
+function cache()
+	{
+	Rep1.style.display = "none";
+	Rep2.style.display = "none";
+	Rep3.style.display = "none";
+	Rep4.style.display = "none";
+	Rep5.style.display = "none";
+	Rep6.style.display = "none";
+	Rep7.style.display = "none";
+	Rep8.style.display = "none";
+	Rep9.style.display = "none";
+	Rep10.style.display = "none";
+	Rep11.style.display = "none";
+	Rep12.style.display = "none";
+	Rep13.style.display = "none";
+	Rep14.style.display = "none";
+	Rep15.style.display = "none";
+	Rep16.style.display = "none";
+	Rep17.style.display = "none";
+	Rep18.style.display = "none";
+	Rep19.style.display = "none";
+	Rep20.style.display = "none";
+	Rep21.style.display = "none";
+	Rep22.style.display = "none";
+	Rep23.style.display = "none";
+	Rep24.style.display = "none";
+	Rep25.style.display = "none";
+	Rep26.style.display = "none";
+	Rep27.style.display = "none";
+	Rep28.style.display = "none";
+	Rep29.style.display = "none";
+	Rep30.style.display = "none";
+	Rep31.style.display = "none";
+	Rep32.style.display = "none";
+	Rep33.style.display = "none";
+	Rep34.style.display = "none";
+	Rep35.style.display = "none";
+	Rep36.style.display = "none";
+	Rep37.style.display = "none";
+	Rep38.style.display = "none";
+	Rep39.style.display = "none";
+	Rep40.style.display = "none";
+	}
+		
+  </script>
+  
+</head>
+<body onload="cache();">
+<header>Fonction polynôme de degré 3 (programme 2021).
+<h1>Auteur: Daniel GENELLE &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(Optimisé pour Mozilla Firefox.)&nbsp;&nbsp;
+	<div id="fermer"><input value="Fermer cette feuille de contrôle en action." onclick="window.close()"  type="button"></div>
+	</h1 >
+</header>
+
+<center><p class="consigne">Pour pouvoir lire les mots de vocabulaire cachés (fond jaune), il suffit de passer la souris sur le mot.<br>
+</center></p>
+<center><div id = "Part0">
+<h2><souligne>Sommaire</souligne></h2>
+</div></center>
+<h3>
+<sommaire><a href= "Degre_3_action.html#Part1">I)	Rappels : Le nombre dérivé et la fonction dérivée :</a></sommaire><br>
+<sommaire1><a href= "Degre_3_action.html#Part2">1)	Droite et équation de droite :</a></sommaire1><br>
+<sommaire1><a href= "Degre_3_action.html#Part3">2)	Déterminer graphiquement l’équation d’une droite :</a></sommaire1><br>
+<sommaire1><a href= "Degre_3_action.html#Part4">3)	Comment approcher une courbe par une droite ?</a></sommaire1><br>
+<sommaire1><a href= "Degre_3_action.html#Part5">4)	Dérivée d’une fonction :</a></sommaire1><br>
+<sommaire2><a href= "Degre_3_action.html#Part5">a)	Dérivée d’une fonction affine :</a></sommaire2><br>
+<sommaire2><a href= "Degre_3_action.html#Part6">b)	Dérivée de la fonction carrée :</a></sommaire2><br>
+<sommaire2><a href= "Degre_3_action.html#Part7">c)	Dérivée d’une somme de fonctions :</a></sommaire2><br>
+<sommaire2><a href= "Degre_3_action.html#Part8">d)	Dérivée du produit d’une fonction par une constante :</a></sommaire2><br>
+<sommaire2><a href= "Degre_3_action.html#Part9">e)	Dérivée d’une fonction polynôme de degré 2 :</a></sommaire2><br>
+<sommaire1><a href= "Degre_3_action.html#Part10">5) Dérivée et sens de variation d’une fonction :</a></sommaire1><br>
+<sommaire1><a href= "Degre_3_action.html#Part11">6) Dérivée et extremum d’un fonction :</a></sommaire1><br>
+<sommaire><a href= "Degre_3_action.html#Part12">II) La fonction cube et sa dérivée :</a></sommaire><br>
+<sommaire><a href= "Degre_3_action.html#Part13">III) Fonction polynôme de degré 3 :</a></sommaire><br>
+<sommaire><a href= "Degre_3_action.html#Part14">IV) Variations d’une fonction cube à l’aide de sa dérivée :</a></sommaire><br>
+<sommaire1><a href= "Degre_3_action.html#Part14">1) Exemple :</a></sommaire1><br>
+<sommaire1><a href= "Degre_3_action.html#Part15">2) Variations et extremum local :</a></sommaire1><br>
+<sommaire1><a href= "Degre_3_action.html#Part16">3) Exercices : </a></sommaire1><br>
+<sommaire><a href= "Degre_3_action.html#Part17">V)	Problème:</a></sommaire><br>
+</h3><br><br>
+
+<div id = "Part1">
+<h2><souligne>I)	Rappels : Le nombre dérivé et la fonction dérivée :</souligne></h2>
+</div>
+<div id = "Part2">
+<h2><souligne2>1)	Droite et équation de droite :</souligne2></h2>
+</div>
+<h3>
+<grand>&#9786;</grand>Une droite caractérise une fonction affine dont l’équation est y = <span class="rouge">ax + b</span>. <br> 
+a et b sont deux nombres réels. a est appelé le <span class="rouge">coefficient directeur</span> de la droite et b <span class="rouge">l’ordonnée à l’origine</span>.  
+Si b = 0, on obtient une fonction <span class="rouge">linéaire y = ax</span>.<br><br>
+</h3>
+<center><sommaire><a href= "Degre_3_action.html#Part0">Retour au sommaire</a></sommaire><br></center>
+<div id = "Part3">
+<h2><souligne2>2)	Déterminer graphiquement l’équation d’une droite :</souligne2></h2>
+</div>
+<h3>
+<rouge>Conseil: regarde la vidéo ci-dessous de la série m@ths et ticques.</rouge><br>
+<a href="https://www.youtube.com/watch?v=E0NTyDRqWfM&feature=youtu.be" title="Déterminer graphiquement l’expression d’une fonction affine " target="_blank">Vidéo : Déterminer graphiquement l’expression d’une fonction affine : ( 11 min 55 )</a><br><br>
+On souhaite déterminer l’équation de la droite ci-dessous.<br><br>
+<center><img draggable="false" src="images/Affine.JPG" alt="Affine.JPG" id="Affine"><br><br>
+Lorsque x augmente de 1, y augmente de <span class="rouge">1,5</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;a = <span class="rouge">1,5</span><br>
+b se lit en prenant l’ordonnée à l’origine. L’ordonnée à l’origine est <span class="rouge">&nbsp;&nbsp;2&nbsp;&nbsp;</span>.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;b = <span class="rouge">&nbsp;&nbsp;2&nbsp;&nbsp;</span><br>
+La droite a pour équation y = <span class="rouge">1,5x + 2</span>.</center><br>
+</h3>
+<center><sommaire><a href= "Degre_3_action.html#Part0">Retour au sommaire</a></sommaire><br></center>
+<div id = "Part4">
+<h2><souligne2>3)	Comment approcher une courbe par une droite ?</souligne2></h2>
+</div>
+<h3>
+A l’aide d’un grapheur on trace la courbe représentative de la fonction f : <i>&#8569;</i> --> <i>&#8569;</i><sup>2</sup>.<br>
+On a placé le point de coordonnées (1 ; 1), puis on a réalisé plusieurs zooms successifs au voisinage de ce point.<br><br>
+<center><img draggable="false" src="images/Courbe.JPG" alt="Courbe.JPG" id="Courbe"></center><br>
+<center><p class="consigne">Que semble devenir, dans ces zooms successifs, l’allure de la courbe au voisinage du 
+point de coordonnées (1 ; 1) ?
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction1()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_degre_3.html#aide_degre_3_1')" type="button"> <rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<center><form name="form1">
+La courbe au voisinage de (1 ; 1) semble devenir 
+<select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex11'>une parabole</option>
+<option value = 'ex12'>une droite</option><option value = 'ex13'>une hyperbole</option></select>.
+</form></center>
+On place un point A sur cette courbe, puis un point B, ces deux points sont mobiles sur la courbe. On trace la droite 
+(AB) en rouge, on met en évidence la pente de la droite qui correspond au coefficient directeur de celle-ci. <br>
+On positionne le point A sur la courbe de sorte que ses coordonnées deviennent (1 ; 1). On se propose ensuite de 
+faire glisser le plus prés possible de A le point B qui nous donnera <span class="rouge">une tangente</span> à la courbe. On se propose de lire 
+la valeur de la pente. Afin d’obtenir une plus grande précision, il est possible de zoomer sur cette courbe.<br><br>
+<center><img draggable="false" src="images/Courbe_2.JPG" alt="Courbe_2.JPG" id="Courbe_2"></center><br>	
+En zoomant de plus en plus sur le point A et en approchant le plus possible le point B du point A, vers quelle 
+valeur tend le coefficient de la pente ? Il tend vers <span class="rouge">&nbsp;&nbsp;2&nbsp;&nbsp;</span>.<br><br>
+<grand>&#9786;</grand>La droite obtenue lorsque B se situe le plus prés possible de A s’appelle <span class="rouge">la tangente</span> à la 
+courbe au point A(1 ; 1). Son coefficient directeur s’appelle le <span class="rouge">nombre dérivé</span> de la fonction f au point d’abscisse 
+1. On le note <span class="rouge">f’(1)</span>. Dans ce cas f'(1) = 2.<br> 
+On approche une courbe en un point A(<i>&#8569;</i><sub>A</sub> ; y<sub>A</sub>) par une fonction affine. Le coefficient 
+directeur de la droite est le nombre dérivé au point d’abscisse <i>&#8569;</i><sub>A</sub>. On le note f’(<i>&#8569;</i><sub>A</sub>).<br><br>
+<rouge>Conseil: regarde la vidéo ci-dessous de la série m@ths et ticques.</rouge><br>
+<a href="https://www.youtube.com/watch?v=0jhxK55jONs&feature=youtu.be" title="Déterminer graphiquement le nombre dérivé et l’équation de la tangente  " target="_blank">Vidéo : Déterminer graphiquement le nombre dérivé et l’équation de la tangente  : ( 8 min 06 )</a><br><br>
+Sur cette même courbe, on place les points M<sub>1</sub>, M<sub>2</sub>, M<sub>3</sub> et M<sub>4</sub> d’abscisses respectives –2, -1, 1, 
+et 2. On trace les tangentes T<sub>1</sub>, T<sub>2</sub>, T<sub>3</sub> et T<sub>4</sub> à la courbe passant par 
+ces points.<br><br>
+<center><img draggable="false" src="images/Courbe_3.JPG" alt="Courbe_3.JPG" id="Courbe_3"></center><br>	
+<center><p class="consigne">Répondre aux questions: <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction2()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_degre_3.html#aide_degre_3_2')" type="button"> <rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form2">
+a)	Quelles est la tangente en O(0 ; 0) à  C ?<br><br>
+<center>La tangente est y = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">.</center><br><br>
+b) Déterminer graphiquement les coefficients directeurs des droites T<sub>1</sub>, T<sub>2</sub>, T<sub>3</sub> et 
+T<sub>4</sub>. Compléter le tableau de valeurs ci-dessous avec ces résultats.<br><br>
+<center><table border="2" cellpadding="2" cellspacing="2" >
+<tr>
+<th>&nbsp;&nbsp;x&nbsp;&nbsp;</th>
+<th>-2</th>
+<th>-1</th>
+<th>0</th>
+<th>1</th>
+<th>2</th>
+</tr>
+<tr>
+<th>&nbsp;&nbsp;f'(x)&nbsp;&nbsp;</th>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+</tr>
+</table></center><br><br>
+c) A partir de l’observation du tableau précédent, proposer une valeur pour f’(3).<br><br>
+<center>f’(3) = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></center><br><br>
+d) Donner une expression de f’(x). <br><br>
+<center>f’(x) = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></center><br><br>
+</form><br><br>
+<grand>&#9786;</grand> La fonction dérivée (ou dérivée) de f est la fonction, qui, à tout nombre x associe le nombre dérivé f’(x) ; 
+on la note f’.<br><br>
+</h3>
+<center><sommaire><a href= "Degre_3_action.html#Part0">Retour au sommaire</a></sommaire><br></center>
+<div id = "Part5">
+<h2><souligne2>4) Dérivée d’une fonction :</souligne2></h2>
+<h2><souligne3>a) Dérivée d’une fonction affine :</souligne3></h2>
+</div>
+<h3>
+<grand>&#9786;</grand> Si f(x) = ax + b alors f’(x) = <span class="rouge">&nbsp;&nbsp;a&nbsp;&nbsp;</span>.  (Ce qui est logique puisque le nombre dérivé est le coefficient directeur de la 
+tangente à la fonction qui est ici la droite elle-même.)<br><br>
+<u>Exemple :</u>  f(x) = -3x + 3&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;f’(x) = <span class="rouge">-3</span><br><br>
+Ce qui signifie que la dérivée d’une fonction constante est nulle, si f(x) = k alors f’(x) = <span class="rouge">&nbsp;&nbsp;0&nbsp;&nbsp;</span>.<br><br>
+<u>Exemple :</u>  f(x) = 5&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;f’(x) = <span class="rouge">&nbsp;&nbsp;0&nbsp;&nbsp;</span><br><br>
+</h3>
+<center><sommaire><a href= "Degre_3_action.html#Part0">Retour au sommaire</a></sommaire><br></center>
+<div id = "Part6">
+<h2><souligne3>b)	Dérivée de la fonction carrée :</souligne3></h2>
+</div>
+<h3>
+<grand>&#9786;</grand> Si f(x) = x<sup>2</sup>   alors f’(x) = <span class="rouge">2x</span> .<br><br>
+</h3>
+<center><sommaire><a href= "Degre_3_action.html#Part0">Retour au sommaire</a></sommaire><br></center>
+<div id = "Part7">
+<h2><souligne3>c)	Dérivée d’une somme de fonctions :</souligne3></h2>
+</div>
+<h3>
+<grand>&#9786;</grand> Si f(x) = u(x) + v(x)   alors f’(x) = <span class="rouge">u'(x) + v'(x)</span> .<br><br>
+<u>Exemple :</u> f(x) = x<sup>2</sup> - 3x + 3	On peut décomposer ce polynôme en la somme de deux fonctions que l’on 
+pourra dériver individuellement f(x) = u(x) + v(x) avec u(x) = x<sup>2</sup> et v(x) = -3x + 3.<br><br>
+u’(x) = <span class="rouge">2x</span>	v’(x) = <span class="rouge">-3</span>	alors f’(x) = u’(x) + v’(x) = <span class="rouge">2x – 3</span>. <br><br>
+</h3>
+<center><sommaire><a href= "Degre_3_action.html#Part0">Retour au sommaire</a></sommaire><br></center>
+<div id = "Part8">
+<h2><souligne3>d)	Dérivée du produit d’une fonction par une constante :</souligne3></h2>
+</div>
+<h3>
+<grand>&#9786;</grand> Si f(x) = k.u(x) alors f’(x) = <span class="rouge">k.u'(x)</span> .<br><br>
+<u>Exemple :</u> f(x) = 7x<sup>2</sup> On peut écrire f(x) = k.u(x) avec k = 7 et u(x) = x<sup>2</sup>.<br><br>
+Puisque f’(x) = k.u’(x) alors f’(x) = <span class="rouge">7(2x) = 14x</span>.
+</h3>
+<center><sommaire><a href= "Degre_3_action.html#Part0">Retour au sommaire</a></sommaire><br></center>
+<div id = "Part9">
+<h2><souligne3>e)	Dérivée d’une fonction polynôme de degré 2 :</souligne3></h2>
+</div>
+<h3>
+<u>Exemple :</u> f(x) = 3x<sup>2</sup> – 4x + 7&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;	f’(x) = <span class="rouge">2(3x) – 4 = 6x - 4</span>.<br><br>
+<u>Formules de dérivation :</u><br><br>
+<center><table border="2" cellpadding="2" cellspacing="2" >
+<tr>
+<th></th>
+<th>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;f(x)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</th>
+<th>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;f'(x)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</th>
+</tr>
+<tr>
+<th>Fonction constante</th>
+<td align="center">a</td>
+<td align="center">0</td>
+</tr>
+<tr>
+<th>Fonction affine</th>
+<td align="center">ax + b</td>
+<td align="center">a</td>
+</tr>
+<tr>
+<th>Fonction carrée</th>
+<td align="center">x<sup>2</sup></td>
+<td align="center">2x</td>
+</tr>
+<tr>
+<th>Fonction polynôme <br>de degré 2</th>
+<td align="center">ax<sup>2</sup> + bx + c</td>
+<td align="center">2ax + b</td>
+</tr>
+<tr>
+<th>Somme de deux fonctions <br>dérivables</th>
+<td align="center">u(x) + v(x)</td>
+<td align="center">u'(x) + v'(x)</td>
+</tr>
+<tr>
+<th>Produit d’une fonction <br>dérivable par une constante</th>
+<td align="center">k.u(x)  (k &#8712; &#8477;)</td>
+<td align="center">k.u'(x)</td>
+</tr>
+</table></center><br><br>
+<rouge>Conseil: regarde la vidéo ci-dessous de la série m@ths et ticques.</rouge><br>
+<a href="https://www.youtube.com/watch?v=5WDIrv_bEYE&feature=youtu.be" title="Dériver une fonction du second degré " target="_blank">Vidéo : Dériver une fonction du second degré : ( 4 min 47 )</a><br><br>
+</h3>
+<center><sommaire><a href= "Degre_3_action.html#Part0">Retour au sommaire</a></sommaire><br></center>
+<div id = "Part10">
+<h2><souligne2>5)	Dérivée et sens de variation d’une fonction :</souligne2></h2>
+</div>
+<h3>
+<grand>&#9786;</grand> Si pour tout nombre x d’un intervalle I, on a f’(x) > 0, alors f est <span class="rouge">croissante</span> sur I.<br>
+<decale> Si pour tout nombre x d’un intervalle I, on a f’(x) < 0, alors f est <span class="rouge">décroissante</span> sur I.</decale><br><br>
+</h3>
+<center><sommaire><a href= "Degre_3_action.html#Part0">Retour au sommaire</a></sommaire><br></center>
+<div id = "Part11">
+<h2><souligne2>6)	Dérivée et extremum d’un fonction :</souligne2></h2>
+</div>
+<h3>
+<grand>&#9786;</grand> Si pour la valeur x<sub>0</sub> d’un intervalle I, la dérivée f’ s’annule et change de signe, alors la fonction f 
+admet en x<sub>0</sub> un <span class="rouge">extremum (minimum ou maximum)</span>.<br><br>
+<center><table border="0" cellpadding="2" cellspacing="2" >
+<td><table border="2" cellpadding="2" cellspacing="2" >
+<tr>
+<th>&nbsp;&nbsp;&nbsp;x&nbsp;&nbsp;&nbsp;</th>
+<th align="center">&nbsp;&nbsp;</th>
+<th align="center">x<sub>0</sub></th>
+<th align="center">&nbsp;&nbsp;</th>
+</tr>
+<tr>
+<th>&nbsp;&nbsp;&nbsp;f'(x)&nbsp;&nbsp;&nbsp;</th>
+<td align="center">-</td>
+<td align="center">0</td>
+<td align="center">+</td>
+</tr>
+<tr>
+<th>&nbsp;&nbsp;&nbsp;f(x)&nbsp;&nbsp;&nbsp;</th>
+<td align="center"><img draggable="false" ondragstart="OnDragStart(this, event);"  src="images/fd.JPG" alt="fd.JPG" id="fd"></td>
+<td align="center"><br><br>f(x<sub>0</sub>)</td>
+<td align="center"><img draggable="false" ondragstart="OnDragStart(this, event);"  src="images/fc.JPG" alt="fc.JPG" id="fc"></td>
+</tr>
+<tr>
+<td align="center" colspan = "4"><rouge>La fonction admet en x<sub>0</sub> un minimum.</rouge</td>
+</tr>
+</table></td>
+<td></td>
+<td><table border="2" cellpadding="2" cellspacing="2" >
+<tr>
+<th>&nbsp;&nbsp;&nbsp;x&nbsp;&nbsp;&nbsp;</th>
+<th align="center">&nbsp;&nbsp;</th>
+<th align="center">x<sub>0</sub></th>
+<th align="center">&nbsp;&nbsp;</th>
+</tr>
+<tr>
+<th>&nbsp;&nbsp;&nbsp;f'(x)&nbsp;&nbsp;&nbsp;</th>
+<td align="center">+</td>
+<td align="center">0</td>
+<td align="center">-</td>
+</tr>
+<tr>
+<th>&nbsp;&nbsp;&nbsp;f(x)&nbsp;&nbsp;&nbsp;</th>
+<td align="center"><img draggable="false" ondragstart="OnDragStart(this, event);"  src="images/fc.JPG" alt="fc.JPG" id="fc"></td>
+<td align="center">f(x<sub>0</sub>)<br><br><br></td>
+<td align="center"><img draggable="false" ondragstart="OnDragStart(this, event);"  src="images/fd.JPG" alt="fd.JPG" id="fd"></td>
+</tr>
+<tr>
+<td align="center" colspan = "4"><rouge>La fonction admet en x<sub>0</sub> un maximum.</rouge</td>
+</tr>
+</table></td>
+</table></center><br>
+</h3>
+<center><sommaire><a href= "Degre_3_action.html#Part0">Retour au sommaire</a></sommaire><br></center>
+<div id = "Part12">
+<h2><souligne>II)	La fonction cube et sa dérivée :</souligne></h2>
+</div>
+<h3>
+Soit la fonction f(x) = x<sup>3</sup> définie sur [-6 ; 6]. <br><br>
+<center><p class="consigne">Compléter le tableau de valeurs de f(x).<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction3()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_degre_3.html#aide_degre_3_3')" type="button"> <rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form3">
+<center><table border="2" cellpadding="2" cellspacing="2" >
+<tr>
+<th>&nbsp;&nbsp;&nbsp;x&nbsp;&nbsp;&nbsp;</th>
+<th align="center">&nbsp;-6&nbsp;</th>
+<th align="center">&nbsp;-4&nbsp;</th>
+<th align="center">&nbsp;-2&nbsp;</th>
+<th align="center">&nbsp;-1&nbsp;</th>
+<th align="center">&nbsp;0&nbsp;</th>
+<th align="center">&nbsp;1&nbsp;</th>
+<th align="center">&nbsp;2&nbsp;</th>
+<th align="center">&nbsp;4&nbsp;</th>
+<th align="center">&nbsp;6&nbsp;</th>
+</tr>
+<tr>
+<th>&nbsp;&nbsp;&nbsp;f(x)&nbsp;&nbsp;&nbsp;</th>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"></td>
+</tr>
+</table></center><br><br>
+</form>
+<center><p class="consigne">Tracer la courbe représentative de la fonction f(x) après avoir reporter les points.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<rouge>Pour placer les points, cliquer sur le point et sans lâcher le clic, le déplacer. 
+Pour faire apparaitre la courbe, modifiez le coefficient a en bas du graphique. Pour corriger le graphique cliquer sur correction en dessous de celui-ci... 
+ </rouge>
+</p></center>
+</h3>
+<center><div id="box" class="jxgbox" style="width:600px;  height:600px;"></div>
+<div><script>
+ var bd = JXG.JSXGraph.initBoard("box", {boundingbox: [-7, 250, 7, -250],  axis:true, grid:true, showFullscreen: true, });
+ 
+	var a = bd.create('slider',[[1,-175],[3,-175],[-2,0,2]], {name:'a',snapWidth:1});
+    d = bd.create('functiongraph',[function(x){return a.Value()*x*x*x;}]);
+ 
+ var  A = bd.create('point',[-6,0], {name:'A', face:'x'});
+ var  B = bd.create('point',[-4,0], {name:'B',face:'x'});
+ var  C = bd.create('point',[-2,0], {name:'C',face:'x'});
+ var  D = bd.create('point',[-1,0], {name:'D',face:'x'});
+ var  E = bd.create('point',[0,0], {name:'E',face:'x'});
+ var  F = bd.create('point',[1,0], {name:'F', face:'x'});
+ var  G = bd.create('point',[2,0], {name:'G',face:'x'});
+ var  H = bd.create('point',[4,0], {name:'H',face:'x'});
+ var  I = bd.create('point',[6,0], {name:'I',face:'x'});
+	
+ 
+	bd.on('move', function(){
+        A.moveTo([-6, A.Y()]);
+        B.moveTo([-4, B.Y()]);
+		C.moveTo([-2, C.Y()]);
+        D.moveTo([-1, D.Y()]);
+		E.moveTo([0, E.Y()]);
+		F.moveTo([1, F.Y()]);
+        G.moveTo([2, G.Y()]);
+		H.moveTo([4, H.Y()]);
+        I.moveTo([6, I.Y()]);
+      			
+});
+function Valeur(){
+total=0;
+if ((A.Y() > -221) && (A.Y() < -211))
+{total+=1}
+else{alert("Le point A est mal placé...")};
+if ((B.Y() > -69) && (B.Y() < -59))
+{total+=1}
+else{alert("Le point B est mal placé...")};
+if ((C.Y() > -13) && (C.Y() < -3))
+{total+=1}
+else{alert("Le point C est mal placé...")};
+if ((D.Y() > -6) && (D.Y() < 4))
+{total+=1}
+else{alert("Le point D est mal placé...")};
+if ((E.Y() > -5) && (E.Y() < 5))
+{total+=1}
+else{alert("Le point E est mal placé...")};
+if ((F.Y() > -4) && (F.Y() < 6))
+{total+=1}
+else{alert("Le point F est mal placé...")};
+if ((G.Y() > 3) && (G.Y() < 13))
+{total+=1}
+else{alert("Le point G est mal placé...")};
+if ((H.Y() > 59) && (H.Y() < 69))
+{total+=1}
+else{alert("Le point H est mal placé...")};
+if ((I.Y() > 211) && (I.Y() < 221))
+{total+=1}
+else{alert("Le point I est mal placé...")};
+if (a.Value() == 1)
+{total+=1}
+else{alert("La valeur de a n'est pas bonne...")};	
+if (total == 10)
+{alert("Bien, votre graphique est correct...")}
+else{alert("Il faut corriger le(s) point(s)  mal placé(s) ou l'allure de la courbe...")};	
+}
+	
+</script></div><br>
+<h3>
+<input value="Correction du graphique" onclick="Valeur()" type="button"></center><br><br>
+La dérivée de cette fonction est f’(x) = <span class="rouge">3x<sup>2</sup></span>. Ce qui signifie que le signe de 
+la dérivée est <span class="rouge">toujours positif</span>. En effet la fonction est <span class="rouge">strictement croissante</span>.<br><br>
+<center><p class="consigne">A partir de l’observation de la courbe  , donner le tableau de variation de la fonction f sur [-1 ; 4]. Répondre aux questions 
+<rouge>On dispose les flèches par glisser, déposer. Ne rien mettre dans les cases sensées être vides...</rouge><br> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction4()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_degre_3.html#aide_degre_3_4')" type="button"> <rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci. 
+Un bouton rouge apparait sous les cases contenant des symboles faux...</rouge>
+</p></center>
+<form name="form4">
+<center><table border="2" cellpadding="2" cellspacing="2" >
+<tr>
+<th>&nbsp;&nbsp;x&nbsp;&nbsp;</th>
+<th><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></th>
+<th>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</th>
+<th><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></th>
+</tr>
+<tr>
+<th>&nbsp;&nbsp;f'(x)&nbsp;&nbsp;</th>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+</tr>
+<tr>
+<th>&nbsp;&nbsp;&nbsp;</th>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+<td>&nbsp;</td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+</tr>
+<tr>
+<th>&nbsp;&nbsp;f(x)&nbsp;&nbsp;</th>
+<td>&nbsp;</td>
+<td align="center"><div id="Reponse1" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+<td>&nbsp;</td>
+</tr>
+<tr>
+<th>&nbsp;&nbsp;&nbsp;</th>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="20" height ="20" style ="border :0px solid black"> 
+<g id="Rep1" >
+<circle cx="10" cy="10" r="3" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+</tr>
+</table></center></form><br>
+<center><table>
+<tr>
+<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images/fc.JPG" alt="fc.JPG" id="fc"></td>
+<td>&nbsp;&nbsp;&nbsp;</td>
+<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images/fd.JPG" alt="fd.JPG" id="fd"></td>
+</tr>
+</table></center><br><br>
+</h3>
+<center><sommaire><a href= "Degre_3_action.html#Part0">Retour au sommaire</a></sommaire><br></center>
+<div id = "Part13">
+<h2><souligne>III)	Fonction polynôme de degré 3 :</souligne></h2>
+</div>
+<h3>
+<grand>&#9786;</grand> Une fonction polynôme de degré 3 est définie pour tout réel x par : <br>
+<center>f(x) = <span class="rouge">ax<sup>3</sup> + bx<sup>2</sup> + cx + d</span></center><br>
+a, b, c et d sont des nombres réels.<br><br>
+Déterminer l’expression de la fonction dérivée de cette fonction polynôme de degré 3.<br><br>
+<u>Méthode :</u><br>
+<decale>-	On décompose cette fonction en autant de fonction que l’on a de terme en x.</decale><br>
+<center>f(x) = <span class="rouge">ax<sup>3</sup> / + bx<sup>2</sup> / + cx + d</span></center><br>
+<decale>-	On dérive chaque terme obtenue.</decale>
+<center>La dérivée de ax<sup>3</sup> est <span class="rouge">3ax<sup>2</sup></span>.<br>
+La dérivée de bx<sup>2</sup> est <span class="rouge">2bx</span>.<br>
+La dérivée de cx + d est <span class="rouge">&nbsp;&nbsp;c&nbsp;&nbsp;</span>.<br></center>
+<decale>-	On recompose la fonction dérivée avec les dérivées obtenues.</decale><br>
+<center>f’(x) = <span class="rouge">3ax<sup>2</sup> + 2bx + c</span>.</center><br><br>
+<rouge>Conseil: regarde la vidéo ci-dessous de la série m@ths et ticques.</rouge><br>
+<a href="https://www.youtube.com/watch?v=1fOGueiO_zk" title="Dérivée une fonction de degré 3 " target="_blank">Vidéo : Dérivée une fonction de degré 3 : ( 2 min 59 )</a><br><br>
+<center><p class="consigne"><u>Exercice :</u> Déterminer les dérivées des fonctions suivantes définies pour tout réel.
+<rouge>On mettra les opérateurs + ou - dans les cases vertes et les puissances dans les cases rouges, on ne reporte ici que le résultat, 
+x est obligatoirement écrit en minuscule. Toutes les cases ne seront pas obligatoirement utilisées. On remplira celles nécessaires à partir de la gauche.</rouge>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction5()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Tableau des dérivées" onclick="OuvrirFenetre('Tableau_derivee_3.html')" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_degre_3.html#aide_degre_3_5')" type="button">  <rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p>
+<form name="form5">
+f(x) = -5x<sup>3</sup> + 0,5x<sup>2</sup> - 12x + 3 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+f'(x) = <input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);">
+<sup><input style = "text-align: center; background-color:rgb(255, 127, 80)" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);"></sup>
+&nbsp;<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">
+&nbsp;<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"><br><br>
+f(x) = 250x<sup>3</sup> - 45x &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+f'(x) = <input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);">
+<sup><input style = "text-align: center; background-color:rgb(255, 127, 80)" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);"></sup>
+&nbsp;<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">
+&nbsp;<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"><br><br>
+f(x) = <table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px;">&nbsp;x<sup>3</sup><br>&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; ">2</td>
+        </tr>
+</table> + 18x<sup>2</sup>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+f'(x) = <input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);">
+<sup><input style = "text-align: center; background-color:rgb(255, 127, 80)" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);"></sup>
+&nbsp;<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">
+&nbsp;<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"><br><br>
+f(x) = 0,01x<sup>3</sup> + 0,15x<sup>2</sup> - 0,4x + 0,6 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+f'(x) = <input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);">
+<sup><input style = "text-align: center; background-color:rgb(255, 127, 80)" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);"></sup>
+&nbsp;<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">
+&nbsp;<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"><br><br>
+f(x) = -12x<sup>3</sup> - 2,5x<sup>2</sup> + 3x - 10 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+f'(x) = <input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);">
+<sup><input style = "text-align: center; background-color:rgb(255, 127, 80)" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);"></sup>
+&nbsp;<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">
+&nbsp;<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"><br><br>
+</form>
+</h3>
+<center><sommaire><a href= "Degre_3_action.html#Part0">Retour au sommaire</a></sommaire><br></center>
+<div id = "Part14">
+<h2><souligne>IV)	Variations d’une fonction cube à l’aide de sa dérivée :</souligne></h2>
+<h2><souligne2>1)	Exemple :</souligne2></h2>
+</div>
+<h3>
+On considère la fonction f définie sur l’intervalle [-4 ; 2] par f(x) = x<sup>3</sup> + 3x<sup>2</sup> – 9x + 1.<br><br>
+<center><p class="consigne">Répondre aux questions.
+<rouge>On mettra les opérateurs + ou - dans les cases vertes et les puissances dans les cases rouges, on ne reporte ici que le résultat, 
+x est obligatoirement écrit en minuscule. Toutes les cases ne seront pas obligatoirement utilisées. On remplira celles nécessaires à partir de la gauche.</rouge>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction6()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Tableau des dérivées" onclick="OuvrirFenetre('Tableau_derivee_3.html')" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_degre_3.html#aide_degre_3_6')" type="button">  <rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form6">
+a)	Déterminer la fonction f’ dérivée de f.<br><br>
+<center>f'(x) = <input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);">
+<sup><input style = "text-align: center; background-color:rgb(255, 127, 80)" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);"></sup>
+&nbsp;<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">
+&nbsp;<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></center><br><br>
+b)	Déterminer avec la calculatrice les racines de l’équation f’(x) = 0.<br><br>
+<center>f'(x) = 0&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; S = {<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> ; 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">}</center>
+</form><br><br>
+<center><p class="consigne">c)	Déterminer le signe de la fonction dérivée f’.
+<rouge>On dispose les symboles par glisser, déposer...</rouge><br> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction7()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_degre_3.html#aide_degre_3_7')" type="button"> <rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci. 
+Un bouton rouge apparait sous les cases contenant des symboles faux...</rouge>
+</p></center>
+<form name="form7">
+<center><table border="2" cellpadding="2" cellspacing="2" >
+<tr>
+<th>&nbsp;&nbsp;&nbsp;x&nbsp;&nbsp;&nbsp;</th>
+<th align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></th>
+<th align="center">&nbsp;&nbsp;</th>
+<th align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></th>
+<th align="center">&nbsp;&nbsp;</th>
+<th align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></th>
+<th align="center">&nbsp;&nbsp;</th>
+<th align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></th>
+</tr>
+<tr>
+<th rowspan = "2">Signe de<br>&nbsp;&nbsp;&nbsp;f'(x)&nbsp;&nbsp;&nbsp;</th>
+<td rowspan = "2" align="center">&nbsp;&nbsp;</td>
+<td align="center"><div id="Reponse2" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+<td align="center"><div id="Reponse3" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+<td align="center"><div id="Reponse4" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+<td align="center"><div id="Reponse5" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+<td align="center"><div id="Reponse6" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+<td rowspan = "2" align="center">&nbsp;&nbsp;</td>
+</tr>
+<tr>
+
+<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="20" height ="20" style ="border :0px solid black"> 
+<g id="Rep2" >
+<circle cx="10" cy="10" r="3" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="20" height ="20" style ="border :0px solid black"> 
+<g id="Rep3" >
+<circle cx="10" cy="10" r="3" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="20" height ="20" style ="border :0px solid black"> 
+<g id="Rep4" >
+<circle cx="10" cy="10" r="3" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="20" height ="20" style ="border :0px solid black"> 
+<g id="Rep5" >
+<circle cx="10" cy="10" r="3" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="20" height ="20" style ="border :0px solid black"> 
+<g id="Rep6" >
+<circle cx="10" cy="10" r="3" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+</table><br><br>
+<table >
+<tr>
+<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images/Plus.JPG" alt="Plus.JPG" id="Plus"></td>
+<td>&nbsp;&nbsp;&nbsp;</td>
+<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images/Nulle.JPG" alt="Nulle.JPG" id="Nulle"></td>
+<td>&nbsp;&nbsp;&nbsp;</td>
+<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images/Moins.JPG" alt="Moins.JPG" id="Moins"></td>
+<td>&nbsp;&nbsp;&nbsp;</td>
+</tr>
+</table></center></form><br><br>
+<center><p class="consigne">d)	Compléter le tableau de variation de la fonction f.
+<rouge>On dispose les symboles par glisser, déposer. Ne rien mettre dans les cases sensées être vides...</rouge><br> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction8()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_degre_3.html#aide_degre_3_8')" type="button"> <rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci. 
+Un bouton rouge apparait sous les cases contenant des symboles faux...</rouge>
+</p></center>
+<form name="form8">
+<center><table border="2" cellpadding="2" cellspacing="2" >
+<tr>
+<th>&nbsp;&nbsp;&nbsp;x&nbsp;&nbsp;&nbsp;</th>
+<th align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></th>
+<th align="center">&nbsp;&nbsp;</th>
+<th align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></th>
+<th align="center">&nbsp;&nbsp;</th>
+<th align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></th>
+<th align="center">&nbsp;&nbsp;</th>
+<th align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></th>
+</tr>
+<tr>
+<th rowspan = "2">Signe de<br>&nbsp;&nbsp;&nbsp;f'(x)&nbsp;&nbsp;&nbsp;</th>
+<td rowspan = "2" align="center">&nbsp;&nbsp;</td>
+<td align="center"><div id="Reponse7" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+<td align="center"><div id="Reponse8" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+<td align="center"><div id="Reponse9" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+<td align="center"><div id="Reponse10" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+<td align="center"><div id="Reponse11" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+<td rowspan = "2" align="center">&nbsp;&nbsp;</td>
+</tr>
+<tr>
+
+<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="20" height ="20" style ="border :0px solid black"> 
+<g id="Rep7" >
+<circle cx="10" cy="10" r="3" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="20" height ="20" style ="border :0px solid black"> 
+<g id="Rep8" >
+<circle cx="10" cy="10" r="3" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="20" height ="20" style ="border :0px solid black"> 
+<g id="Rep9" >
+<circle cx="10" cy="10" r="3" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="20" height ="20" style ="border :0px solid black"> 
+<g id="Rep10" >
+<circle cx="10" cy="10" r="3" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="20" height ="20" style ="border :0px solid black"> 
+<g id="Rep11" >
+<circle cx="10" cy="10" r="3" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+
+</tr>
+<tr>
+<th rowspan = "3">&nbsp;&nbsp;&nbsp;f(x)&nbsp;&nbsp;&nbsp;</th>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+<td align="center">&nbsp;&nbsp;&nbsp;</td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+<td align="center">&nbsp;&nbsp;&nbsp;</td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+<td align="center">&nbsp;&nbsp;&nbsp;</td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+<td align="center"><div id="Reponse12" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+<td>&nbsp;</td>
+<td align="center"><div id="Reponse13" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+<td>&nbsp;</td>
+<td align="center"><div id="Reponse14" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+<td>&nbsp;</td>
+</tr>
+<tr>
+
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="20" height ="20" style ="border :0px solid black"> 
+<g id="Rep12" >
+<circle cx="10" cy="10" r="3" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="20" height ="20" style ="border :0px solid black"> 
+<g id="Rep13" >
+<circle cx="10" cy="10" r="3" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="20" height ="20" style ="border :0px solid black"> 
+<g id="Rep14" >
+<circle cx="10" cy="10" r="3" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+</table><br><br>
+<table >
+<tr>
+<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images/Plus.JPG" alt="Plus.JPG" id="Plus"></td>
+<td>&nbsp;&nbsp;&nbsp;</td>
+<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images/Nulle.JPG" alt="Nulle.JPG" id="Nulle"></td>
+<td>&nbsp;&nbsp;&nbsp;</td>
+<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images/Moins.JPG" alt="Moins.JPG" id="Moins"></td>
+<td>&nbsp;&nbsp;&nbsp;</td>
+<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images/fc.JPG" alt="fc.JPG" id="fc"></td>
+<td>&nbsp;&nbsp;&nbsp;</td>
+<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images/fd.JPG" alt="fd.JPG" id="fd"></td>
+</tr>
+</table></center></form><br><br>
+e)	A l’aide de la calculatrice, afficher les deux courbes en utilisant les paramètres suivant :<br><br>
+<u>Fenêtre:</u><br>
+<decale2>x<sub>min</sub> = -4&nbsp;&nbsp;&nbsp;x<sub>max</sub> = 2&nbsp;&nbsp;&nbsp;pas = 1</decale2><br>
+<decale2>y<sub>min</sub> = -15&nbsp;&nbsp;&nbsp;y<sub>max</sub> = 30&nbsp;&nbsp;&nbsp;pas = 1<br><br></decale2><br><br>
+<center><table border="2" cellpadding="2" cellspacing="2" >
+<tr>
+<th>Utilisation de la Casio<br>
+<img draggable="false" src="images/Casio.JPG" alt="Casio.JPG" id="Casio"></th>
+<th>Utilisation de la TI<br>
+<img draggable="false" src="images/TI.JPG" alt="TI.JPG" id="TI"></th>
+<th>Utilisation de la NumWorks<br>
+<img draggable="false" src="images/NumWorks.JPG" alt="NumWorks.JPG" id="NumWorks"></th>
+</tr>
+<tr>
+<td align="center"><img draggable="false" src="images/IV_1_Casio.JPG" alt="IV_1_Casio.JPG" id="IV_1_Casio"></td>
+<td align="center"><img draggable="false" src="images/IV_1_TI.JPG" alt="IV_1_TI.JPG" id="IV_1_TI"></td>
+<td align="center"><img draggable="false" src="images/IV_1_NumWorks.JPG" alt="IV_1_NumWorks.JPG" id="IV_1_NumWorks"></td>
+</tr>
+</table></center><br><br>
+On observe que lorsque la fonction dérivée f’(x) est positive, la fonction f(x) est <span class="rouge">croissante</span>. 
+Lorsqu’elle est négative, la fonction f(x) est <span class="rouge">décroissante</span>.<br><br>
+<rouge>Conseil: regarde la vidéo ci-dessous de la série m@ths et ticques.</rouge><br>
+<a href="https://www.youtube.com/watch?v=Ktc-PThiP6I" title="Déterminer les variations d’une fonction de degré 3" target="_blank">Vidéo : Déterminer les variations d’une fonction de degré 3: ( 12 min 54 )</a><br><br>
+</h3>
+<center><sommaire><a href= "Degre_3_action.html#Part0">Retour au sommaire</a></sommaire><br></center>
+<div id = "Part15">
+<h2><souligne2>2)	Variations et extremum local :</souligne2></h2>
+</div>
+<h3>
+Une fonction polynôme de degré 3, définie sur un intervalle I peut:<br>
+<decale>-	<span class="rouge">Etre strictement croissante</span> sur I.</decale><br>
+<decale>-	<span class="rouge">Etre strictement décroissante</span> sur I.</decale><br>
+<decale>-	<span class="rouge">Changer plusieurs fois de variation</span> sur I.</decale><br><br>
+<center><table border="2" cellpadding="2" cellspacing="2" >
+<tr>
+<th>Etre strictement <br>croissante sur I</th>
+<th>Etre strictement <br>décroissante sur I</th>
+<th>Changer plusieurs fois <br>de variation sur I</th>
+</tr>
+<tr>
+<td align="center"><img draggable="false" src="images/Croissante.JPG" alt="Croissante.JPG" id="Croissante"></td>
+<td align="center"><img draggable="false" src="images/Decroissante.JPG" alt="Decroissante.JPG" id="Decroissante"></td>
+<td align="center"><img draggable="false" src="images/Changer.JPG" alt="Changer.JPG" id="Changer"></td>
+</tr>
+</table></center><br><br>
+Lorsqu’une fonction polynôme de degré 3 change plusieurs fois de variation sur un intervalle I, elle admet 
+<span class="rouge">un maximum et un minimum local</span>.<br><br>
+</h3>
+<center><sommaire><a href= "Degre_3_action.html#Part0">Retour au sommaire</a></sommaire><br></center>
+<div id = "Part16">
+<h2><souligne2>3)	Exercices : </souligne2></h2>
+</div>
+<h3>
+<center><p class="consigne">a)	Etablir le tableau de signe des fonctions définies sur [-5 ; 5] par : f(x) = 3x<sup>2</sup> – 4,5x – 13,5
+<rouge>On dispose les symboles par glisser, déposer...</rouge><br> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction9()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_degre_3.html#aide_degre_3_9')" type="button"> <rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci. 
+Un bouton rouge apparait sous les cases contenant des symboles faux...</rouge>
+</p></center>
+<form name="form9">
+<center><table border="2" cellpadding="2" cellspacing="2" >
+<tr>
+<th>&nbsp;&nbsp;&nbsp;x&nbsp;&nbsp;&nbsp;</th>
+<th align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></th>
+<th align="center">&nbsp;&nbsp;</th>
+<th align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></th>
+<th align="center">&nbsp;&nbsp;</th>
+<th align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></th>
+<th align="center">&nbsp;&nbsp;</th>
+<th align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></th>
+</tr>
+<tr>
+<th rowspan = "2">Signe de<br>&nbsp;&nbsp;&nbsp;f(x)&nbsp;&nbsp;&nbsp;</th>
+<td rowspan = "2" align="center">&nbsp;&nbsp;</td>
+<td align="center"><div id="Reponse15" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+<td align="center"><div id="Reponse16" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+<td align="center"><div id="Reponse17" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+<td align="center"><div id="Reponse18" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+<td align="center"><div id="Reponse19" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+<td rowspan = "2" align="center">&nbsp;&nbsp;</td>
+</tr>
+<tr>
+
+<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="20" height ="20" style ="border :0px solid black"> 
+<g id="Rep15" >
+<circle cx="10" cy="10" r="3" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="20" height ="20" style ="border :0px solid black"> 
+<g id="Rep16" >
+<circle cx="10" cy="10" r="3" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="20" height ="20" style ="border :0px solid black"> 
+<g id="Rep17" >
+<circle cx="10" cy="10" r="3" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="20" height ="20" style ="border :0px solid black"> 
+<g id="Rep18" >
+<circle cx="10" cy="10" r="3" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="20" height ="20" style ="border :0px solid black"> 
+<g id="Rep19" >
+<circle cx="10" cy="10" r="3" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+</table><br><br>
+<table >
+<tr>
+<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images/Plus.JPG" alt="Plus.JPG" id="Plus"></td>
+<td>&nbsp;&nbsp;&nbsp;</td>
+<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images/Nulle.JPG" alt="Nulle.JPG" id="Nulle"></td>
+<td>&nbsp;&nbsp;&nbsp;</td>
+<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images/Moins.JPG" alt="Moins.JPG" id="Moins"></td>
+<td>&nbsp;&nbsp;&nbsp;</td>
+</tr>
+</table></center></form><br><br>
+
+<center><p class="consigne">b)	Etablir le tableau de signe des fonctions définies sur [-5 ; 5] par : g(x) = -3(x – 2)(x + 1)
+<rouge>On dispose les symboles par glisser, déposer...</rouge><br> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction10()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_degre_3.html#aide_degre_3_9')" type="button"> <rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci. 
+Un bouton rouge apparait sous les cases contenant des symboles faux...</rouge>
+</p></center>
+<form name="form10">
+<center><table border="2" cellpadding="2" cellspacing="2" >
+<tr>
+<th>&nbsp;&nbsp;&nbsp;x&nbsp;&nbsp;&nbsp;</th>
+<th align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></th>
+<th align="center">&nbsp;&nbsp;</th>
+<th align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></th>
+<th align="center">&nbsp;&nbsp;</th>
+<th align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></th>
+<th align="center">&nbsp;&nbsp;</th>
+<th align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></th>
+</tr>
+<tr>
+<th rowspan = "2">Signe de<br>&nbsp;&nbsp;&nbsp;g(x)&nbsp;&nbsp;&nbsp;</th>
+<td rowspan = "2" align="center">&nbsp;&nbsp;</td>
+<td align="center"><div id="Reponse20" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+<td align="center"><div id="Reponse21" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+<td align="center"><div id="Reponse22" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+<td align="center"><div id="Reponse23" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+<td align="center"><div id="Reponse24" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+<td rowspan = "2" align="center">&nbsp;&nbsp;</td>
+</tr>
+<tr>
+
+<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="20" height ="20" style ="border :0px solid black"> 
+<g id="Rep20" >
+<circle cx="10" cy="10" r="3" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="20" height ="20" style ="border :0px solid black"> 
+<g id="Rep21" >
+<circle cx="10" cy="10" r="3" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="20" height ="20" style ="border :0px solid black"> 
+<g id="Rep22" >
+<circle cx="10" cy="10" r="3" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="20" height ="20" style ="border :0px solid black"> 
+<g id="Rep23" >
+<circle cx="10" cy="10" r="3" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="20" height ="20" style ="border :0px solid black"> 
+<g id="Rep24" >
+<circle cx="10" cy="10" r="3" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+</table><br><br>
+<table >
+<tr>
+<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images/Plus.JPG" alt="Plus.JPG" id="Plus"></td>
+<td>&nbsp;&nbsp;&nbsp;</td>
+<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images/Nulle.JPG" alt="Nulle.JPG" id="Nulle"></td>
+<td>&nbsp;&nbsp;&nbsp;</td>
+<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images/Moins.JPG" alt="Moins.JPG" id="Moins"></td>
+<td>&nbsp;&nbsp;&nbsp;</td>
+</tr>
+</table></center></form><br><br>
+
+<center><p class="consigne">c) On considère la fonction f définie sur l’intervalle [-1 ; 3] par f(x) = x<sup>3</sup> -  
+4,5x<sup>2</sup> + 6x. Calculer la dérivée et compléter le tableau de variation de la fonction f(x). 
+<rouge>On mettra les opérateurs + ou - dans les cases vertes et les puissances dans les cases rouges, on ne reporte ici que le résultat, x est obligatoirement écrit en minuscule. 
+On dispose les symboles par glisser, déposer. Ne rien mettre dans les cases sensées être vides...</rouge><br> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction11()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Tableau des dérivées" onclick="OuvrirFenetre('Tableau_derivee_3.html')" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_degre_3.html#aide_degre_3_11')" type="button">  <rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci. 
+Un bouton rouge apparait sous les cases contenant des symboles faux...</rouge>
+</p></center>
+<form name="form11">
+a) Calcul de la dérivée f'(x).&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; f'(x) = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">
+<sup><input style = "text-align: center; background-color:rgb(255, 127, 80)" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"></sup>
+&nbsp;<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">
+&nbsp;<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"><br><br>
+b)	En utilisant la calculatrice, compléter le tableau de variation de la fonction f(x).<br><br>
+<center><table border="2" cellpadding="2" cellspacing="2" >
+<tr>
+<th>&nbsp;&nbsp;&nbsp;x&nbsp;&nbsp;&nbsp;</th>
+<th align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></th>
+<th align="center">&nbsp;&nbsp;</th>
+<th align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></th>
+<th align="center">&nbsp;&nbsp;</th>
+<th align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></th>
+<th align="center">&nbsp;&nbsp;</th>
+<th align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></th>
+</tr>
+<tr>
+<th rowspan = "2">Signe de<br>&nbsp;&nbsp;&nbsp;f'(x)&nbsp;&nbsp;&nbsp;</th>
+<td rowspan = "2" align="center">&nbsp;&nbsp;</td>
+<td align="center"><div id="Reponse25" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+<td align="center"><div id="Reponse26" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+<td align="center"><div id="Reponse27" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+<td align="center"><div id="Reponse28" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+<td align="center"><div id="Reponse29" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+<td rowspan = "2" align="center">&nbsp;&nbsp;</td>
+</tr>
+<tr>
+
+<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="20" height ="20" style ="border :0px solid black"> 
+<g id="Rep25" >
+<circle cx="10" cy="10" r="3" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="20" height ="20" style ="border :0px solid black"> 
+<g id="Rep26" >
+<circle cx="10" cy="10" r="3" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="20" height ="20" style ="border :0px solid black"> 
+<g id="Rep27" >
+<circle cx="10" cy="10" r="3" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="20" height ="20" style ="border :0px solid black"> 
+<g id="Rep28" >
+<circle cx="10" cy="10" r="3" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="20" height ="20" style ="border :0px solid black"> 
+<g id="Rep29" >
+<circle cx="10" cy="10" r="3" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+
+</tr>
+<tr>
+<th rowspan = "3">&nbsp;&nbsp;&nbsp;f(x)&nbsp;&nbsp;&nbsp;</th>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+<td align="center">&nbsp;&nbsp;&nbsp;</td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+<td align="center">&nbsp;&nbsp;&nbsp;</td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+<td align="center">&nbsp;&nbsp;&nbsp;</td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+<td align="center"><div id="Reponse30" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+<td>&nbsp;</td>
+<td align="center"><div id="Reponse31" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+<td>&nbsp;</td>
+<td align="center"><div id="Reponse32" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+<td>&nbsp;</td>
+</tr>
+<tr>
+
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="20" height ="20" style ="border :0px solid black"> 
+<g id="Rep30" >
+<circle cx="10" cy="10" r="3" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="20" height ="20" style ="border :0px solid black"> 
+<g id="Rep31" >
+<circle cx="10" cy="10" r="3" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="20" height ="20" style ="border :0px solid black"> 
+<g id="Rep32" >
+<circle cx="10" cy="10" r="3" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+</table><br><br>
+<table >
+<tr>
+<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images/Plus.JPG" alt="Plus.JPG" id="Plus"></td>
+<td>&nbsp;&nbsp;&nbsp;</td>
+<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images/Nulle.JPG" alt="Nulle.JPG" id="Nulle"></td>
+<td>&nbsp;&nbsp;&nbsp;</td>
+<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images/Moins.JPG" alt="Moins.JPG" id="Moins"></td>
+<td>&nbsp;&nbsp;&nbsp;</td>
+<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images/fc.JPG" alt="fc.JPG" id="fc"></td>
+<td>&nbsp;&nbsp;&nbsp;</td>
+<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images/fd.JPG" alt="fd.JPG" id="fd"></td>
+</tr>
+</table></center></form><br><br>
+</h3>
+<center><sommaire><a href= "Degre_3_action.html#Part0">Retour au sommaire</a></sommaire><br></center>
+<div id = "Part17">
+<h2><souligne>V) Problème:</souligne></h2>
+</div>
+<h3>
+Une étude a été menée par une entreprise de logistique afin de connaître le nombre de camions qui entrent dans 
+l’entrepôt à une heure donnée de la journée. Cette étude a conduit à modéliser le nombre N de camions entrant dans 
+l’entrepôt à l’heure t par la relation : N = 0,1t<sup>3</sup> – 3,6t<sup>2</sup> + 40,5t – 121. L’entreprise 
+réceptionne les camions entre 5 h et 17 h.<br><br>
+<center><p class="consigne"><u>a)	1ère partie : Fonction et inéquation :</u> Répondre aux questions.
+<rouge>On mettra les opérateurs + ou - dans les cases vertes et les puissances dans les cases rouges, on ne reporte ici que le résultat, x est obligatoirement écrit en minuscule. 
+On dispose les symboles par glisser, déposer. Ne rien mettre dans les cases sensées être vides...</rouge><br> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction12()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Tableau des dérivées" onclick="OuvrirFenetre('Tableau_derivee_3.html')" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_degre_3.html#aide_degre_3_12')" type="button"> <rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci. 
+Un bouton rouge apparait sous les cases contenant des symboles faux...</rouge>
+</p></center>
+<form name="form12">
+On considère la fonction f(x) correspondant au polynôme précédent. 
+f(x) = 0,1x<sup>3</sup> – 3,6x<sup>2</sup> + 40,5x – 121. <br><br> Déterminer le domaine d’étude de la fonction. 
+<center>D<sub>f</sub> = [<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> ; 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">].</center><br><br>
+Calculer f’(x) où f’(x) désigne la fonction dérivée de f.<br><br>
+<center>f'(x) = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">
+<sup><input style = "text-align: center; background-color:rgb(255, 127, 80)" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"></sup>
+&nbsp;<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">
+&nbsp;<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"><br><br></center>
+Compléter le tableau de variation de f(x) <br><br>
+<center><table border="2" cellpadding="2" cellspacing="2" >
+<tr>
+<th>&nbsp;&nbsp;&nbsp;x&nbsp;&nbsp;&nbsp;</th>
+<th align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></th>
+<th align="center">&nbsp;&nbsp;</th>
+<th align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></th>
+<th align="center">&nbsp;&nbsp;</th>
+<th align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></th>
+<th align="center">&nbsp;&nbsp;</th>
+<th align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></th>
+</tr>
+<tr>
+<th rowspan = "2">Signe de<br>&nbsp;&nbsp;&nbsp;f'(x)&nbsp;&nbsp;&nbsp;</th>
+<td rowspan = "2" align="center">&nbsp;&nbsp;</td>
+<td align="center"><div id="Reponse33" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+<td align="center"><div id="Reponse34" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+<td align="center"><div id="Reponse35" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+<td align="center"><div id="Reponse36" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+<td align="center"><div id="Reponse37" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+<td rowspan = "2" align="center">&nbsp;&nbsp;</td>
+</tr>
+<tr>
+<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="20" height ="20" style ="border :0px solid black"> 
+<g id="Rep33" >
+<circle cx="10" cy="10" r="3" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="20" height ="20" style ="border :0px solid black"> 
+<g id="Rep34" >
+<circle cx="10" cy="10" r="3" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="20" height ="20" style ="border :0px solid black"> 
+<g id="Rep35" >
+<circle cx="10" cy="10" r="3" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="20" height ="20" style ="border :0px solid black"> 
+<g id="Rep36" >
+<circle cx="10" cy="10" r="3" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="20" height ="20" style ="border :0px solid black"> 
+<g id="Rep37" >
+<circle cx="10" cy="10" r="3" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+</tr>
+<tr>
+<th rowspan = "3">&nbsp;&nbsp;&nbsp;f(x)&nbsp;&nbsp;&nbsp;</th>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+<td align="center">&nbsp;&nbsp;&nbsp;</td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+<td align="center">&nbsp;&nbsp;&nbsp;</td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+<td align="center">&nbsp;&nbsp;&nbsp;</td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+<td align="center"><div id="Reponse38" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+<td>&nbsp;</td>
+<td align="center"><div id="Reponse39" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+<td>&nbsp;</td>
+<td align="center"><div id="Reponse40" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+<td>&nbsp;</td>
+</tr>
+<tr>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="20" height ="20" style ="border :0px solid black"> 
+<g id="Rep38" >
+<circle cx="10" cy="10" r="3" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="20" height ="20" style ="border :0px solid black"> 
+<g id="Rep39" >
+<circle cx="10" cy="10" r="3" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="20" height ="20" style ="border :0px solid black"> 
+<g id="Rep40" >
+<circle cx="10" cy="10" r="3" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+</table><br><br>
+<table >
+<tr>
+<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images/Plus.JPG" alt="Plus.JPG" id="Plus"></td>
+<td>&nbsp;&nbsp;&nbsp;</td>
+<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images/Nulle.JPG" alt="Nulle.JPG" id="Nulle"></td>
+<td>&nbsp;&nbsp;&nbsp;</td>
+<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images/Moins.JPG" alt="Moins.JPG" id="Moins"></td>
+<td>&nbsp;&nbsp;&nbsp;</td>
+<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images/fc.JPG" alt="fc.JPG" id="fc"></td>
+<td>&nbsp;&nbsp;&nbsp;</td>
+<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images/fd.JPG" alt="fd.JPG" id="fd"></td>
+</tr>
+</table></center></form><br><br>
+<center><p class="consigne"><u>b)	2ème partie : Exploitation des résultats :</u> Répondre aux questions. <rouge>Toutes les cases doivent contenir une valeur.</rouge><br> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction13()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_degre_3.html#aide_degre_3_13')" type="button"> <rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form13">
+- Indiquer à quelle heure le nombre de camions entrant dans l’entrepôt est le plus grand. Quel est le nombre de camions 
+le plus grand entrant dans l’entrepôt ?<br><br>
+Le plus grand nombre de camions qui entrent dans l'entrepôt est <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">.
+Ils entrent à <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> h 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> min.<br><br>
+- L’entrepôt ne peut recevoir que 21 camions devant les quais. Préciser l’intervalle de temps durant lequel des 
+camions devront rester en attente devant l’entrepôt (arrondir à la demi-heure). Pour répondre à cette question, 
+il faut tracer une droite. Quelle est son équation ?<br><br>
+Il faut tracer la droite d’équation y = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">.<br><br>
+Les camions devront rester en attente devant l’entrepôt de <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">
+ h <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> 
+ min à <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> 
+ h <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> min. (On utilise la fonction trace de la calculatrice, Geogebra est plus précis...).<br><br>
+- Deux portes de l’entrepôt sont tombées en panne, les quais pouvant recevoir deux camions sont donc inutilisables. 
+Préciser l’intervalle de temps durant lequel des camions devant rester en attente devant l’entrepôt (arrondir à la 
+demi-heure). <br><br>
+Le nombre maximum de camions pouvant entrer dans l’entrepôt est <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">. On effectue la même démarche que 
+précédemment.<br><br>
+Les camions devront rester en attente devant l’entrepôt entre <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> h 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> min. et 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> h 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> min.<br><br> 
+</form>
+</h3>
+<center><sommaire><a href= "Degre_3_action.html#Part0">Retour au sommaire</a></sommaire><br></center>
+
+
+<br><br><br><br><br><br><br><br><br><br><br><br>
+
+</body>
+</html>

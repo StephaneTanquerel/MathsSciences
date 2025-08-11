@@ -1,0 +1,1219 @@
+﻿<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html lang="fr">
+<?xml version="1.0" encoding="utf-8"?> 
+<head>
+ <meta charset="utf-8" />
+        <link rel="stylesheet" href="Style_Mouvements.css" />
+  <title>Mouvements.</title>
+
+  <script type="text/javascript">
+   
+  function OnDragStart (target, evt)
+    {
+      evt.dataTransfer.effectAllowed = "copy";
+      evt.dataTransfer.setData("IdElement", target.id);
+      return false;
+    } 
+    function OnDropTarget (target, evt) {
+      var id = evt.dataTransfer.getData("IdElement");
+	  evt.dataTransfer.dropEffect = "copy";
+	  target.replaceChild(document.getElementById(id).cloneNode(true), target.childNodes[0]);
+	  evt.preventDefault();
+      return false;  
+    }
+	function OnBadDropTarget(target, evt) {
+      var id = evt.dataTransfer.getData("IdElement");
+      evt.dataTransfer.dropEffect = "copy";
+      //alert("vous ne pouvez pas le déposer ici");
+      evt.preventDefault();
+      return false;  
+    }
+	function OnDropTargetOutils (target, evt){
+    	var image = new Image();
+    	image.src = localStorage.getItem('SrcCarte');
+    	image.id = localStorage.getItem('IdCarte');
+     	target.replaceChild(image, target.childNodes[0]);
+      	evt.preventDefault();
+      	return false;  
+    }
+  
+function OuvrirFenetre(page) 
+	{
+	window.open(page,"popup","scrollbars=yes,left=300,width=400,height=500,");
+	}
+function fermer() { 
+	opener=self; 
+	self.close(); 
+	} 
+  
+function FuncBtnOver(Btn){
+if (Btn.className != 'FuncButtonDown'){Btn.className = 'FuncButtonUp';}
+}
+function FuncBtnOut(Btn){
+Btn.className = 'FuncButton';
+}
+function FuncBtnDown(Btn){
+Btn.className = 'FuncButtonDown';
+}
+function noVirgule(obj)
+{
+obj.value=obj.value.replace(/,/g,'.');
+obj.value=obj.value.replace(/ /g,'');
+}
+
+function correction1(){
+		if (document.form1.elements[0].value == "ex12") {document.form1.elements[0].style.color ="black"}
+		else {document.form1.elements[0].style.color ="red"};
+		if (document.form1.elements[1].value == "ex11") {document.form1.elements[1].style.color ="black"}
+		else {document.form1.elements[1].style.color ="red"};
+		if ((document.form1.elements[0].value == "ex12") && (document.form1.elements[1].value == "ex11")){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction2(){
+		if (document.form2.elements[0].value == "ex22") {document.form2.elements[0].style.color ="black"}
+		else {document.form2.elements[0].style.color ="red"};
+		if (document.form2.elements[0].value == "ex22"){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction3(){
+		if (document.form3.elements[0].value == "ex1_22") {document.form3.elements[0].style.color ="black"}
+		else {document.form3.elements[0].style.color ="red"};
+		if (document.form3.elements[1].value == "ex1_24") {document.form3.elements[1].style.color ="black"}
+		else {document.form3.elements[1].style.color ="red"};
+		if ((document.form3.elements[0].value == "ex1_22") && (document.form3.elements[1].value == "ex1_24")){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction4(){
+		if (document.form4.elements[0].value == 135) {document.form4.elements[0].style.color ="black"}
+		else {document.form4.elements[0].style.color ="red"};
+		if (document.form4.elements[1].value == 2.25) {document.form4.elements[1].style.color ="black"}
+		else {document.form4.elements[1].style.color ="red"};
+		if (document.form4.elements[2].value == 60) {document.form4.elements[2].style.color ="black"}
+		else {document.form4.elements[2].style.color ="red"};
+		if (document.form4.elements[3].value == 135) {document.form4.elements[3].style.color ="black"}
+		else {document.form4.elements[3].style.color ="red"};
+		if (document.form4.elements[4].value == 2.25) {document.form4.elements[4].style.color ="black"}
+		else {document.form4.elements[4].style.color ="red"};
+		if (document.form4.elements[5].value == 399) {document.form4.elements[5].style.color ="black"}
+		else {document.form4.elements[5].style.color ="red"};
+		if (document.form4.elements[6].value == 2.25) {document.form4.elements[6].style.color ="black"}
+		else {document.form4.elements[6].style.color ="red"};
+		if (document.form4.elements[7].value == 177.33) {document.form4.elements[7].style.color ="black"}
+		else {document.form4.elements[7].style.color ="red"};
+		if (document.form4.elements[8].value == 177.33) {document.form4.elements[8].style.color ="black"}
+		else {document.form4.elements[8].style.color ="red"};
+		if (document.form4.elements[9].value == 177330) {document.form4.elements[9].style.color ="black"}
+		else {document.form4.elements[9].style.color ="red"};
+		if (document.form4.elements[10].value == 3600) {document.form4.elements[10].style.color ="black"}
+		else {document.form4.elements[10].style.color ="red"};
+		if (document.form4.elements[11].value == 177330) {document.form4.elements[11].style.color ="black"}
+		else {document.form4.elements[11].style.color ="red"};
+		if (document.form4.elements[12].value == 3600) {document.form4.elements[12].style.color ="black"}
+		else {document.form4.elements[12].style.color ="red"};
+		if (document.form4.elements[13].value == 49.26) {document.form4.elements[13].style.color ="black"}
+		else {document.form4.elements[13].style.color ="red"};
+		if ((document.form4.elements[0].value == 135) && (document.form4.elements[1].value == 2.25)
+		&& (document.form4.elements[2].value == 60) && (document.form4.elements[3].value == 135)
+		&& (document.form4.elements[4].value == 2.25) && (document.form4.elements[5].value == 399)
+		&& (document.form4.elements[6].value == 2.25) && (document.form4.elements[7].value == 177.33)
+		&& (document.form4.elements[8].value == 177.33) && (document.form4.elements[9].value == 177330)
+		&& (document.form4.elements[10].value == 3600) && (document.form4.elements[11].value == 177330)
+		&& (document.form4.elements[12].value == 3600) && (document.form4.elements[13].value == 49.26)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}		
+function correction5(){
+		if (document.form5.elements[0].value == 1.5) {document.form5.elements[0].style.color ="black"}
+		else {document.form5.elements[0].style.color ="red"};
+		if (document.form5.elements[1].value == 1.5) {document.form5.elements[1].style.color ="black"}
+		else {document.form5.elements[1].style.color ="red"};
+		if (document.form5.elements[2].value == 1.5) {document.form5.elements[2].style.color ="black"}
+		else {document.form5.elements[2].style.color ="red"};
+		if (document.form5.elements[3].value == 1.5) {document.form5.elements[3].style.color ="black"}
+		else {document.form5.elements[3].style.color ="red"};
+		if (document.form5.elements[4].value == 1.5) {document.form5.elements[4].style.color ="black"}
+		else {document.form5.elements[4].style.color ="red"};
+		if (document.form5.elements[5].value == 1.5) {document.form5.elements[5].style.color ="black"}
+		else {document.form5.elements[5].style.color ="red"};
+		if (document.form5.elements[6].value == 40) {document.form5.elements[6].style.color ="black"}
+		else {document.form5.elements[6].style.color ="red"};
+		if (document.form5.elements[7].value == 0.0375) {document.form5.elements[7].style.color ="black"}
+		else {document.form5.elements[7].style.color ="red"};
+		if (document.form5.elements[8].value == 1.5) {document.form5.elements[8].style.color ="black"}
+		else {document.form5.elements[8].style.color ="red"};
+		if (document.form5.elements[9].value == 40) {document.form5.elements[9].style.color ="black"}
+		else {document.form5.elements[9].style.color ="red"};
+		if (document.form5.elements[10].value == 0.0375) {document.form5.elements[10].style.color ="black"}
+		else {document.form5.elements[10].style.color ="red"};
+		if (document.form5.elements[11].value == 1.5) {document.form5.elements[11].style.color ="black"}
+		else {document.form5.elements[11].style.color ="red"};
+		if (document.form5.elements[12].value == 40) {document.form5.elements[12].style.color ="black"}
+		else {document.form5.elements[12].style.color ="red"};
+		if (document.form5.elements[13].value == 0.0375) {document.form5.elements[13].style.color ="black"}
+		else {document.form5.elements[13].style.color ="red"};
+		if (document.form5.elements[14].value == 1.5) {document.form5.elements[14].style.color ="black"}
+		else {document.form5.elements[14].style.color ="red"};
+		if (document.form5.elements[15].value == 40) {document.form5.elements[15].style.color ="black"}
+		else {document.form5.elements[15].style.color ="red"};
+		if (document.form5.elements[16].value == 0.0375) {document.form5.elements[16].style.color ="black"}
+		else {document.form5.elements[16].style.color ="red"};
+		if (document.form5.elements[17].value == 1.5) {document.form5.elements[17].style.color ="black"}
+		else {document.form5.elements[17].style.color ="red"};
+		if (document.form5.elements[18].value == 40) {document.form5.elements[18].style.color ="black"}
+		else {document.form5.elements[18].style.color ="red"};
+		if (document.form5.elements[19].value == 0.0375) {document.form5.elements[19].style.color ="black"}
+		else {document.form5.elements[19].style.color ="red"};
+		if ((document.form5.elements[0].value == 1.5) && (document.form5.elements[1].value == 1.5)
+		&& (document.form5.elements[2].value == 1.5) && (document.form5.elements[3].value == 1.5)
+		&& (document.form5.elements[4].value == 1.5) && (document.form5.elements[5].value == 1.5)
+		&& (document.form5.elements[6].value == 40) && (document.form5.elements[7].value == 0.0375)
+		&& (document.form5.elements[8].value == 1.5) && (document.form5.elements[9].value == 40)
+		&& (document.form5.elements[10].value == 0.0375) && (document.form5.elements[11].value == 1.5)
+		&& (document.form5.elements[12].value == 40) && (document.form5.elements[13].value == 0.0375)
+		&& (document.form5.elements[14].value == 1.5) && (document.form5.elements[15].value == 40)
+		&& (document.form5.elements[16].value == 0.0375) && (document.form5.elements[17].value == 1.5)
+		&& (document.form5.elements[18].value == 40) && (document.form5.elements[19].value == 0.0375)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}	
+function correction6(){
+		if (document.form6.elements[0].value == 3) {document.form6.elements[0].style.color ="black"}
+		else {document.form6.elements[0].style.color ="red"};
+		if (document.form6.elements[1].value == 3) {document.form6.elements[1].style.color ="black"}
+		else {document.form6.elements[1].style.color ="red"};
+		if (document.form6.elements[2].value == 3) {document.form6.elements[2].style.color ="black"}
+		else {document.form6.elements[2].style.color ="red"};
+		if (document.form6.elements[3].value == 3) {document.form6.elements[3].style.color ="black"}
+		else {document.form6.elements[3].style.color ="red"};
+		if (document.form6.elements[4].value == 3) {document.form6.elements[4].style.color ="black"}
+		else {document.form6.elements[4].style.color ="red"};
+		if ((document.form6.elements[0].value == 3) && (document.form6.elements[1].value == 3)
+		&& (document.form6.elements[2].value == 3) && (document.form6.elements[3].value == 3)
+		&& (document.form6.elements[4].value == 3)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction7(){
+		if (document.form7.elements[0].value == 2.5) {document.form7.elements[0].style.color ="black"}
+		else {document.form7.elements[0].style.color ="red"};
+		if (document.form7.elements[1].value == 0.025) {document.form7.elements[1].style.color ="black"}
+		else {document.form7.elements[1].style.color ="red"};
+		if (document.form7.elements[2].value == 5.1) {document.form7.elements[2].style.color ="black"}
+		else {document.form7.elements[2].style.color ="red"};
+		if (document.form7.elements[3].value == 0.051) {document.form7.elements[3].style.color ="black"}
+		else {document.form7.elements[3].style.color ="red"};
+		if (document.form7.elements[4].value == 7.8) {document.form7.elements[4].style.color ="black"}
+		else {document.form7.elements[4].style.color ="red"};
+		if (document.form7.elements[5].value == 0.078) {document.form7.elements[5].style.color ="black"}
+		else {document.form7.elements[5].style.color ="red"};
+		if (document.form7.elements[6].value == 10.3) {document.form7.elements[6].style.color ="black"}
+		else {document.form7.elements[6].style.color ="red"};
+		if (document.form7.elements[7].value == 0.103) {document.form7.elements[7].style.color ="black"}
+		else {document.form7.elements[7].style.color ="red"};
+		if (document.form7.elements[8].value == 80) {document.form7.elements[8].style.color ="black"}
+		else {document.form7.elements[8].style.color ="red"};
+		if (document.form7.elements[9].value == 0.08) {document.form7.elements[9].style.color ="black"}
+		else {document.form7.elements[9].style.color ="red"};
+		if (document.form7.elements[10].value ==80) {document.form7.elements[10].style.color ="black"}
+		else {document.form7.elements[10].style.color ="red"};
+		if (document.form7.elements[11].value == 0.08) {document.form7.elements[11].style.color ="black"}
+		else {document.form7.elements[11].style.color ="red"};
+		if (document.form7.elements[12].value == 80) {document.form7.elements[12].style.color ="black"}
+		else {document.form7.elements[12].style.color ="red"};
+		if (document.form7.elements[13].value == 0.08) {document.form7.elements[13].style.color ="black"}
+		else {document.form7.elements[13].style.color ="red"};
+		if (document.form7.elements[14].value == 80) {document.form7.elements[14].style.color ="black"}
+		else {document.form7.elements[14].style.color ="red"};
+		if (document.form7.elements[15].value == 0.08) {document.form7.elements[15].style.color ="black"}
+		else {document.form7.elements[15].style.color ="red"};
+		if (document.form7.elements[16].value == 0.3125) {document.form7.elements[16].style.color ="black"}
+		else {document.form7.elements[16].style.color ="red"};
+		if (document.form7.elements[17].value == 0.6375) {document.form7.elements[17].style.color ="black"}
+		else {document.form7.elements[17].style.color ="red"};
+		if (document.form7.elements[18].value == 0.975) {document.form7.elements[18].style.color ="black"}
+		else {document.form7.elements[18].style.color ="red"};
+		if (document.form7.elements[19].value == 1.2875) {document.form7.elements[19].style.color ="black"}
+		else {document.form7.elements[19].style.color ="red"};
+		if ((document.form7.elements[0].value == 2.5) && (document.form7.elements[1].value == 0.025)
+		&& (document.form7.elements[2].value == 5.1) && (document.form7.elements[3].value == 0.051)
+		&& (document.form7.elements[4].value == 7.8) && (document.form7.elements[5].value == 0.078)
+		&& (document.form7.elements[6].value == 10.3) && (document.form7.elements[7].value == 0.103)
+		&& (document.form7.elements[8].value == 80) && (document.form7.elements[9].value == 0.08)
+		&& (document.form7.elements[10].value == 80) && (document.form7.elements[11].value == 0.08)
+		&& (document.form7.elements[12].value == 80) && (document.form7.elements[13].value == 0.08)
+		&& (document.form7.elements[14].value == 80) && (document.form7.elements[15].value == 0.08)
+		&& (document.form7.elements[16].value == 0.3125) && (document.form7.elements[17].value == 0.6375)
+		&& (document.form7.elements[18].value == 0.975) && (document.form7.elements[19].value == 1.2875)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction8(){
+		if (document.form8.elements[0].value == 0.3) {document.form8.elements[0].style.color ="black"}
+		else {document.form8.elements[0].style.color ="red"};
+		if (document.form8.elements[1].value == 0.6) {document.form8.elements[1].style.color ="black"}
+		else {document.form8.elements[1].style.color ="red"};
+		if (document.form8.elements[2].value == 0.9) {document.form8.elements[2].style.color ="black"}
+		else {document.form8.elements[2].style.color ="red"};
+		if (document.form8.elements[3].value == 1.2) {document.form8.elements[3].style.color ="black"}
+		else {document.form8.elements[3].style.color ="red"};
+		if (document.form8.elements[4].value == "exp1_23") {document.form8.elements[4].style.color ="black"}
+		else {document.form8.elements[4].style.color ="red"};
+		if (document.form8.elements[5].value == 0.3) {document.form8.elements[5].style.color ="black"}
+		else {document.form8.elements[5].style.color ="red"};
+		if (document.form8.elements[6].value == 0.3) {document.form8.elements[6].style.color ="black"}
+		else {document.form8.elements[6].style.color ="red"};
+		if (document.form8.elements[7].value == 0.3) {document.form8.elements[7].style.color ="black"}
+		else {document.form8.elements[7].style.color ="red"};
+		if ((document.form8.elements[0].value == 0.3) && (document.form8.elements[1].value == 0.6)
+		&& (document.form8.elements[2].value == 0.9) && (document.form8.elements[3].value == 1.2)
+		&& (document.form8.elements[4].value == "exp1_23") && (document.form8.elements[5].value == 0.3)
+		&& (document.form8.elements[6].value == 0.3) && (document.form8.elements[7].value == 0.3)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction9(){
+		if (document.form9.elements[0].value == 2) {document.form9.elements[0].style.color ="black"}
+		else {document.form9.elements[0].style.color ="red"};
+		if (document.form9.elements[1].value == 4) {document.form9.elements[1].style.color ="black"}
+		else {document.form9.elements[1].style.color ="red"};
+		if (document.form9.elements[2].value == 6) {document.form9.elements[2].style.color ="black"}
+		else {document.form9.elements[2].style.color ="red"};
+		if (document.form9.elements[3].value == "") {document.form9.elements[3].style.color ="black"}
+		else {document.form9.elements[3].style.color ="red"};
+		if (document.form9.elements[4].value == "") {document.form9.elements[4].style.color ="black"}
+		else {document.form9.elements[4].style.color ="red"};
+		if (document.form9.elements[5].value == "") {document.form9.elements[5].style.color ="black"}
+		else {document.form9.elements[5].style.color ="red"};
+		if (document.form9.elements[6].value == "") {document.form9.elements[6].style.color ="black"}
+		else {document.form9.elements[6].style.color ="red"};
+		if (document.form9.elements[7].value == 1) {document.form9.elements[7].style.color ="black"}
+		else {document.form9.elements[7].style.color ="red"};
+		if (document.form9.elements[8].value == 5) {document.form9.elements[8].style.color ="black"}
+		else {document.form9.elements[8].style.color ="red"};
+		if (document.form9.elements[9].value == "") {document.form9.elements[9].style.color ="black"}
+		else {document.form9.elements[9].style.color ="red"};
+		if (document.form9.elements[10].value == "") {document.form9.elements[10].style.color ="black"}
+		else {document.form9.elements[10].style.color ="red"};
+		if (document.form9.elements[11].value == "") {document.form9.elements[11].style.color ="black"}
+		else {document.form9.elements[11].style.color ="red"};
+		if (document.form9.elements[12].value == "") {document.form9.elements[12].style.color ="black"}
+		else {document.form9.elements[12].style.color ="red"};
+		if (document.form9.elements[13].value == "") {document.form9.elements[13].style.color ="black"}
+		else {document.form9.elements[13].style.color ="red"};
+		if (document.form9.elements[14].value == 3) {document.form9.elements[14].style.color ="black"}
+		else {document.form9.elements[14].style.color ="red"};
+		if (document.form9.elements[15].value == 7) {document.form9.elements[15].style.color ="black"}
+		else {document.form9.elements[15].style.color ="red"};
+		if (document.form9.elements[16].value == "") {document.form9.elements[16].style.color ="black"}
+		else {document.form9.elements[16].style.color ="red"};
+		if (document.form9.elements[17].value == "") {document.form9.elements[17].style.color ="black"}
+		else {document.form9.elements[17].style.color ="red"};
+		if (document.form9.elements[18].value == "") {document.form9.elements[18].style.color ="black"}
+		else {document.form9.elements[18].style.color ="red"};
+		if (document.form9.elements[19].value == "") {document.form9.elements[19].style.color ="black"}
+		else {document.form9.elements[19].style.color ="red"};
+		if (document.form9.elements[20].value == "") {document.form9.elements[20].style.color ="black"}
+		else {document.form9.elements[20].style.color ="red"};
+		if (document.form9.elements[21].value == "ex4_2") {document.form9.elements[21].style.color ="black"}
+		else {document.form9.elements[21].style.color ="red"};
+		if (document.form9.elements[22].value == "ex4_6") {document.form9.elements[22].style.color ="black"}
+		else {document.form9.elements[22].style.color ="red"};
+		if (document.form9.elements[23].value == 2) {document.form9.elements[23].style.color ="black"}
+		else {document.form9.elements[23].style.color ="red"};
+		if (document.form9.elements[24].value == "ex4_21") {document.form9.elements[24].style.color ="black"}
+		else {document.form9.elements[24].style.color ="red"};
+		if (document.form9.elements[25].value == 6) {document.form9.elements[25].style.color ="black"}
+		else {document.form9.elements[25].style.color ="red"};
+		if (document.form9.elements[26].value == 7.5) {document.form9.elements[26].style.color ="black"}
+		else {document.form9.elements[26].style.color ="red"};
+		if (document.form9.elements[27].value == 5) {document.form9.elements[27].style.color ="black"}
+		else {document.form9.elements[27].style.color ="red"};
+		if (document.form9.elements[28].value == 1.5) {document.form9.elements[28].style.color ="black"}
+		else {document.form9.elements[28].style.color ="red"};
+		if (document.form9.elements[29].value == 1.5) {document.form9.elements[29].style.color ="black"}
+		else {document.form9.elements[29].style.color ="red"};
+		if (document.form9.elements[30].value == 90) {document.form9.elements[30].style.color ="black"}
+		else {document.form9.elements[30].style.color ="red"};
+		if ((document.form9.elements[0].value == 2) && (document.form9.elements[1].value == 4)
+		&& (document.form9.elements[2].value == 6) && (document.form9.elements[3].value == "")
+		&& (document.form9.elements[4].value == "") && (document.form9.elements[5].value == "")
+		&& (document.form9.elements[6].value == "") && (document.form9.elements[7].value == 1)
+		&& (document.form9.elements[8].value == 5) && (document.form9.elements[9].value == "")
+		&& (document.form9.elements[10].value == "") && (document.form9.elements[11].value == "")
+		&& (document.form9.elements[12].value == "") && (document.form9.elements[13].value == "")
+		&& (document.form9.elements[14].value == 3) && (document.form9.elements[15].value == 7)
+		&& (document.form9.elements[16].value == "") && (document.form9.elements[17].value == "")
+		&& (document.form9.elements[18].value == "") && (document.form9.elements[19].value == "")
+		&& (document.form9.elements[20].value == "") && (document.form9.elements[21].value == "ex4_2")
+		&& (document.form9.elements[22].value == "ex4_6") && (document.form9.elements[23].value == 2)
+		&& (document.form9.elements[24].value == "ex4_21") && (document.form9.elements[25].value == 6)
+		&& (document.form9.elements[26].value == 7.5) && (document.form9.elements[27].value == 5)
+		&& (document.form9.elements[28].value == 1.5) && (document.form9.elements[29].value == 1.5)
+		&& (document.form9.elements[30].value == 90)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction10(){
+		if (document.form10.elements[0].value == 0.5) {document.form10.elements[0].style.color ="black"}
+		else {document.form10.elements[0].style.color ="red"};
+		if (document.form10.elements[1].value == 1) {document.form10.elements[1].style.color ="black"}
+		else {document.form10.elements[1].style.color ="red"};
+		if (document.form10.elements[2].value == 1.5) {document.form10.elements[2].style.color ="black"}
+		else {document.form10.elements[2].style.color ="red"};
+		if (document.form10.elements[3].value == 2) {document.form10.elements[3].style.color ="black"}
+		else {document.form10.elements[3].style.color ="red"};
+		if (document.form10.elements[4].value == 2) {document.form10.elements[4].style.color ="black"}
+		else {document.form10.elements[4].style.color ="red"};
+		if (document.form10.elements[5].value == 2) {document.form10.elements[5].style.color ="black"}
+		else {document.form10.elements[5].style.color ="red"};
+		if (document.form10.elements[6].value == 2) {document.form10.elements[6].style.color ="black"}
+		else {document.form10.elements[6].style.color ="red"};
+		if (document.form10.elements[7].value == 1.5) {document.form10.elements[7].style.color ="black"}
+		else {document.form10.elements[7].style.color ="red"};
+		if (document.form10.elements[8].value == 1) {document.form10.elements[8].style.color ="black"}
+		else {document.form10.elements[8].style.color ="red"};
+		if (document.form10.elements[9].value == 0.5) {document.form10.elements[9].style.color ="black"}
+		else {document.form10.elements[9].style.color ="red"};
+		if (document.form10.elements[10].value == 0.5) {document.form10.elements[10].style.color ="black"}
+		else {document.form10.elements[10].style.color ="red"};
+		if (document.form10.elements[11].value == 1) {document.form10.elements[11].style.color ="black"}
+		else {document.form10.elements[11].style.color ="red"};
+		if (document.form10.elements[12].value == 1.5) {document.form10.elements[12].style.color ="black"}
+		else {document.form10.elements[12].style.color ="red"};
+		if (document.form10.elements[13].value == 2) {document.form10.elements[13].style.color ="black"}
+		else {document.form10.elements[13].style.color ="red"};
+		if (document.form10.elements[14].value == 2) {document.form10.elements[14].style.color ="black"}
+		else {document.form10.elements[14].style.color ="red"};
+		if (document.form10.elements[15].value == 2) {document.form10.elements[15].style.color ="black"}
+		else {document.form10.elements[15].style.color ="red"};
+		if (document.form10.elements[16].value == 2) {document.form10.elements[16].style.color ="black"}
+		else {document.form10.elements[16].style.color ="red"};
+		if (document.form10.elements[17].value == 1.5) {document.form10.elements[17].style.color ="black"}
+		else {document.form10.elements[17].style.color ="red"};
+		if (document.form10.elements[18].value == 1) {document.form10.elements[18].style.color ="black"}
+		else {document.form10.elements[18].style.color ="red"};
+		if (document.form10.elements[19].value == 0.5) {document.form10.elements[19].style.color ="black"}
+		else {document.form10.elements[19].style.color ="red"};
+		if ((document.form10.elements[0].value == 0.5) && (document.form10.elements[1].value == 1)
+		&& (document.form10.elements[2].value == 1.5) && (document.form10.elements[3].value == 2)
+		&& (document.form10.elements[4].value == 2) && (document.form10.elements[5].value == 2)
+		&& (document.form10.elements[6].value == 2) && (document.form10.elements[7].value == 1.5)
+		&& (document.form10.elements[8].value == 1) && (document.form10.elements[9].value == 0.5)
+		&& (document.form10.elements[10].value == 0.5) && (document.form10.elements[11].value == 1)
+		&& (document.form10.elements[12].value == 1.5) && (document.form10.elements[13].value == 2)
+		&& (document.form10.elements[14].value == 2) && (document.form10.elements[15].value == 2)
+		&& (document.form10.elements[16].value == 2) && (document.form10.elements[17].value == 1.5)
+		&& (document.form10.elements[18].value == 1) && (document.form10.elements[19].value == 0.5)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction11(){
+		if (document.form11.elements[0].value == "ex4_2b") {document.form11.elements[0].style.color ="black"}
+		else {document.form11.elements[0].style.color ="red"};
+		if (document.form11.elements[1].value == "ex4_3b") {document.form11.elements[1].style.color ="black"}
+		else {document.form11.elements[1].style.color ="red"};
+		if (document.form11.elements[2].value == "ex4_1b") {document.form11.elements[2].style.color ="black"}
+		else {document.form11.elements[2].style.color ="red"};
+		if (document.form11.elements[3].value == "ex4_2b") {document.form11.elements[3].style.color ="black"}
+		else {document.form11.elements[3].style.color ="red"};
+		if (document.form11.elements[4].value == "ex4_3b") {document.form11.elements[4].style.color ="black"}
+		else {document.form11.elements[4].style.color ="red"};
+		if (document.form11.elements[5].value == "ex4_1b") {document.form11.elements[5].style.color ="black"}
+		else {document.form11.elements[5].style.color ="red"};
+		if (document.form11.elements[6].value == 14) {document.form11.elements[6].style.color ="black"}
+		else {document.form11.elements[6].style.color ="red"};
+		if (document.form11.elements[7].value == 10) {document.form11.elements[7].style.color ="black"}
+		else {document.form11.elements[7].style.color ="red"};
+		if (document.form11.elements[8].value == 1.4) {document.form11.elements[8].style.color ="black"}
+		else {document.form11.elements[8].style.color ="red"};
+		if ((document.form11.elements[0].value == "ex4_2b") && (document.form11.elements[1].value == "ex4_3b")
+		&& (document.form11.elements[2].value == "ex4_1b") && (document.form11.elements[3].value == "ex4_2b")
+		&& (document.form11.elements[4].value == "ex4_3b") && (document.form11.elements[5].value == "ex4_1b")
+		&& (document.form11.elements[6].value == 14) && (document.form11.elements[7].value == 10)
+		&& (document.form11.elements[8].value == 1.4)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction12(){
+		if (document.form12.elements[0].value == 120) {document.form12.elements[0].style.color ="black"}
+		else {document.form12.elements[0].style.color ="red"};
+		if (document.form12.elements[1].value == 120) {document.form12.elements[1].style.color ="black"}
+		else {document.form12.elements[1].style.color ="red"};
+		if (document.form12.elements[2].value == 60) {document.form12.elements[2].style.color ="black"}
+		else {document.form12.elements[2].style.color ="red"};
+		if (document.form12.elements[3].value == 2) {document.form12.elements[3].style.color ="black"}
+		else {document.form12.elements[3].style.color ="red"};
+		if (document.form12.elements[4].value == 50) {document.form12.elements[4].style.color ="black"}
+		else {document.form12.elements[4].style.color ="red"};
+		if (document.form12.elements[5].value == 0.5) {document.form12.elements[5].style.color ="black"}
+		else {document.form12.elements[5].style.color ="red"};
+		if (document.form12.elements[6].value == 6.28) {document.form12.elements[6].style.color ="black"}
+		else {document.form12.elements[6].style.color ="red"};
+		if (document.form12.elements[7].value == 6.28) {document.form12.elements[7].style.color ="black"}
+		else {document.form12.elements[7].style.color ="red"};
+		if (document.form12.elements[8].value == 6.28) {document.form12.elements[8].style.color ="black"}
+		else {document.form12.elements[8].style.color ="red"};
+		if (document.form12.elements[9].value == 22608) {document.form12.elements[9].style.color ="black"}
+		else {document.form12.elements[9].style.color ="red"};
+		if (document.form12.elements[10].value == 22608) {document.form12.elements[10].style.color ="black"}
+		else {document.form12.elements[10].style.color ="red"};
+		if (document.form12.elements[11].value == 1000) {document.form12.elements[11].style.color ="black"}
+		else {document.form12.elements[11].style.color ="red"};
+		if (document.form12.elements[12].value == 22.608) {document.form12.elements[12].style.color ="black"}
+		else {document.form12.elements[12].style.color ="red"};
+		if ((document.form12.elements[0].value == 120) && (document.form12.elements[1].value == 120)
+		&& (document.form12.elements[2].value == 60) && (document.form12.elements[3].value == 2)
+		&& (document.form12.elements[4].value == 50) && (document.form12.elements[5].value == 0.5)
+		&& (document.form12.elements[6].value == 6.28) && (document.form12.elements[7].value == 6.28)
+		&& (document.form12.elements[8].value == 6.28) && (document.form12.elements[9].value == 22608)
+		&& (document.form12.elements[10].value == 22608) && (document.form12.elements[11].value == 1000)
+		&& (document.form12.elements[12].value == 22.608)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction13(){
+		if (document.form13.elements[0].value == 7.5) {document.form13.elements[0].style.color ="black"}
+		else {document.form13.elements[0].style.color ="red"};
+		if (document.form13.elements[1].value == 27000) {document.form13.elements[1].style.color ="black"}
+		else {document.form13.elements[1].style.color ="red"};
+		if (document.form13.elements[2].value == 622) {document.form13.elements[2].style.color ="black"}
+		else {document.form13.elements[2].style.color ="red"};
+		if (document.form13.elements[3].value == 0.000622) {document.form13.elements[3].style.color ="black"}
+		else {document.form13.elements[3].style.color ="red"};
+		if (document.form13.elements[4].value == 52.76) {document.form13.elements[4].style.color ="black"}
+		else {document.form13.elements[4].style.color ="red"};
+		if ((document.form13.elements[0].value == 7.5) && (document.form13.elements[1].value == 27000)
+		&& (document.form13.elements[2].value == 622) && (document.form13.elements[3].value == 0.000622)
+		&& (document.form13.elements[4].value == 52.76)){
+			alert("Bien, vous venez de terminer la leçon.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}				
+		
+function cache()
+	{
+	Graphe.style.display = "none";		
+	}	
+
+function cache1()
+	{Graphe.style.display = "none";}
+	
+function voir1()
+	{Graphe.style.display = "block"}
+
+		
+  </script>
+  
+</head>
+<body onload="cache()" ondragover="return false" ondrop="OnBadDropTarget(this, event);" >
+<header>Mouvements.
+<h1>Auteurs: Daniel GENELLE (Maths-Sciences) &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(Optimisé pour Mozilla Firefox.)&nbsp;&nbsp;
+	<div id="fermer"><input value="Fermer cette feuille de cours en action." onclick="window.close()"  type="button"></div>
+	</h1 >
+</header>
+
+<center><p class="consigne">Pour pouvoir lire les mots de vocabulaire cachés (fond jaune), il suffit de passer la souris sur le mot.<br>
+</center></p>
+<center><div id = "Part0">
+<h2><souligne>Sommaire</souligne></h2>
+</div></center>
+<h3>
+<sommaire><a href= "Mouvements.html#Part1">I)	Mouvements et référentiel:</a></sommaire><br>
+<sommaire1><a href= "Mouvements.html#Part2">1)	Situation :</a></sommaire1><br>
+<sommaire1><a href= "Mouvements.html#Part3">2)	Choix d’un repère :</a></sommaire1><br>
+<sommaire1><a href= "Mouvements.html#Part4">3)	La trajectoire :</a></sommaire1><br>
+<sommaire><a href= "Mouvements.html#Part5">II)	Mouvement de translation rectiligne :</a></sommaire><br>
+<sommaire1><a href= "Mouvements.html#Part5">1)	Définition :</a></sommaire1><br>
+<sommaire1><a href= "Mouvements.html#Part6">2)	Vitesses :</a></sommaire1><br>
+<sommaire1><a href= "Mouvements.html#Part7">3)	La trajectoire :</a></sommaire1><br>
+<sommaire2><a href= "Mouvements.html#Part7">a)	Vitesse moyenne :</a></sommaire2><br>
+<sommaire2><a href= "Mouvements.html#Part8">b)	Vitesse instantanée :</a></sommaire2><br>
+<sommaire1><a href= "Mouvements.html#Part9">3)	Mouvement rectiligne uniforme :</a></sommaire1><br>
+<sommaire1><a href= "Mouvements.html#Part10">4)	Mouvement rectiligne varié :</a></sommaire1><br>
+<sommaire><a href= "Mouvements.html#Part11">III)	Mouvement de rotation uniforme autour d’un axe :</a></sommaire><br>
+<sommaire1><a href= "Mouvements.html#Part11">1)	Définition :</a></sommaire1><br>
+<sommaire1><a href= "Mouvements.html#Part12">2)	Période et fréquence de rotation :</a></sommaire1><br>
+<sommaire1><a href= "Mouvements.html#Part13">3)	Relation entre la vitesse linéaire v (m/s) et la fréquence de rotation n (tr/s) :</a></sommaire1><br>
+<br>
+</h3>
+<div id = "Part1">
+<h2><souligne>I)	Mouvements et référentiel :</souligne></h2>
+</div>
+<h3>
+Pour étudier un mouvement, il faut définir :
+<ul>
+<li><span id="rouge">le mobile</span> (objet qui est en mouvement)</li>
+<li><span id="rouge">le référentiel</span> (système par rapport auquel le mobile se déplace)</li>
+</ul>
+<div id = "Part2">
+<h2><souligne2>1)	Situation :</souligne2></h2>
+</div>
+Deux personnes A et B se trouvent immobiles sur un escalier roulant.<br><br>
+<center><img  src="images/Escalator.JPG" alt="Escalator.JPG" id="Escalator"></center><br>
+<center><p class="consigne">Répondre aux questions
+&nbsp;&nbsp;&nbsp;&nbsp;<br>
+<input value="Correction" onclick="correction1()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_Mouvements.html#aide_Mouvements_1')" type="button"> 
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form1">
+Que peut-on dire de A par rapport à B ? A est <select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex11'>mobile</option>
+<option value = 'ex12'>immobile</option></select> par rapport  à B.<br>
+Que peut-on dire de A par rapport au sol ? A est <select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex11'>mobile</option>
+<option value = 'ex12'>immobile</option></select> par rapport au sol.
+</form><br>
+Le mouvement d’un solide est un phénomène <span id="rouge">relatif</span>. Selon le référentiel choisi, le mouvement peut-être différent. 
+Définir un mouvement, c’est pouvoir dire à chaque instant <span id="rouge">la position du mobile par rapport au référentiel choisi</span>. 
+L’étude des mouvements s’appelle <span id="rouge">la cinématique</span>.<br><br>
+<rouge>Conseil: regarde la vidéo ci-dessous par Jérôme Delcroix.</rouge><br>
+<a href="https://www.youtube.com/watch?v=SFBVYWRDsKA" title="Notion de référentiel  " target="_blank">Vidéo : Notion de référentiel  : ( 2 min 43 )</a><br><br>
+</h3>
+<center><sommaire><a href= "Mouvements.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<div id = "Part3">
+<h2><souligne2>2)	Choix d’un repère :</souligne2></h2>
+</div>
+<h3>
+L’étude d’un mouvement nécessite le choix :
+<ul>
+<li><span id="rouge">d’un repère de temps</span></li>
+<li><span id="rouge">d’un repère d’espace</span></li>
+</ul>
+Selon le mouvement, le repère peut être constitué par :
+<ul>
+<li><span id="rouge">un axe (mouvement rectiligne ou de translation)</span></li>
+<li><span id="rouge">deux axes (mouvement plan)</span></li>
+<li><span id="rouge">trois axes (mouvement dans l’espace)</span></li>
+</ul>
+</h3>
+<center><sommaire><a href= "Mouvements.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<div id = "Part4">
+<h2><souligne2>3)	La trajectoire :</souligne2></h2>
+</div>
+<h3>
+La trajectoire d’un point d’un mobile est l’ensemble des points qu’il occupe au cours du temps dans le repère choisi. 
+Si la trajectoire représente une droite, on a un mouvement <span id="rouge">rectiligne</span>, si elle représente un cercle, on a un 
+mouvement <span id="rouge">circulaire</span>.<br><br>
+<rouge>Conseil: regarde la vidéo ci-dessous par Paul Olivier.</rouge><br>
+<a href="https://www.youtube.com/watch?v=Zzt6HpCXvnM&list=PLFf1gA-ubk_QB5uxU2tKjrYRcp4P7zd6c" title="Comment décrire un mouvement  " target="_blank">Vidéo : Comment décrire un mouvement : ( 3 min 32 )</a><br><br>
+<center><p class="consigne"><u>Exercice N°1 :</u> Sur une route, deux automobilistes se suivent à la même vitesse. 
+Caractériser la position d’un point de la carrosserie de la première voiture par rapport à un point de la deuxième 
+voiture.
+&nbsp;&nbsp;&nbsp;&nbsp;<br>
+<input value="Correction" onclick="correction2()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_Mouvements.html#aide_Mouvements_2')" type="button"> 
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form2">
+Ces deux points sont <select name = 'ex2'> <option value = 'ex20'></option> <option value = 'ex21'>mobiles</option>
+<option value = 'ex22'>immobiles</option></select> l’un par rapport à l’autre.
+</form></br>
+<center><p class="consigne"><u>Exercice N°2 :</u> Lequel de ces deux graphiques qui représentent la variation de 
+l’abscisse x d’un mobile en fonction du temps t ne peut représenter un mouvement ?
+&nbsp;&nbsp;&nbsp;&nbsp;<br>
+<input value="Correction" onclick="correction3()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_Mouvements.html#aide_Mouvements_3')" type="button"> 
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form3">
+<center><img  src="images/Ex1_2.JPG" alt="Ex1_2.JPG" id="Ex1_2"></center><br>
+Le <select name = 'ex2'> <option value = 'ex1_20'></option> <option value = 'ex1_21'>deuxième</option>
+<option value = 'ex1_22'>premier</option><option value = 'ex1_23'>peut</option>
+<option value = 'ex1_24'>ne peut pas</option></select> car on <select name = 'ex2'> <option value = 'ex1_20'></option> <option value = 'ex1_21'>deuxième</option>
+<option value = 'ex1_22'>premier</option><option value = 'ex1_23'>peut</option>
+<option value = 'ex1_24'>ne peut pas</option></select> remonter le temps.
+</form><br>
+</h3>
+<center><sommaire><a href= "Mouvements.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<div id = "Part5">
+<h2><souligne>II)	Mouvement de translation rectiligne :</souligne></h2>
+<h2><souligne2>1)	Définition :</souligne2></h2>
+</div>
+<h3>
+Un solide est animé d’un mouvement de translation rectiligne lorsque les trajectoires de chacun de ses points sont 
+<span id="rouge">des droites parallèles</span>. Le mouvement d’un point d’un solide définit alors le mouvement de <span id="rouge">l’ensemble</span>.<br>
+<center><img  src="images/Moto.JPG" alt="Moto.JPG" id="Moto"></center><br>
+</h3>
+<center><sommaire><a href= "Mouvements.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<div id = "Part7">
+<h2><souligne2>2)	Vitesses :</souligne2></h2>
+<h2><souligne3>a)	Vitesse moyenne :</souligne3></h2>
+</div>
+<h3>
+La vitesse moyenne est <span id="rouge">le quotient de la distance parcourue d par la durée t du parcours</span>.<br><br>
+<center>
+V<sub>moy</sub> = 
+<table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px"><span class="rouge">&nbsp;d&nbsp;</span>&nbsp;&nbsp;&nbsp;&#8592;&nbsp;<span class="rouge">(en m)</span><br>&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; "><span class="rouge">&nbsp;t&nbsp;</span>&nbsp;&nbsp;&nbsp;&#8592;&nbsp;<span class="rouge">(en s)</span></td>
+		</tr>
+</table>.</center><br>
+L’unité est le m/s, souvent on utilise le km/h.<br><br>
+<rouge>Conseil: regarde la vidéo ci-dessous par Paul Olivier.</rouge><br>
+<a href="https://www.youtube.com/watch?v=hJiBJnFDSVg" title="Calculer vitesse, distance, temps  " target="_blank">Vidéo : Calculer vitesse, distance, temps  : ( 4 min 08 )</a><br><br>
+<center><p class="consigne"><u>Exercice N°3 :</u> Un train part de Paris à t<sub>1</sub> = 18 h 05 min  et arrive à 
+Nantes à t<sub>2</sub> = 20 h 20 min. La distance Paris Nantes est de 399 km. Répondre aux questions.
+&nbsp;&nbsp;&nbsp;&nbsp;<br>
+<input value="Correction" onclick="correction4()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_Mouvements.html#aide_Mouvements_4')" type="button"> 
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form4">
+a) Calculer la durée du trajet en minutes, et la convertir en heures.<br><br>
+<center>Durée du trajet = <input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);"> min.<br><br>
+<table border="1" cellpadding="5" cellspacing="5" >
+	<tr>
+	<th>Heures</th>
+	<td align="center">1</td>
+	<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+	</tr>
+	<tr>
+	<th>Minutes</th>
+	<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+	<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+	</tr>
+</table><br>
+Durée du trajet = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> h.
+</center>
+b) Calculer la vitesse moyenne en km/h. (arrondir au centième)<br><br>
+<center>V<sub>moy</sub> = 
+<table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">&nbsp;d&nbsp;<br>&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; ">&nbsp;t&nbsp;</td>
+		</tr>
+</table> = 
+<table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">&nbsp;<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">&nbsp;<br>&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; ">&nbsp;<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">&nbsp;</td>
+		</tr>
+</table> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);"> km/h.
+</center><br><br>
+c) Après avoir converti la distance de la vitesse moyenne en mètres et le temps en secondes, convertir la vitesse en m/s. (arrondir au centième)<br><br>
+<center>Distance = <input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);"> km = 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);"> m.<br><br>
+Temps = 1 h = <input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);"> s.<br><br>
+Vitesse moyenne = <table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">&nbsp;<input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);">&nbsp;<br>&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; ">&nbsp;<input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);">&nbsp;</td>
+		</tr>
+</table> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> m/s.</center>
+</form><br>
+</h3>
+<center><sommaire><a href= "Mouvements.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<div id = "Part8">
+<h2><souligne3>b)	Vitesse instantanée :</souligne3></h2>
+</div>
+<h3>
+Sur le tableau de bord d’un véhicule, on dispose d’un compteur de vitesse. Celui-ci indique-t-il une vitesse moyenne ?  <span id="rouge">Non il indique une vitesse instantanée</span>.<br><br>
+La vitesse <span id="rouge">instantanée</span> d’un mobile est égale à vitesse de ce mobile au temps t. 
+Lorsque la vitesse instantanée est <span id="rouge">constante</span>, le mouvement est <span id="rouge">uniforme</span>.<br><br>
+</h3>
+<center><sommaire><a href= "Mouvements.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<div id = "Part9">
+<h2><souligne2>3)	Mouvement rectiligne uniforme :</souligne2></h2>
+</div>
+<h3>
+<center><p class="consigne"><u>Exemple :</u> Un mobile se déplace sur une table à coussin d’air. Au cours de l’expérience, 40 ms s’écoulent entre 
+2 traces successives. Répondre aux questions.
+&nbsp;&nbsp;&nbsp;&nbsp;<br>
+<input value="Correction" onclick="correction5()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_Mouvements.html#aide_Mouvements_5')" type="button"> 
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<center><img  src="images/Uniforme.JPG" alt="Uniforme.JPG" id="Uniforme"></center><br>
+<form name="form5">
+a) Mesurer les distances en cm.<br><br>
+<center>P<sub>1</sub>P<sub>2</sub> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> cm. &nbsp;&nbsp;
+P<sub>2</sub>P<sub>3</sub> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> cm.  &nbsp;&nbsp;
+P<sub>3</sub>P<sub>4</sub> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> cm. &nbsp;&nbsp;
+P<sub>4</sub>P<sub>5</sub> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> cm. &nbsp;&nbsp;
+P<sub>5</sub>P<sub>6</sub> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> cm. &nbsp;&nbsp;
+</center><br><br>
+b) Déterminer les vitesses moyennes (en cm/ms) entre deux positions successives.<br><br>
+<center>V<sub>1-2</sub> = <table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">&nbsp;<input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);">&nbsp;<br>&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; ">&nbsp;<input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);">&nbsp;</td>
+		</tr>
+</table> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);"> cm/ms. &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;  
+V<sub>2-3</sub> = <table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">&nbsp;<input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);">&nbsp;<br>&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; ">&nbsp;<input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);">&nbsp;</td>
+		</tr>
+</table> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);"> cm/ms.<br><br>
+V<sub>3-4</sub> = <table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">&nbsp;<input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);">&nbsp;<br>&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; ">&nbsp;<input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);">&nbsp;</td>
+		</tr>
+</table> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);"> cm/ms. &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;  
+V<sub>4-5</sub> = <table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">&nbsp;<input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);">&nbsp;<br>&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; ">&nbsp;<input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);">&nbsp;</td>
+		</tr>
+</table> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);"> cm/ms.<br><br>
+V<sub>5-6</sub> = <table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">&nbsp;<input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);">&nbsp;<br>&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; ">&nbsp;<input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);">&nbsp;</td>
+		</tr>
+</table> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);"> cm/ms. &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;  
+</center></form>
+Un mouvement est <span id="rouge">uniforme</span> si au cours de durées de temps égales le mobile parcourt toujours la <span id="rouge">même distance</span>. 
+La vitesse instantanée est <span id="rouge">constante</span>.<br><br>
+<center><p class="consigne"><u>Exemple :</u> Un mobile se déplace en ligne droite. On mesure le chemin parcouru en 
+fonction du temps, on obtient le tableau suivant que vous allez compléter.
+&nbsp;&nbsp;&nbsp;&nbsp;<br>
+<input value="Correction" onclick="correction6()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_Mouvements.html#aide_Mouvements_6')" type="button"> 
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form6">
+<table border="1" cellpadding="5" cellspacing="5" >
+	<tr>
+	<th>Distance parcourue (m)</th>
+	<td align="center">0</td>
+	<td align="center">3</td>
+	<td align="center">6</td>
+	<td align="center">9</td>
+	<td align="center">12</td>
+	<td align="center">15</td>
+	</tr>
+	<tr>
+	<th>Temps compté (s)</th>
+	<td align="center">0</td>
+	<td align="center">1</td>
+	<td align="center">2</td>
+	<td align="center">3</td>
+	<td align="center">4</td>
+	<td align="center">5</td>
+	</tr>
+	<tr>
+	<th>Vitesse instantanée (m/s)</th>
+	<td align="center">//////</td>
+	<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+	<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+	<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+	<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+	<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+	</tr>
+</table></form><br>
+<center>V = <table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">&nbsp;d&nbsp;<br>&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; ">&nbsp;t&nbsp;</td>
+		</tr>
+</table>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;d = <span id="rouge">v . t</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; L'écriture 
+d = <span id="rouge">v . t</span> est l'équation horaire du mouvement.<br>
+<img  src="images/Equation_uniforme.JPG" alt="Equation_uniforme.JPG" id="Equation_uniforme">
+</center></h3><br>
+<center><sommaire><a href= "Mouvements.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<div id = "Part10">
+<h2><souligne2>4)	Mouvement rectiligne varié :</souligne2></h2>
+</div>
+<h3>
+<center><p class="consigne"><u>Exemple :</u> La table à coussin d’air précédente est légèrement inclinée. Le 
+générateur d’impulsion est réglé sur 40 ms. Compléter le tableau ci-dessous pour calculer les vitesses instantanées. 
+La distance sera donnée en m et le temps en s. (Ne pas arrondir)
+&nbsp;&nbsp;&nbsp;&nbsp;<br>
+<input value="Correction" onclick="correction7()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_Mouvements.html#aide_Mouvements_7')" type="button"> 
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form7">
+<center><img  src="images/Varie.JPG" alt="Varie.JPG" id="Varie"><br><br>
+<table border="1" cellpadding="5" cellspacing="5" >
+<tr>
+<td align="center">P<sub>0</sub>P<sub>2</sub> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);"> cm 
+= <input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);"> m</td>
+<td align="center">P<sub>1</sub>P<sub>3</sub> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);"> cm 
+= <input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);"> m</td>
+<td align="center">P<sub>2</sub>P<sub>4</sub> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);"> cm 
+= <input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);"> m</td>
+<td align="center">P<sub>3</sub>P<sub>5</sub> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);"> cm 
+= <input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);"> m</td>
+</tr>
+<tr>
+<td align="center">&#916;t = <input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);"> ms 
+= <input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);"> s</td>
+<td align="center">&#916;t = <input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);"> ms 
+= <input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);"> s</td>
+<td align="center">&#916;t = <input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);"> ms 
+= <input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);"> s</td>
+<td align="center">&#916;t = <input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);"> ms 
+= <input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);"> s</td>
+</tr>
+<tr>
+<td align="center">V<sub>1</sub> = <table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">&nbsp;P<sub>0</sub>P<sub>2</sub>&nbsp;<br>&#9473;&#9473;&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; ">&nbsp;&#916;t&nbsp;</td>
+		</tr>
+</table> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);"> m/s.</td>
+<td align="center">V<sub>2</sub> = <table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">&nbsp;P<sub>1</sub>P<sub>3</sub>&nbsp;<br>&#9473;&#9473;&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; ">&nbsp;&#916;t&nbsp;</td>
+		</tr>
+</table> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);"> m/s.</td>
+<td align="center">V<sub>3</sub> = <table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">&nbsp;P<sub>2</sub>P<sub>4</sub>&nbsp;<br>&#9473;&#9473;&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; ">&nbsp;&#916;t&nbsp;</td>
+		</tr>
+</table> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);"> m/s.</td>
+<td align="center">V<sub>4</sub> = <table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">&nbsp;P<sub>3</sub>P<sub>5</sub>&nbsp;<br>&#9473;&#9473;&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; ">&nbsp;&#916;t&nbsp;</td>
+		</tr>
+</table> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);"> m/s.</td>
+</tr>
+</table></form></center><br>
+Un mouvement est <span id="rouge">varié</span> si la vitesse du mobile <span id="rouge">varie</span> au cours du temps.<br>
+<u>Conclusion :</u> Si la vitesse varie de la même quantité à chaque seconde, le mouvement est <span id="rouge">uniformément varié</span>. <br><br>
+<center><p class="consigne"><u>Exemple :</u> Un mobile est animé d’un mouvement rectiligne, la distance parcourue en 
+fonction du temps est donnée dans le tableau suivant que vous allez compléter, puis répondre aux questions.
+&nbsp;&nbsp;&nbsp;&nbsp;<br>
+<input value="Correction" onclick="correction8()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p>
+<form name="form8">
+<table border="1" cellpadding="5" cellspacing="5" >
+	<tr>
+	<th>Distance parcourue (m)</th>
+	<td align="center">0</td>
+	<td align="center">0,3</td>
+	<td align="center">1,2</td>
+	<td align="center">2,7</td>
+	<td align="center">4,8</td>
+	</tr>
+	<tr>
+	<th>Temps compté (s)</th>
+	<td align="center">0</td>
+	<td align="center">1</td>
+	<td align="center">2</td>
+	<td align="center">3</td>
+	<td align="center">4</td>
+	</tr>
+	<tr>
+	<th>Vitesse instantanée (m/s)</th>
+	<td align="center">//////</td>
+	<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+	<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+	<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+	<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+	</tr>
+</table><br>
+Que peut-on dire de la vitesse instantanée ? <select name = 'exp1'> <option value = 'exp1_20'></option> <option value = 'ex1_21'>On ne peut rien dire.</option>
+<option value = 'exp1_22'>La vitesse instantanée est constante.</option><option value = 'exp1_23'>La vitesse instantanée augmente régulièrement.</option>
+<option value = 'exp1_24'>La vitesse instantanée diminue régulièrement.</option></select> <br><br>
+Calculer les écarts entre les vitesses instantanées successives.  Que peut-on dire du mouvement ?<br><br>
+0,6 - 0,3 = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> m/s.&nbsp;&nbsp;&nbsp;&nbsp;
+0,9 - 0,6 = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> m/s.&nbsp;&nbsp;&nbsp;&nbsp;
+1,2 - 0,9 = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> m/s.&nbsp;&nbsp;&nbsp;&nbsp;
+<span id="rouge">Le mouvement est uniformément varié</span>.
+</form></center><br>
+<center><p class="consigne"><u>Exercice N°4 :</u> Le graphique ci-après représente la distance parcourue d (en km) à 
+partir du domicile en fonction de la durée t (en min) du trajet. Le « profil » du déplacement ainsi obtenu peut se 
+décomposer en 7 phases séparées par les points rouges. Répondre aux questions.
+&nbsp;&nbsp;&nbsp;&nbsp;<br>
+<input value="Correction" onclick="correction9()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_Mouvements.html#aide_Mouvements_9')" type="button"> 
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form9">
+<center><img  src="images/Ex4.JPG" alt="Ex4.JPG" id="Ex4"><br><br></center>
+a)	indiquer par leur numéro dans l'ordre croissant, quelles sont les phases pour lesquelles :<br>
+<rouge>Ne mettre des valeurs dans les cases que lorsque cela est nécessaire, en les remplissant de gauche vers la droite.</rouge><br><br>
+- Le mouvement est uniforme pour les phases <input style = "text-align: center" onfocus='this.value = ""' maxlength="1" size="1"onkeyup="noVirgule(this);">, 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="1" size="1"onkeyup="noVirgule(this);">, 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="1" size="1"onkeyup="noVirgule(this);">, 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="1" size="1"onkeyup="noVirgule(this);">, 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="1" size="1"onkeyup="noVirgule(this);">, 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="1" size="1"onkeyup="noVirgule(this);"> et 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="1" size="1"onkeyup="noVirgule(this);">.<br><br>
+- Le mouvement est accéléré pour les phases <input style = "text-align: center" onfocus='this.value = ""' maxlength="1" size="1"onkeyup="noVirgule(this);">, 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="1" size="1"onkeyup="noVirgule(this);">, 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="1" size="1"onkeyup="noVirgule(this);">, 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="1" size="1"onkeyup="noVirgule(this);">, 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="1" size="1"onkeyup="noVirgule(this);">, 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="1" size="1"onkeyup="noVirgule(this);"> et 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="1" size="1"onkeyup="noVirgule(this);">.<br><br>
+- Le mouvement est ralenti pour les phases <input style = "text-align: center" onfocus='this.value = ""' maxlength="1" size="1"onkeyup="noVirgule(this);">, 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="1" size="1"onkeyup="noVirgule(this);">, 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="1" size="1"onkeyup="noVirgule(this);">, 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="1" size="1"onkeyup="noVirgule(this);">, 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="1" size="1"onkeyup="noVirgule(this);">, 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="1" size="1"onkeyup="noVirgule(this);"> et 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="1" size="1"onkeyup="noVirgule(this);">.<br><br>
+b)	A quoi correspond la phase 4 ? Justifier la réponse.<br><br>
+ La phase 4 correspond à un <select name = 'ex4'> <option value = 'ex4_0'></option> <option value = 'ex4_1'>mouvement accéléré</option>
+<option value = 'ex4_2'>arrêt</option><option value = 'ex4_3'>mouvement ralenti</option></select>car la distance 
+<select name = 'ex4'><option value = 'ex4_0'></option><option value = 'ex4_4'>diminue en fonction du temps</option>
+<option value = 'ex4_5'>augmente en fonction du temps</option><option value = 'ex4_6'>ne varie pas en fonction du temps</option></select>.<br><br>
+c)	Sans faire aucun calcul, dites sur quelle phase ou le mouvement est uniforme, la vitesse est la plus grande. Qu’est-ce qui vous a permis de répondre ?<br><br>
+Il s'agit de la phase <input style = "text-align: center" onfocus='this.value = ""' maxlength="1" size="1"onkeyup="noVirgule(this);"> car la pente est
+<select name = 'ex4'> <option value = 'ex4_20'></option> <option value = 'ex4_21'>supérieure</option>
+<option value = 'ex4_22'>égale</option><option value = 'ex4_23'>inférieure</option></select> à celle de la phase 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="1" size="1"onkeyup="noVirgule(this);">.<br><br>
+d)	Arrivé au point représenté par A sur le graphique, le véhicule atteint une vitesse qu’il conserve jusqu’au point 
+représenté par B. Calculer cette vitesse en km.h<sup>-1</sup>.<br><br>
+V = <table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"><br>&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; "><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+		</tr>
+</table> km/min = <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);"> km/min = 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);"> x 60 =
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);"> km/h.</td>
+</center></form><br>
+<u>Expérience :</u> On imagine une petite voiture électrique sur laquelle on a installé une lampe clignotante. 
+La durée qui sépare deux clignotements est d'une seconde, cette voiture parcourt une distance de 14 m. On utilise un 
+dispositif photographique qui permet d'obtenir un cliché pendant la durée totale du déplacement. On retouche la 
+photographie de façon à n'obtenir que les points lumineux. On reporte ces points sur le graphique suivant dont 
+l'échelle est 1 / 100.<br><br>
+<center><img  src="images/Experience.JPG" alt="Experience.JPG" id="Experience"><br><br></center>
+<center><p class="consigne">A partir des mesures réalisées sur le graphique, vous compléterez le tableau suivant :
+&nbsp;&nbsp;&nbsp;&nbsp;<br>
+<input value="Correction" onclick="correction10()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_Mouvements.html#aide_Mouvements_10')" type="button"> 
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form10">
+<table border="1" cellpadding="5" cellspacing="5" >
+	<tr>
+	<th>Étape N°</th>
+	<td align="center">1</td>
+	<td align="center">2</td>
+	<td align="center">3</td>
+	<td align="center">4</td>
+	<td align="center">5</td>
+	<td align="center">6</td>
+	<td align="center">7</td>
+	<td align="center">8</td>
+	<td align="center">9</td>
+	<td align="center">10</td>
+	</tr>
+	<tr>
+	<th>Distance parcourue en m</th>
+	<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+	<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+	<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+	<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+	<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+	<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+	<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+	<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+	<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+	<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+	</tr>
+	<tr>
+	<th>Vitesse instantanée en m/s</th>
+	<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+	<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+	<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+	<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+	<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+	<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+	<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+	<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+	<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+	<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+	</tr>
+</table></form><br>
+On suppose que s'il n'y a pas de point lumineux avant et après les étapes 1 et 10, c'est que le véhicule était au repos.<br><br>
+Compléter le graphique indiquant en abscisse le temps passé et en ordonnée la vitesse instantanée.<br><br>
+Échelle :
+<ul> 	
+<li>En abscisse   1 cm  -->  1 s</li>
+<li>En ordonnée    2 cm   -->   1 m/s</li>
+</ul>
+<center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="600" height ="300" style ="border :1px solid black">
+<g id = "Graphe"> 
+<image xlink:href="images/Graphique.JPG"  id ="Graphique" width="600" height="300"/> 
+</g>
+</svg><br><br>
+<input value="Faire apparaitre la solution" onclick="voir1()" type="button"><br>
+<input value="Cache la solution" onclick="cache1()" type="button"></center><br>
+<center><p class="consigne">Répondre aux questions.
+&nbsp;&nbsp;&nbsp;&nbsp;<br>
+<input value="Correction" onclick="correction11()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_Mouvements.html#aide_Mouvements_11')" type="button"> 
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form11">
+Que se passe-t-il pendant les 4 premières secondes ?   La vitesse 
+<select name = 'ex4b'> <option value = 'ex4_0b'></option> <option value = 'ex4_1b'>diminue</option>
+<option value = 'ex4_2b'>augmente</option><option value = 'ex4_3b'>reste constante</option></select>.<br><br>
+Que se passe-t-il les 3 secondes suivantes ? La vitesse 
+<select name = 'ex4b'> <option value = 'ex4_0b'></option> <option value = 'ex4_1b'>diminue</option>
+<option value = 'ex4_2b'>augmente</option><option value = 'ex4_3b'>reste constante</option></select>.<br><br>
+Que se passe-t-il pendant les 3 dernières secondes ? La vitesse 
+<select name = 'ex4b'> <option value = 'ex4_0b'></option> <option value = 'ex4_1b'>diminue</option>
+<option value = 'ex4_2b'>augmente</option><option value = 'ex4_3b'>reste constante</option></select>.<br><br>
+Lorsque la vitesse <select name = 'ex4b'> <option value = 'ex4_0b'></option> <option value = 'ex4_1b'>diminue</option>
+<option value = 'ex4_2b'>augmente</option><option value = 'ex4_3b'>reste constante</option></select>, on dit que 
+le mouvement est accéléré.<br><br>
+Lorsque la vitesse <select name = 'ex4b'> <option value = 'ex4_0b'></option> <option value = 'ex4_1b'>diminue</option>
+<option value = 'ex4_2b'>augmente</option><option value = 'ex4_3b'>reste constante</option></select>, on dit que 
+le mouvement est uniforme.<br><br>
+Lorsque la vitesse <select name = 'ex4b'> <option value = 'ex4_0b'></option> <option value = 'ex4_1b'>diminue</option>
+<option value = 'ex4_2b'>augmente</option><option value = 'ex4_3b'>reste constante</option></select>, on dit que 
+le mouvement est ralenti.<br><br>
+Calculer la vitesse moyenne de la voiture.   
+V<sub>m</sub> = <table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"><br>&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; "><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+		</tr>
+</table> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);"> m/s.<br><br> 
+</form></h3>
+<center><sommaire><a href= "Mouvements.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<div id = "Part11">
+<h2><souligne>III)	Mouvement de rotation uniforme autour d’un axe :</souligne></h2>
+<h2><souligne2>1)	Définition :</souligne2></h2>
+</div>
+<h3>
+Un solide effectue un mouvement de rotation autour d’un axe si la trajectoire de chacun de ses points est un cercle :<br>
+<ul>
+<li>dont le centre est <span id="rouge">l’axe de rotation</span>.</li>
+<li>dont le plan est <span id="rouge">perpendiculaire</span> à cet axe.</li>
+</ul>
+</h3>
+<center><sommaire><a href= "Mouvements.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<div id = "Part12">
+<h2><souligne2>2)	Période et fréquence de rotation :</souligne2></h2>
+</div>
+<h3>
+La <span id="rouge">période de rotation</span> est le temps mis par un objet pour faire un tour. Elle s’exprime en seconde (s).<br>
+La <span id="rouge">fréquence de rotation</span>, notée n, est le nombre de tours effectués par un objet en une seconde. Elle s’exprime en tours par seconde (tr/s).<br>
+</h3>
+<center><sommaire><a href= "Mouvements.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<div id = "Part13">
+<h2><souligne2>3)	Relation entre la vitesse linéaire v (m/s) et la fréquence de rotation n (tr/s) :</souligne2></h2>
+</div>
+<h3>
+<center><img  src="images/Rotation.JPG" alt="Rotation.JPG" id="Rotation"><br><br></center>
+La vitesse linéaire = circonférence de la roue multipliée par la fréquence, or pour une roue  la circonférence est égale à &#960.D.<br><br>
+<center><table border="0" cellpadding="2" cellspacing="2" >
+	<tr>
+	<td rowspan="5">v = <span class="rouge">&#960.D.n</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+	</tr>
+	<tr>
+	<td rowspan="5"><img draggable="false" src="images/accolade.png" alt="accolade.png" id="accoladed2"></td>
+	</tr>
+	<tr>
+	<td>v en m/s</td>
+	</tr>
+	<tr>
+	<td>D en m</td>
+	</tr>
+	<tr>
+	<td>n en tr/s</td>
+	</tr>
+</table></center><br><br>
+<center><p class="consigne"><u>Exercice N°5 :</u> Louis fait tourner une pierre attachée à une corde de 50 cm qui lui 
+sert de fronde à la fréquence n de 120 tr/min. Répondre aux questions.
+&nbsp;&nbsp;&nbsp;&nbsp;<br>
+<input value="Correction" onclick="correction12()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_Mouvements.html#aide_Mouvements_12')" type="button"> 
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form12">
+a)	Convertir en tr/s, la fréquence de rotation de la pierre.<br><br>
+V = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> tr/min = 
+<table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"><br>&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; "><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+		</tr>
+</table> tr/s = <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);"> tr/s.<br><br>
+b)	Calculer, en m/s, la vitesse de la pierre. (Arrondir au centième)<br><br>
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> cm =
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> m.<br><br>
+v = &#960.D.n = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> m/s.<br><br>
+c)	En déduire, en km/h, la vitesse de la pierre. (Arrondir au millième)<br><br>
+v = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> m/s. <br><br>
+v = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> x 3 600 = 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);"> m/h. <br><br>
+v = <table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"><br>&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; "><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+		</tr>
+</table>  = <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);"> km/h.
+</form><br>
+<center><p class="consigne"><u>Exercice N°6 :</u> Le tour de France.<br>
+Lors des étapes du tour de France, on nous communique certaines 
+informations, notamment : la vitesse moyenne, le temps de parcours, la distance parcourue. Pour avoir ces 
+renseignements, un particulier peut installer sur son vélo un cyclomètre.<br>
+Le principe est le suivant : le passage d’un petit aimant, fixé sur un rayon, devant un capteur, provoque à chaque 
+tour une impulsion électrique. Cette impulsion est transmise au calculateur qui affiche ensuite les informations 
+souhaitées.<br>
+Le calculateur a été programmé pour effectuer l’opération : v = &#960.D.n . Répondre aux questions.
+&nbsp;&nbsp;&nbsp;&nbsp;<br>
+<input value="Correction" onclick="correction13()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_Mouvements.html#aide_Mouvements_13')" type="button"> 
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p>
+<img  src="images/Velo.JPG" alt="Velo.JPG" id="Velo"><br></center>
+Le diamètre d’un pneu de vélo est de 622 mm. On constate que la fréquence de rotation des roues est de 7,5 tr/s. 
+Calculer en km/h la vitesse de notre cycliste (arrondir au centième).
+<form name="form13">
+Fréquence = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> tr/s =
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);"> tr/h.<br><br>
+Diamètre de la roue = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> mm = 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="10" size="10"onkeyup="noVirgule(this);"> km. <br><br>
+v = &#960.D.n = <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);"> km/h.
+</form></h3><br>
+<center><sommaire><a href= "Mouvements.html#Part0">Retour au sommaire</a></sommaire><br></center><br><br>
+<br><br><br><br><br>
+</body>
+</html>

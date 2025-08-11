@@ -1,0 +1,827 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html lang="fr">
+<?xml version="1.0" encoding="utf-8"?> 
+<head>
+ <meta charset="utf-8" />
+        <link rel="stylesheet" href="Style_resolution_graphique_exo.css" />
+		<link rel="stylesheet" type="text/css" href="http://jsxgraph.uni-bayreuth.de/distrib/jsxgraph.css" />
+		<script type="text/javascript" src="http://jsxgraph.uni-bayreuth.de/distrib/jsxgraphcore.js"></script>
+  <title>Résolution graphique d'équations et d'inéquations NP 2020: exercices complémentaires.</title>
+
+  <script type="text/javascript">
+   
+  function OnDragStart (target, evt)
+    {
+      evt.dataTransfer.effectAllowed = "copy";
+      evt.dataTransfer.setData("IdElement", target.id);
+      return false;
+    } 
+    function OnDropTarget (target, evt) {
+      var id = evt.dataTransfer.getData("IdElement");
+      evt.dataTransfer.dropEffect = "copy";
+      target.replaceChild(document.getElementById(id).cloneNode(true), target.childNodes[0]);
+      evt.preventDefault();
+      return false;  
+    }
+    function OnDropTargetOutils (target, evt){
+    	var image = new Image();
+    	image.src = localStorage.getItem('SrcCarte');
+    	image.id = localStorage.getItem('IdCarte');
+     	target.replaceChild(image, target.childNodes[0]);
+      	evt.preventDefault();
+      	return false;  
+    } 
+  
+function OuvrirFenetre(page) 
+	{
+	window.open(page,"popup","scrollbars=yes,left=50,width=400,height=500,");
+	}
+function fermer() { 
+	opener=self; 
+	self.close(); 
+	} 
+  
+function FuncBtnOver(Btn){
+if (Btn.className != 'FuncButtonDown'){Btn.className = 'FuncButtonUp';}
+}
+function FuncBtnOut(Btn){
+Btn.className = 'FuncButton';
+}
+function FuncBtnDown(Btn){
+Btn.className = 'FuncButtonDown';
+}
+function noVirgule(obj)
+{
+obj.value=obj.value.replace(/,/g,'.');
+obj.value=obj.value.replace(/ /g,'');
+}
+
+
+function correction1(){
+		if (document.form1.elements[0].value == "ex12") {document.form1.elements[0].style.color ="black"}
+		else {document.form1.elements[0].style.color ="red"};
+		if (document.form1.elements[1].value == 0) {document.form1.elements[1].style.color ="black"}
+		else {document.form1.elements[1].style.color ="red"};
+		if (document.form1.elements[2].value == 1) {document.form1.elements[2].style.color ="black"}
+		else {document.form1.elements[2].style.color ="red"};
+		if (document.form1.elements[3].value == 2) {document.form1.elements[3].style.color ="black"}
+		else {document.form1.elements[3].style.color ="red"};
+		if (document.form1.elements[4].value == 3) {document.form1.elements[4].style.color ="black"}
+		else {document.form1.elements[4].style.color ="red"};
+		if (document.form1.elements[5].value == 4) {document.form1.elements[5].style.color ="black"}
+		else {document.form1.elements[5].style.color ="red"};
+		if (document.form1.elements[6].value == 3) {document.form1.elements[6].style.color ="black"}
+		else {document.form1.elements[6].style.color ="red"};
+		if (document.form1.elements[7].value == 0) {document.form1.elements[7].style.color ="black"}
+		else {document.form1.elements[7].style.color ="red"};
+		if (document.form1.elements[8].value == -1) {document.form1.elements[8].style.color ="black"}
+		else {document.form1.elements[8].style.color ="red"};
+		if (document.form1.elements[9].value == 0) {document.form1.elements[9].style.color ="black"}
+		else {document.form1.elements[9].style.color ="red"};
+		if (document.form1.elements[10].value == 3) {document.form1.elements[10].style.color ="black"}
+		else {document.form1.elements[10].style.color ="red"};
+		if ((document.form1.elements[0].value == "ex12") && (document.form1.elements[1].value == 0)
+		&& (document.form1.elements[2].value == 1) && (document.form1.elements[3].value == 2) 
+		&& (document.form1.elements[4].value == 3) && (document.form1.elements[5].value == 4)
+		&& (document.form1.elements[6].value == 3) && (document.form1.elements[7].value == 0) 
+		&& (document.form1.elements[8].value == -1) && (document.form1.elements[9].value == 0)
+		&& (document.form1.elements[10].value == 3)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction2(){
+		if (document.form2.elements[0].value == "ex22") {document.form2.elements[0].style.color ="black"}
+		else {document.form2.elements[0].style.color ="red"};
+		if (document.form2.elements[1].value == 1) {document.form2.elements[1].style.color ="black"}
+		else {document.form2.elements[1].style.color ="red"};
+		if (document.form2.elements[2].value == 0) {document.form2.elements[2].style.color ="black"}
+		else {document.form2.elements[2].style.color ="red"};
+		if (document.form2.elements[3].value == 3) {document.form2.elements[3].style.color ="black"}
+		else {document.form2.elements[3].style.color ="red"};
+		if (document.form2.elements[4].value == 0) {document.form2.elements[4].style.color ="black"}
+		else {document.form2.elements[4].style.color ="red"};
+		if (document.form2.elements[5].value == "") {document.form2.elements[5].style.color ="black"}
+		else {document.form2.elements[5].style.color ="red"};
+		if (document.form2.elements[6].value == "") {document.form2.elements[6].style.color ="black"}
+		else {document.form2.elements[6].style.color ="red"};
+		if (document.form2.elements[7].value == "ex31") {document.form2.elements[7].style.color ="black"}
+		else {document.form2.elements[7].style.color ="red"};
+		if (document.form2.elements[8].value == 1) {document.form2.elements[8].style.color ="black"}
+		else {document.form2.elements[8].style.color ="red"};
+		if (document.form2.elements[9].value == 3) {document.form2.elements[9].style.color ="black"}
+		else {document.form2.elements[9].style.color ="red"};
+		if (document.form2.elements[10].value == "ex32") {document.form2.elements[10].style.color ="black"}
+		else {document.form2.elements[10].style.color ="red"};
+		if (document.form2.elements[11].value == "ex42") {document.form2.elements[11].style.color ="black"}
+		else {document.form2.elements[11].style.color ="red"};
+		if (document.form2.elements[12].value == 0) {document.form2.elements[12].style.color ="black"}
+		else {document.form2.elements[12].style.color ="red"};
+		if ((document.form2.elements[0].value == "ex22") && (document.form2.elements[1].value == 1)
+		&& (document.form2.elements[2].value == 0) && (document.form2.elements[3].value == 3) 
+		&& (document.form2.elements[4].value == 0) && (document.form2.elements[5].value == "")
+		&& (document.form2.elements[6].value == "") && (document.form2.elements[7].value == "ex31") 
+		&& (document.form2.elements[8].value == 1) && (document.form2.elements[9].value == 3)
+		&& (document.form2.elements[10].value == "ex32") && (document.form2.elements[11].value == "ex42")
+		&& (document.form2.elements[12].value == 0)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}	
+function correction3(){
+		if (Co1_1b.checked==true) {Rep1.style.display = "none";}
+		else {Rep1.style.display = "block";};
+		if (Co2_2a.checked==true) {Rep2.style.display = "none";}
+		else {Rep2.style.display = "block";};
+		if (Co3_3b.checked==true) {Rep3.style.display = "none";}
+		else {Rep3.style.display = "block";};
+		if (Co4_4a.checked==true) {Rep4.style.display = "none";}
+		else {Rep4.style.display = "block";};
+		if (Co5_5b.checked==true) {Rep5.style.display = "none";}
+		else {Rep5.style.display = "block";};
+		if (Co6_6a.checked==true) {Rep6.style.display = "none";}
+		else {Rep6.style.display = "block";};
+		if (Co7_7b.checked==true) {Rep7.style.display = "none";}
+		else {Rep7.style.display = "block";};
+		if ((Co1_1b.checked==true) && (Co2_2a.checked==true) && (Co3_3b.checked==true)
+		&& (Co4_4a.checked==true) && (Co5_5b.checked==true) && (Co6_6a.checked==true) && (Co7_7b.checked==true)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction4(){
+		if (document.form4.elements[0].value == 0.78) {document.form4.elements[0].style.color ="black"}
+		else {document.form4.elements[0].style.color ="red"};
+		if (document.form4.elements[1].value == 2.37) {document.form4.elements[1].style.color ="black"}
+		else {document.form4.elements[1].style.color ="red"};
+		if (document.form4.elements[2].value == "") {document.form4.elements[2].style.color ="black"}
+		else {document.form4.elements[2].style.color ="red"};
+		if (document.form4.elements[3].value == 1.67) {document.form4.elements[3].style.color ="black"}
+		else {document.form4.elements[3].style.color ="red"};
+		if (document.form4.elements[4].value == "") {document.form4.elements[4].style.color ="black"}
+		else {document.form4.elements[4].style.color ="red"};
+		if (document.form4.elements[5].value == "") {document.form4.elements[5].style.color ="black"}
+		else {document.form4.elements[5].style.color ="red"};
+		if (document.form4.elements[6].value == 1.07) {document.form4.elements[6].style.color ="black"}
+		else {document.form4.elements[6].style.color ="red"};
+		if (document.form4.elements[7].value == 2.76) {document.form4.elements[7].style.color ="black"}
+		else {document.form4.elements[7].style.color ="red"};
+		if (document.form4.elements[8].value == 5.74) {document.form4.elements[8].style.color ="black"}
+		else {document.form4.elements[8].style.color ="red"};
+		if (document.form4.elements[9].value == "ex31") {document.form4.elements[9].style.color ="black"}
+		else {document.form4.elements[9].style.color ="red"};
+		if (document.form4.elements[10].value == 0.78) {document.form4.elements[10].style.color ="black"}
+		else {document.form4.elements[10].style.color ="red"};
+		if (document.form4.elements[11].value == 2.37) {document.form4.elements[11].style.color ="black"}
+		else {document.form4.elements[11].style.color ="red"};
+		if (document.form4.elements[12].value == "ex32") {document.form4.elements[12].style.color ="black"}
+		else {document.form4.elements[12].style.color ="red"};
+		if (document.form4.elements[13].value == "ex30") {document.form4.elements[13].style.color ="black"}
+		else {document.form4.elements[13].style.color ="red"};
+		if (document.form4.elements[14].value == "") {document.form4.elements[14].style.color ="black"}
+		else {document.form4.elements[14].style.color ="red"};
+		if (document.form4.elements[15].value == "") {document.form4.elements[15].style.color ="black"}
+		else {document.form4.elements[15].style.color ="red"};
+		if (document.form4.elements[16].value == "ex30") {document.form4.elements[16].style.color ="black"}
+		else {document.form4.elements[16].style.color ="red"};
+		if (document.form4.elements[17].value == "ex32") {document.form4.elements[17].style.color ="black"}
+		else {document.form4.elements[17].style.color ="red"};
+		if (document.form4.elements[18].value == 1.67) {document.form4.elements[18].style.color ="black"}
+		else {document.form4.elements[18].style.color ="red"};
+		if (document.form4.elements[19].value == 6) {document.form4.elements[19].style.color ="black"}
+		else {document.form4.elements[19].style.color ="red"};
+		if (document.form4.elements[20].value == "ex32") {document.form4.elements[20].style.color ="black"}
+		else {document.form4.elements[20].style.color ="red"};
+		if (document.form4.elements[21].value == "ex30") {document.form4.elements[21].style.color ="black"}
+		else {document.form4.elements[21].style.color ="red"};
+		if (document.form4.elements[22].value == "") {document.form4.elements[22].style.color ="black"}
+		else {document.form4.elements[22].style.color ="red"};
+		if (document.form4.elements[23].value == "") {document.form4.elements[23].style.color ="black"}
+		else {document.form4.elements[23].style.color ="red"};
+		if (document.form4.elements[24].value == "ex30") {document.form4.elements[24].style.color ="black"}
+		else {document.form4.elements[24].style.color ="red"};
+		if (document.form4.elements[25].value == "ex31") {document.form4.elements[25].style.color ="black"}
+		else {document.form4.elements[25].style.color ="red"};
+		if (document.form4.elements[26].value == 1.07) {document.form4.elements[26].style.color ="black"}
+		else {document.form4.elements[26].style.color ="red"};
+		if (document.form4.elements[27].value == 2.76) {document.form4.elements[27].style.color ="black"}
+		else {document.form4.elements[27].style.color ="red"};
+		if (document.form4.elements[28].value == "ex32") {document.form4.elements[28].style.color ="black"}
+		else {document.form4.elements[28].style.color ="red"};
+		if (document.form4.elements[29].value == "ex31") {document.form4.elements[29].style.color ="black"}
+		else {document.form4.elements[29].style.color ="red"};
+		if (document.form4.elements[30].value == 5.74) {document.form4.elements[30].style.color ="black"}
+		else {document.form4.elements[30].style.color ="red"};
+		if (document.form4.elements[31].value == 6) {document.form4.elements[31].style.color ="black"}
+		else {document.form4.elements[31].style.color ="red"};
+		if (document.form4.elements[32].value == "ex32") {document.form4.elements[32].style.color ="black"}
+		else {document.form4.elements[32].style.color ="red"};
+		if ((document.form4.elements[0].value == 0.78) && (document.form4.elements[1].value == 2.37)
+		&& (document.form4.elements[2].value == "") && (document.form4.elements[3].value == 1.67)
+		&& (document.form4.elements[4].value == "") && (document.form4.elements[5].value == "")
+		&& (document.form4.elements[6].value == 1.07) && (document.form4.elements[7].value == 2.76)
+		&& (document.form4.elements[8].value == 5.74) && (document.form4.elements[9].value == "ex31")
+		&& (document.form4.elements[10].value == 0.78)  && (document.form4.elements[11].value == 2.37)
+		&& (document.form4.elements[12].value == "ex32") && (document.form4.elements[13].value == "ex30")
+		&& (document.form4.elements[14].value == "") && (document.form4.elements[15].value == "")
+		&& (document.form4.elements[16].value == "ex30") && (document.form4.elements[17].value == "ex32")
+		&& (document.form4.elements[18].value == 1.67) && (document.form4.elements[19].value == 6)
+		&& (document.form4.elements[20].value == "ex32") && (document.form4.elements[21].value == "ex30")
+		&& (document.form4.elements[22].value == "") && (document.form4.elements[23].value == "")
+		&& (document.form4.elements[24].value == "ex30") && (document.form4.elements[25].value == "ex31")
+		&& (document.form4.elements[26].value == 1.07)  && (document.form4.elements[27].value == 2.76)
+		&& (document.form4.elements[28].value == "ex32") && (document.form4.elements[29].value == "ex31")
+		&& (document.form4.elements[30].value == 5.74) && (document.form4.elements[31].value == 6)
+		&& (document.form4.elements[32].value == "ex32")){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}		
+function correction5(){
+		if (document.form5.elements[0].value == 22) {document.form5.elements[0].style.color ="black"}
+		else {document.form5.elements[0].style.color ="red"};
+		if (document.form5.elements[1].value == 5.2) {document.form5.elements[1].style.color ="black"}
+		else {document.form5.elements[1].style.color ="red"};
+		if (document.form5.elements[2].value == 3.9) {document.form5.elements[2].style.color ="black"}
+		else {document.form5.elements[2].style.color ="red"};
+		if (document.form5.elements[3].value == 23) {document.form5.elements[3].style.color ="black"}
+		else {document.form5.elements[3].style.color ="red"};
+		if (document.form5.elements[4].value == 4.8) {document.form5.elements[4].style.color ="black"}
+		else {document.form5.elements[4].style.color ="red"};
+		if (document.form5.elements[5].value == 4.398) {document.form5.elements[5].style.color ="black"}
+		else {document.form5.elements[5].style.color ="red"};
+		if (document.form5.elements[6].value == 24) {document.form5.elements[6].style.color ="black"}
+		else {document.form5.elements[6].style.color ="red"};
+		if (document.form5.elements[7].value == 4.4) {document.form5.elements[7].style.color ="black"}
+		else {document.form5.elements[7].style.color ="red"};
+		if (document.form5.elements[8].value == 4.935) {document.form5.elements[8].style.color ="black"}
+		else {document.form5.elements[8].style.color ="red"};
+		if (document.form5.elements[9].value == 25) {document.form5.elements[9].style.color ="black"}
+		else {document.form5.elements[9].style.color ="red"};
+		if (document.form5.elements[10].value == 4) {document.form5.elements[10].style.color ="black"}
+		else {document.form5.elements[10].style.color ="red"};
+		if (document.form5.elements[11].value == 5.513) {document.form5.elements[11].style.color ="black"}
+		else {document.form5.elements[11].style.color ="red"};
+		if (document.form5.elements[12].value == 26) {document.form5.elements[12].style.color ="black"}
+		else {document.form5.elements[12].style.color ="red"};
+		if (document.form5.elements[13].value == 3.6) {document.form5.elements[13].style.color ="black"}
+		else {document.form5.elements[13].style.color ="red"};
+		if (document.form5.elements[14].value == 6.13) {document.form5.elements[14].style.color ="black"}
+		else {document.form5.elements[14].style.color ="red"};
+		if (document.form5.elements[15].value == 23) {document.form5.elements[15].style.color ="black"}
+		else {document.form5.elements[15].style.color ="red"};
+		if (document.form5.elements[16].value == 24) {document.form5.elements[16].style.color ="black"}
+		else {document.form5.elements[16].style.color ="red"};
+		if (document.form5.elements[17].value == 4398) {document.form5.elements[17].style.color ="black"}
+		else {document.form5.elements[17].style.color ="red"};
+		if (document.form5.elements[18].value == 4935) {document.form5.elements[18].style.color ="black"}
+		else {document.form5.elements[18].style.color ="red"};
+		if (document.form5.elements[19].value == 23.43) {document.form5.elements[19].style.color ="black"}
+		else {document.form5.elements[19].style.color ="red"};
+		if (document.form5.elements[20].value == 4626) {document.form5.elements[20].style.color ="black"}
+		else {document.form5.elements[20].style.color ="red"};
+		if ((document.form5.elements[0].value == 22) && (document.form5.elements[1].value == 5.2)
+		&& (document.form5.elements[2].value == 3.9) && (document.form5.elements[3].value == 23)
+		&& (document.form5.elements[4].value == 4.8) && (document.form5.elements[5].value == 4.398)
+		&& (document.form5.elements[6].value == 24) && (document.form5.elements[7].value == 4.4)
+		&& (document.form5.elements[8].value == 4.935) && (document.form5.elements[9].value == 25)
+		&& (document.form5.elements[10].value == 4)  && (document.form5.elements[11].value == 5.513)
+		&& (document.form5.elements[12].value == 26) && (document.form5.elements[13].value == 3.6)
+		&& (document.form5.elements[14].value == 6.13) && (document.form5.elements[15].value == 23)
+		&& (document.form5.elements[16].value == 24) && (document.form5.elements[17].value == 4398)
+		&& (document.form5.elements[18].value == 4935) && (document.form5.elements[19].value == 23.43)
+		&& (document.form5.elements[20].value == 4626)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}		
+function correction6(){
+		if (document.form6.elements[0].value == 280) {document.form6.elements[0].style.color ="black"}
+		else {document.form6.elements[0].style.color ="red"};
+		if (document.form6.elements[1].value == 305.5) {document.form6.elements[1].style.color ="black"}
+		else {document.form6.elements[1].style.color ="red"};
+		if (document.form6.elements[2].value == 320) {document.form6.elements[2].style.color ="black"}
+		else {document.form6.elements[2].style.color ="red"};
+		if (document.form6.elements[3].value == 323.6) {document.form6.elements[3].style.color ="black"}
+		else {document.form6.elements[3].style.color ="red"};
+		if (document.form6.elements[4].value == 360) {document.form6.elements[4].style.color ="black"}
+		else {document.form6.elements[4].style.color ="red"};
+		if (document.form6.elements[5].value == 344.2) {document.form6.elements[5].style.color ="black"}
+		else {document.form6.elements[5].style.color ="red"};
+		if (document.form6.elements[6].value == 400) {document.form6.elements[6].style.color ="black"}
+		else {document.form6.elements[6].style.color ="red"};
+		if (document.form6.elements[7].value == 368) {document.form6.elements[7].style.color ="black"}
+		else {document.form6.elements[7].style.color ="red"};
+		if (document.form6.elements[8].value == 640) {document.form6.elements[8].style.color ="black"}
+		else {document.form6.elements[8].style.color ="red"};
+		if (document.form6.elements[9].value == 621.2) {document.form6.elements[9].style.color ="black"}
+		else {document.form6.elements[9].style.color ="red"};
+		if (document.form6.elements[10].value == 680) {document.form6.elements[10].style.color ="black"}
+		else {document.form6.elements[10].style.color ="red"};
+		if (document.form6.elements[11].value == 688.8) {document.form6.elements[11].style.color ="black"}
+		else {document.form6.elements[11].style.color ="red"};
+		if (document.form6.elements[12].value == 720) {document.form6.elements[12].style.color ="black"}
+		else {document.form6.elements[12].style.color ="red"};
+		if (document.form6.elements[13].value == 765.6) {document.form6.elements[13].style.color ="black"}
+		else {document.form6.elements[13].style.color ="red"};
+		if (document.form6.elements[14].value == 760) {document.form6.elements[14].style.color ="black"}
+		else {document.form6.elements[14].style.color ="red"};
+		if (document.form6.elements[15].value == 852.4) {document.form6.elements[15].style.color ="black"}
+		else {document.form6.elements[15].style.color ="red"};
+		if (document.form6.elements[16].value == 40) {document.form6.elements[16].style.color ="black"}
+		else {document.form6.elements[16].style.color ="red"};
+		if (document.form6.elements[17].value == 45) {document.form6.elements[17].style.color ="black"}
+		else {document.form6.elements[17].style.color ="red"};
+		if (document.form6.elements[18].value == 80) {document.form6.elements[18].style.color ="black"}
+		else {document.form6.elements[18].style.color ="red"};
+		if (document.form6.elements[19].value == 85) {document.form6.elements[19].style.color ="black"}
+		else {document.form6.elements[19].style.color ="red"};
+		if (document.form6.elements[20].value == 40.9) {document.form6.elements[20].style.color ="black"}
+		else {document.form6.elements[20].style.color ="red"};
+		if (document.form6.elements[21].value == 83.6) {document.form6.elements[21].style.color ="black"}
+		else {document.form6.elements[21].style.color ="red"};
+		if (document.form6.elements[22].value == 41) {document.form6.elements[22].style.color ="black"}
+		else {document.form6.elements[22].style.color ="red"};
+		if (document.form6.elements[23].value == 83) {document.form6.elements[23].style.color ="black"}
+		else {document.form6.elements[23].style.color ="red"};
+		if ((document.form6.elements[0].value == 280) && (document.form6.elements[1].value == 305.5)
+		&& (document.form6.elements[2].value == 320) && (document.form6.elements[3].value == 323.6)
+		&& (document.form6.elements[4].value == 360) && (document.form6.elements[5].value == 344.2)
+		&& (document.form6.elements[6].value == 400) && (document.form6.elements[7].value == 368)
+		&& (document.form6.elements[8].value == 640) && (document.form6.elements[9].value == 621.2)
+		&& (document.form6.elements[10].value == 680)  && (document.form6.elements[11].value == 688.8)
+		&& (document.form6.elements[12].value == 720) && (document.form6.elements[13].value == 765.6)
+		&& (document.form6.elements[14].value == 760) && (document.form6.elements[15].value == 852.4)
+		&& (document.form6.elements[16].value == 40) && (document.form6.elements[17].value == 45)
+		&& (document.form6.elements[18].value == 80) && (document.form6.elements[19].value == 85)
+		&& (document.form6.elements[20].value == 40.9) && (document.form6.elements[21].value == 83.6)
+		&& (document.form6.elements[22].value == 41) && (document.form6.elements[23].value == 83)){
+			alert("Bien, vous venez de terminer la leçon.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}		
+
+function cache()
+	{
+	Rep1.style.display = "none";
+	Rep2.style.display = "none";
+	Rep3.style.display = "none";
+	Rep4.style.display = "none";
+	Rep5.style.display = "none";
+	Rep6.style.display = "none";
+	Rep7.style.display = "none";
+	Rep8.style.display = "none";
+	Rep9.style.display = "none";
+	Rep10.style.display = "none";
+	}
+		
+  </script>
+  
+</head>
+<body onload="cache();">
+<header>Résolution graphique d'équations et d'inéquations: exercices complémentaires (Programme 2020) .
+<h1>Auteur: Daniel GENELLE &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(Optimisé pour Mozilla Firefox.)&nbsp;&nbsp;
+	<div id="fermer"><input value="Fermer cette feuille de contrôle en action." onclick="window.close()"  type="button"></div>
+	</h1 >
+</header>
+
+<center><p class="consigne">Pour pouvoir lire les mots de vocabulaire cachés (fond jaune), il suffit de passer la souris sur le mot.<br>
+</center></p>
+<center><div id = "Part0">
+<h2><souligne>Sommaire</souligne></h2>
+</div></center>
+<h3>
+<sommaire><a href= "resolution_graphique_exo_NP_2020.html#Part1">Automatisme :</a></sommaire><br>
+<sommaire><a href= "resolution_graphique_exo_NP_2020.html#Part2">Connaissances :</a></sommaire><br>
+<sommaire><a href= "resolution_graphique_exo_NP_2020.html#Part3">Exercice N°1 : </a></sommaire><br>
+<sommaire><a href= "resolution_graphique_exo_NP_2020.html#Part4">Exercice N°2 : </a></sommaire><br>
+<sommaire><a href= "resolution_graphique_exo_NP_2020.html#Part5">Exercice N°3 : </a></sommaire><br>
+</h3>
+<div id = "Part1">
+<h2><souligne>Automatisme :</souligne></h2>
+</div> 
+<h3>
+<center><p class="consigne">Soit f une fonction du second degré définie sur l’intervalle [0 ; 4] par f(x) = x<sup>2</sup> 
+– 4x + 3. Répondre aux questions<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction1()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_resolution_graphique_exo.html#aide_resolution_graphique_exo_1')" type="button"> <rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form1">
+a)	Donner le nom de la représentation graphique de f.<br><br>
+<center>La représentation graphique de f est une <select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex11'>droite</option>
+<option value = 'ex12'>parabole</option><option value = 'ex13'>hyperbole</option></select>.</center><br><br>
+b)	Dresser un tableau de valeurs  pour des valeurs entières de x &#8712;<!-- appartient -->  [0 ; 4].<br><br>
+<center><table border="2" cellpadding="2" cellspacing="2" >
+<tr>
+<th>&nbsp;&nbsp;x&nbsp;&nbsp;</th>
+<td align="center">&nbsp;&nbsp;<input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);">&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;<input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);">&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;<input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);">&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;<input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);">&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;<input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);">&nbsp;&nbsp;</td>
+
+</tr>
+<tr>
+<th>&nbsp;&nbsp;f(x)&nbsp;&nbsp;</th>
+<td align="center">&nbsp;&nbsp;<input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);">&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;<input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);">&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;<input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);">&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;<input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);">&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;<input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);">&nbsp;&nbsp;</td>
+</table></center><br><br>
+</form>
+
+<center><p class="consigne">c)	Tracer la courbe représentative de la fonction f après avoir reporter les points.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<rouge>Pour placer les points, cliquer sur le point et sans lâcher le clic, le déplacer. 
+Pour faire apparaitre la courbe, modifiez les coefficients a, b et c en bas du graphique. Pour corriger le graphique cliquer sur correction en dessous de celui-ci... 
+<input value="Aide" onclick="OuvrirFenetre('aide_resolution_graphique_exo.html#aide_resolution_graphique_exo_1b')" type="button"> </rouge>
+</p></center>
+</h3>
+<center><div id="box" class="jxgbox" style="width:600px;  height:600px;"></div>
+<div><script>
+ var bd = JXG.JSXGraph.initBoard("box", {boundingbox: [-1, 6, 6, -5],  axis:true, grid:true, showFullscreen: true, });
+ 
+	var a = bd.create('slider',[[1,-3],[3,-3],[0,0,4]], {name:'a',snapWidth:1});
+    var b = bd.create('slider',[[1,-3.5],[3,-3.5],[-4,0,0]], {name:'b',snapWidth:1});
+	var c = bd.create('slider',[[1,-4],[3,-4],[0,0,4]], {name:'c',snapWidth:1});
+    d = bd.create('functiongraph',[function(x){return a.Value()*x*x + b.Value()*x + c.Value();}]);
+ 
+ var  A = bd.create('point',[0,0], {name:'A', face:'x'});
+ var  B = bd.create('point',[1,0], {name:'B',face:'x'});
+ var  C = bd.create('point',[2,0], {name:'C',face:'x'});
+ var  D = bd.create('point',[3,0], {name:'D',face:'x'});
+ var  E = bd.create('point',[4,0], {name:'E',face:'x'});
+	
+ 
+	bd.on('move', function(){
+        A.moveTo([0, A.Y()]);
+        B.moveTo([1, B.Y()]);
+		C.moveTo([2, C.Y()]);
+        D.moveTo([3, D.Y()]);
+		E.moveTo([4, E.Y()]);
+	
+		
+        			
+});
+function Valeur(){
+total=0;
+if ((A.Y() > 2.9) && (A.Y() < 3.1))
+{total+=1}
+else{alert("Le point A est mal placé...")};
+if ((B.Y() > -0.1) && (B.Y() < 0.1))
+{total+=1}
+else{alert("Le point B est mal placé...")};
+if ((C.Y() > -1.1) && (C.Y() < -0.9))
+{total+=1}
+else{alert("Le point C est mal placé...")};
+if ((D.Y() > -0.1) && (D.Y() < 0.1))
+{total+=1}
+else{alert("Le point D est mal placé...")};
+if ((E.Y() > 2.9) && (E.Y() < 3.1))
+{total+=1}
+else{alert("Le point E est mal placé...")};
+if (a.Value() == 1)
+{total+=1}
+else{alert("La valeur de a n'est pas bonne...")};	
+if (b.Value() == -4)
+{total+=1}
+else{alert("La valeur de b n'est pas bonne...")};
+if (c.Value() == 3)
+{total+=1}
+else{alert("La valeur de c n'est pas bonne...")};	
+if (total == 8)
+{alert("Bien, votre graphique est correct...")}
+else{alert("Il faut corriger le(s) point(s)  mal placé(s) ou l'allure de la courbe...")};	
+}
+	
+</script></div><br>
+<h3>
+<input value="Correction du graphique" onclick="Valeur()" type="button"></center><br><br>
+<center><p class="consigne">En observant le graphique précédent, répondre aux questions.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction2()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_resolution_graphique_exo.html#aide_resolution_graphique_exo_2')" type="button"> 
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form2">
+d)	La courbe est-elle sécante avec l’axe des abscisses ? <br><br>
+<center>La courbe <select name = 'ex2'> <option value = 'ex20'></option> <option value = 'ex21'>n'est pas</option>
+<option value = 'ex22'>est</option></select> sécante avec l’axe des abscisses.</center> <br><br>
+Si oui donner les coordonnées des points d’intersection.<br>
+<rouge>Attention, il y a plus de points que nécessaire. Compléter les points dans l'ordre d'apparition de la gauche vers la droite.</rouge></center><br><br>
+<center>Les points d’intersection sont : (<input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);"> ; 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);">)&nbsp;&nbsp;&nbsp;;&nbsp;&nbsp;&nbsp;
+(<input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);"> ; 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);">)&nbsp;&nbsp;&nbsp;;&nbsp;&nbsp;&nbsp;
+(<input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);"> ; 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);">) </center><br><br>
+e)	Sur quel intervalle f(x) &#8804;<!-- <= --> 0 ?
+<center>f(x) &#8804;<!-- <= --> 0 sur <select name = 'ex3'> <option value = 'ex30'></option> <option value = 'ex31'>[</option>
+<option value = 'ex32'>]</option></select> <input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);"> ; 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);"> 
+<select name = 'ex3'> <option value = 'ex30'></option> <option value = 'ex31'>[</option>
+<option value = 'ex32'>]</option></select>.</center><br><br>
+f)	Donner l’équation de la droite représentant l’axe des abscisses.<br><br>
+<center>L’équation est <select name = 'ex4'> <option value = 'ex40'></option> <option value = 'ex41'>x = </option>
+<option value = 'ex42'>y = </option></select> <input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);">.</center><br><br>
+</form>
+</h3>
+<div id = "Part2">
+<h2><souligne>Connaissances :</souligne></h2>
+</div>
+<h3>
+<center><p class="consigne">Cocher la bonne réponse pour la résolution de l’équation.<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction3()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_resolution_graphique_exo.html#aide_resolution_graphique_exo_3')" type="button"> <rouge>Les erreurs sont mises en évidence par l'apparition d'un point rouge...</rouge>
+</p></center>
+1) Résoudre graphiquement l'équation f(x) = g(x).<br><br>
+<center><table border="2" cellpadding="2" cellspacing="2" >
+<tr>
+<td align="center"><img draggable="false" src="images/Con_1.JPG" alt="Con_1.JPG" id="Con_1"></td>
+<td align="center"><img draggable="false" src="images/Con_2.JPG" alt="Con_2.JPG" id="Con_2"></td>
+<td align="center"><img draggable="false" src="images/Con_3.JPG" alt="Con_3.JPG" id="Con_3"></td>
+<td align="center"><img draggable="false" src="images/Con_4.JPG" alt="Con_4.JPG" id="Con_4"></td>
+</tr>
+<tr>
+<td align="center">L’équation n’a pas de solution<br>vrai<input type= "radio" name="Co1_1" value="Co1_1a" id="Co1_1a">&nbsp;&nbsp;&nbsp;&nbsp;
+faux<input type= "radio" name="Co1_1" value="Co1_1b" id="Co1_1b"> 
+<svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="20" height ="20" style ="border :0px solid black"> 
+<g id="Rep1" >
+<circle cx="10" cy="10" r="3" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></td>
+<td align="center">L’équation a une solution<br>vrai<input type= "radio" name="Co2_2" value="Co2_2a" id="Co2_2a">&nbsp;&nbsp;&nbsp;&nbsp;
+faux<input type= "radio" name="Co2_2" value="Co2_2b" id="Co2_2b"> 
+<svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="20" height ="20" style ="border :0px solid black"> 
+<g id="Rep2" >
+<circle cx="10" cy="10" r="3" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></td>
+<td align="center">L’équation a deux solutions<br>vrai<input type= "radio" name="Co3_3" value="Co3_3a" id="Co3_3a">&nbsp;&nbsp;&nbsp;&nbsp;
+faux<input type= "radio" name="Co3_3" value="Co3_3b" id="Co3_3b"> 
+<svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="20" height ="20" style ="border :0px solid black"> 
+<g id="Rep3" >
+<circle cx="10" cy="10" r="3" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></td>
+<td align="center">L’équation a deux solutions<br>vrai<input type= "radio" name="Co4_4" value="Co4_4a" id="Co4_4a">&nbsp;&nbsp;&nbsp;&nbsp;
+faux<input type= "radio" name="Co4_4" value="Co4_4b" id="Co4_4b"> 
+<svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="20" height ="20" style ="border :0px solid black"> 
+<g id="Rep4" >
+<circle cx="10" cy="10" r="3" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></td>
+</tr>
+</table></center><br><br>
+2) Résoudre graphiquement l'équation f(x) &#8805;<!-- >= --> g(x).<br><br>
+<center><table border="2" cellpadding="2" cellspacing="2" >
+<tr>
+<td align="center"><img draggable="false" src="images/Con_5.JPG" alt="Con_5.JPG" id="Con_5"></td>
+<td align="center"><img draggable="false" src="images/Con_6.JPG" alt="Con_6.JPG" id="Con_6"></td>
+<td align="center"><img draggable="false" src="images/Con_7.JPG" alt="Con_7.JPG" id="Con_7"></td>
+</tr>
+<tr>
+<td align="center">L’intervalle solution est [-1 ; 4]<br>vrai<input type= "radio" name="Co5_5" value="Co5_5a" id="Co5_5a">&nbsp;&nbsp;&nbsp;&nbsp;
+faux<input type= "radio" name="Co5_5" value="Co5_5b" id="Co5_5b"> 
+<svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="20" height ="20" style ="border :0px solid black"> 
+<g id="Rep5" >
+<circle cx="10" cy="10" r="3" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></td>
+<td align="center">L’intervalle solution est [-1 ; 1]<br>vrai<input type= "radio" name="Co6_6" value="Co6_6a" id="Co6_6a">&nbsp;&nbsp;&nbsp;&nbsp;
+faux<input type= "radio" name="Co6_6" value="Co6_6b" id="Co6_6b"> 
+<svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="20" height ="20" style ="border :0px solid black"> 
+<g id="Rep6" >
+<circle cx="10" cy="10" r="3" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></td>
+<td align="center">L’intervalle solution est [-2 ; 1]<br>vrai<input type= "radio" name="Co7_7" value="Co7_7a" id="Co7_7a">&nbsp;&nbsp;&nbsp;&nbsp;
+faux<input type= "radio" name="Co7_7" value="Co7_7b" id="Co7_7b"> 
+<svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="20" height ="20" style ="border :0px solid black"> 
+<g id="Rep7" >
+<circle cx="10" cy="10" r="3" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></td>
+</tr>
+</table></center><br><br>
+</h3>
+<center><sommaire><a href= "resolution_graphique_exo_NP_2020.html#Part0">Retour au sommaire</a></sommaire><br></center>
+<div id = "Part3">
+<h2><souligne>Exercice N°1 :</souligne></h2>
+</div>
+<h3>
+<center><p class="consigne">Soient f, g et h trois fonctions définies sur l’intervalle [0 ; 6]. La courbe respective de chaque fonction est tracée dans le repère ci-dessous.
+
+Les points A, B, C, D, E et F ont pour coordonnées respectives : 
+A(0,78 ; 7), B(1,07 ; 8,78), C(1,67 ; 7), D(2,37 ; 7), E(2,76 ; 3,72) et F(5,74 ; -5,21)<br>
+Répondre aux questions <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction4()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_resolution_graphique_exo.html#aide_resolution_graphique_exo_4')" type="button"> <rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<center><img draggable="false" src="images/Ex1.JPG" alt="Ex1.JPG" id="Ex1"></center><br><br>
+<form name="form4">
+1)	Résoudre graphiquement les équations suivantes : <rouge>Attention, il y a plus de cases solutions que nécessaire. Compléter les cases 
+de la gauche vers la droite, dans l'ordre d'apparition des valeurs. Ne rien écrire dans les cases inutiles.</rouge><br><br>
+<center>f(x) = g(x) <=> x = <input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);">&nbsp;&nbsp;,&nbsp;&nbsp;
+x = <input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);">&nbsp;&nbsp;et&nbsp;&nbsp;
+x = <input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);"><br><br>
+h(x) = g(x) <=> x = <input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);">&nbsp;&nbsp;,&nbsp;&nbsp;
+x = <input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);">&nbsp;&nbsp;et&nbsp;&nbsp;
+x = <input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);"><br><br>
+f(x) = h(x) <=> x = <input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);">&nbsp;&nbsp;,&nbsp;&nbsp;
+x = <input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);">&nbsp;&nbsp;et&nbsp;&nbsp;
+x = <input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);"><br><br>
+</center><br><br>
+2)	Résoudre graphiquement les inéquations suivantes :<rouge>Attention, il y a plus d'intervalles que nécessaire. Compléter les cases 
+de la gauche vers la droite, dans l'ordre d'apparition des valeurs. Ne rien écrire dans les cases inutiles.</rouge><br><br>
+<center>f(x) &#8805;<!-- >= --> g(x) <=>  x &#8712;<!-- appartient --> <select name = 'ex3'> <option value = 'ex30'></option> <option value = 'ex31'>[</option>
+<option value = 'ex32'>]</option></select> <input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);"> ; 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);"> 
+<select name = 'ex3'> <option value = 'ex30'></option> <option value = 'ex31'>[</option>
+<option value = 'ex32'>]</option></select> &#8746; <!-- union --> <select name = 'ex3'> <option value = 'ex30'></option> <option value = 'ex31'>[</option>
+<option value = 'ex32'>]</option></select> <input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);"> ; 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);"> 
+<select name = 'ex3'> <option value = 'ex30'></option> <option value = 'ex31'>[</option>
+<option value = 'ex32'>]</option></select>.<br><br>
+g(x) > h(x) <=>  x &#8712;<!-- appartient --> <select name = 'ex3'> <option value = 'ex30'></option> <option value = 'ex31'>[</option>
+<option value = 'ex32'>]</option></select> <input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);"> ; 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);"> 
+<select name = 'ex3'> <option value = 'ex30'></option> <option value = 'ex31'>[</option>
+<option value = 'ex32'>]</option></select> &#8746; <!-- union --> <select name = 'ex3'> <option value = 'ex30'></option> <option value = 'ex31'>[</option>
+<option value = 'ex32'>]</option></select> <input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);"> ; 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);"> 
+<select name = 'ex3'> <option value = 'ex30'></option> <option value = 'ex31'>[</option>
+<option value = 'ex32'>]</option></select>.<br><br>
+f(x) &#8805;<!-- >= --> h(x) <=>  x &#8712;<!-- appartient --> <select name = 'ex3'> <option value = 'ex30'></option> <option value = 'ex31'>[</option>
+<option value = 'ex32'>]</option></select> <input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);"> ; 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);"> 
+<select name = 'ex3'> <option value = 'ex30'></option> <option value = 'ex31'>[</option>
+<option value = 'ex32'>]</option></select> &#8746; <!-- union --> <select name = 'ex3'> <option value = 'ex30'></option> <option value = 'ex31'>[</option>
+<option value = 'ex32'>]</option></select> <input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);"> ; 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);"> 
+<select name = 'ex3'> <option value = 'ex30'></option> <option value = 'ex31'>[</option>
+<option value = 'ex32'>]</option></select>.<br><br> 
+</center></form><br>
+</h3>
+<center><sommaire><a href= "resolution_graphique_exo_NP_2020.html#Part0">Retour au sommaire</a></sommaire><br></center>
+<div id = "Part4">
+<h2><souligne>Exercice N°2 : </souligne></h2>
+</div>
+<h3>
+<center><p class="consigne">Une entreprise a créé un jeu de société et souhaite déterminer son prix de vente. Une étude de marché a permis d’estimer :<br>
+-	La demande des consommateurs pour ce type de jeu, c'est-à-dire le nombre de jeux qui pourrait être achetés en 
+fonction du prix de vente ;<br>
+-	L’offre pour ce type de jeu, c'est-à-dire le nombre de jeux qui pourraient être mis en vente par les entreprises 
+de ce secteur en fonction du prix de vente.<br>
+On note x le prix de vente (en euro) du jeu. La demande et l’offre (en milliers) sont modélisées respectivement par 
+les fonctions f et g. <br>
+f et g sont définies sur l’intervalle [12 ; 30] par :<br>
+f(x) = -0,4x + 14 et g(x) = 0,02x<sup>2</sup> – 0,4025x + 3,075. Répondre aux questions <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction5()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_resolution_graphique_exo.html#aide_resolution_graphique_exo_5')" type="button"> <rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form5">
+a)	Calculer l’offre et la demande pour un prix de vente entier compris entre 22 et 26 €. Pour ce faire, compléter le 
+tableau suivant (f(x) et g(x) seront arrondis au millième si nécessaire).<br><br>
+<center><table border="2" cellpadding="2" cellspacing="2" >
+<tr>
+<th align="center">x (en euro)</th>
+<th align="center">f(x) (en milliers de jeux)</th>
+<th align="center">g(x) (en milliers de jeux)</th>
+</tr>
+<tr>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);"></td>
+</tr>
+<tr>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);"></td>
+</tr>
+<tr>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);"></td>
+</tr>
+<tr>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);"></td>
+</tr>
+<tr>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);"></td>
+</tr>
+</table></center><br><br>
+b)	L’entreprise souhaite fixer un prix de vente égal au prix d’équilibre qui correspond au prix de l’offre égale à 
+la demande.<br>
+Donner une fourchette de prix (à l’euro prés) pour laquelle l’offre est égale à la demande.<br><br>
+<center><input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);"> € < Prix < 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);"> €</center><br><br>
+Pour cette fourchette de prix indiquer le nombre minimum et maximum de jeux correspondant entre l’offre et la demande.<br><br>
+<center><input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);"> 
+< nombre de jeux < <input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);"></center><br><br>
+c)	Afin d’affiner le prix de vente du jeu égal au prix d’équilibre, résoudre graphiquement avec l’outil que vous souhaitez l’équation f(x) = g(x). Donner le résultat au centime.
+<center>f(x) = g(x) <=> x = <input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);"> €</center><br><br>
+Déterminer pour ce prix le nombre de jeux correspondant à l’offre et à la demande.<br><br>
+<center>Nombre de jeux = <input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);">.</center><br><br>
+</form>
+</h3>
+<center><sommaire><a href= "resolution_graphique_exo_NP_2020.html#Part0">Retour au sommaire</a></sommaire><br></center>
+<div id = "Part5">
+<h2><souligne>Exercice N°3 : </souligne></h2>
+</div>
+<h3>
+<center><p class="consigne">Une usine automobile a une capacité de production de 100 voitures par jour. Pour un 
+nombre entier x de voitures produites et vendues par jour, on modélise :<br>
+-	Le chiffre d’affaire de l’usine (en milliers d’euros) par la fonction f définie sur l’intervalle [0 ; 100] par 
+f(x) = 8x.<br>
+-	Le coût de production (en milliers d’euros) par la fonction g définie sur l’intervalle [0 ; 100] par g(x) = 
+0,001x<sup>3</sup>– 0,07x<sup>2</sup> + 4,64x + 186.  Répondre aux questions <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction6()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_resolution_graphique_exo.html#aide_resolution_graphique_exo_6')" type="button"> <rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form6">
+a)	Calculer le chiffre d’affaire et le coût de production pour les nombres de voitures fabriquées. Pour ce faire, 
+compléter le tableau correspondant aux fonctions f(x) et g(x). (Arrondir au dixième si nécessaire. Attention, 
+certaines calculatrices n’affichent que cinq chiffres dans leur tableau, elles effectuent une troncature. Pour 
+arrondir les valeurs, il faut les afficher, mais ce ne sera pas le cas ici...)<br><br>
+<center><table border="2" cellpadding="2" cellspacing="2" >
+<tr>
+<th align="center">x (en voitures)</th>
+<th align="center">f(x) (en milliers d'euros)</th>
+<th align="center">g(x) (en milliers d'euros)</th>
+</tr>
+<tr>
+<td align="center">35</td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);"></td>
+</tr>
+<tr>
+<td align="center">40</td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);"></td>
+</tr>
+<tr>
+<td align="center">45</td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);"></td>
+</tr>
+<tr>
+<td align="center">50</td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);"></td>
+</tr>
+<tr>
+<td align="center">80</td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);"></td>
+</tr>
+<tr>
+<td align="center">85</td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);"></td>
+</tr>
+<tr>
+<td align="center">90</td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);"></td>
+</tr>
+<tr>
+<td align="center">95</td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);"></td>
+</tr>
+</table></center><br><br>
+b)	Indiquer à partir du tableau pour quels intervalles de x, on a f(x) = g(x).<br><br>
+<center>f(x) = g(x) <=>  x &#8712;<!-- appartient --> [<input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);"> ; 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);">] et x 
+&#8712;<!-- appartient --> [<input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);"> ; 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);">].</center><br><br>
+c)	Afin d’obtenir une meilleure précision, résoudre graphiquement l’équation f(x) = g(x). Attention, utiliser le 
+tableau précédent pour les paramètres d’affichage des courbes. (Arrondir les résultats au dixième.)<br><br>
+<center>f(x) = g(x) <=>  x = <input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);"> et 
+x = <input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);">.</center><br><br>
+d)	A partir de la courbe et du résultat précédent, indiquer pour quel nombre de voitures produites et vendues par 
+jour, l’usine réalise un bénéfice.<br><br>
+<center>L’usine réalise un bénéfice, si elle produit et vend entre <input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);"> et 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);"> voitures par jour.</center><br><br>
+</form>
+</h3>
+<center><sommaire><a href= "resolution_graphique_exo_NP_2020.html#Part0">Retour au sommaire</a></sommaire><br></center>
+<br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
+</body>
+</html>

@@ -1,0 +1,464 @@
+﻿<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html lang="fr">
+<?xml version="1.0" encoding="utf-8"?> 
+<head>
+ <meta charset="utf-8" />
+        <link rel="stylesheet" href="Styleionsol.css" />
+  <title>Les ions en solution aqueuse</title>
+
+  <script type="text/javascript">
+  
+  
+  function OnDragStart (target, evt)
+    {
+      evt.dataTransfer.effectAllowed = "copy";
+      evt.dataTransfer.setData("IdElement", target.id);
+      return false;
+    } 
+    function OnDropTarget (target, evt) {
+      var id = evt.dataTransfer.getData("IdElement");
+      evt.dataTransfer.dropEffect = "copy";
+      target.replaceChild(document.getElementById(id).cloneNode(true), target.childNodes[0]);
+      evt.preventDefault();
+      return false;  
+    }
+    function OnDropTargetOutils (target, evt){
+    	var image = new Image();
+    	image.src = localStorage.getItem('SrcCarte');
+    	image.id = localStorage.getItem('IdCarte');
+     	target.replaceChild(image, target.childNodes[0]);
+      	evt.preventDefault();
+      	return false;  
+    } 
+  
+function OuvrirFenetre(page) 
+	{
+	window.open(page,"popup","scrollbars=yes,left=50,width=400,height=500,");
+	}
+function fermer() { 
+	opener=self; 
+	self.close(); 
+	} 
+  
+function FuncBtnOver(Btn){
+if (Btn.className != 'FuncButtonDown'){Btn.className = 'FuncButtonUp';}
+}
+function FuncBtnOut(Btn){
+Btn.className = 'FuncButton';
+}
+function FuncBtnDown(Btn){
+Btn.className = 'FuncButtonDown';
+}
+
+function correction1(){
+		if ((document.form1.elements[0].value == "12") && (document.form1.elements[1].value == "12")
+		&& (document.form1.elements[2].value == "12") && (document.form1.elements[3].value == "10")
+		&& (document.form1.elements[4].value == "12") && (document.form1.elements[5].value == "12")){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}	
+
+
+function correction_tableau(){
+		if ((Clat.checked==false) && (Clca.checked==false) && (Clan.checked==true) && 
+		(Clmo.checked==false) && (SOat.checked==false) &&
+		(SOca.checked==false) && (SOan.checked==true) && (SOmo.checked==false) && 
+		(CHat.checked==false) && (CHca.checked==false) &&
+		(CHan.checked==false) && (CHmo.checked==true) && (Hat.checked==true) && 
+		(Hca.checked==false) && (Han.checked==false) &&
+		(Hmo.checked==false) && (Cuat.checked==true) && (Cuca.checked==false) && 
+		(Cuan.checked==false) && (Cumo.checked==false) &&
+		(Baat.checked==false) && (Baca.checked==true) && (Baan.checked==false) && 
+		(Bamo.checked==false) && (O2at.checked==false) &&
+		(O2ca.checked==false) && (O2an.checked==false) && (O2mo.checked==true)	&& 
+		(COat.checked==false) && (COca.checked==false) &&
+		(COan.checked==false) && (COmo.checked==true)){
+			alert("Bien, vos résultats sont bons.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}		
+
+function correction_tableau2(){
+		if ((document.form2.elements[0].checked == true) && (document.form2.elements[1].checked == false)
+		&& (document.form2.elements[2].checked == true) && (document.form2.elements[3].checked == false)
+		&& (document.form2.elements[4].checked == false) && (document.form2.elements[5].checked == true)
+		&& (document.form2.elements[6].checked == false) && (document.form2.elements[7].checked == true)
+		&& (document.form2.elements[8].checked == true) && (document.form2.elements[9].checked == false)
+		&& (document.form2.elements[10].checked == true) && (document.form2.elements[11].checked == false)
+		&& (document.form2.elements[12].checked == false) && (document.form2.elements[13].checked == true)
+		&& (document.form2.elements[14].checked == false) && (document.form2.elements[15].checked == true)
+		&& (document.form2.elements[16].checked == true) && (document.form2.elements[17].checked == false)
+		&& (document.form2.elements[18].checked == true) && (document.form2.elements[19].checked == false)
+		&& (document.form2.elements[20].checked == false) && (document.form2.elements[21].checked == true)
+		&& (document.form2.elements[22].checked == true) && (document.form2.elements[23].checked == false)
+		&& (document.form2.elements[24].checked == true) && (document.form2.elements[25].checked == false)
+		&& (document.form2.elements[26].checked == true) && (document.form2.elements[27].checked == false)
+		&& (document.form2.elements[28].checked == false) && (document.form2.elements[29].checked == true)
+		&& (document.form2.elements[30].checked == false) && (document.form2.elements[31].checked == true)
+		&& (document.form2.elements[32].checked == true) && (document.form2.elements[33].checked == false)
+		&& (document.form2.elements[34].checked == true) && (document.form2.elements[35].checked == false)
+		&& (document.form2.elements[36].checked == false) && (document.form2.elements[37].checked == true)
+		&& (document.form2.elements[38].checked == true) && (document.form2.elements[39].checked == false)
+		){
+			alert("Bien, vous venez de terminer la leçon.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+		
+
+function cache()
+	{
+	liqu ="";
+	mat ="";
+	inter = "ouvert";
+	eau.style.display = "none";
+	intferme.style.display = "none";
+	intouvert.style.display = "block";
+	reactgaz.style.display = "none";
+	lampealume.style.display = "none";
+	}
+
+
+		
+  </script>
+  
+</head>
+<body onload = "cache()";>
+<header>H.S.2.2.D  Identifier expérimentalement des ions en solution aqueuse.
+<h1>Auteur: Daniel GENELLE &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(Optimisé pour Mozilla Firefox.)&nbsp;&nbsp;
+	<div id="fermer"><input value="Fermer cette feuille de cours en action." onclick="window.close()"  type="button"></div>
+	</h1 >
+</header>
+
+<center><p class="consigne">Pour pouvoir lire les mots de vocabulaire cachés (fond jaune), il suffit de passer la souris sur le mot.<br>
+</center></p>
+<h3>
+<sommaire><a href= "Ion_sol_action.html#Part1">I) Dissolution d'un cristal ionique.</a></sommaire><br>
+<sommaire1><a href= "Ion_sol_action.html#Part1">1) Rappels : la solubilité d’un corps dans l’eau.</a></sommaire1><br>
+<sommaire1><a href= "Ion_sol_action.html#Part2">2) Expérience:</a></sommaire1><br>
+<sommaire1><a href= "Ion_sol_action.html#Part3">3) Présentation d'ions dans une solution: </a></sommaire1><br>
+<sommaire1><a href= "Ion_sol_action.html#Part4">4) Principe d'identification de quelques ions:</a></sommaire1><br>
+<sommaire><a href= "Ion_sol_action.html#Part5">II) Comparer la présence d'ions dans les eaux minérales.</a></sommaire><br>
+</h3>
+<div id = "Part1">
+<h2> <souligne> I) Dissolution d'un cristal ionique. </souligne></h2>
+</div>
+<div id = "Part1">
+<h2> <souligne2> 1) Rappels : la solubilité d’un corps dans l’eau. </souligne2></h2>
+</div>
+<h3>
+Lorsque le sel se dissout dans l’eau, l’eau est appelée le <span class="rouge">solvant</span>, le sel le <span class="rouge">soluté</span>. Lorsque l’on ajoute trop de 
+sel dans l’eau, celui-ci ne se dissout plus, la solution est <span class="rouge">saturée</span>. Bien souvent, la solubilité d’un corps 
+augmente avec la <span class="rouge">température</span>. La solubilité d’un soluté dans l’eau est <span class="rouge">la quantité maximale de soluté que l’on peut 
+dissoudre dans 1 litre d’eau</span>. ( exemple : à 20 °C, la solubilité du chlorure de sodium est <span class="rouge">360</span> g / L).
+</h3>
+<div id = "Part2">
+<h2> <souligne2> 2) Expérience. </souligne2></h2>
+</div>
+<h3>
+On relie une cuve à électrolyse remplie d’eau distillée à un circuit électrique. Le circuit électrique est 
+composé de :
+</h3>
+<center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="330" height ="150" style ="border :0px solid black" > 
+<path d="M40 60 L 60 60 M 70 60 L 90 60 M 60 40 V 80 M 70 50 V 70" stroke="black" fill="none" />
+<text class = "ligne1" x="30" y="120">Une pile</text>
+<path d="M120 60 L 190 60" stroke="black" fill="none" />
+<circle cx="140" cy="60" r="2" style = "stroke : black ; stroke-width : 2px ; fill : black" />
+<circle cx="170" cy="60" r="2" style = "stroke : black ; stroke-width : 2px ; fill : black" />
+<text class = "ligne1" x="100" y="100">Un interrupteur</text>
+<path d="M220 60 L 290 60" stroke="black" fill="none" />
+<circle cx="255" cy="60" r="20" style = "stroke : black ; stroke-width : 2px ; fill : rgb(255, 248, 220)" />
+<path d="M240 45 L 270 75" stroke="black" fill="none" />
+<path d="M240 75 L 270 45" stroke="black" fill="none" />
+<text class = "ligne1" x="220" y="120">Une lampe</text>
+</svg></center><br>
+<center><p class="consigne"> Pour réaliser l'expérience, il suffit de cliquer sur la bouteille d'eau pour en mettre dans la cuve, de faire la même chose avec le sel et le sucre. 
+Pour allumer ou fermer l'interrupteur, il suffit de cliquer sur lui. Il est possible de vider la cuve en cliquant sur "vider la cuve". Respectez les étapes décrites plus bas.
+</p></center>
+<center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="600" height ="450" style ="border :1px solid black" > 
+<g id = "sel" class ="FuncButton">
+<path d="M55 100 L 65 110 V50 L 55 100" stroke="black" fill="white" />
+<path d="M65 110 L 85 115 V50 H 65 V 110 L 65 110" stroke="black" fill="white" />
+<path d="M85 115 L 105 110 V50 H 85 V 110 L 85 110" stroke="black" fill="white" />
+<path d="M105 110 V50 L 115 100  L 105 110" stroke="black" fill="white" />
+<path d="M65 50 Q 85 60 105 50 L 105 30 Q 85 40 65 30 L 65 50" stroke="black" fill="rgb(187 174 152)" />
+<path d="M65 30 Q 85 20 105 30 Q 85 40 65 30 " stroke="black" fill="rgb(187 174 152)" />
+<text class = "ligne5 debut" x="73" y="75">Sel</text>
+<circle cx="70" cy="30" r="1" style = "stroke : black ; stroke-width : 1px ; fill : black" />
+<circle cx="78" cy="30" r="1" style = "stroke : black ; stroke-width : 1px ; fill : black" />
+<circle cx="86" cy="30" r="1" style = "stroke : black ; stroke-width : 1px ; fill : black" />
+<circle cx="94" cy="30" r="1" style = "stroke : black ; stroke-width : 1px ; fill : black" />
+<circle cx="100" cy="30" r="1" style = "stroke : black ; stroke-width : 1px ; fill : black" />
+<circle cx="82" cy="28" r="1" style = "stroke : black ; stroke-width : 1px ; fill : black" />
+<circle cx="90" cy="28" r="1" style = "stroke : black ; stroke-width : 1px ; fill : black" />
+<circle cx="82" cy="32" r="1" style = "stroke : black ; stroke-width : 1px ; fill : black" />
+<circle cx="90" cy="32" r="1" style = "stroke : black ; stroke-width : 1px ; fill : black" />
+<animateMotion begin="sel.click" repeatCount="1" dur="1s"  path = "M320,40 v40 " rotate="auto" />
+</g>
+<g id = "sucre" class ="FuncButton">
+<path d="M155 100 L 165 110 V50 L 155 100" stroke="black" fill="white" />
+<path d="M165 110 L 185 115 V50 H 165 V 110 L 165 110" stroke="black" fill="white" />
+<path d="M185 115 L 205 110 V50 H 185 V 110 L 185 110" stroke="black" fill="white" />
+<path d="M205 110 V50 L 215 100  L 205 110" stroke="black" fill="white" />
+<path d="M165 50 Q 185 60 205 50 L 205 30 Q 185 40 165 30 L 165 50" stroke="black" fill="rgb(187 174 152)" />
+<path d="M165 30 Q 185 20 205 30 Q 185 40 165 30 " stroke="black" fill="rgb(187 174 152)" />
+<text class = "ligne5 debut" x="170" y="75">Sucre</text>
+<circle cx="170" cy="30" r="1" style = "stroke : black ; stroke-width : 1px ; fill : black" />
+<circle cx="178" cy="30" r="1" style = "stroke : black ; stroke-width : 1px ; fill : black" />
+<circle cx="186" cy="30" r="1" style = "stroke : black ; stroke-width : 1px ; fill : black" />
+<circle cx="194" cy="30" r="1" style = "stroke : black ; stroke-width : 1px ; fill : black" />
+<circle cx="1100" cy="30" r="1" style = "stroke : black ; stroke-width : 1px ; fill : black" />
+<circle cx="182" cy="28" r="1" style = "stroke : black ; stroke-width : 1px ; fill : black" />
+<circle cx="190" cy="28" r="1" style = "stroke : black ; stroke-width : 1px ; fill : black" />
+<circle cx="182" cy="32" r="1" style = "stroke : black ; stroke-width : 1px ; fill : black" />
+<circle cx="190" cy="32" r="1" style = "stroke : black ; stroke-width : 1px ; fill : black" />
+<animateMotion begin="sucre.click" repeatCount="1" dur="1s"  path = "M320,-80 v40 " rotate="auto" />
+</g>
+<g id ="bouteau" class ="FuncButton">
+<path d="M300 60 L 300 140 Q 330 150 360 140 L 360 60 Q 330 70 300 60 " stroke="black" fill="white" />
+<path d="M300 60 Q 310 60 320 40 L 340 40 Q 350 60 360 60" stroke="black" fill="white" />
+<rect x="320" y="30" width="20" height="10" stroke="black" fill="black" />
+<text class = "ligne1 debut" x="315" y="100">Eau</text>
+<text class = "ligne1 debut" x="301" y="120">distillée</text>
+<animateMotion begin="bouteau.click" repeatCount="1" dur="1s"  path = "M330,-190 v20 " rotate="auto" />
+</g>
+<g id ="eau">
+<rect x="180" y="190" width="170" height="60" stroke="black" fill="white" /><!--eau -->
+</g>
+<path d="M140 400 L 160 400 M 170 400 L 190 400 M 160 380 V 420 M 170 390 V 410" stroke="black" fill="none" /><!--pile -->
+<g id = "intferme" class ="FuncButton">
+<rect x="380" y="260" width="70" height="60" stroke="rgb(255, 248, 220)" fill="rgb(255, 248, 220)" /><!--Interrupteur ferme -->
+<path d="M380 300 L 450 300" stroke="black" fill="none" /><!--Interrupteur ferme -->
+<circle cx="400" cy="300" r="2" style = "stroke : black ; stroke-width : 2px ; fill : black" /><!--Interrupteur1 ferme -->
+<circle cx="430" cy="300" r="2" style = "stroke : black ; stroke-width : 2px ; fill : black" /><!--Interrupteur2 ferme -->
+</g>
+<g id = "intouvert" class ="FuncButton">
+<rect x="380" y="260" width="70" height="60" stroke="rgb(255, 248, 220)" fill="rgb(255, 248, 220)" /><!--Interrupteur ouvert -->
+<path d="M380 300 L 400 300 L420 280 M 430 300 L 450 300" stroke="black" fill="none" /><!--Interrupteur ouvert -->
+<circle cx="400" cy="300" r="2" style = "stroke : black ; stroke-width : 2px ; fill : black" /><!--Interrupteur1 ouvert -->
+<circle cx="430" cy="300" r="2" style = "stroke : black ; stroke-width : 2px ; fill : black" /><!--Interrupteur2 ouvert -->
+</g>
+<g id = "lampeferme">
+<path d="M320 400 L 390 400" stroke="black" fill="none" /><!--lampe -->
+<circle cx="355" cy="400" r="20" style = "stroke : black ; stroke-width : 2px ; fill : rgb(255, 248, 220)" /><!--lampe1 -->
+<path d="M340 385 L 370 415" stroke="black" fill="none" /><!--lampe2 -->
+<path d="M340 415 L 370 385" stroke="black" fill="none" /><!--lampe3 -->
+</g>
+<g id = "lampealume">
+<path d="M320 400 L 390 400" stroke="black" fill="none" /><!--lampe -->
+<circle cx="355" cy="400" r="20" style = "stroke : black ; stroke-width : 2px ; fill : yellow" /><!--lampe1 -->
+<path d="M340 385 L 370 415" stroke="black" fill="none" /><!--lampe2 -->
+<path d="M340 415 L 370 385" stroke="black" fill="none" /><!--lampe3 -->
+</g>
+<path d="M190 400 L 320 400" stroke="black" fill="none" /><!--fil lampe pile -->
+<path d="M390 400 L 500 400 V 300 L 450 300" stroke="black" fill="none" /><!--fil lampe interrupteur -->
+<path d="M380 300 L 330 300" stroke="black" fill="none" /><!--fil  interrupteur cuve -->
+<path d="M210 300 L 110 300 V 400 H 140" stroke="black" fill="none" /><!--fil  cuve  pile-->
+<path d="M210 305 L 320 305" stroke="black" fill="none" /><!--fil  entre electrode-->
+<path d="M215 305 V 310 H 245 V 270" stroke="black" fill="none" /><!--electrode gauche-->
+<rect x="240" y="240" width="10" height="30" stroke="black" fill="black"/><!--electrode gauche-->
+<path d="M240 255 L 230 305" stroke="black" fill="none" /><!--electrode gauche-->
+<path d="M325 305 V 310 H 295 V 270" stroke="black" fill="none" /><!--electrode droite-->
+<rect x="290" y="240" width="10" height="30" stroke="black" fill="black"/><!--electrode droite-->
+<path d="M300 255 L 310 305" stroke="black" fill="none" /><!--electrode droite-->
+<path d="M210 305 L 200 320 L 340 320 L 330 305" stroke="black" fill="none" /><!-- fil electrode droite gauche-->
+<rect x="320" y="295" width="10" height="10" stroke="black" fill="black"/><!--electrode noire -->
+<rect x="210" y="295" width="10" height="10" stroke="black" fill="red" /><!-- electrode rouge -->
+<path d="M180 170 V 250 L 350 250 V 170" stroke="black" fill="none" /><!-- Cuve ext -->
+
+<g = id="reactgaz">
+<circle cx="235" cy="200" r="5" style = "stroke : navy ; stroke-width : 1px ; fill : aqua ;filter : blur(2px);" class = "reacgaza"  />
+<circle cx="245" cy="200" r="5" style = "stroke : navy ; stroke-width : 1px ; fill : aqua ; filter : blur(2px); " class = "reacgazb" />
+<circle cx="255" cy="200" r="5" style = "stroke : navy ; stroke-width : 1px ; fill : aqua ;filter : blur(2px); " class = "reacgazc" />
+<circle cx="235" cy="210" r="5" style = "stroke : navy ; stroke-width : 1px ; fill : aqua ;filter : blur(2px);" class = "reacgazc"  />
+<circle cx="245" cy="210" r="5" style = "stroke : navy ; stroke-width : 1px ; fill : aqua ; filter : blur(2px); " class = "reacgaza" />
+<circle cx="255" cy="210" r="5" style = "stroke : navy ; stroke-width : 1px ; fill : aqua ;filter : blur(2px); " class = "reacgazb" />
+<circle cx="235" cy="220" r="5" style = "stroke : navy ; stroke-width : 1px ; fill : aqua ;filter : blur(2px);" class = "reacgazb"  />
+<circle cx="245" cy="220" r="5" style = "stroke : navy ; stroke-width : 1px ; fill : aqua ; filter : blur(2px); " class = "reacgazc" />
+<circle cx="255" cy="220" r="5" style = "stroke : navy ; stroke-width : 1px ; fill : aqua ;filter : blur(2px); " class = "reacgaza" />
+<circle cx="235" cy="230" r="5" style = "stroke : navy ; stroke-width : 1px ; fill : aqua ;filter : blur(2px); " class = "reacgaza" />
+<circle cx="245" cy="230" r="5" style = "stroke : navy ; stroke-width : 1px ; fill : aqua ;filter : blur(2px); " class = "reacgazb"/>
+<circle cx="255" cy="230" r="5" style = "stroke : navy ; stroke-width : 1px ; fill : aqua ;filter : blur(2px); " class = "reacgazc" />
+<circle cx="235" cy="240" r="5" style = "stroke : navy ; stroke-width : 1px ; fill : aqua ;filter : blur(2px); " class = "reacgazc" />
+<circle cx="245" cy="240" r="5" style = "stroke : navy ; stroke-width : 1px ; fill : aqua ;filter : blur(2px); " class = "reacgazb"/>
+<circle cx="255" cy="240" r="5" style = "stroke : navy ; stroke-width : 1px ; fill : aqua ;filter : blur(2px); " class = "reacgaza" />
+
+<circle cx="285" cy="200" r="5" style = "stroke : navy ; stroke-width : 1px ; fill : aqua ;filter : blur(2px);" class = "reacgazc"  />
+<circle cx="295" cy="200" r="5" style = "stroke : navy ; stroke-width : 1px ; fill : aqua ; filter : blur(2px); " class = "reacgaza" />
+<circle cx="305" cy="200" r="5" style = "stroke : navy ; stroke-width : 1px ; fill : aqua ;filter : blur(2px); " class = "reacgazb" />
+<circle cx="285" cy="210" r="5" style = "stroke : navy ; stroke-width : 1px ; fill : aqua ;filter : blur(2px);" class = "reacgaza"  />
+<circle cx="295" cy="210" r="5" style = "stroke : navy ; stroke-width : 1px ; fill : aqua ; filter : blur(2px); " class = "reacgazb" />
+<circle cx="305" cy="210" r="5" style = "stroke : navy ; stroke-width : 1px ; fill : aqua ;filter : blur(2px); " class = "reacgazc" />
+<circle cx="285" cy="220" r="5" style = "stroke : navy ; stroke-width : 1px ; fill : aqua ;filter : blur(2px);" class = "reacgazb"  />
+<circle cx="295" cy="220" r="5" style = "stroke : navy ; stroke-width : 1px ; fill : aqua ; filter : blur(2px); " class = "reacgazc" />
+<circle cx="305" cy="220" r="5" style = "stroke : navy ; stroke-width : 1px ; fill : aqua ;filter : blur(2px); " class = "reacgaza" />
+<circle cx="285" cy="230" r="5" style = "stroke : navy ; stroke-width : 1px ; fill : aqua ;filter : blur(2px); " class = "reacgazc" />
+<circle cx="295" cy="230" r="5" style = "stroke : navy ; stroke-width : 1px ; fill : aqua ;filter : blur(2px); " class = "reacgaza"/>
+<circle cx="305" cy="230" r="5" style = "stroke : navy ; stroke-width : 1px ; fill : aqua ;filter : blur(2px); " class = "reacgazb" />
+<circle cx="285" cy="240" r="5" style = "stroke : navy ; stroke-width : 1px ; fill : aqua ;filter : blur(2px); " class = "reacgaza" />
+<circle cx="295" cy="240" r="5" style = "stroke : navy ; stroke-width : 1px ; fill : aqua ;filter : blur(2px); " class = "reacgazb"/>
+<circle cx="305" cy="240" r="5" style = "stroke : navy ; stroke-width : 1px ; fill : aqua ;filter : blur(2px); " class = "reacgazc" />
+</g>
+<g id="vider" class ="FuncButton">
+<rect x="30" y="255" width="120" height="20" stroke="black" fill="rgb(255, 248, 220)" />
+<text class = "ligne1 debut" x="40" y="270">Vider la cuve</text> 
+<rect x="30" y="255" width="120" height="20" stroke="black" fill="rgb(255, 248, 220)" opacity="0.1";/>
+</g>
+</svg></center><br>
+<h2><souligne1>Etape 1:</souligne1></h2>
+<h3>
+On ferme l’interrupteur, on constate que <span class="rouge">la lampe témoin ne s’allume pas</span>, le courant électrique <span class="rouge">ne circule pas</span>.
+</h3>
+<h2><souligne1>Etape 2:</souligne1></h2>
+<h3>
+On met de l'eau distillée dans la cuve, on ferme l’interrupteur, on constate que <span class="rouge">la lampe témoin ne s’allume pas</span>, le courant électrique <span class="rouge">ne circule pas</span>.
+</h3>
+<h2><souligne1>Etape 3:</souligne1></h2>
+<h3>
+On ajoute du sucre dans la cuve, on ferme l’interrupteur, on constate que <span class="rouge">la lampe témoin ne s’allume pas</span>, le courant électrique <span class="rouge">ne circule pas</span>.
+</h3>
+<h2><souligne1>Etape 4:</souligne1></h2>
+<h3>
+On ajoute du chlorure de sodium (sel) dans la cuve, on ferme l’interrupteur, on constate que <span class="rouge">la lampe témoin s’allume</span>, le courant électrique <span class="rouge">circule</span>.
+On observe en plus un dégagement gazeux.
+</h3>
+<h2><souligne1>Conclusion:</souligne1></h2>
+<h3>
+L’eau a rompu le cristal de chlorure de sodium NaCl en ses deux composants Na<sup>+</sup> et Cl<sup>-</sup> .
+Ces deux ions chargés électriquement circulent dans la solution et permettent ainsi le passage du courant électrique.
+Un cristal ionique, en solution, <span class="rouge">se dissocie et libère les ions qui le constituent</span>.<br>
+<center>On écrit :  NaCl   -->   Na<sup>+</sup>   +   Cl<sup>-</sup></center>
+</h3>
+<div id = "Part3">
+<h2> <souligne2> 3) Présentation d'ions dans une solution. </souligne2></h2>
+</div>
+<h3>
+Lors de la dissolution d’un cristal ionique dans l’eau, les ions  se dissocient les uns des autres et s’entourent 
+de molécules d’eau.
+</h3>
+<center><table>
+	<tr>
+	<td><img  src="images/DISSOLUTION_NaCl.jpg" alt="DISSOLUTION_NaCl.jpg" id="DISSOLUTION_NaCl"></td>
+	</tr>
+</table></center>
+<h3>
+C’est ce qui explique que le chlorure de sodium n’est plus visible après sa dissolution.
+En augmentant la quantité de chlorure de sodium, le nombre de molécules d’eau n’est plus suffisamment important pour entourer chaque ions, la solution devient <span class="rouge">saturée</span> .
+Dans certains cas, la dissolution de cristaux ioniques s’accompagne d’une <span class="rouge">coloration</span> qui peut renseigner sur la présence d’ions spécifiques dans la solution.
+</h3>
+<h2><souligne1>Exemple:</souligne1></h2>
+<h3>
+Une solution <span class="rouge">bleue</span> est un indice de la présence des ions cuivres Cu<sup>2+</sup>.<br>
+Une solution <span class="rouge">violette</span> est un indice de la présence des ions permanganates MnO<sub>4</sub><sup>-</sup>.<br>
+De nombreuses solutions contenant des ions sont cependant incolores.
+</h3>
+<div id = "Part4">
+<h2> <souligne2>4) Principe d'identification de quelques ions.</souligne2></h2>
+</div>
+<h3>
+Pour déterminer la nature des ions en solution, différents tests d’identification peuvent être pratiqués. 
+Nous utiliserons le principal qui se base sur le phénomène suivant :
+Lorsque l’on mélange deux solutions ioniques dont l’un des cations (ion <span class="rouge">positif</span>) et l’un des anions respectifs 
+(ion <span class="rouge">négatif</span>) ne peuvent coexister au sein d’une même solution, il se produit un <span class="rouge">précipité</span> (sorte de petit nuage) 
+c’est-à-dire l’apparition d’un solide.<br><br>
+Voir le T.P. N° 1  Identifier des ions en solution aqueuse.
+</h3>
+<div id = "Part5">
+<h2> <souligne>II) Comparer la présence d'ions dans les eaux minérales.</souligne></h2>
+</div>
+<h3>
+Si on laisse s’évaporer un verre d’eau minérale, on observe après plusieurs semaines, des traces de poudre blanche 
+sur la surface du verre. Ces corps blanchâtres qui étaient présents dans l’eau s’y trouvaient sous forme dissoute. 
+Ils étaient donc invisible à l’œil nu, ce sont des sels minéraux.<br>
+L’étiquette d’une bouteille d’eau minérale indique le nom des ions dissous ainsi que leur concentration massique.
+<center><table>
+	<tr>
+	<td><img  src="images/volvic.jpg" alt="volvic.jpg" id="volvic"></td>
+	<td><img  src="images/contrex.jpg" alt="contrex.jpg" id="contrex"></td>
+	</tr>
+	<tr>
+	<td><img  src="images/airline.jpg" alt="airline.jpg" id="airline"></td>
+	<td><img  src="images/barbier.png" alt="barbier.png" id="barbier"></td>
+	</tr>
+	<tr>
+	<td><img  src="images/evian.jpg" alt="evian.jpg" id="evian"></td>
+	<td><img  src="images/hepar.jpg" alt="hepar.jpg" id="hepar"></td>
+	</tr>
+	<tr>
+	<td><img  src="images/quezac.jpg" alt="quezac.jpg" id="quezac"></td>
+	<td><img  src="images/stamand.jpg" alt="stamand.jpg" id="stamand"></td>
+	</tr>
+	<tr>
+	<td><img  src="images/styorre.jpg" alt="styorre.jpg" id="styorre"></td>
+	<td><img  src="images/vichy.jpg" alt="vichy.jpg" id="vichy"></td>
+	</tr>
+</table></center><br>
+Voir le T.P. N° 2  Quels sont les ions présents en solution dans les eaux minérales<br><br><br>
+</h3>
+
+<script>
+var cuveelec= {
+	Intouvert:	document.querySelector("#intouvert"),
+	Intferme:	document.querySelector("#intferme"),
+	Bouteau: 	document.querySelector("#bouteau"),
+	Sel:		document.querySelector("#sel"),
+	Sucre:		document.querySelector("#sucre"),
+	Vider:		document.querySelector("#vider"),
+	}
+	
+cuveelec.Intouvert.addEventListener("click", function () {
+	intferme.style.display = "block";
+	intouvert.style.display = "none";
+	inter ="ferme";
+	reaction();
+	})
+cuveelec.Intferme.addEventListener("click", function () {
+	intferme.style.display = "none";
+	intouvert.style.display = "block";
+	inter ="ouvert";
+	reaction();
+	})
+cuveelec.Bouteau.addEventListener("click", function () {
+	eau.style.display = "block";
+	liqu ="eau";
+	reaction();
+	})
+cuveelec.Sucre.addEventListener("click", function () {
+	mat ="sucre";
+	reaction();
+	})
+cuveelec.Sel.addEventListener("click", function () {
+	mat = "sel";
+	reaction();
+	})
+cuveelec.Vider.addEventListener("click", function () {
+	mat = "";
+	liqu = "";
+	lampealume.style.display = "none";
+	eau.style.display = "none";
+	lampeferme.style.display = "block";
+	reactgaz.style.display = "none";
+	})
+	
+function reaction()
+{
+if (inter == "ouvert") 
+	{ lampealume.style.display = "none"; 
+	lampeferme.style.display = "block";
+	reactgaz.style.display = "none";
+	}
+if ((inter == "ferme") && (mat == "sel") &&(liqu == "eau"))
+	{ lampealume.style.display = "block"; 
+	lampeferme.style.display = "none";
+	reactgaz.style.display = "block";
+	}
+}
+
+</script>
+</body>
+
+
+</html>

@@ -1,0 +1,747 @@
+﻿<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html lang="fr">
+<?xml version="1.0" encoding="utf-8"?> 
+<head>
+ <meta charset="utf-8" />
+        <link rel="stylesheet" href="Style_Vision2.css" />
+  <title>La perception des couleurs et des images.</title>
+
+  <script type="text/javascript">
+   
+  function OnDragStart (target, evt)
+    {
+      evt.dataTransfer.effectAllowed = "copy";
+      evt.dataTransfer.setData("IdElement", target.id);
+      return false;
+    } 
+    function OnDropTarget (target, evt) {
+      var id = evt.dataTransfer.getData("IdElement");
+	  evt.dataTransfer.dropEffect = "copy";
+	  target.replaceChild(document.getElementById(id).cloneNode(true), target.childNodes[0]);
+	  evt.preventDefault();
+      return false;  
+    }
+	function OnBadDropTarget(target, evt) {
+      var id = evt.dataTransfer.getData("IdElement");
+      evt.dataTransfer.dropEffect = "copy";
+      //alert("vous ne pouvez pas le déposer ici");
+      evt.preventDefault();
+      return false;  
+    }
+	function OnDropTargetOutils (target, evt){
+    	var image = new Image();
+    	image.src = localStorage.getItem('SrcCarte');
+    	image.id = localStorage.getItem('IdCarte');
+     	target.replaceChild(image, target.childNodes[0]);
+      	evt.preventDefault();
+      	return false;  
+    }
+  
+function OuvrirFenetre(page) 
+	{
+	window.open(page,"popup","scrollbars=yes,left=300,width=400,height=500,");
+	}
+function fermer() { 
+	opener=self; 
+	self.close(); 
+	} 
+  
+function FuncBtnOver(Btn){
+if (Btn.className != 'FuncButtonDown'){Btn.className = 'FuncButtonUp';}
+}
+function FuncBtnOut(Btn){
+Btn.className = 'FuncButton';
+}
+function FuncBtnDown(Btn){
+Btn.className = 'FuncButtonDown';
+}
+function noVirgule(obj)
+{
+obj.value=obj.value.replace(/,/g,'.');
+obj.value=obj.value.replace(/ /g,'');
+}
+
+function correction1(){
+		if (document.form1.elements[0].value == 3) {document.form1.elements[0].style.color ="black"}
+		else {document.form1.elements[0].style.color ="red"};
+		if (document.form1.elements[1].value == 8) {document.form1.elements[1].style.color ="black"}
+		else {document.form1.elements[1].style.color ="red"};
+		if (document.form1.elements[2].value == 6.67) {document.form1.elements[2].style.color ="black"}
+		else {document.form1.elements[2].style.color ="red"};
+		if (document.form1.elements[3].value == 14) {document.form1.elements[3].style.color ="black"}
+		else {document.form1.elements[3].style.color ="red"};
+		if (document.form1.elements[4].value == 4.5) {document.form1.elements[4].style.color ="black"}
+		else {document.form1.elements[4].style.color ="red"};
+		if (document.form1.elements[5].value == -7) {document.form1.elements[5].style.color ="black"}
+		else {document.form1.elements[5].style.color ="red"};
+		if (document.form1.elements[6].value == 450) {document.form1.elements[6].style.color ="black"}
+		else {document.form1.elements[6].style.color ="red"};
+		if (document.form1.elements[7].value == "ex12") {document.form1.elements[7].style.color ="black"}
+		else {document.form1.elements[7].style.color ="red"};
+		if ((document.form1.elements[0].value == 3) && (document.form1.elements[1].value == 8)
+		&& (document.form1.elements[2].value == 6.67) && (document.form1.elements[3].value == 14) 
+		&& (document.form1.elements[4].value == 4.5) && (document.form1.elements[5].value == -7)
+		&& (document.form1.elements[6].value == 450) && (document.form1.elements[7].value == "ex12")){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction2(){
+		if (document.form2.elements[0].value == 0) {document.form2.elements[0].style.color ="black"}
+		else {document.form2.elements[0].style.color ="red"};
+		if (document.form2.elements[1].value == 0) {document.form2.elements[1].style.color ="black"}
+		else {document.form2.elements[1].style.color ="red"};
+		if (document.form2.elements[2].value == 0) {document.form2.elements[2].style.color ="black"}
+		else {document.form2.elements[2].style.color ="red"};
+		if (document.form2.elements[3].value == 0) {document.form2.elements[3].style.color ="black"}
+		else {document.form2.elements[3].style.color ="red"};
+		if (document.form2.elements[4].value == 0) {document.form2.elements[4].style.color ="black"}
+		else {document.form2.elements[4].style.color ="red"};
+		if (document.form2.elements[5].value == 0) {document.form2.elements[5].style.color ="black"}
+		else {document.form2.elements[5].style.color ="red"};
+		if (document.form2.elements[6].value == 0) {document.form2.elements[6].style.color ="black"}
+		else {document.form2.elements[6].style.color ="red"};
+		if (document.form2.elements[7].value == 4) {document.form2.elements[7].style.color ="black"}
+		else {document.form2.elements[7].style.color ="red"};
+		if (document.form2.elements[8].value == 5) {document.form2.elements[8].style.color ="black"}
+		else {document.form2.elements[8].style.color ="red"};
+		if (document.form2.elements[9].value == 0) {document.form2.elements[9].style.color ="black"}
+		else {document.form2.elements[9].style.color ="red"};
+		if ((document.form2.elements[0].value == 0) && (document.form2.elements[1].value == 0)
+		&& (document.form2.elements[2].value == 0) && (document.form2.elements[3].value == 0) 
+		&& (document.form2.elements[4].value == 0) && (document.form2.elements[5].value == 0)
+		&& (document.form2.elements[6].value == 0) && (document.form2.elements[7].value == 4) 
+		&& (document.form2.elements[8].value == 5) && (document.form2.elements[9].value == 0)){
+			alert("Bien, votre conversion est bonne.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction3(){
+		if (document.form3.elements[0].value == 3) {document.form3.elements[0].style.color ="black"}
+		else {document.form3.elements[0].style.color ="red"};
+		if (document.form3.elements[1].value == 8) {document.form3.elements[1].style.color ="black"}
+		else {document.form3.elements[1].style.color ="red"};
+		if (document.form3.elements[2].value == 5.66) {document.form3.elements[2].style.color ="black"}
+		else {document.form3.elements[2].style.color ="red"};
+		if (document.form3.elements[3].value == 14) {document.form3.elements[3].style.color ="black"}
+		else {document.form3.elements[3].style.color ="red"};
+		if (document.form3.elements[4].value == 5.3) {document.form3.elements[4].style.color ="black"}
+		else {document.form3.elements[4].style.color ="red"};
+		if (document.form3.elements[5].value == -7) {document.form3.elements[5].style.color ="black"}
+		else {document.form3.elements[5].style.color ="red"};
+		if (document.form3.elements[6].value == 530) {document.form3.elements[6].style.color ="black"}
+		else {document.form3.elements[6].style.color ="red"};
+		if (document.form3.elements[7].value == "ex13") {document.form3.elements[7].style.color ="black"}
+		else {document.form3.elements[7].style.color ="red"};
+		if ((document.form3.elements[0].value == 3) && (document.form3.elements[1].value == 8)
+		&& (document.form3.elements[2].value == 5.66) && (document.form3.elements[3].value == 14) 
+		&& (document.form3.elements[4].value == 5.3) && (document.form3.elements[5].value == -7)
+		&& (document.form3.elements[6].value == 530) && (document.form3.elements[7].value == "ex13")){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction4(){
+		if (document.form4.elements[0].value == 0) {document.form4.elements[0].style.color ="black"}
+		else {document.form4.elements[0].style.color ="red"};
+		if (document.form4.elements[1].value == 0) {document.form4.elements[1].style.color ="black"}
+		else {document.form4.elements[1].style.color ="red"};
+		if (document.form4.elements[2].value == 0) {document.form4.elements[2].style.color ="black"}
+		else {document.form4.elements[2].style.color ="red"};
+		if (document.form4.elements[3].value == 0) {document.form4.elements[3].style.color ="black"}
+		else {document.form4.elements[3].style.color ="red"};
+		if (document.form4.elements[4].value == 0) {document.form4.elements[4].style.color ="black"}
+		else {document.form4.elements[4].style.color ="red"};
+		if (document.form4.elements[5].value == 0) {document.form4.elements[5].style.color ="black"}
+		else {document.form4.elements[5].style.color ="red"};
+		if (document.form4.elements[6].value == 0) {document.form4.elements[6].style.color ="black"}
+		else {document.form4.elements[6].style.color ="red"};
+		if (document.form4.elements[7].value == 5) {document.form4.elements[7].style.color ="black"}
+		else {document.form4.elements[7].style.color ="red"};
+		if (document.form4.elements[8].value == 3) {document.form4.elements[8].style.color ="black"}
+		else {document.form4.elements[8].style.color ="red"};
+		if (document.form4.elements[9].value == 0) {document.form4.elements[9].style.color ="black"}
+		else {document.form4.elements[9].style.color ="red"};
+		if ((document.form4.elements[0].value == 0) && (document.form4.elements[1].value == 0)
+		&& (document.form4.elements[2].value == 0) && (document.form4.elements[3].value == 0) 
+		&& (document.form4.elements[4].value == 0) && (document.form4.elements[5].value == 0)
+		&& (document.form4.elements[6].value == 0) && (document.form4.elements[7].value == 5) 
+		&& (document.form4.elements[8].value == 3) && (document.form4.elements[9].value == 0)){
+			alert("Bien, votre conversion est bonne.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction5(){
+		if (document.form5.elements[0].value == 3) {document.form5.elements[0].style.color ="black"}
+		else {document.form5.elements[0].style.color ="red"};
+		if (document.form5.elements[1].value == 8) {document.form5.elements[1].style.color ="black"}
+		else {document.form5.elements[1].style.color ="red"};
+		if (document.form5.elements[2].value == 4.29) {document.form5.elements[2].style.color ="black"}
+		else {document.form5.elements[2].style.color ="red"};
+		if (document.form5.elements[3].value == 14) {document.form5.elements[3].style.color ="black"}
+		else {document.form5.elements[3].style.color ="red"};
+		if (document.form5.elements[4].value == 6.99) {document.form5.elements[4].style.color ="black"}
+		else {document.form5.elements[4].style.color ="red"};
+		if (document.form5.elements[5].value == -7) {document.form5.elements[5].style.color ="black"}
+		else {document.form5.elements[5].style.color ="red"};
+		if (document.form5.elements[6].value == 699) {document.form5.elements[6].style.color ="black"}
+		else {document.form5.elements[6].style.color ="red"};
+		if (document.form5.elements[7].value == "ex16") {document.form5.elements[7].style.color ="black"}
+		else {document.form5.elements[7].style.color ="red"};
+		if ((document.form5.elements[0].value == 3) && (document.form5.elements[1].value == 8)
+		&& (document.form5.elements[2].value == 4.29) && (document.form5.elements[3].value == 14) 
+		&& (document.form5.elements[4].value == 6.99) && (document.form5.elements[5].value == -7)
+		&& (document.form5.elements[6].value == 699) && (document.form5.elements[7].value == "ex16")){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction6(){
+		if (document.form6.elements[0].value == 0) {document.form6.elements[0].style.color ="black"}
+		else {document.form6.elements[0].style.color ="red"};
+		if (document.form6.elements[1].value == 0) {document.form6.elements[1].style.color ="black"}
+		else {document.form6.elements[1].style.color ="red"};
+		if (document.form6.elements[2].value == 0) {document.form6.elements[2].style.color ="black"}
+		else {document.form6.elements[2].style.color ="red"};
+		if (document.form6.elements[3].value == 0) {document.form6.elements[3].style.color ="black"}
+		else {document.form6.elements[3].style.color ="red"};
+		if (document.form6.elements[4].value == 0) {document.form6.elements[4].style.color ="black"}
+		else {document.form6.elements[4].style.color ="red"};
+		if (document.form6.elements[5].value == 0) {document.form6.elements[5].style.color ="black"}
+		else {document.form6.elements[5].style.color ="red"};
+		if (document.form6.elements[6].value == 0) {document.form6.elements[6].style.color ="black"}
+		else {document.form6.elements[6].style.color ="red"};
+		if (document.form6.elements[7].value == 6) {document.form6.elements[7].style.color ="black"}
+		else {document.form6.elements[7].style.color ="red"};
+		if (document.form6.elements[8].value == 9) {document.form6.elements[8].style.color ="black"}
+		else {document.form6.elements[8].style.color ="red"};
+		if (document.form6.elements[9].value == 9) {document.form6.elements[9].style.color ="black"}
+		else {document.form6.elements[9].style.color ="red"};
+		if ((document.form6.elements[0].value == 0) && (document.form6.elements[1].value == 0)
+		&& (document.form6.elements[2].value == 0) && (document.form6.elements[3].value == 0) 
+		&& (document.form6.elements[4].value == 0) && (document.form6.elements[5].value == 0)
+		&& (document.form6.elements[6].value == 0) && (document.form6.elements[7].value == 6) 
+		&& (document.form6.elements[8].value == 9) && (document.form6.elements[9].value == 9)){
+			alert("Bien, votre conversion est bonne.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction7(){
+		if (document.form7.elements[0].value == "ex22") {document.form7.elements[0].style.color ="black"}
+		else {document.form7.elements[0].style.color ="red"};
+		if (document.form7.elements[1].value == "ex26") {document.form7.elements[1].style.color ="black"}
+		else {document.form7.elements[1].style.color ="red"};
+		if (document.form7.elements[2].value == "ex27") {document.form7.elements[2].style.color ="black"}
+		else {document.form7.elements[2].style.color ="red"};
+		if ((document.form7.elements[0].value == "ex22") && (document.form7.elements[1].value == "ex26")
+		&& (document.form7.elements[2].value == "ex27")){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}		
+function correction8(){
+		if (document.form8.elements[0].value == "ex31") {document.form8.elements[0].style.color ="black"}
+		else {document.form8.elements[0].style.color ="red"};
+		if (document.form8.elements[1].value == "ex32") {document.form8.elements[1].style.color ="black"}
+		else {document.form8.elements[1].style.color ="red"};
+		if (document.form8.elements[2].value == "ex33") {document.form8.elements[2].style.color ="black"}
+		else {document.form8.elements[2].style.color ="red"};
+		if (document.form8.elements[3].value == "ex33") {document.form8.elements[3].style.color ="black"}
+		else {document.form8.elements[3].style.color ="red"};
+		if (document.form8.elements[4].value == "ex32") {document.form8.elements[4].style.color ="black"}
+		else {document.form8.elements[4].style.color ="red"};
+		if (document.form8.elements[5].value == "ex31") {document.form8.elements[5].style.color ="black"}
+		else {document.form8.elements[5].style.color ="red"};
+		if ((document.form8.elements[0].value == "ex31") && (document.form8.elements[1].value == "ex32")
+		&& (document.form8.elements[2].value == "ex33") && (document.form8.elements[3].value == "ex33") 
+		&& (document.form8.elements[4].value == "ex32") && (document.form8.elements[5].value == "ex31")){
+			alert("Bien, vous venez de terminer la leçon.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+
+		
+
+function cache()
+	{	
+	imageoeil.style.display = "none";
+	}
+
+function voir1()
+	{imageoeil.style.display = "block"}
+function cache1()
+	{imageoeil.style.display = "none"}
+
+		
+  </script>
+  
+</head>
+<body onload="cache()" ondragover="return false" ondrop="OnBadDropTarget(this, event);" >
+<header>La perception des couleurs et des images.
+<h1>Auteurs: Rita SOUDANT (STMS) et Daniel GENELLE (Maths-Sciences) &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(Optimisé pour Mozilla Firefox.)&nbsp;&nbsp;
+	<div id="fermer"><input value="Fermer cette feuille de cours en action." onclick="window.close()"  type="button"></div>
+	</h1 >
+</header>
+
+<center><p class="consigne">Pour pouvoir lire les mots de vocabulaire cachés (fond coloré), il suffit de passer la souris sur le mot.<br>
+</center></p>
+<br>
+<center><div id = "Part0">
+<h2><souligne>Sommaire</souligne></h2>
+</div></center>
+<h3>
+<sommaire><a href= "Vision2.html#Part1">Les objectifs.</a></sommaire><br>
+<sommaire><a href= "Vision2.html#Part2">Activité 1: Décomposition de la lumière blanche .</a></sommaire><br>
+<sommaire><a href= "Vision2.html#Part3">Activité 2: La formation des images.</a></sommaire><br>
+<sommaire><a href= "Vision2.html#Part4">Activité 3: Les anomalies de la vision.</a></sommaire><br>
+</h3><br>
+<div id = "Part1">
+<h2><souligne>Les objectifs.</souligne></h2>
+</div>
+<h3>
+<vert>Vous devez être capable de:<br><br>
+-	Expliquer la formation de l’image sur la rétine<br>
+-	Présenter la myopie, presbytie et le strabisme<br>
+-	Savoir qu’un rayonnement monochromatique est caractérisé par sa longueur d’onde.<br>
+-	Savoir que la lumière blanche est composée de rayonnements de différentes longueurs d’ondes.<br>
+-	Savoir utiliser l’écriture scientifique d’un nombre.<br>
+</vert><br><br>
+<u>Situation professionnelle :</u><br>
+Vous travaillez comme auxiliaire de soins. Vous vous occupez des usagers admis récemment. L’infirmière vous demande 
+de porter une attention toute particulière à Manon qui souffre d’un trouble visuel. Elle a du mal à se repérer dans 
+l’établissement. Vous vous interrogez sur la perception des couleurs. 
+</h3>
+<center><sommaire><a href= "Vision2.html#Part0">Retour au sommaire</a></sommaire><br></center>
+<div id = "Part2">
+<h2><souligne>Activité 1 : Décomposition de la lumière blanche.</souligne></h2>
+</div>
+<h3>
+<u>Vocabulaire :</u> On appelle lumière blanche la lumière émise par le Soleil. La lumière blanche peut cependant 
+aussi être produite par certaines <bleu><u>lampes</u></bleu>.<br>
+Un prisme est un bloc constitué de verre ou d’une autre matière transparente ayant une base triangulaire.<br><br>
+Pendant l'été 1666, en Angleterre, Isaac NEWTON encore jeune étudiant en physique, pratiqua son expérience sur la 
+décomposition de la lumière dans l'obscurité de sa chambre. Il a percé un trou dans un volet, laissant entrer un 
+rayon de lumière qu'il dirige sur un prisme de verre. Mais, rien ne se passe. Il a alors l'idée d'utiliser une 
+feuille de papier blanc comme écran de projection. A la place de la tache blanche attendue apparait un spectre 
+(ensemble de couleurs contiguës). Pour lui, c'est le prisme qui a décomposé la lumière dite « blanche »  du soleil en 
+éventail de lumières colorée : rouge, orangé, jaune, vert, bleue, indigo et violet.<br><br>
+<center><img draggable="false" ; src="images/Spectre.JPG" alt="Spectre.JPG" id="Spectre"></center><br>
+- Le prisme dévie et décompose la lumière blanche en lumières colorées du rouge au violet. C'est un phénomène de 
+<span class="rouge">dispersion</span>. <br>
+- L'ensemble des couleurs obtenues constitue <span class="rouge">le spectre de la lumière blanche</span>. Le spectre est continu du <span class="rouge">rouge</span> au 
+<span class="rouge">violet</span>.<br>
+- La lumière blanche est une superposition de plusieurs lumières colorées appelées aussi « radiations lumineuses ».<br><br>
+<u>Pourquoi un tel phénomène se produit ?</u><br><br>   
+Lorsque la lumière traverse la surface séparant deux milieux transparents (ici un prisme), il se produit un phénomène 
+de réfraction.<br>
+La lumière blanche est <span class="rouge">polychromatique</span>, c'est-à-dire qu’elle est  constituée de plusieurs 
+lumières (radiations) colorées. Chaque lumière colorée se déplace à des vitesses différentes (périodes différentes). 
+<b>Comme l’angle de déviation est relié à l’indice de réfraction qui est lui-même relié à la vitesse de la lumière 
+dans le milieu, il est logique qu’un rayon bleu ne soit pas dévié de la même façon qu’un rayon rouge.</b><br><br>
+<center><img draggable="false" ; src="images/Refraction.JPG" alt="Refraction.JPG" id="Refraction"></center><br>
+Puisque chaque longueur d’onde est <span class="rouge">réfractée</span> selon un angle différent, on dira que le prisme est capable de 
+<span class="rouge">décomposer</span> la lumière blanche, ce phénomène s’appelle la <span class="rouge">dispersion</span>. En effet la lumière blanche <span class="rouge">polychromatique</span> 
+correspond à la superposition de plusieurs lumières colorées <span class="rouge">monochromatiques</span>. Chaque rayonnement monochromatique 
+est caractérisé par sa <span class="rouge">longueur d’onde &lambda; </span> en m. Cette longueur d’onde dépend de la fréquence de la radiation qui 
+est liée à la période de celle-ci.<br><br>
+<center><table border="0" cellpadding="5" cellspacing="5" >
+<tr>
+<td><img draggable="false" ; src="images/Onde.JPG" alt="Onde.JPG" id="Onde"></td>
+<td><center><b>&lambda; = c.T = </b><table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px"><b>c<br>&#9473;&#9473;&#9473;</b></td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; "><b>f</b></td>
+		</tr>
+</table>.</center>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;- &lambda; en m.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;- c est la vitesse de la lumière dans le milieu en m/s.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;- T est la période en s.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;- f est la fréquence de la radiation en Hz.<br></td>
+</tr>
+</table></center><br>
+Ce phénomène existe dans la nature, la diffraction de la lumière est due aux gouttes de pluie qui jouent le rôle de 
+prisme, c’est le phénomène de l’arc en ciel.<br><br>
+<center><img draggable="false" ; src="images/Arc.JPG" alt="Arc.JPG" id="Arc"></center><br><br>
+A chaque radiation, on associe donc une longueur d’onde &lambda; exprimée en m, mais le plus souvent en <span class="rouge">nanomètre 
+nm (1nm = 10<sup>-9</sup> m)</span>. L’œil humain n’est sensible qu’aux radiations dont les longueurs d’onde sont 
+comprises entre <span class="rouge">400</span> nm et <span class="rouge">800</span> nm.<br><br>
+<center><img draggable="false" ; src="images/Spectre2.JPG" alt="Spectre2.JPG" id="Spectre2"></center><br><br>
+<center><p class="consigne"><u>Exercice :</u>On dispose de trois faisceaux de lumière monochromatique A, B et C de 
+fréquences respectives f<sub>A</sub> = 6,67.10<sup>14</sup> Hz ; f<sub>B</sub> = 5,66.10<sup>14</sup> Hz  et f<sub>c</sub> = 4,29.10<sup>14</sup> Hz.<br>
+Après avoir calculé leur longueur d’onde et en vous aidant du tableau ci-dessous, donner les couleurs correspondantes 
+à ces trois faisceaux. 
+</p></center>
+<h3>
+<center><table border="1" cellpadding="5" cellspacing="5" >
+<tr>
+<th align="center">&lambda; (nm)</th>
+<td align="center">400 - 440</td>
+<td align="center">440 - 490</td>
+<td align="center">490 - 565</td>
+<td align="center">565 - 595</td>
+<td align="center">595 - 620</td>
+<td align="center">620 - 750</td>
+</tr>
+<tr>
+<th align="center">Couleurs</th>
+<td align="center">Violet</td>
+<td align="center">Bleu</td>
+<td align="center">Vert</td>
+<td align="center">Jaune</td>
+<td align="center">Orange</td>
+<td align="center">Rouge</td>
+</tr>
+</table></center>
+<center><b>&lambda; = </b><table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px"><b>c<br>&#9473;&#9473;&#9473;</b></td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; "><b>f</b></td>
+		</tr>
+</table>.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;c = 3.10<sup>8</sup> m/s.</center>
+<center><p class="consigne">Pour le faisceau A de fréquences f<sub>A</sub> = 6,67.10<sup>14</sup> Hz. <br>
+Après avoir calculé sa longueur d’onde et en vous aidant du tableau ci-dessous, donner la couleurs correspondante 
+de ce faisceau. <rouge>On mettra les puissance dans les cases rouges et on s'aidera du tableau de conversion pour convertir en nm.</rouge><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction1()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_Vision2.html#aide_Vision2_1')" type="button"> 
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<center><form name="form1">
+Pour la lumière A:  &lambda;<sub>A</sub> = 
+<table class = "fraction">
+        <tr>
+<td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);">.
+10<sup><input style = "text-align: center; background-color:rgb(255, 127, 80)" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);"></sup><br>&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; "><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);">.
+10<sup><input style = "text-align: center; background-color:rgb(255, 127, 80)" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);"></sup></td>
+		</tr>
+</table> = 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);">.
+10<sup><input style = "text-align: center; background-color:rgb(255, 127, 80)" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);"></sup> m <rouge>(Arrondir le nombre à 2 chiffres après la virgule.)</rouge> soit 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);"> nm. <br>
+Le rayon est <select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex11'>&nbsp;Violet&nbsp;</option>
+<option value = 'ex12'>&nbsp;Bleu&nbsp;</option><option value = 'ex13'>&nbsp;Vert&nbsp;</option><option value = 'ex14'>&nbsp;Jaune&nbsp;</option>
+<option value = 'ex15'>&nbsp;Orange&nbsp;</option><option value = 'ex16'>&nbsp;Rouge&nbsp;</option></select><br><br>
+</form></center>
+<form name="form2">
+<center><table border="1" cellpadding="5" cellspacing="5" >
+<tr>
+<th align="center">Lumière</th>
+<td align="center">&nbsp;&nbsp;m&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;dm&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;cm&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;mm&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td align="center">micro<br>&mu;m&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td align="center">nano<br>nm&nbsp;&nbsp;</td>
+</tr>
+<tr>
+<th align="center">&nbsp;&nbsp;A&nbsp;&nbsp;</th>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);"></td>
+</tr>
+</table></form>
+<input value="Correction de la conversion" onclick="correction2()" type="button"><rouge>(Toutes les cases doivent contenir un chiffre.)</rouge>
+<input value="Aide" onclick="OuvrirFenetre('aide_Vision2.html#aide_Vision2_2')" type="button"></center><br><br> 
+
+<center><p class="consigne">Pour le faisceau B de fréquences f<sub>B</sub> = 5,66.10<sup>14</sup> Hz. <br>
+Après avoir calculé sa longueur d’onde et en vous aidant du tableau ci-dessous, donner la couleurs correspondante 
+de ce faisceau. <rouge>On mettra les puissance dans les cases rouges et on s'aidera du tableau de conversion pour convertir en nm.</rouge><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction3()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_Vision2.html#aide_Vision2_3')" type="button"> 
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<center><form name="form3">
+Pour la lumière B:  &lambda;<sub>B</sub> = 
+<table class = "fraction">
+        <tr>
+<td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);">.
+10<sup><input style = "text-align: center; background-color:rgb(255, 127, 80)" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);"></sup><br>&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; "><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);">.
+10<sup><input style = "text-align: center; background-color:rgb(255, 127, 80)" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);"></sup></td>
+		</tr>
+</table> = 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);">.
+10<sup><input style = "text-align: center; background-color:rgb(255, 127, 80)" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);"></sup> m <rouge>(Arrondir le nombre à 2 chiffres après la virgule.)</rouge> soit 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);"> nm. <br>
+Le rayon est <select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex11'>&nbsp;Violet&nbsp;</option>
+<option value = 'ex12'>&nbsp;Bleu&nbsp;</option><option value = 'ex13'>&nbsp;Vert&nbsp;</option><option value = 'ex14'>&nbsp;Jaune&nbsp;</option>
+<option value = 'ex15'>&nbsp;Orange&nbsp;</option><option value = 'ex16'>&nbsp;Rouge&nbsp;</option></select><br><br>
+</form></center>
+<form name="form4">
+<center><table border="1" cellpadding="5" cellspacing="5" >
+<tr>
+<th align="center">Lumière</th>
+<td align="center">&nbsp;&nbsp;m&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;dm&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;cm&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;mm&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td align="center">micro<br>&mu;m&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td align="center">nano<br>nm&nbsp;&nbsp;</td>
+</tr>
+<tr>
+<th align="center">&nbsp;&nbsp;B&nbsp;&nbsp;</th>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);"></td>
+</tr>
+</table></form>
+<input value="Correction de la conversion" onclick="correction4()" type="button"><rouge>(Toutes les cases doivent contenir un chiffre.)</rouge>
+<input value="Aide" onclick="OuvrirFenetre('aide_Vision2.html#aide_Vision2_4')" type="button"> </center><br><br>
+
+<center><p class="consigne">Pour le faisceau C de fréquences f<sub>C</sub> = 4,29.10<sup>14</sup> Hz. <br>
+Après avoir calculé sa longueur d’onde et en vous aidant du tableau ci-dessous, donner la couleurs correspondante 
+de ce faisceau. <rouge>On mettra les puissance dans les cases rouges et on s'aidera du tableau de conversion pour convertir en nm.</rouge><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction5()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_Vision2.html#aide_Vision2_5')" type="button"> 
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<center><form name="form5">
+Pour la lumière C:  &lambda;<sub>C</sub> = 
+<table class = "fraction">
+        <tr>
+<td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);">.
+10<sup><input style = "text-align: center; background-color:rgb(255, 127, 80)" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);"></sup><br>&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; "><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);">.
+10<sup><input style = "text-align: center; background-color:rgb(255, 127, 80)" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);"></sup></td>
+		</tr>
+</table> = 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);">.
+10<sup><input style = "text-align: center; background-color:rgb(255, 127, 80)" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);"></sup> m <rouge>(Arrondir le nombre à 2 chiffres après la virgule.)</rouge> soit 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);"> nm. <br>
+Le rayon est <select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex11'>&nbsp;Violet&nbsp;</option>
+<option value = 'ex12'>&nbsp;Bleu&nbsp;</option><option value = 'ex13'>&nbsp;Vert&nbsp;</option><option value = 'ex14'>&nbsp;Jaune&nbsp;</option>
+<option value = 'ex15'>&nbsp;Orange&nbsp;</option><option value = 'ex16'>&nbsp;Rouge&nbsp;</option></select><br><br>
+</form></center>
+<form name="form6">
+<center><table border="1" cellpadding="5" cellspacing="5" >
+<tr>
+<th align="center">Lumière</th>
+<td align="center">&nbsp;&nbsp;m&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;dm&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;cm&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;mm&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td align="center">micro<br>&mu;m&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td align="center">nano<br>nm&nbsp;&nbsp;</td>
+</tr>
+<tr>
+<th align="center">&nbsp;&nbsp;C&nbsp;&nbsp;</th>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);"></td>
+</tr>
+</table></form>
+<input value="Correction de la conversion" onclick="correction6()" type="button"><rouge>(Toutes les cases doivent contenir un chiffre.)</rouge>
+<input value="Aide" onclick="OuvrirFenetre('aide_Vision2.html#aide_Vision2_6')" type="button"></center><br><br> 
+Le champ de vision humain ne correspond qu’à une infime partie du spectre des ondes électromagnétiques. Ce dernier 
+est très vaste puisqu’il s’étend des rayons &gamma; cosmiques (de longueur d’onde de l’ordre de 10<sup>-15</sup>  m) 
+jusqu’aux ondes radio dont les longueurs d’onde peuvent aller jusqu’à quelques kilomètres.<br><br>
+<center><img draggable="false" ; src="images/Spectre3.JPG" alt="Spectre3.JPG" id="Spectre3"></center><br><br>
+Les ultraviolets ne sont pas responsables de l’effet de chaleur sur la peau, que l’on doit aux rayons infrarouges.<br> 
+<b><u>Les rayons ultraviolets (UV)</u></b> ont une longueur d’onde comprise entre  100 et 400 nm. Ils peuvent 
+provoquer des coups de soleil sans qu’on ne ressente la moindre sensation de chaleur, accélèrent le vieillissement 
+de la peau et sont à l’origine de nombreux cancers de la peau. On a mis en évidence trois types d’UV, les UVA, les 
+UVB et les UVC.<br>
+<b><u>Les rayons infrarouges (IR)</u></b> ont une longueur d’onde supérieure à 800 nm. Les rayons infrarouges 
+risquent d’endommager l’œil. Ces rayons étant invisibles, le clignement réflexe de l’œil ne se produit pas lors d’une 
+exposition aux infrarouges. Ce qui les rend d’autant plus dangereux.<br><br>
+<center><img draggable="false" ; src="images/Spectre4.JPG" alt="Spectre4.JPG" id="Spectre4"></center><br>
+</h3>
+<center><sommaire><a href= "Vision2.html#Part0">Retour au sommaire</a></sommaire><br></br></center>
+<div id = "Part3">
+<h2><souligne>Activité 2 : La formation des images.</souligne></h2>
+</div>
+<h3>
+<center><table border="1" cellpadding="5" cellspacing="5" >
+<tr>
+<th><rouge1><u>Document 1: La formation d’une image sur la rétine.</u></rouge1></th>
+</tr>
+<tr>
+<td>La plupart des objets diffusent la lumière qu’ils reçoivent. Cette lumière entre dans chaque œil par la pupille. 
+La forme arrondie de la cornée, associée à la présence de milieux liquides à l’intérieur de l’œil, concentre les 
+faisceaux de lumière par un phénomène de réfraction. Mais c’est principalement le cristallin qui assure la 
+convergence des rayons sur la rétine où une image apparaît plus petite et à l’envers.<br><br>
+<center><img draggable="false" ; src="images/Oeil.JPG" alt="Oeil.JPG" id="Oeil"></center>
+<tdroit>Source: Delagrave</tdroit>
+</td>
+</tr>
+</table></center><br>
+<center><table border="1" cellpadding="5" cellspacing="5" >
+<tr>
+<th><rouge1><u>Document 2: Comment nous arrivons à voir net des objets situés à différentes distances.</u></rouge1></th>
+</tr>
+<tr>
+<td>Notre œil est conçu pour une vision confortable des objets éloignés. Au repos notre cristallin a une courbure 
+telle que les images se forment automatiquement sur la rétine si les objets sont situés dans le lointain. Pour les 
+rayons reçus d’un objet plus proche, il faut une réfraction plus forte pour les faire converger toujours sur la 
+rétine, alors le cristallin modifie sa courbure, se bombe, par l’action des muscles ciliaires : c’est le phénomène 
+d’accommodation. Ceci est possible jusqu’à une distance minimale œil-objet d’une dizaine de centimètres.<br><br>
+<center><img draggable="false" ; src="images/Oeil2.JPG" alt="Oeil2.JPG" id="Oeil2"></center>
+<tdroit>Source: Delagrave</tdroit>
+</td>
+</tr>
+</table></center><br><br>
+<center><p class="consigne"><u>Travail à faire :</u> A l’aide des documents 1 et 2, répondre aux questions suivantes.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction7()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_Vision2.html#aide_Vision2_7')" type="button"> 
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<center><form name="form7">
+1)	Indiquer les parties de l’œil responsables de la convergence de la lumière sur la rétine.<br><br>
+Les parties de l'oeil sont <select name = 'ex2'> <option value = 'ex20'></option> 
+<option value = 'ex21'>macula, cornée et humeur acqueuse</option>
+<option value = 'ex22'>cornée, humeurs acqueuse et vitrée, cristallin</option>
+<option value = 'ex23'>nerf optique, cornée, humeur vitrée</option></select>.<br><br>
+2)	Décrire l’image de l’objet formée sur la rétine. <br><br>
+<select name = 'ex2'> <option value = 'ex20'></option> 
+<option value = 'ex24'>Elle est plus grande et inversée</option>
+<option value = 'ex25'>Elle est plus petite et à l'endroit</option>
+<option value = 'ex26'>Elle est plus petite et inversée</option></select>.<br><br>
+3)	Définir l’accommodation et expliquer ce qu’elle permet.<br><br>
+<select name = 'ex2'> <option value = 'ex20'></option> 
+<option value = 'ex27'>L’accommodation est la mise au point de l’image sur la rétine par modification de la courbure 
+du cristallin. Elle permet de voir net un objet rapproché</option>
+<option value = 'ex28'>L’accommodation est la mise au point de l’image sur la rétine par modification de la courbure 
+de la pupille. Elle permet de voir net un objet éloigné</option></select>.<br><br>
+</form>
+4)	Proposer un schéma illustrant le mécanisme de convergence des rayons lumineux. Expliquer ce phénomène appelé 
+réfraction.<br><br>
+<span class="rouge">La réfraction est le changement de direction des rayons lumineux, qui traversent dans l’œil les milieux transparents 
+avant de converger sur la rétine.</span><br><br>
+<svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="500" height ="300" style ="border :1px solid black">
+<g id = "imageoeil"> 
+<image xlink:href="images/Oeil3.JPG"  id ="Oeil3" width="500" height="300"/> 
+</g>
+</svg><br><br>
+<input value="Faire apparaitre la solution" onclick="voir1()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Cache la solution" onclick="cache1()" type="button"></center><br><br>
+</h3>
+<center><sommaire><a href= "Vision2.html#Part0">Retour au sommaire</a></sommaire><br></br></center>
+<div id = "Part4">
+<h2><souligne>Activité 3 : Les anomalies de la vision.</souligne></h2>
+</div>
+<h3>
+<center><table border="1" cellpadding="5" cellspacing="5" >
+<tr>
+<th><rouge1><u>Document : Les principales anomalies visuelles.</u></rouge1></th>
+</tr>
+<tr>
+<td><b>La myopie</b> est due à un œil trop allongé ou à une courbure excessive de la cornée. Le myope distingue mal 
+les objets éloignés alors que sa vision de près est correcte. Le plissement des yeux est un des signes de la myopie 
+mais elle entraîne également de l’inconfort et des maux de tête. Le port de lentilles ou de lunettes et parfois la 
+chirurgie permettent de palier ce défaut.<br>
+<b>La presbytie</b> est une diminution de l’accommodation de l’œil qui survient en général après 40 ans. Avec le 
+temps, le cristallin perd de sa souplesse. La vision de près est altérée alors que la vision de loin est correcte. 
+Les premiers signes sont des picotements des yeux et des larmoiements, une fatigue visuelle et des maux de tête. Le 
+port de lentilles ou de lunettes et parfois la chirurgie permettent de palier ce défaut.<br>
+<b>Le strabisme</b> est un défaut de parallélisme entre les deux axes des yeux. Il est dû à un déséquilibre de la 
+force des muscles oculaires et peut être héréditaire ou acquis. Le strabisme entraîne une diplopie (la personne voit 
+double). Pour compenser, le cerveau ne va utiliser qu’un seul œil, l’autre, inactif, deviendra à long terme aveugle. 
+Le traitement consiste à porter des lunettes ou faire des exercices (chez un orthoptiste) et dans certains cas une 
+chirurgie doit être envisagée.<br><br>
+<center><img draggable="false" ; src="images/Oeil4.JPG" alt="Oeil4.JPG" id="Oeil4"></center>
+<tdroit>Source: Delagrave</tdroit>
+</td>
+</tr>
+</table></center><br><br>
+<center><p class="consigne"><u>Travail à faire :</u> A l’aide des documents, retrouve les anomalies visuelles.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction8()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_Vision2.html#aide_Vision2_8')" type="button"> 
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form8">
+<center><table border="1" cellpadding="5" cellspacing="5" >
+<tr>
+<th align="center">Anomalie</th>
+<th align="center">Mécanisme d'apparition</th>
+<th align="center">&nbsp;&nbsp;&nbsp;</th>
+<th align="center">Anomalie</th>
+<th align="center">Signes / Symptômes / Conséquences</th>
+</tr>
+<tr>
+<td align="center"><select name = 'ex3'> <option value = 'ex30'></option> 
+<option value = 'ex31'>La myopie</option><option value = 'ex32'>La presbytie</option>
+<option value = 'ex33'>Le strabisme</option></select></td>
+<td align="center">Œil trop allongé ou présentant une courbure excessive de la cornée</td>
+<th align="center">&nbsp;&nbsp;&nbsp;</th>
+<td align="center"><select name = 'ex3'> <option value = 'ex30'></option> 
+<option value = 'ex31'>La myopie</option><option value = 'ex32'>La presbytie</option>
+<option value = 'ex33'>Le strabisme</option></select></td>
+<td align="center">La vision de près est altérée alors que la vision de loin est correcte.</td>
+</tr>
+<tr>
+<td align="center"><select name = 'ex3'> <option value = 'ex30'></option> 
+<option value = 'ex31'>La myopie</option><option value = 'ex32'>La presbytie</option>
+<option value = 'ex33'>Le strabisme</option></select></td>
+<td align="center">Déséquilibre de la force des muscles oculaires ; il peut être héréditaire ou acquis.</td>
+<th align="center">&nbsp;&nbsp;&nbsp;</th>
+<td align="center"><select name = 'ex3'> <option value = 'ex30'></option> 
+<option value = 'ex31'>La myopie</option><option value = 'ex32'>La presbytie</option>
+<option value = 'ex33'>Le strabisme</option></select></td>
+<td align="center">L’œil atteint peut devenir aveugle.</td>
+</tr>
+<tr>
+<td align="center"><select name = 'ex3'> <option value = 'ex30'></option> 
+<option value = 'ex31'>La myopie</option><option value = 'ex32'>La presbytie</option>
+<option value = 'ex33'>Le strabisme</option></select></td>
+<td align="center">Diminution de l’accommodation de l’œil qui survient en général après 40 ans par rigidité du cristallin.</td>
+<th align="center">&nbsp;&nbsp;&nbsp;</th>
+<td align="center"><select name = 'ex3'> <option value = 'ex30'></option> 
+<option value = 'ex31'>La myopie</option><option value = 'ex32'>La presbytie</option>
+<option value = 'ex33'>Le strabisme</option></select></td>
+<td align="center">Mauvaise distinction des objets éloignés alors que la vision de près est correcte.</td>
+</tr>
+</table></form></center>
+</h3>
+<center><sommaire><a href= "Vision2.html#Part0">Retour au sommaire</a></sommaire><br></br></center>
+
+<br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
+
+
+
+
+
+</body>
+</html>

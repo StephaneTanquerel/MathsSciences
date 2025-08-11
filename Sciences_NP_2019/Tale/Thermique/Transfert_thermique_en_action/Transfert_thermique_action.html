@@ -1,0 +1,383 @@
+﻿<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html lang="fr">
+<?xml version="1.0" encoding="utf-8"?> 
+<head>
+ <meta charset="utf-8" />
+        <link rel="stylesheet" href="Styletransfert_thermique.css" />
+  <title>Transfert thermique.</title>
+
+  <script type="text/javascript">
+   
+  function OnDragStart (target, evt)
+    {
+      evt.dataTransfer.effectAllowed = "copy";
+      evt.dataTransfer.setData("IdElement", target.id);
+      return false;
+    } 
+    function OnDropTarget (target, evt) {
+      var id = evt.dataTransfer.getData("IdElement");
+      evt.dataTransfer.dropEffect = "copy";
+      target.replaceChild(document.getElementById(id).cloneNode(true), target.childNodes[0]);
+      evt.preventDefault();
+      return false;  
+    }
+    function OnDropTargetOutils (target, evt){
+    	var image = new Image();
+    	image.src = localStorage.getItem('SrcCarte');
+    	image.id = localStorage.getItem('IdCarte');
+     	target.replaceChild(image, target.childNodes[0]);
+      	evt.preventDefault();
+      	return false;  
+    } 
+  
+function OuvrirFenetre(page) 
+	{
+	window.open(page,"popup","scrollbars=yes,left=50,width=400,height=500,");
+	}
+function fermer() { 
+	opener=self; 
+	self.close(); 
+	} 
+  
+function FuncBtnOver(Btn){
+if (Btn.className != 'FuncButtonDown'){Btn.className = 'FuncButtonUp';}
+}
+function FuncBtnOut(Btn){
+Btn.className = 'FuncButton';
+}
+function FuncBtnDown(Btn){
+Btn.className = 'FuncButtonDown';
+}
+
+function correction1(){
+		if (document.form1.elements[0].value == "ex11") {document.form1.elements[0].style.color ="black"}
+		else {document.form1.elements[0].style.color ="red"};
+		if (document.form1.elements[1].value == "ex17") {document.form1.elements[1].style.color ="black"}
+		else {document.form1.elements[1].style.color ="red"};
+		if (document.form1.elements[2].value == "ex13") {document.form1.elements[2].style.color ="black"}
+		else {document.form1.elements[2].style.color ="red"};
+		if (document.form1.elements[3].value == "ex12") {document.form1.elements[3].style.color ="black"}
+		else {document.form1.elements[3].style.color ="red"};
+		if (document.form1.elements[4].value == "ex16") {document.form1.elements[4].style.color ="black"}
+		else {document.form1.elements[4].style.color ="red"};
+		if (document.form1.elements[5].value == "ex15") {document.form1.elements[5].style.color ="black"}
+		else {document.form1.elements[5].style.color ="red"};
+		if (document.form1.elements[6].value == "ex14") {document.form1.elements[6].style.color ="black"}
+		else {document.form1.elements[6].style.color ="red"};
+		if ((document.form1.elements[0].value == "ex11") && (document.form1.elements[1].value == "ex17")
+		&& (document.form1.elements[2].value == "ex13") && (document.form1.elements[3].value == "ex12")
+		&& (document.form1.elements[4].value == "ex16") && (document.form1.elements[5].value == "ex15")
+		&& (document.form1.elements[6].value == "ex14")){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}	
+function correction2(){
+		if (document.form2.elements[0].value == "ex24") {document.form2.elements[0].style.color ="black"}
+		else {document.form2.elements[0].style.color ="red"};
+		if (document.form2.elements[1].value == "ex26") {document.form2.elements[1].style.color ="black"}
+		else {document.form2.elements[1].style.color ="red"};
+		if (document.form2.elements[2].value == "ex23") {document.form2.elements[2].style.color ="black"}
+		else {document.form2.elements[2].style.color ="red"};
+		if (document.form2.elements[3].value == "ex24") {document.form2.elements[3].style.color ="black"}
+		else {document.form2.elements[3].style.color ="red"};
+		if (document.form2.elements[4].value == "ex21") {document.form2.elements[4].style.color ="black"}
+		else {document.form2.elements[4].style.color ="red"};
+		if (document.form2.elements[5].value == "ex27") {document.form2.elements[5].style.color ="black"}
+		else {document.form2.elements[5].style.color ="red"};
+		if (document.form2.elements[6].value == "ex25") {document.form2.elements[6].style.color ="black"}
+		else {document.form2.elements[6].style.color ="red"};
+		if (document.form2.elements[7].value == "ex22") {document.form2.elements[7].style.color ="black"}
+		else {document.form2.elements[7].style.color ="red"};
+		if ((document.form2.elements[0].value == "ex24") && (document.form2.elements[1].value == "ex26") 
+		&& (document.form2.elements[2].value == "ex23") && (document.form2.elements[3].value == "ex24") 
+		&& (document.form2.elements[4].value == "ex21") && (document.form2.elements[5].value == "ex27")
+		&& (document.form2.elements[6].value == "ex25") && (document.form2.elements[7].value == "ex22")) {
+			alert("Bien, vous venez de terminer la leçon.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}	
+
+
+
+		
+  </script>
+  
+</head>
+<body onload="cache()">
+<header>Transfert thermique.
+<h1>Auteur: Daniel GENELLE &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(Optimisé pour Mozilla Firefox.)&nbsp;&nbsp;
+	<div id="fermer"><input value="Fermer cette feuille de cours en action." onclick="window.close()"  type="button"></div>
+	</h1 >
+</header>
+<center><p class="consigne">Pour pouvoir lire les mots de vocabulaire cachés (fond jaune), il suffit de passer la souris sur le mot.<br>
+</center></p>
+<center><div id = "Part0">
+<h2><souligne>Sommaire</souligne></h2>
+</div></center>
+<h3>
+<sommaire><a href= "Transfert_thermique_action.html#Part1">I)	Chaud, froid, quelle différence ?</a></sommaire><br>
+<sommaire1><a href= "Transfert_thermique_action.html#Part1">1)	Objet chaud, objet froid : nos sensations sont-elles fiables ?</a></sommaire1><br>
+<sommaire1><a href= "Transfert_thermique_action.html#Part2">2)	La conductivité thermique :</a></sommaire1><br>
+<sommaire><a href= "Transfert_thermique_action.html#Part3">II)	Quels sont les modes de transfert de la chaleur ?</a></sommaire><br>
+<sommaire1><a href= "Transfert_thermique_action.html#Part4">1)	La conduction :</a></sommaire1><br>
+<sommaire1><a href= "Transfert_thermique_action.html#Part5">2)	La convection :</a></sommaire1><br>
+<sommaire1><a href= "Transfert_thermique_action.html#Part6">3)	Le rayonnement :</a></sommaire1><br>
+<sommaire1><a href= "Transfert_thermique_action.html#Part7">4)	L’équilibre thermique :</a></sommaire1><br>
+<sommaire1><a href= "Transfert_thermique_action.html#Part8">5)	Exercices : </a></sommaire1><br>
+<sommaire><a href= "Transfert_thermique_action.html#Part9">III) Supplément :</a></sommaire><br>
+</h3>
+<div id = "Part1">
+<h2><souligne>I)	Chaud, froid, quelle différence ?</souligne></h2>
+<h2><souligne2>1)	Objet chaud, objet froid : nos sensations sont-elles fiables ?</souligne2></h2>
+</div>
+<h3>
+A température ambiante, au toucher, un morceau de fer semble plus <span class="rouge">froid</span> qu’un morceau de bois. Le fer étant un bon 
+<span class="rouge">conducteur thermique</span>, une quantité de chaleur est rapidement transférée de la main vers le métal.<br>
+Par contre, le bois étant un mauvais <span class="rouge">conducteur thermique</span>, les échanges de chaleur entre la main et le bois sont 
+<span class="rouge">lents</span>, ce qui donne l’impression de toucher un objet pratiquement à la même température que la main.<br><br>
+<center><table border="1" cellpadding="2" cellspacing="2" >
+	<tr>
+	<td><span class="rouge">Deux matériaux distincts de même température procurent des sensations de chaleur 
+	différentes.</span></td>
+	</tr>
+</table></center><br>
+</h3>
+<center><sommaire><a href= "Transfert_thermique_action.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<div id = "Part2">
+<h2><souligne2>2)	La conductivité thermique : </souligne2></h2>
+</div>
+<h3>
+Les matériaux n’ont pas la même capacité à transmettre la chaleur, cela dépend de leur <span class="rouge">coefficient de conductivité thermique</span>, noté &#955; (lambda) et dont l’unité est le W/(m.K). <br>
+La conductivité thermique (&#955;) est une caractéristique propre à chaque matériau. Elle indique la quantité de chaleur qui se propage par conduction thermique : <br>
+<ul>
+<li>en 1 seconde,</li>
+<li>à travers 1 m² d’un matériau,</li>
+<li>épais d’un 1 m,</li>
+<li>lorsque la différence de température entre les deux faces est de 1 K (1 K = 1 °C).</li>
+</ul>
+<center><img  src="images/Coeff_trans_thermique.JPG" alt="Coeff_trans_thermique.JPG" id="Coeff_trans_thermique"></center><br><br>
+<center><table border="1" cellpadding="2" cellspacing="2" >
+	<tr>
+	<th></th>
+	<th>Matériaux</th>
+	<th>Conductivité thermique (&#955;)<br>Valeurs pour une température<br>de 20 °C en W/(m.K)</th>
+	</tr>
+	<tr>
+	<td rowspan = "9" bgcolor="darkseagreen" align="center">Conducteurs</td>
+	<td bgcolor="darkseagreen" align="center">Cuivre</td>
+	<td bgcolor="darkseagreen" align="center">390</td>
+	</tr>
+	<td bgcolor="darkseagreen" align="center">Aluminium</td>
+	<td bgcolor="darkseagreen" align="center">237</td>
+	</tr>
+	</tr>
+	<td bgcolor="darkseagreen" align="center">Fer</td>
+	<td bgcolor="darkseagreen" align="center">80</td>
+	</tr>
+	</tr>
+	<td bgcolor="darkseagreen" align="center">Acier inoxydable</td>
+	<td bgcolor="darkseagreen" align="center">26</td>
+	</tr>
+	</tr>
+	<td bgcolor="darkseagreen" align="center">Granite</td>
+	<td bgcolor="darkseagreen" align="center">2,2</td>
+	</tr>
+	</tr>
+	<td bgcolor="darkseagreen" align="center">Verre</td>
+	<td bgcolor="darkseagreen" align="center">1,2</td>
+	</tr>
+	</tr>
+	<td bgcolor="darkseagreen" align="center">Béton</td>
+	<td bgcolor="darkseagreen" align="center">0,92</td>
+	</tr>
+	</tr>
+	<td bgcolor="darkseagreen" align="center">Eau</td>
+	<td bgcolor="darkseagreen" align="center">0,60</td>
+	</tr>
+	</tr>
+	<td bgcolor="darkseagreen" align="center">Bois de chêne</td>
+	<td bgcolor="darkseagreen" align="center">0,16</td>
+	</tr>
+	<tr>
+	<td rowspan = "4" bgcolor="bisque" align="center">Isolants</td>
+	<td bgcolor="bisque" align="center">Liège</td>
+	<td bgcolor="bisque" align="center">0,04</td>
+	</tr>
+	<td bgcolor="bisque" align="center">Polystyrène expansé</td>
+	<td bgcolor="bisque" align="center">0,036</td>
+	</tr>
+	</tr>
+	<td bgcolor="bisque" align="center">Laine de verre</td>
+	<td bgcolor="bisque" align="center">0,040</td>
+	</tr>
+	</tr>
+	<td bgcolor="bisque" align="center">Air</td>
+	<td bgcolor="bisque" align="center">0,024</td>
+	</tr>
+</table></center><br><br>
+Plus la conductivité <span class="rouge">est élevée</span>, plus le matériau <span class="rouge">facilite</span> la propagation de la chaleur. Dans le bâtiment, la norme 
+RT 2012 indique qu’un matériau est isolant pour une conductivité inférieure à 0,065 W/(m.K).<br><br>
+<rouge>Conseil: regarde la vidéo ci-dessous de Khan Academy Francophone .</rouge><br>
+<a href="https://www.youtube.com/watch?v=TYRq5SJf3Hk" title="La conductivité thermique du métal et du bois  " target="_blank">Vidéo : La conductivité thermique du métal et du bois   : ( 4 min 18 )</a><br><br>
+</h3>
+<center><sommaire><a href= "Transfert_thermique_action.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<div id = "Part3">
+<h2><souligne>II)	Quels sont les modes de transfert de la chaleur ? </souligne></h2>
+</div>
+<h3>
+Un transfert thermique s’effectue toujours spontanément <span class="rouge">du corps le plus chaud vers le corps le plus froid</span>.<br><br>
+</h3>
+<center><sommaire><a href= "Transfert_thermique_action.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<div id = "Part4">
+<h2><souligne2>1)	La conduction :</souligne2></h2>
+</div>
+<h3>
+Voir T.P. N° 1 Définir la conduction<br><br>
+La conduction est le moyen par lequel la chaleur circule de <span class="rouge">proche en proche</span> dans un matériau ou passe d'un corps à 
+un autre en <span class="rouge">contact physique direct</span>, par simple interaction moléculaire. Les molécules du secteur le plus chaud 
+se heurtent vivement entre elles et transmettent leur énergie de vibration aux molécules voisines. Le flux de chaleur 
+va toujours des zones <span class="rouge">chaudes</span> vers les zones <span class="rouge">froides</span>. La conduction concerne plus particulièrement <span class="rouge">les solides</span> car 
+il n’y a pas déplacement de molécules.<br><br>
+<center><img  src="images/Conduction.JPG" alt="Conduction.JPG" id="Conduction"></center><br><br>
+Prenons l'exemple d'une barre métallique que l'on chauffe à l'une de ses extrémités : l'agitation thermique des 
+atomes situés à l'extrémité chauffée de la barre augmente et se transmet de proche en proche dans la direction 
+inverse du gradient thermique.<br><br>
+<center><img  src="images/Conduction.gif" alt="Conduction.gif" id="Conduction1"></center><br><br>
+<rouge>Conseil: regarde la vidéo ci-dessous par Eureka .</rouge><br>
+<a href="https://www.youtube.com/watch?v=qSYEKuSDgeA" title="La conduction " target="_blank">Vidéo : La conduction: ( 4 min 54 )</a><br><br>
+</h3>
+<center><sommaire><a href= "Transfert_thermique_action.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<div id = "Part5">
+<h2><souligne2>2)	La convection :</souligne2></h2>
+</div>
+Voir T.P. N° 2 Définir la convection<br><br>
+Lorsque les molécules d'un fluide froid, tel que l'eau ou l'air, viennent au contact d'une paroi chaude, une partie 
+de l'énergie de vibration animant les molécules superficielles du solide se communique aux molécules voisines du 
+fluide. Le déplacement de chaleur au sein d'un fluide s’effectue <span class="rouge">par le mouvement d'ensemble</span> de ses molécules 
+d'un point à un autre. Le fluide s'échauffe, se dilate, s'allège et s'élève. De nouvelles molécules <span class="rouge">plus froides</span> 
+remplacent continûment les molécules <span class="rouge">ascendantes chaudes</span>. Cela entraîne une agitation permanente du fluide  
+contre la paroi. La convection concerne plus particulièrement <span class="rouge">les fluides</span> car il y a déplacement de molécules, 
+il ne peut y avoir de convection dans les solides ou dans le vide.<br><br>
+<center><img  src="images/Convection.JPG" alt="Convection.JPG" id="Convection"></center><br><br>
+La convection a lieu par exemple lorsque l'on chauffe une casserole d'eau. Le gradient thermique vertical est dirigé 
+vers le bas. La masse volumique du fluide inférieur s'abaisse (car celui ci est plus chaud) et le fluide s'élève pour 
+être remplacé par du fluide plus lourd situé plus haut. La convection tente de s'opposer au gradient thermique par un 
+mouvement de fluide.<br><br>
+<center><img  src="images/Convection.gif" alt="Convection.gif" id="Convection1"></center><br><br>
+<rouge>Conseil: regarde la vidéo ci-dessous par Eureka .</rouge><br>
+<a href="https://www.youtube.com/watch?v=i6N2KUcYmzY" title="La convection " target="_blank">Vidéo : La convection: ( 4 min 52 )</a><br><br>
+<rouge>Conseil: regarde la vidéo ci-dessous par le labo de sciences .</rouge><br>
+<a href="https://www.youtube.com/watch?v=40dnDzHKhck" title="Convection dans un liquide" target="_blank">Vidéo : Convection dans un liquide: ( 2 min 15 )</a><br><br>
+<rouge>Conseil: regarde la vidéo ci-dessous par le labo de sciences .</rouge><br>
+<a href="https://www.youtube.com/watch?v=yh71DeEcWHs" title="Convection dans les gaz " target="_blank">Vidéo : Convection dans les gaz : ( 3 min 32 )</a><br><br>
+</h3>
+<center><sommaire><a href= "Transfert_thermique_action.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<div id = "Part6">
+<h2><souligne2>3)	Le rayonnement : </souligne2></h2>
+</div>
+<h3>
+Voir T.P. N°3 : Définir le rayonnement<br><br>
+Les atomes, molécules et électrons libres des corps peuvent perdre, de façon <span class="rouge">spontanée ou au cours d’interactions</span>, 
+une partie de leur énergie cinétique ce qui donne lieu à l’émission d’un <span class="rouge">rayonnement électromagnétique</span>. Lorsqu’un 
+tel rayonnement est intercepté par la surface d’un corps, une partie est <span class="rouge">absorbée</span> et se retrouve dans l’énergie 
+cinétique de ces composants, c’est –à dire sous forme de <span class="rouge">chaleur</span>. Un transfert de chaleur s’opère ainsi (des corps 
+rayonnant <span class="rouge">les plus chauds</span> vers ceux à <span class="rouge">plus basses températures</span>) sans support matériel.<br>
+La température d’un objet placé en plein soleil augmente : il y a transfert d’énergie du soleil vers cet objet (sous 
+forme d’ondes ou de particules). Les radiations du soleil assurent un transfert d’énergie depuis la source jusqu’à 
+l’objet qui le reçoit. Ce transfert d'énergie peut s'effectuer <span class="rouge">même dans le vide</span>, on l’appelle <span class="rouge">rayonnement</span>. 
+Le rayonnement s’effectue <span class="rouge">sans déplacement de matière</span> sous forme de rayonnements électromagnétiques ultraviolets 
+(UV), chromatique ou infrarouge (IR).<br><br>
+<center><img  src="images/Rayonnement.JPG" alt="Rayonnement.JPG" id="Rayonnement"></center><br><br>
+<rouge>Conseil: regarde la vidéo ci-dessous par Eureka .</rouge><br>
+<a href="https://www.youtube.com/watch?v=GAhXZukEJIM" title="Le rayonnement " target="_blank">Vidéo : Le rayonnement: ( 4 min 52 )</a><br><br>
+<rouge>Conseil: regarde la vidéo ci-dessous par Clovis Darrigan.</rouge><br>
+<a href="https://www.youtube.com/watch?v=CNuuDoq7DE0" title="Expérience avec le radiomètre de Crookes " target="_blank">Vidéo : Expérience avec le radiomètre de Crookes : ( 2 min 29 )</a><br><br>
+<rouge>Conseil: regarde la vidéo ci-dessous par Gérard Moreau .</rouge><br>
+<a href="https://www.youtube.com/watch?v=LZWbhzxYtRs" title="Les transferts thermiques  " target="_blank">Vidéo : Les transferts thermiques  : ( 11 min 22 )</a><br><br>
+</h3>
+<div id = "Part7">
+<h2><souligne2>4)	L’équilibre thermique : </souligne2></h2>
+</div>
+<H3>
+L’équilibre thermique entre deux corps de températures initiales <span class="rouge">différentes</span> est atteint lorsque les deux corps sont 
+<span class="rouge">à la même température</span>. Le corps de température plus élevée transfère de <span class="rouge">l’énergie thermique</span> au corps de 
+température plus basse jusqu’à ce que les deux corps soient à la même température.<br><br>
+</H3>
+<center><sommaire><a href= "Transfert_thermique_action.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<div id = "Part8">
+<h2><souligne2>5)	Exercices : </souligne2></h2>
+</div>
+<center><p class="consigne"><u>Exercice N°1:</u> Compléter le texte suivant : 
+<input value="Correction" onclick="correction1()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_transfert_thermique.html#aide_transfert_thermique_1')" type="button">
+<br><rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<h3>
+Pour faire cuire des œufs durs, Paul fait chauffer de l’eau dans une casserole sur une plaque électrique. <br><br>
+<center><img  src="images/Oeufs.JPG" alt="Oeufs.JPG" id="Oeufs"></center><br>
+<form name="form1">
+La chaleur se transmet à travers le métal de la casserole par <select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex11'>conduction</option>
+<option value = 'ex12'>convection</option><option value = 'ex13'>froide</option><option value = 'ex14'>identiques</option>
+<option value = 'ex15'>l'équilibre</option><option value = 'ex16'>mauvais</option><option value = 'ex17'>s'élève</option></select> , puis elle est transmise à l’eau par contact. 
+En permanence, au fond de la casserole, l’eau chaude moins dense que l’eau froide <select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex11'>conduction</option>
+<option value = 'ex12'>convection</option><option value = 'ex13'>froide</option><option value = 'ex14'>identiques</option>
+<option value = 'ex15'>l'équilibre</option><option value = 'ex16'>mauvais</option><option value = 'ex17'>s'élève</option></select> pour céder sa place à une 
+eau plus <select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex11'>conduction</option>
+<option value = 'ex12'>convection</option><option value = 'ex13'>froide</option><option value = 'ex14'>identiques</option>
+<option value = 'ex15'>l'équilibre</option><option value = 'ex16'>mauvais</option><option value = 'ex17'>s'élève</option></select>. 
+Un courant se crée au sein du liquide ce qui permettra une répartition rapide de la chaleur par 
+<select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex11'>conduction</option>
+<option value = 'ex12'>convection</option><option value = 'ex13'>froide</option><option value = 'ex14'>identiques</option>
+<option value = 'ex15'>l'équilibre</option><option value = 'ex16'>mauvais</option><option value = 'ex17'>s'élève</option></select>. La cuisson terminée, Paul utilise une cuillère pour récupérer les œufs. Il utilise une cuillère en bois 
+pour éviter les brûlures, car le bois est  <select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex11'>conduction</option>
+<option value = 'ex12'>convection</option><option value = 'ex13'>froide</option><option value = 'ex14'>identiques</option>
+<option value = 'ex15'>l'équilibre</option><option value = 'ex16'>mauvais</option><option value = 'ex17'>s'élève</option></select> conducteur de la chaleur. Après avoir sorti les œufs de la 
+casserole, Paul arrête le chauffage et laisse refroidir l’eau. L’ensemble {plaque chauffante, casserole, eau} échange 
+de la chaleur avec l’air ambiant jusqu’à atteindre <select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex11'>conduction</option>
+<option value = 'ex12'>convection</option><option value = 'ex13'>froide</option><option value = 'ex14'>identiques</option>
+<option value = 'ex15'>l'équilibre</option><option value = 'ex16'>mauvais</option><option value = 'ex17'>s'élève</option></select> thermique. Les températures de la plaque chauffante, 
+de la casserole, de l’eau et de l’air seront alors  <select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex11'>conduction</option>
+<option value = 'ex12'>convection</option><option value = 'ex13'>froide</option><option value = 'ex14'>identiques</option>
+<option value = 'ex15'>l'équilibre</option><option value = 'ex16'>mauvais</option><option value = 'ex17'>s'élève</option></select>.<br><br>
+</form>
+</h3>
+<center><p class="consigne"><u>Exercice N°2:</u> Compléter le texte suivant : 
+<input value="Correction" onclick="correction2()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_transfert_thermique.html#aide_transfert_thermique_2')" type="button">
+<br><rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<h3>
+<form name="form2">
+- Le transfert thermique par convection <select name = 'ex2'> <option value = 'ex10'></option> <option value = 'ex21'>de proche en proche</option>
+<option value = 'ex22'>des ondes électromagnétiques</option><option value = 'ex23'>d'un gaz ou d'un liquide</option><option value = 'ex24'>nécessite</option>
+<option value = 'ex25'>ne nécessite pas</option><option value = 'ex26'>mouvements de matière</option><option value = 'ex27'>un solide</option></select> un milieu matériel. L’énergie est transportée par des <select name = 'ex2'> <option value = 'ex10'></option> <option value = 'ex21'>de proche en proche</option>
+<option value = 'ex22'>des ondes électromagnétiques</option><option value = 'ex23'>d'un gaz ou d'un liquide</option><option value = 'ex24'>nécessite</option>
+<option value = 'ex25'>ne nécessite pas</option><option value = 'ex26'>mouvements de matière</option><option value = 'ex27'>un solide</option></select>, généralement au sein <select name = 'ex2'> <option value = 'ex10'></option> <option value = 'ex21'>de proche en proche</option>
+<option value = 'ex22'>des ondes électromagnétiques</option><option value = 'ex23'>d'un gaz ou d'un liquide</option><option value = 'ex24'>nécessite</option>
+<option value = 'ex25'>ne nécessite pas</option><option value = 'ex26'>mouvements de matière</option><option value = 'ex27'>un solide</option></select>.<br>
+- Le transfert thermique par conduction <select name = 'ex2'> <option value = 'ex10'></option> <option value = 'ex21'>de proche en proche</option>
+<option value = 'ex22'>des ondes électromagnétiques</option><option value = 'ex23'>d'un gaz ou d'un liquide</option><option value = 'ex24'>nécessite</option>
+<option value = 'ex25'>ne nécessite pas</option><option value = 'ex26'>mouvements de matière</option><option value = 'ex27'>un solide</option></select> un milieu matériel. L’énergie est transportée <select name = 'ex2'> <option value = 'ex10'></option> <option value = 'ex21'>de proche en proche</option>
+<option value = 'ex22'>des ondes électromagnétiques</option><option value = 'ex23'>d'un gaz ou d'un liquide</option><option value = 'ex24'>nécessite</option>
+<option value = 'ex25'>ne nécessite pas</option><option value = 'ex26'>mouvements de matière</option><option value = 'ex27'>un solide</option></select>, généralement dans <select name = 'ex2'> <option value = 'ex10'></option> <option value = 'ex21'>de proche en proche</option>
+<option value = 'ex22'>des ondes électromagnétiques</option><option value = 'ex23'>d'un gaz ou d'un liquide</option><option value = 'ex24'>nécessite</option>
+<option value = 'ex25'>ne nécessite pas</option><option value = 'ex26'>mouvements de matière</option><option value = 'ex27'>un solide</option></select>, sans déplacement de matière.<br>
+- Le transfert thermique par rayonnement <select name = 'ex2'> <option value = 'ex10'></option> <option value = 'ex21'>de proche en proche</option>
+<option value = 'ex22'>des ondes électromagnétiques</option><option value = 'ex23'>d'un gaz ou d'un liquide</option><option value = 'ex24'>nécessite</option>
+<option value = 'ex25'>ne nécessite pas</option><option value = 'ex26'>mouvements de matière</option><option value = 'ex27'>un solide</option></select> de milieu matériel. L’énergie est transportée par <select name = 'ex2'> <option value = 'ex10'></option> <option value = 'ex21'>de proche en proche</option>
+<option value = 'ex22'>des ondes électromagnétiques</option><option value = 'ex23'>d'un gaz ou d'un liquide</option><option value = 'ex24'>nécessite</option>
+<option value = 'ex25'>ne nécessite pas</option><option value = 'ex26'>mouvements de matière</option><option value = 'ex27'>un solide</option></select>.<br>
+</form><br><br>
+</h3>
+<center><sommaire><a href= "Transfert_thermique_action.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<div id = "Part9">
+<h2><souligne>III)	Supplément :</h2>
+</div>
+<h3>
+<rouge>Conseil: regarde la vidéo ci-dessous avec Jamy Gourmaud .</rouge><br>
+<a href="https://www.youtube.com/watch?v=gzeomRCFYMw" title="Qu’est-ce que le confort thermique ? " target="_blank">Vidéo : Qu’est-ce que le confort thermique ?  ( 13 min 00 )</a><br><br>
+</h3>
+<center><sommaire><a href= "Transfert_thermique_action.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<br><br><br><br><br><br><br><br><br>
+</body>
+</html>

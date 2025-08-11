@@ -1,0 +1,691 @@
+﻿<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html lang="fr">
+<?xml version="1.0" encoding="utf-8"?> 
+<head>
+ <meta charset="utf-8" />
+        <link rel="stylesheet" href="Style_Cancer1.css" />
+  <title>Le cancer et les chiffres.</title>
+
+  <script type="text/javascript">
+   
+  function OnDragStart (target, evt)
+    {
+      evt.dataTransfer.effectAllowed = "copy";
+      evt.dataTransfer.setData("IdElement", target.id);
+      return false;
+    } 
+    function OnDropTarget (target, evt) {
+      var id = evt.dataTransfer.getData("IdElement");
+	  evt.dataTransfer.dropEffect = "copy";
+	  target.replaceChild(document.getElementById(id).cloneNode(true), target.childNodes[0]);
+	  evt.preventDefault();
+      return false;  
+    }
+	function OnBadDropTarget(target, evt) {
+      var id = evt.dataTransfer.getData("IdElement");
+      evt.dataTransfer.dropEffect = "copy";
+      //alert("vous ne pouvez pas le déposer ici");
+      evt.preventDefault();
+      return false;  
+    }
+	function OnDropTargetOutils (target, evt){
+    	var image = new Image();
+    	image.src = localStorage.getItem('SrcCarte');
+    	image.id = localStorage.getItem('IdCarte');
+     	target.replaceChild(image, target.childNodes[0]);
+      	evt.preventDefault();
+      	return false;  
+    }
+  
+function OuvrirFenetre(page) 
+	{
+	window.open(page,"popup","scrollbars=yes,left=300,width=400,height=500,");
+	}
+function fermer() { 
+	opener=self; 
+	self.close(); 
+	} 
+  
+function FuncBtnOver(Btn){
+if (Btn.className != 'FuncButtonDown'){Btn.className = 'FuncButtonUp';}
+}
+function FuncBtnOut(Btn){
+Btn.className = 'FuncButton';
+}
+function FuncBtnDown(Btn){
+Btn.className = 'FuncButtonDown';
+}
+function noVirgule(obj)
+{
+obj.value=obj.value.replace(/,/g,'.');
+obj.value=obj.value.replace(/ /g,'');
+}
+
+function correction1(){
+		if (document.form1.elements[0].value == "ex12") {document.form1.elements[0].style.color ="black"}
+		else {document.form1.elements[0].style.color ="red"};
+		if (document.form1.elements[1].value == "ex15") {document.form1.elements[1].style.color ="black"}
+		else {document.form1.elements[1].style.color ="red"};
+		if (document.form1.elements[2].value == "ex14") {document.form1.elements[2].style.color ="black"}
+		else {document.form1.elements[2].style.color ="red"};
+		if (document.form1.elements[3].value == "ex11") {document.form1.elements[3].style.color ="black"}
+		else {document.form1.elements[3].style.color ="red"};
+		if (document.form1.elements[4].value == "ex13") {document.form1.elements[4].style.color ="black"}
+		else {document.form1.elements[4].style.color ="red"};
+		if (document.form1.elements[5].value == "ex12") {document.form1.elements[5].style.color ="black"}
+		else {document.form1.elements[5].style.color ="red"};
+		if (document.form1.elements[6].value == "ex15") {document.form1.elements[6].style.color ="black"}
+		else {document.form1.elements[6].style.color ="red"};
+		if (document.form1.elements[7].value == "ex14") {document.form1.elements[7].style.color ="black"}
+		else {document.form1.elements[7].style.color ="red"};
+		if (document.form1.elements[8].value == "ex11") {document.form1.elements[8].style.color ="black"}
+		else {document.form1.elements[8].style.color ="red"};
+		if (document.form1.elements[9].value == "ex13") {document.form1.elements[9].style.color ="black"}
+		else {document.form1.elements[9].style.color ="red"};
+		if ((document.form1.elements[0].value == "ex12") && (document.form1.elements[1].value == "ex15")
+		&& (document.form1.elements[2].value == "ex14") && (document.form1.elements[3].value == "ex11") 
+		&& (document.form1.elements[4].value == "ex13") && (document.form1.elements[5].value == "ex12")
+		&& (document.form1.elements[6].value == "ex15") && (document.form1.elements[7].value == "ex14") 
+		&& (document.form1.elements[8].value == "ex11") && (document.form1.elements[9].value == "ex13")){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction2(){
+		if (document.form2.elements[0].value == 25) {document.form2.elements[0].style.color ="black"}
+		else {document.form2.elements[0].style.color ="red"};
+		if (document.form2.elements[1].value == 30) {document.form2.elements[1].style.color ="black"}
+		else {document.form2.elements[1].style.color ="red"};
+		if (document.form2.elements[2].value == 32) {document.form2.elements[2].style.color ="black"}
+		else {document.form2.elements[2].style.color ="red"};
+		if (document.form2.elements[3].value == 25) {document.form2.elements[3].style.color ="black"}
+		else {document.form2.elements[3].style.color ="red"};
+		if (document.form2.elements[4].value == 30) {document.form2.elements[4].style.color ="black"}
+		else {document.form2.elements[4].style.color ="red"};
+		if (document.form2.elements[5].value == 32) {document.form2.elements[5].style.color ="black"}
+		else {document.form2.elements[5].style.color ="red"};
+		if ((document.form2.elements[0].value == 25) && (document.form2.elements[1].value == 30)
+		&& (document.form2.elements[2].value == 32) && (document.form2.elements[3].value == 25) 
+		&& (document.form2.elements[4].value == 30) && (document.form2.elements[5].value == 32)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction3(){
+		if (document.form3.elements[0].value == 0.997) {document.form3.elements[0].style.color ="black"}
+		else {document.form3.elements[0].style.color ="red"};
+		if (document.form3.elements[1].value == "ex21") {document.form3.elements[1].style.color ="black"}
+		else {document.form3.elements[1].style.color ="red"};
+		if (document.form3.elements[2].value == "-0.208x") {document.form3.elements[2].style.color ="black"}
+		else {document.form3.elements[2].style.color ="red"};
+		if (document.form3.elements[3].value == "+") {document.form3.elements[3].style.color ="black"}
+		else {document.form3.elements[3].style.color ="red"};
+		if (document.form3.elements[4].value == 20.078) {document.form3.elements[4].style.color ="black"}
+		else {document.form3.elements[4].style.color ="red"};
+		if ((document.form3.elements[0].value == 0.997) && (document.form3.elements[1].value == "ex21")
+		&& (document.form3.elements[2].value == "-0.208x") && (document.form3.elements[3].value == "+")
+		&& (document.form3.elements[4].value == 20.078)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}		
+function correction4(){
+		if (document.form4.elements[0].value == 0.986) {document.form4.elements[0].style.color ="black"}
+		else {document.form4.elements[0].style.color ="red"};
+		if (document.form4.elements[1].value == "ex21") {document.form4.elements[1].style.color ="black"}
+		else {document.form4.elements[1].style.color ="red"};
+		if (document.form4.elements[2].value == "-0.142x") {document.form4.elements[2].style.color ="black"}
+		else {document.form4.elements[2].style.color ="red"};
+		if (document.form4.elements[3].value == "+") {document.form4.elements[3].style.color ="black"}
+		else {document.form4.elements[3].style.color ="red"};
+		if (document.form4.elements[4].value == 12.246) {document.form4.elements[4].style.color ="black"}
+		else {document.form4.elements[4].style.color ="red"};
+		if ((document.form4.elements[0].value == 0.986) && (document.form4.elements[1].value == "ex21")
+		&& (document.form4.elements[2].value == "-0.142x") && (document.form4.elements[3].value == "+")
+		&& (document.form4.elements[4].value == 12.246)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}		
+function correction5(){
+		if (document.form5.elements[0].value == 0.978) {document.form5.elements[0].style.color ="black"}
+		else {document.form5.elements[0].style.color ="red"};
+		if (document.form5.elements[1].value == "ex21") {document.form5.elements[1].style.color ="black"}
+		else {document.form5.elements[1].style.color ="red"};
+		if (document.form5.elements[2].value == "52.346x") {document.form5.elements[2].style.color ="black"}
+		else {document.form5.elements[2].style.color ="red"};
+		if (document.form5.elements[3].value == "+") {document.form5.elements[3].style.color ="black"}
+		else {document.form5.elements[3].style.color ="red"};
+		if (document.form5.elements[4].value == 7506.088) {document.form5.elements[4].style.color ="black"}
+		else {document.form5.elements[4].style.color ="red"};
+		if ((document.form5.elements[0].value == 0.978) && (document.form5.elements[1].value == "ex21")
+		&& (document.form5.elements[2].value == "52.346x") && (document.form5.elements[3].value == "+")
+		&& (document.form5.elements[4].value == 7506.088)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}		
+function correction6(){
+		if (document.form6.elements[0].value == 0.639) {document.form6.elements[0].style.color ="black"}
+		else {document.form6.elements[0].style.color ="red"};
+		if (document.form6.elements[1].value == "ex22") {document.form6.elements[1].style.color ="black"}
+		else {document.form6.elements[1].style.color ="red"};
+		if (document.form6.elements[2].value == "") {document.form6.elements[2].style.color ="black"}
+		else {document.form6.elements[2].style.color ="red"};
+		if (document.form6.elements[3].value == "") {document.form6.elements[3].style.color ="black"}
+		else {document.form6.elements[3].style.color ="red"};
+		if (document.form6.elements[4].value == "") {document.form6.elements[4].style.color ="black"}
+		else {document.form6.elements[4].style.color ="red"};
+		if ((document.form6.elements[0].value == 0.639) && (document.form6.elements[1].value == "ex22")
+		&& (document.form6.elements[2].value == "") && (document.form6.elements[3].value == "")
+		&& (document.form6.elements[4].value == "")){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction7(){
+		if (document.form7.elements[0].value == "ex32") {document.form7.elements[0].style.color ="black"}
+		else {document.form7.elements[0].style.color ="red"};
+		if (document.form7.elements[1].value == "ex31") {document.form7.elements[1].style.color ="black"}
+		else {document.form7.elements[1].style.color ="red"};
+		if (document.form7.elements[2].value == "ex33") {document.form7.elements[2].style.color ="black"}
+		else {document.form7.elements[2].style.color ="red"};
+		if (document.form7.elements[3].value == "ex34") {document.form7.elements[3].style.color ="black"}
+		else {document.form7.elements[3].style.color ="red"};
+		if ((document.form7.elements[0].value == "ex32") && (document.form7.elements[1].value == "ex31")
+		&& (document.form7.elements[2].value == "ex33") && (document.form7.elements[3].value == "ex34")){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}		
+function correction8(){
+		if (document.form8.elements[0].value == 45) {document.form8.elements[0].style.color ="black"}
+		else {document.form8.elements[0].style.color ="red"};
+		if (document.form8.elements[1].value == -0.208) {document.form8.elements[1].style.color ="black"}
+		else {document.form8.elements[1].style.color ="red"};
+		if (document.form8.elements[2].value == 45) {document.form8.elements[2].style.color ="black"}
+		else {document.form8.elements[2].style.color ="red"};
+		if (document.form8.elements[3].value == "+") {document.form8.elements[3].style.color ="black"}
+		else {document.form8.elements[3].style.color ="red"};
+		if (document.form8.elements[4].value == 20.078) {document.form8.elements[4].style.color ="black"}
+		else {document.form8.elements[4].style.color ="red"};
+		if (document.form8.elements[5].value == 10.7) {document.form8.elements[5].style.color ="black"}
+		else {document.form8.elements[5].style.color ="red"};
+		if (document.form8.elements[6].value == 52.346) {document.form8.elements[6].style.color ="black"}
+		else {document.form8.elements[6].style.color ="red"};
+		if (document.form8.elements[7].value == 45) {document.form8.elements[7].style.color ="black"}
+		else {document.form8.elements[7].style.color ="red"};
+		if (document.form8.elements[8].value == "+") {document.form8.elements[8].style.color ="black"}
+		else {document.form8.elements[8].style.color ="red"};
+		if (document.form8.elements[9].value == 7506.088) {document.form8.elements[9].style.color ="black"}
+		else {document.form8.elements[9].style.color ="red"};
+		if (document.form8.elements[10].value == 9862) {document.form8.elements[10].style.color ="black"}
+		else {document.form8.elements[10].style.color ="red"};
+		if ((document.form8.elements[0].value == 45) && (document.form8.elements[1].value == -0.208)
+		&& (document.form8.elements[2].value == 45) && (document.form8.elements[3].value == "+") 
+		&& (document.form8.elements[4].value == 20.078) && (document.form8.elements[5].value == 10.7)
+		&& (document.form8.elements[6].value == 52.346) && (document.form8.elements[7].value == 45) 
+		&& (document.form8.elements[8].value == "+") && (document.form8.elements[9].value == 7506.088) 
+		&& (document.form8.elements[10].value == 9862)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}		
+function correction9(){
+		if (document.form9.elements[0].value == 10) {document.form9.elements[0].style.color ="black"}
+		else {document.form9.elements[0].style.color ="red"};
+		if (document.form9.elements[1].value == -0.208) {document.form9.elements[1].style.color ="black"}
+		else {document.form9.elements[1].style.color ="red"};
+		if (document.form9.elements[2].value == "+") {document.form9.elements[2].style.color ="black"}
+		else {document.form9.elements[2].style.color ="red"};
+		if (document.form9.elements[3].value == 20.078) {document.form9.elements[3].style.color ="black"}
+		else {document.form9.elements[3].style.color ="red"};
+		if (document.form9.elements[4].value == 48) {document.form9.elements[4].style.color ="black"}
+		else {document.form9.elements[4].style.color ="red"};
+		if (document.form9.elements[5].value == 2028) {document.form9.elements[5].style.color ="black"}
+		else {document.form9.elements[5].style.color ="red"};
+		if ((document.form9.elements[0].value == 10) && (document.form9.elements[1].value == -0.208)
+		&& (document.form9.elements[2].value == "+") && (document.form9.elements[3].value == 20.078) 
+		&& (document.form9.elements[4].value == 48) && (document.form9.elements[5].value == 2028)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}		
+function correction10(){
+		if (document.form10.elements[0].value == 10000) {document.form10.elements[0].style.color ="black"}
+		else {document.form10.elements[0].style.color ="red"};
+		if (document.form10.elements[1].value == 52.346) {document.form10.elements[1].style.color ="black"}
+		else {document.form10.elements[1].style.color ="red"};
+		if (document.form10.elements[2].value == "+") {document.form10.elements[2].style.color ="black"}
+		else {document.form10.elements[2].style.color ="red"};
+		if (document.form10.elements[3].value == 7506.088) {document.form10.elements[3].style.color ="black"}
+		else {document.form10.elements[3].style.color ="red"};
+		if (document.form10.elements[4].value == 48) {document.form10.elements[4].style.color ="black"}
+		else {document.form10.elements[4].style.color ="red"};
+		if (document.form10.elements[5].value == 2028) {document.form10.elements[5].style.color ="black"}
+		else {document.form10.elements[5].style.color ="red"};
+		if ((document.form10.elements[0].value == 10000) && (document.form10.elements[1].value == 52.346)
+		&& (document.form10.elements[2].value == "+") && (document.form10.elements[3].value == 7506.088) 
+		&& (document.form10.elements[4].value == 48) && (document.form10.elements[5].value == 2028)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}			
+		
+		
+	
+  </script>
+  
+</head>
+<body onload="cache()" ondragover="return false" ondrop="OnBadDropTarget(this, event);" >
+<header>Le cancer et les chiffres.
+<h1>Auteurs: Rita SOUDANT (STMS) et Daniel GENELLE (Maths-Sciences) &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(Optimisé pour Mozilla Firefox.)&nbsp;&nbsp;
+	<div id="fermer"><input value="Fermer cette feuille de cours en action." onclick="window.close()"  type="button"></div>
+	</h1 >
+</header>
+
+<center><p class="consigne">Pour pouvoir lire les mots de vocabulaire cachés (fond coloré), il suffit de passer la souris sur le mot.<br>
+</center></p>
+<br>
+<center><div id = "Part0">
+<h2><souligne>Sommaire</souligne></h2>
+</div></center>
+<h3>
+<sommaire><a href= "Cancer1.html#Part1">Les objectifs.</a></sommaire><br>
+<sommaire><a href= "Cancer1.html#Part2">A-	De la cellule au cancer : </a></sommaire><br>
+<sommaire><a href= "Cancer1.html#Part3">B-	Le Cancer Côlon Rectum (CCR) en chiffres dans le Nord Pas de Calais :</a></sommaire><br>
+<sommaire><a href= "Cancer1.html#Part4">Carte mentale.</a></sommaire><br>
+</h3><br>
+<div id = "Part1">
+<h2><souligne>Les objectifs.</souligne></h2>
+</div>
+<h3>
+<vert>Vous devez être capable de:<br><br>
+- donner une définition.<br>
+- citer l’agent responsable ou les mécanismes d’apparition.<br>
+- justifier les modes de propagation.<br>
+- représenter graphiquement à l’aide d’outils numériques un nuage de points associé à une série statistique à deux variables quantitatives.<br>
+- déterminer l’équation réduite d’une droite d’ajustement.<br>
+- coefficient de détermination R<sup>2</sup>, évaluer la pertinence d’un ajustement affine.
+</vert><br><br>
+<u>Situation professionnelle :</u><br>
+Vous travaillez en tant qu’aide à domicile pour l’AMF de Liévin. <br>
+Tous les jours, vous intervenez auprès de la famille de Madame Dupont, Mme Dupont est âgée de 36 ans. Le mari de Mme 
+Dupont travaille et ne rentre au foyer qu’après 18H30.<br>
+Madame Dupont rentre de la polyclinique de Liévin, suite au traitement contre un cancer colorectale. Elle est donc en convalescence.<br>
+Elle est maman de :<br>
+<decale>-	Floriane, 14 ans qui souffre d’obésité et de diabète.</decale><br>
+<decale>-	Thomas, 9 ans, asthmatique.</decale><br>
+<decale>-	Louis,  1 mois, qui est allergique aux protéines du lait de vache.</decale><br>
+Afin de pallier à son handicap, on a aménagé une chambre pour Mme Dupont dans le salon, au rez-de-chaussée.<br>
+Madame Dupont a besoin d’une aide à domicile pour :<br>
+<decale>- sa toilette complète, ainsi que les changes de Louis.</decale><br>
+<decale>- ses transferts du lit au fauteuil.</decale><br>
+<decale>- la préparation et l’aide aux repas + conseils pour l’alimentation.</decale><br>
+<decale>- l’entretien de la maison.</decale><br>
+<decale>- l’entretien du linge.</decale><br>
+<decale>- la gestion des documents administratifs.</decale><br><br>
+
+<u>Problématique :</u> <br><br>
+Comment pourrions-nous faire pour prévenir les cancers ?<br><br>	
+</h3>
+<center><sommaire><a href= "Cancer1.html#Part0">Retour au sommaire</a></sommaire><br></center>
+<div id = "Part2">
+<h2><souligne>A-	De la cellule au cancer : </souligne></h2>
+</div>
+<h3>
+<center><p class="consigne"><u>Travail à faire :</u> Répondre aux questions suivantes à partir de la vidéo et des documents 1 et 2, annoter le schéma ci-dessous. <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction1()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_Cancer1.html#aide_Cancer1_1')" type="button"> 
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<a href="https://www.youtube.com/watch?v=SJp_p8PaLLU" title="De la cellule au cancer 5 minutes pour comprendre" target="_blank">Vidéo : De la cellule au cancer 5 minutes pour comprendre (4 min 41)</a><br><br>
+<form name="form1">
+<center><table border="1" cellpadding="5" cellspacing="5" >
+<tr>
+<th><rouge1><u>Document 1: La naissance d’un cancer.</u></rouge1></th>
+</tr>
+<tr>
+<td>
+Les cancers naissent de cellules au départ saines et fonctionnelles qui sont devenues anormales suite à l’accumulation 
+d’altérations dans leur patrimoine génétiques (ADN). Ces altérations (ou mutations) conduisent au dérèglement des 
+systèmes qui contrôlent la division cellulaire et à l’inactivation du processus de mort cellulaire programmée 
+(apoptose). Cette cellule cancéreuse change de forme, elle apparaît irrégulière et plus grosse et devient alors 
+capable de proliférer de manière anarchique pour conduire à la formation d’une tumeur maligne.<br>
+<tdroit>Source: Delagrave</tdroit>
+</td>
+</tr>
+</table></center>
+<center><table border="1" cellpadding="5" cellspacing="5" >
+<tr>
+<th colspan = "2"><rouge1><u>Document 2 : Les étapes du cancer.</u></rouge1></th>
+</tr>
+<tr>
+<td colspan = "2">
+Une cellule saine subit une mutation d’un gène, elle garde un aspect normal mais commence à se multiplier de façon 
+excessive, c’est l’hyperplasie. Une cellule dans la tumeur bénigne subit une nouvelle mutation, elle a une forme et 
+un comportement anormal, c’est la dysplasie. Elle envahit le tissu sain formant des petites masses appelés nodules, 
+on parle de stade de cancer in-situ. Ensuite, les cellules peuvent passer dans le sang et vont migrer vers un autre 
+organe pour le coloniser, on parle alors de cancer invasif et de métastases.<br>
+<tdroit>Source: Delagrave</tdroit></td>
+</tr>
+<tr>
+<td>
+<center><img draggable="false" ; src="images/Cancer1.JPG" alt="Cancer1.JPG" id="Cancer1"></center>
+<tdroit>Source: Delagrave</tdroit></td>
+<td>
+1 - <select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex11'>Cancer in situ</option>
+<option value = 'ex12'>Mutation d'un gène</option><option value = 'ex13'>Cancer invasif</option><option value = 'ex14'>Dysplasie</option>
+<option value = 'ex15'>Hyperplasie</option></select><br><br>
+2 - <select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex11'>Cancer in situ</option>
+<option value = 'ex12'>Mutation d'un gène</option><option value = 'ex13'>Cancer invasif</option><option value = 'ex14'>Dysplasie</option>
+<option value = 'ex15'>Hyperplasie</option></select><br><br>
+3 - <select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex11'>Cancer in situ</option>
+<option value = 'ex12'>Mutation d'un gène</option><option value = 'ex13'>Cancer invasif</option><option value = 'ex14'>Dysplasie</option>
+<option value = 'ex15'>Hyperplasie</option></select><br><br>
+4 - <select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex11'>Cancer in situ</option>
+<option value = 'ex12'>Mutation d'un gène</option><option value = 'ex13'>Cancer invasif</option><option value = 'ex14'>Dysplasie</option>
+<option value = 'ex15'>Hyperplasie</option></select><br><br>
+5 - <select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex11'>Cancer in situ</option>
+<option value = 'ex12'>Mutation d'un gène</option><option value = 'ex13'>Cancer invasif</option><option value = 'ex14'>Dysplasie</option>
+<option value = 'ex15'>Hyperplasie</option></select><br><br>
+</td>
+</tr>
+</table></center><br><br>
+1)	Citer les caractéristiques d’une cellule cancéreuse :<br><br>
+<span class="rouge">-	Altérations dans le patrimoine génétique d’une cellule.</span><br>
+<span class="rouge">-	Dérèglement des systèmes qui contrôlent la division cellulaire.</span><br>
+<span class="rouge">-	L’inactivation du processus de mort cellulaire.</span><br>
+<span class="rouge">-	Forme irrégulière et grosse.</span><br><br>
+2)	Citer et expliquer les étapes de la diffusion d’un cancer.<br><br>
+1 - <select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex11'>Cancer in situ</option>
+<option value = 'ex12'>Mutation d'un gène</option><option value = 'ex13'>Cancer invasif</option><option value = 'ex14'>Dysplasie</option>
+<option value = 'ex15'>Hyperplasie</option></select> : aspect normal, mutation génétique.<br>
+2 - <select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex11'>Cancer in situ</option>
+<option value = 'ex12'>Mutation d'un gène</option><option value = 'ex13'>Cancer invasif</option><option value = 'ex14'>Dysplasie</option>
+<option value = 'ex15'>Hyperplasie</option></select> : multiplication excessive.<br>
+3 - <select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex11'>Cancer in situ</option>
+<option value = 'ex12'>Mutation d'un gène</option><option value = 'ex13'>Cancer invasif</option><option value = 'ex14'>Dysplasie</option>
+<option value = 'ex15'>Hyperplasie</option></select> : forme et comportement anormal.<br>
+4 - <select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex11'>Cancer in situ</option>
+<option value = 'ex12'>Mutation d'un gène</option><option value = 'ex13'>Cancer invasif</option><option value = 'ex14'>Dysplasie</option>
+<option value = 'ex15'>Hyperplasie</option></select> : envahit les tissus sains (nodule).<br>
+5 - <select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex11'>Cancer in situ</option>
+<option value = 'ex12'>Mutation d'un gène</option><option value = 'ex13'>Cancer invasif</option><option value = 'ex14'>Dysplasie</option>
+<option value = 'ex15'>Hyperplasie</option></select> : les cellules cancéreuses passent dans le sang et envahissent d’autres organes (métastases).
+</form>
+</h3>
+<center><sommaire><a href= "Cancer1.html#Part0">Retour au sommaire</a></sommaire><br><br></center>
+<div id = "Part3">
+<h2><souligne>B-	Le Cancer Côlon Rectum (CCR) en chiffres dans le Nord Pas de Calais : </souligne></h2>
+</div>
+<h3>
+L’incidence du cancer colorectal (CCR) est élevée dans les pays développés. En France, le taux d’incidence du CCR est 
+comparable à la moyenne des 28 pays de l’Union européenne. Il touche en moyenne 22 828 hommes et 19 174 femmes chaque 
+année sur la période 2007-2016 soit 12% des cas de cancer incidents chez l’homme et la femme. Le CCR est l’un des 
+trois cancers les plus fréquents et son incidence a diminué entre 2005 et 2012. La mortalité est en constante baisse 
+depuis les années 1980. Le CCR a engendré près de 17 000 décès par an sur la période 2007-2014 (Tableau), soit 10% 
+des décès par cancer chez l’homme et 12% chez la femme. <br><br>
+<center><img draggable="false" ; src="images/Cancer2.JPG" alt="Cancer2.JPG" id="Cancer2"></center><br>
+SMR: Rapport standardisé de mortalité.<br><br>
+<u>Définition :</u><rouge> En épidémiologie, le taux d'incidence rapporte le nombre de nouveaux cas d'une pathologie observés 
+pendant une période donnée - population incidente - à la population dont sont issus les cas (pendant cette même 
+période) - population cible -. Il est un des critères les plus importants pour évaluer la fréquence et la vitesse 
+d'apparition d'une pathologie.</rouge><br><br> 
+<u>Remarque :</u> <rouge>Le taux d'incidence s'exprime généralement en « nombre de personnes pour 100 000 personnes par année », 
+afin de permettre des comparaisons entre les populations et dans le temps. (Ce taux d’incidence est largement  
+utilisé depuis l’apparition de la Covid 19.)</rouge><br><br>
+<center><p class="consigne">Les tableaux ci-dessous indiquent dans un premier temps l’évolution du taux d’incidence 
+du CCR et dans un deuxième temps le nombre de morts dans les Hauts de France. répondre aux questions.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction2()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_Cancer1.html#aide_Cancer1_2')" type="button"> 
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form2">
+<u>Mortalité du au cancer colorectal en France de 1980 à 2012 (Taux d’incidence pour 100 000)</u><br><br>
+<center><table border="1" cellpadding="5" cellspacing="5" >
+<tr>
+<th>&nbsp;</th>
+<th>1980</th>
+<th>1990</th>
+<th>2000</th>
+<th>2005</th>
+<th>2010</th>
+<th>2012</th>
+</tr>
+<tr>
+<th>Indice</th>
+<td align="center">0</td>
+<td align="center">10</td>
+<td align="center">20</td>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2" onkeyup="noVirgule(this);"></td>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2" onkeyup="noVirgule(this);"></td>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2" onkeyup="noVirgule(this);"></td>
+</tr>
+<tr>
+<th>Hommes</th>
+<td align="center">19,9</td>
+<td align="center">18,2</td>
+<td align="center">16</td>
+<td align="center">14,9</td>
+<td align="center">13,8</td>
+<td align="center">13,3</td>
+</tr>
+<tr>
+<th>Femmes</th>
+<td align="center">12,5</td>
+<td align="center">10,6</td>
+<td align="center">9,2</td>
+<td align="center">8,6</td>
+<td align="center">8,1</td>
+<td align="center">7,9</td>
+</tr>
+</table></center><br><br>
+<u>Mortalité du au cancer colorectal en France de 1980 à 2012 (Nombre)</u><br><br>
+<center><table border="1" cellpadding="5" cellspacing="5" >
+<tr>
+<th>&nbsp;</th>
+<th>1980</th>
+<th>1990</th>
+<th>2000</th>
+<th>2005</th>
+<th>2010</th>
+<th>2012</th>
+</tr>
+<tr>
+<th>Indice</th>
+<td align="center">0</td>
+<td align="center">10</td>
+<td align="center">20</td>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2" onkeyup="noVirgule(this);"></td>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2" onkeyup="noVirgule(this);"></td>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2" onkeyup="noVirgule(this);"></td>
+</tr>
+<tr>
+<th>Hommes</th>
+<td align="center">7 595</td>
+<td align="center">7 995</td>
+<td align="center">8 409</td>
+<td align="center">8 745</td>
+<td align="center">9 142</td>
+<td align="center">9 275</td>
+</tr>
+<tr>
+<th>Femmes</th>
+<td align="center">7 569</td>
+<td align="center">7 531</td>
+<td align="center">7 559</td>
+<td align="center">7 780</td>
+<td align="center">8 246</td>
+<td align="center">8 447</td>
+</tr>
+</table></center><br><br>
+<u>Problématique :</u> Dans les quatre cas, incidence hommes et femmes, mortalité hommes et femmes, peut-on dire que 
+l’évolution suit une courbe assimilée à une droite ?<br><br>
+a)	Pourquoi avoir ajouté une ligne indice pour chaque tableau, compléter cette ligne ?<br><br>
+<span class="rouge">Lorsqu’une partie des données est chronologique (mesure du temps), on utilise des valeurs dites indices 
+de sorte de n’avoir que des chiffres (surtout lorsque l’on travaille avec des mois). </span><br><br>
+</form>
+<center><p class="consigne">b)	Dans chacun des quatre cas, faire apparaitre sur la calculatrice le nuage de points. 
+Vérifier que la forme de ce nuage peut s’assimiler à une droite. Dans les cas favorables, donner l’équation réduite 
+de la droite d’ajustement. Exprimer pour chaque cas le coefficient de détermination r<sup>2</sup> (On admettra que 
+pour avoir un ajustement affine, r<sup>2</sup> > 0,9. Toutes les valeurs seront arrondies au millième si nécessaire).
+</p></center><br><br>
+<u>Cas N°1 :</u> Incidence de la mortalité chez les hommes.<br><br>
+<center><table border="1" cellpadding="5" cellspacing="5" >
+<td align="center" colspan = "2"><input value="Correction" onclick="correction3()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_Cancer1.html#aide_Cancer1_3')" type="button"> <br>
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge></td>
+<tr>
+<td align="center"><span class="rouge"><img draggable="false" ; src="images/IncidenceH.JPG" alt="IncidenceH.JPG" id="IncidenceH"></span></td>
+<td><form name="form3">r<sup>2</sup> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);"><br><br>
+La forme du nuage <select name = 'ex2'> <option value = 'ex20'></option> <option value = 'ex21'>peut</option>
+<option value = 'ex22'>ne peut pas</option></select> s'assimiler à une droite.<br><br>
+Lorsque la réponse précédente est positive, compléter l'équation de droite, sinon ne rien écrire ci-dessous.<br>
+<rouge>(On mettra l'opérateur + ou - dans la case verte.</rouge><br><br>
+y = <input style = "text-align: center" onfocus='this.value = ""' maxlength="10" size="10"onkeyup="noVirgule(this);">
+&nbsp;<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="10" size="10"onkeyup="noVirgule(this);"></form></td>
+</tr>
+</table></center><br><br>
+<u>Cas N°2 :</u> Incidence de la mortalité chez les femmes.<br><br>
+<center><table border="1" cellpadding="5" cellspacing="5" >
+<td align="center" colspan = "2"><input value="Correction" onclick="correction4()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_Cancer1.html#aide_Cancer1_4')" type="button"> <br>
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge></td>
+<tr>
+<td align="center"><span class="rouge"><img draggable="false" ; src="images/IncidenceF.JPG" alt="IncidenceF.JPG" id="IncidenceF"></span></td>
+<td><form name="form4">r<sup>2</sup> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);"><br><br>
+La forme du nuage <select name = 'ex2'> <option value = 'ex20'></option> <option value = 'ex21'>peut</option>
+<option value = 'ex22'>ne peut pas</option></select> s'assimiler à une droite.<br><br>
+Lorsque la réponse précédente est positive, compléter l'équation de droite, sinon ne rien écrire ci-dessous.<br>
+<rouge>(On mettra l'opérateur + ou - dans la case verte.</rouge><br><br>
+y = <input style = "text-align: center" onfocus='this.value = ""' maxlength="10" size="10"onkeyup="noVirgule(this);">
+&nbsp;<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="10" size="10"onkeyup="noVirgule(this);"></form></td>
+</tr>
+</table></center><br><br>
+<u>Cas N°3 :</u> Mortalité chez les Hommes (nombre).<br><br>
+<center><table border="1" cellpadding="5" cellspacing="5" >
+<td align="center" colspan = "2"><input value="Correction" onclick="correction5()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_Cancer1.html#aide_Cancer1_5')" type="button"> <br>
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge></td>
+<tr>
+<td align="center"><span class="rouge"><img draggable="false" ; src="images/MortaliteH.JPG" alt="MortaliteH.JPG" id="MortaliteH"></span></td>
+<td><form name="form5">r<sup>2</sup> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);"><br><br>
+La forme du nuage <select name = 'ex2'> <option value = 'ex20'></option> <option value = 'ex21'>peut</option>
+<option value = 'ex22'>ne peut pas</option></select> s'assimiler à une droite.<br><br>
+Lorsque la réponse précédente est positive, compléter l'équation de droite, sinon ne rien écrire ci-dessous.<br>
+<rouge>(On mettra l'opérateur + ou - dans la case verte.</rouge><br><br>
+y = <input style = "text-align: center" onfocus='this.value = ""' maxlength="10" size="10"onkeyup="noVirgule(this);">
+&nbsp;<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="10" size="10"onkeyup="noVirgule(this);"></form></td>
+</tr>
+</table></center><br><br>
+<u>Cas N°4 :</u> Mortalité chez les femmes (nombre).<br><br>
+<center><table border="1" cellpadding="5" cellspacing="5" >
+<td align="center" colspan = "2"><input value="Correction" onclick="correction6()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_Cancer1.html#aide_Cancer1_6')" type="button"> <br>
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge></td>
+<tr>
+<td align="center"><span class="rouge"><img draggable="false" ; src="images/MortaliteF.JPG" alt="MortaliteF.JPG" id="MortaliteF"></span></td>
+<td><form name="form6">r<sup>2</sup> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);"><br><br>
+La forme du nuage <select name = 'ex2'> <option value = 'ex20'></option> <option value = 'ex21'>peut</option>
+<option value = 'ex22'>ne peut pas</option></select> s'assimiler à une droite.<br><br>
+Lorsque la réponse précédente est positive, compléter l'équation de droite, sinon ne rien écrire ci-dessous.<br>
+<rouge>(On mettra l'opérateur + ou - dans la case verte.</rouge><br><br>
+y = <input style = "text-align: center" onfocus='this.value = ""' maxlength="10" size="10"onkeyup="noVirgule(this);">
+&nbsp;<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="10" size="10"onkeyup="noVirgule(this);"></form></td>
+</tr>
+</table></center><br><br>
+<center><p class="consigne">c)	Pour les hommes, comparer l’évolution des droites d’ajustement. Quelle conclusion 
+peut-on faire ?<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction7()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_Cancer1.html#aide_Cancer1_7')" type="button"> 
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form7">
+Pour les hommes, la droite d’ajustement correspondant à l’incidence est <select name = 'ex3'> <option value = 'ex30'> </option>
+<option value = 'ex31'>croissante</option><option value = 'ex32'>décroissante</option>
+<option value = 'ex33'>d'augmenter</option><option value = 'ex34'>de diminuer</option></select>, alors que celle 
+correspondant à la mortalité est <select name = 'ex3'> <option value = 'ex30'> </option>
+<option value = 'ex31'>croissante</option><option value = 'ex32'>décroissante</option>
+<option value = 'ex33'>d'augmenter</option><option value = 'ex34'>de diminuer</option></select>.<br><br>
+Alors que la mortalité ne cesse <select name = 'ex3'> <option value = 'ex30'> </option>
+<option value = 'ex31'>croissante</option><option value = 'ex32'>décroissante</option>
+<option value = 'ex33'>d'augmenter</option><option value = 'ex34'>de diminuer</option></select>, l’incidence 
+(nombre de malades pour 100 000 habitants) ne cesse <select name = 'ex3'> <option value = 'ex30'> </option>
+<option value = 'ex31'>croissante</option><option value = 'ex32'>décroissante</option>
+<option value = 'ex33'>d'augmenter</option><option value = 'ex34'>de diminuer</option></select>. <br><br>
+</form>
+<center><p class="consigne">d)	Quel sera le taux d’incidence (arrondi au dixième) et le nombre de morts (arrondi à 
+l’unité)  du CCR chez les hommes en 2025 si l’on suppose que l’évolution suit le rythme calculé.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction8()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_Cancer1.html#aide_Cancer1_8')" type="button"> 
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form8">
+En 2025, l’indice sera de <input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);">.<br><br>
+Le taux d’incidence de mortalité homme sera de y = <input style = "text-align: center" onfocus='this.value = ""' maxlength="10" size="10"onkeyup="noVirgule(this);"> ( 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);"> )
+&nbsp;<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="10" size="10"onkeyup="noVirgule(this);"> = 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);">. 
+<rouge>(Remplacer les valeurs dans l'ordre d'apparition de la formule.)</rouge><br><br>
+Le nombre de morts chez les hommes sera de y = <input style = "text-align: center" onfocus='this.value = ""' maxlength="10" size="10"onkeyup="noVirgule(this);"> ( 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);"> )
+&nbsp;<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="10" size="10"onkeyup="noVirgule(this);"> = 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);">. 
+<rouge>(Remplacer les valeurs dans l'ordre d'apparition de la formule.)</rouge><br><br>
+</form>
+<center><p class="consigne">e)	Si l’on suppose que l’évolution se poursuit, en quelle année, le taux d’incidence de 
+mortalité chez les hommes du CCR atteindra 10 ? <rouge>(On arrondira l'indice à l'unité.)</rouge><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction9()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_Cancer1.html#aide_Cancer1_9')" type="button"> 
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form9">
+<center><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"> = 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="10" size="10"onkeyup="noVirgule(this);"><i>&#8569;</i>
+&nbsp;<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="10" size="10"onkeyup="noVirgule(this);"> . 
+<rouge>(Remplacer les valeurs dans l'ordre d'apparition de la formule.)</rouge><br><br>
+<i>&#8569;</i> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);">, 
+ce qui correspond à l'année <input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);">.</center><br><br>
+</form>
+<center><p class="consigne">f)	Si l’on suppose que l’évolution se poursuit, en quelle année, le nombre de morts du 
+CCR atteindra 10 000 dans les Hauts de France ? <rouge>(On arrondira l'indice à l'unité.)</rouge><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction10()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_Cancer1.html#aide_Cancer1_10')" type="button"> 
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form10">
+<center><input style = "text-align: center" onfocus='this.value = ""' maxlength="10" size="10"onkeyup="noVirgule(this);"> = 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="10" size="10"onkeyup="noVirgule(this);"><i>&#8569;</i>
+&nbsp;<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="10" size="10"onkeyup="noVirgule(this);"> . 
+<rouge>(Remplacer les valeurs dans l'ordre d'apparition de la formule.)</rouge><br><br>
+<i>&#8569;</i> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);">, 
+ce qui correspond à l'année <input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);">.</center><br><br>
+</form>
+g)	Dans le texte introductif, on peut lire : « La mortalité est en constante baisse depuis les années 1980. » 
+Pensez-vous que le vocabulaire employé est correct ?<br><br>
+<span class="rouge">Le terme mortalité est pris au sens large, le nombre de morts ne cesse d’augmenter mais le taux 
+d’incidence (nombre de morts pour 100 000 habitants) ne cesse de baisser…</span><br><br>
+</h3>
+<center><sommaire><a href= "Cancer1.html#Part0">Retour au sommaire</a></sommaire><br><br></center>
+<div id = "Part4">
+</p></center><a href="CM_cancer1.html" target="_blank">Voir la carte mentale</a><br><br>
+</div>
+<h3>
+
+</h3>
+<center><sommaire><a href= "Cancer1.html#Part0">Retour au sommaire</a></sommaire><br></br></center>
+
+<br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
+
+
+
+
+
+</body>
+</html>

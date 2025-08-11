@@ -1,0 +1,533 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html lang="fr">
+<?xml version="1.0" encoding="utf-8"?> 
+<head>
+ <meta charset="utf-8" />
+        <link rel="stylesheet" href="Style_statistique_2_variables_exos_Tales.css" />
+		
+  <title>Statistique à deux variables exercices complémentaires NP 2021.</title>
+
+  <script type="text/javascript">
+   
+  function OnDragStart (target, evt)
+    {
+      evt.dataTransfer.effectAllowed = "copy";
+      evt.dataTransfer.setData("IdElement", target.id);
+      return false;
+    } 
+    function OnDropTarget (target, evt) {
+      var id = evt.dataTransfer.getData("IdElement");
+      evt.dataTransfer.dropEffect = "copy";
+      target.replaceChild(document.getElementById(id).cloneNode(true), target.childNodes[0]);
+      evt.preventDefault();
+      return false;  
+    }
+    function OnDropTargetOutils (target, evt){
+    	var image = new Image();
+    	image.src = localStorage.getItem('SrcCarte');
+    	image.id = localStorage.getItem('IdCarte');
+     	target.replaceChild(image, target.childNodes[0]);
+      	evt.preventDefault();
+      	return false;  
+    } 
+  
+function OuvrirFenetre(page) 
+	{
+	window.open(page,"popup","scrollbars=yes,left=50,width=400,height=500,");
+	}
+function fermer() { 
+	opener=self; 
+	self.close(); 
+	} 
+  
+function FuncBtnOver(Btn){
+if (Btn.className != 'FuncButtonDown'){Btn.className = 'FuncButtonUp';}
+}
+function FuncBtnOut(Btn){
+Btn.className = 'FuncButton';
+}
+function FuncBtnDown(Btn){
+Btn.className = 'FuncButtonDown';
+}
+function noVirgule(obj)
+{
+obj.value=obj.value.replace(/,/g,'.');
+obj.value=obj.value.replace(/ /g,'');
+}
+
+
+function correction1(){
+		if (qu_a3.checked==true) {Rep1.style.display = "none";}
+		else {Rep1.style.display = "block";};
+		if (qu_b4.checked==true) {Rep2.style.display = "none";}
+		else {Rep2.style.display = "block";};
+		if (qu_c1.checked==true) {Rep3.style.display = "none";}
+		else {Rep3.style.display = "block";};
+		if (qu_d2.checked==true) {Rep4.style.display = "none";}
+		else {Rep4.style.display = "block";};
+		if (qu_e5.checked==true) {Rep5.style.display = "none";}
+		else {Rep5.style.display = "block";};
+		if (qu_f2.checked==true) {Rep6.style.display = "none";}
+		else {Rep6.style.display = "block";};
+		if (qu_g1.checked==true) {Rep7.style.display = "none";}
+		else {Rep7.style.display = "block";};
+		if (qu_h3.checked==true) {Rep8.style.display = "none";}
+		else {Rep8.style.display = "block";};
+		if ((qu_a3.checked==true) && (qu_b4.checked==true) && (qu_c1.checked==true)
+		&& (qu_d2.checked==true) && (qu_e5.checked==true) && (qu_f2.checked==true)
+		&& (qu_g1.checked==true) && (qu_h3.checked==true)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}	
+function correction2(){
+		if (document.form2.elements[0].value == "ex22") {document.form2.elements[0].style.color ="black"}
+		else {document.form2.elements[0].style.color ="red"};
+		if (document.form2.elements[1].value == "") {document.form2.elements[1].style.color ="black"}
+		else {document.form2.elements[1].style.color ="red"};
+		if (document.form2.elements[2].value == "") {document.form2.elements[2].style.color ="black"}
+		else {document.form2.elements[2].style.color ="red"};
+		if (document.form2.elements[3].value == -0.001) {document.form2.elements[3].style.color ="black"}
+		else {document.form2.elements[3].style.color ="red"};
+		if (document.form2.elements[4].value == "+") {document.form2.elements[4].style.color ="black"}
+		else {document.form2.elements[4].style.color ="red"};
+		if (document.form2.elements[5].value == 0.189) {document.form2.elements[5].style.color ="black"}
+		else {document.form2.elements[5].style.color ="red"};
+		if (document.form2.elements[6].value == "+") {document.form2.elements[6].style.color ="black"}
+		else {document.form2.elements[6].style.color ="red"};
+		if (document.form2.elements[7].value == 6.519) {document.form2.elements[7].style.color ="black"}
+		else {document.form2.elements[7].style.color ="red"};
+		if (document.form2.elements[8].value == 0.987) {document.form2.elements[8].style.color ="black"}
+		else {document.form2.elements[8].style.color ="red"};
+		if ((document.form2.elements[0].value == "ex22") && (document.form2.elements[1].value == "")
+		&& (document.form2.elements[2].value == "") && (document.form2.elements[3].value == -0.001) 
+		&& (document.form2.elements[4].value == "+") && (document.form2.elements[5].value == 0.189)
+		&& (document.form2.elements[6].value == "+") && (document.form2.elements[7].value == 6.519) 
+		&& (document.form2.elements[8].value == 0.987)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}	
+function correction3(){
+		if (document.form3.elements[0].value == "ex23") {document.form3.elements[0].style.color ="black"}
+		else {document.form3.elements[0].style.color ="red"};
+		if (document.form3.elements[1].value == 0.001) {document.form3.elements[1].style.color ="black"}
+		else {document.form3.elements[1].style.color ="red"};
+		if (document.form3.elements[2].value == "-") {document.form3.elements[2].style.color ="black"}
+		else {document.form3.elements[2].style.color ="red"};
+		if (document.form3.elements[3].value == 0.145) {document.form3.elements[3].style.color ="black"}
+		else {document.form3.elements[3].style.color ="red"};
+		if (document.form3.elements[4].value == "+") {document.form3.elements[4].style.color ="black"}
+		else {document.form3.elements[4].style.color ="red"};
+		if (document.form3.elements[5].value == 3.928) {document.form3.elements[5].style.color ="black"}
+		else {document.form3.elements[5].style.color ="red"};
+		if (document.form3.elements[6].value == "-") {document.form3.elements[6].style.color ="black"}
+		else {document.form3.elements[6].style.color ="red"};
+		if (document.form3.elements[7].value == 11.667) {document.form3.elements[7].style.color ="black"}
+		else {document.form3.elements[7].style.color ="red"};
+		if (document.form3.elements[8].value == 0.97) {document.form3.elements[8].style.color ="black"}
+		else {document.form3.elements[8].style.color ="red"};
+		if ((document.form3.elements[0].value == "ex23") && (document.form3.elements[1].value == 0.001)
+		&& (document.form3.elements[2].value == "-") && (document.form3.elements[3].value == 0.145) 
+		&& (document.form3.elements[4].value == "+") && (document.form3.elements[5].value == 3.928)
+		&& (document.form3.elements[6].value == "-") && (document.form3.elements[7].value == 11.667) 
+		&& (document.form3.elements[8].value == 0.97)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction4(){
+		if (document.form4.elements[0].value == "ex22") {document.form4.elements[0].style.color ="black"}
+		else {document.form4.elements[0].style.color ="red"};
+		if (document.form4.elements[1].value == "") {document.form4.elements[1].style.color ="black"}
+		else {document.form4.elements[1].style.color ="red"};
+		if (document.form4.elements[2].value == "") {document.form4.elements[2].style.color ="black"}
+		else {document.form4.elements[2].style.color ="red"};
+		if (document.form4.elements[3].value == 2.825) {document.form4.elements[3].style.color ="black"}
+		else {document.form4.elements[3].style.color ="red"};
+		if (document.form4.elements[4].value == "-") {document.form4.elements[4].style.color ="black"}
+		else {document.form4.elements[4].style.color ="red"};
+		if (document.form4.elements[5].value == 2.19) {document.form4.elements[5].style.color ="black"}
+		else {document.form4.elements[5].style.color ="red"};
+		if (document.form4.elements[6].value == "+") {document.form4.elements[6].style.color ="black"}
+		else {document.form4.elements[6].style.color ="red"};
+		if (document.form4.elements[7].value == 25.257) {document.form4.elements[7].style.color ="black"}
+		else {document.form4.elements[7].style.color ="red"};
+		if (document.form4.elements[8].value == 0.997) {document.form4.elements[8].style.color ="black"}
+		else {document.form4.elements[8].style.color ="red"};
+		if (document.form4.elements[9].value == 85) {document.form4.elements[9].style.color ="black"}
+		else {document.form4.elements[9].style.color ="red"};
+		if (document.form4.elements[10].value == 13) {document.form4.elements[10].style.color ="black"}
+		else {document.form4.elements[10].style.color ="red"};
+		if ((document.form4.elements[0].value == "ex22") && (document.form4.elements[1].value == "")
+		&& (document.form4.elements[2].value == "") && (document.form4.elements[3].value == 2.825)
+		&& (document.form4.elements[4].value == "-") && (document.form4.elements[5].value == 2.19)
+		&& (document.form4.elements[6].value == "+") && (document.form4.elements[7].value == 25.257)
+		&& (document.form4.elements[8].value == 0.997) && (document.form4.elements[9].value == 85)
+		&& (document.form4.elements[10].value ==13)){
+			alert("Bien, vous venez de terminer la leçon.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}	
+
+function cache()
+	{
+	Rep1.style.display = "none";
+	Rep2.style.display = "none";
+	Rep3.style.display = "none";
+	Rep4.style.display = "none";
+	Rep5.style.display = "none";
+	Rep6.style.display = "none";
+	Rep7.style.display = "none";
+	Rep8.style.display = "none";
+	Rep9.style.display = "none";
+	Rep10.style.display = "none";	
+	}
+
+
+ </script>
+  
+</head>
+<body onload="cache();">
+<header>Statistique à deux variables en terminale: Exercices complémentaires (Programme 2021) .
+<h1>Auteur: Daniel GENELLE &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(Optimisé pour Mozilla Firefox.)&nbsp;&nbsp;
+	<div id="fermer"><input value="Fermer cette feuille de cours en action." onclick="window.close()"  type="button"></div>
+	</h1 >
+</header>
+
+<center><p class="consigne">Pour pouvoir lire les mots de vocabulaire cachés (fond jaune), il suffit de passer la souris sur le mot.<br>
+</center></p>
+<center><div id = "Part0">
+<h2><souligne>Sommaire</souligne></h2>
+</div></center>
+<h3>
+<sommaire><a href= "Statistique_2_variables_exos_Tales_NP_2021.html#Part1">Exercice N°1 :</a></sommaire><br>
+<sommaire><a href= "Statistique_2_variables_exos_Tales_NP_2021.html#Part2">Exercice N°2 :</a></sommaire><br>
+<sommaire><a href= "Statistique_2_variables_exos_Tales_NP_2021.html#Part3">Exercice N°3 :</a></sommaire><br>
+<sommaire><a href= "Statistique_2_variables_exos_Tales_NP_2021.html#Part4">Exercice N°4 :</a></sommaire><br><br>
+<rouge><u>Attention : Note pour les utilisateurs d’une calculatrice T.I.</u></rouge><br><br>
+Travailler en statistique à deux variables nécessite un affichage graphique de points puis un affichage de la courbe 
+d’ajustement afin de pouvoir effectuer une résolution graphique d’équation.<br>
+Pour afficher un nuage de points, il faut vérifier que la calculatrice le permet. Pour cela lorsque vous 
+appuyez sur la touche <img draggable="false" src="images/Y_ancien.JPG" alt="Y_ancien.JPG" id="Y_ancien"> d’un modèle 
+plus ancien ou sur <img draggable="false" src="images/Y_TI83.JPG" alt="Y_TI83.JPG" id="Y_TI83"> pour la T.I.83 que 
+« plot1 »  <img draggable="false" src="images/Plot_ancien.JPG" alt="Plot_ancien.JPG" id="Plot_ancien">  ou que « Graph1 »  
+<img draggable="false" src="images/Graph_TI83.JPG" alt="Graph_TI83.JPG" id="Graph_TI83"> soit en surbrillance. Si ce 
+n’est pas le cas, il suffit de ce positionner sur ces mots en utilisant les flèches de déplacement et d’appuyer sur 
+la touche « enter » ou « entrer ».<br><br>
+Lors de l’affichage d’une courbe, il faut penser à définir la fenêtre d’affichage en fonction du tableau de valeurs 
+ou des questions.<br><br>
+</h3>
+<div id = "Part1">
+<h2><souligne>Exercice N°1 :</souligne></h2>
+</div>
+<h3>
+<center><p class="consigne">Cocher la bonne réponse.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction1()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_statistique_2_variables_exos_Tales.html#aide_statistique_2_variables_exos_Tales_1')" type="button"> 
+<rouge>Les erreurs sont mises en évidence par un point rouge qui apparait à la question à corriger...</rouge>
+</p></center>
+<form name="form1"> 
+a)	L’ajustement le plus adapté de ce nuage de points <img draggable="false" src="images/A_cubique.JPG" alt="A_cubique.JPG" id="A_cubique"> est : 
+<svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="20" height ="20" style ="border :0px solid black"> 
+<g id="Rep1" >
+<circle cx="10" cy="10" r="3" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg><br><br>
+<center>
+<input type= "radio" name="qu_a" value="qu_a1" id="qu_a1">Affine&nbsp;&nbsp;&nbsp;&nbsp;
+<input type= "radio" name="qu_a" value="qu_a2" id="qu_a2">Parabolique&nbsp;&nbsp;&nbsp;
+<input type= "radio" name="qu_a" value="qu_a3" id="qu_a3">Cubique&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input type= "radio" name="qu_a" value="qu_a4" id="qu_a4">Exponentiel&nbsp;&nbsp;&nbsp;
+<input type= "radio" name="qu_a" value="qu_a5" id="qu_a5">Logarithmique&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br><br><br><br>
+</center>
+b)		L’ajustement le plus adapté de ce nuage de points <img draggable="false" src="images/A_exponentiel.JPG" alt="A_exponentiel.JPG" id="A_exponentiel"> est :  
+<svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="20" height ="20" style ="border :0px solid black"> 
+<g id="Rep2" >
+<circle cx="10" cy="10" r="3" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg><br><br>
+<center>
+<input type= "radio" name="qu_b" value="qu_b1" id="qu_b1">Affine&nbsp;&nbsp;&nbsp;&nbsp;
+<input type= "radio" name="qu_b" value="qu_b2" id="qu_b2">Parabolique&nbsp;&nbsp;&nbsp;
+<input type= "radio" name="qu_b" value="qu_b3" id="qu_b3">Cubique&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input type= "radio" name="qu_b" value="qu_b4" id="qu_b4">Exponentiel&nbsp;&nbsp;&nbsp;
+<input type= "radio" name="qu_b" value="qu_b5" id="qu_b5">Logarithmique&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br><br><br><br>
+</center>
+c)		L’ajustement le plus adapté de ce nuage de points <img draggable="false" src="images/A_affine.JPG" alt="A_affine.JPG" id="A_affine"> est :  
+<svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="20" height ="20" style ="border :0px solid black"> 
+<g id="Rep3" >
+<circle cx="10" cy="10" r="3" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg><br><br>
+<center>
+<input type= "radio" name="qu_c" value="qu_c1" id="qu_c1">Affine&nbsp;&nbsp;&nbsp;&nbsp;
+<input type= "radio" name="qu_c" value="qu_c2" id="qu_c2">Parabolique&nbsp;&nbsp;&nbsp;
+<input type= "radio" name="qu_c" value="qu_c3" id="qu_c3">Cubique&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input type= "radio" name="qu_c" value="qu_c4" id="qu_c4">Exponentiel&nbsp;&nbsp;&nbsp;
+<input type= "radio" name="qu_c" value="qu_c5" id="qu_c5">Logarithmique&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br><br><br><br>
+</center>
+d)		L’ajustement le plus adapté de ce nuage de points <img draggable="false" src="images/A_parabolique.JPG" alt="A_parabolique.JPG" id="A_parabolique"> est :  
+<svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="20" height ="20" style ="border :0px solid black"> 
+<g id="Rep4" >
+<circle cx="10" cy="10" r="3" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg><br><br>
+<center>
+<input type= "radio" name="qu_d" value="qu_d1" id="qu_d1">Affine&nbsp;&nbsp;&nbsp;&nbsp;
+<input type= "radio" name="qu_d" value="qu_d2" id="qu_d2">Parabolique&nbsp;&nbsp;&nbsp;
+<input type= "radio" name="qu_d" value="qu_d3" id="qu_d3">Cubique&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input type= "radio" name="qu_d" value="qu_d4" id="qu_d4">Exponentiel&nbsp;&nbsp;&nbsp;
+<input type= "radio" name="qu_d" value="qu_d5" id="qu_d5">Logarithmique&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br><br><br><br>
+</center>
+e)		L’ajustement le plus adapté de ce nuage de points <img draggable="false" src="images/A_logarithmique.JPG" alt="A_logarithmique.JPG" id="A_logarithmique"> est :  
+<svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="20" height ="20" style ="border :0px solid black"> 
+<g id="Rep5" >
+<circle cx="10" cy="10" r="3" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg><br><br>
+<center>
+<input type= "radio" name="qu_e" value="qu_e1" id="qu_e1">Affine&nbsp;&nbsp;&nbsp;&nbsp;
+<input type= "radio" name="qu_e" value="qu_e2" id="qu_e2">Parabolique&nbsp;&nbsp;&nbsp;
+<input type= "radio" name="qu_e" value="qu_e3" id="qu_e3">Cubique&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input type= "radio" name="qu_e" value="qu_e4" id="qu_e4">Exponentiel&nbsp;&nbsp;&nbsp;
+<input type= "radio" name="qu_e" value="qu_e5" id="qu_e5">Logarithmique&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br><br><br><br>
+</center>
+f)	On donne la série statistique suivante :
+<svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="20" height ="20" style ="border :0px solid black"> 
+<g id="Rep6" >
+<circle cx="10" cy="10" r="3" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg><br><br>
+<center><table border="2" cellpadding="2" cellspacing="2" >
+<tr>
+<th>&nbsp;&nbsp;x<sub>i</sub>&nbsp;&nbsp;</th>
+<td align="center">&nbsp;&nbsp;2,8&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;4,5&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;4,7&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;5,2&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;6,3&nbsp;&nbsp;</td>
+</tr>
+<tr>
+<th>&nbsp;&nbsp;y<sub>i</sub>&nbsp;&nbsp;</th>
+<td align="center">&nbsp;&nbsp;3,83&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;4,45&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;3,27&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;2,21&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;3,62&nbsp;&nbsp;</td>
+</tr>
+</table></center><br><br>
+Déterminer la valeur de y correspondant à  x = 7,2 correspond à :<br><br>
+<center>
+<input type= "radio" name="qu_f" value="qu_f1" id="qu_f1">Une interpolation&nbsp;&nbsp;&nbsp;&nbsp; 
+<input type= "radio" name="qu_f" value="qu_f2" id="qu_f2">Une extrapolation&nbsp;&nbsp;&nbsp;
+<input type= "radio" name="qu_f" value="qu_f3" id="qu_f3">Une interprétation&nbsp;&nbsp;&nbsp;<br><br><br><br>
+</center>
+g)	A partir de la série statistique précédente, déterminer une valeur de x correspondant à y = 3,97 correspond à :
+<svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="20" height ="20" style ="border :0px solid black"> 
+<g id="Rep7" >
+<circle cx="10" cy="10" r="3" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg><br><br>
+<center>
+<input type= "radio" name="qu_g" value="qu_g1" id="qu_g1">Une interpolation&nbsp;&nbsp;&nbsp;&nbsp; 
+<input type= "radio" name="qu_g" value="qu_g2" id="qu_g2">Une extrapolation&nbsp;&nbsp;&nbsp;
+<input type= "radio" name="qu_g" value="qu_g3" id="qu_g3">Une interprétation&nbsp;&nbsp;&nbsp;<br><br><br><br>
+</center>
+h)	Un ajustement polynomial d’ordre 3 correspond à un ajustement:
+<svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="20" height ="20" style ="border :0px solid black"> 
+<g id="Rep8" >
+<circle cx="10" cy="10" r="3" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg><br><br>
+<center>
+<input type= "radio" name="qu_h" value="qu_h1" id="qu_h1">Affine&nbsp;&nbsp;&nbsp;&nbsp; 
+<input type= "radio" name="qu_h" value="qu_h2" id="qu_h2">Parabolique&nbsp;&nbsp;&nbsp;
+<input type= "radio" name="qu_h" value="qu_h3" id="qu_h3">Cubique&nbsp;&nbsp;&nbsp;
+<input type= "radio" name="qu_h" value="qu_h4" id="qu_h4">Quadratique&nbsp;&nbsp;&nbsp;<br><br>
+</form></center>
+</h3>
+<center><sommaire><a href= "Statistique_2_variables_exos_Tales_NP_2021.html#Part0">Retour au sommaire</a></sommaire><br></center>
+<div id = "Part2">
+<h2><souligne>Exercice N°2 :</souligne></h2>
+</div>
+<h3>
+Soit la série statistique à deux variables suivante.<br><br>
+<center><table border="2" cellpadding="2" cellspacing="2" >
+<tr>
+<th>&nbsp;&nbsp;x<sub>i</sub>&nbsp;&nbsp;</th>
+<td align="center">&nbsp;&nbsp;20&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;40&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;60&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;90&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;110&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;120&nbsp;&nbsp;</td>
+</tr>
+<tr>
+<th>&nbsp;&nbsp;y<sub>i</sub>&nbsp;&nbsp;</th>
+<td align="center">&nbsp;&nbsp;10&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;12&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;14&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;14,5&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;14&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;13&nbsp;&nbsp;</td>
+</tr>
+</table></center><br>
+<center><p class="consigne">a)	Représenter la série statistique par un nuage de points sur votre calculatrice.<br>
+b)	Choisir l’ajustement le plus adapté en observant la courbe. Donner l’équation correspondant à cette fonction ainsi 
+que son coefficient de détermination. (Chaque valeur, ainsi que le coefficient de détermination sera arrondie au 
+millième.) <rouge>(Attention toutes les cases ne sont pas nécessaires, ne rien écrire dans les cases inutiles, on mettra les 
+opérateurs + ou - dans les cases vertes, sauf s'il s'agit d'un signe pour le premier terme par exemple...)</rouge><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction2()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_statistique_2_variables_exos_Tales.html#aide_statistique_2_variables_exos_Tales_2')" type="button"> <rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p>
+<form name="form2"> 
+<center>L’ajustement le plus adapté est <select name = 'ex2'> <option value = 'ex20'></option> <option value = 'ex21'>affine</option>
+<option value = 'ex22'>parabolique</option>
+<option value = 'ex23'>cubique</option>
+<option value = 'ex24'>exponentiel</option>
+<option value = 'ex25'>logarithmique</option></select>.<br><br>
+L'équation correspondante à cette fonction est 
+y = <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);">x<sup>3</sup> 
+&nbsp;<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1"onkeyup="noVirgule(this);">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);">x<sup>2</sup> 
+&nbsp;<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1"onkeyup="noVirgule(this);">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);">x 
+&nbsp;<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1"onkeyup="noVirgule(this);">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);">.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; avec r<sup>2</sup> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);">.<br><br>
+</center></form>
+</h3>
+<center><sommaire><a href= "Statistique_2_variables_exos_Tales_NP_2021.html#Part0">Retour au sommaire</a></sommaire><br></center>
+<div id = "Part3">
+<h2><souligne>Exercice N°3 :</souligne></h2>
+</div>
+<h3>
+Soit la série statistique à deux variables suivante.<br><br>
+<center><table border="2" cellpadding="2" cellspacing="2" >
+<tr>
+<th>&nbsp;&nbsp;x<sub>i</sub>&nbsp;&nbsp;</th>
+<td align="center">&nbsp;&nbsp;10&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;20&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;30&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;40&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;50&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;60&nbsp;&nbsp;</td>
+</tr>
+<tr>
+<th>&nbsp;&nbsp;y<sub>i</sub>&nbsp;&nbsp;</th>
+<td align="center">&nbsp;&nbsp;14&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;22&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;13&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;3&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;1&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;7&nbsp;&nbsp;</td>
+</tr>
+</table></center><br>
+<center><p class="consigne">a)	Représenter la série statistique par un nuage de points sur votre calculatrice.<br>
+b)	Choisir l’ajustement le plus adapté en observant la courbe. Donner l’équation correspondant à cette fonction ainsi 
+que son coefficient de détermination. (Chaque valeur, ainsi que le coefficient de détermination sera arrondie au 
+millième.) <rouge>(Attention toutes les cases ne sont pas nécessaires, ne rien écrire dans les cases inutiles, on mettra les 
+opérateurs + ou - dans les cases vertes, sauf s'il s'agit d'un signe pour le premier terme par exemple...)</rouge><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction3()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_statistique_2_variables_exos_Tales.html#aide_statistique_2_variables_exos_Tales_3')" type="button"> <rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p>
+<form name="form3"> 
+<center>L’ajustement le plus adapté est <select name = 'ex2'> <option value = 'ex20'></option> <option value = 'ex21'>affine</option>
+<option value = 'ex22'>parabolique</option>
+<option value = 'ex23'>cubique</option>
+<option value = 'ex24'>exponentiel</option>
+<option value = 'ex25'>logarithmique</option></select>.<br><br>
+L'équation correspondante à cette fonction est 
+y = <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);">x<sup>3</sup> 
+&nbsp;<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1"onkeyup="noVirgule(this);">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);">x<sup>2</sup> 
+&nbsp;<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1"onkeyup="noVirgule(this);">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);">x 
+&nbsp;<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1"onkeyup="noVirgule(this);">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);">.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; avec r<sup>2</sup> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);">.<br><br>
+</center></form>
+</h3>
+<center><sommaire><a href= "Statistique_2_variables_exos_Tales_NP_2021.html#Part0">Retour au sommaire</a></sommaire><br></center>
+<div id = "Part4">
+<h2><souligne2>Exercice N°4: </souligne2></h2>
+</div>
+<h3>
+En période de sécheresse, un maraicher est obligé d’arroser ses cultures. Le tableau ci-dessous représente la 
+consommation d’eau utilisée en fonction du nombre de jours de sécheresse.<br><br>
+<center><table border="2" cellpadding="2" cellspacing="2" >
+<tr>
+<th>Nombre de jours de sécheresse</th>
+<td align="center">&nbsp;&nbsp;1&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;2&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;4&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;6&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;8&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;10&nbsp;&nbsp;</td>
+</tr>
+<tr>
+<th>Volume d'eau utilisé m<sup>3</sup></th>
+<td align="center">&nbsp;&nbsp;25&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;30&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;68&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;115&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;180&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;290&nbsp;&nbsp;</td>
+</tr>
+</table></center><br>
+<center><p class="consigne">a)	Représenter la série statistique par un nuage de points sur votre calculatrice et répondre aux questions<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction4()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_statistique_2_variables_exos_Tales.html#aide_statistique_2_variables_exos_Tales_4')" type="button"> <rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form4"> 
+b)	Choisir l’ajustement le plus adapté en observant la courbe. Donner l’équation correspondant à cette fonction ainsi 
+que son coefficient de détermination. (Chaque valeur, ainsi que le coefficient de détermination sera arrondie au 
+millième.) <rouge>(Attention toutes les cases ne sont pas nécessaires, ne rien écrire dans les cases inutiles, on mettra les 
+opérateurs + ou - dans les cases vertes, sauf s'il s'agit d'un signe pour le premier terme par exemple...)</rouge><br><br>
+<center>L’ajustement le plus adapté est <select name = 'ex2'> <option value = 'ex20'></option> <option value = 'ex21'>affine</option>
+<option value = 'ex22'>parabolique</option>
+<option value = 'ex23'>cubique</option>
+<option value = 'ex24'>exponentiel</option>
+<option value = 'ex25'>logarithmique</option></select>.<br><br>
+L'équation correspondante à cette fonction est 
+y = <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);">x<sup>3</sup> 
+&nbsp;<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1"onkeyup="noVirgule(this);">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);">x<sup>2</sup> 
+&nbsp;<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1"onkeyup="noVirgule(this);">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);">x 
+&nbsp;<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1"onkeyup="noVirgule(this);">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);">.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; avec r<sup>2</sup> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);">.<br><br>
+</center>
+c)	Le maraicher n’a pas noté sa consommation d’eau le cinquième jour, donner cette consommation arrondie à l’unité.<br><br>
+<center>
+Le cinquième jour, il a consommé <input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);"> 
+m<sup>3</sup> d’eau.</center><br><br>
+d)	Le maraicher souhaiterait savoir à partir de quel jour, il atteindra sa consommation maximale journalière de 500 
+m<sup>3</sup>.<br><br>
+<center>Le maraicher atteindra sa consommation maximale journalière d’eau qui est de 500 m<sup>3</sup> le 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);"><sup>ième</sup> jour.</center>
+</form>
+</h3>
+<center><sommaire><a href= "Statistique_2_variables_exos_Tales_NP_2021.html#Part0">Retour au sommaire</a></sommaire><br></center>
+<br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
+</body>
+</html>

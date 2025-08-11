@@ -1,0 +1,772 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html lang="fr">
+<?xml version="1.0" encoding="utf-8"?> 
+<head>
+ <meta charset="utf-8" />
+        <link rel="stylesheet" href="Style_suite_arithmetique.css" />
+		<link rel="stylesheet" type="text/css" href="http://jsxgraph.uni-bayreuth.de/distrib/jsxgraph.css" />
+		<script type="text/javascript" src="http://jsxgraph.uni-bayreuth.de/distrib/jsxgraphcore.js"></script>
+  <title>Les suites arithmétiques NP 2020.</title>
+
+  <script type="text/javascript">
+   
+  function OnDragStart (target, evt)
+    {
+      evt.dataTransfer.effectAllowed = "copy";
+      evt.dataTransfer.setData("IdElement", target.id);
+      return false;
+    } 
+    function OnDropTarget (target, evt) {
+      var id = evt.dataTransfer.getData("IdElement");
+      evt.dataTransfer.dropEffect = "copy";
+      target.replaceChild(document.getElementById(id).cloneNode(true), target.childNodes[0]);
+      evt.preventDefault();
+      return false;  
+    }
+    function OnDropTargetOutils (target, evt){
+    	var image = new Image();
+    	image.src = localStorage.getItem('SrcCarte');
+    	image.id = localStorage.getItem('IdCarte');
+     	target.replaceChild(image, target.childNodes[0]);
+      	evt.preventDefault();
+      	return false;  
+    } 
+  
+function OuvrirFenetre(page) 
+	{
+	window.open(page,"popup","scrollbars=yes,left=50,width=400,height=500,");
+	}
+function fermer() { 
+	opener=self; 
+	self.close(); 
+	} 
+  
+function FuncBtnOver(Btn){
+if (Btn.className != 'FuncButtonDown'){Btn.className = 'FuncButtonUp';}
+}
+function FuncBtnOut(Btn){
+Btn.className = 'FuncButton';
+}
+function FuncBtnDown(Btn){
+Btn.className = 'FuncButtonDown';
+}
+function noVirgule(obj)
+{
+obj.value=obj.value.replace(/,/g,'.');
+obj.value=obj.value.replace(/ /g,'');
+}
+
+
+function correction1(){
+		if (document.form1.elements[0].value == 11) {document.form1.elements[0].style.color ="black"}
+		else {document.form1.elements[0].style.color ="red"};
+		if (document.form1.elements[1].value == -2) {document.form1.elements[1].style.color ="black"}
+		else {document.form1.elements[1].style.color ="red"};
+		if (document.form1.elements[2].value == -6) {document.form1.elements[2].style.color ="black"}
+		else {document.form1.elements[2].style.color ="red"};
+		if (document.form1.elements[3].value == 3) {document.form1.elements[3].style.color ="black"}
+		else {document.form1.elements[3].style.color ="red"};
+		if (document.form1.elements[4].value == 9) {document.form1.elements[4].style.color ="black"}
+		else {document.form1.elements[4].style.color ="red"};
+		if (document.form1.elements[5].value == 19) {document.form1.elements[5].style.color ="black"}
+		else {document.form1.elements[5].style.color ="red"};
+		if (document.form1.elements[6].value == 33) {document.form1.elements[6].style.color ="black"}
+		else {document.form1.elements[6].style.color ="red"};
+		if (document.form1.elements[7].value == 51) {document.form1.elements[7].style.color ="black"}
+		else {document.form1.elements[7].style.color ="red"};
+		if (document.form1.elements[8].value == 73) {document.form1.elements[8].style.color ="black"}
+		else {document.form1.elements[8].style.color ="red"};
+		if ((document.form1.elements[0].value == 11) && (document.form1.elements[1].value == -2)
+		&& (document.form1.elements[2].value == -6) && (document.form1.elements[3].value == 3) 
+		&& (document.form1.elements[4].value == 9) && (document.form1.elements[5].value == 19)
+		&& (document.form1.elements[6].value == 33) && (document.form1.elements[7].value == 51) 
+		&& (document.form1.elements[8].value == 73)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}	
+function correction2(){
+		if (document.form2.elements[0].value == -15) {document.form2.elements[0].style.color ="black"}
+		else {document.form2.elements[0].style.color ="red"};
+		if (document.form2.elements[1].value == 9) {document.form2.elements[1].style.color ="black"}
+		else {document.form2.elements[1].style.color ="red"};
+		if (document.form2.elements[2].value == -13) {document.form2.elements[2].style.color ="black"}
+		else {document.form2.elements[2].style.color ="red"};
+		if (document.form2.elements[3].value ==11) {document.form2.elements[3].style.color ="black"}
+		else {document.form2.elements[3].style.color ="red"};
+		if (document.form2.elements[4].value == -17) {document.form2.elements[4].style.color ="black"}
+		else {document.form2.elements[4].style.color ="red"};
+		if (document.form2.elements[5].value == 1) {document.form2.elements[5].style.color ="black"}
+		else {document.form2.elements[5].style.color ="red"};
+		if (document.form2.elements[6].value == 0.5) {document.form2.elements[6].style.color ="black"}
+		else {document.form2.elements[6].style.color ="red"};
+		if (document.form2.elements[7].value == 6.5) {document.form2.elements[7].style.color ="black"}
+		else {document.form2.elements[7].style.color ="red"};
+		if (document.form2.elements[8].value == 2) {document.form2.elements[8].style.color ="black"}
+		else {document.form2.elements[8].style.color ="red"};
+		if (document.form2.elements[9].value == 0.5) {document.form2.elements[9].style.color ="black"}
+		else {document.form2.elements[9].style.color ="red"};
+		if (document.form2.elements[10].value == 13.5) {document.form2.elements[10].style.color ="black"}
+		else {document.form2.elements[10].style.color ="red"};
+		if ((document.form2.elements[0].value == -15) && (document.form2.elements[1].value == 9)
+		&& (document.form2.elements[2].value == -13) && (document.form2.elements[3].value == 11) 
+		&& (document.form2.elements[4].value == -17) && (document.form2.elements[5].value == 1)
+		&& (document.form2.elements[6].value == 0.5) && (document.form2.elements[7].value == 6.5) 
+		&& (document.form2.elements[8].value == 2) && (document.form2.elements[9].value == 0.5)
+		&& (document.form2.elements[10].value == 13.5)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}	
+function correction3(){
+		if (document.form3.elements[0].value == 0) {document.form3.elements[0].style.color ="black"}
+		else {document.form3.elements[0].style.color ="red"};
+		if (document.form3.elements[1].value == 2) {document.form3.elements[1].style.color ="black"}
+		else {document.form3.elements[1].style.color ="red"};
+		if (document.form3.elements[2].value == 0) {document.form3.elements[2].style.color ="black"}
+		else {document.form3.elements[2].style.color ="red"};
+		if (document.form3.elements[3].value == 1) {document.form3.elements[3].style.color ="black"}
+		else {document.form3.elements[3].style.color ="red"};
+		if (document.form3.elements[4].value == 3) {document.form3.elements[4].style.color ="black"}
+		else {document.form3.elements[4].style.color ="red"};
+		if (document.form3.elements[5].value == 1) {document.form3.elements[5].style.color ="black"}
+		else {document.form3.elements[5].style.color ="red"};
+		if (document.form3.elements[6].value == -1) {document.form3.elements[6].style.color ="black"}
+		else {document.form3.elements[6].style.color ="red"};
+		if (document.form3.elements[7].value == 4) {document.form3.elements[7].style.color ="black"}
+		else {document.form3.elements[7].style.color ="red"};
+		if (document.form3.elements[8].value == -1) {document.form3.elements[8].style.color ="black"}
+		else {document.form3.elements[8].style.color ="red"};
+		if (document.form3.elements[9].value == 3) {document.form3.elements[9].style.color ="black"}
+		else {document.form3.elements[9].style.color ="red"};
+		if (document.form3.elements[10].value == 5) {document.form3.elements[10].style.color ="black"}
+		else {document.form3.elements[10].style.color ="red"};
+		if (document.form3.elements[11].value == 3) {document.form3.elements[11].style.color ="black"}
+		else {document.form3.elements[11].style.color ="red"};
+		if (document.form3.elements[12].value == -5) {document.form3.elements[12].style.color ="black"}
+		else {document.form3.elements[12].style.color ="red"};
+		if (document.form3.elements[13].value == 6) {document.form3.elements[13].style.color ="black"}
+		else {document.form3.elements[13].style.color ="red"};
+		if (document.form3.elements[14].value == -5) {document.form3.elements[14].style.color ="black"}
+		else {document.form3.elements[14].style.color ="red"};
+		if ((document.form3.elements[0].value == 0) && (document.form3.elements[1].value == 2)
+		&& (document.form3.elements[2].value == 0) && (document.form3.elements[3].value == 1) 
+		&& (document.form3.elements[4].value == 3) && (document.form3.elements[5].value == 1)
+		&& (document.form3.elements[6].value == -1) && (document.form3.elements[7].value == 4) 
+		&& (document.form3.elements[8].value == -1) && (document.form3.elements[9].value == 3) 
+		&& (document.form3.elements[10].value == 5) && (document.form3.elements[11].value == 3)
+		&& (document.form3.elements[12].value == -5) && (document.form3.elements[13].value == 6)
+		&& (document.form3.elements[14].value == -5)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction4(){
+		if (document.form4.elements[0].value == 2.5) {document.form4.elements[0].style.color ="black"}
+		else {document.form4.elements[0].style.color ="red"};
+		if (document.form4.elements[1].value == 3.7) {document.form4.elements[1].style.color ="black"}
+		else {document.form4.elements[1].style.color ="red"};
+		if (document.form4.elements[2].value == 4.9) {document.form4.elements[2].style.color ="black"}
+		else {document.form4.elements[2].style.color ="red"};
+		if (document.form4.elements[3].value == 6.1) {document.form4.elements[3].style.color ="black"}
+		else {document.form4.elements[3].style.color ="red"};
+		if (document.form4.elements[4].value == "") {document.form4.elements[4].style.color ="black"}
+		else {document.form4.elements[4].style.color ="red"};
+		if (document.form4.elements[5].value == "") {document.form4.elements[5].style.color ="black"}
+		else {document.form4.elements[5].style.color ="red"};
+		if ((document.form4.elements[0].value == 2.5) && (document.form4.elements[1].value == 3.7)
+		&& (document.form4.elements[2].value == 4.9) && (document.form4.elements[3].value == 6.1) 
+		&& (document.form4.elements[4].value == "") && (document.form4.elements[5].value == "")){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}	
+function correction5(){
+		if (document.form5.elements[0].value == 2.1) {document.form5.elements[0].style.color ="black"}
+		else {document.form5.elements[0].style.color ="red"};
+		if (document.form5.elements[1].value == 6.2) {document.form5.elements[1].style.color ="black"}
+		else {document.form5.elements[1].style.color ="red"};
+		if (document.form5.elements[2].value == 10.3) {document.form5.elements[2].style.color ="black"}
+		else {document.form5.elements[2].style.color ="red"};
+		if ((document.form5.elements[0].value == 2.1) && (document.form5.elements[1].value == 6.2)
+		&& (document.form5.elements[2].value == 10.3)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}		
+function correction6(){
+		if (document.form6.elements[0].value == 1) {document.form6.elements[0].style.color ="black"}
+		else {document.form6.elements[0].style.color ="red"};
+		if (document.form6.elements[1].value == 14) {document.form6.elements[1].style.color ="black"}
+		else {document.form6.elements[1].style.color ="red"};
+		if (document.form6.elements[2].value == -34.4) {document.form6.elements[2].style.color ="black"}
+		else {document.form6.elements[2].style.color ="red"};
+		if (document.form6.elements[3].value == 1) {document.form6.elements[3].style.color ="black"}
+		else {document.form6.elements[3].style.color ="red"};
+		if (document.form6.elements[4].value == 22) {document.form6.elements[4].style.color ="black"}
+		else {document.form6.elements[4].style.color ="red"};
+		if (document.form6.elements[5].value == -55.2) {document.form6.elements[5].style.color ="black"}
+		else {document.form6.elements[5].style.color ="red"};
+		if (document.form6.elements[6].value == 1) {document.form6.elements[6].style.color ="black"}
+		else {document.form6.elements[6].style.color ="red"};
+		if (document.form6.elements[7].value == 41) {document.form6.elements[7].style.color ="black"}
+		else {document.form6.elements[7].style.color ="red"};
+		if (document.form6.elements[8].value == -104.6) {document.form6.elements[8].style.color ="black"}
+		else {document.form6.elements[8].style.color ="red"};
+		if ((document.form6.elements[0].value == 1) && (document.form6.elements[1].value == 14)
+		&& (document.form6.elements[2].value == -34.4) && (document.form6.elements[3].value == 1) 
+		&& (document.form6.elements[4].value == 22) && (document.form6.elements[5].value == -55.2)
+		&& (document.form6.elements[6].value == 1) && (document.form6.elements[7].value == 41) 
+		&& (document.form6.elements[8].value == -104.6)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}		
+function correction7(){
+		if (document.form7.elements[0].value == 35) {document.form7.elements[0].style.color ="black"}
+		else {document.form7.elements[0].style.color ="red"};
+		if (document.form7.elements[1].value == 50) {document.form7.elements[1].style.color ="black"}
+		else {document.form7.elements[1].style.color ="red"};
+		if (document.form7.elements[2].value == 65) {document.form7.elements[2].style.color ="black"}
+		else {document.form7.elements[2].style.color ="red"};
+		if (document.form7.elements[3].value == 80) {document.form7.elements[3].style.color ="black"}
+		else {document.form7.elements[3].style.color ="red"};
+		if (document.form7.elements[4].value == 95) {document.form7.elements[4].style.color ="black"}
+		else {document.form7.elements[4].style.color ="red"};
+		if (document.form7.elements[5].value == 110) {document.form7.elements[5].style.color ="black"}
+		else {document.form7.elements[5].style.color ="red"};
+		if ((document.form7.elements[0].value == 35) && (document.form7.elements[1].value == 50)
+		&& (document.form7.elements[2].value == 65) && (document.form7.elements[3].value == 80) 
+		&& (document.form7.elements[4].value == 95) && (document.form7.elements[5].value == 110)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction8(){
+		if (document.form8.elements[0].value == 3.2) {document.form8.elements[0].style.color ="black"}
+		else {document.form8.elements[0].style.color ="red"};
+		if (document.form8.elements[1].value == 19) {document.form8.elements[1].style.color ="black"}
+		else {document.form8.elements[1].style.color ="red"};
+		if (document.form8.elements[2].value == 4.5) {document.form8.elements[2].style.color ="black"}
+		else {document.form8.elements[2].style.color ="red"};
+		if (document.form8.elements[3].value == 88.7) {document.form8.elements[3].style.color ="black"}
+		else {document.form8.elements[3].style.color ="red"};
+		if (document.form8.elements[4].value == 20) {document.form8.elements[4].style.color ="black"}
+		else {document.form8.elements[4].style.color ="red"};
+		if (document.form8.elements[5].value == 3.2) {document.form8.elements[5].style.color ="black"}
+		else {document.form8.elements[5].style.color ="red"};
+		if (document.form8.elements[6].value == 88.7) {document.form8.elements[6].style.color ="black"}
+		else {document.form8.elements[6].style.color ="red"};
+		if (document.form8.elements[7].value == 2) {document.form8.elements[7].style.color ="black"}
+		else {document.form8.elements[7].style.color ="red"};
+		if (document.form8.elements[8].value == 919) {document.form8.elements[8].style.color ="black"}
+		else {document.form8.elements[8].style.color ="red"};
+		if ((document.form8.elements[0].value == 3.2) && (document.form8.elements[1].value == 19)
+		&& (document.form8.elements[2].value == 4.5) && (document.form8.elements[3].value == 88.7) 
+		&& (document.form8.elements[4].value == 20) && (document.form8.elements[5].value == 3.2)
+		&& (document.form8.elements[6].value == 88.7) && (document.form8.elements[7].value == 2) 
+		&& (document.form8.elements[8].value == 919)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction9(){
+		if (document.form9.elements[0].value == "ex91") {document.form9.elements[0].style.color ="black"}
+		else {document.form9.elements[0].style.color ="red"};
+		if (document.form9.elements[1].value == "ex93") {document.form9.elements[1].style.color ="black"}
+		else {document.form9.elements[1].style.color ="red"};
+		if (document.form9.elements[2].value == 0.083) {document.form9.elements[2].style.color ="black"}
+		else {document.form9.elements[2].style.color ="red"};
+		if (document.form9.elements[3].value == 0.875) {document.form9.elements[3].style.color ="black"}
+		else {document.form9.elements[3].style.color ="red"};
+		if (document.form9.elements[4].value == -1.446) {document.form9.elements[4].style.color ="black"}
+		else {document.form9.elements[4].style.color ="red"};
+		if (document.form9.elements[5].value == 0.995) {document.form9.elements[5].style.color ="black"}
+		else {document.form9.elements[5].style.color ="red"};
+		if (document.form9.elements[6].value == 0.991) {document.form9.elements[6].style.color ="black"}
+		else {document.form9.elements[6].style.color ="red"};
+		if (document.form9.elements[7].value == "0.100") {document.form9.elements[7].style.color ="black"}
+		else {document.form9.elements[7].style.color ="red"};
+		if (document.form9.elements[8].value == "ex95") {document.form9.elements[8].style.color ="black"}
+		else {document.form9.elements[8].style.color ="red"};
+		if (document.form9.elements[9].value == 0.778) {document.form9.elements[9].style.color ="black"}
+		else {document.form9.elements[9].style.color ="red"};
+		if (document.form9.elements[10].value == "ex96") {document.form9.elements[10].style.color ="black"}
+		else {document.form9.elements[10].style.color ="red"};
+		if ((document.form9.elements[0].value == "ex91") && (document.form9.elements[1].value == "ex93")
+		&& (document.form9.elements[2].value == 0.083) && (document.form9.elements[3].value == 0.875) 
+		&& (document.form9.elements[4].value == -1.446) && (document.form9.elements[5].value == 0.995)
+		&& (document.form9.elements[6].value == 0.991) && (document.form9.elements[7].value == "0.100") 
+		&& (document.form9.elements[8].value == "ex95") && (document.form9.elements[9].value == 0.778) 
+		&& (document.form9.elements[10].value == "ex96")){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction10(){
+		if (document.form10.elements[0].value == 227.14) {document.form10.elements[0].style.color ="black"}
+		else {document.form10.elements[0].style.color ="red"};
+		if (document.form10.elements[1].value == 950) {document.form10.elements[1].style.color ="black"}
+		else {document.form10.elements[1].style.color ="red"};
+		if (document.form10.elements[2].value == 0.987) {document.form10.elements[2].style.color ="black"}
+		else {document.form10.elements[2].style.color ="red"};
+		if (document.form10.elements[3].value == 10) {document.form10.elements[3].style.color ="black"}
+		else {document.form10.elements[3].style.color ="red"};
+		if (document.form10.elements[4].value == 3221) {document.form10.elements[4].style.color ="black"}
+		else {document.form10.elements[4].style.color ="red"};
+		if ((document.form10.elements[0].value == 227.14) && (document.form10.elements[1].value == 950)
+		&& (document.form10.elements[2].value == 0.987) && (document.form10.elements[3].value == 10) 
+		&& (document.form10.elements[4].value == 3221)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction11(){
+		if (document.form11.elements[0].value == 52) {document.form11.elements[0].style.color ="black"}
+		else {document.form11.elements[0].style.color ="red"};
+		if (document.form11.elements[1].value == 2.96) {document.form11.elements[1].style.color ="black"}
+		else {document.form11.elements[1].style.color ="red"};
+		if (document.form11.elements[2].value == 0.042) {document.form11.elements[2].style.color ="black"}
+		else {document.form11.elements[2].style.color ="red"};
+		if (document.form11.elements[3].value == "0.770") {document.form11.elements[3].style.color ="black"}
+		else {document.form11.elements[3].style.color ="red"};
+		if (document.form11.elements[4].value == 0.989) {document.form11.elements[4].style.color ="black"}
+		else {document.form11.elements[4].style.color ="red"};
+		if (document.form11.elements[5].value == 3.97) {document.form11.elements[5].style.color ="black"}
+		else {document.form11.elements[5].style.color ="red"};
+		if (document.form11.elements[6].value == 101) {document.form11.elements[6].style.color ="black"}
+		else {document.form11.elements[6].style.color ="red"};
+		if ((document.form11.elements[0].value == 52) && (document.form11.elements[1].value == 2.96)
+		&& (document.form11.elements[2].value == 0.042) && (document.form11.elements[3].value == "0.770") 
+		&& (document.form11.elements[4].value == 0.989) && (document.form11.elements[5].value == 3.97)
+		&& (document.form11.elements[6].value == 101)){
+			alert("Bien, vous venez de terminer la leçon.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+
+		
+  </script>
+  
+</head>
+<body onload="cache();">
+<header>Les suites numériques: les suites arithmétiques (Programme 2020) .
+<h1>Auteur: Daniel GENELLE &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(Optimisé pour Mozilla Firefox.)&nbsp;&nbsp;
+	<div id="fermer"><input value="Fermer cette feuille de contrôle en action." onclick="window.close()"  type="button"></div>
+	</h1 >
+</header>
+
+<center><p class="consigne">Pour pouvoir lire les mots de vocabulaire cachés (fond jaune), il suffit de passer la souris sur le mot.<br>
+</center></p>
+<center><div id = "Part0">
+<h2><souligne>Sommaire</souligne></h2>
+</div></center>
+<h3>
+<sommaire><a href= "Suite_arithmetique_NP_2020.html#Part1">I)	Les suites numériques :</a></sommaire><br>
+<sommaire><a href= "Suite_arithmetique_NP_2020.html#Part2">II)	Représentation graphique d’une suite numérique :</a></sommaire><br>
+<sommaire><a href= "Suite_arithmetique_NP_2020.html#Part3">III) Variations d’une suite :</a></sommaire><br>
+<sommaire><a href= "Suite_arithmetique_NP_2020.html#Part4">IV) Les suites arithmétiques :</a></sommaire><br>
+<sommaire1><a href= "Suite_arithmetique_NP_2020.html#Part4">1)	Définition : </a></sommaire1><br>
+<sommaire1><a href= "Suite_arithmetique_NP_2020.html#Part5">2)	Notation : </a></sommaire1><br>
+<sommaire1><a href= "Suite_arithmetique_NP_2020.html#Part6">3)	Exemple :</a></sommaire1><br>
+<sommaire1><a href= "Suite_arithmetique_NP_2020.html#Part7">4)	Calcul d’un terme d’une suite arithmétique connaissant le premier terme :</a></sommaire1><br>
+<sommaire1><a href= "Suite_arithmetique_NP_2020.html#Part8">5)	Exercices :</a></sommaire1><br>
+<sommaire1><a href= "Suite_arithmetique_NP_2020.html#Part9">6)	Représentation graphique d’une suite arithmétique :</a></sommaire1><br>
+<sommaire1><a href= "Suite_arithmetique_NP_2020.html#Part10">7)	Calculer la somme des termes d’une suite arithmétique :</a></sommaire1><br>
+<sommaire><a href= "Suite_arithmetique_NP_2020.html#Part11">V)	Utilisation du tableur pour résoudre un problème avec des suites :</a></sommaire><br>
+</h3>
+<rouge>Avant de commencer, regarde la vidéo de la série www.jaicompris.com.</rouge><br>
+<a href="https://www.youtube.com/watch?v=R5ZmkmxT_jY" title="Les ensembles de nombres  " target="_blank">Vidéo : Les ensembles de nombres : ( 14 min 10 )</a><br><br>
+<div id = "Part1">
+<h2><souligne>I)	Les suites numériques :</souligne></h2>
+</div>
+<h3>
+<center><p class="consigne">Répondre aux questions:
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction1()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_suite_arithmetique.html#aide_suite_arithmetique_1')" type="button"> <rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form1">
+Quel est le nombre qui suit logiquement 1 ; 3 ; 5 ; 7 ; 9 ; <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> ;<br><br>
+Quel est le nombre qui suit logiquement  2 ; -2 ; 2 ; -2 ; 2 ; <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> ;<br><br>
+Quel est le nombre qui suit logiquement 1 ; -2 ; 3 ; -4 ; 5 ; <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> ;<br><br>
+Soit f la fonction définie pour tout réel x par f(x) = 2x<sup>2</sup> + 1. On pose U<sub>0</sub> = f(0), U<sub>1</sub> = f(1), … U<sub>n</sub> = f(n). Compléter le tableau :<br><br>
+<center><table border="2" cellpadding="2" cellspacing="2" >
+<tr>
+<th>&nbsp;&nbsp;U<sub>0</sub>&nbsp;&nbsp;</th>
+<th>&nbsp;&nbsp;U<sub>1</sub>&nbsp;&nbsp;</th>
+<th>&nbsp;&nbsp;U<sub>2</sub>&nbsp;&nbsp;</th>
+<th>&nbsp;&nbsp;U<sub>3</sub>&nbsp;&nbsp;</th>
+<th>&nbsp;&nbsp;U<sub>4</sub>&nbsp;&nbsp;</th>
+<th>&nbsp;&nbsp;U<sub>5</sub>&nbsp;&nbsp;</th>
+<th>&nbsp;&nbsp;U<sub>6</sub>&nbsp;&nbsp;</th>
+</tr>
+<tr>
+<th>&nbsp;&nbsp;1&nbsp;&nbsp;</th>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+</tr>
+</table></center></form><br><br>
+<grand>&#9786;</grand> f(0), f(1), …, f(6) définit une suite numérique dont les termes sont numérotés 
+U<sub>0</sub>, U<sub>1</sub>, … U<sub>n</sub>.  <span class="rouge">(n &#8712; &#8469;, cela signifie que n est un entier naturel, il ne peut prendre que les valeurs entières 0, 1, 2, ………)</span><br>
+U<sub>0</sub> est le terme de rang <span class="rouge">&nbsp;&nbsp;0&nbsp;&nbsp;</span>.<br>
+U<sub>1</sub> est le terme de rang <span class="rouge">&nbsp;&nbsp;1&nbsp;&nbsp;</span>.<br>
+......<br>
+U<sub>n</sub> est le terme de rang <span class="rouge">&nbsp;&nbsp;n&nbsp;&nbsp;</span>.   <rouge>(On prononce « U<sub>n</sub> » ou « U indice n », on utilise la lettre n comme naturel.)</rouge>.<br>
+U<sub>n-1</sub> est le terme qui <span class="rouge">précède</span> U<sub>n</sub>.<br>
+U<sub>n+1</sub> est le terme qui <span class="rouge">suit</span> U<sub>n</sub>.<br><br>
+<grand>&#9786;</grand> Une suite numérique est définie :<br>
+ - Soit à l’aide d’une <span class="rouge">formule générale : u<sub>n</sub> = f(n)</span>, où f est une fonction définie sur un ensemble de nombres entiers n. (Ex : u<sub>n</sub> = 5 – 2n)<br>
+ - Soit à l’aide d’une <span class="rouge">relation de récurrence</span> qui exprime le premier terme de la suite u<sub>1</sub> et le terme u<sub>n+1</sub> en fonction de u<sub>n</sub>. (Ex : u<sub>1</sub> = 2 et u<sub>n+1</sub> = 3u<sub>n</sub> + 0,5)<br><br>
+<rouge>Conseil: regarde la vidéo ci-dessous de la série m@ths et ticques.</rouge><br>
+<a href="https://www.youtube.com/watch?v=HacflVQ7DIE&feature=youtu.be" title="Calculer les premiers termes d'une suite " target="_blank">Vidéo : Calculer les premiers termes d'une suite  : ( 7 min 51 )</a><br><br>
+<center><p class="consigne"><u>Exercices:</u> Faire les deux exercices.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction2()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_suite_arithmetique.html#aide_suite_arithmetique_2')" type="button"> <rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form2">
+<u>Exercice :</u> Soit la suite u<sub>n</sub> = 5 – 2n. Calculer le terme de rang 10, puis le terme qui le précède et enfin celui qui le suit.<br>
+u<sub>10</sub> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">.<br><br>
+Le terme qui le précède est u<sub><input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"></sub> = 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">.<br>
+Le terme qui le suit est u<sub><input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"></sub> = 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">.<br><br>
+<u>Exercice :</u> Soit la suite numérique v<sub>n</sub> définie pour tout entier positif par v<sub>1</sub> = 3 et tel que 
+v<sub>n+1</sub> = 2v<sub>n</sub> + 0,5. Calculer v<sub>2</sub> et v<sub>3</sub>.<br><br>
+v<sub>2</sub> = 2v<sub><input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"></sub> +
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> =
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">.<br>
+v<sub>3</sub> = 2v<sub><input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"></sub> +
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> = 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">.<br><br>
+</form>
+</h3>
+<center><sommaire><a href= "Suite_arithmetique_NP_2020.html#Part0">Retour au sommaire</a></sommaire><br></center>
+<div id = "Part2">
+<h2><souligne>II)	Représentation graphique d’une suite numérique :</souligne></h2>
+</div>
+<h3>
+<grand>&#9786;</grand> Une suite est représentée, dans le plan rapporté à un repère, par des points de coordonnées <span class="rouge">(n ; U<sub>n</sub>)</span>.<br><br>
+<u>Exemple :</u> Soit une suite U<sub>n</sub>, tel que U<sub>1</sub> = 0,5 et U<sub>n+1</sub> = -2U<sub>n</sub> + 1.<br>
+Le terme initial est U<sub>1</sub> = 0,5.  Il est représenté graphiquement par le point A(1 ; 0,5).<br><br>
+<center><p class="consigne">Compléter les expressions.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction3()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_suite_arithmetique.html#aide_suite_arithmetique_3')" type="button"> <rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form3">
+Le terme initial est U<sub>1</sub> = 0,5.  Il est représenté graphiquement par le point A(1 ; 0,5).<br><br>
+U<sub>2</sub> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">. Il est représenté graphiquement par le point B(<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> ; <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">).<br>
+U<sub>3</sub> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">. Il est représenté graphiquement par le point C(<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> ; <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">).<br>
+U<sub>4</sub> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">. Il est représenté graphiquement par le point D(<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> ; <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">).<br><br>
+Reporter les points dans le repère suivant. Déterminer les valeurs de U<sub>5</sub> et U<sub>6</sub>, reportez les dans le même repère.<br><br>
+U<sub>5</sub> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">. Il est représenté graphiquement par le point E(<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> ; <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">).<br>
+U<sub>6</sub> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">. Il est représenté graphiquement par le point F(<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> ; <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">).<br><br>   
+</form>
+</h3>
+<rouge>Pour placer les points, cliquer sur le point et sans lâcher le clic, le déplacer. Pour corriger le graphique cliquer sur correction en desous de celui-ci...</rouge><br><br>
+<center><div id="box" class="jxgbox" style="width:600px;  height:600px;"></div>
+<div><script>
+ var bd = JXG.JSXGraph.initBoard("box", {boundingbox: [-1, 4, 7, -6],  axis:true, grid:true, showFullscreen: true, });
+ 
+ var  A = bd.create('point',[1,0], {name:'A', face:'x'});
+ var  B = bd.create('point',[2,0], {name:'B',face:'x'});
+ var  C = bd.create('point',[3,0], {name:'C',face:'x'});
+ var  D = bd.create('point',[4,0], {name:'D',face:'x'});
+ var  E = bd.create('point',[5,0], {name:'E',face:'x'});
+ var  F = bd.create('point',[6,0], {name:'F',face:'x'});
+ 
+	
+	bd.on('move', function(){
+        A.moveTo([1, A.Y()]);
+        B.moveTo([2, B.Y()]);
+		C.moveTo([3, C.Y()]);
+        D.moveTo([4, D.Y()]);
+		E.moveTo([5, E.Y()]);
+        F.moveTo([6, F.Y()]);
+			
+});
+function Valeur(){
+total=0;
+if ((A.Y() > 0.48) && (A.Y() < 0.52))
+{total+=1}
+else{alert("Le point A est mal placé...")};
+if ((B.Y() > -0.02) && (B.Y() < 0.02))
+{total+=1}
+else{alert("Le point B est mal placé...")};
+if ((C.Y() > 0.98) && (C.Y() < 1.02))
+{total+=1}
+else{alert("Le point C est mal placé...")};
+if ((D.Y() > -1.02) && (D.Y() < -0.98))
+{total+=1}
+else{alert("Le point D est mal placé...")};
+if ((E.Y() > 2.98) && (E.Y() < 3.02))
+{total+=1}
+else{alert("Le point E est mal placé...")};
+if ((F.Y() > -5.02) && (F.Y() < -4.98))
+{total+=1}
+else{alert("Le point F est mal placé...")};	
+if (total == 6)
+{alert("Bien, votre graphique est correct...")}
+else{alert("Il faut corriger le(s) point(s)  mal placé(s)...")};	
+}
+	
+</script></div><br>
+<h3>
+<input value="Correction du graphique" onclick="Valeur()" type="button"></center><br><br>
+<rouge>Attention, on ne relie pas les points car n &#8712; &#8469;.</rouge><br><br>
+<rouge>Conseil: regarde la vidéo ci-dessous de la série m@ths et ticques.</rouge><br>
+<a href="https://www.youtube.com/watch?v=VpSK4uLTFhM&feature=youtu.be" title="Représenter graphiquement une suite  " target="_blank">Vidéo : Représenter graphiquement une suite  : ( 5 min 22 )</a><br><br>
+</h3>
+<center><sommaire><a href= "Suite_arithmetique_NP_2020.html#Part0">Retour au sommaire</a></sommaire><br></center>
+<div id = "Part3">
+<h2><souligne>III)	Variations d’une suite :</souligne></h2>
+</div>
+<h3>
+<grand>&#9786;</grand> La suite u<sub>n</sub> est <span class="rouge">croissante</span> signifie que pour tout entier n, on a <span class="rouge">u<sub>n+1</sub> &#8805; u<sub>n</sub></span>.<br><br>
+<decale>La suite u<sub>n</sub> est <span class="rouge">décroissante</span> signifie que pour tout entier n, on a <span class="rouge">u<sub>n+1</sub> &#8804; u<sub>n</sub></span>.</decale><br><br>
+<rouge>Conseil: regarde la vidéo ci-dessous de la série m@ths et ticques.</rouge><br>
+<a href="https://www.youtube.com/watch?v=Sy7jOLyygeQ&feature=youtu.be" title="Déterminer la variation d’une suite  " target="_blank">Vidéo : Déterminer la variation d’une suite   : ( 7 min 07 )</a><br><br>
+</h3>
+<center><sommaire><a href= "Suite_arithmetique_NP_2020.html#Part0">Retour au sommaire</a></sommaire><br></center>
+<div id = "Part4">
+<h2><souligne>IV)	Les suites arithmétiques :</souligne></h2>
+<h2><souligne2>1)	Définition : </souligne2></h2>
+</div>
+<h3>
+Une suite <u>arithmétique</u> est une suite de nombres, chacun d’eux s’obtient en <span class="rouge">ajoutant</span> au précédent un nombre constant appelé <span class="rouge">raison</span>.<br><br>
+</h3>
+<center><sommaire><a href= "Suite_arithmetique_NP_2020.html#Part0">Retour au sommaire</a></sommaire><br></center>
+<div id = "Part5">
+<h2><souligne2>2)	Notation :  </souligne2></h2>
+</div>
+<h3>
+Dans une suite les termes sont notés u<sub>1</sub>, u<sub>2</sub>, u<sub>3</sub>, …… u<sub>n</sub> .<br><br>
+u<sub>1</sub> est le <span class="rouge">premier</span> terme.<br>
+u<sub>n</sub> est le terme de rang <span class="rouge">&nbsp;&nbsp;n&nbsp;&nbsp;</span>,   u<sub>n</sub> = <span class="rouge">u(<sub>n-1</sub>) + r</span>.<br>
+La raison est notée <span class="rouge">&nbsp;&nbsp;r&nbsp;&nbsp;</span> .<br><br>
+</h3>
+<center><sommaire><a href= "Suite_arithmetique_NP_2020.html#Part0">Retour au sommaire</a></sommaire><br></center>
+<div id = "Part6">
+<h2><souligne2>3)	Exemple :  </souligne2></h2>
+</div>
+<h3>
+Les nombres 1 ; 3 ; 5 ; 7 ; 9 sont les 5 premiers termes d’une suite arithmétique :<br><br>
+<decale>-	de premier terme u<sub>1</sub> = <span class="rouge">&nbsp;&nbsp;1&nbsp;&nbsp;</span></decale><br>
+<decale>-	de raison r = <span class="rouge">&nbsp;&nbsp;2&nbsp;&nbsp;</span>.</decale><br>
+On calcule le sixième terme en ajoutant r au cinquième.<br>
+u<sub>6</sub> = u<sub>5</sub> + r = <span class="rouge">9 + 2 = 11</span> 		u<sub>6</sub> = <span class="rouge">&nbsp;&nbsp;11&nbsp;&nbsp;</span><br><br>
+</h3>
+<center><sommaire><a href= "Suite_arithmetique_NP_2020.html#Part0">Retour au sommaire</a></sommaire><br></center>
+<div id = "Part7">
+<h2><souligne2>4)	Calcul d’un terme d’une suite arithmétique connaissant le premier terme :</souligne2></h2>
+</div>
+<h3>
+<center><table border="2" cellpadding="2" cellspacing="2" >
+<tr>
+<th>&nbsp;&nbsp;Si le premier terme est <u>u<sub>1</sub></u>&nbsp;&nbsp;</th>
+<th>&nbsp;&nbsp;Si le premier terme est <u>u<sub>0</sub></u>&nbsp;&nbsp;</th>
+</tr>
+<tr>
+<td align="center">u<sub>2</sub> = u<sub>1</sub> + r<br>
+u<sub>3</sub> = u<sub>2</sub> + r = u<sub>1</sub> + r + r = u<sub>1</sub> + 2r<br>
+u<sub>4</sub> = u<sub>3</sub> + r = u<sub>2</sub> + r + r = u<sub>1</sub> + r + r + r = u<sub>1</sub> + 3r<br><br>
+…<br><br>
+u<sub><rouge>7</rouge></sub> = u<sub>1</sub> + <span class="rouge">&nbsp;&nbsp;6&nbsp;&nbsp;</span>r<br>
+</td>
+<td align="center">u<sub>1</sub> = u<sub>0</sub> + r<br>
+u<sub>2</sub> = u<sub>1</sub> + r = u<sub>0</sub> + r + r = u<sub>0</sub> + 2r<br>
+u<sub>3</sub> = u<sub>2</sub> + r = u<sub>1</sub> + r + r = u<sub>0</sub> + r + r + r = u<sub>0</sub> + 3r<br><br>
+…<br><br>
+u<sub><rouge>7</rouge></sub> = u<sub>0</sub> + <span class="rouge">&nbsp;&nbsp;7&nbsp;&nbsp;</span>r<br>
+</td>
+</tr>
+</table><br><br>
+<rouge>Observer à chaque fois le nombre qui multiplie r et comparer le à l'indice du terme recherché.</rouge><br><br>
+</center>
+<grand>&#9786;</grand> Plus généralement :<br><br>
+<decale3>u<sub>n</sub> = <span class="rouge">u<sub>1</sub> + (n - 1)r (Attention le premier terme est u<sub>1</sub>.)</span></decale3><br><br>
+<decale3>u<sub>n</sub> = <span class="rouge">u<sub>0</sub> + nr	(Attention le premier terme est u<sub>0</sub>.)</span></decale3><br><br>
+<rouge>Conseil: regarde la vidéo ci-dessous de la série m@ths et ticques.</rouge><br>
+<a href="https://www.youtube.com/watch?v=6O0KhPMHvBA&feature=youtu.be" title="Déterminer l’expression générale d’une suite arithmétique " target="_blank">Vidéo : Déterminer l’expression générale d’une suite arithmétique  : ( 6 min 09 )</a><br><br>
+<rouge>Conseil: regarde la vidéo ci-dessous de la série m@ths et ticques.</rouge><br>
+<a href="https://www.youtube.com/watch?v=YCokWYcBBOk" title="Démontrer qu’une suite est arithmétique  " target="_blank">Vidéo : Démontrer qu’une suite est arithmétique   : ( 4 min 22 )</a><br><br>
+</h3>
+<center><sommaire><a href= "Suite_arithmetique_NP_2020.html#Part0">Retour au sommaire</a></sommaire><br></center>
+<div id = "Part8">
+<h2><souligne2>5)	Exercices :</souligne2></h2>
+</div>
+<h3>
+<center><p class="consigne"><u>Exercice N°1 :</u> Donner les 4 premiers termes de la suite arithmétique de premier 
+terme u<sub>1</sub> = 2,5 et de raison r = 1,2. <rouge>Attention on ne complètera que les termes nécessaires...</rouge><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction4()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_suite_arithmetique.html#aide_suite_arithmetique_4')" type="button"> <rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form4"><center>
+u<sub>1</sub> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">.<br><br>
+u<sub>2</sub> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">.<br><br>
+u<sub>3</sub> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">.<br><br>
+u<sub>4</sub> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">.<br><br>
+u<sub>5</sub> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">.<br><br>
+u<sub>6</sub> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">.
+</center></form><br>
+<center><p class="consigne"><u>Exercice N°2 :</u> Une suite arithmétique de raison r = 4,1 est telle que u<sub>5</sub> = -2. 
+Calculer u<sub>6</sub>, u<sub>7</sub>, u<sub>8</sub>.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction5()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_suite_arithmetique.html#aide_suite_arithmetique_5')" type="button"> <rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form5"><center>
+u<sub>6</sub> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">.<br><br>
+u<sub>7</sub> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">.<br><br>
+u<sub>8</sub> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">.
+</center></form><br>
+<center><p class="consigne"><u>Exercice N°3 :</u> Calculer les quinzième, vingt-troisième et quarante-deuxième termes  de la suite arithmétique de premier terme
+u<sub>1</sub> = 2 et de raison r = - 2,6. (Rappel: u<sub>n</sub> = u<sub>1</sub> + (n - 1)r) <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction6()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_suite_arithmetique.html#aide_suite_arithmetique_6')" type="button"> <rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form6"><center>
+u<sub>15</sub> = u<sub><input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"></sub> + 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">r = 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);">.<br><br>
+u<sub>23</sub> = u<sub><input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"></sub> + 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">r = 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);">.<br><br>
+u<sub>42</sub> = u<sub><input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"></sub> + 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">r = 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);">.
+</center></form><br>
+</h3>
+<center><sommaire><a href= "Suite_arithmetique_NP_2020.html#Part0">Retour au sommaire</a></sommaire><br></center>
+<div id = "Part9">
+<h2><souligne2>6)	Représentation graphique d’une suite arithmétique :</souligne2></h2>
+</div>
+<h3>
+<grand>&#9786;</grand> La représentation graphique d’une suite arithmétique est <span class="rouge">une série de points alignés</span> sur une 
+droite de <span class="rouge">coefficient directeur r</span> et <span class="rouge">d’ordonnée à l’origine u<sub>0</sub></span>.<br><br>
+<u>Exemple :</u> En 2005, un institut de formation a recruté 35 élèves. Depuis, le nombre d’élèves recrutés augmente 
+de 15 par an. On note u<sub>0</sub> le nombre d’élèves recrutés en 2005, u<sub>1</sub> le nombre d’élèves recrutés en 
+2006, u<sub>2</sub> le nombre d’élèves recrutés en 2007, etc…<br><br>
+<center><p class="consigne">Écrire chaque terme u<sub>1</sub>, u<sub>2</sub>… jusque u<sub>5</sub>.  Représenter les sur le graphique suivant.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction7()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_suite_arithmetique.html#aide_suite_arithmetique_7')" type="button"> <rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form7"><center>
+u<sub>0</sub> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">.<br><br>
+u<sub>1</sub> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">.<br><br>
+u<sub>2</sub> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">.<br><br>
+u<sub>3</sub> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">.<br><br>
+u<sub>4</sub> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">.<br><br>
+u<sub>5</sub> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">.<br><br>
+</center></form>
+<rouge>Pour placer les points, cliquer sur le point et sans lâcher le clic, le déplacer. Pour corriger le graphique cliquer sur correction en desous de celui-ci...</rouge><br><br>
+<center><div id="box1" class="jxgbox" style="width:600px;  height:600px;"></div>
+<div><script>
+ var bd1 = JXG.JSXGraph.initBoard("box1", {boundingbox: [-1, 120, 6, -10],  axis:true, grid:true, showFullscreen: true, });
+ 
+ var  u0 = bd1.create('point',[0,0], {name:'u<sub>0</sub>', face:'x'});
+ var  u1 = bd1.create('point',[1,0], {name:'u<sub>1</sub>', face:'x'});
+ var  u2 = bd1.create('point',[2,0], {name:'u<sub>2</sub>', face:'x'});
+ var  u3 = bd1.create('point',[3,0], {name:'u<sub>3</sub>', face:'x'});
+ var  u4 = bd1.create('point',[4,0], {name:'u<sub>4</sub>', face:'x'});
+ var  u5 = bd1.create('point',[5,0], {name:'u<sub>5</sub>', face:'x'});
+ 
+	
+	bd1.on('move', function(){
+        u0.moveTo([0, u0.Y()]);
+        u1.moveTo([1, u1.Y()]);
+		u2.moveTo([2, u2.Y()]);
+        u3.moveTo([3, u3.Y()]);
+		u4.moveTo([4, u4.Y()]);
+        u5.moveTo([5, u5.Y()]);
+			
+});
+function Valeur1(){
+total1=0;
+if ((u0.Y() > 34.8) && (u0.Y() < 35.2))
+{total1+=1}
+else{alert("Le point u0 est mal placé...")};
+if ((u1.Y() > 49.8) && (u1.Y() < 50.2))
+{total1+=1}
+else{alert("Le point u1 est mal placé...")};
+if ((u2.Y() > 64.8) && (u2.Y() < 65.2))
+{total1+=1}
+else{alert("Le point u2 est mal placé...")};
+if ((u3.Y() > 79.8) && (u3.Y() < 80.2))
+{total1+=1}
+else{alert("Le point u3 est mal placé...")};
+if ((u4.Y() > 94.8) && (u4.Y() < 95.2))
+{total1+=1}
+else{alert("Le point u4 est mal placé...")};
+if ((u5.Y() > 109.8) && (u5.Y() < 110.2))
+{total1+=1}
+else{alert("Le point u5 est mal placé...")};	
+if (total1 == 6)
+{alert("Bien, votre graphique est correct...")}
+else{alert("Il faut corriger le(s) point(s)  mal placé(s)...")};	
+}
+</script></div><br>
+<input value="Correction du graphique" onclick="Valeur1()" type="button"></center><br><br>
+<decale2><u>Variation d’une suite arithmétique :</u></decale2><br><br>
+<decale2>Une suite arithmétique est croissante si <span class="rouge">r > 0</span>.</decale2><br>
+<decale2>Une suite arithmétique est décroissante si <span class="rouge">r < 0</span>.</decale2><br><br>
+</h3>
+<center><sommaire><a href= "Suite_arithmetique_NP_2020.html#Part0">Retour au sommaire</a></sommaire><br></center>
+<div id = "Part10">
+<h2><souligne2>7)	Calculer la somme des termes d’une suite arithmétique :</souligne2></h2>
+</div>
+<h3>
+<grand>&#9786;</grand> Pour calculer la somme des termes d’une suite arithmétique, on utilise la formule :<br><br>
+<center>S = <table class = "fraction" id ="rouge">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">&nbsp;nombre de termes x (premier terme + dernier terme)<br>&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;
+				</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; ">2</td>
+        </tr>
+</table> .</center><br><br>
+<center><p class="consigne"><u>Exercice :</u>Soit une suite arithmétique de premier terme u<sub>1</sub> = 3,2 et de raison r = 4,5.
+Calculer  u<sub>20</sub> puis S<sub>20</sub>.  <rouge>(Compléter les formules avec les nombres dans l'ordre d'apparition des termes...)</rouge><br>
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction8()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_suite_arithmetique.html#aide_suite_arithmetique_8')" type="button"> <rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form8"><center>
+u<sub>20</sub> = u<sub>1</sub> + (n - 1)r = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> + 
+(<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">) x 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> = 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">.<br><br>
+S<sub>20</sub> = <table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">&nbsp;<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">
+				(<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> 
+				+ <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">)<br>&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; "><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+        </tr>
+</table> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">.<br><br>
+</center></form>
+</h3>
+<center><sommaire><a href= "Suite_arithmetique_NP_2020.html#Part0">Retour au sommaire</a></sommaire><br></center>
+<div id = "Part11">
+<h2><souligne>V)	Utilisation du tableur pour résoudre un problème avec des suites :</souligne></h2>
+</div>
+<h2><souligne2>Aide pour le tableur : <img draggable="false" src="images/Tableur.JPG" alt="Tableur.JPG" id="Tableur"> </souligne2></h2>
+<h2><souligne2>La référence absolue et la référence relative :</souligne2></h2>
+<h3>
+Observons les deux calculs suivants :<br><br>
+<center><img draggable="false" src="images/Tableur_1.JPG" alt="Tableur_1.JPG" id="Tableur_1"><br>
+<img draggable="false" src="images/Tableur_2.JPG" alt="Tableur_2.JPG" id="Tableur_2"></center><br><br>
+<h2><souligne2>Aide pour le tableur : <img draggable="false" src="images/Tableur.JPG" alt="Tableur.JPG" id="Tableur"> </souligne2></h2>
+<h2><souligne2>La formule =SI(Test_logique;Valeur_si_vrai;Valeur_si_faux) :</souligne2></h2>
+Lorsque l’on utilise une condition, on utilise la formule précédente. Ce qui avec Excel nous donne : <br><br>
+<center><img draggable="false" src="images/Tableur_3.JPG" alt="Tableur_3.JPG" id="Tableur_3"></center><br><br>
+Par exemple:   =SI(A1>0;”OK”;””) signifie que si le contenu de la cellule A1 est positif, on écrit OK, sinon, on 
+laisse la cellule vide. Dans notre exemple, cette requète est déjà identifiée comme étant fausse. (Remarque : un texte est toujours écrit entre guillemets…)<br><br>
+</h3>
+<center><sommaire><a href= "Suite_arithmetique_NP_2020.html#Part0">Retour au sommaire</a></sommaire><br></center>
+<br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
+</body>
+</html>

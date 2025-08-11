@@ -1,0 +1,140 @@
+﻿
+<!DOCTYPE html>
+
+<html>
+    <head>
+        <meta charset="utf-8" />
+        <link rel="stylesheet" href="styleCarlog.css" />
+		<title>Les carrés logiques d'ordre deux sans proposition de solution</title>
+
+		<script type="text/javascript">
+    function OnDragStart (target, evt)
+    {
+      evt.dataTransfer.effectAllowed = "copy";
+      evt.dataTransfer.setData("IdElement", target.id);
+      return false;
+    } 
+    function OnDropTarget (target, evt) {
+      var id = evt.dataTransfer.getData("IdElement");
+      evt.dataTransfer.dropEffect = "copy";
+      target.replaceChild(document.getElementById(id).cloneNode(true), target.childNodes[0]);
+      evt.preventDefault();
+	  /*alert(id);*/
+      return false;  
+    }
+	function FuncBtnOver(Btn){
+	if (Btn.className != 'FuncButtonDown'){Btn.className = 'FuncButtonUp';}
+	}
+	function FuncBtnOut(Btn){
+	Btn.className = 'FuncButton';
+	}
+	function FuncBtnDown(Btn){
+	Btn.className = 'FuncButtonDown';
+	}
+	
+	function fermer() { 
+	opener=self; 
+	self.close(); 
+	} 
+	function OuvrirFenetre(page) 
+	{
+	window.open(page,"popup","scrollbars=yes,left=100,width=550,height=350,");
+	}
+	
+	function changerCodeCouleur(targat) {
+		if (targat.parentElement.id != "ReponseA" && targat.parentElement.id != "ReponseB") {
+			if(targat.className == "vide"){
+				targat.className = "bon";
+				targat.style.border = "2px solid red";
+			}else if(targat.className == "bon"){
+				targat.className = "present";
+				targat.style.border = "0px solid red";
+				targat.style.borderBottom = "2px solid red";
+			}else if(targat.className == "present"){
+				targat.className = "absent";
+				targat.style.border = "0px solid red";
+				//targat.style.background-image = "images/cross.png";
+				targat.style.opacity = "0.4";
+			}else if(targat.className == "absent"){
+				targat.className = "vide";
+				targat.style.border = "0px solid red";
+				targat.style.opacity = "1";
+			}else{
+				targat.className = "vide";
+				changerCodeCouleur(targat);
+			}
+		}
+	}
+		
+	function correction(){
+		var ReponseA = document.getElementById("ReponseA").childNodes[0].id;// contenu de la premier case
+		var ReponseB = document.getElementById("ReponseB").childNodes[0].id;// contenu de la seconde
+		if(ReponseA == "mainrond" && ReponseB == "poucebas"){
+			alert("Bien, faites l'exercice suivant.");
+		}else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}	
+	}
+	
+		
+  </script>
+    </head>
+	
+	
+	<body>
+	
+	<h1>Les carrés logiques d'ordre deux sans proposition de solution.</h1 >
+	<h1 id ="exercice_N">Exercice N°5:</h1 >
+	<p class = "espace_travail">
+	<center><table border="0" cellpadding="2" cellspacing="2" >
+	<tr>
+	<td><img draggable="false" onclick="changerCodeCouleur(this)" src="images/main.jpg" alt="main.jpg" id="main"></td>
+	<td><img draggable="false" onclick="changerCodeCouleur(this)" src="images/mainrond.jpg" alt="mainrond.jpg" id="mainrond"></td>
+	<td><img draggable="false" src="images/accoladed.png" alt="accoladed.png" id="accoladed3"></td>
+	<td>1 mp</td>
+	</tr>
+    <tr>
+	<td><img draggable="false" onclick="changerCodeCouleur(this)" src="images/main.jpg" alt="main.jpg" id="main"></td>
+	<td><img draggable="false" onclick="changerCodeCouleur(this)" src="images/poucebas.jpg" alt="poucebas.jpg" id="poucebas"></td>
+	<td><img draggable="false" src="images/accoladed.png" alt="accoladed.png" id="accoladed3"></td>
+	<td>1 bp</td>
+	</tr>
+	</table>
+	</center>
+	
+	<center><table border="0" cellpadding="2" cellspacing="2" >
+	<tr>
+	<td> Solution: </td>
+	<td><div id="ReponseA" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	<td><div id="ReponseB" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	</table>
+	<tr>
+	
+	<div id = "instruction">Faites glisser les valeurs choisies parmi les valeurs proposées ci-dessous afin de donner la solution .</div>
+	<center><table border="0" cellpadding="5" cellspacing="5" >
+	<tr>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/maincrayond.jpg" alt="maincrayond.jpg" id="maincrayond"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/doigthaut.jpg" alt="doigthaut.jpg" id="doigthaut"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/doigtdroite.jpg" alt="doigtdroite.jpg" id="doigtdroite"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/main.jpg" alt="main.jpg" id="main"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/mainvictoire.jpg" alt="mainvictoire.jpg" id="mainvictoire"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/mainrond.jpg" alt="mainrond.jpg" id="mainrond"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/maincrayong.jpg" alt="maincrayong.jpg" id="maincrayong"></td>
+    </tr>
+	<tr>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/doigtbas.jpg" alt="doigtbas.jpg" id="doigtbas"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/poucebas.jpg" alt="poucebas.jpg" id="poucebas"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/coeurnoir.jpg" alt="coeurnoir.jpg" id="coeurnoir"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/bombenoire.jpg" alt="bombenoire.jpg" id="bombenoire"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/carreaunoir.jpg" alt="carreaunoir.jpg" id="carreaunoir"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/treflenoir.jpg" alt="treflenoir.jpg" id="treflenoir"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/piquenoir.jpg" alt="piquenoir.jpg" id="piquenoir"></td>
+    </tr>
+	</table>
+	</p>
+	<center><input value="Correction" onclick="correction()" type="button">
+	<input value="Méthode" onclick="OuvrirFenetre('Methode.html')"type="button" >
+	<input value="Aide" onclick="OuvrirFenetre('aide_2.html#aide2_s5')" type="button">
+	<input value="Fermer" onclick="fermer()" type="button">
+	</center>
+	</body>
+
+</html>

@@ -1,0 +1,1270 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html lang="fr">
+<?xml version="1.0" encoding="utf-8"?> 
+<head>
+ <meta charset="utf-8" />
+        <link rel="stylesheet" href="Style_suite_geometrique.css" />
+		<link rel="stylesheet" type="text/css" href="http://jsxgraph.uni-bayreuth.de/distrib/jsxgraph.css" />
+		<script type="text/javascript" src="http://jsxgraph.uni-bayreuth.de/distrib/jsxgraphcore.js"></script>
+  <title>Les suites géométriques NP 2021.</title>
+
+  <script type="text/javascript">
+   
+  function OnDragStart (target, evt)
+    {
+      evt.dataTransfer.effectAllowed = "copy";
+      evt.dataTransfer.setData("IdElement", target.id);
+      return false;
+    } 
+    function OnDropTarget (target, evt) {
+      var id = evt.dataTransfer.getData("IdElement");
+      evt.dataTransfer.dropEffect = "copy";
+      target.replaceChild(document.getElementById(id).cloneNode(true), target.childNodes[0]);
+      evt.preventDefault();
+      return false;  
+    }
+    function OnDropTargetOutils (target, evt){
+    	var image = new Image();
+    	image.src = localStorage.getItem('SrcCarte');
+    	image.id = localStorage.getItem('IdCarte');
+     	target.replaceChild(image, target.childNodes[0]);
+      	evt.preventDefault();
+      	return false;  
+    } 
+  
+function OuvrirFenetre(page) 
+	{
+	window.open(page,"popup","scrollbars=yes,left=50,width=400,height=500,");
+	}
+function fermer() { 
+	opener=self; 
+	self.close(); 
+	} 
+  
+function FuncBtnOver(Btn){
+if (Btn.className != 'FuncButtonDown'){Btn.className = 'FuncButtonUp';}
+}
+function FuncBtnOut(Btn){
+Btn.className = 'FuncButton';
+}
+function FuncBtnDown(Btn){
+Btn.className = 'FuncButtonDown';
+}
+function noVirgule(obj)
+{
+obj.value=obj.value.replace(/,/g,'.');
+obj.value=obj.value.replace(/ /g,'');
+}
+
+
+function correction1(){
+		if (document.form1.elements[0].value == 6540) {document.form1.elements[0].style.color ="black"}
+		else {document.form1.elements[0].style.color ="red"};
+		if (document.form1.elements[1].value == 6670) {document.form1.elements[1].style.color ="black"}
+		else {document.form1.elements[1].style.color ="red"};
+		if (document.form1.elements[2].value == 6800) {document.form1.elements[2].style.color ="black"}
+		else {document.form1.elements[2].style.color ="red"};
+		if (document.form1.elements[3].value == "ex12") {document.form1.elements[3].style.color ="black"}
+		else {document.form1.elements[3].style.color ="red"};
+		if (document.form1.elements[4].value == 130) {document.form1.elements[4].style.color ="black"}
+		else {document.form1.elements[4].style.color ="red"};
+		if (document.form1.elements[5].value == 6540) {document.form1.elements[5].style.color ="black"}
+		else {document.form1.elements[5].style.color ="red"};
+		if (document.form1.elements[6].value == 11090) {document.form1.elements[6].style.color ="black"}
+		else {document.form1.elements[6].style.color ="red"};
+		if (document.form1.elements[7].value == 36) {document.form1.elements[7].style.color ="black"}
+		else {document.form1.elements[7].style.color ="red"};
+		if (document.form1.elements[8].value == 36) {document.form1.elements[8].style.color ="black"}
+		else {document.form1.elements[8].style.color ="red"};
+		if (document.form1.elements[9].value == 2) {document.form1.elements[9].style.color ="black"}
+		else {document.form1.elements[9].style.color ="red"};
+		if (document.form1.elements[10].value == 6540) {document.form1.elements[10].style.color ="black"}
+		else {document.form1.elements[10].style.color ="red"};
+		if (document.form1.elements[11].value == 11090) {document.form1.elements[11].style.color ="black"}
+		else {document.form1.elements[11].style.color ="red"};
+		if (document.form1.elements[12].value == 317340) {document.form1.elements[12].style.color ="black"}
+		else {document.form1.elements[12].style.color ="red"};
+		if ((document.form1.elements[0].value == 6540) && (document.form1.elements[1].value == 6670)
+		&& (document.form1.elements[2].value == 6800) && (document.form1.elements[3].value == "ex12") 
+		&& (document.form1.elements[4].value == 130) && (document.form1.elements[5].value == 6540)
+		&& (document.form1.elements[6].value == 11090) && (document.form1.elements[7].value == 36) 
+		&& (document.form1.elements[8].value == 36) && (document.form1.elements[9].value == 2) 
+		&& (document.form1.elements[10].value == 6540) && (document.form1.elements[11].value == 11090)
+		&& (document.form1.elements[12].value == 317340)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}	
+function correction2(){
+		if (document.form2.elements[0].value == 2) {document.form2.elements[0].style.color ="black"}
+		else {document.form2.elements[0].style.color ="red"};
+		if (document.form2.elements[1].value == 2) {document.form2.elements[1].style.color ="black"}
+		else {document.form2.elements[1].style.color ="red"};
+		if (document.form2.elements[2].value == 2) {document.form2.elements[2].style.color ="black"}
+		else {document.form2.elements[2].style.color ="red"};
+		if (document.form2.elements[3].value == 2) {document.form2.elements[3].style.color ="black"}
+		else {document.form2.elements[3].style.color ="red"};
+		if (document.form2.elements[4].value == 2) {document.form2.elements[4].style.color ="black"}
+		else {document.form2.elements[4].style.color ="red"};
+		if (document.form2.elements[5].value == 2) {document.form2.elements[5].style.color ="black"}
+		else {document.form2.elements[5].style.color ="red"};
+		if (document.form2.elements[6].value == 2) {document.form2.elements[6].style.color ="black"}
+		else {document.form2.elements[6].style.color ="red"};
+		if (document.form2.elements[7].value == 2) {document.form2.elements[7].style.color ="black"}
+		else {document.form2.elements[7].style.color ="red"};
+		if (document.form2.elements[8].value == 2) {document.form2.elements[8].style.color ="black"}
+		else {document.form2.elements[8].style.color ="red"};
+		if (document.form2.elements[9].value == "ex13") {document.form2.elements[9].style.color ="black"}
+		else {document.form2.elements[9].style.color ="red"};
+		if (document.form2.elements[10].value == 12) {document.form2.elements[10].style.color ="black"}
+		else {document.form2.elements[10].style.color ="red"};
+		if (document.form2.elements[11].value == 2) {document.form2.elements[11].style.color ="black"}
+		else {document.form2.elements[11].style.color ="red"};
+		if ((document.form2.elements[0].value == 2) && (document.form2.elements[1].value == 2)
+		&& (document.form2.elements[2].value == 2) && (document.form2.elements[3].value == 2) 
+		&& (document.form2.elements[4].value == 2) && (document.form2.elements[5].value == 2)
+		&& (document.form2.elements[6].value == 2) && (document.form2.elements[7].value == 2) 
+		&& (document.form2.elements[8].value == 2) && (document.form2.elements[9].value == "ex13")
+		&& (document.form2.elements[10].value == 12) && (document.form2.elements[11].value == 2)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}	
+function correction3(){
+		if (document.form3.elements[0].value == 1.5) {document.form3.elements[0].style.color ="black"}
+		else {document.form3.elements[0].style.color ="red"};
+		if (document.form3.elements[1].value == 0.75) {document.form3.elements[1].style.color ="black"}
+		else {document.form3.elements[1].style.color ="red"};
+		if (document.form3.elements[2].value == 0.375) {document.form3.elements[2].style.color ="black"}
+		else {document.form3.elements[2].style.color ="red"};
+		if (document.form3.elements[3].value == "ex23") {document.form3.elements[3].style.color ="black"}
+		else {document.form3.elements[3].style.color ="red"};
+		if (document.form3.elements[4].value == 3) {document.form3.elements[4].style.color ="black"}
+		else {document.form3.elements[4].style.color ="red"};
+		if (document.form3.elements[5].value == 3) {document.form3.elements[5].style.color ="black"}
+		else {document.form3.elements[5].style.color ="red"};
+		if (document.form3.elements[6].value == 3) {document.form3.elements[6].style.color ="black"}
+		else {document.form3.elements[6].style.color ="red"};
+		if (document.form3.elements[7].value == "ex22") {document.form3.elements[7].style.color ="black"}
+		else {document.form3.elements[7].style.color ="red"};
+		if (document.form3.elements[8].value == 12) {document.form3.elements[8].style.color ="black"}
+		else {document.form3.elements[8].style.color ="red"};
+		if (document.form3.elements[9].value == 48) {document.form3.elements[9].style.color ="black"}
+		else {document.form3.elements[9].style.color ="red"};
+		if (document.form3.elements[10].value == 192) {document.form3.elements[10].style.color ="black"}
+		else {document.form3.elements[10].style.color ="red"};
+		if (document.form3.elements[11].value == "ex21") {document.form3.elements[11].style.color ="black"}
+		else {document.form3.elements[11].style.color ="red"};
+		if ((document.form3.elements[0].value == 1.5) && (document.form3.elements[1].value == 0.75)
+		&& (document.form3.elements[2].value == 0.375) && (document.form3.elements[3].value == "ex23") 
+		&& (document.form3.elements[4].value == 3) && (document.form3.elements[5].value == 3)
+		&& (document.form3.elements[6].value == 3) && (document.form3.elements[7].value == "ex22") 
+		&& (document.form3.elements[8].value == 12) && (document.form3.elements[9].value == 48) 
+		&& (document.form3.elements[10].value == 192) && (document.form3.elements[11].value == "ex21")){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction4(){
+		if (document.form4.elements[0].value == -1.5) {document.form4.elements[0].style.color ="black"}
+		else {document.form4.elements[0].style.color ="red"};
+		if (document.form4.elements[1].value == -0.75) {document.form4.elements[1].style.color ="black"}
+		else {document.form4.elements[1].style.color ="red"};
+		if (document.form4.elements[2].value == -0.375) {document.form4.elements[2].style.color ="black"}
+		else {document.form4.elements[2].style.color ="red"};
+		if (document.form4.elements[3].value == "ex21") {document.form4.elements[3].style.color ="black"}
+		else {document.form4.elements[3].style.color ="red"};
+		if (document.form4.elements[4].value == -3) {document.form4.elements[4].style.color ="black"}
+		else {document.form4.elements[4].style.color ="red"};
+		if (document.form4.elements[5].value == -3) {document.form4.elements[5].style.color ="black"}
+		else {document.form4.elements[5].style.color ="red"};
+		if (document.form4.elements[6].value == -3) {document.form4.elements[6].style.color ="black"}
+		else {document.form4.elements[6].style.color ="red"};
+		if (document.form4.elements[7].value == "ex22") {document.form4.elements[7].style.color ="black"}
+		else {document.form4.elements[7].style.color ="red"};
+		if (document.form4.elements[8].value == -12) {document.form4.elements[8].style.color ="black"}
+		else {document.form4.elements[8].style.color ="red"};
+		if (document.form4.elements[9].value == -48) {document.form4.elements[9].style.color ="black"}
+		else {document.form4.elements[9].style.color ="red"};
+		if (document.form4.elements[10].value == -192) {document.form4.elements[10].style.color ="black"}
+		else {document.form4.elements[10].style.color ="red"};
+		if (document.form4.elements[11].value == "ex23") {document.form4.elements[11].style.color ="black"}
+		else {document.form4.elements[11].style.color ="red"};
+		if ((document.form4.elements[0].value == -1.5) && (document.form4.elements[1].value == -0.75)
+		&& (document.form4.elements[2].value == -0.375) && (document.form4.elements[3].value == "ex21") 
+		&& (document.form4.elements[4].value == -3) && (document.form4.elements[5].value == -3)
+		&& (document.form4.elements[6].value == -3) && (document.form4.elements[7].value == "ex22") 
+		&& (document.form4.elements[8].value == -12) && (document.form4.elements[9].value == -48) 
+		&& (document.form4.elements[10].value == -192) && (document.form4.elements[11].value == "ex23")){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}	
+function correction5(){
+		if (document.form5.elements[0].value == 2) {document.form5.elements[0].style.color ="black"}
+		else {document.form5.elements[0].style.color ="red"};
+		if (document.form5.elements[1].value == 6) {document.form5.elements[1].style.color ="black"}
+		else {document.form5.elements[1].style.color ="red"};
+		if (document.form5.elements[2].value == 18) {document.form5.elements[2].style.color ="black"}
+		else {document.form5.elements[2].style.color ="red"};
+		if (document.form5.elements[3].value == 54) {document.form5.elements[3].style.color ="black"}
+		else {document.form5.elements[3].style.color ="red"};
+		if (document.form5.elements[4].value == 162) {document.form5.elements[4].style.color ="black"}
+		else {document.form5.elements[4].style.color ="red"};
+		if ((document.form5.elements[0].value == 2) && (document.form5.elements[1].value == 6)
+		&& (document.form5.elements[2].value == 18) && (document.form5.elements[3].value == 54) 
+		&& (document.form5.elements[4].value == 162)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}		
+function correction6(){
+		if (document.form6.elements[0].value == 2) {document.form6.elements[0].style.color ="black"}
+		else {document.form6.elements[0].style.color ="red"};
+		if (document.form6.elements[1].value == 1) {document.form6.elements[1].style.color ="black"}
+		else {document.form6.elements[1].style.color ="red"};
+		if (document.form6.elements[2].value == "-") {document.form6.elements[2].style.color ="black"}
+		else {document.form6.elements[2].style.color ="red"};
+		if (document.form6.elements[3].value == 3) {document.form6.elements[3].style.color ="black"}
+		else {document.form6.elements[3].style.color ="red"};
+		if (document.form6.elements[4].value == 5) {document.form6.elements[4].style.color ="black"}
+		else {document.form6.elements[4].style.color ="red"};
+		if (document.form6.elements[5].value == 1) {document.form6.elements[5].style.color ="black"}
+		else {document.form6.elements[5].style.color ="red"};
+		if (document.form6.elements[6].value == "-") {document.form6.elements[6].style.color ="black"}
+		else {document.form6.elements[6].style.color ="red"};
+		if (document.form6.elements[7].value == 3) {document.form6.elements[7].style.color ="black"}
+		else {document.form6.elements[7].style.color ="red"};
+		if (document.form6.elements[8].value == 242) {document.form6.elements[8].style.color ="black"}
+		else {document.form6.elements[8].style.color ="red"};
+		if ((document.form6.elements[0].value == 2) && (document.form6.elements[1].value == 1)
+		&& (document.form6.elements[2].value == "-") && (document.form6.elements[3].value == 3) 
+		&& (document.form6.elements[4].value == 5) && (document.form6.elements[5].value == 1)
+		&& (document.form6.elements[6].value == "-") && (document.form6.elements[7].value == 3) 
+		&& (document.form6.elements[8].value == 242)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}		
+function correction7(){
+		if (document.form7.elements[0].value == 3.5) {document.form7.elements[0].style.color ="black"}
+		else {document.form7.elements[0].style.color ="red"};
+		if (document.form7.elements[1].value == 10.5) {document.form7.elements[1].style.color ="black"}
+		else {document.form7.elements[1].style.color ="red"};
+		if (document.form7.elements[2].value == 31.5) {document.form7.elements[2].style.color ="black"}
+		else {document.form7.elements[2].style.color ="red"};
+		if (document.form7.elements[3].value == 94.5) {document.form7.elements[3].style.color ="black"}
+		else {document.form7.elements[3].style.color ="red"};
+		if (document.form7.elements[4].value == 3.5) {document.form7.elements[4].style.color ="black"}
+		else {document.form7.elements[4].style.color ="red"};
+		if (document.form7.elements[5].value == 3) {document.form7.elements[5].style.color ="black"}
+		else {document.form7.elements[5].style.color ="red"};
+		if (document.form7.elements[6].value == 9) {document.form7.elements[6].style.color ="black"}
+		else {document.form7.elements[6].style.color ="red"};
+		if (document.form7.elements[7].value == 68890.5) {document.form7.elements[7].style.color ="black"}
+		else {document.form7.elements[7].style.color ="red"};
+		if (document.form7.elements[8].value == 3.5) {document.form7.elements[8].style.color ="black"}
+		else {document.form7.elements[8].style.color ="red"};
+		if (document.form7.elements[9].value == 1) {document.form7.elements[9].style.color ="black"}
+		else {document.form7.elements[9].style.color ="red"};
+		if (document.form7.elements[10].value == "-") {document.form7.elements[10].style.color ="black"}
+		else {document.form7.elements[10].style.color ="red"};
+		if (document.form7.elements[11].value == 3) {document.form7.elements[11].style.color ="black"}
+		else {document.form7.elements[11].style.color ="red"};
+		if (document.form7.elements[12].value == 10) {document.form7.elements[12].style.color ="black"}
+		else {document.form7.elements[12].style.color ="red"};
+		if (document.form7.elements[13].value == 1) {document.form7.elements[13].style.color ="black"}
+		else {document.form7.elements[13].style.color ="red"};
+		if (document.form7.elements[14].value == "-") {document.form7.elements[14].style.color ="black"}
+		else {document.form7.elements[14].style.color ="red"};
+		if (document.form7.elements[15].value == 3) {document.form7.elements[15].style.color ="black"}
+		else {document.form7.elements[15].style.color ="red"};
+		if (document.form7.elements[16].value == 103334) {document.form7.elements[16].style.color ="black"}
+		else {document.form7.elements[16].style.color ="red"};
+		if ((document.form7.elements[0].value == 3.5) && (document.form7.elements[1].value == 10.5)
+		&& (document.form7.elements[2].value == 31.5) && (document.form7.elements[3].value == 94.5) 
+		&& (document.form7.elements[4].value == 3.5) && (document.form7.elements[5].value == 3)
+		&& (document.form7.elements[6].value == 9) && (document.form7.elements[7].value == 68890.5) 
+		&& (document.form7.elements[8].value == 3.5) && (document.form7.elements[9].value == 1) 
+		&& (document.form7.elements[10].value == "-") && (document.form7.elements[11].value == 3)
+		&& (document.form7.elements[12].value == 10) && (document.form7.elements[13].value == 1)
+		&& (document.form7.elements[14].value == "-") && (document.form7.elements[15].value == 3)
+		&& (document.form7.elements[16].value == 103334)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction8(){
+		if (document.form8.elements[0].value == 8) {document.form8.elements[0].style.color ="black"}
+		else {document.form8.elements[0].style.color ="red"};
+		if (document.form8.elements[1].value == 10) {document.form8.elements[1].style.color ="black"}
+		else {document.form8.elements[1].style.color ="red"};
+		if (document.form8.elements[2].value == 12.5) {document.form8.elements[2].style.color ="black"}
+		else {document.form8.elements[2].style.color ="red"};
+		if (document.form8.elements[3].value == 15.625) {document.form8.elements[3].style.color ="black"}
+		else {document.form8.elements[3].style.color ="red"};
+		if (document.form8.elements[4].value == 8) {document.form8.elements[4].style.color ="black"}
+		else {document.form8.elements[4].style.color ="red"};
+		if (document.form8.elements[5].value == 1.25) {document.form8.elements[5].style.color ="black"}
+		else {document.form8.elements[5].style.color ="red"};
+		if (document.form8.elements[6].value == 5) {document.form8.elements[6].style.color ="black"}
+		else {document.form8.elements[6].style.color ="red"};
+		if (document.form8.elements[7].value == 24.414) {document.form8.elements[7].style.color ="black"}
+		else {document.form8.elements[7].style.color ="red"};
+		if (document.form8.elements[8].value == 8) {document.form8.elements[8].style.color ="black"}
+		else {document.form8.elements[8].style.color ="red"};
+		if (document.form8.elements[9].value == 1) {document.form8.elements[9].style.color ="black"}
+		else {document.form8.elements[9].style.color ="red"};
+		if (document.form8.elements[10].value == "-") {document.form8.elements[10].style.color ="black"}
+		else {document.form8.elements[10].style.color ="red"};
+		if (document.form8.elements[11].value == 1.25) {document.form8.elements[11].style.color ="black"}
+		else {document.form8.elements[11].style.color ="red"};
+		if (document.form8.elements[12].value == 6) {document.form8.elements[12].style.color ="black"}
+		else {document.form8.elements[12].style.color ="red"};
+		if (document.form8.elements[13].value == 1) {document.form8.elements[13].style.color ="black"}
+		else {document.form8.elements[13].style.color ="red"};
+		if (document.form8.elements[14].value == "-") {document.form8.elements[14].style.color ="black"}
+		else {document.form8.elements[14].style.color ="red"};
+		if (document.form8.elements[15].value == 1.25) {document.form8.elements[15].style.color ="black"}
+		else {document.form8.elements[15].style.color ="red"};
+		if (document.form8.elements[16].value == 90.07) {document.form8.elements[16].style.color ="black"}
+		else {document.form8.elements[16].style.color ="red"};
+		if ((document.form8.elements[0].value == 8) && (document.form8.elements[1].value == 10)
+		&& (document.form8.elements[2].value == 12.5) && (document.form8.elements[3].value == 15.625) 
+		&& (document.form8.elements[4].value == 8) && (document.form8.elements[5].value == 1.25)
+		&& (document.form8.elements[6].value == 5) && (document.form8.elements[7].value == 24.414) 
+		&& (document.form8.elements[8].value == 8) && (document.form8.elements[9].value == 1) 
+		&& (document.form8.elements[10].value == "-") && (document.form8.elements[11].value == 1.25)
+		&& (document.form8.elements[12].value == 6) && (document.form8.elements[13].value == 1)
+		&& (document.form8.elements[14].value == "-") && (document.form8.elements[15].value == 1.25)
+		&& (document.form8.elements[16].value == 90.07)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction9(){
+		if (document.form9.elements[0].value == "ex13") {document.form9.elements[0].style.color ="black"}
+		else {document.form9.elements[0].style.color ="red"};
+		if (document.form9.elements[1].value == 2000) {document.form9.elements[1].style.color ="black"}
+		else {document.form9.elements[1].style.color ="red"};
+		if (document.form9.elements[2].value == 1.1) {document.form9.elements[2].style.color ="black"}
+		else {document.form9.elements[2].style.color ="red"};
+		if (document.form9.elements[3].value == 3897) {document.form9.elements[3].style.color ="black"}
+		else {document.form9.elements[3].style.color ="red"};
+		if (document.form9.elements[4].value == 22872) {document.form9.elements[4].style.color ="black"}
+		else {document.form9.elements[4].style.color ="red"};
+		if (document.form9.elements[5].value == 3897) {document.form9.elements[5].style.color ="black"}
+		else {document.form9.elements[5].style.color ="red"};
+		if (document.form9.elements[6].value == 22872) {document.form9.elements[6].style.color ="black"}
+		else {document.form9.elements[6].style.color ="red"};
+		if ((document.form9.elements[0].value == "ex13") && (document.form9.elements[1].value == 2000)
+		&& (document.form9.elements[2].value == 1.1) && (document.form9.elements[3].value == 3897) 
+		&& (document.form9.elements[4].value == 22872) && (document.form9.elements[5].value == 3897)
+		&& (document.form9.elements[6].value == 22872)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction10(){
+		if (document.form10.elements[0].value == 5500) {document.form10.elements[0].style.color ="black"}
+		else {document.form10.elements[0].style.color ="red"};
+		if (document.form10.elements[1].value == 5000) {document.form10.elements[1].style.color ="black"}
+		else {document.form10.elements[1].style.color ="red"};
+		if (document.form10.elements[2].value == 6050) {document.form10.elements[2].style.color ="black"}
+		else {document.form10.elements[2].style.color ="red"};
+		if (document.form10.elements[3].value == 5500) {document.form10.elements[3].style.color ="black"}
+		else {document.form10.elements[3].style.color ="red"};
+		if (document.form10.elements[4].value == 1.1) {document.form10.elements[4].style.color ="black"}
+		else {document.form10.elements[4].style.color ="red"};
+		if (document.form10.elements[5].value == 8053) {document.form10.elements[5].style.color ="black"}
+		else {document.form10.elements[5].style.color ="red"};
+		if (document.form10.elements[6].value == 5500) {document.form10.elements[6].style.color ="black"}
+		else {document.form10.elements[6].style.color ="red"};
+		if (document.form10.elements[7].value == 5000) {document.form10.elements[7].style.color ="black"}
+		else {document.form10.elements[7].style.color ="red"};
+		if (document.form10.elements[8].value == 5000) {document.form10.elements[8].style.color ="black"}
+		else {document.form10.elements[8].style.color ="red"};
+		if (document.form10.elements[9].value == 100) {document.form10.elements[9].style.color ="black"}
+		else {document.form10.elements[9].style.color ="red"};
+		if (document.form10.elements[10].value == 10) {document.form10.elements[10].style.color ="black"}
+		else {document.form10.elements[10].style.color ="red"};
+		if (document.form10.elements[11].value == 10) {document.form10.elements[11].style.color ="black"}
+		else {document.form10.elements[11].style.color ="red"};
+		if (document.form10.elements[12].value == 38578) {document.form10.elements[12].style.color ="black"}
+		else {document.form10.elements[12].style.color ="red"};
+		if ((document.form10.elements[0].value == 5500) && (document.form10.elements[1].value == 5000)
+		&& (document.form10.elements[2].value == 6050) && (document.form10.elements[3].value == 5500) 
+		&& (document.form10.elements[4].value == 1.1) && (document.form10.elements[5].value == 8053)
+		&& (document.form10.elements[6].value == 5500) && (document.form10.elements[7].value == 5000) 
+		&& (document.form10.elements[8].value == 5000) && (document.form10.elements[9].value == 100) 
+		&& (document.form10.elements[10].value == 10) && (document.form10.elements[11].value == 10)
+		&& (document.form10.elements[12].value == 38578)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction11(){
+		if (document.form11.elements[0].value == 1.1) {document.form11.elements[0].style.color ="black"}
+		else {document.form11.elements[0].style.color ="red"};
+		if (document.form11.elements[1].value == 3.96) {document.form11.elements[1].style.color ="black"}
+		else {document.form11.elements[1].style.color ="red"};
+		if (document.form11.elements[2].value == 4.356) {document.form11.elements[2].style.color ="black"}
+		else {document.form11.elements[2].style.color ="red"};
+		if (document.form11.elements[3].value == 12) {document.form11.elements[3].style.color ="black"}
+		else {document.form11.elements[3].style.color ="red"};
+		if (document.form11.elements[4].value == 11) {document.form11.elements[4].style.color ="black"}
+		else {document.form11.elements[4].style.color ="red"};
+		if (document.form11.elements[5].value == 48) {document.form11.elements[5].style.color ="black"}
+		else {document.form11.elements[5].style.color ="red"};
+		if (document.form11.elements[6].value == 48) {document.form11.elements[6].style.color ="black"}
+		else {document.form11.elements[6].style.color ="red"};
+		if (document.form11.elements[7].value == 349) {document.form11.elements[7].style.color ="black"}
+		else {document.form11.elements[7].style.color ="red"};
+		if (document.form11.elements[8].value == "ex22") {document.form11.elements[8].style.color ="black"}
+		else {document.form11.elements[8].style.color ="red"};
+		if ((document.form11.elements[0].value == 1.1) && (document.form11.elements[1].value == 3.96)
+		&& (document.form11.elements[2].value == 4.356) && (document.form11.elements[3].value == 12) 
+		&& (document.form11.elements[4].value == 11) && (document.form11.elements[5].value == 48)
+		&& (document.form11.elements[6].value == 48) && (document.form11.elements[7].value == 349) 
+		&& (document.form11.elements[8].value == "ex22")){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction12(){
+		if (document.form12.elements[0].value == "ex12") {document.form12.elements[0].style.color ="black"}
+		else {document.form12.elements[0].style.color ="red"};
+		if (document.form12.elements[1].value == 210) {document.form12.elements[1].style.color ="black"}
+		else {document.form12.elements[1].style.color ="red"};
+		if (document.form12.elements[2].value == 15) {document.form12.elements[2].style.color ="black"}
+		else {document.form12.elements[2].style.color ="red"};
+		if (document.form12.elements[3].value == 255) {document.form12.elements[3].style.color ="black"}
+		else {document.form12.elements[3].style.color ="red"};
+		if (document.form12.elements[4].value == 270) {document.form12.elements[4].style.color ="black"}
+		else {document.form12.elements[4].style.color ="red"};
+		if (document.form12.elements[5].value == 15) {document.form12.elements[5].style.color ="black"}
+		else {document.form12.elements[5].style.color ="red"};
+		if (document.form12.elements[6].value == "+") {document.form12.elements[6].style.color ="black"}
+		else {document.form12.elements[6].style.color ="red"};
+		if (document.form12.elements[7].value == 195) {document.form12.elements[7].style.color ="black"}
+		else {document.form12.elements[7].style.color ="red"};
+		if (document.form12.elements[8].value == 9) {document.form12.elements[8].style.color ="black"}
+		else {document.form12.elements[8].style.color ="red"};
+		if (document.form12.elements[9].value == 330) {document.form12.elements[9].style.color ="black"}
+		else {document.form12.elements[9].style.color ="red"};
+		if ((document.form12.elements[0].value == "ex12") && (document.form12.elements[1].value == 210)
+		&& (document.form12.elements[2].value == 15) && (document.form12.elements[3].value == 255) 
+		&& (document.form12.elements[4].value == 270) && (document.form12.elements[5].value == 15)
+		&& (document.form12.elements[6].value == "+") && (document.form12.elements[7].value == 195) 
+		&& (document.form12.elements[8].value == 9) && (document.form12.elements[9].value == 330)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction13(){
+		if (document.form13.elements[0].value == 350) {document.form13.elements[0].style.color ="black"}
+		else {document.form13.elements[0].style.color ="red"};
+		if (document.form13.elements[1].value == 371) {document.form13.elements[1].style.color ="black"}
+		else {document.form13.elements[1].style.color ="red"};
+		if (document.form13.elements[2].value == "ex13") {document.form13.elements[2].style.color ="black"}
+		else {document.form13.elements[2].style.color ="red"};
+		if (document.form13.elements[3].value == 330) {document.form13.elements[3].style.color ="black"}
+		else {document.form13.elements[3].style.color ="red"};
+		if (document.form13.elements[4].value == 1.06) {document.form13.elements[4].style.color ="black"}
+		else {document.form13.elements[4].style.color ="red"};
+		if (document.form13.elements[5].value == 330) {document.form13.elements[5].style.color ="black"}
+		else {document.form13.elements[5].style.color ="red"};
+		if (document.form13.elements[6].value == "x") {document.form13.elements[6].style.color ="black"}
+		else {document.form13.elements[6].style.color ="red"};
+		if (document.form13.elements[7].value == 1.06) {document.form13.elements[7].style.color ="black"}
+		else {document.form13.elements[7].style.color ="red"};
+		if (document.form13.elements[8].value == "n-1") {document.form13.elements[8].style.color ="black"}
+		else {document.form13.elements[8].style.color ="red"};
+		if (document.form13.elements[9].value == 6) {document.form13.elements[9].style.color ="black"}
+		else {document.form13.elements[9].style.color ="red"};
+		if (document.form13.elements[10].value == 330) {document.form13.elements[10].style.color ="black"}
+		else {document.form13.elements[10].style.color ="red"};
+		if (document.form13.elements[11].value == "x") {document.form13.elements[11].style.color ="black"}
+		else {document.form13.elements[11].style.color ="red"};
+		if (document.form13.elements[12].value == 1.06) {document.form13.elements[12].style.color ="black"}
+		else {document.form13.elements[12].style.color ="red"};
+		if (document.form13.elements[13].value == 5) {document.form13.elements[13].style.color ="black"}
+		else {document.form13.elements[13].style.color ="red"};
+		if (document.form13.elements[14].value == 442) {document.form13.elements[14].style.color ="black"}
+		else {document.form13.elements[14].style.color ="red"};
+		if (document.form13.elements[15].value == 9) {document.form13.elements[15].style.color ="black"}
+		else {document.form13.elements[15].style.color ="red"};
+		if (document.form13.elements[16].value == 2030) {document.form13.elements[16].style.color ="black"}
+		else {document.form13.elements[16].style.color ="red"};
+		if ((document.form13.elements[0].value == 350) && (document.form13.elements[1].value == 371)
+		&& (document.form13.elements[2].value == "ex13") && (document.form13.elements[3].value == 330) 
+		&& (document.form13.elements[4].value == 1.06) && (document.form13.elements[5].value == 330)
+		&& (document.form13.elements[6].value == "x") && (document.form13.elements[7].value == 1.06) 
+		&& (document.form13.elements[8].value == "n-1") && (document.form13.elements[9].value == 6) 
+		&& (document.form13.elements[10].value == 330) && (document.form13.elements[11].value == "x")
+		&& (document.form13.elements[12].value == 1.06) && (document.form13.elements[13].value == 5)
+		&& (document.form13.elements[14].value == 442) && (document.form13.elements[15].value == 9)
+		&& (document.form13.elements[16].value == 2030)){
+			alert("Bien, vous venez de terminer la léçon.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}		
+  </script>
+  
+</head>
+<body onload="cache();">
+<header>Les suites numériques: les suites géométriques (Programme 2021) .
+<h1>Auteur: Daniel GENELLE &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(Optimisé pour Mozilla Firefox.)&nbsp;&nbsp;
+	<div id="fermer"><input value="Fermer cette feuille de cours en action." onclick="window.close()"  type="button"></div>
+	</h1 >
+</header>
+
+<center><p class="consigne">Pour pouvoir lire les mots de vocabulaire cachés (fond jaune), il suffit de passer la souris sur le mot.<br>
+</center></p>
+<center><div id = "Part0">
+<h2><souligne>Sommaire</souligne></h2>
+</div></center>
+<h3>
+<sommaire><a href= "Suite_geometrique_NP_2021.html#Part1">I)	Rappels de première :</a></sommaire><br>
+<sommaire1><a href= "Suite_geometrique_NP_2021.html#Part1">1)	Suites numériques :</a></sommaire1><br>
+<sommaire1><a href= "Suite_geometrique_NP_2021.html#Part2">2)	Suites arithmétiques :</a></sommaire1><br>
+<sommaire1><a href= "Suite_geometrique_NP_2021.html#Part3">3)	Problème : </a></sommaire1><br>
+<sommaire><a href= "Suite_geometrique_NP_2021.html#Part4">II)	Suites géométriques :</a></sommaire><br>
+<sommaire1><a href= "Suite_geometrique_NP_2021.html#Part4">1)	Activité :</a></sommaire1><br>
+<sommaire1><a href= "Suite_geometrique_NP_2021.html#Part5">2)	Définition :</a></sommaire1><br>
+<sommaire1><a href= "Suite_geometrique_NP_2021.html#Part6">3)	Calcul du terme d’une suite géométrique connaissant le premier terme.</a></sommaire1><br>
+<sommaire1><a href= "Suite_geometrique_NP_2021.html#Part7">4)	Sens de variation d’une suite géométrique :</a></sommaire1><br>
+<sommaire1><a href= "Suite_geometrique_NP_2021.html#Part8">5)	Représentation graphique d’une suite géométrique :</a></sommaire1><br>
+<sommaire1><a href= "Suite_geometrique_NP_2021.html#Part9">6)	Somme des termes d’une suite géométrique :</a></sommaire1><br>
+<sommaire1><a href= "Suite_geometrique_NP_2021.html#Part9a">7)	Rappels : Coefficient multiplicateur associé à un pourcentage :</a></sommaire1><br>
+<sommaire><a href= "Suite_geometrique_NP_2021.html#Part10">III)	Exercices :</a></sommaire><br>
+<sommaire1><a href= "Suite_geometrique_NP_2021.html#Part10">Exercice N°1 :</a></sommaire1><br>
+<sommaire1><a href= "Suite_geometrique_NP_2021.html#Part11">Exercice N°2 :</a></sommaire1><br>
+<sommaire1><a href= "Suite_geometrique_NP_2021.html#Part12">Exercice N°3 :</a></sommaire1><br>
+<sommaire1><a href= "Suite_geometrique_NP_2021.html#Part13">Exercice N°4 :</a></sommaire1><br>
+<sommaire1><a href= "Suite_geometrique_NP_2021.html#Part14">Exercice N°5 :</a></sommaire1><br>
+<sommaire1><a href= "Suite_geometrique_NP_2021.html#Part15">Exercice N°6 :</a></sommaire1><br>
+</h3>
+<div id = "Part1">
+<h2><souligne>I)	Rappels de première :</souligne></h2>
+<h2><souligne2>1)	Suites numériques :</souligne2></h2>
+</div>
+<h3>
+<grand>&#9786;</grand> Une <u>suite numérique</u>, notée u<sub>n</sub>, est une suite de nombres dont les termes successifs sont notés  
+U<sub>0</sub>, U<sub>1</sub>, U<sub>2</sub>, … U<sub>n</sub>.  <span class="rouge">(n &#8712; &#8469;, cela signifie que n est un entier naturel, il ne peut prendre que les valeurs entières 0, 1, 2, ………)</span><br>
+U<sub>0</sub> est le terme de rang <span class="rouge">&nbsp;&nbsp;0&nbsp;&nbsp;</span>.<br>
+U<sub>1</sub> est le terme de rang <span class="rouge">&nbsp;&nbsp;1&nbsp;&nbsp;</span>.<br>
+......<br>
+U<sub>n</sub> est le terme de rang <span class="rouge">&nbsp;&nbsp;n&nbsp;&nbsp;</span>.   <rouge>(On prononce « U<sub>n</sub> » ou « U indice n », on utilise la lettre n comme naturel.)</rouge>.<br>
+U<sub>n-1</sub> est le terme qui <span class="rouge">précède</span> U<sub>n</sub>.<br>
+U<sub>n+1</sub> est le terme qui <span class="rouge">suit</span> U<sub>n</sub>.<br><br>
+<grand>&#9786;</grand> Une suite numérique est définie :<br>
+ - Soit à l’aide d’une <span class="rouge">formule générale : u<sub>n</sub> = f(n)</span>, où f est une fonction définie sur un ensemble de nombres entiers n. (Ex : u<sub>n</sub> = 5 – 2n)<br>
+ - Soit à l’aide d’une <span class="rouge">relation de récurrence</span> qui exprime le premier terme de la suite u<sub>1</sub> et le terme u<sub>n+1</sub> en fonction de u<sub>n</sub>. (Ex : u<sub>1</sub> = 2 et u<sub>n+1</sub> = 3u<sub>n</sub> + 0,5)<br><br>
+<grand>&#9786;</grand> Une suite est représentée, dans le plan rapporté à un repère, par des points de coordonnées <span class="rouge">(n ; U<sub>n</sub>)</span>.<br><br>
+<grand>&#9786;</grand> La suite u<sub>n</sub> est <span class="rouge">croissante</span> signifie que pour tout entier n, on a <span class="rouge">u<sub>n+1</sub> &#8805; u<sub>n</sub></span>.<br><br>
+<decale>La suite u<sub>n</sub> est <span class="rouge">décroissante</span> signifie que pour tout entier n, on a <span class="rouge">u<sub>n+1</sub> &#8804; u<sub>n</sub></span>.</decale><br><br>
+</h3>
+<center><sommaire><a href= "Suite_geometrique_NP_2021.html#Part0">Retour au sommaire</a></sommaire><br></center>
+<div id = "Part2">
+<h2><souligne2>2)	Suites arithmétiques :</souligne2></h2>
+</div>
+<h3>
+<grand>&#9786;</grand> Une suite <u>arithmétique</u> est une suite de nombres, chacun d’eux s’obtient en <span class="rouge">ajoutant</span> au précédent un nombre constant appelé <span class="rouge">raison</span>.<br><br>
+<u>Notation : </u>Dans une suite les termes sont notés u<sub>1</sub>, u<sub>2</sub>, u<sub>3</sub>, …… u<sub>n</sub> .<br><br>
+u<sub>1</sub> est le <span class="rouge">premier</span> terme (Parfois le premier terme est u<sub>0</sub>, ce qui veut dire que le quatrième terme par exemple est <span class="rouge">u<sub>3</sub></span>).<br>
+u<sub>n</sub> est le terme de rang <span class="rouge">&nbsp;&nbsp;n&nbsp;&nbsp;</span>,   u<sub>n + 1</sub> = <span class="rouge">u<sub>n</sub> + r</span>.<br>
+La raison est notée <span class="rouge">&nbsp;&nbsp;r&nbsp;&nbsp;</span> .<br><br>
+<grand>&#9786;</grand> <u>Calcul d’un terme d’une suite arithmétique connaissant le premier terme :</u><br><br>
+<decale3>u<sub>n</sub> = <span class="rouge">u<sub>1</sub> + (n - 1)r (Attention le premier terme est u<sub>1</sub>.)</span></decale3><br><br>
+<decale3>u<sub>n</sub> = <span class="rouge">u<sub>0</sub> + nr	(Attention le premier terme est u<sub>0</sub>.)</span></decale3><br><br>
+<rouge>Conseil: regarde la vidéo ci-dessous de la série m@ths et ticques.</rouge><br>
+<a href="https://www.youtube.com/watch?v=6O0KhPMHvBA" title="Déterminer l’expression générale d’une suite arithmétique  " target="_blank">Vidéo : Déterminer l’expression générale d’une suite arithmétique   ( 6 min 09 )</a><br><br>
+<grand>&#9786;</grand> La représentation graphique d’une suite arithmétique est <span class="rouge">une série de points alignés</span> sur une 
+droite de <span class="rouge">coefficient directeur r</span> et <span class="rouge">d’ordonnée à l’origine u<sub>0</sub></span>.<br><br>
+<grand>&#9786;</grand> <u>Variation d’une suite arithmétique :</u><br><br>
+Une suite arithmétique est croissante si <span class="rouge">r > 0</span>.<br>
+Une suite arithmétique est décroissante si <span class="rouge">r < 0</span>.<br><br>
+<grand>&#9786;</grand> Pour calculer la somme des termes d’une suite arithmétique, on utilise la formule :<br><br>
+<center>S = <table class = "fraction" id ="rouge">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">&nbsp;nombre de termes x (premier terme + dernier terme)<br>&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;
+				</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; ">2</td>
+        </tr>
+</table> .</center><br><br>
+</h3>
+<center><sommaire><a href= "Suite_geometrique_NP_2021.html#Part0">Retour au sommaire</a></sommaire><br></center>
+<div id = "Part3">
+<h2><souligne2>3)	Problème :</souligne2> Restauration collective.</h2>
+</div>
+<h3>
+Une société de restauration collective a été créée au début du mois de septembre. Cette société commercialise des 
+plats bios préparés. Elle a vendu 6 540 repas en septembre, elle estime que le nombre de repas augmentera de 130 repas 
+par mois pendant les trois années à venir.<br>
+On désigne par u<sub>1</sub> le nombre de repas vendus en septembre, u<sub>2</sub> le nombre de repas vendus en octobre etc.<br>
+<center><p class="consigne">Répondre aux questions:
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction1()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_suite_geometrique.html#aide_suite_geometrique_1')" type="button"> <rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form1">
+a)	Calculer les termes u<sub>1</sub>, u<sub>2</sub> et u<sub>3</sub>.<br><br>
+<center>u<sub>1</sub> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+u<sub>2</sub> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+u<sub>3</sub> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</center><br><br>
+b)	Quelle est la nature de la suite un ? Donner sa raison et son premier terme.<br><br>
+<center>La suite u<sub>n</sub> est une suite <select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex11'>quelconque</option>
+<option value = 'ex12'>arithmétique</option><option value = 'ex13'>géométrique</option></select> de raison r = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> 
+et de premier terme u<sub>1</sub> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">.</center><br><br>
+c)	Calculer u<sub>36</sub>.<br><br>
+<center>u<sub>36</sub> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);">.</center><br><br>
+d)	On admet que la somme des n premiers termes de cette suite u<sub>n</sub> est donnée par la relation S<sub>n</sub> = 
+<table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">&nbsp;n
+				<br>&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; ">2</td>
+        </tr>
+</table>(u<sub>1</sub> + u<sub>n</sub>). <br>
+Calculer le nombre total de repas vendus sur trois années si les hypothèses de la société s’avéraient exactes. 
+<rouge>(Compléter la formule avec les nombres dans l'ordre d'apparition des termes de cette même formule...)</rouge><br><br>
+<center>S<sub><input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"></sub> = <table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">&nbsp;<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">
+				<br>&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; "><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+        </tr>
+</table>(<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> 
+				+ <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">) = <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);">.<br><br>
+</center></form>
+</h3>
+<center><sommaire><a href= "Suite_geometrique_NP_2021.html#Part0">Retour au sommaire</a></sommaire><br></center>
+<div id = "Part4">
+<h2><souligne>II)	Suites géométriques :</souligne></h2>
+<h2><souligne2>1)	Activité :</souligne2></h2>
+</div>
+<h3>
+Une préparation culinaire est stockée dans de mauvaises conditions d’hygiène. Lorsque la chaine du froid est rompue, 
+le nombre de bactéries augmente considérablement.<br>
+Le nombre de bactéries présentes dans ce type de préparation est de 12 au moment de la rupture du froid. On note u<sub>1</sub> ce nombre initial de bactéries. 
+On mesure toutes les 20 min l’évolution de ce nombre de bactéries.<br>
+On note u<sub>2</sub> le nombre de bactéries au bout de 20 min, u<sub>3</sub> au bout de 40 min etc. Les valeurs 
+mesurées sont les suivantes :<br><br>
+u<sub>2</sub> = 24&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;u<sub>3</sub> = 48&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;u<sub>4</sub> = 96&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;u<sub>5</sub> = 192.<br><br>
+<center><p class="consigne">Répondre aux questions:
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction2()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_suite_geometrique.html#aide_suite_geometrique_2')" type="button"> <rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form2">
+Calculer les rapports : &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;  
+<table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">&nbsp;u<sub>2</sub>
+				<br>&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; ">u<sub>1</sub></td>
+        </tr>
+</table> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">&nbsp;u<sub>3</sub>
+				<br>&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; ">u<sub>2</sub></td>
+        </tr>
+</table> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">&nbsp;u<sub>4</sub>
+				<br>&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; ">u<sub>3</sub></td>
+        </tr>
+</table> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">&nbsp;u<sub>5</sub>
+				<br>&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; ">u<sub>4</sub></td>
+        </tr>
+</table> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"><br><br>
+Que pouvez dire de ces rapports ?<br><br>
+<center>Ces rapports sont égaux à <input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"><br><br></center>
+Compléter les égalités :<br><br>
+<center>u<sub>2</sub> = u<sub>1</sub> x <input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+u<sub>3</sub> = u<sub>2</sub> x <input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+u<sub>4</sub> = u<sub>3</sub> x <input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+u<sub>5</sub> = u<sub>4</sub> x <input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"></center><br><br>
+Les thermes u<sub>1</sub>, u<sub>2</sub>, u<sub>3</sub>, u<sub>4</sub> et u<sub>5</sub> pris dans cet ordre forment une suite 
+<select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex11'>quelconque</option>
+<option value = 'ex12'>arithmétique</option><option value = 'ex13'>géométrique</option></select> de premier terme u<sub>1</sub> = 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"> et de 
+raison q = <input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);">.<br><br>
+</form>
+</h3>
+<center><sommaire><a href= "Suite_geometrique_NP_2021.html#Part0">Retour au sommaire</a></sommaire><br></center>
+<div id = "Part5">
+<h2><souligne2>2)	Définition :</souligne2></h2>
+</div>
+<h3>
+<grand>&#9786;</grand> Une suite u<sub>n</sub> est géométrique lorsque chaque terme est obtenu <span class="rouge">en multipliant le terme précédent</span> par un même 
+nombre appelé <span class="rouge">raison</span>. Ce nombre est souvent noté <span class="rouge">&nbsp;&nbsp;q&nbsp;&nbsp;</span> (En bac pro, ce nombre sera toujours positif).<br>
+<span class="rouge">u<sub>n + 1</sub> = u<sub>n</sub> x q</span> pour tout nombre n entier.<br><br>
+<rouge>Conseil: regarde la vidéo ci-dessous de la série m@ths et ticques.</rouge><br>
+<a href="https://www.youtube.com/watch?v=pHq6oClOylU" title="Reconnaitre la nature d'une suite " target="_blank">Vidéo : Reconnaitre la nature d'une suite  ( 6 min 45 )</a><br><br>
+</h3>
+<center><sommaire><a href= "Suite_geometrique_NP_2021.html#Part0">Retour au sommaire</a></sommaire><br></center>
+<div id = "Part6">
+<h2><souligne2>3)	Calcul du terme d’une suite géométrique connaissant le premier terme.</souligne2></h2>
+</div>
+<h3>
+On considère la suite géométrique u<sub>n</sub> de premier terme u<sub>1</sub> et de raison q. Ecrire les termes 
+suivants en fonction de u<sub>1</sub>, puis vous généraliserez l’expression (on utilisera le point comme symbole de 
+multiplication).<br><br>
+<center><table border="0" cellpadding="2" cellspacing="2" >
+<tr>
+<td>1<sup>er</sup> terme</td>
+<td>u<sub>1</sub></td>
+<td>u<sub>0</sub></td>
+</tr>
+<tr>
+<td>2<sup>ème</sup> terme</td>
+<td>u<sub>2</sub> = <span class="rouge">u<sub>1</sub>.q</span></td>
+<td>u<sub>1</sub> = <span class="rouge">u<sub>0</sub>.q</span></td>
+</tr>
+<tr>
+<td>3<sup>ème</sup> terme</td>
+<td>u<sub>3</sub> = <span class="rouge">u<sub>2</sub>.q = u<sub>1</sub>.q.q = u<sub>1</sub>.q<sup>2</sup></span></td>
+<td>u<sub>2</sub> = <span class="rouge">u<sub>1</sub>.q = u<sub>0</sub>.q.q = u<sub>0</sub>.q<sup>2</sup></span></td>
+</tr>
+<tr>
+<td>4<sup>ème</sup> terme&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </td>
+<td>u<sub>4</sub> = <span class="rouge">u<sub>3</sub>.q = u<sub>1</sub>.q<sup>2</sup>.q = u<sub>1</sub>.q<sup>3</sup></span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </td>
+<td>u<sub>3</sub> = <span class="rouge">u<sub>2</sub>.q = u<sub>0</sub>.q<sup>2</sup>.q = u<sub>0</sub>.q<sup>3</sup></span></td>
+</tr>
+<tr>
+<td align ="center">:</td>
+<td align ="center">:</td>
+<td align ="center">:</td>
+</tr>
+<tr>
+<td>n<sup>ème</sup> terme</td>
+<td>u<sub>n</sub> = <span class="rouge">u<sub>1</sub>.q<sup>n-1</sup></span></td>
+<td>u<sub>n</sub> = <span class="rouge">u<sub>0</sub>.q<sup>n</sup></span></td>
+</tr>
+</table></center><br><br>
+<grand>&#9786;</grand> Si u<sub>n</sub> est une suite géométrique de raison q.<br>
+Lorsque le premier terme de la suite est u<sub>1</sub>, alors le n<sup>ème</sup> terme u<sub>n</sub> = <span class="rouge">u<sub>1</sub>.q<sup>n-1</sup></span>.<br>
+Lorsque le premier terme de la suite est u<sub>0</sub>, alors le n<sup>ème</sup> terme u<sub>n</sub> = <span class="rouge">u<sub>0</sub>.q<sup>n</sup></span>.<br><br>
+</h3>
+<rouge>Conseil: regarde la vidéo ci-dessous de la série m@ths et ticques.</rouge><br>
+<a href="https://www.youtube.com/watch?v=WTmdtbQpa0c" title="Déterminer l’expression générale d’une suite géométrique  " target="_blank">Vidéo : Déterminer l’expression générale d’une suite géométrique   ( 5 min 23 )</a><br><br>
+<center><sommaire><a href= "Suite_geometrique_NP_2021.html#Part0">Retour au sommaire</a></sommaire><br></center>
+<div id = "Part7">
+<h2><souligne2>4)	Sens de variation d’une suite géométrique :</souligne2></h2>
+</div>
+<h3>
+<decale2>a)	Observons l’évolution les termes d’une suite géométrique en fonction de q si u<sub>0</sub> > 0.</decale2><br><br>
+<center><p class="consigne">Dans les cas suivants, donner les quatre premiers termes des suites géométriques de premier terme u<sub>0</sub> = 3 et indiquer si la suite de nombre est croissante, constante ou décroissante. 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction3()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_suite_geometrique.html#aide_suite_geometrique_3')" type="button"> <rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form3"><center>
+Si q = 0,5&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;u<sub>0</sub> = 3&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;u<sub>1</sub> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+u<sub>2</sub> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+u<sub>3</sub> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"><br><br>	
+La suite est <select name = 'ex2'> <option value = 'ex20'></option> <option value = 'ex21'>croissante</option>
+<option value = 'ex22'>constante</option><option value = 'ex23'>décroissante</option></select><br><br>
+Si q = 1&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;u<sub>0</sub> = 3&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;u<sub>1</sub> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+u<sub>2</sub> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+u<sub>3</sub> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"><br><br>	
+La suite est <select name = 'ex2'> <option value = 'ex20'></option> <option value = 'ex21'>croissante</option>
+<option value = 'ex22'>constante</option><option value = 'ex23'>décroissante</option></select><br><br>
+Si q = 4&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;u<sub>0</sub> = 3&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;u<sub>1</sub> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+u<sub>2</sub> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+u<sub>3</sub> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"><br><br>	
+La suite est <select name = 'ex2'> <option value = 'ex20'></option> <option value = 'ex21'>croissante</option>
+<option value = 'ex22'>constante</option><option value = 'ex23'>décroissante</option></select><br><br>
+</center></form>
+<decale2>b)	Observons l’évolution les termes d’une suite géométrique en fonction de q si u<sub>0</sub> < 0.</decale2><br><br>
+<center><p class="consigne">Dans les cas suivants, donner les quatre premiers termes des suites géométriques de premier terme u<sub>0</sub> = -3 et indiquer si la suite de nombre est croissante, constante ou décroissante. 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction4()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_suite_geometrique.html#aide_suite_geometrique_4')" type="button"> <rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form4"><center>
+Si q = 0,5&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;u<sub>0</sub> = -3&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;u<sub>1</sub> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+u<sub>2</sub> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+u<sub>3</sub> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);"><br><br>	
+La suite est <select name = 'ex2'> <option value = 'ex20'></option> <option value = 'ex21'>croissante</option>
+<option value = 'ex22'>constante</option><option value = 'ex23'>décroissante</option></select><br><br>
+Si q = 1&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;u<sub>0</sub> = -3&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;u<sub>1</sub> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+u<sub>2</sub> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+u<sub>3</sub> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"><br><br>	
+La suite est <select name = 'ex2'> <option value = 'ex20'></option> <option value = 'ex21'>croissante</option>
+<option value = 'ex22'>constante</option><option value = 'ex23'>décroissante</option></select><br><br>
+Si q = 4&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;u<sub>0</sub> = -3&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;u<sub>1</sub> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+u<sub>2</sub> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+u<sub>3</sub> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"><br><br>	
+La suite est <select name = 'ex2'> <option value = 'ex20'></option> <option value = 'ex21'>croissante</option>
+<option value = 'ex22'>constante</option><option value = 'ex23'>décroissante</option></select><br><br>
+</center></form>
+<grand>&#9786;</grand> Le sens de variation d’une suite géométrique est donné dans le tableau suivant :<br><br>
+<center><table border="2" cellpadding="2" cellspacing="2" >
+<tr>
+<th></th>
+<th>0 < q < 1</th>
+<th>q = 1</th>
+<th>q > 1</th>
+</tr>
+<tr>
+<th>&nbsp;&nbsp;u<sub>0</sub> > 0&nbsp;&nbsp;</th>
+<td align ="center"><span class="rouge">décroissante</span></td>
+<td align ="center"><span class="rouge">constante</span></td>
+<td align ="center"><span class="rouge">croissante</span></td>
+</tr>
+<tr>
+<th>&nbsp;&nbsp;u<sub>0</sub> < 0&nbsp;&nbsp;</th>
+<td align ="center"><span class="rouge">croissante</span></td>
+<td align ="center"><span class="rouge">constante</span></td>
+<td align ="center"><span class="rouge">décroissante</span></td>
+</tr>
+<tr>
+</table></center><br><br>
+</h3>
+<center><sommaire><a href= "Suite_geometrique_NP_2021.html#Part0">Retour au sommaire</a></sommaire><br></center>
+<div id = "Part8">
+<h2><souligne2>5)	Représentation graphique d’une suite géométrique :</souligne2></h2>
+</div>
+<h3>
+<center><p class="consigne">On considère la suite géométrique u<sub>n</sub> de premier terme u<sub>0</sub> = 2 et de raison q = 3. Répondre aux questions.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction5()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_suite_geometrique.html#aide_suite_geometrique_5')" type="button"> <rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+Calculer les cinq premiers termes de la suite.<br><br>
+<form name="form5"><center>
+u<sub>0</sub> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+u<sub>1</sub> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+u<sub>2</sub> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+u<sub>3</sub> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+u<sub>4</sub> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"><br><br>	
+</center></form>
+Représenter les points de cette suite sur le graphique suivant (attention, on ne relie pas les points car n &#8712; &#8469;):<br><br>
+<rouge>Pour placer les points, cliquer sur le point et sans lâcher le clic, le déplacer le plus prés possible de sa valeur. Pour corriger le graphique cliquer sur correction en desous de celui-ci...</rouge><br><br>
+<center><div id="box1" class="jxgbox" style="width:600px;  height:600px;"></div>
+<div><script>
+ var bd1 = JXG.JSXGraph.initBoard("box1", {boundingbox: [-1, 180, 6, -10],  axis:true, grid:true, showFullscreen: true, });
+ 
+ var  u0 = bd1.create('point',[0,0], {name:'u<sub>0</sub>', face:'x'});
+ var  u1 = bd1.create('point',[1,0], {name:'u<sub>1</sub>', face:'x'});
+ var  u2 = bd1.create('point',[2,0], {name:'u<sub>2</sub>', face:'x'});
+ var  u3 = bd1.create('point',[3,0], {name:'u<sub>3</sub>', face:'x'});
+ var  u4 = bd1.create('point',[4,0], {name:'u<sub>4</sub>', face:'x'});
+  
+	
+	bd1.on('move', function(){
+        u0.moveTo([0, u0.Y()]);
+        u1.moveTo([1, u1.Y()]);
+		u2.moveTo([2, u2.Y()]);
+        u3.moveTo([3, u3.Y()]);
+		u4.moveTo([4, u4.Y()]);
+       			
+});
+function Valeur1(){
+total1=0;
+if ((u0.Y() > 1.5) && (u0.Y() < 2.5))
+{total1+=1}
+else{alert("Le point u0 est mal placé...")};
+if ((u1.Y() > 5.5) && (u1.Y() < 6.5))
+{total1+=1}
+else{alert("Le point u1 est mal placé...")};
+if ((u2.Y() > 17.5) && (u2.Y() < 18.5))
+{total1+=1}
+else{alert("Le point u2 est mal placé...")};
+if ((u3.Y() > 53.5) && (u3.Y() < 54.5))
+{total1+=1}
+else{alert("Le point u3 est mal placé...")};
+if ((u4.Y() > 161.5) && (u4.Y() < 162.5))
+{total1+=1}
+else{alert("Le point u4 est mal placé...")};
+if (total1 == 5)
+{alert("Bien, votre graphique est correct...")}
+else{alert("Il faut corriger le(s) point(s)  mal placé(s)...")};	
+}
+</script></div><br>
+<input value="Correction du graphique" onclick="Valeur1()" type="button"></center><br><br>
+</h3>
+<center><sommaire><a href= "Suite_geometrique_NP_2021.html#Part0">Retour au sommaire</a></sommaire><br></center>
+<div id = "Part9">
+<h2><souligne2>6)	Somme des termes d’une suite géométrique :</souligne2></h2>
+</div>
+<h3>
+<grand>&#9786;</grand> La somme des termes consécutifs d’une suite géométrique est donnée par la formule :<br>
+<center>S = <table class = "fraction" id ="rouge">
+        <tr>
+				<td >Premier terme x </td>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">&nbsp;(1 - q<sup>nombre de termes</sup>)
+				<br>&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;<br>
+				(1 - q)</td>
+		</tr>
+		
+</table>.<br>
+<h1>(Pensez à mettre des parenthèses au numérateur et au dénominateur afin d'éviter les problèmes de priorités des opérations.) </h1></center><br><br>
+<center><p class="consigne"><u>Exemple :</u> Calculer la somme des cinq premiers termes de la suite précédente. <rouge>On mettra les opérateurs + ou - dans les cases vertes et les puissances dans les cases rouges.</rouge>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction6()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_suite_geometrique.html#aide_suite_geometrique_6')" type="button"> <rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form6"><center>
+S = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> x <table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">&nbsp;(<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">&nbsp;<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">
+				<sup><input style = "text-align: center; background-color:rgb(255, 127, 80)" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"></sup>)
+				<br>&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; ">(<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">&nbsp;<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">)</td>
+        </tr>
+</table> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">.<br><br>
+</center></form>
+</h3>
+<center><sommaire><a href= "Suite_geometrique_NP_2021.html#Part0">Retour au sommaire</a></sommaire><br></center>
+<div id = "Part9a">
+<h2><souligne2>7)	Rappels : Coefficient multiplicateur associé à un pourcentage :</souligne2></h2>
+</div>
+<h3>
+<grand>&#9786;</grand>Lorsqu’un nombre augmente de t%, on multiplie ce nombre par <table class = "fraction" id ="rouge">
+        <tr>
+             <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">&nbsp;&nbsp;&nbsp;&nbsp;t<br>1 + &#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; ">&nbsp;&nbsp;&nbsp;&nbsp;100</td>
+		</tr>
+</table> <br>
+<decale>Lorsqu’un nombre diminue de t%, on multiplie ce nombre par <table class = "fraction" id ="rouge">
+        <tr>
+             <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">&nbsp;&nbsp;&nbsp;&nbsp;t<br>1 - &#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; ">&nbsp;&nbsp;&nbsp;&nbsp;100</td>
+		</tr>
+</table> </decale><br><br>
+<rouge>Conseil: regarde la vidéo ci-dessous de la série m@ths et ticques.</rouge><br>
+<a href="https://www.youtube.com/watch?v=UVXFEDUnSjI" title="Calculer une évolution   " target="_blank">Vidéo : Calculer une évolution   ( 5 min 06 )</a><br><br>
+
+</h3>
+<center><sommaire><a href= "Suite_geometrique_NP_2021.html#Part0">Retour au sommaire</a></sommaire><br></center>
+<div id = "Part10">
+<h2><souligne>III)	Exercices :</souligne></h2>
+<h2><souligne2>Exercice N°1 :</souligne2></h2>
+</div>
+<h3>
+<center><p class="consigne">Répondre aux questions. <rouge>On mettra les opérateurs + ou - dans les cases vertes et les puissances dans les cases rouges.</rouge>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction7()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_suite_geometrique.html#aide_suite_geometrique_7')" type="button"> <rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form7">
+Donner les quatre premiers termes d’une suite géométrique de premier terme 3,5 et de raison 3.<br><br>
+<center>u<sub>1</sub> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+u<sub>2</sub> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+u<sub>3</sub> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+u<sub>4</sub> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"><br><br>	
+</center>
+Calculer le dixième terme.<br><br>
+<center>u<sub>10</sub> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> x 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"><sup><input style = "text-align: center; background-color:rgb(255, 127, 80)" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"></sup> 
+= <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);">.<br><br> </center>
+Calculer la somme de ces dix premiers termes.<br><br>
+<center>
+S = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> x <table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">&nbsp;(<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">&nbsp;<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">
+				<sup><input style = "text-align: center; background-color:rgb(255, 127, 80)" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"></sup>)
+				<br>&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; ">(<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">&nbsp;<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">)</td>
+        </tr>
+</table> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);">.<br><br>
+</center>
+</form>
+</h3>
+<center><sommaire><a href= "Suite_geometrique_NP_2021.html#Part0">Retour au sommaire</a></sommaire><br></center>
+<div id = "Part11">
+<h2><souligne2>Exercice N°2 :</souligne2></h2>
+</div>
+<h3>
+<center><p class="consigne">Répondre aux questions. <rouge>On mettra les opérateurs + ou - dans les cases vertes et les puissances dans les cases rouges.</rouge>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction8()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_suite_geometrique.html#aide_suite_geometrique_8')" type="button"> <rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form8">
+Donner les quatre premiers termes d’une suite géométrique de premier terme 8 et de raison 1,25.<br><br>
+<center>u<sub>1</sub> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+u<sub>2</sub> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+u<sub>3</sub> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+u<sub>4</sub> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);"><br><br>	
+</center>
+Calculer le sixième terme (arrondir au millième).<br><br>
+<center>u<sub>6</sub> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);"> x 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);"><sup><input style = "text-align: center; background-color:rgb(255, 127, 80)" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"></sup> 
+= <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);">.<br><br> </center>
+Calculer la somme de ces six premiers termes (arrondir au centième).<br><br>
+<center>
+S = <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);"> x <table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">&nbsp;(<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">&nbsp;<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">
+				<sup><input style = "text-align: center; background-color:rgb(255, 127, 80)" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"></sup>)
+				<br>&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; ">(<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">&nbsp;<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">)</td>
+        </tr>
+</table> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);">.<br><br>
+</center>
+</form>
+</h3>
+<center><sommaire><a href= "Suite_geometrique_NP_2021.html#Part0">Retour au sommaire</a></sommaire><br></center>
+<div id = "Part12">
+<h2><souligne2>Exercice N°3 :</souligne2></h2>
+</div>
+<h3>
+<center><p class="consigne">Un responsable de magasin spécialisé en informatique voit ses ventes de tablettes numériques augmenter chaque année. Répondre aux questions. <rouge>On mettra les opérateurs + ou - dans les cases vertes et les puissances dans les cases rouges.</rouge>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction9()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_suite_geometrique.html#aide_suite_geometrique_9')" type="button"> <rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+Les ventes sont répertoriées dans le tableau suivant :<br><br>
+<center><table border="2" cellpadding="2" cellspacing="2" >
+<tr>
+<th>Années</th>
+<td align="center">2017</td>
+<td align="center">2018</td>
+<td align="center">2019</td>
+<td align="center">2020</td>
+</tr>
+<tr>
+<th>Nombre de tablettes vendues</th>
+<td align="center">2 000</td>
+<td align="center">2 200</td>
+<td align="center">2 387</td>
+<td align="center">2 626</td>
+</tr>
+</table></center><br><br>
+On constate que l’évolution du nombre de tablettes vendues est proche du modèle mathématique suivant :<br><br>
+<center><table border="2" cellpadding="2" cellspacing="2" >
+<tr>
+<th>Années</th>
+<td align="center">2017</td>
+<td align="center">2018</td>
+<td align="center">2019</td>
+<td align="center">2020</td>
+</tr>
+<tr>
+<th>Rang n</th>
+<td align="center">1</td>
+<td align="center">2</td>
+<td align="center">3</td>
+<td align="center">4</td>
+</tr>
+<tr>
+<th>Terme u<sub>n</sub></th>
+<td align="center">2 000</td>
+<td align="center">2 200</td>
+<td align="center">2 420</td>
+<td align="center">2 662</td>
+</tr>
+</table></center><br><br>
+<form name="form9">
+1)	Indiquer la nature, le premier terme et la raison de cette suite.<br><br>
+<center>C’est une suite <select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex11'>quelconque</option>
+<option value = 'ex12'>arithmétique</option><option value = 'ex13'>géométrique</option></select> de premier terme u<sub>1</sub> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);"> 
+et de raison q = <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);">.</center><br><br>
+2)	Calculer le terme de rang 8.<br><br>
+<center>u<sub>8</sub> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);">.</center><br><br>
+3)	Calculer la somme de ces 8 premiers termes (arrondir à l’unité).<br><br>
+<center>S = <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);">.</center><br><br>
+4)	Compléter la phrase.<br><br>
+Pour son bilan prévisionnel, le responsable souhaite vendre <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);"> 
+tablettes en 2024, le nombre de tablettes vendues sur la période 2017 – 2024 sera alors de <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);"> tablettes.<br><br>
+</form>
+</h3>
+<center><sommaire><a href= "Suite_geometrique_NP_2021.html#Part0">Retour au sommaire</a></sommaire><br></center>
+<div id = "Part13">
+<h2><souligne2>Exercice N°4 :</souligne2></h2>
+</div>
+<h3>
+<center><p class="consigne">Le tableau ci-dessous montre l’évolution du nombre d’écussons qui seront fabriqués par une grande marque de vêtements. Répondre aux questions. <rouge>On mettra les opérateurs + ou - dans les cases vertes et les puissances dans les cases rouges.</rouge>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction10()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_suite_geometrique.html#aide_suite_geometrique_10')" type="button"> <rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+Les ventes sont répertoriées dans le tableau suivant :<br><br>
+<center><table border="2" cellpadding="2" cellspacing="2" >
+<tr>
+<th>Années</th>
+<td align="center">2018</td>
+<td align="center">2019</td>
+<td align="center">2020</td>
+<td align="center">2021</td>
+<td align="center">2022</td>
+<td align="center">2023</td>
+</tr>
+<tr>
+<th>Nombre d'écussons u<sub>n</sub></th>
+<td align="center">u<sub>1</sub> = 5 000</td>
+<td align="center">u<sub>2</sub> = 5 500</td>
+<td align="center">u<sub>3</sub> = 6 050</td>
+<td align="center">u<sub>4</sub> = &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td align="center">u<sub>5</sub> = &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td align="center">u<sub>6</sub> = &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+</tr>
+</table></center><br><br>
+<form name="form10">
+1)	On admet que la production u<sub>n</sub> définie une suite géométrique. Déterminer la raison q de cette suite. 
+<rouge>Compléter les égalités avec les valeurs prises dans l'ordre d'apparition du tableau.</rouge><br><br>
+<center>q = <table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px"><input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);">
+				<br>&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; "><input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);"></td>
+        </tr>
+</table> = <table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px"><input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);">
+				<br>&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; "><input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);"></td>
+        </tr>
+</table> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);">.</center><br><br>
+2)	Calculer le nombre d’écussons u<sub>6</sub> qui sera fabriqué en 2023.<br><br>
+<center>u<sub>6</sub> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);"> écussons.</center><br><br>
+3)	Calculer l’accroissement annuel en pourcentage de la fabrication de cet écusson entre 2018 et 2019.<br><br>
+<center>Accroissement annuel = <table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">(<input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);"> - <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);">)
+				<br>&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; "><input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);"></td>
+        </tr>
+</table> x <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);"> = 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);"> soit <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);">%. </center><br><br>
+4)	Calculer le nombre total d’écussons fabriqués sur cette période de six ans.<br><br>
+<center>Nombre total = <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);"> écussons.</center><br><br>
+</form>
+</h3>
+<center><sommaire><a href= "Suite_geometrique_NP_2021.html#Part0">Retour au sommaire</a></sommaire><br></center>
+<div id = "Part14">
+<h2><souligne2>Exercice N°5 :</souligne2></h2>
+</div>
+<h3>
+<center><p class="consigne">La masse d’un bébé augmente d’environ 10% par mois durant sa première année de vie. Marc pesait 3,600 kg à sa naissance en mars. Répondre aux questions. 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction11()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_suite_geometrique.html#aide_suite_geometrique_11')" type="button"> <rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form11">
+1)	Déterminer le coefficient multiplicateur q correspondant à une augmentation de 10%.<br><br>
+<center>q = <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);">.</center><br><br>
+2)	Calculer la masse théorique de Marc pour sa visite médicale du 1<sup>er</sup> et du 2<sup>ème</sup> mois.<br><br>
+<center>Masse théorique pour le 1<sup>er</sup> mois = <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);"> kg.<br>
+Masse théorique pour le 2<sup>ème</sup> mois = <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);"> kg.</center><br><br>
+3)	Déterminer la masse de Marc à 12 mois (arrondir à l’unité).<br><br>
+<center>Masse à 12 mois = u<sub>0</sub> x q<sup><input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);"></sup> 
+= <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);"> kg</center>.<br><br>
+4)	Indiquer le rang correspondant aux 4 ans de Marc.<br><br>
+<center>Le rang correspondant aux 4 ans de Marc est <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);">.</center><br><br>
+5)	Si la masse évoluait toujours de la même manière, calculer la masse de Marc à 4 ans (arrondir à l’unité).<br><br>
+<center>Masse de Marc à 4 ans  = u<sub>0</sub> x q<sup><input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);"></sup> 
+= <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);"> kg.<br><br>
+Est-ce réaliste ? <select name = 'ex2'> <option value = 'ex20'></option> <option value = 'ex21'>Oui</option>
+<option value = 'ex22'>Non</option><option value = 'ex23'>On ne peut pas savoir</option></select>.</center><br><br>
+</form>
+</h3>
+<center><sommaire><a href= "Suite_geometrique_NP_2021.html#Part0">Retour au sommaire</a></sommaire><br></center>
+<div id = "Part15">
+<h2><souligne2>Exercice N°6 :</souligne2></h2>
+</div>
+<h3>
+<center><p class="consigne">Dans une médiathèque, la direction souhaite renouveler le stock disponible au prêt et augmenter le parc informatique (avec accès internet) mis à disposition du public. Pour trouver les moyens financiers, elle souhaite augmenter le nombre d’adhérents.<br>
+<u>Partie A :</u> Etude de l’évolution du nombre d’adhérents.<br>
+On étudie l’évolution du nombre d’adhérents en fonction du temps pour la première période passée.  
+ Répondre aux questions. 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction12()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_suite_geometrique.html#aide_suite_geometrique_12')" type="button"> <rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+Cette évolution est donnée dans le tableau suivant: <br><br>
+<center><table border="2" cellpadding="2" cellspacing="2" >
+<tr>
+<th>Années</th>
+<td align="center">2014</td>
+<td align="center">2015</td>
+<td align="center">2016</td>
+</tr>
+<tr>
+<th>Nombre d'adhérents</th>
+<td align="center">210</td>
+<td align="center">225</td>
+<td align="center">240</td>
+</tr>
+</table></center><br><br>
+On appelle u<sub>1</sub> le nombre d’adhérent en 2014 et u<sub>n</sub> le nombre d’adhérents pour l’année (2013 + n).<br><br>
+<form name="form12">
+1)	Indiquer la nature, le premier terme et la raison de cette suite.<br><br>
+<center>C’est une suite <select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex11'>quelconque</option>
+<option value = 'ex12'>arithmétique</option><option value = 'ex13'>géométrique</option></select> de premier terme u<sub>1</sub> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);"> 
+ et de raison r = <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);">.</center><br><br>
+2)	Calculer u<sub>4</sub> et u<sub>5</sub>.<br><br>
+<center>u<sub>4</sub> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);"> &nbsp;&nbsp;&nbsp;&nbsp;  
+u<sub>5</sub> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);">.</center><br><br>
+3)	Exprimer u<sub>n</sub> en fonction de n et donner le résultat sous la forme u<sub>n</sub> = an + b. <rouge>(On mettra les opérateurs + et - dans les cases vertes.)</rouge><br><br>
+<center> u<sub>n</sub> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">n&nbsp;
+<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">.</center><br><br>
+4)	Si ce modèle de croissance est valable jusqu’en 2022, quel sera le nombre d’adhérents en 2022 ?<br><br>
+<center>En 2022, u<sub><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></sub> = 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> adhérents.</center><br><br>
+</form>
+<center><p class="consigne"><u>Partie B :</u> Etude marketing<br>
+La direction décide de diminuer légèrement les tarifs d’adhésion afin de favoriser l’augmentation des adhérents. 
+Une étude marketing estime, qu’avec ces nouveaux tarifs, le nombre d’adhérents augmentera de 6% par an après 2022. 
+ Répondre aux questions. 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction13()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_suite_geometrique.html#aide_suite_geometrique_13')" type="button"> <rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+On appelle v<sub>1</sub> le nombre d’adhérents en 2022 et v<sub>n</sub> le nombre d’adhérents en (2021 + n). <br><br>
+<form name="form13">
+1)	Calculer v<sub>2</sub> et v<sub>3</sub>. Arrondir à l’unité.<br><br>
+<center>v<sub>2</sub> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> &nbsp;&nbsp;&nbsp;&nbsp;
+v<sub>3</sub> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">.</center><br><br>
+2)	Précisez la nature, le premier terme et la raison de cette suite numérique.<br><br>
+<center>C’est une suite <select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex11'>quelconque</option>
+<option value = 'ex12'>arithmétique</option><option value = 'ex13'>géométrique</option></select> de premier terme v<sub>1</sub> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);"> 
+ et de raison q = <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);">.</center><br><br>
+3)	Exprimez v<sub>n</sub> en fonction de n. <rouge>(On mettra les exposants dans la case rouge et l'opérateur x dans la case verte.)</rouge><br><br>
+<center>v<sub>n</sub>  = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">&nbsp;<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">
+				<sup><input style = "text-align: center; background-color:rgb(255, 127, 80)" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);"></sup>.</center><br><br>
+4)	Si ce modèle de croissance est valable jusqu’en 2027, quel sera le nombre d’adhérents en 2027 ?<br><br>
+<center>En 2027, u<sub><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></sub> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">&nbsp;<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">
+				<sup><input style = "text-align: center; background-color:rgb(255, 127, 80)" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"></sup> =  
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">	adhérents.</center><br><br>			
+5)	En supposant que l’augmentation d’adhérents suit ce rythme, en quelle année la médiathèque pourra-t-elle compter 525 adhérents. <rouge>(Utiliser le mode graphique de la calculatrice pour répondre à cette question.)</rouge><br><br>
+<center>Graphiquement, on trouve n = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">, 
+ce qui correspond à l'année <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">.</center><br><br>
+</form>
+</h3>
+<center><sommaire><a href= "Suite_geometrique_NP_2021.html#Part0">Retour au sommaire</a></sommaire><br></center>
+<br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
+</body>
+</html>

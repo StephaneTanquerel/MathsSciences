@@ -1,0 +1,1469 @@
+﻿<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html lang="fr">
+<?xml version="1.0" encoding="utf-8"?> 
+<head>
+ <meta charset="utf-8" />
+        <link rel="stylesheet" href="Stylestatistique_I.css" />
+  <title>Statistique I.</title>
+
+  <script type="text/javascript">
+   
+  function OnDragStart (target, evt)
+    {
+      evt.dataTransfer.effectAllowed = "copy";
+      evt.dataTransfer.setData("IdElement", target.id);
+      return false;
+    } 
+    function OnDropTarget (target, evt) {
+      var id = evt.dataTransfer.getData("IdElement");
+      evt.dataTransfer.dropEffect = "copy";
+      target.replaceChild(document.getElementById(id).cloneNode(true), target.childNodes[0]);
+      evt.preventDefault();
+      return false;  
+    }
+    function OnDropTargetOutils (target, evt){
+    	var image = new Image();
+    	image.src = localStorage.getItem('SrcCarte');
+    	image.id = localStorage.getItem('IdCarte');
+     	target.replaceChild(image, target.childNodes[0]);
+      	evt.preventDefault();
+      	return false;  
+    } 
+  
+function OuvrirFenetre(page) 
+	{
+	window.open(page,"popup","scrollbars=yes,left=50,width=400,height=500,");
+	}
+function fermer() { 
+	opener=self; 
+	self.close(); 
+	} 
+  
+function FuncBtnOver(Btn){
+if (Btn.className != 'FuncButtonDown'){Btn.className = 'FuncButtonUp';}
+}
+function FuncBtnOut(Btn){
+Btn.className = 'FuncButton';
+}
+function FuncBtnDown(Btn){
+Btn.className = 'FuncButtonDown';
+}
+function noVirgule(obj)
+{
+obj.value=obj.value.replace(/,/g,'.');
+obj.value=obj.value.replace(/ /g,'');
+}
+
+
+function correction1(){
+		if (document.form1.elements[0].value == "r1c") {document.form1.elements[0].style.color ="black"}
+		else {document.form1.elements[0].style.color ="red"};
+		if (document.form1.elements[1].value == "r1e") {document.form1.elements[1].style.color ="black"}
+		else {document.form1.elements[1].style.color ="red"};
+		if (document.form1.elements[2].value == "r1h") {document.form1.elements[2].style.color ="black"}
+		else {document.form1.elements[2].style.color ="red"};
+		if ((document.form1.elements[0].value == "r1c") && (document.form1.elements[1].value == "r1e")
+		&& (document.form1.elements[2].value == "r1h")){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction2(){
+		if (document.form2.elements[0].value == 0.167) {document.form2.elements[0].style.color ="black"}
+		else {document.form2.elements[0].style.color ="red"};
+		if (document.form2.elements[1].value == 60) {document.form2.elements[1].style.color ="black"}
+		else {document.form2.elements[1].style.color ="red"};
+		if (document.form2.elements[2].value == 40) {document.form2.elements[2].style.color ="black"}
+		else {document.form2.elements[2].style.color ="red"};
+		if (document.form2.elements[3].value == 0.333) {document.form2.elements[3].style.color ="black"}
+		else {document.form2.elements[3].style.color ="red"};
+		if (document.form2.elements[4].value == 30) {document.form2.elements[4].style.color ="black"}
+		else {document.form2.elements[4].style.color ="red"};
+		if (document.form2.elements[5].value == 90) {document.form2.elements[5].style.color ="black"}
+		else {document.form2.elements[5].style.color ="red"};
+		if (document.form2.elements[6].value == 0.042) {document.form2.elements[6].style.color ="black"}
+		else {document.form2.elements[6].style.color ="red"};
+		if (document.form2.elements[7].value == 15) {document.form2.elements[7].style.color ="black"}
+		else {document.form2.elements[7].style.color ="red"};
+		if (document.form2.elements[8].value == 15) {document.form2.elements[8].style.color ="black"}
+		else {document.form2.elements[8].style.color ="red"};
+		if (document.form2.elements[9].value == 10) {document.form2.elements[9].style.color ="black"}
+		else {document.form2.elements[9].style.color ="red"};
+		if (document.form2.elements[10].value == 0.083) {document.form2.elements[10].style.color ="black"}
+		else {document.form2.elements[10].style.color ="red"};
+		if (document.form2.elements[11].value == 30) {document.form2.elements[11].style.color ="black"}
+		else {document.form2.elements[11].style.color ="red"};
+		if (document.form2.elements[12].value == "r2c") {document.form2.elements[12].style.color ="black"}
+		else {document.form2.elements[12].style.color ="red"};
+		if (document.form2.elements[13].value == "r2g") {document.form2.elements[13].style.color ="black"}
+		else {document.form2.elements[13].style.color ="red"};
+		if (document.form2.elements[14].value == "r2d") {document.form2.elements[14].style.color ="black"}
+		else {document.form2.elements[14].style.color ="red"};
+		if (document.form2.elements[15].value == 41.6) {document.form2.elements[15].style.color ="black"}
+		else {document.form2.elements[15].style.color ="red"};
+		if ((document.form2.elements[0].value == 0.167) && (document.form2.elements[1].value == 60)
+		&& (document.form2.elements[2].value == 40) && (document.form2.elements[3].value == 0.333) 
+		&& (document.form2.elements[4].value == 30) && (document.form2.elements[5].value == 90)
+		&& (document.form2.elements[6].value == 0.042) && (document.form2.elements[7].value == 15) 
+		&& (document.form2.elements[8].value == 15) && (document.form2.elements[9].value == 10) 
+		&& (document.form2.elements[10].value == 0.083) && (document.form2.elements[11].value == 30)
+		&& (document.form2.elements[12].value == "r2c") && (document.form2.elements[13].value == "r2g") 
+		&& (document.form2.elements[14].value == "r2d") && (document.form2.elements[15].value == 41.6)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}	
+function correction3(){
+		if (document.form3.elements[0].value == "r3e") {document.form3.elements[0].style.color ="black"}
+		else {document.form3.elements[0].style.color ="red"};
+		if (document.form3.elements[1].value == "r3b") {document.form3.elements[1].style.color ="black"}
+		else {document.form3.elements[1].style.color ="red"};
+		if (document.form3.elements[2].value == "[18;25[") {document.form3.elements[2].style.color ="black"}
+		else {document.form3.elements[2].style.color ="red"};
+		if (document.form3.elements[3].value == 100) {document.form3.elements[3].style.color ="black"}
+		else {document.form3.elements[3].style.color ="red"};
+		if (document.form3.elements[4].value == 25) {document.form3.elements[4].style.color ="black"}
+		else {document.form3.elements[4].style.color ="red"};
+		if (document.form3.elements[5].value == 90) {document.form3.elements[5].style.color ="black"}
+		else {document.form3.elements[5].style.color ="red"};
+		if (document.form3.elements[6].value == "[25;30[") {document.form3.elements[6].style.color ="black"}
+		else {document.form3.elements[6].style.color ="red"};
+		if (document.form3.elements[7].value == 80) {document.form3.elements[7].style.color ="black"}
+		else {document.form3.elements[7].style.color ="red"};
+		if (document.form3.elements[8].value == 20) {document.form3.elements[8].style.color ="black"}
+		else {document.form3.elements[8].style.color ="red"};
+		if (document.form3.elements[9].value == 72) {document.form3.elements[9].style.color ="black"}
+		else {document.form3.elements[9].style.color ="red"};
+		if (document.form3.elements[10].value == "[30;35[") {document.form3.elements[10].style.color ="black"}
+		else {document.form3.elements[10].style.color ="red"};
+		if (document.form3.elements[11].value == 48) {document.form3.elements[11].style.color ="black"}
+		else {document.form3.elements[11].style.color ="red"};
+		if (document.form3.elements[12].value == 12) {document.form3.elements[12].style.color ="black"}
+		else {document.form3.elements[12].style.color ="red"};
+		if (document.form3.elements[13].value == 43.2) {document.form3.elements[13].style.color ="black"}
+		else {document.form3.elements[13].style.color ="red"};
+		if (document.form3.elements[14].value == "[35;40[") {document.form3.elements[14].style.color ="black"}
+		else {document.form3.elements[14].style.color ="red"};
+		if (document.form3.elements[15].value == 48) {document.form3.elements[15].style.color ="black"}
+		else {document.form3.elements[15].style.color ="red"};
+		if (document.form3.elements[16].value == 12) {document.form3.elements[16].style.color ="black"}
+		else {document.form3.elements[16].style.color ="red"};
+		if (document.form3.elements[17].value == 43.2) {document.form3.elements[17].style.color ="black"}
+		else {document.form3.elements[17].style.color ="red"};
+		if (document.form3.elements[18].value == "[40;45[") {document.form3.elements[18].style.color ="black"}
+		else {document.form3.elements[18].style.color ="red"};
+		if (document.form3.elements[19].value == 24) {document.form3.elements[19].style.color ="black"}
+		else {document.form3.elements[19].style.color ="red"};
+		if (document.form3.elements[20].value == 6) {document.form3.elements[20].style.color ="black"}
+		else {document.form3.elements[20].style.color ="red"};
+		if (document.form3.elements[21].value == 21.6) {document.form3.elements[21].style.color ="black"}
+		else {document.form3.elements[21].style.color ="red"};
+		if (document.form3.elements[22].value == "[45;55[") {document.form3.elements[22].style.color ="black"}
+		else {document.form3.elements[22].style.color ="red"};
+		if (document.form3.elements[23].value == 50) {document.form3.elements[23].style.color ="black"}
+		else {document.form3.elements[23].style.color ="red"};
+		if (document.form3.elements[24].value == 12.5) {document.form3.elements[24].style.color ="black"}
+		else {document.form3.elements[24].style.color ="red"};
+		if (document.form3.elements[25].value == 45) {document.form3.elements[25].style.color ="black"}
+		else {document.form3.elements[25].style.color ="red"};
+		if (document.form3.elements[26].value == "[55;80[") {document.form3.elements[26].style.color ="black"}
+		else {document.form3.elements[26].style.color ="red"};
+		if (document.form3.elements[27].value == 50) {document.form3.elements[27].style.color ="black"}
+		else {document.form3.elements[27].style.color ="red"};
+		if (document.form3.elements[28].value == 12.5) {document.form3.elements[28].style.color ="black"}
+		else {document.form3.elements[28].style.color ="red"};
+		if (document.form3.elements[29].value == 45) {document.form3.elements[29].style.color ="black"}
+		else {document.form3.elements[29].style.color ="red"};
+		if (document.form3.elements[30].value == 400) {document.form3.elements[30].style.color ="black"}
+		else {document.form3.elements[30].style.color ="red"};
+		if (document.form3.elements[31].value == 100) {document.form3.elements[31].style.color ="black"}
+		else {document.form3.elements[31].style.color ="red"};
+		if (document.form3.elements[32].value == 360) {document.form3.elements[32].style.color ="black"}
+		else {document.form3.elements[32].style.color ="red"};
+		if ((document.form3.elements[0].value == "r3e") && (document.form3.elements[1].value == "r3b")
+		&& (document.form3.elements[2].value == "[18;25[") && (document.form3.elements[3].value == 100) 
+		&& (document.form3.elements[4].value == 25) && (document.form3.elements[5].value == 90)
+		&& (document.form3.elements[6].value == "[25;30[") && (document.form3.elements[7].value == 80) 
+		&& (document.form3.elements[8].value == 20) && (document.form3.elements[9].value == 72) 
+		&& (document.form3.elements[10].value == "[30;35[") && (document.form3.elements[11].value == 48)
+		&& (document.form3.elements[12].value == 12) && (document.form3.elements[13].value == 43.2) 
+		&& (document.form3.elements[14].value == "[35;40[") && (document.form3.elements[15].value == 48)
+		&& (document.form3.elements[16].value == 12) && (document.form3.elements[17].value == 43.2) 
+		&& (document.form3.elements[18].value == "[40;45[") && (document.form3.elements[19].value == 24) 
+		&& (document.form3.elements[20].value == 6) && (document.form3.elements[21].value == 21.6)
+		&& (document.form3.elements[22].value == "[45;55[") && (document.form3.elements[23].value == 50) 
+		&& (document.form3.elements[24].value == 12.5) && (document.form3.elements[25].value == 45)
+		&& (document.form3.elements[26].value == "[55;80[") && (document.form3.elements[27].value == 50) 
+		&& (document.form3.elements[28].value == 12.5) && (document.form3.elements[29].value == 45) 
+		&& (document.form3.elements[30].value == 400) && (document.form3.elements[31].value == 100)
+		&& (document.form3.elements[32].value == 360)  ){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}	
+function correction4(){
+		if (document.form4.elements[0].value == "r4c") {document.form4.elements[0].style.color ="black"}
+		else {document.form4.elements[0].style.color ="red"};
+		if (document.form4.elements[1].value == "r4f") {document.form4.elements[1].style.color ="black"}
+		else {document.form4.elements[1].style.color ="red"};
+		if ((document.form4.elements[0].value == "r4c") && (document.form4.elements[1].value == "r4f")){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction5(){
+		if (document.form5.elements[0].value == "r5g") {document.form5.elements[0].style.color ="black"}
+		else {document.form5.elements[0].style.color ="red"};
+		if (document.form5.elements[1].value == "r5d") {document.form5.elements[1].style.color ="black"}
+		else {document.form5.elements[1].style.color ="red"};
+		if ((document.form5.elements[0].value == "r5g") && (document.form5.elements[1].value == "r5d")){
+			alert("Bien, vous venez de terminer la leçon...");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction6(){
+		if (document.form6.elements[0].value == "f1e") {document.form6.elements[0].style.color ="black"}
+		else {document.form6.elements[0].style.color ="red"};
+		if (document.form6.elements[1].value == "f1h") {document.form6.elements[1].style.color ="black"}
+		else {document.form6.elements[1].style.color ="red"};
+		if (document.form6.elements[2].value == "f1g") {document.form6.elements[2].style.color ="black"}
+		else {document.form6.elements[2].style.color ="red"};
+		if (document.form6.elements[3].value == 6) {document.form6.elements[3].style.color ="black"}
+		else {document.form6.elements[3].style.color ="red"};
+		if (document.form6.elements[4].value == 8) {document.form6.elements[4].style.color ="black"}
+		else {document.form6.elements[4].style.color ="red"};
+		if (document.form6.elements[5].value == 9) {document.form6.elements[5].style.color ="black"}
+		else {document.form6.elements[5].style.color ="red"};
+		if (document.form6.elements[6].value == 10) {document.form6.elements[6].style.color ="black"}
+		else {document.form6.elements[6].style.color ="red"};
+		if (document.form6.elements[7].value == 12) {document.form6.elements[7].style.color ="black"}
+		else {document.form6.elements[7].style.color ="red"};
+		if (document.form6.elements[8].value == 13) {document.form6.elements[8].style.color ="black"}
+		else {document.form6.elements[8].style.color ="red"};
+		if (document.form6.elements[9].value == 14) {document.form6.elements[9].style.color ="black"}
+		else {document.form6.elements[9].style.color ="red"};
+		if (document.form6.elements[10].value == 15) {document.form6.elements[10].style.color ="black"}
+		else {document.form6.elements[10].style.color ="red"};
+		if (document.form6.elements[11].value == 18) {document.form6.elements[11].style.color ="black"}
+		else {document.form6.elements[11].style.color ="red"};
+		if (document.form6.elements[12].value == 6) {document.form6.elements[12].style.color ="black"}
+		else {document.form6.elements[12].style.color ="red"};
+		if (document.form6.elements[13].value == 3) {document.form6.elements[13].style.color ="black"}
+		else {document.form6.elements[13].style.color ="red"};
+		if (document.form6.elements[14].value == 8) {document.form6.elements[14].style.color ="black"}
+		else {document.form6.elements[14].style.color ="red"};
+		if (document.form6.elements[15].value == 2) {document.form6.elements[15].style.color ="black"}
+		else {document.form6.elements[15].style.color ="red"};
+		if (document.form6.elements[16].value == 9) {document.form6.elements[16].style.color ="black"}
+		else {document.form6.elements[16].style.color ="red"};
+		if (document.form6.elements[17].value == 1) {document.form6.elements[17].style.color ="black"}
+		else {document.form6.elements[17].style.color ="red"};
+		if (document.form6.elements[18].value == 10) {document.form6.elements[18].style.color ="black"}
+		else {document.form6.elements[18].style.color ="red"};
+		if (document.form6.elements[19].value == 3) {document.form6.elements[19].style.color ="black"}
+		else {document.form6.elements[19].style.color ="red"};
+		if (document.form6.elements[20].value == 12) {document.form6.elements[20].style.color ="black"}
+		else {document.form6.elements[20].style.color ="red"};
+		if (document.form6.elements[21].value == 3) {document.form6.elements[21].style.color ="black"}
+		else {document.form6.elements[21].style.color ="red"};
+		if (document.form6.elements[22].value == 13) {document.form6.elements[22].style.color ="black"}
+		else {document.form6.elements[22].style.color ="red"};
+		if (document.form6.elements[23].value == 1) {document.form6.elements[23].style.color ="black"}
+		else {document.form6.elements[23].style.color ="red"};
+		if (document.form6.elements[24].value == 14) {document.form6.elements[24].style.color ="black"}
+		else {document.form6.elements[24].style.color ="red"};
+		if (document.form6.elements[25].value == 3) {document.form6.elements[25].style.color ="black"}
+		else {document.form6.elements[25].style.color ="red"};
+		if (document.form6.elements[26].value == 15) {document.form6.elements[26].style.color ="black"}
+		else {document.form6.elements[26].style.color ="red"};
+		if (document.form6.elements[27].value == 2) {document.form6.elements[27].style.color ="black"}
+		else {document.form6.elements[27].style.color ="red"};
+		if (document.form6.elements[28].value == 18) {document.form6.elements[28].style.color ="black"}
+		else {document.form6.elements[28].style.color ="red"};
+		if (document.form6.elements[29].value == 2) {document.form6.elements[29].style.color ="black"}
+		else {document.form6.elements[29].style.color ="red"};
+		if (document.form6.elements[30].value == 20) {document.form6.elements[30].style.color ="black"}
+		else {document.form6.elements[30].style.color ="red"};
+		if ((document.form6.elements[0].value == "f1e") && (document.form6.elements[1].value == "f1h")
+		&& (document.form6.elements[2].value == "f1g") && (document.form6.elements[3].value == 6) 
+		&& (document.form6.elements[4].value == 8) && (document.form6.elements[5].value == 9)
+		&& (document.form6.elements[6].value == 10) && (document.form6.elements[7].value == 12) 
+		&& (document.form6.elements[8].value == 13) && (document.form6.elements[9].value == 14) 
+		&& (document.form6.elements[10].value == 15) && (document.form6.elements[11].value == 18)
+		&& (document.form6.elements[12].value == 6) && (document.form6.elements[13].value == 3) 
+		&& (document.form6.elements[14].value == 8) && (document.form6.elements[15].value == 2)
+		&& (document.form6.elements[16].value == 9) && (document.form6.elements[17].value == 1) 
+		&& (document.form6.elements[18].value == 10) && (document.form6.elements[19].value == 3) 
+		&& (document.form6.elements[20].value == 12) && (document.form6.elements[21].value == 3)
+		&& (document.form6.elements[22].value == 13) && (document.form6.elements[23].value == 1) 
+		&& (document.form6.elements[24].value == 14) && (document.form6.elements[25].value == 3)
+		&& (document.form6.elements[26].value == 15) && (document.form6.elements[27].value == 2) 
+		&& (document.form6.elements[28].value == 18) && (document.form6.elements[29].value == 2) 
+		&& (document.form6.elements[30].value == 20)  ){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction7(){
+		if (document.form7.elements[0].value == "g1f") {document.form7.elements[0].style.color ="black"}
+		else {document.form7.elements[0].style.color ="red"};
+		if (document.form7.elements[1].value == "g1d") {document.form7.elements[1].style.color ="black"}
+		else {document.form7.elements[1].style.color ="red"};
+		if (document.form7.elements[2].value == "g1e") {document.form7.elements[2].style.color ="black"}
+		else {document.form7.elements[2].style.color ="red"};
+		if (document.form7.elements[3].value == "h1h") {document.form7.elements[3].style.color ="black"}
+		else {document.form7.elements[3].style.color ="red"};
+		if (document.form7.elements[4].value == "h1g") {document.form7.elements[4].style.color ="black"}
+		else {document.form7.elements[4].style.color ="red"};
+		if (document.form7.elements[5].value == "h1c") {document.form7.elements[5].style.color ="black"}
+		else {document.form7.elements[5].style.color ="red"};
+		if (document.form7.elements[6].value == "h1d") {document.form7.elements[6].style.color ="black"}
+		else {document.form7.elements[6].style.color ="red"};
+		if (document.form7.elements[7].value == "h1e") {document.form7.elements[7].style.color ="black"}
+		else {document.form7.elements[7].style.color ="red"};
+		if (document.form7.elements[8].value == "h1h") {document.form7.elements[8].style.color ="black"}
+		else {document.form7.elements[8].style.color ="red"};
+		if (document.form7.elements[9].value == 5) {document.form7.elements[9].style.color ="black"}
+		else {document.form7.elements[9].style.color ="red"};
+		if (document.form7.elements[10].value == "h1g") {document.form7.elements[10].style.color ="black"}
+		else {document.form7.elements[10].style.color ="red"};
+		if (document.form7.elements[11].value == 4) {document.form7.elements[11].style.color ="black"}
+		else {document.form7.elements[11].style.color ="red"};
+		if (document.form7.elements[12].value == "h1c") {document.form7.elements[12].style.color ="black"}
+		else {document.form7.elements[12].style.color ="red"};
+		if (document.form7.elements[13].value == 6) {document.form7.elements[13].style.color ="black"}
+		else {document.form7.elements[13].style.color ="red"};
+		if (document.form7.elements[14].value == "h1d") {document.form7.elements[14].style.color ="black"}
+		else {document.form7.elements[14].style.color ="red"};
+		if (document.form7.elements[15].value == 4) {document.form7.elements[15].style.color ="black"}
+		else {document.form7.elements[15].style.color ="red"};
+		if (document.form7.elements[16].value == "h1e") {document.form7.elements[16].style.color ="black"}
+		else {document.form7.elements[16].style.color ="red"};
+		if (document.form7.elements[17].value == 1) {document.form7.elements[17].style.color ="black"}
+		else {document.form7.elements[17].style.color ="red"};
+		if (document.form7.elements[18].value == 20) {document.form7.elements[18].style.color ="black"}
+		else {document.form7.elements[18].style.color ="red"};
+		if ((document.form7.elements[0].value == "g1f") && (document.form7.elements[1].value == "g1d")
+		&& (document.form7.elements[2].value == "g1e") && (document.form7.elements[3].value == "h1h") 
+		&& (document.form7.elements[4].value == "h1g") && (document.form7.elements[5].value == "h1c")
+		&& (document.form7.elements[6].value == "h1d") && (document.form7.elements[7].value == "h1e") 
+		&& (document.form7.elements[8].value == "h1h") && (document.form7.elements[9].value == 5) 
+		&& (document.form7.elements[10].value == "h1g") && (document.form7.elements[11].value == 4)
+		&& (document.form7.elements[12].value == "h1c") && (document.form7.elements[13].value == 6) 
+		&& (document.form7.elements[14].value == "h1d") && (document.form7.elements[15].value == 4)
+		&& (document.form7.elements[16].value == "h1e") && (document.form7.elements[17].value == 1) 
+		&& (document.form7.elements[18].value == 20)  ){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}			
+function correction8(){
+		if (document.form8.elements[0].value == "i1d") {document.form8.elements[0].style.color ="black"}
+		else {document.form8.elements[0].style.color ="red"};
+		if (document.form8.elements[1].value == "i1b") {document.form8.elements[1].style.color ="black"}
+		else {document.form8.elements[1].style.color ="red"};
+		if (document.form8.elements[2].value == 13) {document.form8.elements[2].style.color ="black"}
+		else {document.form8.elements[2].style.color ="red"};
+		if (document.form8.elements[3].value == 7) {document.form8.elements[3].style.color ="black"}
+		else {document.form8.elements[3].style.color ="red"};
+		if (document.form8.elements[4].value == 13) {document.form8.elements[4].style.color ="black"}
+		else {document.form8.elements[4].style.color ="red"};
+		if (document.form8.elements[5].value == 16) {document.form8.elements[5].style.color ="black"}
+		else {document.form8.elements[5].style.color ="red"};
+		if (document.form8.elements[6].value == 6) {document.form8.elements[6].style.color ="black"}
+		else {document.form8.elements[6].style.color ="red"};
+		if (document.form8.elements[7].value == 16) {document.form8.elements[7].style.color ="black"}
+		else {document.form8.elements[7].style.color ="red"};
+		if (document.form8.elements[8].value == 19) {document.form8.elements[8].style.color ="black"}
+		else {document.form8.elements[8].style.color ="red"};
+		if (document.form8.elements[9].value == 8) {document.form8.elements[9].style.color ="black"}
+		else {document.form8.elements[9].style.color ="red"};
+		if (document.form8.elements[10].value == 19) {document.form8.elements[10].style.color ="black"}
+		else {document.form8.elements[10].style.color ="red"};
+		if (document.form8.elements[11].value == 22) {document.form8.elements[11].style.color ="black"}
+		else {document.form8.elements[11].style.color ="red"};
+		if (document.form8.elements[12].value == 1) {document.form8.elements[12].style.color ="black"}
+		else {document.form8.elements[12].style.color ="red"};
+		if (document.form8.elements[13].value == 22) {document.form8.elements[13].style.color ="black"}
+		else {document.form8.elements[13].style.color ="red"};
+		if (document.form8.elements[14].value == 25) {document.form8.elements[14].style.color ="black"}
+		else {document.form8.elements[14].style.color ="red"};
+		if (document.form8.elements[15].value == 1) {document.form8.elements[15].style.color ="black"}
+		else {document.form8.elements[15].style.color ="red"};
+		if (document.form8.elements[16].value == 25) {document.form8.elements[16].style.color ="black"}
+		else {document.form8.elements[16].style.color ="red"};
+		if (document.form8.elements[17].value == 28) {document.form8.elements[17].style.color ="black"}
+		else {document.form8.elements[17].style.color ="red"};
+		if (document.form8.elements[18].value == 3) {document.form8.elements[18].style.color ="black"}
+		else {document.form8.elements[18].style.color ="red"};
+		if (document.form8.elements[19].value == 28) {document.form8.elements[19].style.color ="black"}
+		else {document.form8.elements[19].style.color ="red"};
+		if (document.form8.elements[20].value == 31) {document.form8.elements[20].style.color ="black"}
+		else {document.form8.elements[20].style.color ="red"};
+		if (document.form8.elements[21].value == 1) {document.form8.elements[21].style.color ="black"}
+		else {document.form8.elements[21].style.color ="red"};
+		if (document.form8.elements[22].value == 31) {document.form8.elements[22].style.color ="black"}
+		else {document.form8.elements[22].style.color ="red"};
+		if (document.form8.elements[23].value == 34) {document.form8.elements[23].style.color ="black"}
+		else {document.form8.elements[23].style.color ="red"};
+		if (document.form8.elements[24].value == 2) {document.form8.elements[24].style.color ="black"}
+		else {document.form8.elements[24].style.color ="red"};
+		if (document.form8.elements[25].value == 34) {document.form8.elements[25].style.color ="black"}
+		else {document.form8.elements[25].style.color ="red"};
+		if (document.form8.elements[26].value == 37) {document.form8.elements[26].style.color ="black"}
+		else {document.form8.elements[26].style.color ="red"};
+		if (document.form8.elements[27].value == 1) {document.form8.elements[27].style.color ="black"}
+		else {document.form8.elements[27].style.color ="red"};
+		if (document.form8.elements[28].value == 30) {document.form8.elements[28].style.color ="black"}
+		else {document.form8.elements[28].style.color ="red"};
+		if (document.form8.elements[29].value == 13) {document.form8.elements[29].style.color ="black"}
+		else {document.form8.elements[29].style.color ="red"};
+		if (document.form8.elements[30].value == 3) {document.form8.elements[30].style.color ="black"}
+		else {document.form8.elements[30].style.color ="red"};
+		if ((document.form8.elements[0].value == "i1d") && (document.form8.elements[1].value == "i1b")
+		&& (document.form8.elements[2].value == 13) && (document.form8.elements[3].value == 7) 
+		&& (document.form8.elements[4].value == 13) && (document.form8.elements[5].value == 16)
+		&& (document.form8.elements[6].value == 6) && (document.form8.elements[7].value == 16) 
+		&& (document.form8.elements[8].value == 19) && (document.form8.elements[9].value == 8) 
+		&& (document.form8.elements[10].value == 19) && (document.form8.elements[11].value == 22)
+		&& (document.form8.elements[12].value == 1) && (document.form8.elements[13].value == 22) 
+		&& (document.form8.elements[14].value == 25) && (document.form8.elements[15].value == 1)
+		&& (document.form8.elements[16].value == 25) && (document.form8.elements[17].value == 28) 
+		&& (document.form8.elements[18].value == 3) && (document.form8.elements[19].value == 28) 
+		&& (document.form8.elements[20].value == 31) && (document.form8.elements[21].value == 1)
+		&& (document.form8.elements[22].value == 31) && (document.form8.elements[23].value == 34) 
+		&& (document.form8.elements[24].value == 2) && (document.form8.elements[25].value == 34)
+		&& (document.form8.elements[26].value == 37) && (document.form8.elements[27].value == 1) 
+		&& (document.form8.elements[28].value == 30) && (document.form8.elements[29].value == 13) 
+		&& (document.form8.elements[30].value == 3)  ){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}	
+function correction9(){
+		if (document.form9.elements[0].value == 0.1) {document.form9.elements[0].style.color ="black"}
+		else {document.form9.elements[0].style.color ="red"};
+		if (document.form9.elements[1].value == 0.25) {document.form9.elements[1].style.color ="black"}
+		else {document.form9.elements[1].style.color ="red"};
+		if (document.form9.elements[2].value == 0.15) {document.form9.elements[2].style.color ="black"}
+		else {document.form9.elements[2].style.color ="red"};
+		if (document.form9.elements[3].value == 0.5) {document.form9.elements[3].style.color ="black"}
+		else {document.form9.elements[3].style.color ="red"};
+		if (document.form9.elements[4].value == 200) {document.form9.elements[4].style.color ="black"}
+		else {document.form9.elements[4].style.color ="red"};
+		if (document.form9.elements[5].value == 1) {document.form9.elements[5].style.color ="black"}
+		else {document.form9.elements[5].style.color ="red"};
+		if ((document.form9.elements[0].value == 0.1) && (document.form9.elements[1].value == 0.25)
+		&& (document.form9.elements[2].value == 0.15) && (document.form9.elements[3].value == 0.5) 
+		&& (document.form9.elements[4].value == 200) && (document.form9.elements[5].value == 1)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction10(){
+		if (document.form10.elements[0].value == 1.25) {document.form10.elements[0].style.color ="black"}
+		else {document.form10.elements[0].style.color ="red"};
+		if (document.form10.elements[1].value == 18.75) {document.form10.elements[1].style.color ="black"}
+		else {document.form10.elements[1].style.color ="red"};
+		if (document.form10.elements[2].value == 56.25) {document.form10.elements[2].style.color ="black"}
+		else {document.form10.elements[2].style.color ="red"};
+		if (document.form10.elements[3].value == 20) {document.form10.elements[3].style.color ="black"}
+		else {document.form10.elements[3].style.color ="red"};
+		if (document.form10.elements[4].value == 3.75) {document.form10.elements[4].style.color ="black"}
+		else {document.form10.elements[4].style.color ="red"};
+		if (document.form10.elements[5].value == 80) {document.form10.elements[5].style.color ="black"}
+		else {document.form10.elements[5].style.color ="red"};
+		if (document.form10.elements[6].value == 100) {document.form10.elements[6].style.color ="black"}
+		else {document.form10.elements[6].style.color ="red"};
+		if ((document.form10.elements[0].value == 1.25) && (document.form10.elements[1].value == 18.75)
+		&& (document.form10.elements[2].value == 56.25) && (document.form10.elements[3].value == 20) 
+		&& (document.form10.elements[4].value == 3.75) && (document.form10.elements[5].value == 80)
+		&& (document.form10.elements[6].value == 100)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}	
+function correction11(){
+		if (document.form11.elements[0].value == 0.078) {document.form11.elements[0].style.color ="black"}
+		else {document.form11.elements[0].style.color ="red"};
+		if (document.form11.elements[1].value == 50) {document.form11.elements[1].style.color ="black"}
+		else {document.form11.elements[1].style.color ="red"};
+		if (document.form11.elements[2].value == 0.255) {document.form11.elements[2].style.color ="black"}
+		else {document.form11.elements[2].style.color ="red"};
+		if (document.form11.elements[3].value == 10) {document.form11.elements[3].style.color ="black"}
+		else {document.form11.elements[3].style.color ="red"};
+		if (document.form11.elements[4].value == 0.294) {document.form11.elements[4].style.color ="black"}
+		else {document.form11.elements[4].style.color ="red"};
+		if (document.form11.elements[5].value == 40) {document.form11.elements[5].style.color ="black"}
+		else {document.form11.elements[5].style.color ="red"};
+		if (document.form11.elements[6].value == 0.275) {document.form11.elements[6].style.color ="black"}
+		else {document.form11.elements[6].style.color ="red"};
+		if (document.form11.elements[7].value == 10) {document.form11.elements[7].style.color ="black"}
+		else {document.form11.elements[7].style.color ="red"};
+		if (document.form11.elements[8].value == 0.098) {document.form11.elements[8].style.color ="black"}
+		else {document.form11.elements[8].style.color ="red"};
+		if (document.form11.elements[9].value == 90) {document.form11.elements[9].style.color ="black"}
+		else {document.form11.elements[9].style.color ="red"};
+		if (document.form11.elements[10].value == 102) {document.form11.elements[10].style.color ="black"}
+		else {document.form11.elements[10].style.color ="red"};
+		if (document.form11.elements[11].value == 1) {document.form11.elements[11].style.color ="black"}
+		else {document.form11.elements[11].style.color ="red"};
+		if ((document.form11.elements[0].value == 0.078) && (document.form11.elements[1].value == 50)
+		&& (document.form11.elements[2].value == 0.255) && (document.form11.elements[3].value == 10) 
+		&& (document.form11.elements[4].value == 0.294) && (document.form11.elements[5].value == 40)
+		&& (document.form11.elements[6].value == 0.275) && (document.form11.elements[7].value == 10) 
+		&& (document.form11.elements[8].value == 0.098) && (document.form11.elements[9].value == 90) 
+		&& (document.form11.elements[10].value == 102) && (document.form11.elements[11].value == 1)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}			
+function cache()
+	{
+	affiche1.style.display = "none";
+	affiche2.style.display = "none";
+	affiche3.style.display = "none";
+	affiche4.style.display = "none";
+	Stat1_Ex1.style.display = "none";
+	Stat1_Ex2.style.display = "none";
+	Stat1_Ex4.style.display = "none";
+	Stat1_Ex5.style.display = "none";
+	}
+function voir1()
+	{Stat1_Ex1.style.display = "block"}
+function cache1()
+	{Stat1_Ex1.style.display = "none"}
+function voir2()
+	{Stat1_Ex2.style.display = "block"}
+function cache2()
+	{Stat1_Ex2.style.display = "none"}
+function voir4()
+	{Stat1_Ex4.style.display = "block"}
+function cache4()
+	{Stat1_Ex4.style.display = "none"}
+function voir5()
+	{Stat1_Ex5.style.display = "block"}
+function cache5()
+	{Stat1_Ex5.style.display = "none"}	
+		
+  </script>
+  
+</head>
+<body onload="cache();">
+<header>CH III Statistique I .
+<h1>Auteur: Daniel GENELLE &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(Optimisé pour Mozilla Firefox.)&nbsp;&nbsp;
+	<div id="fermer"><input value="Fermer cette feuille de cours en action." onclick="window.close()"  type="button"></div>
+	</h1 >
+</header>
+
+<center><p class="consigne">Pour pouvoir lire les mots de vocabulaire cachés (fond jaune), il suffit de passer la souris sur le mot.<br>
+</center></p>
+<center><div id = "Part0">
+<h2><souligne>Sommaire</souligne></h2>
+</div></center>
+<h3>
+<sommaire><a href= "Statistique_I_action_NP_2019.html#Part1">I) Objet de la statistique.</a></sommaire><br>
+<sommaire><a href= "Statistique_I_action_NP_2019.html#Part2">II) Vocabulaire.</a></sommaire><br>
+<sommaire1><a href= "Statistique_I_action_NP_2019.html#Part2">1) Série statistique.</a></sommaire1><br>
+<sommaire1><a href= "Statistique_I_action_NP_2019.html#Part3">2) Population.</a></sommaire1><br>
+<sommaire1><a href= "Statistique_I_action_NP_2019.html#Part4">3) Sondage et recensement.</a></sommaire1><br>
+<sommaire1><a href= "Statistique_I_action_NP_2019.html#Part5">4) Caractère d'une série statistique.</a></sommaire1><br>
+<sommaire><a href= "Statistique_I_action_NP_2019.html#Part6">III) Etude d'une série statistique: effectifs et fréquences.</a></sommaire><br>
+<sommaire1><a href= "Statistique_I_action_NP_2019.html#Part6">1) Effectif.</a></sommaire1><br>
+<sommaire1><a href= "Statistique_I_action_NP_2019.html#Part7">2) Fréquence.</a></sommaire1><br>
+<sommaire><a href= "Statistique_I_action_NP_2019.html#Part8">IV) Représentations graphiques: diagramme et histogramme.</a></sommaire><br>
+<sommaire1><a href= "Statistique_I_action_NP_2019.html#Part8">1) Diagramme en bâtons.</a></sommaire1><br>
+<sommaire1><a href= "Statistique_I_action_NP_2019.html#Part9">2) Diagrammes à secteur circulaire ou semi-circulaire.</a></sommaire1><br>
+<sommaire1><a href= "Statistique_I_action_NP_2019.html#Part10">3) Histogramme et diagramme en colonne.</a></sommaire1><br>
+<sommaire2><a href= "Statistique_I_action_NP_2019.html#Part11">a) Classes.</a></sommaire2><br>
+<sommaire2><a href= "Statistique_I_action_NP_2019.html#Part12">b) Le polygonne des effectifs (ou des fréquences).</a></sommaire2><br>
+<sommaire1><a href= "Statistique_I_action_NP_2019.html#Part13">4) Diagramme à ligne brisée.</a></sommaire1><br>
+<sommaire><a href= "Statistique_I_action_NP_2019.html#Part14">V) Exercices</a></sommaire><br><br>
+<grand><rouge1>&#9786;</rouge1></grand>   Une partie complémentaire de ce cour est réalisée en cointervention avec le milieu professionnel.<br>
+</h3>
+<div id = "Part1">
+<h2><souligne>I) Objet de la statistique.</souligne></h2>
+</div>
+<h3>
+La statistique, historiquement, était une étude issue du recensement de la population pour en décrire l'état (en latin : status --> état).<br>
+Faire une étude statistique consiste à <span id="rouge">recueillir des données </span>grâce à une enquête. Ces données rassemblées dans des
+<span id="rouge">tableaux statistiques</span> sont ensuite <span id="rouge">analysées</span>.<br>
+</h3>
+<center><sommaire><a href= "Statistique_I_action_NP_2019.html#Part0">Retour au sommaire</a></sommaire><br></center>
+<div id = "Part2">
+<h2><souligne>II) Vocabulaire.</souligne></h2>
+<h3>
+<rouge>Conseil: regarde la vidéo ci-dessous de Julien Romeuf.</rouge><br>
+<a href="https://www.youtube.com/watch?v=7IAFiPLRMQM" title="Vocabulaire " target="_blank">Vidéo : Vocabulaire   : ( 3 min 05 )</a><br><br>
+</h3>
+<h2><souligne2>1) Série statistique.</souligne2></h2>
+</div>
+<h3>
+<span id="rouge">Une série statistique est constituée de l'ensemble des réponses à la question posée lors d'une enquête.</span><br>
+</h3>
+<center><sommaire><a href= "Statistique_I_action_NP_2019.html#Part0">Retour au sommaire</a></sommaire><br></center>
+<div id = "Part3">
+<h2><souligne2>2) Population.</souligne2></h2>
+</div>
+<h3>
+<span id="rouge">La population est l'ensemble des objets (ou des personnes) sur lesquels porte l'étude.</span><br>
+</h3>
+<center><sommaire><a href= "Statistique_I_action_NP_2019.html#Part0">Retour au sommaire</a></sommaire><br></center>
+<div id = "Part4">
+<h2><souligne2>3) Sondage et recensement.</souligne2></h2>
+</div>
+<h3>
+<span id="rouge">Dans <u>un recensement</u>, les réponses de la population entière sont prises en compte.<br>
+Dans <u>un sondage</u>, une partie seulement de la population est interrogée. Cette partie est appelée <u>échantillon</u>.</span><br>
+</h3>
+<center><sommaire><a href= "Statistique_I_action_NP_2019.html#Part0">Retour au sommaire</a></sommaire><br></center>
+<div id = "Part5">
+<h2><souligne2>4) Caractère d'une série statistique.</souligne2></h2>
+</div>
+<h3>
+<u>Le caractère</u> dépend de la réponse à une question donnée. Cette réponse que l'on appelle <u>variable</u>, 
+peut être ou non mesurable. Lorsque la réponse <u>n'est pas mesurable</u>, il s'agit d'un <span id="rouge"><u>caractère qualitatif</u></span>. 
+Lorsque la réponse induit une <u>quantité</u>, le <u>caractère est </u><span id="rouge"><u>quantitatif</u></span>.<br><br>
+Un caractère quantitatif peut être <span id="rouge">discret ou continu</span>. Il est <u>discret</u> lorsque les valeurs sont <span id="rouge"><u>isolées</u></span>, 
+il est <u>continu</u> lorsque l'on a des <span id="rouge"><u>intervalles</u></span>. <br>
+</h3>
+<center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="650" height ="250" style ="border :1px solid black"> 
+<text class = "ligne2" x="50" y="50">Caractère</text>
+<g id = "affiche1i" class ="pointe2">
+<rect x="140" y="30" width ="100" height ="30" fill ="yellow" />
+</g>
+<g id = "affiche1" class ="pointe2">
+<rect x="140" y="30" width ="100" height ="30" fill ="yellow" />
+<text class = "ligne2a" x="150" y="50">qualitatif</text>
+</g>
+<text class = "ligne2" x="300" y="50">Caractère</text>
+<g id = "affiche2i" class ="pointe2">
+<rect x="390" y="30" width ="100" height ="30" fill ="yellow" />
+</g>
+<g id = "affiche2" class ="pointe2">
+<rect x="390" y="30" width ="100" height ="30" fill ="yellow" />
+<text class = "ligne2a" x="400" y="50">quantitatif</text>
+</g>
+<path d="M440 70 L 340 170 M 340 160 L 340 170 L 350 170" stroke="black" fill="none" />
+<path d="M440 70 L 540 170 M 530 170 L 540 170 L 540 160" stroke="black" fill="none" />
+<g id = "affiche3i" class ="pointe2">
+<rect x="290" y="180" width ="100" height ="30" fill ="yellow" />
+</g>
+<g id = "affiche3" class ="pointe2">
+<rect x="290" y="180" width ="100" height ="30" fill ="yellow" />
+<text class = "ligne2a" x="310" y="200">discret</text>
+</g>
+<g id = "affiche4i" class ="pointe2">
+<rect x="490" y="180" width ="100" height ="30" fill ="yellow" />
+</g>
+<g id = "affiche4" class ="pointe2">
+<rect x="490" y="180" width ="100" height ="30" fill ="yellow" />
+<text class = "ligne2a" x="510" y="200">continu</text>
+</g>
+</svg></center><br>
+<center><sommaire><a href= "Statistique_I_action_NP_2019.html#Part0">Retour au sommaire</a></sommaire><br></center>
+<div id = "Part6">
+<h2><souligne>III)	Étude des séries statistiques : effectifs et fréquences.</souligne></h2>
+<h2><souligne2>1) Effectif:</souligne2></h2>
+</div>
+<h3>
+Une série statistique associe à chaque valeur x<sub>i</sub> du caractère <span id="rouge">le nombre d’individus correspondant</span> 
+appelé <span id="rouge">effectif</span> qui est noté n<sub>i</sub>.
+<center><p class="consigne"><U>Exercie N°1:</U> Les notes de mathématiques de 20 élèves sont les suivantes : 06 – 10 – 
+18 – 08 – 14 – 12 – 10 – 06 – 15 – 13 – 10 – 08 – 09 – 12 – 15 – 06 – 14 – 14 - 12 – 18. Répondre aux questions
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction6()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_statistique_I.html#aide_statistique_6')" type="button">
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form6">
+1)	Déterminer la population observée, le caractère étudié et la nature de ce caractère.<br><br>
+La population correspond <select name = 'f1'> <option value = 'f1a'></option> <option value = 'f1b'>à un élève</option><option value = 'f1c'>quantitatif continu</option><option value = 'f1d'>qualitatif</option>
+<option value = 'f1e'>aux 20 élèves</option> <option value = 'f1f'>à la moyenne des notes</option><option value = 'f1g'>quantitatif discret</option><option value = 'f1h'>aux notes de mathématiques</option>
+</select>, le caractère étudié correspond <select name = 'f1'> <option value = 'f1a'></option> <option value = 'f1b'>à un élève</option><option value = 'f1c'>quantitatif continu</option><option value = 'f1d'>qualitatif</option>
+<option value = 'f1e'>aux 20 élèves</option> <option value = 'f1f'>à la moyenne des notes</option><option value = 'f1g'>quantitatif discret</option><option value = 'f1h'>aux notes de mathématiques</option>
+</select>. Le type de caractère est <select name = 'f1'> <option value = 'f1a'></option> <option value = 'f1b'>à un élève</option><option value = 'f1c'>quantitatif continu</option><option value = 'f1d'>qualitatif</option>
+<option value = 'f1e'>aux 20 élèves</option> <option value = 'f1f'>à la moyenne des notes</option><option value = 'f1g'>quantitatif discret</option><option value = 'f1h'>aux notes de mathématiques</option>
+</select>.<br><br>
+2)	Citer les différentes valeurs prises par le caractère et les écrire dans l’ordre croissant.<br><br>
+Les valeurs prises sont : <input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"> - 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"> - 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"> - 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"> - 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"> - 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"> - 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"> - 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"> - 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);">.<br><br>
+3)	Compléter le tableau suivant :<br><br>
+<center><table border="1" cellpadding="2" cellspacing="2" >
+<tr>
+<th>Notes sur 20 : x<sub>i</sub></th>
+<th>Nombre d’élèves : n<sub>i</sub></th>
+</tr>
+<tr>
+<td align="center"><tgauche>x<sub>1</sub> =</tgauche><input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"></td>
+<td align="center"><tgauche>n<sub>1</sub> =</tgauche><input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"></td>
+</tr>
+<tr>
+<td align="center"><tgauche>x<sub>2</sub> =</tgauche><input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"></td>
+<td align="center"><tgauche>n<sub>2</sub> =</tgauche><input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"></td>
+</tr>
+<tr>
+<td align="center"><tgauche>x<sub>3</sub> =</tgauche><input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"></td>
+<td align="center"><tgauche>n<sub>3</sub> =</tgauche><input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"></td>
+</tr>
+<tr>
+<td align="center"><tgauche>x<sub>4</sub> =</tgauche><input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"></td>
+<td align="center"><tgauche>n<sub>4</sub> =</tgauche><input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"></td>
+</tr>
+<tr>
+<td align="center"><tgauche>x<sub>5</sub> =</tgauche><input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"></td>
+<td align="center"><tgauche>n<sub>5</sub> =</tgauche><input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"></td>
+</tr>
+<tr>
+<td align="center"><tgauche>x<sub>6</sub> =</tgauche><input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"></td>
+<td align="center"><tgauche>n<sub>6</sub> =</tgauche><input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"></td>
+</tr>
+<tr>
+<td align="center"><tgauche>x<sub>7</sub> =</tgauche><input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"></td>
+<td align="center"><tgauche>n<sub>7</sub> =</tgauche><input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"></td>
+</tr>
+<tr>
+<td align="center"><tgauche>x<sub>8</sub> =</tgauche><input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"></td>
+<td align="center"><tgauche>n<sub>8</sub> =</tgauche><input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"></td>
+</tr>
+<tr>
+<td align="center"><tgauche>x<sub>9</sub> =</tgauche><input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"></td>
+<td align="center"><tgauche>n<sub>9</sub> =</tgauche><input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"></td>
+</tr>
+<tr>
+<td align="center">&nbsp;&nbsp;</td>
+<td align="left">Effectif<br> total N = <input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"></td>
+</tr>
+</table></center>
+</form><br><br>
+<center><p class="consigne"><U>Exercie N°2:</U> On recense dans un immeuble les différents types de logements occupés 
+par les locataires. On obtient les résultats suivants : 5 chambres de bonne, 4 studios, 6 deux pièces, 4 trois pièces 
+et 1 quatre pièces. Répondre aux questions
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction7()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_statistique_I.html#aide_statistique_7')" type="button">
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form7">
+1)	Déterminer la population observée, le caractère étudié et la nature de ce caractère.<br><br>
+La population correspond <select name = 'g1'> <option value = 'g1a'></option> <option value = 'g1b'>aux différents immeubles</option><option value = 'g1c'>quantitatif discret</option><option value = 'g1d'>aux différents types de logement occupés</option>
+<option value = 'g1e'>qualitatif</option> <option value = 'g1f'>aux locataires d'un immeuble</option><option value = 'g1g'>quantitatif continu</option><option value = 'g1h'>aux 5 chambres de bonne</option>
+</select>, le caractère étudié correspond <select name = 'g1'> <option value = 'g1a'></option> <option value = 'g1b'>aux différents immeubles</option><option value = 'g1c'>quantitatif discret</option><option value = 'g1d'>aux différents types de logement occupés</option>
+<option value = 'g1e'>qualitatif</option> <option value = 'g1f'>aux locataires d'un immeuble</option><option value = 'g1g'>quantitatif continu</option><option value = 'g1h'>aux 5 chambres de bonne</option>
+</select>. Le type de caractère est <select name = 'g1'> <option value = 'g1a'></option> <option value = 'g1b'>aux différents immeubles</option><option value = 'g1c'>quantitatif discret</option><option value = 'g1d'>aux différents types de logement occupés</option>
+<option value = 'g1e'>qualitatif</option> <option value = 'g1f'>aux locataires d'un immeuble</option><option value = 'g1g'>quantitatif continu</option><option value = 'g1h'>aux 5 chambres de bonne</option>
+</select>.<br><br>
+2)	Quelles sont  les valeurs du caractère ? <br><rouge>(Les écrire dans l'ordre d'apparition dans l'énoncé.)</rouge><br><br>
+Les valeurs du caractère sont <select name = 'h1'> <option value = 'h1a'></option> <option value = 'h1b'>une pièce</option><option value = 'h1c'>deux pièces</option><option value = 'h1d'>trois pièces</option>
+<option value = 'h1e'>quatre pièces</option> <option value = 'h1f'>cinq pièces</option><option value = 'h1g'>studios</option><option value = 'h1h'>chambres de bonne</option>
+</select>, <select name = 'h1'> <option value = 'h1a'></option> <option value = 'h1b'>une pièce</option><option value = 'h1c'>deux pièces</option><option value = 'h1d'>trois pièces</option>
+<option value = 'h1e'>quatre pièces</option> <option value = 'h1f'>cinq pièces</option><option value = 'h1g'>studios</option><option value = 'h1h'>chambres de bonne</option>
+</select>, <select name = 'h1'> <option value = 'h1a'></option> <option value = 'h1b'>une pièce</option><option value = 'h1c'>deux pièces</option><option value = 'h1d'>trois pièces</option>
+<option value = 'h1e'>quatre pièces</option> <option value = 'h1f'>cinq pièces</option><option value = 'h1g'>studios</option><option value = 'h1h'>chambres de bonne</option>
+</select>, <select name = 'h1'> <option value = 'h1a'></option> <option value = 'h1b'>une pièce</option><option value = 'h1c'>deux pièces</option><option value = 'h1d'>trois pièces</option>
+<option value = 'h1e'>quatre pièces</option> <option value = 'h1f'>cinq pièces</option><option value = 'h1g'>studios</option><option value = 'h1h'>chambres de bonne</option>
+</select>, <select name = 'h1'> <option value = 'h1a'></option> <option value = 'h1b'>une pièce</option><option value = 'h1c'>deux pièces</option><option value = 'h1d'>trois pièces</option>
+<option value = 'h1e'>quatre pièces</option> <option value = 'h1f'>cinq pièces</option><option value = 'h1g'>studios</option><option value = 'h1h'>chambres de bonne</option>
+</select>.<br><br>
+3)	Compléter le tableau suivant :<br><rouge>(Ecrire les caractères dans l'ordre proposé à la question précédente.)</rouge><br><br>
+<center><table border="1" cellpadding="2" cellspacing="2" >
+<tr>
+<th>Type de logement</th>
+<th>Nombre de locataires: n<sub>i</sub></th>
+</tr>
+<tr>
+<td align="center"><select name = 'h1'> <option value = 'h1a'></option> <option value = 'h1b'>une pièce</option><option value = 'h1c'>deux pièces</option><option value = 'h1d'>trois pièces</option>
+<option value = 'h1e'>quatre pièces</option> <option value = 'h1f'>cinq pièces</option><option value = 'h1g'>studios</option><option value = 'h1h'>chambres de bonne</option>
+</select></td>
+<td align="center"><tgauche>n<sub>1</sub> =</tgauche><input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"></td>
+</tr>
+<tr>
+<td align="center"><select name = 'h1'> <option value = 'h1a'></option> <option value = 'h1b'>une pièce</option><option value = 'h1c'>deux pièces</option><option value = 'h1d'>trois pièces</option>
+<option value = 'h1e'>quatre pièces</option> <option value = 'h1f'>cinq pièces</option><option value = 'h1g'>studios</option><option value = 'h1h'>chambres de bonne</option>
+</select></td>
+<td align="center"><tgauche>n<sub>2</sub> =</tgauche><input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"></td>
+</tr>
+<tr>
+<td align="center"><select name = 'h1'> <option value = 'h1a'></option> <option value = 'h1b'>une pièce</option><option value = 'h1c'>deux pièces</option><option value = 'h1d'>trois pièces</option>
+<option value = 'h1e'>quatre pièces</option> <option value = 'h1f'>cinq pièces</option><option value = 'h1g'>studios</option><option value = 'h1h'>chambres de bonne</option>
+</select></td>
+<td align="center"><tgauche>n<sub>3</sub> =</tgauche><input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"></td>
+</tr>
+<tr>
+<td align="center"><select name = 'h1'> <option value = 'h1a'></option> <option value = 'h1b'>une pièce</option><option value = 'h1c'>deux pièces</option><option value = 'h1d'>trois pièces</option>
+<option value = 'h1e'>quatre pièces</option> <option value = 'h1f'>cinq pièces</option><option value = 'h1g'>studios</option><option value = 'h1h'>chambres de bonne</option>
+</select></td>
+<td align="center"><tgauche>n<sub>4</sub> =</tgauche><input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"></td>
+</tr>
+<tr>
+<td align="center"><select name = 'h1'> <option value = 'h1a'></option> <option value = 'h1b'>une pièce</option><option value = 'h1c'>deux pièces</option><option value = 'h1d'>trois pièces</option>
+<option value = 'h1e'>quatre pièces</option> <option value = 'h1f'>cinq pièces</option><option value = 'h1g'>studios</option><option value = 'h1h'>chambres de bonne</option>
+</select></td>
+<td align="center"><tgauche>n<sub>5</sub> =</tgauche><input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"></td>
+</tr>
+<tr>
+<td align="center">&nbsp;&nbsp;</td>
+<td align="left">Effectif total N = <input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"></td>
+</tr>
+</table></center>
+</form><br><br>
+<center><p class="consigne"><U>Exercie N°3:</U> L’âge des 30 participants à une compétition sportive est le suivant : 
+10 – 11 – 12 – 36 – 14 – 15 – 16 – 17 – 18 – 25 – 26 – 10 – 30 – 32 – 15 – 16 – 17 – 18 – 10 – 31 – 15 – 26 – 15 – 
+17 – 18 – 10 – 11 – 14 – 22 – 21. Répondre aux questions
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction8()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_statistique_I.html#aide_statistique_8')" type="button">
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form8">
+1)	Déterminer la population et le caractère étudié.<br><br>
+La population correspond <select name = 'i1'> <option value = 'i1a'></option> <option value = 'i1b'>leur âge</option><option value = 'i1c'>quantitatif discret</option><option value = 'i1d'>aux 30 participants à une compétition sportive</option>
+<option value = 'i1e'>qualitatif</option> <option value = 'i1f'>quantitatif continu</option></select>, le caractère étudié est <select name = 'i1'> <option value = 'i1a'></option> <option value = 'i1b'>leur âge</option><option value = 'i1c'>quantitatif discret</option><option value = 'i1d'>aux 30 participants à une compétition sportive</option>
+<option value = 'i1e'>qualitatif</option> <option value = 'i1f'>quantitatif continu</option></select>.<br><br>
+2)	Compléter le tableau suivant en regroupant les données en classes d’amplitude 3.<br><br>
+<center><table border="1" cellpadding="2" cellspacing="2" >
+<tr>
+<th>Âge des participants</th>
+<th>Nombre de participants : n<sub>i</sub></th>
+</tr>
+<tr>
+<td align="center">[ 10 ; <input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);">[</td>
+<td align="center"><tgauche>n<sub>1</sub> =</tgauche><input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"></td>
+</tr>
+<tr>
+<td align="center">[ <input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"> ; 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"> [</td>
+<td align="center"><tgauche>n<sub>2</sub> =</tgauche><input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"></td>
+</tr>
+<tr>
+<td align="center">[ <input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"> ; 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"> [</td>
+<td align="center"><tgauche>n<sub>3</sub> =</tgauche><input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"></td>
+</tr>
+<tr>
+<td align="center">[ <input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"> ; 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"> [</td>
+<td align="center"><tgauche>n<sub>4</sub> =</tgauche><input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"></td>
+</tr>
+<tr>
+<td align="center">[ <input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"> ; 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"> [</td>
+<td align="center"><tgauche>n<sub>5</sub> =</tgauche><input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"></td>
+</tr>
+<tr>
+<td align="center">[ <input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"> ; 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"> [</td>
+<td align="center"><tgauche>n<sub>6</sub> =</tgauche><input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"></td>
+</tr>
+<tr>
+<td align="center">[ <input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"> ; 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"> [</td>
+<td align="center"><tgauche>n<sub>7</sub> =</tgauche><input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"></td>
+</tr>
+<tr>
+<td align="center">[ <input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"> ; 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"> [</td>
+<td align="center"><tgauche>n<sub>8</sub> =</tgauche><input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"></td>
+</tr>
+<tr>
+<td align="center">[ <input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"> ; 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"> [</td>
+<td align="center"><tgauche>n<sub>9</sub> =</tgauche><input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"></td>
+</tr>
+<tr>
+<td align="center">&nbsp;&nbsp;</td>
+<td align="left">Effectif<br> total N = <input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"></td>
+</tr>
+</table></center><br><br>
+3)	Combien de participants ont :<br>
+<decale>-	moins de 16 ans ?	<input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"></decale><br>
+<decale>-	31 ans et plus ?  <input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"></decale>	
+</form><br><br>
+</h3>
+<center><sommaire><a href= "Statistique_I_action_NP_2019.html#Part0">Retour au sommaire</a></sommaire><br></center>
+<div id = "Part7">
+<h2><souligne2>2) Fréquence:</souligne2></h2>
+</div>
+<h3>
+<rouge>Conseil: regarde la vidéo ci-dessous de la série m@ths et ticques.</rouge><br>
+<a href="https://www.youtube.com/watch?v=MwNV5eCBFrI&feature=youtu.be" title="Calculer des fréquences " target="_blank">Vidéo : Calculer des fréquences  : ( 7 min 23 )</a><br><br>
+
+La fréquence d’une valeur x<sub>i</sub> du caractère est le <span id="rouge">quotient de l’effectif n<sub>i</sub></span> de ce caractère par <span id="rouge">l’effectif total N</span>.<br>
+<center><table class = "fraction">
+        <tr>
+                <td rowspan="2" style="border:0px; ">&nbsp;&nbsp;&nbsp;&nbsp;f<sub>i</sub> =</td>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">&nbsp;n<sub>i</sub>&nbsp;<br>&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; ">N</td>
+        </tr>
+</table></center><br><br>
+<u>Remarques : </u>
+<decale>- la somme des fréquences est égale à 1.</décale><br>
+<decale2>- les fréquences peuvent être exprimées en pourcentage en multipliant f<sub>i</sub> par 100. Dans ce cas la somme des fréquences est égale à 100.</decale2><br><br>
+<center><p class="consigne"><U>Exercie N°1:</U> Compléter le tableau suivant:
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction9()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_statistique_I.html#aide_statistique_9')" type="button">
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form9">
+<center><table border="1" cellpadding="2" cellspacing="2" >
+<tr>
+<th>Valeurs x<sub>i</sub></th>
+<th>Effectif n<sub>i</sub></th>
+<th>Fréquence f<sub>i</sub></th>
+</tr>
+<tr>
+<td align="center">1</td>
+<td align="center">20</td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"></td>
+</tr>
+<tr>
+<td align="center">2</td>
+<td align="center">50</td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"></td>
+</tr>
+<tr>
+<td align="center">3</td>
+<td align="center">30</td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"></td>
+</tr>
+<tr>
+<td align="center">4</td>
+<td align="center">100</td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"></td>
+</tr>
+<tr>
+<td align="center">&nbsp;&nbsp;</td>
+<td align="center">N = <input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"></td>
+<td align="center">F = <input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"></td>
+</tr>
+</table></center></form><br><br>
+<center><p class="consigne"><U>Exercie N°2:</U> Compléter le tableau suivant:
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction10()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_statistique_I.html#aide_statistique_10')" type="button">
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form10">
+<center><table border="1" cellpadding="2" cellspacing="2" >
+<tr>
+<th>Classe</th>
+<th>Effectif n<sub>i</sub></th>
+<th>Fréquence f<sub>i</sub> (%)</th>
+</tr>
+<tr>
+<td align="center">[ 0 ; 2 [</td>
+<td align="center">1</td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"></td>
+</tr>
+<tr>
+<td align="center">[ 2 ; 6 [</td>
+<td align="center">15</td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"></td>
+</tr>
+<tr>
+<td align="center">[ 6 ; 12 [</td>
+<td align="center">45</td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"></td>
+</tr>
+<tr>
+<td align="center">[ 12 ; 30 [</td>
+<td align="center">16</td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"></td>
+</tr>
+<tr>
+<td align="center">[ 30 ; 60 [</td>
+<td align="center">3</td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"></td>
+</tr>
+<tr>
+<td align="center">&nbsp;&nbsp;</td>
+<td align="center">N = <input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"></td>
+<td align="center">F = <input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"></td>
+</tr>
+</table></center></form><br><br>
+<center><p class="consigne"><U>Exercie N°3:</U> Compléter le tableau suivant:
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction11()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_statistique_I.html#aide_statistique_11')" type="button">
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form11">
+<center><table border="1" cellpadding="2" cellspacing="2" >
+<tr>
+<th>Classe</th>
+<th>Effectif n<sub>i</sub></th>
+<th>Fréquence f<sub>i</sub><br>(Arrondie à 0,001)</th>
+<th>Amplitude A<sub>i</sub></th>
+</tr>
+<tr>
+<td align="center">[ 0 ; 50 [</td>
+<td align="center">8</td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"></td>
+</tr>
+<tr>
+<td align="center">[ 50 ; 60 [</td>
+<td align="center">26</td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"></td>
+</tr>
+<tr>
+<td align="center">[ 60 ; 100 [</td>
+<td align="center">30</td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"></td>
+</tr>
+<tr>
+<td align="center">[ 100 ; 110 [</td>
+<td align="center">28</td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"></td>
+</tr>
+<tr>
+<td align="center">[ 110 ; 200 [</td>
+<td align="center">10</td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"></td>
+</tr>
+<tr>
+<td align="center">&nbsp;&nbsp;</td>
+<td align="center">N = <input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"></td>
+<td align="center">F = <input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"></td>
+<td align="center">&nbsp;&nbsp;</td>
+</tr>
+</table></center></form><br><br>
+</h3>
+<div id = "Part8">
+<center><sommaire><a href= "Statistique_I_action_NP_2019.html#Part0">Retour au sommaire</a></sommaire><br></center>
+<h2><souligne>IV) Représentation graphique : diagrammes et histogramme.</souligne></h2>
+<h2><souligne2>1) Diagramme en bâtons:</souligne2></h2>
+</div>
+<h3>
+<rouge>Conseil: regarde la vidéo ci-dessous de la série m@ths et ticques.</rouge><br>
+<a href="https://www.youtube.com/watch?v=NZnhF5VDy04&feature=youtu.be" title="Construire un diagramme en bâtons " target="_blank">Vidéo : Construire un diagramme en bâtons  : ( 4 min 34 )</a><br><br>
+
+Dans un diagramme en bâtons, on porte en abscisse les <span id="rouge">valeurs du caractère</span> et en ordonnée les <span id="rouge">effectifs</span> ou les <span id="rouge">fréquences</span>.<br><br>
+<grand><rouge1>&#9786;</rouge1></grand>Un diagramme en bâtons sert à représenter les séries à caractères <span id="rouge">qualitatifs</span> ou <span id="rouge">quantitatifs discrets</span>.<br><br>
+</h3>
+<div id = "Part9">
+<center><sommaire><a href= "Statistique_I_action_NP_2019.html#Part0">Retour au sommaire</a></sommaire><br></center>
+<h2><souligne2>2) Diagramme à secteurs circulaire ou semi-circulaire:</souligne2></h2>
+</div>
+<h3>
+<rouge>Conseil: regarde la vidéo ci-dessous de la série m@ths et ticques.</rouge><br>
+<a href="https://www.youtube.com/watch?v=gpCY_3zq3bk&feature=youtu.be" title="Construire un diagramme circulaire " target="_blank">Vidéo : Construire un diagramme circulaire   : ( 12 min 14 )</a><br><br>
+
+Dans un diagramme à secteurs circulaire ou semi-circulaire, les mesures des angles des secteurs angulaires sont <span id="rouge">proportionnelles</span> aux effectifs ou aux fréquences associées.<br>
+Dans un diagramme à secteurs circulaire, on multipliera la fréquence fi par <span id="rouge">360</span>. Dans un diagramme à secteurs semi-circulaire, on multipliera cette fréquence par <span id="rouge">180</span>.<br><br>
+<grand><rouge1>&#9786;</rouge1></grand>Ce type de diagramme peut représenter toutes les séries statistiques, il est cependant plus adapté aux séries à caractères <span id="rouge">qualitatifs</span>.<br><br>
+</h3>
+<div id = "Part10">
+<center><sommaire><a href= "Statistique_I_action_NP_2019.html#Part0">Retour au sommaire</a></sommaire><br></center>
+<h2><souligne2>3) Histogrammes ou diagrammes en colonnes:</souligne2></h2>
+</div>
+<h3>
+<rouge>Conseil: regarde la vidéo ci-dessous de la série Mathasius.</rouge><br>
+<a href="https://www.youtube.com/watch?v=xLZYUZpKXk0" title="Construire un histogramme  " target="_blank">Vidéo : Construire un histogramme  : ( 2 min 42 )</a><br><br>
+
+Un histogramme est une succession de rectangles accolés dont l'aire de chaque rectangle est <span id="rouge">proportionnelle</span> à l'effectif, ou à la fréquence associé. Un histogramme est utilisé pour représenter des séries dont la variable est <span id="rouge">quantitative</span> et <span id="rouge">continue</span>.<br><br>
+</h3>
+<div id = "Part11">
+<center><sommaire><a href= "Statistique_I_action_NP_2019.html#Part0">Retour au sommaire</a></sommaire><br></center>
+<h2><souligne3>a) Classes:</souligne3></h2>
+</div>
+<h3>
+On appelle <span id="rouge"><u>classe</u></span> l'intervalle dans une série à <span id="rouge"><u>caractère quantitatif continu</u></span>. Une classe est caractérisée par son <span id="rouge"><u>amplitude</u></span>.<br><br>
+</h3>
+<div id = "Part12">
+<center><sommaire><a href= "Statistique_I_action_NP_2019.html#Part0">Retour au sommaire</a></sommaire><br></center>
+<h2><souligne3>b) Le polygone des effectifs (ou des fréquences):</souligne3></h2>
+</div>
+<h3>
+Le polygone des effectifs (ou des fréquences) est la ligne <span id="rouge">polygonale</span> qui joint les <span id="rouge">milieux</span> des cotés supérieurs des rectangles d’un histogramme. Il commence et finit sur l’axe des <span id="rouge">abscisses</span> au milieu d’un intervalle de même amplitude que celle des classes. <br><br>
+</h3>
+<div id = "Part13">
+<center><sommaire><a href= "Statistique_I_action_NP_2019.html#Part0">Retour au sommaire</a></sommaire><br></center>
+<h2><souligne2>4) Diagramme à ligne brisée :</souligne2></h2>
+</div>
+<h3>
+Un diagramme à ligne brisée est une ligne polygonale qui joint les <span id="rouge">ordonnées</span> des points reportés sur un graphique. Il correspond au polygone des effectifs d’un <span id="rouge">histogramme</span>.<br><br>
+</h3>
+<div id = "Part14">
+<center><sommaire><a href= "Statistique_I_action_NP_2019.html#Part0">Retour au sommaire</a></sommaire><br></center>
+<h2><souligne>V) Exercices :</souligne></h2>
+</div>
+<h3>
+<center><p class="consigne"><U>Exercie N°1:</U> Un radar installé sur une route nationale contrôle la vitesse des véhicules. 
+On regroupe les résultats dans le tableau ci-dessous. Répondre aux questions
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction1()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_statistique_I.html#aide_statistique_1')" type="button">
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form1">
+<center><table border="1" cellpadding="2" cellspacing="2" >
+<tr>
+<th>Vitesse (km/h)</th>
+<th>Effectifs</th>
+</tr>
+<tr>
+<td>[70 ; 80[</td>
+<td>25</td>
+</tr>
+<tr>
+<td>[80 ; 90[</td>
+<td>50</td>
+</tr>
+<tr>
+<td>[90 ; 100[</td>
+<td>60</td>
+</tr>
+<tr>
+<td>[100 ; 110[</td>
+<td>45</td>
+</tr>
+<tr>
+<td>[110 ; 120[</td>
+<td>20</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;</td>
+<td>200</td>
+</tr>
+</table></center><br>
+a)	Quelle est la population de cette série statistique ?<br><br>
+La population correspond <select name = 'r1'> <option value = 'r1a'></option> <option value = 'r1b'>à l'effectif total.</option><option value = 'r1c'>aux 200 véhicules controlés.</option><option value = 'r1d'>qualitatif.</option>
+<option value = 'r1e'>la vitesse en km/h.</option> <option value = 'r1f'>quantitatif discret.</option><option value = 'r1g'>aux résultats du tableau.</option><option value = 'r1h'>quantitatif continu.</option>
+</select><br><br>
+b)	Quels sont le nom et le type du caractère ?<br><br>
+Le nom du caractère est <select name = 'r1'> <option value = 'r1a'></option> <option value = 'r1b'>à l'effectif total.</option><option value = 'r1c'>aux 200 véhicules controlés.</option><option value = 'r1d'>qualitatif.</option>
+<option value = 'r1e'>la vitesse en km/h.</option> <option value = 'r1f'>quantitatif discret.</option><option value = 'r1g'>aux résultats du tableau.</option><option value = 'r1h'>quantitatif continu.</option>
+</select><br><br>
+Le Type de caractère est <select name = 'r1'> <option value = 'r1a'></option> <option value = 'r1b'>à l'effectif total.</option><option value = 'r1c'>aux 200 véhicules controlés.</option><option value = 'r1d'>qualitatif.</option>
+<option value = 'r1e'>la vitesse en km/h.</option> <option value = 'r1f'>quantitatif discret.</option><option value = 'r1g'>aux résultats du tableau.</option><option value = 'r1h'>quantitatif continu.</option>
+</select><br><br>
+c)	Tracer l’histogramme des effectifs, prendre :<br>
+<decale>- En abscisse : 1 cm pour 10 km/h (commencer à 60).</decale><br>
+<decale>- En ordonnée : 1 cm pour 10 véhicules.</decale><br>
+Tracer le polygone des effectifs.<br><br>
+</form>
+
+<center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="600" height ="480" style ="border :1px solid black">
+<g id = "imageEx1"> 
+<image xlink:href="Stat1_Ex1.JPG"  id ="Stat1_Ex1" width="600" height="480"/> 
+</g>
+</svg><br><br>
+<input value="Faire apparaitre la solution" onclick="voir1()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Cache la solution" onclick="cache1()" type="button"></center><br><br>
+<center><p class="consigne"><U>Exercie N°2:</U> Une enquête portant sur le goût musical des jeunes d’un quartier a été effectuée par des élèves du Lycée.
+Les sondés devaient choisir parmi six types de musique.
+Répondre aux questions. <rouge1>Arrondir au millième si nécessaire.</rouge1>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction2()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_statistique_I.html#aide_statistique_2')" type="button">
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form2">
+<center><table border="1" cellpadding="2" cellspacing="2" >
+<tr>
+<th>Type de musique préférée</th>
+<th>Effectifs</th>
+<th>Fréquences</th>
+<th>Angles</th>
+</tr>
+<tr>
+<td>Rock</td>
+<td>20</td>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"></td>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"></td>
+</tr>
+<tr>
+<td>Rap</td>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"></td>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"></td>
+<td>120</td>
+</tr>
+<tr>
+<td>Techno</td>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"></td>
+<td>0,25</td>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"></td>
+</tr>
+<tr>
+<td>Funk-Soul</td>
+<td>5</td>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"></td>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"></td>
+</tr>
+<tr>
+<td>Raï</td>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"></td>
+<td>0,125</td>
+<td>45</td>
+</tr>
+<tr>
+<td>Reggae</td>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"></td>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"></td>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"></td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;</td>
+<td>120</td>
+<td>1</td>
+<td>360</td>
+</tr>
+</table></center><br>
+a)	Compléter le tableau statistique.<br><br>
+b)	Déterminer la population, le caractère et le type de caractère de cette série statistique.<br><br>
+La population correspond <select name = 'r2'> <option value = 'r2a'></option> <option value = 'r2b'>quantitatif continu.</option><option value = 'r2c'>aux 120 jeunes d'un quartier.</option><option value = 'r2d'>qualitatif.</option>
+<option value = 'r2e'>aux élèves du Lycée.</option> <option value = 'r2f'>quantitatif discret.</option><option value = 'r2g'>au type de musique préféré.</option><option value = 'r2h'>aux angles du tableau.</option>
+</select> Le caractère correspond <select name = 'r2'> <option value = 'r2a'></option> <option value = 'r2b'>quantitatif continu.</option><option value = 'r2c'>aux 120 jeunes d'un quartier.</option><option value = 'r2d'>qualitatif.</option>
+<option value = 'r2e'>aux élèves du Lycée.</option> <option value = 'r2f'>quantitatif discret.</option><option value = 'r2g'>au type de musique préféré.</option><option value = 'r2h'>aux angles du tableau.</option>
+</select> Le type de caractère est <select name = 'r2'> <option value = 'r2a'></option> <option value = 'r2b'>quantitatif continu.</option><option value = 'r2c'>aux 120 jeunes d'un quartier.</option><option value = 'r2d'>qualitatif.</option>
+<option value = 'r2e'>aux élèves du Lycée.</option> <option value = 'r2f'>quantitatif discret.</option><option value = 'r2g'>au type de musique préféré.</option><option value = 'r2h'>aux angles du tableau.</option>
+</select><br><br>
+c)	Calculer le pourcentage global de jeunes qui préfèrent le rap et le reggae.<br><br>
+Le pourcentage global est <input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"> %.<br><br>
+d)	Tracer un diagramme circulaire qui représente cette série statistique.<br><br>
+</form>
+
+<center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="600" height ="400" style ="border :1px solid black">
+<g id = "imageEx1"> 
+<image xlink:href="Stat1_Ex2.JPG"  id ="Stat1_Ex2" width="600" height="400"/> 
+</g>
+</svg><br><br>
+<input value="Faire apparaitre la solution" onclick="voir2()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Cache la solution" onclick="cache2()" type="button"></center><br><br>
+
+<center><p class="consigne"><U>Exercie N°3:</U> Voici la répartition, suivant leur âge, de 400 personnes ayant assisté à la projection d’un film.
+Répondre aux questions. <rouge1>Arrondir au dixième si nécessaire. On obtient "[" en appuyant sur les touches <img src="Taltgr.JPG"/> et <img src="T5.JPG"/></rouge1><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction3()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_statistique_I.html#aide_statistique_3')" type="button">
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center><br>
+<form name="form3">
+<center><img src="Stat1_Ex3.JPG"/></center><br><br>
+a)	Quel est le caractère et le type de caractère étudié ?<br><br>
+Le caractère est <select name = 'r3'> <option value = 'r3a'></option> <option value = 'r3b'>quantitatif continu</option><option value = 'r3c'>400 personnes interrogèes</option><option value = 'r3d'>qualitatif</option>
+<option value = 'r3e'>la répartition suivant leur âges des personnes ayant assisté à un film</option> <option value = 'r3f'>quantitatif discret</option><option value = 'r3g'>la projection d'un film</option>
+</select> et le type de caractère étudié est <select name = 'r3'> <option value = 'r3a'></option> <option value = 'r3b'>quantitatif continu</option><option value = 'r3c'>400 personnes interrogèes</option><option value = 'r3d'>qualitatif</option>
+<option value = 'r3e'>la répartition suivant leur âges des personnes ayant assisté à un film</option> <option value = 'r3f'>quantitatif discret</option><option value = 'r3g'>la projection d'un film</option>
+</select>.<br><br>
+b)	Établir le tableau statistique indiquant :<br><br>
+<decale>- Les âges.</decale><br>
+<decale>- Les effectifs.</decale><br>
+<decale>- Les fréquences en %.</decale><br>
+<decale>- Les valeurs des angles de chaque classe d’âge.</decale><br><br>
+
+<center><table border="1" cellpadding="2" cellspacing="2" >
+<tr>
+<th>Âges</th>
+<th>Effectifs</th>
+<th>Fréquences (en %)</th>
+<th>Angles</th>
+</tr>
+<tr>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);"></td>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"></td>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"></td>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"></td>
+</tr>
+<tr>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);"></td>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"></td>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"></td>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"></td>
+</tr>
+<tr>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);"></td>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"></td>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"></td>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"></td>
+</tr>
+<tr>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);"></td>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"></td>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"></td>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"></td>
+</tr>
+<tr>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);"></td>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"></td>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"></td>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"></td>
+</tr>
+<tr>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);"></td>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"></td>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"></td>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"></td>
+</tr>
+<tr>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);"></td>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"></td>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"></td>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"></td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;</td>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"></td>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"></td>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"></td>
+</tr>
+</table></center></form><br>
+<center><p class="consigne"><U>Exercie N°4:</U> L’indice ATMO a été mis en place par l’Ademe (Agence De l’Environnement et de la Maitrise de l’Energie). 
+Il caractérise la qualité de l’air globale pour toutes les grandes agglomérations de plus de 100 000 habitants. 
+C’est une échelle simple de valeurs allant de 1 (très bonne qualité de l’aire) à 10 (l’air est pratiquement irrespirable). Les services techniques de Bully ont mesuré l’indice ATMO de la ville pendant 1 mois. Ils obtiennent les résultats suivants : Répondre aux questions.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction4()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_statistique_I.html#aide_statistique_4')" type="button">
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form4">
+<center><table border="1" cellpadding="2" cellspacing="2" >
+<tr>
+<th>Indice<br> ATMO</th>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;1&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;2&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;3&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;4&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;5&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;6&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;7&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;8&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;9&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;10&nbsp;&nbsp;&nbsp;&nbsp;</td>
+</tr>
+<tr>
+<th>Nombre<br>de jours</th>
+<td>0</td>
+<td>1</td>
+<td>4</td>
+<td>13</td>
+<td>6</td>
+<td>3</td>
+<td>2</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+</tr>
+</table></center><br>
+a)	Quel est le caractère et le type de caractère étudié ?<br><br>
+Le caractère étudié est <select name = 'r4'> <option value = 'r4a'></option> <option value = 'r4b'>quantitatif continu</option><option value = 'r4c'>l'Indice ATMO</option><option value = 'r4d'>qualitatif</option>
+<option value = 'r4e'>le nombre de jour</option> <option value = 'r4f'>quantitatif discret</option><option value = 'r4g'>la ville de Bully</option>
+</select>, le type de caractère est <select name = 'r4'> <option value = 'r4a'></option> <option value = 'r4b'>quantitatif continu</option><option value = 'r4c'>l'Indice ATMO</option><option value = 'r4d'>qualitatif</option>
+<option value = 'r4e'>le nombre de jour</option> <option value = 'r4f'>quantitatif discret</option><option value = 'r4g'>la ville de Bully</option>
+</select>.<br><br>
+b)	Réaliser un digramme à ligne brisée de cette série.<br><br>
+</form>
+
+<center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="600" height ="350" style ="border :1px solid black">
+<g id = "imageEx1"> 
+<image xlink:href="Stat1_Ex4.JPG"  id ="Stat1_Ex4" width="600" height="350"/> 
+</g>
+</svg><br><br>
+<input value="Faire apparaitre la solution" onclick="voir4()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Cache la solution" onclick="cache4()" type="button"></center><br><br>
+<center><p class="consigne"><U>Exercie N°5:</U> Prés d’un lac, un camp d’adolescents propose différentes activités sportives.
+A la fin de la première semaine, on fait le bilan de la participation. Répondre aux questions.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction5()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_statistique_I.html#aide_statistique_5')" type="button">
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form5">
+<center><table border="1" cellpadding="2" cellspacing="2" >
+<tr>
+<th>Activités sportives</th>
+<th>Effectifs</th>
+</tr>
+<tr>
+<td>Canyonning</td>
+<td>18</td>
+</tr>
+<tr>
+<td>Équitation</td>
+<td>12</td>
+</tr>
+<tr>
+<td>Rafting</td>
+<td>8</td>
+</tr>
+<tr>
+<td>Voile</td>
+<td>14</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;</td>
+<td>52</td>
+</tr>
+</table></center><br>
+a)	Quel est le nom et le type de caractère étudié ?<br><br>
+Le nom du caractère correspond <select name = 'r5'> <option value = 'r5a'></option> <option value = 'r5b'>quantitatif continu</option><option value = 'r5c'>au camp d'adolescent</option><option value = 'r5d'>qualitatif</option>
+<option value = 'r5e'>au total des activités</option> <option value = 'r5f'>quantitatif discret</option><option value = 'r5g'>aux activités sportives</option>
+</select>, il s’agit d’un caractère <select name = 'r5'> <option value = 'r5a'></option> <option value = 'r5b'>quantitatif continu</option><option value = 'r5c'>au camp d'adolescent</option><option value = 'r5d'>qualitatif</option>
+<option value = 'r5e'>au total des activités</option> <option value = 'r5f'>quantitatif discret</option><option value = 'r5g'>aux activités sportives</option>
+</select>.<br><br>
+</form>
+b)	Représenter cette série statistique par un diagramme en bâtons en utilisant une échelle appropriée.<br><br>
+<center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="600" height ="580" style ="border :1px solid black">
+<g id = "imageEx1"> 
+<image xlink:href="Stat1_Ex5.JPG"  id ="Stat1_Ex5" width="600" height="580"/> 
+</g>
+</svg><br><br>
+<input value="Faire apparaitre la solution" onclick="voir5()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Cache la solution" onclick="cache5()" type="button"></center><br><br>
+</h3>
+<center><sommaire><a href= "Statistique_I_action_NP_2019.html#Part0">Retour au sommaire</a></sommaire><br></center>
+<br><br><br><br><br><br><br>
+
+<script>
+var affiche= {
+	Affiche1i: document.querySelector("#affiche1i") , 
+	Affiche1: document.querySelector("#affiche1") ,
+	Affiche2i: document.querySelector("#affiche2i") , 
+	Affiche2: document.querySelector("#affiche2") ,	
+	Affiche3i: document.querySelector("#affiche3i") , 
+	Affiche3: document.querySelector("#affiche3") ,
+	Affiche4i: document.querySelector("#affiche4i") , 
+	Affiche4: document.querySelector("#affiche4") ,	
+		}
+affiche.Affiche1.addEventListener("mouseout", function () {
+	affiche1.style.display = "none"
+	})
+affiche.Affiche1i.addEventListener("mouseover", function () {
+	affiche1.style.display = "block"
+	})
+affiche.Affiche2.addEventListener("mouseout", function () {
+	affiche2.style.display = "none"
+	})
+affiche.Affiche2i.addEventListener("mouseover", function () {
+	affiche2.style.display = "block"
+	})
+affiche.Affiche3.addEventListener("mouseout", function () {
+	affiche3.style.display = "none"
+	})
+affiche.Affiche3i.addEventListener("mouseover", function () {
+	affiche3.style.display = "block"
+	})
+affiche.Affiche4.addEventListener("mouseout", function () {
+	affiche4.style.display = "none"
+	})
+affiche.Affiche4i.addEventListener("mouseover", function () {
+	affiche4.style.display = "block"
+	})
+</script>
+</body>
+</html>

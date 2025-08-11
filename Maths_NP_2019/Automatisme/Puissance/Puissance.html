@@ -1,0 +1,845 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html lang="fr">
+<?xml version="1.0" encoding="utf-8"?> 
+<head>
+ <meta charset="utf-8" />
+        <link rel="stylesheet" href="Stylepuissance.css" />
+  <title>Puissance et écriture scientifique.</title>
+
+  <script type="text/javascript">
+   
+  function OnDragStart (target, evt)
+    {
+      evt.dataTransfer.effectAllowed = "copy";
+      evt.dataTransfer.setData("IdElement", target.id);
+      return false;
+    } 
+    function OnDropTarget (target, evt) {
+      var id = evt.dataTransfer.getData("IdElement");
+      evt.dataTransfer.dropEffect = "copy";
+      target.replaceChild(document.getElementById(id).cloneNode(true), target.childNodes[0]);
+      evt.preventDefault();
+      return false;  
+    }
+    function OnDropTargetOutils (target, evt){
+    	var image = new Image();
+    	image.src = localStorage.getItem('SrcCarte');
+    	image.id = localStorage.getItem('IdCarte');
+     	target.replaceChild(image, target.childNodes[0]);
+      	evt.preventDefault();
+      	return false;  
+    } 
+  
+function OuvrirFenetre(page) 
+	{
+	window.open(page,"popup","scrollbars=yes,left=50,width=400,height=500,");
+	}
+function fermer() { 
+	opener=self; 
+	self.close(); 
+	} 
+  
+function FuncBtnOver(Btn){
+if (Btn.className != 'FuncButtonDown'){Btn.className = 'FuncButtonUp';}
+}
+function FuncBtnOut(Btn){
+Btn.className = 'FuncButton';
+}
+function FuncBtnDown(Btn){
+Btn.className = 'FuncButtonDown';
+}
+function noVirgule(obj)
+{
+obj.value=obj.value.replace(/,/g,'.');
+obj.value=obj.value.replace(/ /g,'');
+}
+
+
+function correction1(){
+		if (document.form1.elements[0].value == 1953.125) {document.form1.elements[0].style.color ="black"}
+		else {document.form1.elements[0].style.color ="red"};
+		if (document.form1.elements[1].value == 555457.1841) {document.form1.elements[1].style.color ="black"}
+		else {document.form1.elements[1].style.color ="red"};
+		if (document.form1.elements[2].value == 0.0625) {document.form1.elements[2].style.color ="black"}
+		else {document.form1.elements[2].style.color ="red"};
+		if (document.form1.elements[3].value == -0.0016) {document.form1.elements[3].style.color ="black"}
+		else {document.form1.elements[3].style.color ="red"};
+		if (document.form1.elements[4].value == -1860.867) {document.form1.elements[4].style.color ="black"}
+		else {document.form1.elements[4].style.color ="red"};
+		if (document.form1.elements[5].value == -156.25) {document.form1.elements[5].style.color ="black"}
+		else {document.form1.elements[5].style.color ="red"};
+		if (document.form1.elements[6].value == -0.002744) {document.form1.elements[6].style.color ="black"}
+		else {document.form1.elements[6].style.color ="red"};
+		if (document.form1.elements[7].value == -0.002744) {document.form1.elements[7].style.color ="black"}
+		else {document.form1.elements[7].style.color ="red"};
+		if (document.form1.elements[8].value == 0.125) {document.form1.elements[8].style.color ="black"}
+		else {document.form1.elements[8].style.color ="red"};
+		if ((document.form1.elements[0].value == 1953.125) && (document.form1.elements[1].value == 555457.1841)
+		&& (document.form1.elements[2].value == 0.0625) && (document.form1.elements[3].value == -0.0016) 
+		&& (document.form1.elements[4].value == -1860.867) && (document.form1.elements[5].value == -156.25)
+		&& (document.form1.elements[6].value == -0.002744) && (document.form1.elements[7].value == -0.002744)
+		&& (document.form1.elements[8].value == 0.125)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}	
+function correction2(){
+		if (document.form2.elements[0].value == 8) {document.form2.elements[0].style.color ="black"}
+		else {document.form2.elements[0].style.color ="red"};
+		if (document.form2.elements[1].value == 256) {document.form2.elements[1].style.color ="black"}
+		else {document.form2.elements[1].style.color ="red"};
+		if (document.form2.elements[2].value == 5) {document.form2.elements[2].style.color ="black"}
+		else {document.form2.elements[2].style.color ="red"};
+		if (document.form2.elements[3].value == 243) {document.form2.elements[3].style.color ="black"}
+		else {document.form2.elements[3].style.color ="red"};
+		if (document.form2.elements[4].value == 5) {document.form2.elements[4].style.color ="black"}
+		else {document.form2.elements[4].style.color ="red"};
+		if (document.form2.elements[5].value == 1024) {document.form2.elements[5].style.color ="black"}
+		else {document.form2.elements[5].style.color ="red"};
+		if (document.form2.elements[6].value == 7) {document.form2.elements[6].style.color ="black"}
+		else {document.form2.elements[6].style.color ="red"};
+		if (document.form2.elements[7].value == -128) {document.form2.elements[7].style.color ="black"}
+		else {document.form2.elements[7].style.color ="red"};
+		if (document.form2.elements[8].value == 6) {document.form2.elements[8].style.color ="black"}
+		else {document.form2.elements[8].style.color ="red"};
+		if (document.form2.elements[9].value == 729) {document.form2.elements[9].style.color ="black"}
+		else {document.form2.elements[9].style.color ="red"};
+		if (document.form2.elements[10].value == 4) {document.form2.elements[10].style.color ="black"}
+		else {document.form2.elements[10].style.color ="red"};
+		if (document.form2.elements[11].value == 625) {document.form2.elements[11].style.color ="black"}
+		else {document.form2.elements[11].style.color ="red"};
+		if (document.form2.elements[12].value == 3) {document.form2.elements[12].style.color ="black"}
+		else {document.form2.elements[12].style.color ="red"};
+		if (document.form2.elements[13].value == 27) {document.form2.elements[13].style.color ="black"}
+		else {document.form2.elements[13].style.color ="red"};
+		if (document.form2.elements[14].value == 1) {document.form2.elements[14].style.color ="black"}
+		else {document.form2.elements[14].style.color ="red"};
+		if (document.form2.elements[15].value == -5) {document.form2.elements[15].style.color ="black"}
+		else {document.form2.elements[15].style.color ="red"};
+		if (document.form2.elements[16].value == -2) {document.form2.elements[16].style.color ="black"}
+		else {document.form2.elements[16].style.color ="red"};
+		if (document.form2.elements[17].value == 0.25) {document.form2.elements[17].style.color ="black"}
+		else {document.form2.elements[17].style.color ="red"};
+		if ((document.form2.elements[0].value == 8) && (document.form2.elements[1].value == 256)
+		&& (document.form2.elements[2].value == 5) && (document.form2.elements[3].value == 243) 
+		&& (document.form2.elements[4].value == 5) && (document.form2.elements[5].value == 1024)
+		&& (document.form2.elements[6].value == 7) && (document.form2.elements[7].value == -128)
+		&& (document.form2.elements[8].value == 6) && (document.form2.elements[9].value == 729) 
+		&& (document.form2.elements[10].value == 4) && (document.form2.elements[11].value == 625) 
+		&& (document.form2.elements[12].value == 3) && (document.form2.elements[13].value == 27) 
+		&& (document.form2.elements[14].value == 1) && (document.form2.elements[15].value == -5) 
+		&& (document.form2.elements[16].value == -2) && (document.form2.elements[17].value == 0.25)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}	
+function correction3(){
+		if (document.form3.elements[0].value == 129.7463379) {document.form3.elements[0].style.color ="black"}
+		else {document.form3.elements[0].style.color ="red"};
+		if (document.form3.elements[1].value == 16.2) {document.form3.elements[1].style.color ="black"}
+		else {document.form3.elements[1].style.color ="red"};
+		if ((document.form3.elements[0].value == 129.7463379) && (document.form3.elements[1].value == 16.2)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction4(){
+		if (document.form4.elements[0].value == 9) {document.form4.elements[0].style.color ="black"}
+		else {document.form4.elements[0].style.color ="red"};
+		if (document.form4.elements[1].value == 2) {document.form4.elements[1].style.color ="black"}
+		else {document.form4.elements[1].style.color ="red"};
+		if (document.form4.elements[2].value == -1) {document.form4.elements[2].style.color ="black"}
+		else {document.form4.elements[2].style.color ="red"};
+		if (document.form4.elements[3].value == 4) {document.form4.elements[3].style.color ="black"}
+		else {document.form4.elements[3].style.color ="red"};
+		if (document.form4.elements[4].value == 9) {document.form4.elements[4].style.color ="black"}
+		else {document.form4.elements[4].style.color ="red"};
+		if (document.form4.elements[5].value == 9) {document.form4.elements[5].style.color ="black"}
+		else {document.form4.elements[5].style.color ="red"};
+		if (document.form4.elements[6].value == -15) {document.form4.elements[6].style.color ="black"}
+		else {document.form4.elements[6].style.color ="red"};
+		if (document.form4.elements[7].value == 5) {document.form4.elements[7].style.color ="black"}
+		else {document.form4.elements[7].style.color ="red"};
+		if (document.form4.elements[8].value == -1) {document.form4.elements[8].style.color ="black"}
+		else {document.form4.elements[8].style.color ="red"};
+		if (document.form4.elements[9].value == 3) {document.form4.elements[9].style.color ="black"}
+		else {document.form4.elements[9].style.color ="red"};
+		if (document.form4.elements[10].value == -11) {document.form4.elements[10].style.color ="black"}
+		else {document.form4.elements[10].style.color ="red"};
+		if ((document.form4.elements[0].value == 9) && (document.form4.elements[1].value == 2)
+		&& (document.form4.elements[2].value == -1) && (document.form4.elements[3].value == 4) 
+		&& (document.form4.elements[4].value == 9) && (document.form4.elements[5].value == 9)
+		&& (document.form4.elements[6].value == -15) && (document.form4.elements[7].value == 5)
+		&& (document.form4.elements[8].value == -1) && (document.form4.elements[9].value == 3)
+		&& (document.form4.elements[10].value == -11) ){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction5(){
+		if (document.form5.elements[0].value == 2) {document.form5.elements[0].style.color ="black"}
+		else {document.form5.elements[0].style.color ="red"};
+		if (document.form5.elements[1].value == 3) {document.form5.elements[1].style.color ="black"}
+		else {document.form5.elements[1].style.color ="red"};
+		if (document.form5.elements[2].value == 3) {document.form5.elements[2].style.color ="black"}
+		else {document.form5.elements[2].style.color ="red"};
+		if (document.form5.elements[3].value == 5) {document.form5.elements[3].style.color ="black"}
+		else {document.form5.elements[3].style.color ="red"};
+		if (document.form5.elements[4].value == 10) {document.form5.elements[4].style.color ="black"}
+		else {document.form5.elements[4].style.color ="red"};
+		if (document.form5.elements[5].value == 5) {document.form5.elements[5].style.color ="black"}
+		else {document.form5.elements[5].style.color ="red"};
+		if (document.form5.elements[6].value == -20) {document.form5.elements[6].style.color ="black"}
+		else {document.form5.elements[6].style.color ="red"};
+		if (document.form5.elements[7].value == 5) {document.form5.elements[7].style.color ="black"}
+		else {document.form5.elements[7].style.color ="red"};
+		if (document.form5.elements[8].value == 5) {document.form5.elements[8].style.color ="black"}
+		else {document.form5.elements[8].style.color ="red"};
+		if (document.form5.elements[9].value == 7) {document.form5.elements[9].style.color ="black"}
+		else {document.form5.elements[9].style.color ="red"};
+		if (document.form5.elements[10].value == 2) {document.form5.elements[10].style.color ="black"}
+		else {document.form5.elements[10].style.color ="red"};
+		if (document.form5.elements[11].value == 3) {document.form5.elements[11].style.color ="black"}
+		else {document.form5.elements[11].style.color ="red"};
+		if (document.form5.elements[12].value == -2) {document.form5.elements[12].style.color ="black"}
+		else {document.form5.elements[12].style.color ="red"};
+		if (document.form5.elements[13].value == 9) {document.form5.elements[13].style.color ="black"}
+		else {document.form5.elements[13].style.color ="red"};
+		if (document.form5.elements[14].value == -14) {document.form5.elements[14].style.color ="black"}
+		else {document.form5.elements[14].style.color ="red"};
+		if (document.form5.elements[15].value == -4) {document.form5.elements[15].style.color ="black"}
+		else {document.form5.elements[15].style.color ="red"};
+		if (document.form5.elements[16].value == -2) {document.form5.elements[16].style.color ="black"}
+		else {document.form5.elements[16].style.color ="red"};
+		if (document.form5.elements[17].value == 14) {document.form5.elements[17].style.color ="black"}
+		else {document.form5.elements[17].style.color ="red"};
+		if (document.form5.elements[18].value == 2) {document.form5.elements[18].style.color ="black"}
+		else {document.form5.elements[18].style.color ="red"};
+		if ((document.form5.elements[0].value == 2) && (document.form5.elements[1].value == 3)
+		&& (document.form5.elements[2].value == 3) && (document.form5.elements[3].value == 5) 
+		&& (document.form5.elements[4].value == 10) && (document.form5.elements[5].value == 5)
+		&& (document.form5.elements[6].value == -20) && (document.form5.elements[7].value == 5)
+		&& (document.form5.elements[8].value == 5) && (document.form5.elements[9].value == 7)
+		&& (document.form5.elements[10].value == 2) && (document.form5.elements[11].value == 3)
+		&& (document.form5.elements[12].value == -2) && (document.form5.elements[13].value == 9)
+		&& (document.form5.elements[14].value == -14) && (document.form5.elements[15].value == -4)
+		&& (document.form5.elements[16].value == -2) && (document.form5.elements[17].value == 14)
+		&& (document.form5.elements[18].value == 2) ){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}		
+function correction6(){
+		if (document.form6.elements[0].value == 1) {document.form6.elements[0].style.color ="black"}
+		else {document.form6.elements[0].style.color ="red"};
+		if (document.form6.elements[1].value == 10) {document.form6.elements[1].style.color ="black"}
+		else {document.form6.elements[1].style.color ="red"};
+		if (document.form6.elements[2].value == 100) {document.form6.elements[2].style.color ="black"}
+		else {document.form6.elements[2].style.color ="red"};
+		if (document.form6.elements[3].value == 100000) {document.form6.elements[3].style.color ="black"}
+		else {document.form6.elements[3].style.color ="red"};
+		if (document.form6.elements[4].value == 10000000000) {document.form6.elements[4].style.color ="black"}
+		else {document.form6.elements[4].style.color ="red"};
+		if ((document.form6.elements[0].value == 1) && (document.form6.elements[1].value == 10)
+		&& (document.form6.elements[2].value == 100) && (document.form6.elements[3].value == 100000) 
+		&& (document.form6.elements[4].value == 10000000000)  ){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction7(){
+		if (document.form7.elements[0].value == 0.1) {document.form7.elements[0].style.color ="black"}
+		else {document.form7.elements[0].style.color ="red"};
+		if (document.form7.elements[1].value == 0.01) {document.form7.elements[1].style.color ="black"}
+		else {document.form7.elements[1].style.color ="red"};
+		if (document.form7.elements[2].value == 0.001) {document.form7.elements[2].style.color ="black"}
+		else {document.form7.elements[2].style.color ="red"};
+		if (document.form7.elements[3].value == 0.00001) {document.form7.elements[3].style.color ="black"}
+		else {document.form7.elements[3].style.color ="red"};
+		if (document.form7.elements[4].value == 0.0000000001) {document.form7.elements[4].style.color ="black"}
+		else {document.form7.elements[4].style.color ="red"};
+		if ((document.form7.elements[0].value == 0.1) && (document.form7.elements[1].value == 0.01)
+		&& (document.form7.elements[2].value == 0.001) && (document.form7.elements[3].value == 0.00001) 
+		&& (document.form7.elements[4].value == 0.0000000001)  ){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction8(){
+		if (document.form8.elements[0].value == 1) {document.form8.elements[0].style.color ="black"}
+		else {document.form8.elements[0].style.color ="red"};
+		if (document.form8.elements[1].value == 6) {document.form8.elements[1].style.color ="black"}
+		else {document.form8.elements[1].style.color ="red"};
+		if (document.form8.elements[2].value == 2) {document.form8.elements[2].style.color ="black"}
+		else {document.form8.elements[2].style.color ="red"};
+		if (document.form8.elements[3].value == -1) {document.form8.elements[3].style.color ="black"}
+		else {document.form8.elements[3].style.color ="red"};
+		if (document.form8.elements[4].value == 3) {document.form8.elements[4].style.color ="black"}
+		else {document.form8.elements[4].style.color ="red"};
+		if (document.form8.elements[5].value == -5) {document.form8.elements[5].style.color ="black"}
+		else {document.form8.elements[5].style.color ="red"};
+		if ((document.form8.elements[0].value == 1) && (document.form8.elements[1].value == 6)
+		&& (document.form8.elements[2].value == 2) && (document.form8.elements[3].value == -1) 
+		&& (document.form8.elements[4].value == 3) && (document.form8.elements[5].value == -5)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction9(){
+		if (document.form9.elements[0].value == 1.74) {document.form9.elements[0].style.color ="black"}
+		else {document.form9.elements[0].style.color ="red"};
+		if (document.form9.elements[1].value == 3) {document.form9.elements[1].style.color ="black"}
+		else {document.form9.elements[1].style.color ="red"};
+		if (document.form9.elements[2].value == 2.63) {document.form9.elements[2].style.color ="black"}
+		else {document.form9.elements[2].style.color ="red"};
+		if (document.form9.elements[3].value == 6) {document.form9.elements[3].style.color ="black"}
+		else {document.form9.elements[3].style.color ="red"};
+		if (document.form9.elements[4].value == 2.3) {document.form9.elements[4].style.color ="black"}
+		else {document.form9.elements[4].style.color ="red"};
+		if (document.form9.elements[5].value == -2) {document.form9.elements[5].style.color ="black"}
+		else {document.form9.elements[5].style.color ="red"};
+		if (document.form9.elements[6].value == 9.85) {document.form9.elements[6].style.color ="black"}
+		else {document.form9.elements[6].style.color ="red"};
+		if (document.form9.elements[7].value == -3) {document.form9.elements[7].style.color ="black"}
+		else {document.form9.elements[7].style.color ="red"};
+		if (document.form9.elements[8].value == 7.896) {document.form9.elements[8].style.color ="black"}
+		else {document.form9.elements[8].style.color ="red"};
+		if (document.form9.elements[9].value == 0) {document.form9.elements[9].style.color ="black"}
+		else {document.form9.elements[9].style.color ="red"};
+		if (document.form9.elements[10].value == 6.39) {document.form9.elements[10].style.color ="black"}
+		else {document.form9.elements[10].style.color ="red"};
+		if (document.form9.elements[11].value == -4) {document.form9.elements[11].style.color ="black"}
+		else {document.form9.elements[11].style.color ="red"};
+		if (document.form9.elements[12].value == 4.5123) {document.form9.elements[12].style.color ="black"}
+		else {document.form9.elements[12].style.color ="red"};
+		if (document.form9.elements[13].value == 6) {document.form9.elements[13].style.color ="black"}
+		else {document.form9.elements[13].style.color ="red"};
+		if (document.form9.elements[14].value == 1.23) {document.form9.elements[14].style.color ="black"}
+		else {document.form9.elements[14].style.color ="red"};
+		if (document.form9.elements[15].value == 2) {document.form9.elements[15].style.color ="black"}
+		else {document.form9.elements[15].style.color ="red"};
+		if ((document.form9.elements[0].value == 1.74) && (document.form9.elements[1].value == 3)
+		&& (document.form9.elements[2].value == 2.63) && (document.form9.elements[3].value == 6) 
+		&& (document.form9.elements[4].value == 2.3) && (document.form9.elements[5].value == -2)
+		&& (document.form9.elements[6].value == 9.85) && (document.form9.elements[7].value == -3)
+		&& (document.form9.elements[8].value == 7.896) && (document.form9.elements[9].value == 0)
+		&& (document.form9.elements[10].value == 6.39) && (document.form9.elements[11].value == -4)
+		&& (document.form9.elements[12].value == 4.5123) && (document.form9.elements[13].value == 6)
+		&& (document.form9.elements[14].value == 1.23) && (document.form9.elements[15].value == 2)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+		
+		
+  </script>
+  
+</head>
+<body onload="cache();">
+<header>Puissance et écriture scientifique.
+<h1>Auteur: Daniel GENELLE &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(Optimisé pour Mozilla Firefox.)&nbsp;&nbsp;
+	<div id="fermer"><input value="Fermer cette feuille de cours en action." onclick="window.close()"  type="button"></div>
+	</h1 >
+</header>
+
+<center><p class="consigne">Pour pouvoir lire les mots de vocabulaire cachés (fond jaune), il suffit de passer la souris sur le mot.<br>
+</center></p>
+<h3>
+<sommaire><a href= "Puissance.html#Part1">I) Définition.</a></sommaire><br>
+<sommaire><a href= "Puissance.html#Part2">II) Propriétés.</a></sommaire><br>
+<sommaire><a href= "Puissance.html#Part3">III) Puissances de 10, écriture scientifique d'un nombre.</a></sommaire><br>
+<sommaire1><a href= "Puissance.html#Part3">1) Puissances positives de 10.</a></sommaire1><br>
+<sommaire1><a href= "Puissance.html#Part4">2) Puissances négatives de 10.</a></sommaire1><br>
+<sommaire1><a href= "Puissance.html#Part5">3) Écriture sous forme d'une puissance de 10.</a></sommaire1><br>
+<sommaire1><a href= "Puissance.html#Part6">4) Écriture scientifique d'un nombre.</a></sommaire1><br>
+<sommaire1><a href= "Puissance.html#Part7">5) Comment écrire un nombre utilisant des puissances de 10 à la calculatrice ?</a></sommaire1><br>
+</h3>
+<div id = "Part1">
+<h2><souligne>I) Définition.</souligne></h2>
+</div>
+<h3>
+Si a est un nombre réel non nul et n un entier positif :<br><br>
+<decale>Si n > 1&nbsp;&nbsp;&nbsp;&nbsp;a<sup>n</sup> = a x a x a x a … … … x a   (n fois)</decale><br>
+<decale>Si n = 1&nbsp;&nbsp;&nbsp;&nbsp;a<sup>1</sup> = a	</decale><br>
+<decale>Si n = 0&nbsp;&nbsp;&nbsp;&nbsp;a<sup>0</sup> = 1</decale><br>
+<decale2><table class = "fraction">
+        <tr>
+                <td rowspan="2" style="border:0px; ">&nbsp;&nbsp;&nbsp;&nbsp;a<sup>-n</sup> =</td>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">&nbsp;1&nbsp;<br>&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; ">a<sup>n</sup></td>
+        </tr>
+</table></decale2><br><br>
+<rouge>Conseil: regarde la vidéo ci-dessous de la série m@ths et ticques.</rouge><br>
+<a href="https://www.youtube.com/watch?v=jts9wiXPHtk&feature=youtu.be" title="Utiliser la notation des puissances" target="_blank">Vidéo : Utiliser la notation des puissances : ( 6 min 46 )</a><br><br>
+<rouge>Conseil: regarde la vidéo ci-dessous de la série m@ths et ticques.</rouge><br>
+<a href="https://www.youtube.com/watch?v=4CEYTrvUP0I&feature=youtu.be" title="Calculer les puissances avec les nombres relatifs " target="_blank">Vidéo : Calculer les puissances avec les nombres relatifs  : ( 5 min 35 )</a><br><br>
+<u>Exercice :</u> A l’aide de la calculatrice, calculez:<br><br>
+<rouge>(Attention, ne pas confondre le signe – et l’opération -)</rouge><br>
+<grand><rouge1>&#9786;</rouge1></grand>  Sur la calculatrice, le signe – est entre parenthèses (-), alors que l’opération moins correspond à –. Sur la casio <img draggable="false" src="images/casio.JPG" alt="casio.JPG" id="casio"> 
+et sur la Ti <img draggable="false" src="images/Ti.JPG" alt="Ti.JPG" id="Ti">.<br>
+<grand><rouge1>&#9786;</rouge1></grand>   7 – 5   Dans ce cas il s’git d’une opération donc il faut prendre le – de la calculatrice.<br>
+<grand><rouge1>&#9786;</rouge1></grand>  -5   Dans ce cas il ne s’agit pas d’une opération puisqu’il n’y a pas de chiffres devant, on prendra (-).<br>
+</h3>
+<center><p class="consigne"><u>Exercice :</u> A l’aide de la calculatrice, calculez:
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction1()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_puissance.html#aide_puissance_1')" type="button">
+ <rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form1">
+<h3>
+<center><table>
+<tr>
+	<td>&nbsp;12,5<sup>3</sup> =&nbsp; </td>
+	<td>&nbsp;<input style = "text-align: center" onfocus='this.value = ""' maxlength="20" size="20"onkeyup="noVirgule(this);">&nbsp;&nbsp;&nbsp; </td>
+	<th>&nbsp;&nbsp; </th>
+	<td>&nbsp;(-27,3)<sup>4</sup> =&nbsp; </td>
+	<td>&nbsp;<input style = "text-align: center" onfocus='this.value = ""' maxlength="20" size="20"onkeyup="noVirgule(this);">&nbsp;&nbsp;&nbsp; </td>
+	<th>&nbsp;&nbsp; </th>
+	<td>&nbsp;0,5<sup>4</sup> =&nbsp; </td>
+	<td>&nbsp;<input style = "text-align: center" onfocus='this.value = ""' maxlength="20" size="20"onkeyup="noVirgule(this);">&nbsp;&nbsp;&nbsp; </td>
+</tr>
+<tr>
+	<td>&nbsp;-0,2<sup>4</sup> =&nbsp; </td>
+	<td>&nbsp;<input style = "text-align: center" onfocus='this.value = ""' maxlength="20" size="20"onkeyup="noVirgule(this);">&nbsp;&nbsp;&nbsp; </td>
+	<th>&nbsp;&nbsp; </th>
+	<td>&nbsp;(-12,3)<sup>3</sup> =&nbsp; </td>
+	<td>&nbsp;<input style = "text-align: center" onfocus='this.value = ""' maxlength="20" size="20"onkeyup="noVirgule(this);">&nbsp;&nbsp;&nbsp; </td>
+	<th>&nbsp;&nbsp; </th>
+	<td>&nbsp;-(-12,5)<sup>2</sup> =&nbsp; </td>
+	<td>&nbsp;<input style = "text-align: center" onfocus='this.value = ""' maxlength="20" size="20"onkeyup="noVirgule(this);">&nbsp;&nbsp;&nbsp; </td>
+</tr>
+<tr>
+	<td>&nbsp;-0,14<sup>3</sup> =&nbsp; </td>
+	<td>&nbsp;<input style = "text-align: center" onfocus='this.value = ""' maxlength="20" size="20"onkeyup="noVirgule(this);">&nbsp;&nbsp;&nbsp; </td>
+	<th>&nbsp;&nbsp; </th>
+	<td>&nbsp;(-0,14)<sup>3</sup> =&nbsp; </td>
+	<td>&nbsp;<input style = "text-align: center" onfocus='this.value = ""' maxlength="20" size="20"onkeyup="noVirgule(this);">&nbsp;&nbsp;&nbsp; </td>
+	<th>&nbsp;&nbsp; </th>
+	<td>&nbsp;-(-0,5)<sup>3</sup> =&nbsp; </td>
+	<td>&nbsp;<input style = "text-align: center" onfocus='this.value = ""' maxlength="20" size="20"onkeyup="noVirgule(this);">&nbsp;&nbsp;&nbsp; </td>
+</tr>
+</table></center></form><br><br>
+</h3>
+<div id = "Part2">
+<h2><souligne>II) Propriétés.</souligne></h2>
+</div>
+<h3>
+&#9312; <rouge>a<sup>n</sup> x a<sup>p</sup> = a<sup>n+p</sup></rouge>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Exemple: 4<sup>3</sup> x 4<sup>2</sup> = 4<sup>5</sup>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;En effet 4 x 4 x 4 x 4 x 4 = 4<sup>5</sup><br><br>
+&#9313; <rouge>(a<sup>n</sup>)<sup>p</sup> = a<sup>np</sup></rouge>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Exemple: (2<sup>4</sup>)<sup>2</sup> = 2<sup>8</sup>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;En effet (2<sup>4</sup>)<sup>2</sup> = (2 x 2 x 2 x 2 x 2) x (2 x 2 x 2 x 2 x 2)<br><br>
+&#9314; <rouge>(a x b)<sup>n</sup> = a<sup>n</sup> x b<sup>n</sup></rouge>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Exemple: (3 x 7)<sup>3</sup> = 3<sup>3</sup> x 7<sup>3</sup>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;En effet (3 x 7)<sup>3</sup> = 3 x 7 x 3 x 7 x 3 x 7 = 3<sup>3</sup> x 7<sup>3</sup><br><br>
+&#9315; <table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px"><rouge>&nbsp;a<sup>n</sup>&nbsp;<br>&#9473;&#9473;&#9473;</rouge></td>
+				<td rowspan="2" style="border:0px; "><rouge>&nbsp;&nbsp;&nbsp;&nbsp;= a<sup>n-p</sup></rouge></td>
+		</tr>
+		<tr>
+				<td style="border: 0px ; "><rouge>a<sup>p</sup></rouge></td>
+        </tr>
+</table>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Exemple: <table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">&nbsp;3<sup>5</sup>&nbsp;<br>&#9473;&#9473;&#9473;</td>
+				<td rowspan="2" style="border:0px; ">&nbsp;&nbsp;&nbsp;&nbsp;= 3<sup>3</sup></td>
+		</tr>
+		<tr>
+				<td style="border: 0px ; ">3<sup>2</sup></td>
+        </tr>
+</table>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;En effet <table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">&nbsp;3<sup>5</sup>&nbsp;<br>&#9473;&#9473;&#9473;</td>
+				<td rowspan="2" style="border:0px; ">&nbsp;&nbsp;&nbsp;&nbsp;= </td>
+				<td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">&nbsp;3 x 3 x 3 x 3 x 3&nbsp;<br>&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;</td>
+				<td rowspan="2" style="border:0px; ">&nbsp;&nbsp;&nbsp;&nbsp;= 3<sup>3</sup></td>
+		</tr>
+		<tr>
+				<td style="border: 0px ; ">3<sup>2</sup></td>
+				<td style="border: 0px ; ">3 x 3</td>
+        </tr>
+</table><br><br>
+&#9316; <table class = "fraction">
+        <tr>                
+				<td rowspan="2" style="border:0px; "><table class = "fraction">
+        <tr>
+				<td rowspan="2" style="border:0px; "><rouge>&nbsp;&nbsp;&nbsp;&nbsp;(</rouge></td>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px"><rouge>a<br>&#9473;</rouge></td>
+				<td rowspan="2" style="border:0px; "><rouge>)<sup>n</sup>&nbsp;&nbsp;=&nbsp;&nbsp;</rouge></td>
+		</tr>
+		<tr>
+				<td style="border: 0px ; "><rouge>b</rouge></td>
+		</tr>
+</table></td>
+				<td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px"><rouge>&nbsp;a<sup>n</sup>&nbsp;<br>&#9473;&#9473;&#9473;</rouge></td>
+		</tr>
+		<tr>
+				<td style="border: 0px ; "><rouge>b<sup>n</sup></rouge></td>
+        </tr>
+</table><br><br>
+<rouge>Conseil: regarde la vidéo ci-dessous de la série m@ths et ticques.</rouge><br>
+<a href="https://www.youtube.com/watch?v=FBmVDGvUtJ4&feature=youtu.be" title="Appliquer les formules sur les puissances " target="_blank">Vidéo : Appliquer les formules sur les puissances  : ( 6 min 24 )</a><br><br>
+</h3>
+<center><p class="consigne"><u>Exercice :</u> Donnez une écriture simplifiée en complétant les cases vides, puis à l’aide de la calculatrice calculez : <rouge1>Pour vous aider, la case contenant la puissance est verte. Le résultat sera donné sous forme décimale si nécessaire.</rouge1>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction2()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_puissance.html#aide_puissance_2')" type="button">
+ <rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form2">
+<h3>
+<center><table>
+<tr>
+	<td>&nbsp;2<sup>3</sup> x 2<sup>5</sup> = 2<sup><input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"></sup>&nbsp;= </td>
+	<td>&nbsp;<input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);">&nbsp;&nbsp;&nbsp; </td>
+	<th>&nbsp;&nbsp; </th>
+	<td>&nbsp;3<sup>2</sup> x 3<sup>3</sup> = 3<sup><input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"></sup>&nbsp;= </td>
+	<td>&nbsp;<input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);">&nbsp;&nbsp;&nbsp; </td>
+	<th>&nbsp;&nbsp; </th>
+	<td>&nbsp;4 x 4<sup>4</sup> = 4<sup><input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"></sup>&nbsp;= </td>
+	<td>&nbsp;<input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);">&nbsp;&nbsp;&nbsp; </td>
+</tr>
+<tr>
+	<td>&nbsp;(-2)<sup>3</sup>(-2)<sup>3</sup>(-2) = (-2)<sup><input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"></sup>&nbsp;= </td>
+	<td>&nbsp;<input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);">&nbsp;&nbsp;&nbsp; </td>
+	<th>&nbsp;&nbsp; </th>
+	<td>&nbsp;(-3)<sup>3</sup>(-3)(-3)<sup>2</sup> = (-3)<sup><input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"></sup>&nbsp;= </td>
+	<td>&nbsp;<input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);">&nbsp;&nbsp;&nbsp; </td>
+	<th>&nbsp;&nbsp; </th>
+	<td>&nbsp;(-5)<sup>2</sup>(-5)(-5) = (-5)<sup><input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"></sup>&nbsp;= </td>
+	<td>&nbsp;<input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);">&nbsp;&nbsp;&nbsp; </td>
+</tr>
+<tr>
+	<td>&nbsp;<table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">&nbsp;3<sup>5</sup>&nbsp;<br>&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+				<td style="border: 0px ; ">3<sup>2</sup></td>
+        </tr>
+</table> = 3<sup><input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"></sup>&nbsp;= </td>
+	<td>&nbsp;<input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);">&nbsp;&nbsp;&nbsp; </td>
+	<th>&nbsp;&nbsp; </th>
+	<td>&nbsp;<table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">&nbsp;(-5)<sup>4</sup>&nbsp;<br>&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+				<td style="border: 0px ; ">(-5)<sup>3</sup></td>
+        </tr>
+</table> = (-5)<sup><input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"></sup>&nbsp;= </td>
+	<td>&nbsp;<input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);">&nbsp;&nbsp;&nbsp; </td>
+	<th>&nbsp;&nbsp; </th>
+	<td>&nbsp;<table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">&nbsp;2<sup>11</sup>&nbsp;<br>&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+				<td style="border: 0px ; ">2<sup>13</sup></td>
+        </tr>
+</table> = 2<sup><input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"></sup>&nbsp;= </td>
+	<td>&nbsp;<input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);">&nbsp;&nbsp;&nbsp; </td>
+</tr>
+</h3>
+</table></center></form><br><br>
+Deux cas difficiles : Calculez uniquement à l’aide de la calculatrice.<br>
+<grand><rouge1>&#9786;</rouge1></grand>Attention il est judicieux de rajouter des parenthèses lorsque l’on a plusieurs termes au numérateur et au dénominateur.<br>
+<center><p class="consigne"><u>Exercice :</u> Calculez uniquement à l’aide de la calculatrice. <rouge>(Ne pas arrondir.)</rouge>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction3()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_puissance.html#aide_puissance_3')" type="button">
+ <rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form3">
+<h3>
+<center><table>
+<tr>
+	<td>&nbsp;<table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">&nbsp;3<sup>8</sup> x (-2)<sup>7</sup> x (-3)<sup>4</sup>&nbsp;<br>&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+				<td style="border: 0px ; ">(-2)<sup>13</sup> x (4)<sup>3</sup></td>
+        </tr>
+</table> = </td>
+	<td>&nbsp;<input style = "text-align: center" onfocus='this.value = ""' maxlength="15" size="15"onkeyup="noVirgule(this);">&nbsp;&nbsp;&nbsp; </td>
+	<th>&nbsp;&nbsp; </th>
+	<td>&nbsp;<table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">&nbsp;3<sup>4</sup> x 2<sup>3</sup> x 5&nbsp;<br>&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+				<td style="border: 0px ; ">5<sup>2</sup> x 8</td>
+        </tr>
+</table> = </td>
+<td>&nbsp;<input style = "text-align: center" onfocus='this.value = ""' maxlength="15" size="15"onkeyup="noVirgule(this);">&nbsp;&nbsp;&nbsp; </td>
+</tr>
+</table></center></form><br><br>
+</h3>
+<center><p class="consigne"><u>Exercice :</u> Simplifier les écritures suivantes en complétant les cases vides : <rouge1>Pour vous aider, la case contenant la puissance est verte.</rouge1>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction4()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_puissance.html#aide_puissance_4')" type="button">
+ <rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form4">
+<h3>
+<center><table>
+<tr>
+	<td>&nbsp;&nbsp;&nbsp;a<sup>5</sup>.a<sup>7</sup>.a<sup>-3</sup> = a<sup><input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);"></sup>&nbsp;&nbsp;&nbsp;</td>
+	<th>&nbsp;&nbsp; </th>
+	<td>&nbsp;&nbsp;&nbsp;a<sup>3</sup>.a<sup>-1</sup>.a<sup>0</sup> = a<sup><input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);"></sup>&nbsp;&nbsp;&nbsp;</td>
+	<th>&nbsp;&nbsp; </th>
+	<td>&nbsp;&nbsp;&nbsp;(a<sup>3</sup>)<sup>-2</sup>.a<sup>5</sup> = a<sup><input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);"></sup>&nbsp;&nbsp;&nbsp;</td>
+</tr>
+<tr>
+	<td>&nbsp;&nbsp;&nbsp;4a<sup>2</sup>.b<sup>2</sup> x a<sup>7</sup>.b<sup>7</sup> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);">
+	a<sup><input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);"></sup>
+	b<sup><input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);"></sup>&nbsp;&nbsp;&nbsp;</td>
+	<th>&nbsp;&nbsp; </th>
+	<td>&nbsp;&nbsp;&nbsp;3a<sup>2</sup>.b(-5a<sup>3</sup>.b<sup>-2</sup>.c<sup>3</sup>) = <input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);">
+	a<sup><input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);"></sup>
+	b<sup><input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);"></sup>
+	c<sup><input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);"></sup>&nbsp;&nbsp;&nbsp;</td>
+	<th>&nbsp;&nbsp; </th>
+	<td>&nbsp;&nbsp;&nbsp;(a<sup>3</sup>)<sup>-2</sup>.a<sup>-5</sup> = 
+	a<sup><input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);"></sup>&nbsp;&nbsp;&nbsp;</td>
+</tr>
+</table></center></form><br><br>
+</h3>
+<center><p class="consigne"><u>Exercice :</u> Simplifier les écritures suivantes en complétant les cases vides : <rouge1>Pour vous aider, la case contenant la puissance est verte.</rouge1>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction5()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_puissance.html#aide_puissance_5')" type="button">
+ <rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form5">
+<h3>
+<center><table>
+
+<tr>
+	<td>&nbsp;&nbsp;&nbsp;<table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">&nbsp;3&nbsp;<br>&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+				<td style="border: 0px ; ">5</td>
+        </tr>
+</table>
+	x.y<sup>2</sup> . <table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">&nbsp;10&nbsp;<br>&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+				<td style="border: 0px ; ">3</td>
+        </tr>
+</table>
+	x<sup>2</sup>.y = <input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);">
+	x<sup><input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);"></sup>
+	y<sup><input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);"></sup>&nbsp;&nbsp;&nbsp;</td>
+	<th>&nbsp;&nbsp; </th>
+	<td>&nbsp;&nbsp;&nbsp;(-xy<sup>2</sup>z)<sup>5</sup> = 
+	(-x)<sup><input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);"></sup>
+	y<sup><input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);"></sup>
+	z<sup><input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);"></sup>&nbsp;&nbsp;&nbsp;</td>
+	<th>&nbsp;&nbsp; </th>
+	<td>&nbsp;&nbsp;&nbsp;(-2ab<sup>2</sup>c<sup>3</sup>)<sup>2</sup>(-5a<sup>3</sup>bc) = <input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);">
+	a<sup><input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);"></sup>
+	b<sup><input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);"></sup>
+	c<sup><input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);"></sup>&nbsp;&nbsp;&nbsp;</td>
+</tr>
+<td>&nbsp;&nbsp;&nbsp;<table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">&nbsp;12a<sup>5</sup>b<sup>3</sup>&nbsp;<br>&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;</td>
+				<td rowspan="2" style="border:0px; ">&nbsp;&nbsp;&nbsp;&nbsp;= <input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);">
+	a<sup><input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);"></sup>
+	b<sup><input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);"></sup></td>
+		</tr>
+		<tr>
+				<td style="border: 0px ; ">6a<sup>2</sup>b<sup>5</sup></td>
+        </tr>
+</table></td>
+<th>&nbsp;&nbsp; </th>
+<td>&nbsp;&nbsp;&nbsp;<table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">&nbsp;(a<sup>7</sup>b)<sup>3</sup>&nbsp;<br>&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;</td>
+				<td rowspan="2" style="border:0px; ">&nbsp;&nbsp;&nbsp;&nbsp;= 
+	a<sup><input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);"></sup>
+	b<sup><input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);"></sup></td>
+		</tr>
+		<tr>
+				<td style="border: 0px ; ">(ab)<sup>2</sup>(a<sup>2</sup>b<sup>3)<sup>5</sup></sup></td>
+        </tr>
+</table></td>
+<th>&nbsp;&nbsp; </th>
+<td>&nbsp;&nbsp;&nbsp;<table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">&nbsp;4a<sup>2</sup>(b<sup>3</sup>c)<sup>4</sup> . (-2a<sup>3</sup>)&nbsp;<br>&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;</td>
+				<td rowspan="2" style="border:0px; ">&nbsp;&nbsp;&nbsp;&nbsp;= <input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);">
+	a<sup><input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);"></sup>
+	b<sup><input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);"></sup>
+	c<sup><input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);"></sup></td>
+		
+		</tr>
+		<tr>
+				<td style="border: 0px ; ">2a<sup>3</sup>bc<sup>2</sup> . a<sup>4</sup>b<sup>-3</sup></td>
+        </tr>
+</table></td>
+</table></center></form><br><br>
+</h3>
+<div id = "Part3">
+<h2><souligne>III) Puissances de 10, écriture scientifique d’un nombre:</souligne></h2>
+<h2><souligne2>1) Puissances positives de 10:</souligne2></h2>
+</div>
+<center><p class="consigne"><u>Calculer: </u> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction6()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_puissance.html#aide_puissance_6')" type="button">
+ <rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form6">
+<h3>
+<center>
+10<sup>0</sup> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="15" size="15"onkeyup="noVirgule(this);"><br>
+10<sup>1</sup> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="15" size="15"onkeyup="noVirgule(this);"><br>
+10<sup>2</sup> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="15" size="15"onkeyup="noVirgule(this);"><br>
+10<sup>5</sup> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="15" size="15"onkeyup="noVirgule(this);"><br>
+10<sup>10</sup> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="15" size="15"onkeyup="noVirgule(this);"><br><br>
+<grand><rouge1>&#9786;</rouge1></grand> 10<sup>n</sup> s’écrit en ajoutant n zéro après le « 1 » .</center></form><br>
+</h3>
+<div id = "Part4">
+<h2><souligne2>2) Puissances négatives de 10:</souligne2></h2>
+</div>
+<center><p class="consigne"><u>Calculer: </u> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction7()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_puissance.html#aide_puissance_7')" type="button">
+ <rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form7">
+<h3>
+<center>
+10<sup>-1</sup> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="15" size="15"onkeyup="noVirgule(this);"><br>
+10<sup>-2</sup> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="15" size="15"onkeyup="noVirgule(this);"><br>
+10<sup>-3</sup> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="15" size="15"onkeyup="noVirgule(this);"><br>
+10<sup>-5</sup> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="15" size="15"onkeyup="noVirgule(this);"><br>
+10<sup>-10</sup> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="15" size="15"onkeyup="noVirgule(this);"><br><br>
+<grand><rouge1>&#9786;</rouge1></grand> 10<sup>-n</sup> s’écrit en ajoutant n zéro avant le « 1 » et en mettant une virgule entre le premier et le deuxième zéro.</center></form><br>
+<rouge>Conseil: regarde la vidéo ci-dessous de la série m@ths et ticques.</rouge><br>
+<a href="https://www.youtube.com/watch?v=D5Fe9Fv6CqQ&feature=youtu.be" title="Ecrire un nombre avec des puissances de 10 " target="_blank">Vidéo : Ecrire un nombre avec des puissances de 10  : ( 5 min 57 )</a><br><br>
+</h3>
+<div id = "Part5">
+<h2><souligne2>3) Écriture sous forme d'une puissance de 10:</souligne2></h2>
+</div>
+<h3>
+<rouge>Conseil: regarde la vidéo ci-dessous de la série m@ths et ticques.</rouge><br>
+<a href="https://www.youtube.com/watch?v=vRPOgw3Sfnk&feature=youtu.be" title="Ecrire sous forme décimale un nombre écrit avec des puissances de 10 " target="_blank">Vidéo : Ecrire sous forme décimale un nombre écrit avec des puissances de 10  : ( 6 min 16 )</a><br><br>
+
+30 000 	= 3 x 10 000 = 3 x 10<sup>4</sup><br>
+<decale>= 30 x 1 000 = 30 x 10<sup>3</sup></decale><br><br>
+
+0,000 4 	= 4 x 0,000 1 = 4 x 10<sup>-4</sup><br>
+<decale>= 0,4 x 0,001 = 0,4 x 10<sup>-3</sup></decale><br><br>
+
+<grand><rouge1>&#9786;</rouge1></grand> On peut écrire tous les nombres à l’aide d’une puissance de 10.<br>
+<grand><rouge1>&#9786;</rouge1></grand> Pour écrire un nombre sous la forme d’une puissance de 10, on regarde de combien de rangs s’est déplacée la virgule. Puis on augmente ou on diminue la puissance de 10 (ici 0) d’autant. On diminuera la puissance si le nouveau nombre est plus grand, on l’augmentera dans l’autre cas.<br><br>
+<u>Ex1:</u> 0,000 4  = 4 x 10<sup>-4</sup>. On a décalé la virgule de 4 rangs après le 4.<br> 
+4 étant plus <u>grand</u> que 0,000 4, au <u>diminue</u> la puissance de 10 qui est 0 de 4.    0 - 4 = -4.<br><br>
+<u>Ex2:</u> 4,7 = 0,004 7 x 10<sup>3</sup>. On a décalé la virgule de 3 rangs.<br> 
+0,004 7 étant plus <u>petit</u> que 4,7 on <u>augmente</u> la puissance de 10 qui était 0 de 3.    0 + 3 = 3<br><br>
+</h3>
+<center><p class="consigne"><u>Exercice:</u> Transformer les écritures suivantes en donnant les exposants : <rouge1>Pour vous aider, la case contenant la puissance est verte.</rouge1> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction8()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_puissance.html#aide_puissance_8')" type="button">
+ <rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form8">
+<h3>
+<center><table>
+<tr>
+	<td>&nbsp;3,256.10<sup>3</sup> = 325,6.10<sup><input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);"></sup>&nbsp; </td>
+	<th>&nbsp;&nbsp; </th>
+	<td>&nbsp;45,123.10<sup>5</sup> = 4,5123.10<sup><input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);"></sup>&nbsp; </td>
+	<th>&nbsp;&nbsp; </th>
+	<td>&nbsp;0,0123.10<sup>4</sup> = 1,23.10<sup><input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);"></sup>&nbsp; </td>
+</tr>
+<tr>
+	<td>&nbsp;7896.10<sup>-3</sup> = 78,96.10<sup><input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);"></sup>&nbsp; </td>
+	<th>&nbsp;&nbsp; </th>
+	<td>&nbsp;6,73.10<sup>5</sup> = 673.10<sup><input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);"></sup>&nbsp; </td>
+	<th>&nbsp;&nbsp; </th>
+	<td>&nbsp;0,639.10<sup>-3</sup> = 63,9.10<sup><input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);"></sup>&nbsp; </td>
+</tr>
+</table></center></form><br><br>
+</h3>
+<div id = "Part6">
+<h2><souligne2>4) Écriture scientifique d’un nombre :</souligne2></h2>
+</div>
+<h3>
+<grand><rouge1>&#9786;</rouge1></grand> L’écriture scientifique d’un nombre est l’écriture de ce nombre ayant un seul chiffre non nul avant la virgule multiplié par une puissance de 10.<br><br>
+<u>Ex1:</u> 4 900 = 4,9 x 10<sup>3</sup><br><br>
+<u>Ex2:</u> 0,000 025 3 = 2,53 x 10<sup>-5</sup><br><br>
+<rouge>Conseil: regarde la vidéo ci-dessous de la série m@ths et ticques.</rouge><br>
+<a href="https://www.youtube.com/watch?v=tzhNCpLRtCY&feature=youtu.be" title="Ecrire un nombre sous la forme scientifique " target="_blank">Vidéo : Ecrire un nombre sous la forme scientifique : ( 13 min 30 )</a><br><br>
+
+</h3>
+<center><p class="consigne"><u>Exercice:</u> Écrire sous forme scientifique. <rouge1>Pour vous aider, la case contenant la puissance est verte.</rouge1> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction9()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_puissance.html#aide_puissance_9')" type="button">
+ <rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form9">
+<h3>
+<center><table>
+<tr>
+	<td>&nbsp;1 740 = <input style = "text-align: center" onfocus='this.value = ""' maxlength="15" size="15"onkeyup="noVirgule(this);">.10<sup><input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);"></sup>&nbsp; </td>
+	<th>&nbsp;&nbsp; </th>
+	<td>&nbsp;2 630 000 = <input style = "text-align: center" onfocus='this.value = ""' maxlength="15" size="15"onkeyup="noVirgule(this);">.10<sup><input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);"></sup>&nbsp; </td>
+	</tr>
+<tr>
+	<td>&nbsp;0,023 = <input style = "text-align: center" onfocus='this.value = ""' maxlength="15" size="15"onkeyup="noVirgule(this);">.10<sup><input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);"></sup>&nbsp; </td>
+	<th>&nbsp;&nbsp; </th>
+	<td>&nbsp;0,009 85 = <input style = "text-align: center" onfocus='this.value = ""' maxlength="15" size="15"onkeyup="noVirgule(this);">.10<sup><input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);"></sup>&nbsp; </td>
+</tr>
+<tr>
+	<td>&nbsp;7 896.10<sup>-3</sup> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="15" size="15"onkeyup="noVirgule(this);">.10<sup><input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);"></sup>&nbsp; </td>
+	<th>&nbsp;&nbsp; </th>
+	<td>&nbsp;0,639.10<sup>-3</sup> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="15" size="15"onkeyup="noVirgule(this);">.10<sup><input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);"></sup>&nbsp; </td>
+	</tr>
+<tr>
+	<td>&nbsp;45,123.10<sup>5</sup> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="15" size="15"onkeyup="noVirgule(this);">.10<sup><input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);"></sup>&nbsp; </td>
+	<th>&nbsp;&nbsp; </th>
+	<td>&nbsp;0,0123.10<sup>4</sup> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="15" size="15"onkeyup="noVirgule(this);">.10<sup><input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);"></sup>&nbsp; </td>
+</tr>
+</table></center></form><br><br>
+</h3>
+<div id = "Part7">
+<h2><souligne2>5) Comment écrire un nombre utilisant des puissances de 10 à la calculatrice ?</souligne2></h2>
+</div>
+<h3>
+On souhaite écrire 3,5.10<sup>-4</sup> avec une calculatrice Casio ou TI.<br><br>
+Avec la casio <img draggable="false"; src="images/casio1.jpg" alt="casio1.jpg" id="casio1"><br>&nbsp;&nbsp; 
+<center>
+<img draggable="false"; src="images/Casio3.JPG" alt="Casio3.JPG" id="Casio3">&nbsp;&nbsp; 
+<img draggable="false"; src="images/Casiovirgule.JPG" alt="Casiovirgule.JPG" id="Casiovirgule">&nbsp;&nbsp;
+<img draggable="false"; src="images/Casio5.JPG" alt="Casio5.JPG" id="Casio5">&nbsp;&nbsp;
+<img draggable="false"; src="images/Casiopuissance.JPG" alt="Casiopuissance.JPG" id="Casiopuissance">&nbsp;&nbsp;
+<img draggable="false"; src="images/Casiomoins.JPG" alt="Casiomoins.JPG" id="Casiomoins">&nbsp;&nbsp;
+<img draggable="false"; src="images/Casio4.JPG" alt="Casio4.JPG" id="Casio4"><br><br>&nbsp;&nbsp; 
+Ce qui donne à l’affichage : <img draggable="false"; src="images/Casiofinal.JPG" alt="Casiofinal.JPG" id="Casiofinal">
+Certaine calculatrices Casio écriront le résultat sous la forme suivante : <img draggable="false"; src="images/Casiofinal2.JPG" alt="Casiofinal2.JPGg" id="Casiofinal2"><br><br>
+<rouge>(Attention, on n'utilise jamais la touche « multiplier » dans ce cas avec les Casios.)</rouge><br><br>
+</center>
+Avec la TI <img draggable="false"; src="images/TI1.jpg" alt="TI1.jpg" id="TI1"><br>&nbsp;&nbsp; 
+<center>
+<img draggable="false"; src="images/TI3.JPG" alt="TI3.JPG" id="TI3">&nbsp;&nbsp; 
+<img draggable="false"; src="images/TIvirgule.JPG" alt="TIvirgule.JPG" id="TIvirgule">&nbsp;&nbsp;
+<img draggable="false"; src="images/TI5.JPG" alt="TI5.JPG" id="TI5">&nbsp;&nbsp;
+<img draggable="false"; src="images/TI2nd.JPG" alt="TI2nd.JPG" id="TI2nd">&nbsp;&nbsp;
+<img draggable="false"; src="images/TIEE.JPG" alt="TIEE.JPG" id="TIEE">&nbsp;&nbsp;
+<img draggable="false"; src="images/TImoins.JPG" alt="TImoins.JPG" id="TImoins">&nbsp;&nbsp;
+<img draggable="false"; src="images/TI4.JPG" alt="TI4.JPG" id="TI4"><br><br>&nbsp;&nbsp; 
+Ce qui donne à l’affichage : <img draggable="false"; src="images/TIfinal.JPG" alt="Casiofinal.JPG" id="Casiofinal"><br><br>
+<rouge>(On remarque que la puissance de 10 est la touche EE.)</rouge><br><br>
+</center>
+
+
+</body>
+</html>

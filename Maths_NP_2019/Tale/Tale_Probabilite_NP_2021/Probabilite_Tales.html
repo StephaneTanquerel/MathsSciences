@@ -1,0 +1,1717 @@
+﻿<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html lang="fr">
+<?xml version="1.0" encoding="utf-8"?> 
+<head>
+ <meta charset="utf-8" />
+        <link rel="stylesheet" href="Style_probabilite_Tales.css" />
+  <title>Probabilité Tales.</title>
+
+  <script type="text/javascript">
+   
+  function OnDragStart (target, evt)
+    {
+      evt.dataTransfer.effectAllowed = "copy";
+      evt.dataTransfer.setData("IdElement", target.id);
+      return false;
+    } 
+    function OnDropTarget (target, evt) {
+      var id = evt.dataTransfer.getData("IdElement");
+      evt.dataTransfer.dropEffect = "copy";
+      target.replaceChild(document.getElementById(id).cloneNode(true), target.childNodes[0]);
+      evt.preventDefault();
+      return false;  
+    }
+    function OnDropTargetOutils (target, evt){
+    	var image = new Image();
+    	image.src = localStorage.getItem('SrcCarte');
+    	image.id = localStorage.getItem('IdCarte');
+     	target.replaceChild(image, target.childNodes[0]);
+      	evt.preventDefault();
+      	return false;  
+    } 
+  
+function OuvrirFenetre(page) 
+	{
+	window.open(page,"popup","scrollbars=yes,left=50,width=400,height=500,");
+	}
+function fermer() { 
+	opener=self; 
+	self.close(); 
+	} 
+  
+function FuncBtnOver(Btn){
+if (Btn.className != 'FuncButtonDown'){Btn.className = 'FuncButtonUp';}
+}
+function FuncBtnOut(Btn){
+Btn.className = 'FuncButton';
+}
+function FuncBtnDown(Btn){
+Btn.className = 'FuncButtonDown';
+}
+function noVirgule(obj)
+{
+obj.value=obj.value.replace(/,/g,'.');
+obj.value=obj.value.replace(/ /g,'');
+}
+
+
+function correction1(){
+		if (document.form1.elements[0].value == 5) {document.form1.elements[0].style.color ="black"}
+		else {document.form1.elements[0].style.color ="red"};
+		if (document.form1.elements[1].value == 6) {document.form1.elements[1].style.color ="black"}
+		else {document.form1.elements[1].style.color ="red"};
+		if (document.form1.elements[2].value == "") {document.form1.elements[2].style.color ="black"}
+		else {document.form1.elements[2].style.color ="red"};
+		if (document.form1.elements[3].value == "") {document.form1.elements[3].style.color ="black"}
+		else {document.form1.elements[3].style.color ="red"};
+		if (document.form1.elements[4].value == 1) {document.form1.elements[4].style.color ="black"}
+		else {document.form1.elements[4].style.color ="red"};
+		if (document.form1.elements[5].value == 3) {document.form1.elements[5].style.color ="black"}
+		else {document.form1.elements[5].style.color ="red"};
+		if (document.form1.elements[6].value == 5) {document.form1.elements[6].style.color ="black"}
+		else {document.form1.elements[6].style.color ="red"};
+		if (document.form1.elements[7].value == "") {document.form1.elements[7].style.color ="black"}
+		else {document.form1.elements[7].style.color ="red"};
+		if (document.form1.elements[8].value == 2) {document.form1.elements[8].style.color ="black"}
+		else {document.form1.elements[8].style.color ="red"};
+		if (document.form1.elements[9].value == 6) {document.form1.elements[9].style.color ="black"}
+		else {document.form1.elements[9].style.color ="red"};
+		if (document.form1.elements[10].value == 0.333) {document.form1.elements[10].style.color ="black"}
+		else {document.form1.elements[10].style.color ="red"};
+		if (document.form1.elements[11].value == 3) {document.form1.elements[11].style.color ="black"}
+		else {document.form1.elements[11].style.color ="red"};
+		if (document.form1.elements[12].value == 6) {document.form1.elements[12].style.color ="black"}
+		else {document.form1.elements[12].style.color ="red"};
+		if (document.form1.elements[13].value == 0.5) {document.form1.elements[13].style.color ="black"}
+		else {document.form1.elements[13].style.color ="red"};
+		if (document.form1.elements[14].value == 5) {document.form1.elements[14].style.color ="black"}
+		else {document.form1.elements[14].style.color ="red"};
+		if (document.form1.elements[15].value == "") {document.form1.elements[15].style.color ="black"}
+		else {document.form1.elements[15].style.color ="red"};
+		if (document.form1.elements[16].value == "") {document.form1.elements[16].style.color ="black"}
+		else {document.form1.elements[16].style.color ="red"};
+		if (document.form1.elements[17].value == 1) {document.form1.elements[17].style.color ="black"}
+		else {document.form1.elements[17].style.color ="red"};
+		if (document.form1.elements[18].value == 6) {document.form1.elements[18].style.color ="black"}
+		else {document.form1.elements[18].style.color ="red"};
+		if (document.form1.elements[19].value == 0.167) {document.form1.elements[19].style.color ="black"}
+		else {document.form1.elements[19].style.color ="red"};
+		if (document.form1.elements[20].value == "ex11") {document.form1.elements[20].style.color ="black"}
+		else {document.form1.elements[20].style.color ="red"};
+		if ((document.form1.elements[21].value == 0.667)||(document.form1.elements[21].value == 0.666)) {document.form1.elements[21].style.color ="black"}
+		else {document.form1.elements[21].style.color ="red"};
+		if ((document.form1.elements[0].value == 5) && (document.form1.elements[1].value == 6)
+		&& (document.form1.elements[2].value == "") && (document.form1.elements[3].value == "") 
+		&& (document.form1.elements[4].value == 1) && (document.form1.elements[5].value == 3)
+		&& (document.form1.elements[6].value == 5) && (document.form1.elements[7].value == "") 
+		&& (document.form1.elements[8].value == 2) && (document.form1.elements[9].value == 6) 
+		&& (document.form1.elements[10].value == 0.333) && (document.form1.elements[11].value == 3)
+		&& (document.form1.elements[12].value == 6) && (document.form1.elements[13].value == 0.5)
+		&& (document.form1.elements[14].value == 5) && (document.form1.elements[15].value == "")
+		&& (document.form1.elements[16].value == "") && (document.form1.elements[17].value == 1)
+		&& (document.form1.elements[18].value == 6) && (document.form1.elements[19].value == 0.167)
+		&& (document.form1.elements[20].value == "ex11") && ((document.form1.elements[21].value == 0.667)|| 
+		(document.form1.elements[21].value == 0.666))){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}	
+function correction2(){
+		if (document.form2.elements[0].value == "VALET") {document.form2.elements[0].style.color ="black"}
+		else {document.form2.elements[0].style.color ="red"};
+		if (document.form2.elements[1].value == "DAME") {document.form2.elements[1].style.color ="black"}
+		else {document.form2.elements[1].style.color ="red"};
+		if (document.form2.elements[2].value == "ROI") {document.form2.elements[2].style.color ="black"}
+		else {document.form2.elements[2].style.color ="red"};
+		if (document.form2.elements[3].value == "") {document.form2.elements[3].style.color ="black"}
+		else {document.form2.elements[3].style.color ="red"};
+		if (document.form2.elements[4].value == 12) {document.form2.elements[4].style.color ="black"}
+		else {document.form2.elements[4].style.color ="red"};
+		if (document.form2.elements[5].value == 32) {document.form2.elements[5].style.color ="black"}
+		else {document.form2.elements[5].style.color ="red"};
+		if (document.form2.elements[6].value == 0.375) {document.form2.elements[6].style.color ="black"}
+		else {document.form2.elements[6].style.color ="red"};
+		if (document.form2.elements[7].value == "ex12") {document.form2.elements[7].style.color ="black"}
+		else {document.form2.elements[7].style.color ="red"};
+		if (document.form2.elements[8].value == 0.625) {document.form2.elements[8].style.color ="black"}
+		else {document.form2.elements[8].style.color ="red"};
+		if (document.form2.elements[9].value == 4) {document.form2.elements[9].style.color ="black"}
+		else {document.form2.elements[9].style.color ="red"};
+		if (document.form2.elements[10].value == 32) {document.form2.elements[10].style.color ="black"}
+		else {document.form2.elements[10].style.color ="red"};
+		if (document.form2.elements[11].value == 0.125) {document.form2.elements[11].style.color ="black"}
+		else {document.form2.elements[11].style.color ="red"};
+		if (document.form2.elements[12].value == "ex15") {document.form2.elements[12].style.color ="black"}
+		else {document.form2.elements[12].style.color ="red"};
+		if (document.form2.elements[13].value == "ex13") {document.form2.elements[13].style.color ="black"}
+		else {document.form2.elements[13].style.color ="red"};
+		if (document.form2.elements[14].value == 0.5) {document.form2.elements[14].style.color ="black"}
+		else {document.form2.elements[14].style.color ="red"};
+		if ((document.form2.elements[0].value == "VALET") && (document.form2.elements[1].value == "DAME")
+		&& (document.form2.elements[2].value == "ROI") && (document.form2.elements[3].value == "") 
+		&& (document.form2.elements[4].value == 12) && (document.form2.elements[5].value == 32)
+		&& (document.form2.elements[6].value == 0.375) && (document.form2.elements[7].value == "ex12") 
+		&& (document.form2.elements[8].value == 0.625) && (document.form2.elements[9].value == 4) 
+		&& (document.form2.elements[10].value == 32) && (document.form2.elements[11].value == 0.125)
+		&& (document.form2.elements[12].value == "ex15") && (document.form2.elements[13].value == "ex13")
+		&& (document.form2.elements[14].value == 0.5)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction3(){
+		if (document.form3.elements[0].value == 12) {document.form3.elements[0].style.color ="black"}
+		else {document.form3.elements[0].style.color ="red"};
+		if (document.form3.elements[1].value == 304) {document.form3.elements[1].style.color ="black"}
+		else {document.form3.elements[1].style.color ="red"};
+		if (document.form3.elements[2].value == 316) {document.form3.elements[2].style.color ="black"}
+		else {document.form3.elements[2].style.color ="red"};
+		if (document.form3.elements[3].value == 28) {document.form3.elements[3].style.color ="black"}
+		else {document.form3.elements[3].style.color ="red"};
+		if (document.form3.elements[4].value == 56) {document.form3.elements[4].style.color ="black"}
+		else {document.form3.elements[4].style.color ="red"};
+		if (document.form3.elements[5].value == 84) {document.form3.elements[5].style.color ="black"}
+		else {document.form3.elements[5].style.color ="red"};
+		if (document.form3.elements[6].value == 40) {document.form3.elements[6].style.color ="black"}
+		else {document.form3.elements[6].style.color ="red"};
+		if (document.form3.elements[7].value == 360) {document.form3.elements[7].style.color ="black"}
+		else {document.form3.elements[7].style.color ="red"};
+		if (document.form3.elements[8].value == 400) {document.form3.elements[8].style.color ="black"}
+		else {document.form3.elements[8].style.color ="red"};
+		if (document.form3.elements[9].value == 316) {document.form3.elements[9].style.color ="black"}
+		else {document.form3.elements[9].style.color ="red"};
+		if (document.form3.elements[10].value == 400) {document.form3.elements[10].style.color ="black"}
+		else {document.form3.elements[10].style.color ="red"};
+		if (document.form3.elements[11].value == 0.79) {document.form3.elements[11].style.color ="black"}
+		else {document.form3.elements[11].style.color ="red"};
+		if (document.form3.elements[12].value == 40) {document.form3.elements[12].style.color ="black"}
+		else {document.form3.elements[12].style.color ="red"};
+		if (document.form3.elements[13].value == 400) {document.form3.elements[13].style.color ="black"}
+		else {document.form3.elements[13].style.color ="red"};
+		if (document.form3.elements[14].value == 0.1) {document.form3.elements[14].style.color ="black"}
+		else {document.form3.elements[14].style.color ="red"};
+		if (document.form3.elements[15].value == 0.21) {document.form3.elements[15].style.color ="black"}
+		else {document.form3.elements[15].style.color ="red"};
+		if (document.form3.elements[16].value == 0.9) {document.form3.elements[16].style.color ="black"}
+		else {document.form3.elements[16].style.color ="red"};
+		if (document.form3.elements[17].value == 56) {document.form3.elements[17].style.color ="black"}
+		else {document.form3.elements[17].style.color ="red"};
+		if (document.form3.elements[18].value == 84) {document.form3.elements[18].style.color ="black"}
+		else {document.form3.elements[18].style.color ="red"};
+		if (document.form3.elements[19].value == 0.67) {document.form3.elements[19].style.color ="black"}
+		else {document.form3.elements[19].style.color ="red"};
+		if (document.form3.elements[20].value == 28) {document.form3.elements[20].style.color ="black"}
+		else {document.form3.elements[20].style.color ="red"};
+		if (document.form3.elements[21].value == 84) {document.form3.elements[21].style.color ="black"}
+		else {document.form3.elements[21].style.color ="red"};
+		if (document.form3.elements[22].value == 0.33) {document.form3.elements[22].style.color ="black"}
+		else {document.form3.elements[22].style.color ="red"};
+		if (document.form3.elements[23].value == 1) {document.form3.elements[23].style.color ="black"}
+		else {document.form3.elements[23].style.color ="red"};
+		if ((document.form3.elements[0].value == 12) && (document.form3.elements[1].value == 304)
+		&& (document.form3.elements[2].value == 316) && (document.form3.elements[3].value == 28) 
+		&& (document.form3.elements[4].value == 56) && (document.form3.elements[5].value == 84)
+		&& (document.form3.elements[6].value == 40) && (document.form3.elements[7].value == 360) 
+		&& (document.form3.elements[8].value == 400) && (document.form3.elements[9].value == 316) 
+		&& (document.form3.elements[10].value == 400) && (document.form3.elements[11].value == 0.79)
+		&& (document.form3.elements[12].value == 40) && (document.form3.elements[13].value == 400)
+		&& (document.form3.elements[14].value == 0.1) && (document.form3.elements[15].value == 0.21)
+		&& (document.form3.elements[16].value == 0.9) && (document.form3.elements[17].value == 56)
+		&& (document.form3.elements[18].value == 84) && (document.form3.elements[19].value == 0.67)
+		&& (document.form3.elements[20].value == 28) && (document.form3.elements[21].value == 84)
+		&& (document.form3.elements[22].value == 0.33) && (document.form3.elements[23].value == 1)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction4(){
+		if (document.form4.elements[0].value == 0.04) {document.form4.elements[0].style.color ="black"}
+		else {document.form4.elements[0].style.color ="red"};
+		if (document.form4.elements[1].value == 0.79) {document.form4.elements[1].style.color ="black"}
+		else {document.form4.elements[1].style.color ="red"};
+		if (document.form4.elements[2].value == 0.96) {document.form4.elements[2].style.color ="black"}
+		else {document.form4.elements[2].style.color ="red"};
+		if (document.form4.elements[3].value == 0.21) {document.form4.elements[3].style.color ="black"}
+		else {document.form4.elements[3].style.color ="red"};
+		if (document.form4.elements[4].value == 0.33) {document.form4.elements[4].style.color ="black"}
+		else {document.form4.elements[4].style.color ="red"};
+		if (document.form4.elements[5].value == 0.67) {document.form4.elements[5].style.color ="black"}
+		else {document.form4.elements[5].style.color ="red"};
+		if ((document.form4.elements[0].value == 0.04) && (document.form4.elements[1].value == 0.79)
+		&& (document.form4.elements[2].value == 0.96) && (document.form4.elements[3].value == 0.21) 
+		&& (document.form4.elements[4].value == 0.33) && (document.form4.elements[5].value == 0.67)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}	
+function correction5(){
+		var Reponse1 = document.getElementById("Reponse1").childNodes[0].id;
+		var Reponse2 = document.getElementById("Reponse2").childNodes[0].id;
+		var Reponse3 = document.getElementById("Reponse3").childNodes[0].id;
+		var Reponse4 = document.getElementById("Reponse4").childNodes[0].id;
+		var Reponse5 = document.getElementById("Reponse5").childNodes[0].id;
+		var Reponse6 = document.getElementById("Reponse6").childNodes[0].id;
+		if (document.form5.elements[0].value == 0.02) {document.form5.elements[0].style.color ="black"}
+		else {document.form5.elements[0].style.color ="red"};
+		if (document.form5.elements[1].value == 0.05) {document.form5.elements[1].style.color ="black"}
+		else {document.form5.elements[1].style.color ="red"};
+		if (document.form5.elements[2].value == 0.98) {document.form5.elements[2].style.color ="black"}
+		else {document.form5.elements[2].style.color ="red"};
+		if (document.form5.elements[3].value == 0.95) {document.form5.elements[3].style.color ="black"}
+		else {document.form5.elements[3].style.color ="red"};
+		if (document.form5.elements[4].value == 0.05) {document.form5.elements[4].style.color ="black"}
+		else {document.form5.elements[4].style.color ="red"};
+		if (document.form5.elements[5].value == 0.95) {document.form5.elements[5].style.color ="black"}
+		else {document.form5.elements[5].style.color ="red"};
+		if (Reponse1 == "D") {Rep1.style.display = "none";}
+		else {Rep1.style.display = "block";};
+		if (Reponse2 == "B") {Rep2.style.display = "none";}
+		else {Rep2.style.display = "block";};
+		if (Reponse3 == "Db") {Rep3.style.display = "none";}
+		else {Rep3.style.display = "block";};
+		if (Reponse4 == "D") {Rep4.style.display = "none";}
+		else {Rep4.style.display = "block";};
+		if (Reponse5 == "Bb") {Rep5.style.display = "none";}
+		else {Rep5.style.display = "block";};
+		if (Reponse6 == "Db") {Rep6.style.display = "none";}
+		else {Rep6.style.display = "block";};
+		if ((document.form5.elements[0].value == 0.02) && (document.form5.elements[1].value == 0.05)
+		&& (document.form5.elements[2].value == 0.98) && (document.form5.elements[3].value == 0.95) 
+		&& (document.form5.elements[4].value == 0.05) && (document.form5.elements[5].value == 0.95)
+		&& (Reponse1 == "D") && (Reponse2 == "B") && (Reponse3 == "Db") && (Reponse4 == "D")
+		&& (Reponse5 == "Bb") && (Reponse6 == "Db")){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}		
+function correction6(){
+		if (document.form6.elements[4].value == 0.9025) {document.form6.elements[4].style.color ="black"}
+		else {document.form6.elements[4].style.color ="red"};
+		if (document.form6.elements[5].value == "exA11") {document.form6.elements[5].style.color ="black"}
+		else {document.form6.elements[5].style.color ="red"};
+		if (document.form6.elements[6].value == "exA14") {document.form6.elements[6].style.color ="black"}
+		else {document.form6.elements[6].style.color ="red"};
+		if ((num1.checked == false) && (num2.checked  == false) && (num3.checked  == false) && (num4.checked  == true)
+		&& (document.form6.elements[4].value == 0.9025) && (document.form6.elements[5].value == "exA11")
+		&& (document.form6.elements[6].value == "exA14")){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}		
+function correction7(){
+		if (document.form7.elements[4].value == 0.0485) {document.form7.elements[4].style.color ="black"}
+		else {document.form7.elements[4].style.color ="red"};
+		if (document.form7.elements[5].value == "exA12") {document.form7.elements[5].style.color ="black"}
+		else {document.form7.elements[5].style.color ="red"};
+		if (document.form7.elements[6].value == "exA13") {document.form7.elements[6].style.color ="black"}
+		else {document.form7.elements[6].style.color ="red"};
+		if ((num5.checked == false) && (num6.checked  == true) && (num7.checked  == false) && (num8.checked  == false)
+		&& (document.form7.elements[4].value == 0.0485) 
+		&& (document.form7.elements[5].value == "exA12") && (document.form7.elements[6].value == "exA13")){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction8(){
+		if (document.form8.elements[4].value == 0.021) {document.form8.elements[4].style.color ="black"}
+		else {document.form8.elements[4].style.color ="red"};
+		if (document.form8.elements[5].value == "exA11") {document.form8.elements[5].style.color ="black"}
+		else {document.form8.elements[5].style.color ="red"};
+		if (document.form8.elements[6].value == "exA14") {document.form8.elements[6].style.color ="black"}
+		else {document.form8.elements[6].style.color ="red"};
+		if ((num9.checked == true) && (num10.checked  == false) && (num11.checked  == false) && (num12.checked  == false)
+		&& (document.form8.elements[4].value == 0.021) && (document.form8.elements[5].value == "exA11")
+		&& (document.form8.elements[6].value == "exA14")){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction9(){
+		if (document.form9.elements[0].value == 16) {document.form9.elements[0].style.color ="black"}
+		else {document.form9.elements[0].style.color ="red"};
+		if (document.form9.elements[1].value == 12) {document.form9.elements[1].style.color ="black"}
+		else {document.form9.elements[1].style.color ="red"};
+		if (document.form9.elements[2].value == 28) {document.form9.elements[2].style.color ="black"}
+		else {document.form9.elements[2].style.color ="red"};
+		if (document.form9.elements[3].value == 24) {document.form9.elements[3].style.color ="black"}
+		else {document.form9.elements[3].style.color ="red"};
+		if (document.form9.elements[4].value == 48) {document.form9.elements[4].style.color ="black"}
+		else {document.form9.elements[4].style.color ="red"};
+		if (document.form9.elements[5].value == 72) {document.form9.elements[5].style.color ="black"}
+		else {document.form9.elements[5].style.color ="red"};
+		if (document.form9.elements[6].value == 40) {document.form9.elements[6].style.color ="black"}
+		else {document.form9.elements[6].style.color ="red"};
+		if (document.form9.elements[7].value == 60) {document.form9.elements[7].style.color ="black"}
+		else {document.form9.elements[7].style.color ="red"};
+		if ((document.form9.elements[0].value == 16) && (document.form9.elements[1].value == 12)
+		&& (document.form9.elements[2].value == 28) && (document.form9.elements[3].value == 24) 
+		&& (document.form9.elements[4].value == 48) && (document.form9.elements[5].value == 72)
+		&& (document.form9.elements[6].value == 40) && (document.form9.elements[7].value == 60)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction10(){
+		var Reponse7 = document.getElementById("Reponse7").childNodes[0].id;
+		var Reponse8 = document.getElementById("Reponse8").childNodes[0].id;
+		var Reponse9 = document.getElementById("Reponse9").childNodes[0].id;
+		var Reponse10 = document.getElementById("Reponse10").childNodes[0].id;
+		var Reponse11 = document.getElementById("Reponse11").childNodes[0].id;
+		var Reponse12 = document.getElementById("Reponse12").childNodes[0].id;
+		if (document.form10.elements[0].value == 0.4) {document.form10.elements[0].style.color ="black"}
+		else {document.form10.elements[0].style.color ="red"};
+		if (document.form10.elements[1].value == 0.4) {document.form10.elements[1].style.color ="black"}
+		else {document.form10.elements[1].style.color ="red"};
+		if (document.form10.elements[2].value == 0.6) {document.form10.elements[2].style.color ="black"}
+		else {document.form10.elements[2].style.color ="red"};
+		if (document.form10.elements[3].value == 0.6) {document.form10.elements[3].style.color ="black"}
+		else {document.form10.elements[3].style.color ="red"};
+		if (document.form10.elements[4].value == 0.2) {document.form10.elements[4].style.color ="black"}
+		else {document.form10.elements[4].style.color ="red"};
+		if (document.form10.elements[5].value == 0.8) {document.form10.elements[5].style.color ="black"}
+		else {document.form10.elements[5].style.color ="red"};
+		if (Reponse7 == "E") {Rep7.style.display = "none";}
+		else {Rep7.style.display = "block";};
+		if (Reponse8 == "A") {Rep8.style.display = "none";}
+		else {Rep8.style.display = "block";};
+		if (Reponse9 == "Eb") {Rep9.style.display = "none";}
+		else {Rep9.style.display = "block";};
+		if (Reponse10 == "E") {Rep10.style.display = "none";}
+		else {Rep10.style.display = "block";};
+		if (Reponse11 == "B") {Rep11.style.display = "none";}
+		else {Rep11.style.display = "block";};
+		if (Reponse12 == "Eb") {Rep12.style.display = "none";}
+		else {Rep12.style.display = "block";};
+		if ((document.form10.elements[0].value == 0.4) && (document.form10.elements[1].value == 0.4)
+		&& (document.form10.elements[2].value == 0.6) && (document.form10.elements[3].value == 0.6) 
+		&& (document.form10.elements[4].value == 0.2) && (document.form10.elements[5].value == 0.8)
+		&& (Reponse7 == "E") && (Reponse8 == "A") && (Reponse9 == "Eb") && (Reponse10 == "E")
+		&& (Reponse11 == "B") && (Reponse12 == "Eb")){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}	
+function correction11(){
+		var Reponse13 = document.getElementById("Reponse13").childNodes[0].id;
+		var Reponse14 = document.getElementById("Reponse14").childNodes[0].id;
+		var Reponse15 = document.getElementById("Reponse15").childNodes[0].id;
+		var Reponse16 = document.getElementById("Reponse16").childNodes[0].id;
+		var Reponse17 = document.getElementById("Reponse17").childNodes[0].id;
+		var Reponse18 = document.getElementById("Reponse18").childNodes[0].id;
+		if (document.form11.elements[0].value == 0.8) {document.form11.elements[0].style.color ="black"}
+		else {document.form11.elements[0].style.color ="red"};
+		if (document.form11.elements[1].value == 0.3) {document.form11.elements[1].style.color ="black"}
+		else {document.form11.elements[1].style.color ="red"};
+		if (document.form11.elements[2].value == 0.2) {document.form11.elements[2].style.color ="black"}
+		else {document.form11.elements[2].style.color ="red"};
+		if (document.form11.elements[3].value == 0.7) {document.form11.elements[3].style.color ="black"}
+		else {document.form11.elements[3].style.color ="red"};
+		if (document.form11.elements[4].value == 0.5) {document.form11.elements[4].style.color ="black"}
+		else {document.form11.elements[4].style.color ="red"};
+		if (document.form11.elements[5].value == 0.5) {document.form11.elements[5].style.color ="black"}
+		else {document.form11.elements[5].style.color ="red"};
+		if (Reponse13 == "F") {Rep13.style.display = "none";}
+		else {Rep13.style.display = "block";};
+		if (Reponse14 == "T") {Rep14.style.display = "none";}
+		else {Rep14.style.display = "block";};
+		if (Reponse15 == "Fb") {Rep15.style.display = "none";}
+		else {Rep15.style.display = "block";};
+		if (Reponse16 == "F") {Rep16.style.display = "none";}
+		else {Rep16.style.display = "block";};
+		if (Reponse17 == "Tb") {Rep17.style.display = "none";}
+		else {Rep17.style.display = "block";};
+		if (Reponse18 == "Fb") {Rep18.style.display = "none";}
+		else {Rep18.style.display = "block";};
+		if ((document.form11.elements[0].value == 0.8) && (document.form11.elements[1].value == 0.3)
+		&& (document.form11.elements[2].value == 0.2) && (document.form11.elements[3].value == 0.7) 
+		&& (document.form11.elements[4].value == 0.5) && (document.form11.elements[5].value == 0.5)
+		&& (Reponse13 == "F") && (Reponse14 == "T") && (Reponse15 == "Fb") && (Reponse16 == "F")
+		&& (Reponse17 == "Tb") && (Reponse18 == "Fb")){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}	
+function correction12(){
+		if (document.form12.elements[4].value == 0.59) {document.form12.elements[4].style.color ="black"}
+		else {document.form12.elements[4].style.color ="red"};
+		if ((num13.checked == false) && (num14.checked  == true) && (num15.checked  == false) && (num16.checked  == false)
+		&& (document.form12.elements[4].value == 0.59)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction13(){
+		if (document.form13.elements[0].value == 12) {document.form13.elements[0].style.color ="black"}
+		else {document.form13.elements[0].style.color ="red"};
+		if (document.form13.elements[1].value == 32) {document.form13.elements[1].style.color ="black"}
+		else {document.form13.elements[1].style.color ="red"};
+		if (document.form13.elements[2].value == 0.375) {document.form13.elements[2].style.color ="black"}
+		else {document.form13.elements[2].style.color ="red"};
+		if (document.form13.elements[3].value == 8) {document.form13.elements[3].style.color ="black"}
+		else {document.form13.elements[3].style.color ="red"};
+		if (document.form13.elements[4].value == 32) {document.form13.elements[4].style.color ="black"}
+		else {document.form13.elements[4].style.color ="red"};
+		if (document.form13.elements[5].value == 0.25) {document.form13.elements[5].style.color ="black"}
+		else {document.form13.elements[5].style.color ="red"};
+		if (document.form13.elements[6].value == 3) {document.form13.elements[6].style.color ="black"}
+		else {document.form13.elements[6].style.color ="red"};
+		if (document.form13.elements[7].value == 32) {document.form13.elements[7].style.color ="black"}
+		else {document.form13.elements[7].style.color ="red"};
+		if (document.form13.elements[8].value == 0.09375) {document.form13.elements[8].style.color ="black"}
+		else {document.form13.elements[8].style.color ="red"};
+		if (document.form13.elements[9].value == 0.09375) {document.form13.elements[9].style.color ="black"}
+		else {document.form13.elements[9].style.color ="red"};
+		if ((document.form13.elements[0].value == 12) && (document.form13.elements[1].value == 32)
+		&& (document.form13.elements[2].value == 0.375) && (document.form13.elements[3].value == 8) 
+		&& (document.form13.elements[4].value == 32) && (document.form13.elements[5].value == 0.25)
+		&& (document.form13.elements[6].value == 3) && (document.form13.elements[7].value == 32) 
+		&& (document.form13.elements[8].value == 0.09375) && (document.form13.elements[9].value == 0.09375)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction14(){
+		if (document.form14.elements[0].value == 30) {document.form14.elements[0].style.color ="black"}
+		else {document.form14.elements[0].style.color ="red"};
+		if (document.form14.elements[1].value == 90) {document.form14.elements[1].style.color ="black"}
+		else {document.form14.elements[1].style.color ="red"};
+		if (document.form14.elements[2].value == 120) {document.form14.elements[2].style.color ="black"}
+		else {document.form14.elements[2].style.color ="red"};
+		if (document.form14.elements[3].value == 40) {document.form14.elements[3].style.color ="black"}
+		else {document.form14.elements[3].style.color ="red"};
+		if (document.form14.elements[4].value == 60) {document.form14.elements[4].style.color ="black"}
+		else {document.form14.elements[4].style.color ="red"};
+		if (document.form14.elements[5].value == 100) {document.form14.elements[5].style.color ="black"}
+		else {document.form14.elements[5].style.color ="red"};
+		if (document.form14.elements[6].value == 50) {document.form14.elements[6].style.color ="black"}
+		else {document.form14.elements[6].style.color ="red"};
+		if (document.form14.elements[7].value == 30) {document.form14.elements[7].style.color ="black"}
+		else {document.form14.elements[7].style.color ="red"};
+		if (document.form14.elements[8].value == 80) {document.form14.elements[8].style.color ="black"}
+		else {document.form14.elements[8].style.color ="red"};
+		if (document.form14.elements[9].value == 120) {document.form14.elements[9].style.color ="black"}
+		else {document.form14.elements[9].style.color ="red"};
+		if (document.form14.elements[10].value == 180) {document.form14.elements[10].style.color ="black"}
+		else {document.form14.elements[10].style.color ="red"};
+		if (document.form14.elements[11].value == 300) {document.form14.elements[11].style.color ="black"}
+		else {document.form14.elements[11].style.color ="red"};
+		if ((document.form14.elements[0].value == 30) && (document.form14.elements[1].value == 90)
+		&& (document.form14.elements[2].value == 120) && (document.form14.elements[3].value == 40) 
+		&& (document.form14.elements[4].value == 60) && (document.form14.elements[5].value == 100)
+		&& (document.form14.elements[6].value == 50) && (document.form14.elements[7].value == 30) 
+		&& (document.form14.elements[8].value == 80) && (document.form14.elements[9].value == 120) 
+		&& (document.form14.elements[10].value == 180) && (document.form14.elements[11].value == 300)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction15(){
+		if (document.form15.elements[0].value == 100) {document.form15.elements[0].style.color ="black"}
+		else {document.form15.elements[0].style.color ="red"};
+		if (document.form15.elements[1].value == 300) {document.form15.elements[1].style.color ="black"}
+		else {document.form15.elements[1].style.color ="red"};
+		if (document.form15.elements[2].value == 0.333) {document.form15.elements[2].style.color ="black"}
+		else {document.form15.elements[2].style.color ="red"};
+		if (document.form15.elements[3].value == 120) {document.form15.elements[3].style.color ="black"}
+		else {document.form15.elements[3].style.color ="red"};
+		if (document.form15.elements[4].value == 300) {document.form15.elements[4].style.color ="black"}
+		else {document.form15.elements[4].style.color ="red"};
+		if (document.form15.elements[5].value == 0.4) {document.form15.elements[5].style.color ="black"}
+		else {document.form15.elements[5].style.color ="red"};
+		if (document.form15.elements[6].value == 40) {document.form15.elements[6].style.color ="black"}
+		else {document.form15.elements[6].style.color ="red"};
+		if (document.form15.elements[7].value == 300) {document.form15.elements[7].style.color ="black"}
+		else {document.form15.elements[7].style.color ="red"};
+		if (document.form15.elements[8].value == 0.133) {document.form15.elements[8].style.color ="black"}
+		else {document.form15.elements[8].style.color ="red"};
+		if (document.form15.elements[9].value == 0.133) {document.form15.elements[9].style.color ="black"}
+		else {document.form15.elements[9].style.color ="red"};
+		if (document.form15.elements[10].value == "exB11") {document.form15.elements[10].style.color ="black"}
+		else {document.form15.elements[10].style.color ="red"};
+		if ((document.form15.elements[0].value == 100) && (document.form15.elements[1].value == 300)
+		&& (document.form15.elements[2].value == 0.333) && (document.form15.elements[3].value == 120) 
+		&& (document.form15.elements[4].value == 300) && (document.form15.elements[5].value == 0.4)
+		&& (document.form15.elements[6].value == 40) && (document.form15.elements[7].value == 300) 
+		&& (document.form15.elements[8].value == 0.133) && (document.form15.elements[9].value == 0.133) 
+		&& (document.form15.elements[10].value == "exB11")){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction16(){
+		if (document.form16.elements[0].value == 120) {document.form16.elements[0].style.color ="black"}
+		else {document.form16.elements[0].style.color ="red"};
+		if (document.form16.elements[1].value == 300) {document.form16.elements[1].style.color ="black"}
+		else {document.form16.elements[1].style.color ="red"};
+		if (document.form16.elements[2].value == 0.4) {document.form16.elements[2].style.color ="black"}
+		else {document.form16.elements[2].style.color ="red"};
+		if (document.form16.elements[3].value == 120) {document.form16.elements[3].style.color ="black"}
+		else {document.form16.elements[3].style.color ="red"};
+		if (document.form16.elements[4].value == 300) {document.form16.elements[4].style.color ="black"}
+		else {document.form16.elements[4].style.color ="red"};
+		if (document.form16.elements[5].value == 0.4) {document.form16.elements[5].style.color ="black"}
+		else {document.form16.elements[5].style.color ="red"};
+		if (document.form16.elements[6].value == 30) {document.form16.elements[6].style.color ="black"}
+		else {document.form16.elements[6].style.color ="red"};
+		if (document.form16.elements[7].value == 300) {document.form16.elements[7].style.color ="black"}
+		else {document.form16.elements[7].style.color ="red"};
+		if (document.form16.elements[8].value == 0.1) {document.form16.elements[8].style.color ="black"}
+		else {document.form16.elements[8].style.color ="red"};
+		if (document.form16.elements[9].value == 0.16) {document.form16.elements[9].style.color ="black"}
+		else {document.form16.elements[9].style.color ="red"};
+		if (document.form16.elements[10].value == "exB12") {document.form16.elements[10].style.color ="black"}
+		else {document.form16.elements[10].style.color ="red"};
+		if ((document.form16.elements[0].value == 120) && (document.form16.elements[1].value == 300)
+		&& (document.form16.elements[2].value == 0.4) && (document.form16.elements[3].value == 120) 
+		&& (document.form16.elements[4].value == 300) && (document.form16.elements[5].value == 0.4)
+		&& (document.form16.elements[6].value == 30) && (document.form16.elements[7].value == 300) 
+		&& (document.form16.elements[8].value == 0.1) && (document.form16.elements[9].value == 0.16) 
+		&& (document.form16.elements[10].value == "exB12")){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction17(){
+		if (document.form17.elements[0].value == 120) {document.form17.elements[0].style.color ="black"}
+		else {document.form17.elements[0].style.color ="red"};
+		if (document.form17.elements[1].value == 300) {document.form17.elements[1].style.color ="black"}
+		else {document.form17.elements[1].style.color ="red"};
+		if (document.form17.elements[2].value == 0.4) {document.form17.elements[2].style.color ="black"}
+		else {document.form17.elements[2].style.color ="red"};
+		if (document.form17.elements[3].value == 100) {document.form17.elements[3].style.color ="black"}
+		else {document.form17.elements[3].style.color ="red"};
+		if (document.form17.elements[4].value == 300) {document.form17.elements[4].style.color ="black"}
+		else {document.form17.elements[4].style.color ="red"};
+		if (document.form17.elements[5].value == 0.333) {document.form17.elements[5].style.color ="black"}
+		else {document.form17.elements[5].style.color ="red"};
+		if (document.form17.elements[6].value == 0) {document.form17.elements[6].style.color ="black"}
+		else {document.form17.elements[6].style.color ="red"};
+		if (document.form17.elements[7].value == 300) {document.form17.elements[7].style.color ="black"}
+		else {document.form17.elements[7].style.color ="red"};
+		if (document.form17.elements[8].value == 0) {document.form17.elements[8].style.color ="black"}
+		else {document.form17.elements[8].style.color ="red"};
+		if (document.form17.elements[9].value == 0.133) {document.form17.elements[9].style.color ="black"}
+		else {document.form17.elements[9].style.color ="red"};
+		if (document.form17.elements[10].value == "exB12") {document.form17.elements[10].style.color ="black"}
+		else {document.form17.elements[10].style.color ="red"};
+		if (document.form17.elements[11].value == "exB14") {document.form17.elements[11].style.color ="black"}
+		else {document.form17.elements[11].style.color ="red"};
+		if (document.form17.elements[12].value == "exB16") {document.form17.elements[12].style.color ="black"}
+		else {document.form17.elements[12].style.color ="red"};
+		if ((document.form17.elements[0].value == 120) && (document.form17.elements[1].value == 300)
+		&& (document.form17.elements[2].value == 0.4) && (document.form17.elements[3].value == 100) 
+		&& (document.form17.elements[4].value == 300) && (document.form17.elements[5].value == 0.333)
+		&& (document.form17.elements[6].value == 0) && (document.form17.elements[7].value == 300) 
+		&& (document.form17.elements[8].value == 0) && (document.form17.elements[9].value == 0.133) 
+		&& (document.form17.elements[10].value == "exB12") && (document.form17.elements[11].value == "exB14")
+		&& (document.form17.elements[12].value == "exB16")){
+			alert("Bien, vous venez de terminer la leçon.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+
+		
+function cache()
+	{
+	Rep1.style.display = "none";
+	Rep2.style.display = "none";
+	Rep3.style.display = "none";
+	Rep4.style.display = "none";
+	Rep5.style.display = "none";
+	Rep6.style.display = "none";
+	Rep7.style.display = "none";
+	Rep8.style.display = "none";
+	Rep9.style.display = "none";
+	Rep10.style.display = "none";
+	Rep11.style.display = "none";
+	Rep12.style.display = "none";
+	Rep13.style.display = "none";
+	Rep14.style.display = "none";
+	Rep15.style.display = "none";
+	Rep16.style.display = "none";
+	Rep17.style.display = "none";
+	Rep18.style.display = "none";
+	}
+
+		
+  </script>
+  
+</head>
+<body onload="cache();">
+<header>CH II Probabilités pour les terminales (Programme 2021).
+<h1>Auteur: Daniel GENELLE &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(Optimisé pour Mozilla Firefox.)&nbsp;&nbsp;
+	<div id="fermer"><input value="Fermer cette feuille de cours en action." onclick="window.close()"  type="button"></div>
+	</h1 >
+</header>
+
+<center><p class="consigne">Pour pouvoir lire les mots de vocabulaire cachés (fond jaune), il suffit de passer la souris sur le mot.<br>
+</center></p>
+<center><div id = "Part0">
+<h2><souligne>Sommaire</souligne></h2>
+</div></center>
+<h3>
+<sommaire><a href= "Probabilite_Tales.html#Part1">I)	Rappels de première :</a></sommaire><br>
+<sommaire1><a href= "Probabilite_Tales.html#Part2">Exercice N°1 : </a></sommaire1><br>
+<sommaire1><a href= "Probabilite_Tales.html#Part3">Exercice N°2 : </a></sommaire1><br>
+<sommaire><a href= "Probabilite_Tales.html#Part4">II)	Probabilité conditionnelle :</a></sommaire><br>
+<sommaire><a href= "Probabilite_Tales.html#Part5">III)	Utilisation d’un tableau croisé :</a></sommaire><br>
+<sommaire><a href= "Probabilite_Tales.html#Part6">IV)	Utilisation d’un arbre de probabilités pondéré :</a></sommaire><br>
+<sommaire><a href= "Probabilite_Tales.html#Part7">V)	Exercices : </a></sommaire><br>
+<sommaire1><a href= "Probabilite_Tales.html#Part7">Exercice N°1 : </a></sommaire1><br>
+<sommaire1><a href= "Probabilite_Tales.html#Part8">Exercice N°2 : </a></sommaire1><br>
+<sommaire1><a href= "Probabilite_Tales.html#Part9">Exercice N°3 : </a></sommaire1><br>
+<sommaire><a href= "Probabilite_Tales.html#Part10">VI)	Indépendance de deux événements :</a></sommaire><br>
+<sommaire1><a href= "Probabilite_Tales.html#Part11">1)	Montrer que deux événements sont indépendants.</a></sommaire1><br>
+<sommaire1><a href= "Probabilite_Tales.html#Part12">2)	Exercice :</a></sommaire1><br>
+</h3>
+<h3>
+</h3>
+<div id = "Part1">
+<h2><souligne>I)	Rappels de première :</souligne></h2>
+</div>
+<h3>
+<grand>&#9786;</grand> La réunion de deux événements A et B est l’événement constitué des résultats qui réalisent 
+l’événement A <span class="rouge">ou</span> l’événement B.   <br>
+On note A &#8899;<!--Union--> B  et on lit « A <span class="rouge">union</span> B »<br><br>
+<grand>&#9786;</grand> L’intersection de deux événements A et B est l’événement constitué des résultats qui 
+réalisent l’événement A <span class="rouge">et</span> l’événement B.<br>
+On note A &#8898;<!--Inter--> B  et on lit « A <span class="rouge">inter</span> B »<br><br>
+<grand>&#9786;</grand>Deux événements sont contraires si : <br>
+<decale>- Ils n’ont <span class="rouge">aucun résultat en commun</span>.</decale><br>
+<decale>- La réunion de leur résultat forme <span class="rouge">l’univers</span>.</decale><br>
+<decale3>On note <dessus>A</dessus>  l’événement contraire de A. On lit « <span class="rouge">A barre</span> ».</decale3><br><br>
+A et <dessus>A</dessus> sont des évènements <span class="rouge">complémentaires</span>. A &#8898;<!--Inter--> <dessus>A</dessus> 
+= <span class="rouge">&#8709;<!--Vide--></span> et A &#8899;<!--Union--> <dessus>A</dessus> = <span class="rouge">&#937;<!--Omega--></span>.<br><br>
+<grand>&#9786;</grand>La probabilité d’un évènement correspond <span class="rouge">au nombre d’issues favorables divisé par le 
+nombre d’issues total</span>.<br><br>
+<grand>&#9786;</grand> p(<dessus>A</dessus>) = <span class="rouge">1 - p(A)</span><br>
+<decale>p(A &#8899; <!--Union-->B) = <span class="rouge">p(A) + p(B) – p(A &#8898;<!--Inter--> B)</span></decale><br>
+<decale>Si A et B sont incompatibles, alors P(A &#8898;<!--Inter--> B) = <span class="rouge">&nbsp;0&nbsp;</span> et p(A &#8899;<!--Union--> B) = <span class="rouge">p(A) + p(B)</span>.</decale><br><br>
+</h3>
+<center><sommaire><a href= "Probabilite_Tales.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<div id = "Part2">
+<h2><souligne2>Exercice N°1 : </souligne2></h2>
+</div>
+<h3>
+<center><p class="consigne">On lance un dé à six faces, on considère l’événement A « obtenir au moins 5 » et l’événement B « obtenir un nombre impair ». 
+Répondre aux questions.<br><rouge>On fera apparaitre les issues dans l'ordre croissant, le nombre de cases réponses est supérieur au nombre nécessaire. Remplir les cases à partir de la gauche...</rouge><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction1()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_probabilite_Tales.html#aide_probabilite_Tales_1')" type="button"> <rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form1">
+Ecrire les issues correspondantes à :<br><br>
+<center>A = {<input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);"> ; 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);"> ; 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);"> ; 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);">}<br><br>
+B = {<input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);"> ; 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);"> ; 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);"> ; 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);">} </center><br><br>
+Calculer p(A) et p(B)  (arrondir au millième):	<br><br>
+<center>p(A) = <table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"><br>&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; "><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+		</tr>
+</table> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);">.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+p(B) = <table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"><br>&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; "><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+		</tr>
+</table> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);">.</center><br><br>
+Décrire l’évènement A &#8898;<!--Inter--> B : <span class="rouge">Obtenir au moins 5 et obtenir un nombre impair</span>.<br><br>
+Ecrire les issues correspondantes à A &#8898;<!--Inter--> B : <br><br>
+<center>A&#8898;B = {<input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);"> ; 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);"> ; 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);">}</center><br><br>
+Calculer p(A &#8898;<!--Inter--> B)  (arrondir au millième) :<br><br>
+<center>p(A &#8898;<!--Inter--> B) = <table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"><br>&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; "><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+		</tr>
+</table> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);">.</center><br><br>
+Calculer p(A &#8899; <!--Union-->B)  (arrondir au millième) :
+<center>p(A &#8899; <!--Union-->B) = <select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex11'>p(A) + p(B) – p(A&#8898;B)</option>
+<option value = 'ex12'>1 - p(A)</option><option value = 'ex13'>p(A) + p(B)</option></select> = 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"></center><br><br>
+</form><br><br>
+</h3>
+<center><sommaire><a href= "Probabilite_Tales.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<div id = "Part3">
+<h2><souligne2>Exercice N°2 : </souligne2></h2>
+</div>
+<h3>
+<center><p class="consigne">Un jeu contient 32 cartes, la règle du jeu est la suivante : « Chaque joueur tire une carte, il gagne si c’est une figure.» Répondre aux questions.<br><rouge>On fera apparaitre les issues dans l'ordre croissant, le nombre de cases réponses est supérieur au nombre nécessaire. Remplir les cases à partir de la gauche...</rouge><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction2()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_probabilite_Tales.html#aide_probabilite_Tales_2')" type="button"> <rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form2">
+L’événement A permettant de gagner est le tirage d’une figure. Ecrire les résultats correspondant à l’événement A.<br><br>
+<center>A = {<input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);this.value=this.value.toUpperCase()"> ; 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);this.value=this.value.toUpperCase()"> ; 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);this.value=this.value.toUpperCase()"> ; 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);this.value=this.value.toUpperCase()">}<br><br></center>
+Calculer p(A)  (arrondir au millième) :<br><br>
+<center>p(A) = <table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"><br>&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; "><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+		</tr>
+</table> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);">.</center><br><br>
+L’événement contraire de A est noté <dessus>A</dessus>. Déterminer la probabilité de l’événement <dessus>A</dessus>.<br><br>
+<center>p(<dessus>A</dessus>) = <select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex11'>p(A) + p(B) – p(A&#8898;B)</option>
+<option value = 'ex12'>1 - p(A)</option><option value = 'ex13'>p(A) + p(B)</option></select> = 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"></center><br><br>
+On modifie la règle du jeu : « Pour gagner, il faut tirer une figure ou un as ». Déterminer la probabilité de l’événement B : « tirer un as ».<br><br>
+<center>p(B) = <table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"><br>&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; "><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+		</tr>
+</table> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);">.</center><br><br>
+Les événements A et B sont-il incompatibles ? <select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex14'>non car on peut</option>
+<option value = 'ex15'>oui car on ne peut pas</option></select> tirer en même temps une figure et un as.<br><br>
+Calculer p(A&#8899;B).<br><br>
+<center>p(A&#8899;B) = <select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex11'>p(A) + p(B) – p(A&#8898;B)</option>
+<option value = 'ex12'>1 - p(A)</option><option value = 'ex13'>p(A) + p(B)</option></select> = 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"></center><br><br>
+</form>
+</h3>
+<center><sommaire><a href= "Probabilite_Tales.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<div id = "Part4">
+<h2><souligne>II)	Probabilité conditionnelle :</souligne></h2>
+</div>
+<h3>
+<grand>&#9786;</grand>Une probabilité conditionnelle est la probabilité d’un événement sachant qu’un autre événement est réalisé. L’ 
+« univers des possibles  » est restreint par la condition.<br>
+Soient A et B deux événements tels que la probabilité de A est non nulle. La probabilité conditionnelle de B sachant 
+que A est réalisée, noté p<sub>A</sub>(B), est définie par :<br><br>
+<center>p<sub>A</sub>(B) = <table class = "fraction" id ="rouge">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">p(A&#8898;B)<br>&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; ">p(A)</td>
+		</tr>
+</table> avec p(A) &#8800; 0.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<rouge>p<sub>A</sub>(B) se lit probabilité de B sachant A.</rouge></center><br><br>
+Cette formule peut évoluer en utilisant le cardinal qui correspond à l’effectif (nombre d’issues possibles) :<br><br>
+<center>p<sub>A</sub>(B) = <table class = "fraction" id ="rouge">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">Card(A&#8898;B)<br>&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; ">card(A)</td>
+		</tr>
+</table> avec card(A) &#8800; 0.</center><br><br>
+<rouge>Conseil: regarde la vidéo ci-dessous de la série m@ths et ticques.</rouge><br>
+<a href="https://www.youtube.com/watch?v=Shh5IdHwqqw&feature=youtu.be" title="Calculer une probabilité conditionnelle à l’aide d’un tableau (2) " target="_blank">Vidéo : Calculer une probabilité conditionnelle à l’aide d’un tableau (2)  ( 9 min 58 )</a><br><br>
+</h3>
+<center><sommaire><a href= "Probabilite_Tales.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<div id = "Part5">
+<h2><souligne>III)	Utilisation d’un tableau croisé :</souligne></h2>
+</div>
+<h3>
+L’A.R.S (agence régionale de santé), constatant un taux élevé de cas de maladie alors que cette maladie est traitée 
+par la vaccination, réalise une enquête auprès de ses habitants.<br>
+Sur les 400 personnes interrogées, 79% sont vaccinées, 10% des personnes interrogées sont tombées malades et 3% des 
+personnes interrogées sont tombées malade en ayant été vaccinées.<br>
+Soit M l’évènement « la personne est malade ».<br>
+Soit V l’évènement  « la personne est vaccinée ».<br><br>
+<center><p class="consigne">Répondre aux questions :<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction3()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_probabilite_Tales.html#aide_probabilite_Tales_3')" type="button"> <rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form3">
+a) Compléter le tableau croisé suivant : <br><br>
+<center><table border="1" cellpadding="2" cellspacing="2" >
+<tr>
+<th align="center">&nbsp;&nbsp;&nbsp;</th>
+<th align="center">&nbsp;&nbsp;&nbsp;M&nbsp;&nbsp;&nbsp;</th>
+<th align="center">&nbsp;&nbsp;&nbsp;<dessus>M</dessus>&nbsp;&nbsp;&nbsp;</th>
+<th align="center">TOTAL</th>
+</tr>
+<tr>
+<th align="center">&nbsp;&nbsp;&nbsp;V&nbsp;&nbsp;&nbsp;</th>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"></td>
+</tr>
+<tr>
+<th align="center">&nbsp;&nbsp;&nbsp;<dessus>V</dessus>&nbsp;&nbsp;&nbsp;</th>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"></td>
+</tr>
+<tr>
+<th align="center">Total</th>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"></td>
+</tr>
+</table></center><br>
+b) Calculer les probabilités p(V) et p(M), en déduire les probabilités de p(<dessus>V</dessus>) et p(<dessus>M</dessus>).<br><br>
+<center>p(V) = <table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"><br>&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; "><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+		</tr>
+</table> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);">.<br><br>
+p(M) = <table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"><br>&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; "><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+		</tr>
+</table> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);">.<br><br>
+p(<dessus>V</dessus>) =  <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);">.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+p(<dessus>M</dessus>) =  <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);">.</center><br><br>
+c)	Calculer au centième les probabilités conditionnelles 	P<sub><dessus>V</dessus></sub>(<dessus>M</dessus>) et P<sub><dessus>V</dessus></sub>(M), puis calculer P<sub><dessus>V</dessus></sub>(<dessus>M</dessus>) + P<sub><dessus>V</dessus></sub>(M)<br><br>
+<center>P<sub><dessus>V</dessus></sub>(<dessus>M</dessus>) = <table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"><br>&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; "><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+		</tr>
+</table> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);">.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+P<sub><dessus>V</dessus></sub>(M) = <table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"><br>&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; "><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+		</tr>
+</table> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);">.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+P<sub><dessus>V</dessus></sub>(<dessus>M</dessus>) + P<sub><dessus>V</dessus></sub>(M) = <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);">.</center><br><br>
+</form>
+La somme des probabilités conditionnelles <span class="rouge">d’une même colonne</span> ou <span class="rouge">d’une même ligne</span> est égale à <span class="rouge">&nbsp;&nbsp;1&nbsp;&nbsp;</span>.<br><br>
+</h3>
+<center><sommaire><a href= "Probabilite_Tales.html#Part0">Retour au sommaire</a></sommaire><br></center>
+<div id = "Part6">
+<h2><souligne>IV)	Utilisation d’un arbre de probabilités pondéré :</souligne></h2>
+</div>
+<center><p class="consigne"> Reprenons l’exemple du tableau croisé précédent, compléter les probabilités (arrondir au centième).<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction4()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_probabilite_Tales.html#aide_probabilite_Tales_4')" type="button"> <rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<h3>
+<form name="form4">
+<center><table border="0" cellpadding="2" cellspacing="2" >
+<tr>
+<td align="center">&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;</td>
+</tr>
+<tr>
+<td align="center">&nbsp;&nbsp;</td>
+<td align="center"></td>
+<td align="center"></td>
+<td align="center">P<sub>V</sub>(M) = <input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"><br><img draggable="false"  src="images/Flechehd.JPG" alt="Flechehd.JPG" id="Flechehd"></td>
+<td bgcolor="red" align="center">&nbsp;&nbsp;M&nbsp;&nbsp;</td>
+</tr>
+<tr>
+<td align="center">&nbsp;&nbsp;</td>
+<td align="center"></td>
+<td bgcolor="red" align="center"><br>&nbsp;&nbsp;V&nbsp;&nbsp;<br>&nbsp;&nbsp;</td>
+<td align="center"></td> 
+<td align="center">&nbsp;&nbsp;&nbsp;&nbsp;</td>
+</tr>
+<tr>
+<td align="center">&nbsp;&nbsp;</td>
+<td align="center">P(V) = <input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"><br><img draggable="false"  src="images/Flechehd.JPG" alt="Flechehd.JPG" id="Flechehd"></td>
+<td align="center"></td>
+<td align="center">P<sub>V</sub>(<dessus>M</dessus>) = <input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"><br><img draggable="false"  src="images/Flechebd.JPG" alt="Flechebd.JPG" id="Flechebd"></td>
+<td bgcolor="red" align="center">&nbsp;&nbsp;<dessus>M</dessus>&nbsp;&nbsp;</td>
+</tr>
+<tr>
+<td align="center">&nbsp;<img draggable="false"  src="images/Racine.JPG" alt="Racine.JPG" id="Racine">&nbsp;</td>
+<td align="center">&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;</td>
+</tr>
+<tr>
+<td align="center">&nbsp;&nbsp;</td>
+<td align="center">P(<dessus>V</dessus>) = <input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"><br><img draggable="false"  src="images/Flechebdv.JPG" alt="Flechebdv.JPG" id="Flechebdv"></td>
+<td align="center"></td>
+<td align="center">P<sub><dessus>V</dessus></sub>(M) = <input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"><br><img draggable="false"  src="images/Flechehdv.JPG" alt="Flechehdv.JPG" id="Flechehdv"></td>
+<td bgcolor="red" align="center">&nbsp;&nbsp;M&nbsp;&nbsp;</td>
+</tr>
+<tr>
+<td align="center">&nbsp;&nbsp;</td>
+<td align="center"></td>
+<td bgcolor="red" align="center"><br>&nbsp;&nbsp;<dessus>V</dessus>&nbsp;&nbsp;<br>&nbsp;&nbsp;</td>
+<td align="center"></td>
+<td align="center">&nbsp;&nbsp;&nbsp;&nbsp;</td>
+</tr>
+<tr>
+<td align="center">&nbsp;&nbsp;</td>
+<td align="center"></td>
+<td align="center"></td>
+<td align="center">P<sub><dessus>V</dessus></sub>(<dessus>M</dessus>) = <input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"><br><img draggable="false"  src="images/Flechebd.JPG" alt="Flechebd.JPG" id="Flechebd"></td>
+<td bgcolor="red" align="center">&nbsp;&nbsp;<dessus>M</dessus>&nbsp;&nbsp;</td>
+</tr>
+</table></center></form><br><br>
+<grand>&#9786;</grand>Un <span class="rouge">arbre de probabilités pondéré</span> est un outil qui permet de calculer des probabilités. 
+Partant d’une racine <img draggable="false"  src="images/Racine1.JPG" alt="Racine1.JPG" id="Racine1">, il est constitué <span class="rouge">de branches</span> 
+<img draggable="false"  src="images/Flechehd.JPG" alt="Flechehd.JPG" id="Flechehd"> qui mènent à <span class="rouge">des nœuds</span> <img draggable="false"  src="images/Noeud.JPG" alt="Noeud.JPG" id="Noeud">. 
+Chaque <span class="rouge">nœud</span> correspond à un événement dont la probabilité est notée sur <span class="rouge">la branche</span> qui y mène.<br>
+La <span class="rouge">somme</span> des probabilités partant d’un même <span class="rouge">nœud</span> est égale à <span class="rouge">&nbsp;&nbsp;1&nbsp;&nbsp;</span>.<br>
+<u>Exemple :</u> p(V) + p(<dessus>V</dessus>) = <span class="rouge">0,79 + 0,21 = 1</span>.<br><br>
+<grand>&#9786;</grand>La probabilité de l’événement qui correspond <span class="rouge">à un chemin</span> est égale <span class="rouge">au produit</span> des probabilités notées sur <span class="rouge">les branches</span> de ce chemin.<br>
+<u>Exemple :</u> le chemin repéré par <img draggable="false"  src="images/Flechebdv.JPG" alt="Flechebdv.JPG" id="Flechebdv">
+<img draggable="false"  src="images/Flechehdv.JPG" alt="Flechehdv.JPG" id="Flechehdv">	p(<dessus>V</dessus> &#8898;<!--Inter--> M) = p(<dessus>V</dessus>) x p<sub><dessus>V</dessus></sub>(M) = <span class="rouge">0,21 x 0,33 = 0,07</span>.<br><br>
+<grand>&#9786;</grand><u>Formule des probabilités totales :</u> La probabilité d’un événement est égale à la <span class="rouge">somme</span> des probabilités <span class="rouge">des chemins</span> qui aboutissent à cet événement.<br>
+<u>Exemple :</u> Calculer p(M).	Il y a deux chemins qui conduisent à M.<br>
+p(M) = p(V &#8898;<!--Inter--> M) + p(<dessus>V</dessus> &#8898;<!--Inter--> M)<br> 
+p(M) = p(V) x P<sub>V</sub>(M) + p(<dessus>V</dessus>) x p<sub><dessus>V</dessus></sub>(M) = <span class="rouge">0,79 x 0,04 + 0,21 x 0,33 = 0,03 + 0,07 = 0,1</span>.   (Effectivement à partir du tableau croisé, nous avions trouvé p(M) = <span class="rouge">0,1</span>.)<br><br>
+<rouge>Conseil: regarde la vidéo ci-dessous de la série m@ths et ticques.</rouge><br>
+<a href="https://www.youtube.com/watch?v=qTpTBoZA7zY" title="Appliquer la formule des probabilités totales " target="_blank">Vidéo : Appliquer la formule des probabilités totales  ( 11 min 57 )</a><br><br>
+</h3>
+<center><sommaire><a href= "Probabilite_Tales.html#Part0">Retour au sommaire</a></sommaire><br></center>
+<div id = "Part7">
+<h2><souligne>V)	Exercice :</souligne></h2>
+<h3>
+<rouge>Conseil: regarde la vidéo ci-dessous de la série m@ths et ticques.</rouge><br>
+<a href="https://www.youtube.com/watch?v=7V7zRFislOQ" title="Prépare ton BAC : Probabilités conditionnelles" target="_blank">Vidéo : Prépare ton BAC : Probabilités conditionnelles ( 9 min 57 )</a><br><br>
+</h3>
+<h2><souligne2>Exercice N°1 :</souligne2></h2>
+</div>
+<h3>
+Pour chacune des propositions suivantes, dire si la proposition est vraie ou fausse en justifiant la réponse.<br>
+L’entreprise MICRO vend en ligne du matériel informatique notamment des ordinateurs portables et des clés USB.<br>
+Durant la période de garantie, les deux problèmes les plus fréquemment relevés par le service après-vente portent sur la batterie et sur le disque dur, ainsi :<br>
+<decale>-	Parmi les ordinateurs vendus, 5% ont été retournés pour un défaut de batterie et parmi ceux-ci, 2% ont aussi un disque défectueux.</decale><br>
+<decale>-	Parmi les ordinateurs dont la batterie fonctionne correctement, 5% ont un disque dur défectueux.</decale><br>
+On suppose que la société MICRO garde constant le niveau de qualité de ses produits.<br>
+Suite à l’achat d’un ordinateur :<br><br>
+<u>Proposition 1 :</u><br>
+La probabilité que l’ordinateur acheté n’ait ni problème de batterie ni problème de disque dur est égale à 0,8 à 0,01 près.<br><br>
+<u>Proposition 2 :</u><br>
+La probabilité que l’ordinateur acheté ait un disque dur défectueux est égale à 0,048 5.<br><br>
+<u>Proposition 3 :</u><br>
+Sachant que l’ordinateur a été retourné pendant sa période de garantie car son disque dur était défectueux, la 
+probabilité que sa batterie le soit également est inférieure à 0,02.<br><br>
+<center><p class="consigne"> Afin de résoudre le problème, vous créerez un arbre de probabilités pondéré. On détermine pour cela deux évènements :<br>
+L’évènement B : « la batterie est défectueuse ».<br>
+L’évènement D :  « le disque dur est défectueux ».  
+<rouge>Déplacer les lettres correspondantes aux évènement dans les cases en pointillé...Attention, à chaque noeud, l'évènement est placé avant sont contraire 
+(A se situe au dessus de <dessus>A</dessus>).</rouge><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction5()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_probabilite_Tales.html#aide_probabilite_Tales_5')" type="button"> <rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci.
+Un bouton rouge apparait sous les cases contenant des symboles faux...</rouge>
+</p></center>
+<h3>
+<form name="form5">
+<center><table border="0" cellpadding="2" cellspacing="2" >
+<tr>
+<td>
+<center><table >
+<tr>
+<th><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images/B.JPG" alt="B.JPG" id="B"></th>
+<td>&nbsp;&nbsp;&nbsp;</td>
+<th><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images/Bb.JPG" alt="Bb.JPG" id="Bb"></th>
+<td>&nbsp;&nbsp;&nbsp;</td>
+<th><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images/D.JPG" alt="D.JPG" id="D"></th>
+<td>&nbsp;&nbsp;&nbsp;</td>
+<th><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images/Db.JPG" alt="Db.JPG" id="Db"></th>
+</tr>
+</table></center>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+</td>
+<td>
+<center><table border="0" cellpadding="2" cellspacing="2" >
+<tr>
+<td align="center"></td>
+<td align="center"></td>
+<td rowspan = "2" align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"><br><img draggable="false"  src="images/Flechehd.JPG" alt="Flechehd.JPG" id="Flechehd"></td>
+<td align="center">&nbsp;&nbsp;<div id="Reponse1" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div>
+<center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="20" height ="20" style ="border :0px solid black"> 
+<g id="Rep1" >
+<circle cx="10" cy="10" r="3" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+<td></td></tr>
+<tr>
+<td rowspan = "2" align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"><br><img draggable="false"  src="images/Flechehd.JPG" alt="Flechehd.JPG" id="Flechehd"></td>
+<td align="center"><br>&nbsp;&nbsp;<div id="Reponse2" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div>
+<center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="20" height ="20" style ="border :0px solid black"> 
+<g id="Rep2" >
+<circle cx="10" cy="10" r="3" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+<td></td>
+<td align="center">&nbsp;&nbsp;&nbsp;&nbsp;</td>
+</tr>
+<tr>
+<td align="center"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"><br><img draggable="false"  src="images/Flechebd.JPG" alt="Flechebd.JPG" id="Flechebd"></td>
+<td align="center">&nbsp;&nbsp;<div id="Reponse3" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div>
+<center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="20" height ="20" style ="border :0px solid black"> 
+<g id="Rep3" >
+<circle cx="10" cy="10" r="3" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+</tr>
+<tr>
+<td align="center">&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;</td>
+</tr>
+<tr>
+<td rowspan = "2" align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"><br><img draggable="false"  src="images/Flechebd.JPG" alt="Flechebd.JPG" id="Flechebd"></td>
+<td align="center"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"><br><img draggable="false"  src="images/Flechehd.JPG" alt="Flechehd.JPG" id="Flechehd"></td>
+<td align="center">&nbsp;&nbsp;<div id="Reponse4" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div>
+<center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="20" height ="20" style ="border :0px solid black"> 
+<g id="Rep4" >
+<circle cx="10" cy="10" r="3" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+</tr>
+<tr>
+<td align="center"><br>&nbsp;&nbsp;<div id="Reponse5" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div>
+<center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="20" height ="20" style ="border :0px solid black"> 
+<g id="Rep5" >
+<circle cx="10" cy="10" r="3" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+<td rowspan = "2" align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"><br><img draggable="false"  src="images/Flechebd.JPG" alt="Flechebd.JPG" id="Flechebd"></td>
+<td align="center">&nbsp;&nbsp;&nbsp;&nbsp;</td>
+</tr>
+<tr>
+<td align="center"></td>
+<td align="center"></td>
+<td align="center">&nbsp;&nbsp;<div id="Reponse6" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div>
+<center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="20" height ="20" style ="border :0px solid black"> 
+<g id="Rep6" >
+<circle cx="10" cy="10" r="3" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+</tr>
+</table></center><br>
+</td>
+</tr>
+</table></form><br><br>
+<center><p class="consigne"><u>Proposition 1 :</u><br>
+La probabilité que l’ordinateur acheté n’ait ni problème de batterie ni problème de disque dur est égale à 0,8 à 
+0,01 près. <rouge>Le calcul de la probabilité ne sera pas arrondi.</rouge><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction6()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_probabilite_Tales.html#aide_probabilite_Tales_6')" type="button"> <rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+Pour vérifier cette proposition, il faut calculer:<br><br>
+<form name="form6">
+<input type= "radio" name="num" value="num1" id="num1">p(B &#8898;<!--Inter--> D)   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input type= "radio" name="num" value="num2" id="num2">p(B &#8898;<!--Inter--> <dessus>D</dessus>)   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input type= "radio" name="num" value="num3" id="num3">p(<dessus>B</dessus> &#8898;<!--Inter--> D)   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input type= "radio" name="num" value="num4" id="num4">p(<dessus>B</dessus> &#8898;<!--Inter--> <dessus>D</dessus>)<br><br>
+Cette probabilité est égale à <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);"> 
+qui est <select name = 'exA1'> <option value = 'exA10'></option> <option value = 'exA11'>différent de</option>
+<option value = 'exA12'>égal à</option><option value = 'exA13'>vraie</option><option value = 'exA14'>fausse</option></select> 
+0,8. Cette proposition est <select name = 'exA1'> <option value = 'exA10'></option> <option value = 'exA11'>différent de</option>
+<option value = 'exA12'>égal à</option><option value = 'exA13'>vraie</option><option value = 'exA14'>fausse</option></select>.
+</form><br><br>
+<center><p class="consigne"><u>Proposition 2 :</u><br>
+La probabilité que l’ordinateur acheté ait un disque dur défectueux est égale à 0,048 5. <rouge>Le calcul de la probabilité ne sera pas arrondi.</rouge><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction7()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_probabilite_Tales.html#aide_probabilite_Tales_7')" type="button"> <rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+Pour vérifier cette proposition, il faut calculer:<br><br>
+<form name="form7">
+<input type= "radio" name="num" value="num5" id="num5">p(D) = p(B &#8898;<!--Inter--> D) + p(B &#8898;<!--Inter--> <dessus>D</dessus>)  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input type= "radio" name="num" value="num6" id="num6">p(D) = p(B &#8898;<!--Inter--> D) + p(<dessus>B</dessus> &#8898;<!--Inter--> D)<br><br>
+<input type= "radio" name="num" value="num7" id="num7">p(D) = p(B &#8898;<!--Inter--> <dessus>D</dessus>) + p(<dessus>B</dessus> &#8898;<!--Inter--> <dessus>D</dessus>)   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input type= "radio" name="num" value="num8" id="num8">p(D) = p(<dessus>B</dessus> &#8898;<!--Inter--> D) + p(<dessus>B</dessus> &#8898;<!--Inter--> <dessus>D</dessus>)<br><br>
+Cette probabilité est égale à <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);"> 
+qui est <select name = 'exA1'> <option value = 'exA10'></option> <option value = 'exA11'>différent de</option>
+<option value = 'exA12'>égal à</option><option value = 'exA13'>vraie</option><option value = 'exA14'>fausse</option></select> 
+0,048 5. Cette proposition est <select name = 'exA1'> <option value = 'exA10'></option> <option value = 'exA11'>différent de</option>
+<option value = 'exA12'>égal à</option><option value = 'exA13'>vraie</option><option value = 'exA14'>fausse</option></select>.
+</form><br><br>
+<center><p class="consigne"><u>Proposition 3 :</u><br>
+Sachant que l’ordinateur a été retourné pendant sa période de garantie car son disque dur était défectueux, la probabilité que sa batterie le soit également est inférieure à 0,02. <rouge>Le calcul de la probabilité sera arrondi au millième.</rouge><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction8()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_probabilite_Tales.html#aide_probabilite_Tales_8')" type="button"> <rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+Pour vérifier cette proposition, il faut calculer:<br><br>
+<form name="form8">
+<input type= "radio" name="num" value="num9" id="num9"><table class = "fraction">
+				<tr>
+                <td rowspan="2" style="border:0px; ">p<sub>D</sub>(B) =&nbsp;</td>
+				<td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">&nbsp;p(B &#8898;<!--Inter--> D)<br>&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;</td>
+				</tr>
+				<tr>
+                <td style="border: 0px ; ">p(D)</td>
+				</tr></table>  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input type= "radio" name="num" value="num10" id="num10"><table class = "fraction">
+				<tr>
+                <td rowspan="2" style="border:0px; ">p<sub>B</sub>(D) =&nbsp;</td>
+				<td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">&nbsp;p(B &#8898;<!--Inter--> D)<br>&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;</td>
+				</tr>
+				<tr>
+                <td style="border: 0px ; ">p(D)</td>
+				</tr></table><br><br>
+<input type= "radio" name="num" value="num11" id="num11"><table class = "fraction">
+				<tr>
+                <td rowspan="2" style="border:0px; ">p<sub>D</sub>(<dessus>B</dessus>) =&nbsp;</td>
+				<td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">&nbsp;p(B) + p(D)<br>&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;</td>
+				</tr>
+				<tr>
+                <td style="border: 0px ; ">p(D)</td>
+				</tr></table>   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input type= "radio" name="num" value="num12" id="num12"><table class = "fraction">
+				<tr>
+                <td rowspan="2" style="border:0px; ">p<sub><dessus>D</dessus></sub>(B) =&nbsp;</td>
+				<td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">&nbsp;p(D)<br>&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;</td>
+				</tr>
+				<tr>
+                <td style="border: 0px ; ">p(B &#8898;<!--Inter--> D)</td>
+				</tr></table><br><br>
+Cette probabilité est égale à <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);"> 
+qui est <select name = 'exA1'> <option value = 'exA10'></option> <option value = 'exA11'>différent de</option>
+<option value = 'exA12'>égal à</option><option value = 'exA13'>vraie</option><option value = 'exA14'>fausse</option></select> 
+0,02. Cette proposition est <select name = 'exA1'> <option value = 'exA10'></option> <option value = 'exA11'>différent de</option>
+<option value = 'exA12'>égal à</option><option value = 'exA13'>vraie</option><option value = 'exA14'>fausse</option></select>.
+</form><br><br>
+</h3>
+<center><sommaire><a href= "Probabilite_Tales.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<div id = "Part8">
+<h2><souligne2>Exercice N°2 :</souligne2></h2>
+</div>
+<h3>
+Une étude a été réalisée dans deux entreprises A et B qui fabriquent des trottinettes. On sait que 40% des 
+trottinettes proviennent de l’entreprise A et que parmi celles-ci 40% sont électriques alors qu’il n’y a que 20% de 
+trottinettes de l’entreprise B qui sont électriques.<br>
+On choisit au hasard une trottinette dans l’ensemble de la production. On note les événements :<br>
+A « la trottinette provient de l’entreprise A ».<br>
+B «la trottinette provient de l’entreprise B ».<br>
+E « la trottinette est électrique ».<br><br>
+<center><p class="consigne">a)	Compléter le tableau croisé suivant :<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction9()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_probabilite_Tales.html#aide_probabilite_Tales_9')" type="button"> <rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form9">
+<center><table border="1" cellpadding="2" cellspacing="2" >
+<tr>
+<th align="center">&nbsp;&nbsp;&nbsp;</th>
+<th align="center">&nbsp;&nbsp;&nbsp;A&nbsp;&nbsp;&nbsp;</th>
+<th align="center">&nbsp;&nbsp;&nbsp;B&nbsp;&nbsp;&nbsp;</th>
+<th align="center">TOTAL</th>
+</tr>
+<tr>
+<th align="center">&nbsp;&nbsp;&nbsp;E&nbsp;&nbsp;&nbsp;</th>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"></td>
+</tr>
+<tr>
+<th align="center">&nbsp;&nbsp;&nbsp;<dessus>E</dessus>&nbsp;&nbsp;&nbsp;</th>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"></td>
+</tr>
+<tr>
+<th align="center">Total</th>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"></td>
+<td align="center">100</td>
+</tr>
+</table></center></form><br><br>
+<center><p class="consigne"> b)	Compléter l’arbre de probabilités pondérées.  
+<rouge>Déplacer les lettres correspondantes aux évènement dans les cases en pointillé...Attention, à chaque noeud, l'évènement est placé dans l'ordre alphabétique et avant sont contraire 
+(A se situe au dessus de <dessus>A</dessus>).</rouge><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction10()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_probabilite_Tales.html#aide_probabilite_Tales_10')" type="button"> <rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci.
+Un bouton rouge apparait sous les cases contenant des symboles faux...</rouge>
+</p></center>
+<h3>
+<form name="form10">
+<center><table border="0" cellpadding="2" cellspacing="2" >
+<tr>
+<td>
+<center><table >
+<tr>
+<th><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images/A.JPG" alt="A.JPG" id="A"></th>
+<td>&nbsp;&nbsp;&nbsp;</td>
+<th><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images/B.JPG" alt="B.JPG" id="B"></th>
+<td>&nbsp;&nbsp;&nbsp;</td>
+<th><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images/E.JPG" alt="E.JPG" id="E"></th>
+<td>&nbsp;&nbsp;&nbsp;</td>
+<th><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images/Eb.JPG" alt="Eb.JPG" id="Eb"></th>
+</tr>
+</table></center>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+</td>
+<td>
+<center><table border="0" cellpadding="2" cellspacing="2" >
+<tr>
+<td align="center"></td>
+<td align="center"></td>
+<td rowspan = "2" align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"><br><img draggable="false"  src="images/Flechehd.JPG" alt="Flechehd.JPG" id="Flechehd"></td>
+<td align="center">&nbsp;&nbsp;<div id="Reponse7" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div>
+<center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="20" height ="20" style ="border :0px solid black"> 
+<g id="Rep7" >
+<circle cx="10" cy="10" r="3" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+<td></td></tr>
+<tr>
+<td rowspan = "2" align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"><br><img draggable="false"  src="images/Flechehd.JPG" alt="Flechehd.JPG" id="Flechehd"></td>
+<td align="center"><br>&nbsp;&nbsp;<div id="Reponse8" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div>
+<center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="20" height ="20" style ="border :0px solid black"> 
+<g id="Rep8" >
+<circle cx="10" cy="10" r="3" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+<td></td>
+<td align="center">&nbsp;&nbsp;&nbsp;&nbsp;</td>
+</tr>
+<tr>
+<td align="center"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"><br><img draggable="false"  src="images/Flechebd.JPG" alt="Flechebd.JPG" id="Flechebd"></td>
+<td align="center">&nbsp;&nbsp;<div id="Reponse9" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div>
+<center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="20" height ="20" style ="border :0px solid black"> 
+<g id="Rep9" >
+<circle cx="10" cy="10" r="3" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+</tr>
+<tr>
+<td align="center">&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;</td>
+</tr>
+<tr>
+<td rowspan = "2" align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"><br><img draggable="false"  src="images/Flechebd.JPG" alt="Flechebd.JPG" id="Flechebd"></td>
+<td align="center"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"><br><img draggable="false"  src="images/Flechehd.JPG" alt="Flechehd.JPG" id="Flechehd"></td>
+<td align="center">&nbsp;&nbsp;<div id="Reponse10" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div>
+<center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="20" height ="20" style ="border :0px solid black"> 
+<g id="Rep10" >
+<circle cx="10" cy="10" r="3" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+</tr>
+<tr>
+<td align="center"><br>&nbsp;&nbsp;<div id="Reponse11" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div>
+<center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="20" height ="20" style ="border :0px solid black"> 
+<g id="Rep11" >
+<circle cx="10" cy="10" r="3" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+<td rowspan = "2" align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"><br><img draggable="false"  src="images/Flechebd.JPG" alt="Flechebd.JPG" id="Flechebd"></td>
+<td align="center">&nbsp;&nbsp;&nbsp;&nbsp;</td>
+</tr>
+<tr>
+<td align="center"></td>
+<td align="center"></td>
+<td align="center">&nbsp;&nbsp;<div id="Reponse12" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div>
+<center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="20" height ="20" style ="border :0px solid black"> 
+<g id="Rep12" >
+<circle cx="10" cy="10" r="3" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+</tr>
+</table></center><br>
+</td>
+</tr>
+</table></form><br><br>
+</h3>
+<center><sommaire><a href= "Probabilite_Tales.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<div id = "Part9">
+<h2><souligne2>Exercice N°3 :</souligne2></h2>
+</div>
+<h3>
+Un sac contient dix pièces de monnaie, trois de ces dix pièces sont truquées. Une pièce truquée permet d’obtenir 
+face 8 fois sur 10. On pioche au hasard une pièce dans ce sac et on la lance. On note les événements :<br>
+T « la pièce est truquée ».<br>
+F « on obtient face au lancé ».<br><br>
+<center><p class="consigne"> a)	Compléter l’arbre de probabilités pondérées.  
+<rouge>Déplacer les lettres correspondantes aux évènement dans les cases en pointillé...Attention, à chaque noeud, l'évènement est placé dans l'ordre avant sont contraire 
+(A se situe au dessus de <dessus>A</dessus>).</rouge><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction11()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_probabilite_Tales.html#aide_probabilite_Tales_11')" type="button"> <rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci.
+Un bouton rouge apparait sous les cases contenant des symboles faux...</rouge>
+</p></center>
+<h3>
+<form name="form11">
+<center><table border="0" cellpadding="2" cellspacing="2" >
+<tr>
+<td>
+<center><table >
+<tr>
+<th><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images/T.JPG" alt="T.JPG" id="T"></th>
+<td>&nbsp;&nbsp;&nbsp;</td>
+<th><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images/Tb.JPG" alt="Tb.JPG" id="Tb"></th>
+<td>&nbsp;&nbsp;&nbsp;</td>
+<th><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images/F.JPG" alt="F.JPG" id="F"></th>
+<td>&nbsp;&nbsp;&nbsp;</td>
+<th><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images/Fb.JPG" alt="Fb.JPG" id="Fb"></th>
+</tr>
+</table></center>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+</td>
+<td>
+<center><table border="0" cellpadding="2" cellspacing="2" >
+<tr>
+<td align="center"></td>
+<td align="center"></td>
+<td rowspan = "2" align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"><br><img draggable="false"  src="images/Flechehd.JPG" alt="Flechehd.JPG" id="Flechehd"></td>
+<td align="center">&nbsp;&nbsp;<div id="Reponse13" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div>
+<center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="20" height ="20" style ="border :0px solid black"> 
+<g id="Rep13" >
+<circle cx="10" cy="10" r="3" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+<td></td></tr>
+<tr>
+<td rowspan = "2" align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"><br><img draggable="false"  src="images/Flechehd.JPG" alt="Flechehd.JPG" id="Flechehd"></td>
+<td align="center"><br>&nbsp;&nbsp;<div id="Reponse14" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div>
+<center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="20" height ="20" style ="border :0px solid black"> 
+<g id="Rep14" >
+<circle cx="10" cy="10" r="3" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+<td></td>
+<td align="center">&nbsp;&nbsp;&nbsp;&nbsp;</td>
+</tr>
+<tr>
+<td align="center"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"><br><img draggable="false"  src="images/Flechebd.JPG" alt="Flechebd.JPG" id="Flechebd"></td>
+<td align="center">&nbsp;&nbsp;<div id="Reponse15" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div>
+<center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="20" height ="20" style ="border :0px solid black"> 
+<g id="Rep15" >
+<circle cx="10" cy="10" r="3" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+</tr>
+<tr>
+<td align="center">&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;</td>
+</tr>
+<tr>
+<td rowspan = "2" align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"><br><img draggable="false"  src="images/Flechebd.JPG" alt="Flechebd.JPG" id="Flechebd"></td>
+<td align="center"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"><br><img draggable="false"  src="images/Flechehd.JPG" alt="Flechehd.JPG" id="Flechehd"></td>
+<td align="center">&nbsp;&nbsp;<div id="Reponse16" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div>
+<center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="20" height ="20" style ="border :0px solid black"> 
+<g id="Rep16" >
+<circle cx="10" cy="10" r="3" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+</tr>
+<tr>
+<td align="center"><br>&nbsp;&nbsp;<div id="Reponse17" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div>
+<center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="20" height ="20" style ="border :0px solid black"> 
+<g id="Rep17" >
+<circle cx="10" cy="10" r="3" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+<td rowspan = "2" align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"><br><img draggable="false"  src="images/Flechebd.JPG" alt="Flechebd.JPG" id="Flechebd"></td>
+<td align="center">&nbsp;&nbsp;&nbsp;&nbsp;</td>
+</tr>
+<tr>
+<td align="center"></td>
+<td align="center"></td>
+<td align="center">&nbsp;&nbsp;<div id="Reponse18" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div>
+<center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="20" height ="20" style ="border :0px solid black"> 
+<g id="Rep18" >
+<circle cx="10" cy="10" r="3" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+</tr>
+</table></center><br>
+</td>
+</tr>
+</table></form><br><br>
+<center><p class="consigne">b)	Quelle est la probabilité d’obtenir « face ».<rouge>Le calcul de la probabilité ne sera pas arrondi.</rouge><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction12()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_probabilite_Tales.html#aide_probabilite_Tales_12')" type="button"> <rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+Pour déterminer cette probabilité, il faut calculer:<br><br>
+<form name="form12">
+<input type= "radio" name="num" value="num13" id="num13">p(F) = p(T &#8898;<!--Inter--> F) + p(T &#8898;<!--Inter--> <dessus>F</dessus>)  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input type= "radio" name="num" value="num14" id="num14">p(F) = p(T &#8898;<!--Inter--> F) + p(<dessus>T</dessus> &#8898;<!--Inter--> F)<br><br>
+<input type= "radio" name="num" value="num15" id="num15">p(F) = p(T &#8898;<!--Inter--> <dessus>F</dessus>) + p(<dessus>T</dessus> &#8898;<!--Inter--> <dessus>F</dessus>)   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input type= "radio" name="num" value="num16" id="num16">p(F) = p(<dessus>T</dessus> &#8898;<!--Inter--> F) + p(<dessus>T</dessus> &#8898;<!--Inter--> <dessus>F</dessus>)<br><br>
+Cette probabilité est égale à <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);">.
+</form><br><br>
+</h3>
+<center><sommaire><a href= "Probabilite_Tales.html#Part0">Retour au sommaire</a></sommaire><br></center>
+<div id = "Part10">
+<h2><souligne>VI)	Indépendance de deux événements :</souligne></h2>
+<h3>
+<grand>&#9786;</grand> Lorsque deux événements A et B sont indépendants, on a <span class="rouge">p(A &#8898;<!--Inter--> B) = p(A) x p(B)</span>.<br>
+<u>Propriété :</u> Si deux événements A et B sont indépendants, alors : <br>
+<span class="rouge"><dessus>A</dessus> et B</span> sont indépendants.<br>
+<span class="rouge">A et <dessus>B</dessus></span> sont indépendants.<br>
+<span class="rouge"><dessus>A</dessus> et <dessus>B</dessus></span> sont indépendants.<br>
+On dit que deux événements sont indépendants lorsque la réalisation de l’un <span class="rouge">ne dépend pas</span> de la réalisation de 
+l’autre. <br><br>
+</h3>
+<center><sommaire><a href= "Probabilite_Tales.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<div id = "Part11">
+<h2><souligne2>1)	Montrer que deux événements sont indépendants.</souligne2></h2>
+</div>
+<h3>
+On tire une carte au hasard dans un jeu de 32 cartes. On considère les événements : <br>
+A « obtenir une figure ».<br>
+B « obtenir un pique ».<br>
+Ces deux événements sont-ils indépendants ?<br><br>
+<center><p class="consigne">Si les deux événements sont indépendants, on peut dire que p(A &#8898;<!--Inter--> B) = p(A) x p(B). <rouge>Le calcul des probabilités ne sera pas arrondi.</rouge><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction13()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_probabilite_Tales.html#aide_probabilite_Tales_13')" type="button"> <rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form13">
+<center>p(A) = <table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"><br>&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; "><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+		</tr>
+</table> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);">.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+p(B) = <table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"><br>&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; "><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+		</tr>
+</table> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);">.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+p(A &#8898;<!--Inter--> B) = <table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"><br>&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; "><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+		</tr>
+</table> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);">.<br><br>
+p(A) x p(B) = <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);">.</center><br><br>
+</form>
+Les événements A et B <span class="rouge">sont</span> indépendants.<br><br>
+<rouge>Conseil: regarde la vidéo ci-dessous de la série m@ths et ticques.</rouge><br>
+<a href="https://www.youtube.com/watch?v=wdiMq_lTk1w" title="Démonter l’indépendance de deux événements " target="_blank">Vidéo : Démonter l’indépendance de deux événements  ( 9 min 03 )</a><br><br>
+</h3>
+<center><sommaire><a href= "Probabilite_Tales.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<div id = "Part12">
+<h2><souligne2>2)	Exercice :</souligne2></h2>
+</div>
+<h3>
+Sur 300 élèves d’un lycée, 120 étudient l’anglais, 100 l’espagnol et les autres l’italien. Parmi ces élèves, 120 ont 
+voyagé à l’étranger au cours de leurs vacances, dont 40 qui étudient l’espagnol et 30 l’anglais.<br>
+Soient les événements suivants :<br>
+V « l’élève a voyagé à l’étranger pendant ses vacances ».<br>
+A « l’élève étudie l’anglais ».<br>
+E « l’élève étudie l’espagnol ».<br>
+I « l’élève étudie l’italien ».<br><br>
+<center><p class="consigne">a)	Compléter le tableau des effectifs.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction14()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_probabilite_Tales.html#aide_probabilite_Tales_14')" type="button"> <rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form14">
+<center><table border="1" cellpadding="2" cellspacing="2" >
+<tr>
+<th align="center">&nbsp;&nbsp;&nbsp;</th>
+<th align="center">&nbsp;&nbsp;&nbsp;V&nbsp;&nbsp;&nbsp;</th>
+<th align="center">&nbsp;&nbsp;&nbsp;<dessus>V</dessus>&nbsp;&nbsp;&nbsp;</th>
+<th align="center">TOTAL</th>
+</tr>
+<tr>
+<th align="center">&nbsp;&nbsp;&nbsp;A&nbsp;&nbsp;&nbsp;</th>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"></td>
+</tr>
+<tr>
+<th align="center">&nbsp;&nbsp;&nbsp;E&nbsp;&nbsp;&nbsp;</th>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"></td>
+</tr>
+<tr>
+<th align="center">&nbsp;&nbsp;&nbsp;I&nbsp;&nbsp;&nbsp;</th>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"></td>
+</tr>
+<tr>
+<th align="center">Total</th>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"></td>
+</tr>
+</table></center></form><br><br>
+<center><p class="consigne">b)	Les événements  E et V sont-ils indépendants ? <rouge>Les calculs de probabilités seront arrondis au millième si nécessaire.</rouge><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction15()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_probabilite_Tales.html#aide_probabilite_Tales_15')" type="button"> <rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form15">
+<center>p(E) = <table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"><br>&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; "><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+		</tr>
+</table> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);">.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+p(V) = <table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"><br>&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; "><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+		</tr>
+</table> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);">.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+p(E &#8898;<!--Inter--> V) = <table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"><br>&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; "><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+		</tr>
+</table> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);">.<br><br>
+p(E) x p(V) = <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);">.<br><br>
+Les événements  E et V <select name = 'exB1'> <option value = 'exB10'></option> <option value = 'exB11'>sont</option>
+<option value = 'exB12'>ne sont pas</option><option value = 'exB13'>compatibles</option><option value = 'exB14'>incompatibles</option>
+<option value = 'exB15'>peuvent</option><option value = 'exB16'>ne peuvent pas</option></select> 
+indépendants.</center><br><br>
+</form>
+<center><p class="consigne">c)	Les événements A et V sont-ils indépendants ? <rouge>Les calculs de probabilités seront arrondis au millième si nécessaire.</rouge><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction16()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_probabilite_Tales.html#aide_probabilite_Tales_16')" type="button"> <rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form16">
+<center>p(A) = <table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"><br>&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; "><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+		</tr>
+</table> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);">.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+p(V) = <table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"><br>&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; "><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+		</tr>
+</table> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);">.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+p(A &#8898;<!--Inter--> V) = <table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"><br>&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; "><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+		</tr>
+</table> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);">.<br><br>
+p(A) x p(V) = <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);">.<br><br>
+Les événements  A et V <select name = 'exB1'> <option value = 'exB10'></option> <option value = 'exB11'>sont</option>
+<option value = 'exB12'>ne sont pas</option><option value = 'exB13'>compatibles</option><option value = 'exB14'>incompatibles</option>
+<option value = 'exB15'>peuvent</option><option value = 'exB16'>ne peuvent pas</option></select> 
+indépendants.</center><br><br>
+</form>
+<center><p class="consigne">d)	Les événements A et E sont-ils indépendants ? <rouge>Les calculs de probabilités seront arrondis au millième si nécessaire.</rouge><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction17()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_probabilite_Tales.html#aide_probabilite_Tales_17')" type="button"> <rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form17">
+<center>p(A) = <table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"><br>&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; "><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+		</tr>
+</table> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);">.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+p(E) = <table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"><br>&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; "><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+		</tr>
+</table> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);">.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+p(A &#8898;<!--Inter--> E) = <table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"><br>&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; "><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+		</tr>
+</table> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);">.<br><br>
+p(A) x p(E) = <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);">.<br><br>
+Les événements  A et E <select name = 'exB1'> <option value = 'exB10'></option> <option value = 'exB11'>sont</option>
+<option value = 'exB12'>ne sont pas</option><option value = 'exB13'>compatibles</option><option value = 'exB14'>incompatibles</option>
+<option value = 'exB15'>peuvent</option><option value = 'exB16'>ne peuvent pas</option></select> 
+indépendants, en effet puisque  les événements A et E sont <select name = 'exB1'> <option value = 'exB10'></option> <option value = 'exB11'>sont</option>
+<option value = 'exB12'>ne sont pas</option><option value = 'exB13'>compatibles</option><option value = 'exB14'>incompatibles</option>
+<option value = 'exB15'>peuvent</option><option value = 'exB16'>ne peuvent pas</option></select>, ils <select name = 'exB1'> <option value = 'exB10'></option> <option value = 'exB11'>sont</option>
+<option value = 'exB12'>ne sont pas</option><option value = 'exB13'>compatibles</option><option value = 'exB14'>incompatibles</option>
+<option value = 'exB15'>peuvent</option><option value = 'exB16'>ne peuvent pas</option></select> être indépendants.</center><br><br>
+</form>
+</h3>
+<center><sommaire><a href= "Probabilite_Tales.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<br><br><br><br><br><br><br><br><br>
+</body>
+</html>

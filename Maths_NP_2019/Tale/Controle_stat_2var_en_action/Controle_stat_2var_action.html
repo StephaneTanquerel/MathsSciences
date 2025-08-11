@@ -1,0 +1,599 @@
+﻿<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html lang="fr">
+<?xml version="1.0" encoding="utf-8"?> 
+<head>
+ <meta charset="utf-8" />
+        <link rel="stylesheet" href="Stylecontrole_stat_2var.css" />
+  <title> Contrôle sur la statistique à deux variables.</title>
+
+  <script type="text/javascript">
+   
+  function OnDragStart (target, evt)
+    {
+      evt.dataTransfer.effectAllowed = "copy";
+      evt.dataTransfer.setData("IdElement", target.id);
+      return false;
+    } 
+    function OnDropTarget (target, evt) {
+      var id = evt.dataTransfer.getData("IdElement");
+      evt.dataTransfer.dropEffect = "copy";
+      target.replaceChild(document.getElementById(id).cloneNode(true), target.childNodes[0]);
+      evt.preventDefault();
+      return false;  
+    }
+    function OnDropTargetOutils (target, evt){
+    	var image = new Image();
+    	image.src = localStorage.getItem('SrcCarte');
+    	image.id = localStorage.getItem('IdCarte');
+     	target.replaceChild(image, target.childNodes[0]);
+      	evt.preventDefault();
+      	return false;  
+    } 
+  
+function OuvrirFenetre(page) 
+	{
+	window.open(page,"popup","scrollbars=yes,left=50,width=400,height=500,");
+	}
+function fermer() { 
+	opener=self; 
+	self.close(); 
+	} 
+  
+function FuncBtnOver(Btn){
+if (Btn.className != 'FuncButtonDown'){Btn.className = 'FuncButtonUp';}
+}
+function FuncBtnOut(Btn){
+Btn.className = 'FuncButton';
+}
+function FuncBtnDown(Btn){
+Btn.className = 'FuncButtonDown';
+}
+function noVirgule(obj)
+{
+obj.value=obj.value.replace(/,/g,'.');
+obj.value=obj.value.replace(/ /g,'');
+}
+
+
+function correction1(){
+		if (document.form1.elements[0].value == 0.083) {document.form1.elements[0].style.color ="black"}
+		else {document.form1.elements[0].style.color ="red"};
+		if (document.form1.elements[1].value == 0.875) {document.form1.elements[1].style.color ="black"}
+		else {document.form1.elements[1].style.color ="red"};
+		if (document.form1.elements[2].value == -1.446) {document.form1.elements[2].style.color ="black"}
+		else {document.form1.elements[2].style.color ="red"};
+		if (document.form1.elements[3].value == "+") {document.form1.elements[3].style.color ="black"}
+		else {document.form1.elements[3].style.color ="red"};
+		if (document.form1.elements[4].value == 0.995) {document.form1.elements[4].style.color ="black"}
+		else {document.form1.elements[4].style.color ="red"};
+		if (document.form1.elements[5].value == "0.100") {document.form1.elements[5].style.color ="black"}
+		else {document.form1.elements[5].style.color ="red"};
+		if (document.form1.elements[6].value == 0.778) {document.form1.elements[6].style.color ="black"}
+		else {document.form1.elements[6].style.color ="red"};
+		if ((document.form1.elements[0].value == 0.083) && (document.form1.elements[1].value == 0.875)
+		&& (document.form1.elements[2].value == -1.446) && (document.form1.elements[3].value == "+") 
+		&& (document.form1.elements[4].value == 0.995) && (document.form1.elements[5].value == "0.100")
+		&& (document.form1.elements[6].value == 0.778)){
+			alert("Bien, vous pouvez passer à la suite, n'oublier pas de noter l'indice 8.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}	
+function correction2(){
+		if (document.form2.elements[0].value == 62) {document.form2.elements[0].style.color ="black"}
+		else {document.form2.elements[0].style.color ="red"};
+		if (document.form2.elements[1].value == 1806) {document.form2.elements[1].style.color ="black"}
+		else {document.form2.elements[1].style.color ="red"};
+		if (document.form2.elements[2].value == 34) {document.form2.elements[2].style.color ="black"}
+		else {document.form2.elements[2].style.color ="red"};
+		if (document.form2.elements[3].value == "-") {document.form2.elements[3].style.color ="black"}
+		else {document.form2.elements[3].style.color ="red"};
+		if (document.form2.elements[4].value == 293) {document.form2.elements[4].style.color ="black"}
+		else {document.form2.elements[4].style.color ="red"};
+		if (document.form2.elements[5].value == 91) {document.form2.elements[5].style.color ="black"}
+		else {document.form2.elements[5].style.color ="red"};
+		if (document.form2.elements[6].value == 1407) {document.form2.elements[6].style.color ="black"}
+		else {document.form2.elements[6].style.color ="red"};
+		if ((document.form2.elements[0].value == 62) && (document.form2.elements[1].value == 1806)
+		&& (document.form2.elements[2].value == 34) && (document.form2.elements[3].value == "-") 
+		&& (document.form2.elements[4].value == 293) && (document.form2.elements[5].value == 91)
+		&& (document.form2.elements[6].value == 1407)){
+			alert("Bien, vous pouvez passer à la suite, n'oublier pas de noter l'indice 4.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}	
+function correction3(){
+		if (document.form3.elements[0].value == 5.5) {document.form3.elements[0].style.color ="black"}
+		else {document.form3.elements[0].style.color ="red"};
+		if (document.form3.elements[1].value == 40.336) {document.form3.elements[1].style.color ="black"}
+		else {document.form3.elements[1].style.color ="red"};
+		if (document.form3.elements[2].value == 0.03) {document.form3.elements[2].style.color ="black"}
+		else {document.form3.elements[2].style.color ="red"};
+		if (document.form3.elements[3].value == "+") {document.form3.elements[3].style.color ="black"}
+		else {document.form3.elements[3].style.color ="red"};
+		if (document.form3.elements[4].value == 40.17) {document.form3.elements[4].style.color ="black"}
+		else {document.form3.elements[4].style.color ="red"};
+		if (document.form3.elements[5].value == 13) {document.form3.elements[5].style.color ="black"}
+		else {document.form3.elements[5].style.color ="red"};
+		if (document.form3.elements[6].value == 13) {document.form3.elements[6].style.color ="black"}
+		else {document.form3.elements[6].style.color ="red"};
+		if (document.form3.elements[7].value == 0) {document.form3.elements[7].style.color ="black"}
+		else {document.form3.elements[7].style.color ="red"};
+		if ((document.form3.elements[0].value == 5.5) && (document.form3.elements[1].value == 40.336)
+		&& (document.form3.elements[2].value == 0.03) && (document.form3.elements[3].value == "+")
+		&& (document.form3.elements[4].value == 40.17) && (document.form3.elements[5].value == 13)
+		&& (document.form3.elements[6].value == 13) && (document.form3.elements[7].value == 0)){
+			alert("Bien, vous pouvez passer à la suite, n'oublier pas de noter l'indice 3.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction4(){
+		if (document.form4.elements[0].value == 4.5) {document.form4.elements[0].style.color ="black"}
+		else {document.form4.elements[0].style.color ="red"};
+		if (document.form4.elements[1].value == 137.25) {document.form4.elements[1].style.color ="black"}
+		else {document.form4.elements[1].style.color ="red"};
+		if (document.form4.elements[2].value == 11) {document.form4.elements[2].style.color ="black"}
+		else {document.form4.elements[2].style.color ="red"};
+		if (document.form4.elements[3].value == "+") {document.form4.elements[3].style.color ="black"}
+		else {document.form4.elements[3].style.color ="red"};
+		if (document.form4.elements[4].value == 88) {document.form4.elements[4].style.color ="black"}
+		else {document.form4.elements[4].style.color ="red"};
+		if (document.form4.elements[5].value == 198) {document.form4.elements[5].style.color ="black"}
+		else {document.form4.elements[5].style.color ="red"};
+		if (document.form4.elements[6].value == 12) {document.form4.elements[6].style.color ="black"}
+		else {document.form4.elements[6].style.color ="red"};
+		if (document.form4.elements[7].value == 4) {document.form4.elements[7].style.color ="black"}
+		else {document.form4.elements[7].style.color ="red"};
+		if ((document.form4.elements[0].value == 4.5 ) && (document.form4.elements[1].value  == 137.25)
+		&& (document.form4.elements[2].value  == 11)&& (document.form4.elements[3].value  == "+")
+		&& (document.form4.elements[4].value  == 88)&& (document.form4.elements[5].value  == 198)
+		&& (document.form4.elements[6].value  == 12) && (document.form4.elements[7].value  == 4)){
+			alert("Bien, vous pouvez passer à la suite, n'oublier pas de noter l'indice 1.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}		
+function correction5(){
+		if (document.form5.elements[0].value == 5) {document.form5.elements[0].style.color ="black"}
+		else {document.form5.elements[0].style.color ="red"};
+		if (document.form5.elements[1].value == 2679) {document.form5.elements[1].style.color ="black"}
+		else {document.form5.elements[1].style.color ="red"};
+		if (document.form5.elements[2].value == 635) {document.form5.elements[2].style.color ="black"}
+		else {document.form5.elements[2].style.color ="red"};
+		if (document.form5.elements[3].value == "-") {document.form5.elements[3].style.color ="black"}
+		else {document.form5.elements[3].style.color ="red"};
+		if (document.form5.elements[4].value == 495) {document.form5.elements[4].style.color ="black"}
+		else {document.form5.elements[4].style.color ="red"};
+		if (document.form5.elements[5].value == 6490) {document.form5.elements[5].style.color ="black"}
+		else {document.form5.elements[5].style.color ="red"};
+		if (document.form5.elements[6].value == "février") {document.form5.elements[6].style.color ="black"}
+		else {document.form5.elements[6].style.color ="red"};
+		if (document.form5.elements[7].value == 2012) {document.form5.elements[7].style.color ="black"}
+		else {document.form5.elements[7].style.color ="red"};
+		if ((document.form5.elements[0].value == 5) && (document.form5.elements[1].value == 2679)
+		&& (document.form5.elements[2].value == 635) && (document.form5.elements[3].value == "-")
+		&& (document.form5.elements[4].value == 495) && (document.form5.elements[5].value == 6490)
+		&& (document.form5.elements[6].value == "février") && (document.form5.elements[7].value == 2012)){
+			alert("Bien, vous pouvez passer à la suite, n'oublier pas de noter l'indice 7.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}		
+function correction11(){
+		
+		if ((document.form11.elements[0].value == 8) && (document.form11.elements[1].value == 4)
+		&& (document.form11.elements[2].value == 3) && (document.form11.elements[3].value == 1) 
+		&& (document.form11.elements[4].value == 7)){
+			alert("Bien, voici la phrase à envoyer:  J'ai bien travaillé, les stats à 2 variables, je connais...");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function cache()
+	{
+	
+	}
+		
+  </script>
+  
+</head>
+<body onload="cache();">
+<header>Contrôle à distance sur la statistique à deux variables .
+<h1>Auteur: Daniel GENELLE &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(Optimisé pour Mozilla Firefox.)&nbsp;&nbsp;
+	<div id="fermer"><input value="Fermer cette feuille de contrôle en action." onclick="window.close()"  type="button"></div>
+	</h1 >
+</header>
+
+<center><p class="consigne">Pour pouvoir lire les mots de vocabulaire cachés (fond jaune), il suffit de passer la souris sur le mot.<br>
+</center></p>
+<h3>
+<sommaire><a href= "Controle_stat_2var_action.html#Part1">Exercice N°1:</a></sommaire><br>
+<sommaire><a href= "Controle_stat_2var_action.html#Part2">Exercice N°2:</a></sommaire><br>
+<sommaire><a href= "Controle_stat_2var_action.html#Part3">Exercice N°3:</a></sommaire><br>
+<sommaire><a href= "Controle_stat_2var_action.html#Part4">Exercice N°4:</a></sommaire><br>
+<sommaire><a href= "Controle_stat_2var_action.html#Part5">Exercice N°5:</a></sommaire><br>
+<sommaire><a href= "Controle_stat_2var_action.html#Part6">Report des indices :</a></sommaire><br>
+</h3><br><br>
+<h3>
+<rouge>Ce contrôle en autonomie permet de savoir si tu es capable de travailler seul(e). Chaque exercice te fournit un 
+indice qu'il te faut noter. Le report de tous les indices te donnera une phrase qu'il faudra envoyer à ton professeur.<br>
+Si ils te manquent des indices, envoie le nombre formé par ceux-ci en mettant des "X" à la place des manquants. 
+Le contrôle peut se faire en plusieurs fois...</rouge>
+</h3>
+<div id = "Part1">
+<h2><souligne>Exercice N°1:</souligne></h2>
+</div>
+<h3>
+<center><p class="consigne">Les données d'une série statistique à deux variables ont été enregistrées dans le tableau 
+ci-dessous. Répondre aux questions. <rouge>Attention à bien respecter les consignes.</rouge><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction1()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_controle_stat_2var.html#aide_controle_stat_2var_1')" type="button"> <rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form1">
+<center><table border="2" cellpadding="2" cellspacing="2" >
+<tr>
+<th>&nbsp;&nbsp;&nbsp;valeurs de x<sub>i</sub>&nbsp;&nbsp;&nbsp;</th>
+<th>&nbsp;&nbsp;&nbsp;valeurs de y<sub>i</sub>&nbsp;&nbsp;&nbsp;</th>
+</tr>
+<tr>
+<td align="center">0,054</td>
+<td align="center">0,919</td>
+</tr>
+<tr>
+<td align="center">0,061</td>
+<td align="center">0,908</td>
+</tr>
+<tr>
+<td align="center">0,074</td>
+<td align="center">0,882</td>
+</tr>
+<tr>
+<td align="center">0,057</td>
+<td align="center">0,915</td>
+</tr>
+<tr>
+<td align="center">0,085</td>
+<td align="center">0,873</td>
+</tr>
+<tr>
+<td align="center">0,092</td>
+<td align="center">0,857</td>
+</tr>
+<tr>
+<td align="center">0,114</td>
+<td align="center">0,835</td>
+<tr>
+</tr>
+<td align="center">0,125</td>
+<td align="center">0,814</td>
+</tr>
+</table></center><br><br>
+1) Quel est le point moyen de cette série ? (On arrondira à à 10<sup>-3</sup> près.)<br><br>
+<center>Le point moyen de cette série est M(<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> ;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">).</center><br><br>
+2) Donner l'équation de la droite d'ajustement y = ax + b. (On donnera a et b à 10<sup>-3</sup> près). <rouge>On écrira l'opérateur dans la case verte.</rouge><br><br>
+<center> y = <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);">x 
+&nbsp;<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);">.</center><br><br>
+3) A l'aide de l'équation de la droite d'ajustement affine, calculer la valeur de x à 10<sup>-3</sup> près si y = 0,85.<br><br>
+<center>x = <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);">.</center><br><br>
+4) Calculer la valeur de y à 10<sup>-3</sup> près si x = 0,15.<br><br>
+<center>y = <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);">.</center><br><br>
+</form>
+</h3>
+<div id = "Part2">
+<h2><souligne>Exercice N°2:</souligne></h2>
+</div>
+<h3>
+<center><p class="consigne">Le tableau ci-dessous indique la puissance en chevaux DIN et la cylindrée en 
+cm<sup>3</sup> de 8 voitures à moteur diesel. Répondre aux questions. <rouge>Attention à bien respecter les consignes.</rouge><br> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction2()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_controle_stat_2var.html#aide_controle_stat_2var_2')" type="button"> <rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form2">
+<center><table border="2" cellpadding="2" cellspacing="2" >
+<tr>
+<th>&nbsp;&nbsp;&nbsp;Puissance en Cv DIN (x<sub>i</sub>)&nbsp;&nbsp;&nbsp;</th>
+<th>&nbsp;&nbsp;&nbsp;Cylindrée en cm<sup>3</sup> (y<sub>i</sub>)&nbsp;&nbsp;&nbsp;</th>
+</tr>
+<tr>
+<td align="center">37</td>
+<td align="center">993</td>
+</tr>
+<tr>
+<td align="center">55</td>
+<td align="center">1 579</td>
+</tr>
+<tr>
+<td align="center">60</td>
+<td align="center">1 761</td>
+</tr>
+<tr>
+<td align="center">60</td>
+<td align="center">1 697</td>
+</tr>
+<tr>
+<td align="center">65</td>
+<td align="center">1 935</td>
+</tr>
+<tr>
+<td align="center">70</td>
+<td align="center">1 986</td>
+</tr>
+<tr>
+<td align="center">72</td>
+<td align="center">1 997</td>
+<tr>
+</tr>
+<td align="center">76</td>
+<td align="center">2 498</td>
+</tr>
+</table></center><br><br>
+1) Quel est le point moyen de cette série ? (On arrondira à l'unité près.)<br><br>
+<center>Le point moyen de cette série est M(<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> ;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">).</center><br><br>
+2) Donner l'équation de la droite d'ajustement y = ax + b. (On donnera a et b à l'unité près). <rouge>On écrira l'opérateur dans la case verte.</rouge><br><br>
+<center> y = <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);">x 
+&nbsp;<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);">.</center><br><br>
+3) En utilisant l'équation de la droite d'ajustement, déterminer la puissance, en Cv DIN, d'un moteur de cylindrès 2 800 cm<sup>3</sup>, à 1 Cv DIN près.<br><br>
+<center>La puissance sera de <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);">
+ Cv DIN.</center><br><br>
+4) Déterminer la cylindrée, à 1 cm<sup>3</sup> près, d'un moteur de 50 Cv DIN.<br><br>
+<center>La cylindrée sera de <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);"> cm<sup>3</sup>.</center>
+</form>
+</h3>
+<div id = "Part3">
+<h2><souligne>Exercice N°3:</souligne></h2>
+</div>
+<h3>
+<center><p class="consigne">Controler la qualité de production de savon. Répondre aux questions. <rouge>Attention à bien respecter les consignes.</rouge>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction3()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_controle_stat_2var.html#aide_controle_stat_2var_3')" type="button"> <rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form3">
+Pour contrôler la qualité de production de savons, on prélève un échantillon de 5 savons Toutes les 20 minutes dans la chaine de fabrication.<br>
+On considère que la machine est bien réglée lorsque la moyenne des masses des 5 savons d'un prélèvement est comprise entre 40 g et 40,6 g.<br>
+Au cours d'une matinée, 10 prélèvements sont effectués: les moyennes des masses des 5 savons de chaque prélèvement sont données dans le tableau ci-après.<br><br>
+<center><table border="2" cellpadding="2" cellspacing="2" >
+<tr>
+<th>Heures de<br> prélèvement</th>
+<th>Rang du<br> prélèvement (x<sub>i</sub>)</th>
+<th>Moyenne des<br> masses (y<sub>i</sub>)</th>
+</tr>
+<tr>
+<td align="center">9 h 00</td>
+<td align="center">1</td>
+<td align="center">40,18</td>
+</tr>
+<tr>
+<td align="center">9 h 20</td>
+<td align="center">2</td>
+<td align="center">40,24</td>
+</tr>
+<tr>
+<td align="center">9 h 40</td>
+<td align="center">3</td>
+<td align="center">40,28</td>
+</tr>
+<tr>
+<td align="center">10 h 00</td>
+<td align="center">4</td>
+<td align="center">40,32</td>
+</tr>
+<tr>
+<td align="center">10 h 20</td>
+<td align="center">5</td>
+<td align="center">40,26</td>
+</tr>
+<tr>
+<td align="center">10 h 40</td>
+<td align="center">6</td>
+<td align="center">40,36</td>
+</tr>
+<tr>
+<td align="center">11 h 00</td>
+<td align="center">7</td>
+<td align="center">40,40</td>
+<tr>
+</tr>
+<td align="center">11 h 20</td>
+<td align="center">8</td>
+<td align="center">40,44</td>
+</tr>
+<tr>
+<td align="center">11 h 40</td>
+<td align="center">9</td>
+<td align="center">40,42</td>
+<tr>
+</tr>
+<td align="center">12 h 00</td>
+<td align="center">10</td>
+<td align="center">40,46</td>
+</tr>
+</table></center><br><br>
+1) Quel est le point moyen de cette série ? (On arrondira le rang au dixième et la masse au millième près.)<br><br>
+<center>Le point moyen de cette série est M(<input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);"> ;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);">).</center><br><br>
+2) Donner l'équation de la droite d'ajustement y = ax + b. (On donnera a et b à 10<sup>-2</sup> près). <rouge>On écrira l'opérateur dans la case verte.</rouge><br><br>
+<center> y = <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);">x 
+&nbsp;<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);">.</center><br><br>
+3) On effectue un réglage lorsque la moyenne des masses des 5 savons d'un prélèvement devient supérieure à 40,56 g. 
+On suppose que la tendance observée de 9 h 00 à 12 h 00 se maintient pendant au moins une heure.<br>
+Déterminer l'heure à laquelle il faut prévoir un réglage en respectant les mêmes fractions d'heures.<br><br>
+<center>Pour 40,56 g de moyenne, cela correspond au rang <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);">.<br> 
+soit <input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);"> h 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);"> min.</center><br><br>
+</form>
+</h3>
+<div id = "Part4">
+<h2><souligne>Exercice N°4:</souligne></h2>
+</div>
+<h3>
+<center><p class="consigne">Campagne publicitaire. Répondre aux questions. <rouge>Attention à bien respecter les consignes.</rouge><br> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction4()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_controle_stat_2var.html#aide_controle_stat_2var_4')" type="button"> <rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form4">
+Pendant 8 mois (rang x<sub>i</sub>), le service commercial d'une entreprise a comptabilisé les ventes (y<sub>i</sub>) 
+d'un produit faisant l'objet d'une campagne publicitaire prolongée. Les données observées ont été enregistrées dans le tableau ci-dessous.<br><br>
+<center><table border="2" cellpadding="2" cellspacing="2" >
+<tr>
+<th>&nbsp;&nbsp;&nbsp;valeurs de x<sub>i</sub>&nbsp;&nbsp;&nbsp;<br> (rang du mois)</th>
+<th>&nbsp;&nbsp;&nbsp;valeurs de y<sub>i</sub>&nbsp;&nbsp;&nbsp;<br> en milliers</th>
+</tr>
+<tr>
+<td align="center">1</td>
+<td align="center">102</td>
+</tr>
+<tr>
+<td align="center">2</td>
+<td align="center">112</td>
+</tr>
+<tr>
+<td align="center">3</td>
+<td align="center">120</td>
+</tr>
+<tr>
+<td align="center">4</td>
+<td align="center">126</td>
+</tr>
+<tr>
+<td align="center">5</td>
+<td align="center">140</td>
+</tr>
+<tr>
+<td align="center">6</td>
+<td align="center">153</td>
+</tr>
+<tr>
+<td align="center">7</td>
+<td align="center">170</td>
+<tr>
+</tr>
+<td align="center">8</td>
+<td align="center">175</td>
+</tr>
+</table></center><br><br>
+1) Quel est le point moyen de cette série ? (On arrondira le rang au dixième et les ventes au centième près.)<br><br>
+<center>Le point moyen de cette série est M(<input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);"> ;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);">).</center><br><br>
+2) Donner l'équation de la droite d'ajustement y = ax + b. (On donnera a et b à l'unité près). <rouge>On écrira l'opérateur dans la case verte.</rouge><br><br>
+<center> y = <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);">x 
+&nbsp;<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);">.</center><br><br>
+3) A l'aide de l'équation de la droite d'ajustement affine, calculer la valeur de y si x = 10.<br><br>
+<center>Si x = 10, y = <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);"></center><br><br>
+4) Trouver la valeur de x pour que y = 220.<br><br>
+<center>Si y = 220, x = <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);"></center><br><br>
+5) Pendant combien de mois doit on prolonger la campagne publicitaire pour que les ventes atteignent au moins 220 000 articles?<br><br> 
+<center>Pour que les ventes atteignent au moins 220 000 articles, il faudra prolonger la campagne publicitaire d'au moins 
+ <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);"> 
+ mois.</center><br><br>
+</form>
+</h3>
+<div id = "Part5">
+<h2><souligne>Exercice N°5:</souligne></h2>
+</div>
+<h3>
+<center><p class="consigne">Vente de graveurs DVD Blu-Ray. Répondre aux questions. <rouge>Attention à bien respecter les consignes.</rouge><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction5()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_controle_stat_2var.html#aide_controle_stat_2var_5')" type="button"> <rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form5">
+La vente des graveurs DVD Blu-Ray a été en forte progression durant 9 mois. Le relevé des ventes dans les magasins 
+d'une enseigne spécialisée a donné les résultats suivants.<br><br>
+<center><table border="2" cellpadding="2" cellspacing="2" >
+<tr>
+<th>Mois</th>
+<th>Rang des mois (x<sub>i</sub>)</th>
+<th>Ventes d'appareils (y<sub>i</sub>)</th>
+</tr>
+<tr>
+<td align="center">Mars 2011</td>
+<td align="center">1</td>
+<td align="center">575</td>
+</tr>
+<tr>
+<td align="center">Avril 2011</td>
+<td align="center">2</td>
+<td align="center">725</td>
+</tr>
+<tr>
+<td align="center">Mai 2011</td>
+<td align="center">3</td>
+<td align="center">1 025</td>
+</tr>
+<tr>
+<td align="center">Juin 2011</td>
+<td align="center">4</td>
+<td align="center">1 950</td>
+</tr>
+<tr>
+<td align="center">Juillet 2011</td>
+<td align="center">5</td>
+<td align="center">2 525</td>
+</tr>
+<tr>
+<td align="center">Août 2011</td>
+<td align="center">6</td>
+<td align="center">3 350</td>
+</tr>
+<tr>
+<td align="center">Septembre 2011</td>
+<td align="center">7</td>
+<td align="center">3 960</td>
+<tr>
+</tr>
+<td align="center">Octobre 2011</td>
+<td align="center">8</td>
+<td align="center">4 720</td>
+</tr>
+<tr>
+<td align="center">Novembre 2011</td>
+<td align="center">9</td>
+<td align="center">5 285</td>
+<tr>
+</table></center><br><br>
+1) Quel est le point moyen de cette série ? (On arrondira le rang et les ventes à l'unité près.)<br><br>
+<center>Le point moyen de cette série est M(<input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);"> ;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);">).</center><br><br>
+2) Donner l'équation de la droite d'ajustement y = ax + b. (On donnera a et b à l'unité près). <rouge>On écrira l'opérateur dans la case verte.</rouge><br><br>
+<center> y = <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);">x 
+&nbsp;<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);">.</center><br><br>
+3) Quel serait le volume des ventes en janvier 2012 ?<br><br>
+<center>Le volume des ventes en janvier 2012 sera de <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);"> graveurs.</center><br><br>
+4) En quel mois l'enseigne pouvait-elle espérer dépasser les 7 000 appareils ? <rouge>Ecrire le mois en minucules.</rouge><br><br>
+<center>Elle pouvait espérer dépasser les 7 000 appareil en <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);"> de
+l'année <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);">.</center><br><br>
+</form>
+</h3>
+<div id = "Part6">
+<h2><souligne>Report des indices:</souligne></h2>
+</div>
+<h3>
+<center><p class="consigne"> Ecrire les indices correspondant à chaque exercice pour obtenir la phrase à envoyer...<br><br> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction11()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_controle_stat_2var.html#aide_controle_stat_2var_11')" type="button"> <rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form11">
+<center><table border="2" cellpadding="2" cellspacing="2" >
+<tr>
+<th>&nbsp;&nbsp;Exercices&nbsp;&nbsp;</th>
+<th>Ex 1</th>
+<th>Ex 2</th>
+<th>Ex 3</th>
+<th>Ex 4</th>
+<th>Ex 5</th>
+</tr>
+<tr>
+<th>&nbsp;&nbsp;Indices&nbsp;&nbsp;</th>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+</tr>
+</table></center></form></h3>
+
+<br><br><br><br><br><br><br><br><br>
+</body>
+</html>

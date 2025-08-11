@@ -1,0 +1,1007 @@
+﻿<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html lang="fr">
+<?xml version="1.0" encoding="utf-8"?> 
+<head>
+ <meta charset="utf-8" />
+        <link rel="stylesheet" href="Style_probabilite_exos_Tales.css" />
+  <title>Probabilité Tales exercices complémentaires.</title>
+
+  <script type="text/javascript">
+   
+  function OnDragStart (target, evt)
+    {
+      evt.dataTransfer.effectAllowed = "copy";
+      evt.dataTransfer.setData("IdElement", target.id);
+      return false;
+    } 
+    function OnDropTarget (target, evt) {
+      var id = evt.dataTransfer.getData("IdElement");
+      evt.dataTransfer.dropEffect = "copy";
+      target.replaceChild(document.getElementById(id).cloneNode(true), target.childNodes[0]);
+      evt.preventDefault();
+      return false;  
+    }
+    function OnDropTargetOutils (target, evt){
+    	var image = new Image();
+    	image.src = localStorage.getItem('SrcCarte');
+    	image.id = localStorage.getItem('IdCarte');
+     	target.replaceChild(image, target.childNodes[0]);
+      	evt.preventDefault();
+      	return false;  
+    } 
+  
+function OuvrirFenetre(page) 
+	{
+	window.open(page,"popup","scrollbars=yes,left=50,width=400,height=500,");
+	}
+function fermer() { 
+	opener=self; 
+	self.close(); 
+	} 
+  
+function FuncBtnOver(Btn){
+if (Btn.className != 'FuncButtonDown'){Btn.className = 'FuncButtonUp';}
+}
+function FuncBtnOut(Btn){
+Btn.className = 'FuncButton';
+}
+function FuncBtnDown(Btn){
+Btn.className = 'FuncButtonDown';
+}
+function noVirgule(obj)
+{
+obj.value=obj.value.replace(/,/g,'.');
+obj.value=obj.value.replace(/ /g,'');
+}
+
+
+function correction1(){
+		if (qu_a2.checked==true) {Rep1.style.display = "none";}
+		else {Rep1.style.display = "block";};
+		if (qu_b3.checked==true) {Rep2.style.display = "none";}
+		else {Rep2.style.display = "block";};
+		if (qu_c1.checked==true) {Rep3.style.display = "none";}
+		else {Rep3.style.display = "block";};
+		if (qu_d2.checked==true) {Rep4.style.display = "none";}
+		else {Rep4.style.display = "block";};
+		if (qu_e3.checked==true) {Rep5.style.display = "none";}
+		else {Rep5.style.display = "block";};
+		if (qu_f1.checked==true) {Rep6.style.display = "none";}
+		else {Rep6.style.display = "block";};
+		if (qu_g3.checked==true) {Rep7.style.display = "none";}
+		else {Rep7.style.display = "block";};
+		if (qu_h1.checked==true) {Rep8.style.display = "none";}
+		else {Rep8.style.display = "block";};
+		if ((qu_a2.checked==true) && (qu_b3.checked==true) && (qu_c1.checked==true)
+		&& (qu_d2.checked==true) && (qu_e3.checked==true) && (qu_f1.checked==true)
+		&& (qu_g3.checked==true) && (qu_h1.checked==true)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}	
+function correction2(){
+		var Reponse1 = document.getElementById("Reponse1").childNodes[0].id;
+		var Reponse2 = document.getElementById("Reponse2").childNodes[0].id;
+		var Reponse3 = document.getElementById("Reponse3").childNodes[0].id;
+		var Reponse4 = document.getElementById("Reponse4").childNodes[0].id;
+		var Reponse5 = document.getElementById("Reponse5").childNodes[0].id;
+		var Reponse6 = document.getElementById("Reponse6").childNodes[0].id;
+		if (document.form2.elements[0].value == 0.25) {document.form2.elements[0].style.color ="black"}
+		else {document.form2.elements[0].style.color ="red"};
+		if (document.form2.elements[1].value == 0.2) {document.form2.elements[1].style.color ="black"}
+		else {document.form2.elements[1].style.color ="red"};
+		if (document.form2.elements[2].value == 0.75) {document.form2.elements[2].style.color ="black"}
+		else {document.form2.elements[2].style.color ="red"};
+		if (document.form2.elements[3].value == 0.8) {document.form2.elements[3].style.color ="black"}
+		else {document.form2.elements[3].style.color ="red"};
+		if (document.form2.elements[4].value == 0.4375) {document.form2.elements[4].style.color ="black"}
+		else {document.form2.elements[4].style.color ="red"};
+		if (document.form2.elements[5].value == 0.5625) {document.form2.elements[5].style.color ="black"}
+		else {document.form2.elements[5].style.color ="red"};
+		if (Reponse1 == "D") {Rep9.style.display = "none";}
+		else {Rep9.style.display = "block";};
+		if (Reponse2 == "A") {Rep10.style.display = "none";}
+		else {Rep10.style.display = "block";};
+		if (Reponse3 == "Db") {Rep11.style.display = "none";}
+		else {Rep11.style.display = "block";};
+		if (Reponse4 == "D") {Rep12.style.display = "none";}
+		else {Rep12.style.display = "block";};
+		if (Reponse5 == "Ab") {Rep13.style.display = "none";}
+		else {Rep13.style.display = "block";};
+		if (Reponse6 == "Db") {Rep14.style.display = "none";}
+		else {Rep14.style.display = "block";};
+		if ((document.form2.elements[0].value == 0.25) && (document.form2.elements[1].value == 0.2)
+		&& (document.form2.elements[2].value == 0.75) && (document.form2.elements[3].value == 0.8) 
+		&& (document.form2.elements[4].value == 0.4375) && (document.form2.elements[5].value == 0.5625)
+		&& (Reponse1 == "D") && (Reponse2 == "A") && (Reponse3 == "Db") && (Reponse4 == "D")
+		&& (Reponse5 == "Ab") && (Reponse6 == "Db")){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction3(){
+		if (document.form3.elements[0].value == 0.14) {document.form3.elements[0].style.color ="black"}
+		else {document.form3.elements[0].style.color ="red"};
+		if (document.form3.elements[1].value == 0.12) {document.form3.elements[1].style.color ="black"}
+		else {document.form3.elements[1].style.color ="red"};
+		if (document.form3.elements[2].value == 0.26) {document.form3.elements[2].style.color ="black"}
+		else {document.form3.elements[2].style.color ="red"};
+		if (document.form3.elements[3].value == 0.56) {document.form3.elements[3].style.color ="black"}
+		else {document.form3.elements[3].style.color ="red"};
+		if (document.form3.elements[4].value == 0.18) {document.form3.elements[4].style.color ="black"}
+		else {document.form3.elements[4].style.color ="red"};
+		if (document.form3.elements[5].value == 0.74) {document.form3.elements[5].style.color ="black"}
+		else {document.form3.elements[5].style.color ="red"};
+		if ((document.form3.elements[0].value == 0.14) && (document.form3.elements[1].value == 0.12)
+		&& (document.form3.elements[2].value == 0.26) && (document.form3.elements[3].value == 0.56) 
+		&& (document.form3.elements[4].value == 0.18) && (document.form3.elements[5].value == 0.74)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction4(){
+		if (document.form4.elements[0].value == 0.4) {document.form4.elements[0].style.color ="black"}
+		else {document.form4.elements[0].style.color ="red"};
+		if (document.form4.elements[1].value == 0.8) {document.form4.elements[1].style.color ="black"}
+		else {document.form4.elements[1].style.color ="red"};
+		if (document.form4.elements[2].value == 0.6) {document.form4.elements[2].style.color ="black"}
+		else {document.form4.elements[2].style.color ="red"};
+		if (document.form4.elements[3].value == 0.2) {document.form4.elements[3].style.color ="black"}
+		else {document.form4.elements[3].style.color ="red"};
+		if (document.form4.elements[4].value == 0.6) {document.form4.elements[4].style.color ="black"}
+		else {document.form4.elements[4].style.color ="red"};
+		if (document.form4.elements[5].value == 0.4) {document.form4.elements[5].style.color ="black"}
+		else {document.form4.elements[5].style.color ="red"};
+		if (document.form4.elements[6].value == 2) {document.form4.elements[6].style.color ="black"}
+		else {document.form4.elements[6].style.color ="red"};
+		if (qu_i2.checked == true)	{Rep15.style.display = "none";}
+		else {Rep15.style.display = "block";};
+		if (document.form4.elements[11].value == 0.44) {document.form4.elements[11].style.color ="black"}
+		else {document.form4.elements[11].style.color ="red"};
+		if (document.form4.elements[12].value == "ex12") {document.form4.elements[12].style.color ="black"}
+		else {document.form4.elements[12].style.color ="red"};
+		if (document.form4.elements[13].value == "ex14") {document.form4.elements[13].style.color ="black"}
+		else {document.form4.elements[13].style.color ="red"};
+		if ((document.form4.elements[0].value == 0.4) && (document.form4.elements[1].value == 0.8)
+		&& (document.form4.elements[2].value == 0.6) && (document.form4.elements[3].value == 0.2) 
+		&& (document.form4.elements[4].value == 0.6) && (document.form4.elements[5].value == 0.4)
+		&& (document.form4.elements[6].value == 2) && (qu_i2.checked == true)
+		&& (document.form4.elements[11].value == 0.44) && (document.form4.elements[12].value == "ex12") 
+		&& (document.form4.elements[13].value == "ex14")){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}	
+
+		
+function cache()
+	{
+	Rep1.style.display = "none";
+	Rep2.style.display = "none";
+	Rep3.style.display = "none";
+	Rep4.style.display = "none";
+	Rep5.style.display = "none";
+	Rep6.style.display = "none";
+	Rep7.style.display = "none";
+	Rep8.style.display = "none";
+	Rep9.style.display = "none";
+	Rep10.style.display = "none";
+	Rep11.style.display = "none";
+	Rep12.style.display = "none";
+	Rep13.style.display = "none";
+	Rep14.style.display = "none";
+	Rep15.style.display = "none";
+	Rep16.style.display = "none";
+	Rep17.style.display = "none";
+	Rep18.style.display = "none";
+	}
+
+		
+  </script>
+  
+</head>
+<body onload="cache();">
+<header>CH II Probabilités pour les terminales: exercices complémentaires (Programme 2021).
+<h1>Auteur: Daniel GENELLE &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(Optimisé pour Mozilla Firefox.)&nbsp;&nbsp;
+	<div id="fermer"><input value="Fermer cette feuille de cours en action." onclick="window.close()"  type="button"></div>
+	</h1 >
+</header>
+
+<center><p class="consigne">Pour pouvoir lire les mots de vocabulaire cachés (fond jaune), il suffit de passer la souris sur le mot.<br>
+</center></p>
+<center><div id = "Part0">
+<h2><souligne>Sommaire</souligne></h2>
+</div></center>
+<h3>
+<sommaire><a href= "Probabilite_exos_Tales.html#Part1">Exercice N°1:</a></sommaire><br>
+<sommaire><a href= "Probabilite_exos_Tales.html#Part2">Exercice N°2 : </a></sommaire><br>
+<sommaire><a href= "Probabilite_exos_Tales.html#Part3">Exercice N°3 : </a></sommaire><br>
+<sommaire><a href= "Probabilite_exos_Tales.html#Part4">Exercice N°4:</a></sommaire><br>
+</h3>
+<h3>
+</h3>
+<div id = "Part1">
+<h2><souligne>Exercice N°1:</souligne></h2>
+</div>
+<h3>
+<center><p class="consigne">Cocher la bonne réponse.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction1()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_probabilite_exos_Tales.html#aide_probabilite_exos_Tales_1')" type="button"> <rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci ou par un point rouge qui apparait à la question à corriger...</rouge>
+</p></center>
+<form name="form1">
+a)	Dans l’arbre de probabilités pondéré suivant, quelle est la probabilité manquante ?
+<svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="20" height ="20" style ="border :0px solid black"> 
+<g id="Rep1" >
+<circle cx="10" cy="10" r="3" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg><br><br>
+<table border="0" cellpadding="2" cellspacing="2" >
+<tr>
+<td align="center">&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;</td>
+</tr>
+<tr>
+<td align="center">&nbsp;&nbsp;</td>
+<td align="center"></td>
+<td align="center"></td>
+<td align="center">P<sub>A</sub>(B) = 0,42<br><img draggable="false"  src="images/Flechehd.JPG" alt="Flechehd.JPG" id="Flechehd"></td>
+<td align="center">&nbsp;&nbsp;<grand>B</grand>&nbsp;&nbsp;</td>
+</tr>
+<tr>
+<td align="center">&nbsp;&nbsp;</td>
+<td align="center"></td>
+<td align="center"><br>&nbsp;&nbsp;<grand>A</grand>&nbsp;&nbsp;<br>&nbsp;&nbsp;</td>
+<td align="center"></td> 
+<td align="center">&nbsp;&nbsp;&nbsp;&nbsp;</td>
+</tr>
+<tr>
+<td align="center">&nbsp;&nbsp;</td>
+<td align="center">P(A) = 0,43<br><img draggable="false"  src="images/Flechehd.JPG" alt="Flechehd.JPG" id="Flechehd"></td>
+<td align="center"></td>
+<td align="center">P<sub>A</sub>(<dessus>B</dessus>) = 0,58<br><img draggable="false"  src="images/Flechebd.JPG" alt="Flechebd.JPG" id="Flechebd"></td>
+<td align="center">&nbsp;&nbsp;<grand><dessus>B</dessus></grand>&nbsp;&nbsp;</td>
+</tr>
+<tr>
+<td align="center">&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;</td>
+</tr>
+<tr>
+<td align="center">&nbsp;&nbsp;</td>
+<td align="center"><r1>?</r1><br><img draggable="false"  src="images/Flechebd.JPG" alt="Flechebd.JPG" id="Flechebd"></td>
+<td align="center"></td>
+<td align="center">P<sub><dessus>A</dessus></sub>(B) = 0,26<br><img draggable="false"  src="images/Flechehd.JPG" alt="Flechehd.JPG" id="Flechehd"></td>
+<td align="center">&nbsp;&nbsp;<grand>B</grand>&nbsp;&nbsp;</td>
+</tr>
+<tr>
+<td align="center">&nbsp;&nbsp;</td>
+<td align="center"></td>
+<td align="center"><br>&nbsp;&nbsp;<grand><dessus>A</dessus></grand>&nbsp;&nbsp;<br>&nbsp;&nbsp;</td>
+<td align="center"></td>
+<td align="center">&nbsp;&nbsp;&nbsp;&nbsp;</td>
+</tr>
+<tr>
+<td align="center">&nbsp;&nbsp;</td>
+<td align="center"></td>
+<td align="center"></td>
+<td align="center">P<sub><dessus>A</dessus></sub>(<dessus>B</dessus>) = 0,74<br><img draggable="false"  src="images/Flechebd.JPG" alt="Flechebd.JPG" id="Flechebd"></td>
+<td align="center">&nbsp;&nbsp;<grand><dessus>B</dessus></grand>&nbsp;&nbsp;</td>
+</tr>
+</table><br>
+<center>
+<input type= "radio" name="qu_a" value="qu_a1" id="qu_a1">P(B) = 0,57&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input type= "radio" name="qu_a" value="qu_a2" id="qu_a2">P(<dessus>A</dessus>) = 0,57&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input type= "radio" name="qu_a" value="qu_a3" id="qu_a3">P(<dessus>A</dessus>) = 0,43<br><br><br><br>
+</center>
+b)	Dans l’arbre de probabilités pondéré suivant, quelle est la probabilité manquante ?  
+<svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="20" height ="20" style ="border :0px solid black"> 
+<g id="Rep2" >
+<circle cx="10" cy="10" r="3" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg><br><br>
+<table border="0" cellpadding="2" cellspacing="2" >
+<tr>
+<td align="center">&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;</td>
+</tr>
+<tr>
+<td align="center">&nbsp;&nbsp;</td>
+<td align="center"></td>
+<td align="center"></td>
+<td align="center">P<sub>A</sub>(B) = 0,44<br><img draggable="false"  src="images/Flechehd.JPG" alt="Flechehd.JPG" id="Flechehd"></td>
+<td align="center">&nbsp;&nbsp;<grand>B</grand>&nbsp;&nbsp;</td>
+</tr>
+<tr>
+<td align="center">&nbsp;&nbsp;</td>
+<td align="center"></td>
+<td align="center"><br>&nbsp;&nbsp;<grand>A</grand>&nbsp;&nbsp;<br>&nbsp;&nbsp;</td>
+<td align="center"></td> 
+<td align="center">&nbsp;&nbsp;&nbsp;&nbsp;</td>
+</tr>
+<tr>
+<td align="center">&nbsp;&nbsp;</td>
+<td align="center">P(A) = 0,15<br><img draggable="false"  src="images/Flechehd.JPG" alt="Flechehd.JPG" id="Flechehd"></td>
+<td align="center"></td>
+<td align="center">P<sub>A</sub>(<dessus>B</dessus>) = 0,56<br><img draggable="false"  src="images/Flechebd.JPG" alt="Flechebd.JPG" id="Flechebd"></td>
+<td align="center">&nbsp;&nbsp;<grand><dessus>B</dessus></grand>&nbsp;&nbsp;</td>
+</tr>
+<tr>
+<td align="center">&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;</td>
+</tr>
+<tr>
+<td align="center">&nbsp;&nbsp;</td>
+<td align="center">P(<sub><dessus>A</dessus></sub>) = 0,85<br><img draggable="false"  src="images/Flechebd.JPG" alt="Flechebd.JPG" id="Flechebd"></td>
+<td align="center"></td>
+<td align="center"><r1>?</r1><br><img draggable="false"  src="images/Flechehd.JPG" alt="Flechehd.JPG" id="Flechehd"></td>
+<td align="center">&nbsp;&nbsp;<grand>B</grand>&nbsp;&nbsp;</td>
+</tr>
+<tr>
+<td align="center">&nbsp;&nbsp;</td>
+<td align="center"></td>
+<td align="center"><br>&nbsp;&nbsp;<grand><dessus>A</dessus></grand>&nbsp;&nbsp;<br>&nbsp;&nbsp;</td>
+<td align="center"></td>
+<td align="center">&nbsp;&nbsp;&nbsp;&nbsp;</td>
+</tr>
+<tr>
+<td align="center">&nbsp;&nbsp;</td>
+<td align="center"></td>
+<td align="center"></td>
+<td align="center">P<sub><dessus>A</dessus></sub>(<dessus>B</dessus>) = 0,31<br><img draggable="false"  src="images/Flechebd.JPG" alt="Flechebd.JPG" id="Flechebd"></td>
+<td align="center">&nbsp;&nbsp;<grand><dessus>B</dessus></grand>&nbsp;&nbsp;</td>
+</tr>
+</table><br>
+<center>
+<input type= "radio" name="qu_b" value="qu_b1" id="qu_b1">P(B) = 0,69&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input type= "radio" name="qu_b" value="qu_b2" id="qu_b2">P<sub>A</sub>(B) = 0,69&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input type= "radio" name="qu_b" value="qu_b3" id="qu_b3">P<sub><dessus>A</dessus></sub>(B) = 0,69<br><br><br><br>
+</center>
+c)	Dans l’arbre de probabilités pondéré ci-dessous, on a : 
+<svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="20" height ="20" style ="border :0px solid black"> 
+<g id="Rep3" >
+<circle cx="10" cy="10" r="3" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg><br><br>
+<table border="0" cellpadding="2" cellspacing="2" >
+<tr>
+<td align="center">&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;</td>
+</tr>
+<tr>
+<td align="center">&nbsp;&nbsp;</td>
+<td align="center"></td>
+<td align="center"></td>
+<td align="center">P<sub>A</sub>(B) = 0,2<br><img draggable="false"  src="images/Flechehd.JPG" alt="Flechehd.JPG" id="Flechehd"></td>
+<td align="center">&nbsp;&nbsp;<grand>B</grand>&nbsp;&nbsp;</td>
+</tr>
+<tr>
+<td align="center">&nbsp;&nbsp;</td>
+<td align="center"></td>
+<td align="center"><br>&nbsp;&nbsp;<grand>A</grand>&nbsp;&nbsp;<br>&nbsp;&nbsp;</td>
+<td align="center"></td> 
+<td align="center">&nbsp;&nbsp;&nbsp;&nbsp;</td>
+</tr>
+<tr>
+<td align="center">&nbsp;&nbsp;</td>
+<td align="center">P(A) = 0,3<br><img draggable="false"  src="images/Flechehd.JPG" alt="Flechehd.JPG" id="Flechehd"></td>
+<td align="center"></td>
+<td align="center">P<sub>A</sub>(<dessus>B</dessus>) = 0,8<br><img draggable="false"  src="images/Flechebd.JPG" alt="Flechebd.JPG" id="Flechebd"></td>
+<td align="center">&nbsp;&nbsp;<grand><dessus>B</dessus></grand>&nbsp;&nbsp;</td>
+</tr>
+<tr>
+<td align="center">&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;</td>
+</tr>
+<tr>
+<td align="center">&nbsp;&nbsp;</td>
+<td align="center">P(<sub><dessus>A</dessus></sub>) = 0,7<br><img draggable="false"  src="images/Flechebd.JPG" alt="Flechebd.JPG" id="Flechebd"></td>
+<td align="center"></td>
+<td align="center">P<sub><dessus>A</dessus></sub>(B) = 0,4<br><img draggable="false"  src="images/Flechehd.JPG" alt="Flechehd.JPG" id="Flechehd"></td>
+<td align="center">&nbsp;&nbsp;<grand>B</grand>&nbsp;&nbsp;</td>
+</tr>
+<tr>
+<td align="center">&nbsp;&nbsp;</td>
+<td align="center"></td>
+<td align="center"><br>&nbsp;&nbsp;<grand><dessus>A</dessus></grand>&nbsp;&nbsp;<br>&nbsp;&nbsp;</td>
+<td align="center"></td>
+<td align="center">&nbsp;&nbsp;&nbsp;&nbsp;</td>
+</tr>
+<tr>
+<td align="center">&nbsp;&nbsp;</td>
+<td align="center"></td>
+<td align="center"></td>
+<td align="center">P<sub><dessus>A</dessus></sub>(<dessus>B</dessus>) = 0,6<br><img draggable="false"  src="images/Flechebd.JPG" alt="Flechebd.JPG" id="Flechebd"></td>
+<td align="center">&nbsp;&nbsp;<grand><dessus>B</dessus></grand>&nbsp;&nbsp;</td>
+</tr>
+</table><br>
+<center>
+<input type= "radio" name="qu_c" value="qu_c1" id="qu_c1">P(A &#8898;<!--Inter--> B) = 0,3 x 0,2&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input type= "radio" name="qu_c" value="qu_c2" id="qu_c2">P(A &#8898;<!--Inter--> <dessus>B</dessus>) = 0,3 x 0,6&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input type= "radio" name="qu_c" value="qu_c3" id="qu_c3">P(<dessus>A</dessus> &#8898;<!--Inter--> <dessus>B</dessus>) = 0,7 x 0,4<br><br><br><br>
+</center>
+d)	Dans l’arbre de probabilités pondéré ci-dessous, on a : 
+<svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="20" height ="20" style ="border :0px solid black"> 
+<g id="Rep4" >
+<circle cx="10" cy="10" r="3" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg><br><br>
+<table border="0" cellpadding="2" cellspacing="2" >
+<tr>
+<td align="center">&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;</td>
+</tr>
+<tr>
+<td align="center">&nbsp;&nbsp;</td>
+<td align="center"></td>
+<td align="center"></td>
+<td align="center">P<sub>A</sub>(B) = 0,2<br><img draggable="false"  src="images/Flechehd.JPG" alt="Flechehd.JPG" id="Flechehd"></td>
+<td align="center">&nbsp;&nbsp;<grand>B</grand>&nbsp;&nbsp;</td>
+</tr>
+<tr>
+<td align="center">&nbsp;&nbsp;</td>
+<td align="center"></td>
+<td align="center"><br>&nbsp;&nbsp;<grand>A</grand>&nbsp;&nbsp;<br>&nbsp;&nbsp;</td>
+<td align="center"></td> 
+<td align="center">&nbsp;&nbsp;&nbsp;&nbsp;</td>
+</tr>
+<tr>
+<td align="center">&nbsp;&nbsp;</td>
+<td align="center">P(A) = 0,3<br><img draggable="false"  src="images/Flechehd.JPG" alt="Flechehd.JPG" id="Flechehd"></td>
+<td align="center"></td>
+<td align="center">P<sub>A</sub>(<dessus>B</dessus>) = 0,8<br><img draggable="false"  src="images/Flechebd.JPG" alt="Flechebd.JPG" id="Flechebd"></td>
+<td align="center">&nbsp;&nbsp;<grand><dessus>B</dessus></grand>&nbsp;&nbsp;</td>
+</tr>
+<tr>
+<td align="center">&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;</td>
+</tr>
+<tr>
+<td align="center">&nbsp;&nbsp;</td>
+<td align="center">P<sub><dessus>A</dessus> = 0,7<br><img draggable="false"  src="images/Flechebd.JPG" alt="Flechebd.JPG" id="Flechebd"></td>
+<td align="center"></td>
+<td align="center">P<sub><dessus>A</dessus></sub>(B) = 0,4<br><img draggable="false"  src="images/Flechehd.JPG" alt="Flechehd.JPG" id="Flechehd"></td>
+<td align="center">&nbsp;&nbsp;<grand>B</grand>&nbsp;&nbsp;</td>
+</tr>
+<tr>
+<td align="center">&nbsp;&nbsp;</td>
+<td align="center"></td>
+<td align="center"><br>&nbsp;&nbsp;<grand><dessus>A</dessus></grand>&nbsp;&nbsp;<br>&nbsp;&nbsp;</td>
+<td align="center"></td>
+<td align="center">&nbsp;&nbsp;&nbsp;&nbsp;</td>
+</tr>
+<tr>
+<td align="center">&nbsp;&nbsp;</td>
+<td align="center"></td>
+<td align="center"></td>
+<td align="center">P<sub><dessus>A</dessus></sub>(<dessus>B</dessus>) = 0,6<br><img draggable="false"  src="images/Flechebd.JPG" alt="Flechebd.JPG" id="Flechebd"></td>
+<td align="center">&nbsp;&nbsp;<grand><dessus>B</dessus></grand>&nbsp;&nbsp;</td>
+</tr>
+</table><br>
+<center>
+<input type= "radio" name="qu_d" value="qu_d1" id="qu_d1">P(B) = 0,3 x 0,2 + 0,3 x 0,8&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input type= "radio" name="qu_d" value="qu_d2" id="qu_d2">P(B) = 0,3 x 0,2 + 0,7 x 0,4&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input type= "radio" name="qu_d" value="qu_d3" id="qu_d3">P(B) = 0,7 x 0,4 + 0,7 x 0,6<br><br><br><br>
+</center>
+e)	Parmi les expressions suivantes, l’expression exacte est : 
+<svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="20" height ="20" style ="border :0px solid black"> 
+<g id="Rep5" >
+<circle cx="10" cy="10" r="3" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg><br><br>
+<center>
+<input type= "radio" name="qu_e" value="qu_e1" id="qu_e1">P<sub>A</sub>(B) = P(A) + P(B)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input type= "radio" name="qu_e" value="qu_e2" id="qu_e2">P<sub>A</sub>(B) = P(A) x P(B)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input type= "radio" name="qu_e" value="qu_e3" id="qu_e3">p<sub>A</sub>(B) = <table class = "fraction" 
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">p(A&#8898;B)<br>&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; ">p(A)</td>
+		</tr>
+</table><br><br><br><br>
+</center>
+f)	On donne p(A) = <table class = "fraction" 
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">3<br>&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; ">6</td>
+		</tr>
+</table> et P(B) = <table class = "fraction" 
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">2<br>&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; ">6</td>
+		</tr>
+</table> . Si p(A &#8898;<!--Inter--> B) = <table class = "fraction" 
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">1<br>&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; ">6</td>
+		</tr>
+</table>, on peut affirmer que :
+<svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="20" height ="20" style ="border :0px solid black"> 
+<g id="Rep6" >
+<circle cx="10" cy="10" r="3" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg><br><br>
+<center>
+<input type= "radio" name="qu_f" value="qu_f1" id="qu_f1">Les évènements A et B sont indépendants&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+<input type= "radio" name="qu_f" value="qu_f2" id="qu_f2">Les évènements A et B ne sont pas indépendants&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input type= "radio" name="qu_f" value="qu_f3" id="qu_f3">p(A &#8898;<!--Inter--> B) = P(A) + P(B)<br><br><br><br>
+</center>
+g)	Dans une classe de 35 élèves, on observe la répartition suivante :
+
+<svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="20" height ="20" style ="border :0px solid black"> 
+<g id="Rep7" >
+<circle cx="10" cy="10" r="3" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg><br><br>
+<center><table border="1" cellpadding="2" cellspacing="2" >
+<tr>
+<th align="center"></th>
+<th align="center">&nbsp;&nbsp;&nbsp;Filles&nbsp;&nbsp;&nbsp;</th>
+<th align="center">&nbsp;&nbsp;&nbsp;Garçons&nbsp;&nbsp;&nbsp;</th>
+<th align="center">TOTAL</th>
+</tr>
+<tr>
+<th align="center">&nbsp;&nbsp;&nbsp;Pratiquent un sport&nbsp;&nbsp;&nbsp;</th>
+<td align="center">12</td>
+<td align="center">7</td>
+<td align="center">19</td>
+</tr>
+<tr>
+<th align="center">&nbsp;&nbsp;&nbsp;Ne pratiquent aucun sport&nbsp;&nbsp;&nbsp;</th>
+<td align="center">9</td>
+<td align="center">7</td>
+<td align="center">16</td>
+</tr>
+<tr>
+<th align="center">Total</th>
+<td align="center">21</td>
+<td align="center">14</td>
+<td align="center">35</td>
+</tr>
+</table></center><br><br>
+On note les évènements :<br>
+F : « l’élève est une fille »<br>
+S : « l’élève pratique un sport »<br>
+On peut affirmer que :<br><br>
+<center>
+<input type= "radio" name="qu_g" value="qu_g1" id="qu_g1">p<sub>S</sub>(F) = <table class = "fraction" 
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">21<br>&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; ">35</td>
+		</tr>
+</table>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+<input type= "radio" name="qu_g" value="qu_g2" id="qu_g2">p<sub>S</sub>(F) = <table class = "fraction" 
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">19<br>&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; ">35</td>
+		</tr>
+</table>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input type= "radio" name="qu_g" value="qu_g3" id="qu_g3">p<sub>S</sub>(F) = <table class = "fraction" 
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">12<br>&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; ">19</td>
+		</tr>
+</table><br><br><br><br>
+</center>
+h)	A partir de la situation précédente, on peut affirmer que :
+<svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="20" height ="20" style ="border :0px solid black"> 
+<g id="Rep8" >
+<circle cx="10" cy="10" r="3" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg><br><br>
+
+<center>
+<input type= "radio" name="qu_h" value="qu_h1" id="qu_h1">p(F &#8898;<!--Inter--> S) = <table class = "fraction" 
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">12<br>&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; ">35</td>
+		</tr>
+</table>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input type= "radio" name="qu_h" value="qu_h2" id="qu_h2">p(F &#8898;<!--Inter--> S) = <table class = "fraction" 
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">12<br>&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; ">19</td>
+		</tr>
+</table>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input type= "radio" name="qu_h" value="qu_h3" id="qu_h3">p(F &#8898;<!--Inter--> S) = <table class = "fraction" 
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">12<br>&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; ">21</td>
+		</tr>
+</table><br><br>
+</center>
+</form>
+</h3>
+<div id = "Part2">
+<h2><souligne>Exercice N°2:</souligne></h2>
+</div>
+<h3>
+<center><p class="consigne">Représenter un arbre de probabilités pondéré.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction2()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_probabilite_exos_Tales.html#aide_probabilite_exos_Tales_2')" 
+type="button"> <rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci. Un bouton rouge 
+apparait sous les cases contenant des symboles faux...</rouge>
+</p></center>
+On tire un objet au hasard dans une production d’outils. On donne les évènements suivants :<br><br>
+A « l’objet est fabriqué par un automate ».<br>
+D « l’objet est défectueux ».<br><br>
+Le tableau suivant donne la fréquence de ces deux évènements en pourcentage.<br><br>
+<center><table border="1" cellpadding="2" cellspacing="2" >
+<tr>
+<th align="center"></th>
+<th align="center">&nbsp;&nbsp;&nbsp;D&nbsp;&nbsp;&nbsp;</th>
+<th align="center">&nbsp;&nbsp;&nbsp;<dessus>D</dessus>&nbsp;&nbsp;&nbsp;</th>
+<th align="center">TOTAL</th>
+</tr>
+<tr>
+<th align="center">&nbsp;&nbsp;&nbsp;A&nbsp;&nbsp;&nbsp;</th>
+<td align="center">5</td>
+<td align="center">15</td>
+<td align="center">20</td>
+</tr>
+<tr>
+<th align="center">&nbsp;&nbsp;&nbsp;<dessus>A</dessus>&nbsp;&nbsp;&nbsp;</th>
+<td align="center">35</td>
+<td align="center">45</td>
+<td align="center">80</td>
+</tr>
+<tr>
+<th align="center">Total</th>
+<td align="center">40</td>
+<td align="center">60</td>
+<td align="center">100</td>
+</tr>
+</table></center><br><br>
+<rouge>On reportera les évènement dans l'arbre par glisser déplacer dans l'ordre alphabétique, les évènements 
+positifs au dessus des évènements négatifs. Les cases de pondération ne contiendront que des valeurs numériques qui ne 
+seront pas arrondies.</rouge><br><br>
+<form name="form2">
+<center><table border="0" cellpadding="2" cellspacing="2" >
+<tr>
+<td>
+<center><table >
+<tr>
+<th><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images/A.JPG" alt="A.JPG" id="A"></th>
+<td>&nbsp;&nbsp;&nbsp;</td>
+<th><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images/Ab.JPG" alt="Ab.JPG" id="Ab"></th>
+<td>&nbsp;&nbsp;&nbsp;</td>
+<th><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images/D.JPG" alt="D.JPG" id="D"></th>
+<td>&nbsp;&nbsp;&nbsp;</td>
+<th><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images/Db.JPG" alt="Db.JPG" id="Db"></th>
+</tr>
+</table></center>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+</td>
+<td>
+<center><table border="0" cellpadding="2" cellspacing="2" >
+<tr>
+<td align="center"></td>
+<td align="center"></td>
+<td rowspan = "2" align="center"><dessus><input style = "text-align: center" ; onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"></dessus><br><img draggable="false"  src="images/Flechehd.JPG" alt="Flechehd.JPG" id="Flechehd"></td>
+<td align="center">&nbsp;&nbsp;<div id="Reponse1" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div>
+<center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="20" height ="20" style ="border :0px solid black"> 
+<g id="Rep9" >
+<circle cx="10" cy="10" r="3" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+<td></td></tr>
+<tr>
+<td rowspan = "2" align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"><br><img draggable="false"  src="images/Flechehd.JPG" alt="Flechehd.JPG" id="Flechehd"></td>
+<td align="center"><br>&nbsp;&nbsp;<div id="Reponse2" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div>
+<center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="20" height ="20" style ="border :0px solid black"> 
+<g id="Rep10" >
+<circle cx="10" cy="10" r="3" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+<td></td>
+<td align="center">&nbsp;&nbsp;&nbsp;&nbsp;</td>
+</tr>
+<tr>
+<td align="center"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"><br><img draggable="false"  src="images/Flechebd.JPG" alt="Flechebd.JPG" id="Flechebd"></td>
+<td align="center">&nbsp;&nbsp;<div id="Reponse3" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div>
+<center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="20" height ="20" style ="border :0px solid black"> 
+<g id="Rep11" >
+<circle cx="10" cy="10" r="3" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+</tr>
+<tr>
+<td align="center">&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;</td>
+</tr>
+<tr>
+<td rowspan = "2" align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"><br><img draggable="false"  src="images/Flechebd.JPG" alt="Flechebd.JPG" id="Flechebd"></td>
+<td align="center"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"><br><img draggable="false"  src="images/Flechehd.JPG" alt="Flechehd.JPG" id="Flechehd"></td>
+<td align="center">&nbsp;&nbsp;<div id="Reponse4" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div>
+<center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="20" height ="20" style ="border :0px solid black"> 
+<g id="Rep12" >
+<circle cx="10" cy="10" r="3" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+</tr>
+<tr>
+<td align="center"><br>&nbsp;&nbsp;<div id="Reponse5" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div>
+<center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="20" height ="20" style ="border :0px solid black"> 
+<g id="Rep13" >
+<circle cx="10" cy="10" r="3" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+<td rowspan = "2" align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"><br><img draggable="false"  src="images/Flechebd.JPG" alt="Flechebd.JPG" id="Flechebd"></td>
+<td align="center">&nbsp;&nbsp;&nbsp;&nbsp;</td>
+</tr>
+<tr>
+<td align="center"></td>
+<td align="center"></td>
+<td align="center">&nbsp;&nbsp;<div id="Reponse6" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div>
+<center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="20" height ="20" style ="border :0px solid black"> 
+<g id="Rep14" >
+<circle cx="10" cy="10" r="3" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+</tr>
+</table></center><br>
+</td>
+</tr>
+</table></form></center><br><br>
+</h3>
+<div id = "Part3">
+<h2><souligne>Exercice N°3:</souligne></h2>
+</div>
+<h3>
+<center><p class="consigne">Calculer des probabilités à partir d’un arbre pondéré.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction3()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_probabilite_exos_Tales.html#aide_probabilite_exos_Tales_3')" 
+type="button"> <rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci. ..</rouge>
+</p></center>
+Calculer les probabilités à partir de l’arbre de probabilités pondéré suivant :<br><br>
+<center><table border="0" cellpadding="2" cellspacing="2" >
+<tr>
+<td align="center">&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;</td>
+</tr>
+<tr>
+<td align="center">&nbsp;&nbsp;</td>
+<td align="center"></td>
+<td align="center"></td>
+<td align="center">0,2<br><img draggable="false"  src="images/Flechehd.JPG" alt="Flechehd.JPG" id="Flechehd"></td>
+<td align="center">&nbsp;&nbsp;<grand>B</grand>&nbsp;&nbsp;</td>
+</tr>
+<tr>
+<td align="center">&nbsp;&nbsp;</td>
+<td align="center"></td>
+<td align="center"><br>&nbsp;&nbsp;<grand>A</grand>&nbsp;&nbsp;<br>&nbsp;&nbsp;</td>
+<td align="center"></td> 
+<td align="center">&nbsp;&nbsp;&nbsp;&nbsp;</td>
+</tr>
+<tr>
+<td align="center">&nbsp;&nbsp;</td>
+<td align="center">0,7<br><img draggable="false"  src="images/Flechehd.JPG" alt="Flechehd.JPG" id="Flechehd"></td>
+<td align="center"></td>
+<td align="center">0,8<br><img draggable="false"  src="images/Flechebd.JPG" alt="Flechebd.JPG" id="Flechebd"></td>
+<td align="center">&nbsp;&nbsp;<grand><dessus>B</dessus></grand>&nbsp;&nbsp;</td>
+</tr>
+<tr>
+<td align="center">&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;</td>
+</tr>
+<tr>
+<td align="center">&nbsp;&nbsp;</td>
+<td align="center">0,3<br><img draggable="false"  src="images/Flechebd.JPG" alt="Flechebd.JPG" id="Flechebd"></td>
+<td align="center"></td>
+<td align="center">0,4<br><img draggable="false"  src="images/Flechehd.JPG" alt="Flechehd.JPG" id="Flechehd"></td>
+<td align="center">&nbsp;&nbsp;<grand>B</grand>&nbsp;&nbsp;</td>
+</tr>
+<tr>
+<td align="center">&nbsp;&nbsp;</td>
+<td align="center"></td>
+<td align="center"><br>&nbsp;&nbsp;<grand><dessus>A</dessus></grand>&nbsp;&nbsp;<br>&nbsp;&nbsp;</td>
+<td align="center"></td>
+<td align="center">&nbsp;&nbsp;&nbsp;&nbsp;</td>
+</tr>
+<tr>
+<td align="center">&nbsp;&nbsp;</td>
+<td align="center"></td>
+<td align="center"></td>
+<td align="center">0,6<br><img draggable="false"  src="images/Flechebd.JPG" alt="Flechebd.JPG" id="Flechebd"></td>
+<td align="center">&nbsp;&nbsp;<grand><dessus>B</dessus></grand>&nbsp;&nbsp;</td>
+</tr>
+</table><br><br>
+<center>
+<form name="form3">
+<center>
+P(A &#8898;<!--Inter--> B) = <input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+P(<dessus>A</dessus> &#8898;<!--Inter--> B) = <input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+P(B) = <input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"><br><br>
+P(A &#8898;<!--Inter--> <dessus>B</dessus>) = <input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+P(<dessus>A</dessus> &#8898;<!--Inter--> <dessus>B</dessus>) = <input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+P(<dessus>B</dessus>) = <input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"><br><br>
+</center>
+</form>
+</h3>
+<center><sommaire><a href= "Probabilite_exos_Tales.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<div id = "Part">
+<h2><souligne2>Exercice N°4 : </souligne2></h2>
+</div>
+<h3>
+Dans une entreprise, 80% des employés travaillent à l’atelier de production et les autres dans les bureaux. Dans les 
+ateliers, 40% du personnel est féminin. Dans les bureaux, 6 employés sur 10 sont des femmes. Le directeur pense 
+ainsi respecter la parité hommes femmes. Un employé de l’entreprise est choisi au hasard, on note les événements :<br><br>
+<decale>-	A « l’employé travaille à l’atelier. » ;</decale><br>
+<decale>-	B « l’employé travaille dans les bureaux » ;</decale><br>
+<decale>-	F « l’employé est une femme » ;</decale><br>
+<decale>-	H « l’employé est un homme ».</decale><br><br>
+<center><p class="consigne">Répondre aux questions.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction4()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_probabilite_exos_Tales.html#aide_probabilite_exos_Tales_4')" 
+type="button"> <rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci ou par un point rouge qui apparait à la question à corriger......</rouge>
+</p></center>
+<form name="form4">
+a)	Compléter les probabilités de l’arbre suivant :
+<center><table border="0" cellpadding="2" cellspacing="2" >
+<tr>
+<td align="center">&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;</td>
+</tr>
+<tr>
+<td align="center">&nbsp;&nbsp;</td>
+<td align="center"></td>
+<td align="center"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"><br><img draggable="false"  src="images/Flechehd.JPG" alt="Flechehd.JPG" id="Flechehd"></td>
+<td align="center">&nbsp;&nbsp;<grand>F</grand>&nbsp;&nbsp;</td>
+</tr>
+<tr>
+<td align="center">&nbsp;&nbsp;</td>
+<td align="center"></td>
+<td align="center"><br>&nbsp;&nbsp;<grand>A</grand>&nbsp;&nbsp;<br>&nbsp;&nbsp;</td>
+<td align="center"></td> 
+<td align="center">&nbsp;&nbsp;&nbsp;&nbsp;</td>
+</tr>
+<tr>
+<td align="center">&nbsp;&nbsp;</td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"><br><img draggable="false"  src="images/Flechehd.JPG" alt="Flechehd.JPG" id="Flechehd"></td>
+<td align="center"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"><br><img draggable="false"  src="images/Flechebd.JPG" alt="Flechebd.JPG" id="Flechebd"></td>
+<td align="center">&nbsp;&nbsp;<grand>H</grand>&nbsp;&nbsp;</td>
+</tr>
+<tr>
+<td align="center">&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;</td>
+</tr>
+<tr>
+<td align="center">&nbsp;&nbsp;</td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"><br><img draggable="false"  src="images/Flechebd.JPG" alt="Flechebd.JPG" id="Flechebd"></td>
+<td align="center"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"><br><img draggable="false"  src="images/Flechehd.JPG" alt="Flechehd.JPG" id="Flechehd"></td>
+<td align="center">&nbsp;&nbsp;<grand>F</grand>&nbsp;&nbsp;</td>
+</tr>
+<tr>
+<td align="center">&nbsp;&nbsp;</td>
+<td align="center"></td>
+<td align="center"><br>&nbsp;&nbsp;<grand>B</grand>&nbsp;&nbsp;<br>&nbsp;&nbsp;</td>
+<td align="center"></td>
+<td align="center">&nbsp;&nbsp;&nbsp;&nbsp;</td>
+</tr>
+<tr>
+<td align="center">&nbsp;&nbsp;</td>
+<td align="center"></td>
+<td align="center"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"><br><img draggable="false"  src="images/Flechebd.JPG" alt="Flechebd.JPG" id="Flechebd"></td>
+<td align="center">&nbsp;&nbsp;<grand>H</grand>&nbsp;&nbsp;</td>
+</tr>
+</table></center><br><br>
+b)	Répondre aux questions.<br><br>
+Combien de chemins conduisent à F ?	Il y en a <input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);">.<br><br>
+Comment se calcule la probabilité du premier chemin ?
+<svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="20" height ="20" style ="border :0px solid black"> 
+<g id="Rep15" >
+<circle cx="10" cy="10" r="3" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg><br><br>
+<center>
+<input type= "radio" name="qu_i" value="qu_i1" id="qu_i1">p(F)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+<input type= "radio" name="qu_i" value="qu_i2" id="qu_i2">p(A &#8898;<!--Inter--> F)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input type= "radio" name="qu_i" value="qu_i3" id="qu_i3">p<sub>A</sub>(F)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input type= "radio" name="qu_i" value="qu_i4" id="qu_i4">p<sub>F</sub>(A)<br><br><br><br>
+</center>
+Calculer la probabilité que l’employé choisi au hasard soit une femme.
+<center>p(F) = <input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);">.</center><br><br>
+L’entreprise respecte-t-elle la parité hommes femmes ?<br><br>
+<center><select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex11'>Oui</option>
+<option value = 'ex12'>Non</option><option value = 'ex13'>respecte</option>
+<option value = 'ex14'>ne respecte pas</option></select> l’entreprise <select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex11'>Oui</option>
+<option value = 'ex12'>Non</option><option value = 'ex13'>respecte</option>
+<option value = 'ex14'>ne respecte pas</option></select> la parité hommes femmes.</center>
+</form>
+</h3>
+<center><sommaire><a href= "Probabilite_exos_Tales.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<br><br><br><br><br><br><br><br><br>
+</body>
+</html>

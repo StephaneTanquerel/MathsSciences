@@ -1,0 +1,1341 @@
+﻿<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html lang="fr">
+<?xml version="1.0" encoding="utf-8"?> 
+<head>
+ <meta charset="utf-8" />
+        <link rel="stylesheet" href="Stylemolecule.css" />
+  <title>La molécule</title>
+
+  <script type="text/javascript">
+  
+  
+  function OnDragStart (target, evt)
+    {
+      evt.dataTransfer.effectAllowed = "copy";
+      evt.dataTransfer.setData("IdElement", target.id);
+      return false;
+    } 
+    function OnDropTarget (target, evt) {
+      var id = evt.dataTransfer.getData("IdElement");
+      evt.dataTransfer.dropEffect = "copy";
+      target.replaceChild(document.getElementById(id).cloneNode(true), target.childNodes[0]);
+      evt.preventDefault();
+      return false;  
+    }
+    function OnDropTargetOutils (target, evt){
+    	var image = new Image();
+    	image.src = localStorage.getItem('SrcCarte');
+    	image.id = localStorage.getItem('IdCarte');
+     	target.replaceChild(image, target.childNodes[0]);
+      	evt.preventDefault();
+      	return false;  
+    } 
+  
+function OuvrirFenetre(page) 
+	{
+	window.open(page,"popup","scrollbars=yes,left=50,width=400,height=500,");
+	}
+function fermer() { 
+	opener=self; 
+	self.close(); 
+	} 
+  
+function FuncBtnOver(Btn){
+if (Btn.className != 'FuncButtonDown'){Btn.className = 'FuncButtonUp';}
+}
+function FuncBtnOut(Btn){
+Btn.className = 'FuncButton';
+}
+function FuncBtnDown(Btn){
+Btn.className = 'FuncButtonDown';
+}
+
+function correction1(){
+		if (document.form1.elements[0].value == "H") {document.form1.elements[0].style.color ="black"}
+		else {document.form1.elements[0].style.color ="red"};
+		if (document.form1.elements[1].value == "Cl") {document.form1.elements[1].style.color ="black"}
+		else {document.form1.elements[1].style.color ="red"};
+		if (document.form1.elements[2].value == "N") {document.form1.elements[2].style.color ="black"}
+		else {document.form1.elements[2].style.color ="red"};
+		if (document.form1.elements[3].value == "H") {document.form1.elements[3].style.color ="black"}
+		else {document.form1.elements[3].style.color ="red"};
+		if (document.form1.elements[4].value == 3) {document.form1.elements[4].style.color ="black"}
+		else {document.form1.elements[4].style.color ="red"};
+		if (document.form1.elements[5].value == "H") {document.form1.elements[5].style.color ="black"}
+		else {document.form1.elements[5].style.color ="red"};
+		if (document.form1.elements[6].value == 2) {document.form1.elements[6].style.color ="black"}
+		else {document.form1.elements[6].style.color ="red"};
+		if (document.form1.elements[7].value == "O") {document.form1.elements[7].style.color ="black"}
+		else {document.form1.elements[7].style.color ="red"};
+		if (document.form1.elements[8].value == "C") {document.form1.elements[8].style.color ="black"}
+		else {document.form1.elements[8].style.color ="red"};
+		if (document.form1.elements[9].value == "O") {document.form1.elements[9].style.color ="black"}
+		else {document.form1.elements[9].style.color ="red"};
+		if (document.form1.elements[10].value == 2) {document.form1.elements[10].style.color ="black"}
+		else {document.form1.elements[10].style.color ="red"};
+		if ((document.form1.elements[0].value == "H") && (document.form1.elements[1].value == "Cl")
+		&& (document.form1.elements[2].value == "N") && (document.form1.elements[3].value == "H")
+		&& (document.form1.elements[4].value == 3) && (document.form1.elements[5].value == "H")
+		&& (document.form1.elements[6].value == 2) && (document.form1.elements[7].value == "O")
+		&& (document.form1.elements[8].value == "C") && (document.form1.elements[9].value == "O")
+		&& (document.form1.elements[10].value == 2)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, il n'y a pas d'aide pour cet exercice...")}
+		}	
+
+function correction2(){
+		if (document.form2.elements[0].value == 3) {document.form2.elements[0].style.color ="black"}
+		else {document.form2.elements[0].style.color ="red"};
+		if (document.form2.elements[1].value == 18) {document.form2.elements[1].style.color ="black"}
+		else {document.form2.elements[1].style.color ="red"};
+		if (document.form2.elements[2].value == 12) {document.form2.elements[2].style.color ="black"}
+		else {document.form2.elements[2].style.color ="red"};
+		if (document.form2.elements[3].value == 3) {document.form2.elements[3].style.color ="black"}
+		else {document.form2.elements[3].style.color ="red"};
+		if (document.form2.elements[4].value == 0) {document.form2.elements[4].style.color ="black"}
+		else {document.form2.elements[4].style.color ="red"};
+		if (document.form2.elements[5].value == 1) {document.form2.elements[5].style.color ="black"}
+		else {document.form2.elements[5].style.color ="red"};
+		if (document.form2.elements[6].value == 2) {document.form2.elements[6].style.color ="black"}
+		else {document.form2.elements[6].style.color ="red"};
+		if (document.form2.elements[7].value == 2) {document.form2.elements[7].style.color ="black"}
+		else {document.form2.elements[7].style.color ="red"};
+		if (document.form2.elements[8].value == 4) {document.form2.elements[8].style.color ="black"}
+		else {document.form2.elements[8].style.color ="red"};
+		if (document.form2.elements[9].value == 0) {document.form2.elements[9].style.color ="black"}
+		else {document.form2.elements[9].style.color ="red"};
+		if (document.form2.elements[10].value == 2) {document.form2.elements[10].style.color ="black"}
+		else {document.form2.elements[10].style.color ="red"};
+		if (document.form2.elements[11].value == 12) {document.form2.elements[11].style.color ="black"}
+		else {document.form2.elements[11].style.color ="red"};
+		if (document.form2.elements[12].value == 4) {document.form2.elements[12].style.color ="black"}
+		else {document.form2.elements[12].style.color ="red"};
+		if (document.form2.elements[13].value == 0) {document.form2.elements[13].style.color ="black"}
+		else {document.form2.elements[13].style.color ="red"};
+		if (document.form2.elements[14].value == 2) {document.form2.elements[14].style.color ="black"}
+		else {document.form2.elements[14].style.color ="red"};
+		if (document.form2.elements[15].value == 3) {document.form2.elements[15].style.color ="black"}
+		else {document.form2.elements[15].style.color ="red"};
+		if (document.form2.elements[16].value == 54) {document.form2.elements[16].style.color ="black"}
+		else {document.form2.elements[16].style.color ="red"};
+		if (document.form2.elements[17].value == 24) {document.form2.elements[17].style.color ="black"}
+		else {document.form2.elements[17].style.color ="red"};
+		if (document.form2.elements[18].value == 0) {document.form2.elements[18].style.color ="black"}
+		else {document.form2.elements[18].style.color ="red"};
+		if (document.form2.elements[19].value == 0) {document.form2.elements[19].style.color ="black"}
+		else {document.form2.elements[19].style.color ="red"};
+		if (document.form2.elements[20].value == 1) {document.form2.elements[20].style.color ="black"}
+		else {document.form2.elements[20].style.color ="red"};
+		if (document.form2.elements[21].value == 2) {document.form2.elements[21].style.color ="black"}
+		else {document.form2.elements[21].style.color ="red"};
+		if (document.form2.elements[22].value == 0) {document.form2.elements[22].style.color ="black"}
+		else {document.form2.elements[22].style.color ="red"};
+		if (document.form2.elements[23].value == 4) {document.form2.elements[23].style.color ="black"}
+		else {document.form2.elements[23].style.color ="red"};
+		if (document.form2.elements[24].value == 1) {document.form2.elements[24].style.color ="black"}
+		else {document.form2.elements[24].style.color ="red"};
+		if (document.form2.elements[25].value == 4) {document.form2.elements[25].style.color ="black"}
+		else {document.form2.elements[25].style.color ="red"};
+		if (document.form2.elements[26].value == 52) {document.form2.elements[26].style.color ="black"}
+		else {document.form2.elements[26].style.color ="red"};
+		if (document.form2.elements[27].value == 24) {document.form2.elements[27].style.color ="black"}
+		else {document.form2.elements[27].style.color ="red"};
+		if (document.form2.elements[28].value == 4) {document.form2.elements[28].style.color ="black"}
+		else {document.form2.elements[28].style.color ="red"};
+		if (document.form2.elements[29].value == 0) {document.form2.elements[29].style.color ="black"}
+		else {document.form2.elements[29].style.color ="red"};
+		if ((document.form2.elements[0].value == 3) && (document.form2.elements[1].value == 18)
+		&& (document.form2.elements[2].value == 12) && (document.form2.elements[3].value == 3)
+		&& (document.form2.elements[4].value == 0) && (document.form2.elements[5].value == 1)
+		&& (document.form2.elements[6].value == 2) && (document.form2.elements[7].value == 2)
+		&& (document.form2.elements[8].value == 4) && (document.form2.elements[9].value == 0)
+		&& (document.form2.elements[10].value == 2) && (document.form2.elements[11].value == 12)
+		&& (document.form2.elements[12].value == 4) && (document.form2.elements[13].value == 0)
+		&& (document.form2.elements[14].value == 2) && (document.form2.elements[15].value == 3)
+		&& (document.form2.elements[16].value == 54) && (document.form2.elements[17].value == 24)
+		&& (document.form2.elements[18].value == 0) && (document.form2.elements[19].value == 0)
+		&& (document.form2.elements[20].value == 1) && (document.form2.elements[21].value == 2)
+		&& (document.form2.elements[22].value == 0) && (document.form2.elements[23].value == 4)
+		&& (document.form2.elements[24].value == 1) && (document.form2.elements[25].value == 4)
+		&& (document.form2.elements[26].value == 52) && (document.form2.elements[27].value == 24)
+		&& (document.form2.elements[28].value == 4) && (document.form2.elements[29].value == 0)){
+			alert("Bien, vous venez de terminer la leçon.");}	
+		else{alert("Faux, il n'y a pas d'aide pour cet exercice...")}
+		}
+
+function changeelectron2()
+{
+	electron5b.style.display = "none";
+	electron6b.style.display = "none";
+	if ((electron5.style.display = "block" ) && (electron6.style.display = "block" )
+	&& (electron5b.style.display = "none" ) && (electron6b.style.display = "none" ))		
+	{setTimeout(function()
+	{ ((electron5b.style.display = "block" ) && (electron6b.style.display = "block" )
+	&& (electron5.style.display = "none" ) && (electron6.style.display = "none" )); }, 15000);
+	}
+	}
+		
+function changeelectron3()
+{
+	electron17.style.display = "none";
+	electron18.style.display = "none";
+	if ((electron15.style.display = "block" ) && (electron16.style.display = "block" )
+	&& (electron17.style.display = "none" ) && (electron18.style.display = "none" ))		
+	{setTimeout(function()
+	{ ((electron17.style.display = "block" ) && (electron18.style.display = "block" )
+	&& (electron15.style.display = "none" ) && (electron16.style.display = "none" )); }, 15000);
+	}
+	}
+	
+function changeelectron4()
+{
+	electron24.style.display = "none";
+	electron25.style.display = "none";
+	if ((electron22.style.display = "block" ) && (electron23.style.display = "block" )
+	&& (electron24.style.display = "none" ) && (electron25.style.display = "none" ))		
+	{setTimeout(function()
+	{ ((electron24.style.display = "block" ) && (electron25.style.display = "block" )
+	&& (electron22.style.display = "none" ) && (electron23.style.display = "none" )); }, 15000);
+	}
+	}
+	
+function changeelectron5()
+{
+	electron35.style.display = "none";
+	electron36.style.display = "none";
+	if ((electron33.style.display = "block" ) && (electron34.style.display = "block" ) && (electron33b.style.display = "block" ) && 
+	(electron34b.style.display = "block" ) && (electron35.style.display = "none" ) && (electron36.style.display = "none" ))		
+	{setTimeout(function()
+	{ ((electron35.style.display = "block" ) && (electron36.style.display = "block" )
+	&& (electron33.style.display = "none" ) && (electron34.style.display = "none" )
+	&& (electron33b.style.display = "none" ) && (electron34b.style.display = "none" )); }, 15000);
+	}
+	}
+
+function changeelectron6()
+{
+	electron47.style.display = "none";
+	electron48.style.display = "none";
+	if ((electron45.style.display = "block" ) && (electron46.style.display = "block" ) && (electron45b.style.display = "block" ) && 
+	(electron46b.style.display = "block" ) && (electron45t.style.display = "block" ) && (electron46t.style.display = "block" )
+	&& (electron47.style.display = "none" ) && (electron48.style.display = "none" ))		
+	{setTimeout(function()
+	{ ((electron47.style.display = "block" ) && (electron48.style.display = "block" )
+	&& (electron45.style.display = "none" ) && (electron46.style.display = "none" )
+	&& (electron45b.style.display = "none" ) && (electron46b.style.display = "none" )
+	&& (electron45tb.style.display = "none" ) && (electron46t.style.display = "none" )); }, 15000);
+	}
+	}
+	
+function cache()
+	{
+	electron5.style.display = "none";
+	electron6.style.display = "none";
+	electron15.style.display = "none";
+	electron16.style.display = "none";
+	electron22.style.display = "none";
+	electron23.style.display = "none";
+	electron33.style.display = "none";
+	electron34.style.display = "none";
+	electron33b.style.display = "none";
+	electron34b.style.display = "none";
+	electron45.style.display = "none";
+	electron45b.style.display = "none";
+	electron45t.style.display = "none";
+	electron46.style.display = "none";
+	electron46b.style.display = "none";
+	electron46t.style.display = "none";
+	}
+		
+  </script>
+  
+</head>
+<body onload = "cache()">
+<header>
+Les éléments chimiques: La molécule.
+<h1>Auteur: Daniel GENELLE &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(Optimisé pour Mozilla Firefox.)&nbsp;&nbsp;
+	<div id="fermer"><input value="Fermer cette feuille de cours en action." onclick="window.close()"  type="button"></div>
+	</div></h1 >
+</header>
+
+<center><p class="consigne">Pour pouvoir lire les mots de vocabulaire cachés (fond jaune), il suffit de passer la souris sur le mot.<br>
+</center></p>
+<center><div id = "Part0">
+<h2><souligne>Sommaire</souligne></h2>
+</div></center>
+<h3>
+<sommaire><a href= "Molecule_action.html#Part1">I) Quelques molécules simples.</a></sommaire><br>
+<sommaire1><a href= "Molecule_action.html#Part1">1) La molécule de dihydrogène:</a></sommaire1><br>
+<sommaire1><a href= "Molecule_action.html#Part3">2) La molécule de dichlore:</a></sommaire1><br>
+<sommaire1><a href= "Molecule_action.html#Part4">3) la molécule de chlorure d'hydrogène (l'acide chlorhydrique):</a></sommaire1><br>
+<sommaire><a href= "Molecule_action.html#Part5">II) Des molécules plus complexes.</a></sommaire><br>
+<sommaire1><a href= "Molecule_action.html#Part5">1) La molécule de dioxygène:</a></sommaire1><br>
+<sommaire1><a href= "Molecule_action.html#Part6">2) La molécule diazote</a></sommaire1><br>
+<sommaire><a href= "Molecule_action.html#Part7">III) La régle de l'octet (duet).</a></sommaire><br>
+<sommaire1><a href= "Molecule_action.html#Part7">1) La régle de l'octet (duet):</a></sommaire1><br>
+<sommaire1><a href= "Molecule_action.html#Part8">2) La valence de l'atome:</a></sommaire1><br>
+<sommaire><a href= "Molecule_action.html#Part9">IV) Formule moléculaire.</a></sommaire><br>
+<sommaire><a href= "Molecule_action.html#Part10">V) Le modèle moléculaire.</a></sommaire><br>
+</h3>
+<h3>
+L’univers est formé à partir des atomes de <span class="rouge">&nbsp;&nbsp;90&nbsp;&nbsp;</span> éléments naturels. Un atome se rencontre rarement à l’état isolé, 
+seuls les gaz rares restent à l’état d’atomes isolés (Hélium, Néon, …). Les atomes s’associent les uns aux autres 
+pour constituer <span class="rouge">des molécules</span>, cette association s’effectue suivant un principe : la couche externe de chaque atome 
+doit être <span class="rouge">complète</span>. En effet, seuls les gaz rares ne réagissent pas avec les autres atomes car leur dernière couche est saturée.
+De ce fait, chaque atome va vouloir acquérir la structure du gaz rare qui est sur la même ligne que lui pour se stabiliser.<br><br>
+<rouge>Conseil: regarde la vidéo ci-dessous par Profponsonnet.</rouge><br>
+<a href="https://www.youtube.com/watch?v=C0JCPMzCUbQ" title="Vers des entités chimiques stables  " target="_blank">Vidéo : Vers des entités chimiques stables  : ( 4 min 10 )</a><br><br>
+</h3>
+<div id = "Part1">
+<h2> <souligne> I) Quelques molécules simples: </souligne></h2>
+<h2> <souligne2> 1) La molécule de dihydrogène: </souligne2></h2>
+</div>
+<h3>
+Le dihydrogène se compose comme son nom l’indique de <span class="rouge">deux</span> atomes d’hydrogène. Chacun des atomes d’hydrogène va vouloir acquérir la structure 
+du gaz rare qui est sur la même ligne que lui : <span class="rouge">l’hélium</span>. Pour ce faire, les 2 atomes vont s’associer en mettant en commun leur unique électron 
+pour former la molécule de dihydrogène.
+</h3>
+<center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="600" height ="300" style ="border :1px solid black" > 
+<text class = "ligne2" x="200" y="40">Modèle de Bohr</text>
+<circle cx="100" cy="100" r="10" style = "stroke : black ; stroke-width : 2px ; fill : rgb(232, 218, 239) " />
+<circle cx="100" cy="100" r="30" style = "stroke : black ; stroke-width : 2px ; fill : none " />
+<g id = "electron1">
+<circle cx="100" cy="70" r="5" style = "stroke : black ; stroke-width : 2px ; fill : green" />
+<animateTransform attributeName="transform" type="rotate" from="0,100,100" to ="360, 100, 100" begin="demarrer1.click" dur="1.5s" repeatCount="10"/> 
+</g>
+<text class = "ligne1" x="95" y="105">H</text>
+<circle cx="200" cy="100" r="10" style = "stroke : black ; stroke-width : 2px ; fill : rgb(232, 218, 239) " />
+<circle cx="200" cy="100" r="30" style = "stroke : black ; stroke-width : 2px ; fill : none " />
+<g id = "electron2">
+<circle cx="200" cy="70" r="5" style = "stroke : black ; stroke-width : 2px ; fill : red" />
+<animateTransform attributeName="transform" type="rotate" from="0,200,100" to ="360, 200, 100" begin="demarrer1.click" dur="1.4s" repeatCount="10"/> 
+</g>
+<text class = "ligne1" x="195" y="105">H</text>
+<circle cx="400" cy="100" r="10" style = "stroke : black ; stroke-width : 2px ; fill : rgb(232, 218, 239) " />
+<circle cx="400" cy="100" r="30" style = "stroke : black ; stroke-width : 2px ; fill : none " />
+<circle cx="460" cy="100" r="10" style = "stroke : black ; stroke-width : 2px ; fill : rgb(232, 218, 239) " />
+<circle cx="460" cy="100" r="30" style = "stroke : black ; stroke-width : 2px ; fill : none " />
+<g id = "electron3">
+<circle cx="430" cy="95" r="5" style = "stroke : black ; stroke-width : 2px ; fill : red" />
+<animateTransform attributeName="transform" type="rotate" from="0,400,100" to ="360, 400, 100" begin="demarrer1.click" dur="1.5s" repeatCount="10"/> 
+</g>
+<g id = "electron4">
+<circle cx="430" cy="105" r="5" style = "stroke : black ; stroke-width : 2px ; fill : green" />
+<animateTransform attributeName="transform" type="rotate" from="360,460,100" to ="0, 460, 100" begin="demarrer1.click" dur="1.5s" repeatCount="10"/> 
+</g>
+<text class = "ligne1" x="395" y="105">H</text>
+<text class = "ligne1" x="455" y="105">H</text>
+<text class = "ligne2" x="200" y="180">Modèle de Lewis</text>
+<text class = "ligne2" x="100" y="225">H</text>
+<circle cx="120" cy="220" r="2" style = "stroke : black ; stroke-width : 2px ; fill : white" />
+<text class = "ligne2" x="200" y="225">H</text>
+<circle cx="190" cy="220" r="2" style = "stroke : black ; stroke-width : 2px ; fill : white" />
+<text class = "ligne2" x="410" y="225">H</text>
+<text class = "ligne2" x="430" y="217">_</text>
+<text class = "ligne2" x="450" y="225">H</text>
+<text class = "ligne2" x="100" y="275">H</text>
+<text class = "ligne2" x="150" y="275">+</text>
+<text class = "ligne2" x="200" y="275">H</text>
+<path d="M230 270 L420 270 L410 265 V275 L420 270" stroke="black" fill="black"  />
+<text class = "ligne2" x="430" y="275">H</text>
+<text class = "ligne4" x="445" y="275">2</text>
+</svg></center>
+<center>
+<div id="demarrer1"><input value="Lancer l'animation." type="button"></div>
+</center>
+<h3>
+On assiste donc à une mise en commun de la part des deux atomes des deux électrons qui leurs appartenaient. Ces deux électrons se déplacent dorénavant 
+en mouvement compliqué autour des deux noyaux de la molécule.<br>
+</h3>
+<center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="250" height ="150" style ="border :1px solid black"  > 
+<path d="M70 75 Q 100 20 130 75 Q 160 130 190 75 Q 160 20 130 75 Q 100 130 70 75" stroke="rgb(255, 248, 220)" fill="none" id ="cheminmolecule" /> 
+<circle cx="100" cy="75" r="10" style = "stroke : black ; stroke-width : 2px ; fill : rgb(232, 218, 239) " />
+<circle cx="100" cy="75" r="30" style = "stroke : black ; stroke-width : 2px ; fill : none " />
+<circle cx="160" cy="75" r="10" style = "stroke : black ; stroke-width : 2px ; fill : rgb(232, 218, 239) " />
+<circle cx="160" cy="75" r="30" style = "stroke : black ; stroke-width : 2px ; fill : none " />
+<g id = "electron5">
+<circle cx="" cy="" r="5" style = "stroke : black ; stroke-width : 2px ; fill : green" />
+<!-- Définit l'animation -->
+<animateMotion dur="1s" begin="demarrer2.click" repeatCount="15"><mpath xlink:href="#cheminmolecule"/> </animateMotion>
+</g>
+<g id = "electron6">
+<circle cx="" cy="" r="5" style = "stroke : black ; stroke-width : 2px ; fill : red" />
+<animateMotion dur="1.5s" begin="demarrer2.click" repeatCount="10"><mpath xlink:href="#cheminmolecule"/> </animateMotion>
+</g>
+<g id = "electron5b">
+<circle cx="130" cy="80" r="5" style = "stroke : black ; stroke-width : 2px ; fill : green" />
+</g>
+<g id = "electron6b">
+<circle cx="130" cy="70" r="5" style = "stroke : black ; stroke-width : 2px ; fill : red" />
+</g>
+<text class = "ligne1" x="95" y="80">H</text>
+<text class = "ligne1" x="155" y="80">H</text>
+</svg></center>
+<center>
+<div id="demarrer2"><input value="Lancer l'animation." onclick ="changeelectron2()" type="button"></div>
+</center>
+<h3>
+La liaison qui se forme entre les deux atomes est une liaison <span class="rouge">covalente</span>. Le <U>cortège électronique</U> de chacun des deux atomes d’hydrogène de la molécule 
+est devenu identique à celui de l’hélium  ( z = 2).
+</h3>
+<center><sommaire><a href= "Molecule_action.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<div id = "Part3">
+<h2> <souligne2> 2) La molécule de dichlore: </souligne2></h2>
+</div>
+<h3>
+Elle est composée de <span class="rouge">deux</span> atomes de chlore.
+</h3>
+<h3>
+On assiste également à une mise en commun de la part des deux atomes des deux électrons qui leurs appartenaient. Ces deux électrons se déplacent dorénavant 
+en mouvement compliqué autour des deux noyaux de la molécule.<br>
+</h3>
+<center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="650" height ="450" style ="border :1px solid black" > 
+<text class = "ligne2" x="200" y="40">Modèle de Bohr</text>
+<path d="M470 150 Q 540 290 610 150 Q 540 10 470 150 Q 400 290 330 150 Q 400 10 470 150" stroke="rgb(255, 248, 220)" fill="none" id ="cheminmolecule2" />
+<circle cx="100" cy="150" r="10" style = "stroke : black ; stroke-width : 2px ; fill : rgb(232, 218, 239) " /><!--Noyau -->
+<circle cx="100" cy="150" r="30" style = "stroke : black ; stroke-width : 2px ; fill : none " /><!--Couche k -->
+<circle cx="100" cy="150" r="50" style = "stroke : black ; stroke-width : 2px ; fill : none " /><!--Couche L -->
+<circle cx="100" cy="150" r="70" style = "stroke : black ; stroke-width : 2px ; fill : none " /><!--Couche M -->
+<text class = "ligne1" x="93" y="155">Cl</text>
+<g id = "electron7">
+<circle cx="95" cy="120" r="5" style = "stroke : black ; stroke-width : 2px ; fill : green" /><!--K haut -->
+<circle cx="105" cy="120" r="5" style = "stroke : black ; stroke-width : 2px ; fill : green" /><!--K haut -->
+<animateTransform attributeName="transform" type="rotate" from="360,100,150" to ="0,100,150" begin="demarrer3.click" dur="7.5s" repeatCount="2"/> 
+</g>
+<g id = "electron8">
+<circle cx="50" cy="145" r="5" style = "stroke : black ; stroke-width : 2px ; fill : green" /><!--L gauche -->
+<circle cx="50" cy="155" r="5" style = "stroke : black ; stroke-width : 2px ; fill : green" /><!--gauche -->
+<circle cx="95" cy="200" r="5" style = "stroke : black ; stroke-width : 2px ; fill : green" /><!--L bas -->
+<circle cx="105" cy="200" r="5" style = "stroke : black ; stroke-width : 2px ; fill : green" /><!--L bas -->
+<circle cx="150" cy="145" r="5" style = "stroke : black ; stroke-width : 2px ; fill : green" /><!--L droite -->
+<circle cx="150" cy="155" r="5" style = "stroke : black ; stroke-width : 2px ; fill : green" /><!--L droite -->
+<circle cx="95" cy="100" r="5" style = "stroke : black ; stroke-width : 2px ; fill : green" /><!--L haut    -->
+<circle cx="105" cy="100" r="5" style = "stroke : black ; stroke-width : 2px ; fill : green" /><!--L haut    -->
+<animateTransform attributeName="transform" type="rotate" from="0,100,150" to ="360, 100, 150" begin="demarrer3.click" dur="7.5s" repeatCount="2"/> 
+</g>
+<g id = "electron8b">
+<circle cx="30" cy="145" r="5" style = "stroke : black ; stroke-width : 2px ; fill : green" /><!--M gauche -->
+<circle cx="30" cy="155" r="5" style = "stroke : black ; stroke-width : 2px ; fill : green" /><!--M gauche -->
+<circle cx="95" cy="220" r="5" style = "stroke : black ; stroke-width : 2px ; fill : green" /><!--M bas -->
+<circle cx="105" cy="220" r="5" style = "stroke : black ; stroke-width : 2px ; fill : green" /><!--M bas -->
+<circle cx="170" cy="145" r="5" style = "stroke : black ; stroke-width : 2px ; fill : green" /><!--M droite -->
+
+<circle cx="95" cy="80" r="5" style = "stroke : black ; stroke-width : 2px ; fill : green" /><!--M haut    -->
+<circle cx="105" cy="80" r="5" style = "stroke : black ; stroke-width : 2px ; fill : green" /><!--MK haut    -->
+<animateTransform attributeName="transform" type="rotate" from="360,100,150" to ="0, 100, 150" begin="demarrer3.click" dur="7.5s" repeatCount="2"/> 
+</g>
+<circle cx="250" cy="150" r="10" style = "stroke : black ; stroke-width : 2px ; fill : rgb(232, 218, 239) " /><!--Noyau -->
+<circle cx="250" cy="150" r="30" style = "stroke : black ; stroke-width : 2px ; fill : none " /><!--Couche k -->
+<circle cx="250" cy="150" r="50" style = "stroke : black ; stroke-width : 2px ; fill : none " /><!--Couche L -->
+<circle cx="250" cy="150" r="70" style = "stroke : black ; stroke-width : 2px ; fill : none " /><!--Couche M -->
+<g id = "electron9">
+<circle cx="245" cy="120" r="5" style = "stroke : black ; stroke-width : 2px ; fill : red" /><!--K haut -->
+<circle cx="255" cy="120" r="5" style = "stroke : black ; stroke-width : 2px ; fill : red" /><!--K haut -->
+<animateTransform attributeName="transform" type="rotate" from="360,250,150" to ="0,250,150" begin="demarrer3.click" dur="7.5s" repeatCount="2"/> 
+</g>
+<g id = "electron10">
+<circle cx="300" cy="145" r="5" style = "stroke : black ; stroke-width : 2px ; fill : red" /><!--L droite -->
+<circle cx="300" cy="155" r="5" style = "stroke : black ; stroke-width : 2px ; fill : red" /><!--L droite -->
+<circle cx="245" cy="200" r="5" style = "stroke : black ; stroke-width : 2px ; fill : red" /><!--L bas -->
+<circle cx="255" cy="200" r="5" style = "stroke : black ; stroke-width : 2px ; fill : red" /><!--L bas -->
+<circle cx="200" cy="145" r="5" style = "stroke : black ; stroke-width : 2px ; fill : red" /><!--L gauche -->
+<circle cx="200" cy="155" r="5" style = "stroke : black ; stroke-width : 2px ; fill : red" /><!--L gauche -->
+<circle cx="245" cy="100" r="5" style = "stroke : black ; stroke-width : 2px ; fill : red" /><!--L haut    -->
+<circle cx="255" cy="100" r="5" style = "stroke : black ; stroke-width : 2px ; fill : red" /><!--L haut    -->
+<animateTransform attributeName="transform" type="rotate" from="0,250,150" to ="360, 250, 150" begin="demarrer3.click" dur="7.5s" repeatCount="2"/> 
+</g>
+<g id = "electron10">
+<circle cx="320" cy="145" r="5" style = "stroke : black ; stroke-width : 2px ; fill : red" /><!--M droite -->
+<circle cx="320" cy="155" r="5" style = "stroke : black ; stroke-width : 2px ; fill : red" /><!--M droite -->
+<circle cx="245" cy="220" r="5" style = "stroke : black ; stroke-width : 2px ; fill : red" /><!--M bas -->
+<circle cx="255" cy="220" r="5" style = "stroke : black ; stroke-width : 2px ; fill : red" /><!--M bas -->
+
+<circle cx="180" cy="155" r="5" style = "stroke : black ; stroke-width : 2px ; fill : red" /><!--M gauche -->
+<circle cx="245" cy="80" r="5" style = "stroke : black ; stroke-width : 2px ; fill : red" /><!--M haut    -->
+<circle cx="255" cy="80" r="5" style = "stroke : black ; stroke-width : 2px ; fill : red" /><!--M haut    -->
+<animateTransform attributeName="transform" type="rotate" from="360,250,150" to ="0, 250, 150" begin="demarrer3.click" dur="7.5s" repeatCount="2"/> 
+</g>
+<text class = "ligne1" x="243" y="155">Cl</text>
+<circle cx="400" cy="150" r="10" style = "stroke : black ; stroke-width : 2px ; fill : rgb(232, 218, 239) " /><!--Noyau -->
+<circle cx="400" cy="150" r="30" style = "stroke : black ; stroke-width : 2px ; fill : none " /><!--Couche k -->
+<circle cx="400" cy="150" r="50" style = "stroke : black ; stroke-width : 2px ; fill : none " /><!--Couche L -->
+<circle cx="400" cy="150" r="70" style = "stroke : black ; stroke-width : 2px ; fill : none " /><!--Couche M -->
+<g id = "electron11">
+<circle cx="395" cy="120" r="5" style = "stroke : black ; stroke-width : 2px ; fill : green" /><!--K haut -->
+<circle cx="405" cy="120" r="5" style = "stroke : black ; stroke-width : 2px ; fill : green" /><!--K haut -->
+<animateTransform attributeName="transform" type="rotate" from="360,400,150" to ="0,400,150" begin="demarrer3.click" dur="7.5s" repeatCount="2"/>
+</g>
+<g id = "electron12">
+<circle cx="350" cy="145" r="5" style = "stroke : black ; stroke-width : 2px ; fill : green" /><!--L gauche -->
+<circle cx="350" cy="155" r="5" style = "stroke : black ; stroke-width : 2px ; fill : green" /><!--L gauche -->
+<circle cx="395" cy="200" r="5" style = "stroke : black ; stroke-width : 2px ; fill : green" /><!--L bas -->
+<circle cx="405" cy="200" r="5" style = "stroke : black ; stroke-width : 2px ; fill : green" /><!--L bas -->
+<circle cx="395" cy="100" r="5" style = "stroke : black ; stroke-width : 2px ; fill : green" /><!--L haut    -->
+<circle cx="405" cy="100" r="5" style = "stroke : black ; stroke-width : 2px ; fill : green" /><!--L haut    -->
+<circle cx="450" cy="145" r="5" style = "stroke : black ; stroke-width : 2px ; fill : green" /><!--L droite -->
+<circle cx="450" cy="155" r="5" style = "stroke : black ; stroke-width : 2px ; fill : green" /><!--L droite -->
+<animateTransform attributeName="transform" type="rotate" from="0,400,150" to ="360, 400, 150" begin="demarrer3.click" dur="7.5s" repeatCount="2"/> 
+</g>
+<g id = "electron12b">
+<circle cx="330" cy="145" r="5" style = "stroke : black ; stroke-width : 2px ; fill : green" /><!--M gauche -->
+<circle cx="330" cy="155" r="5" style = "stroke : black ; stroke-width : 2px ; fill : green" /><!--M gauche -->
+<circle cx="395" cy="220" r="5" style = "stroke : black ; stroke-width : 2px ; fill : green" /><!--M bas -->
+<circle cx="405" cy="220" r="5" style = "stroke : black ; stroke-width : 2px ; fill : green" /><!--M bas -->
+<circle cx="395" cy="80" r="5" style = "stroke : black ; stroke-width : 2px ; fill : green" /><!--M haut    -->
+<circle cx="405" cy="80" r="5" style = "stroke : black ; stroke-width : 2px ; fill : green" /><!--M haut    -->
+<circle cx="470" cy="145" r="5" style = "stroke : black ; stroke-width : 2px ; fill : green" /><!--M droite -->
+
+<animateTransform attributeName="transform" type="rotate" from="360,400,150" to ="0, 400, 150" begin="demarrer3.click" dur="7.5s" repeatCount="2"/> 
+</g>
+<circle cx="540" cy="150" r="10" style = "stroke : black ; stroke-width : 2px ; fill : rgb(232, 218, 239) " /><!--Noyau -->
+<circle cx="540" cy="150" r="30" style = "stroke : black ; stroke-width : 2px ; fill : none " /><!--Couche k -->
+<circle cx="540" cy="150" r="50" style = "stroke : black ; stroke-width : 2px ; fill : none " /><!--Couche L -->
+<circle cx="540" cy="150" r="70" style = "stroke : black ; stroke-width : 2px ; fill : none " /><!--Couche M -->
+<g id = "electron13">
+<circle cx="535" cy="120" r="5" style = "stroke : black ; stroke-width : 2px ; fill : red" /><!--K haut -->
+<circle cx="545" cy="120" r="5" style = "stroke : black ; stroke-width : 2px ; fill : red" /><!--K haut -->
+<animateTransform attributeName="transform" type="rotate" from="360,540,150" to ="0,540,150" begin="demarrer3.click" dur="7.5s" repeatCount="2"/> 
+</g>
+<g id = "electron14">
+<circle cx="590" cy="145" r="5" style = "stroke : black ; stroke-width : 2px ; fill : red" /><!--L droite -->
+<circle cx="590" cy="155" r="5" style = "stroke : black ; stroke-width : 2px ; fill : red" /><!--L droite -->
+<circle cx="535" cy="200" r="5" style = "stroke : black ; stroke-width : 2px ; fill : red" /><!--L bas -->
+<circle cx="545" cy="200" r="5" style = "stroke : black ; stroke-width : 2px ; fill : red" /><!--L bas -->
+<circle cx="535" cy="100" r="5" style = "stroke : black ; stroke-width : 2px ; fill : red" /><!--L haut    -->
+<circle cx="545" cy="100" r="5" style = "stroke : black ; stroke-width : 2px ; fill : red" /><!--L haut    -->
+<circle cx="490" cy="145" r="5" style = "stroke : black ; stroke-width : 2px ; fill : red" /><!--L gauche -->
+<circle cx="490" cy="155" r="5" style = "stroke : black ; stroke-width : 2px ; fill : red" /><!--L gauche -->
+<animateTransform attributeName="transform" type="rotate" from="0,540,150" to ="360, 540, 150" begin="demarrer3.click" dur="7.5s" repeatCount="2"/> 
+</g>
+<g id = "electron14b">
+<circle cx="610" cy="145" r="5" style = "stroke : black ; stroke-width : 2px ; fill : red" /><!--M droite -->
+<circle cx="610" cy="155" r="5" style = "stroke : black ; stroke-width : 2px ; fill : red" /><!--M droite -->
+<circle cx="535" cy="220" r="5" style = "stroke : black ; stroke-width : 2px ; fill : red" /><!--M bas -->
+<circle cx="545" cy="220" r="5" style = "stroke : black ; stroke-width : 2px ; fill : red" /><!--M bas -->
+<circle cx="535" cy="80" r="5" style = "stroke : black ; stroke-width : 2px ; fill : red" /><!--M haut    -->
+<circle cx="545" cy="80" r="5" style = "stroke : black ; stroke-width : 2px ; fill : red" /><!--M haut    -->
+<circle cx="470" cy="145" r="5" style = "stroke : black ; stroke-width : 2px ; fill : red" /><!--M gauche -->
+
+<animateTransform attributeName="transform" type="rotate" from="360,540,150" to ="0, 540, 150" begin="demarrer3.click" dur="7.5s" repeatCount="2"/> 
+</g>
+<text class = "ligne1" x="393" y="155">Cl</text>
+<text class = "ligne1" x="533" y="155">Cl</text>
+<g id = "electron15">
+<circle cx="" cy="" r="5" style = "stroke : black ; stroke-width : 2px ; fill : green" /><!--L droite -->
+<animateMotion begin="demarrer3.click" dur="1s" repeatCount="15"><mpath xlink:href="#cheminmolecule2"/> </animateMotion> 
+</g>
+<g id = "electron16">
+<circle cx="" cy="" r="5" style = "stroke : black ; stroke-width : 2px ; fill : red" /><!--L gauche -->
+<animateMotion begin="demarrer3.click" dur="1.5s" repeatCount="10"><mpath xlink:href="#cheminmolecule2"/> </animateMotion> 
+</g>
+<g id = "electron17">
+<circle cx="470" cy="155" r="5" style = "stroke : black ; stroke-width : 2px ; fill : red" /><!--L gauche -->
+</g>
+<g id = "electron18">
+<circle cx="470" cy="145" r="5" style = "stroke : black ; stroke-width : 2px ; fill : green" /><!--L droite -->
+</g>
+<text class = "ligne2" x="200" y="280">Modèle de Lewis</text>
+<text class = "ligne2" x="100" y="325">Cl</text>
+<path d="M 100,305 L 115,305 " fill ="none" stroke ="black"/>
+<path d="M 100,335 L 115,335 " fill ="none" stroke ="black"/>
+<path d="M 90,315 L 90,330 " fill ="none" stroke ="black"/>
+<circle cx="120" cy="320" r="2" style = "stroke : black ; stroke-width : 2px ; fill : white" />
+<text class = "ligne2" x="250" y="325">Cl</text>
+<path d="M 250,305 L 265,305 " fill ="none" stroke ="black"/>
+<path d="M 250,335 L 265,335 " fill ="none" stroke ="black"/>
+<path d="M 275,325 L 275,310 " fill ="none" stroke ="black"/>
+<circle cx="240" cy="320" r="2" style = "stroke : black ; stroke-width : 2px ; fill : white" />
+<text class = "ligne2" x="410" y="325">Cl</text>
+<path d="M 410,305 L 425,305 " fill ="none" stroke ="black"/>
+<path d="M 410,335 L 425,335 " fill ="none" stroke ="black"/>
+<path d="M 400,325 L 400,310 " fill ="none" stroke ="black"/>
+<text class = "ligne2" x="430" y="317">_</text>
+<text class = "ligne2" x="450" y="325">Cl</text>
+<path d="M 450,305 L 465,305 " fill ="none" stroke ="black"/>
+<path d="M 450,335 L 465,335 " fill ="none" stroke ="black"/>
+<path d="M 475,325 L 475,310 " fill ="none" stroke ="black"/>
+
+<text class = "ligne2" x="100" y="375">Cl</text>
+<text class = "ligne2" x="150" y="375">+</text>
+<text class = "ligne2" x="200" y="375">Cl</text>
+<path d="M230 370 L420 370 L410 365 V375 L420 370" stroke="black" fill="black"  />
+<text class = "ligne2" x="430" y="375">Cl</text>
+<text class = "ligne4" x="445" y="375">2</text>
+</svg></center>
+<center>
+<div id="demarrer3"><input value="Lancer l'animation." onclick ="changeelectron3()" type="button"></div>
+</center>
+<h3>
+Chaque atome de chlore va vouloir acquérir la structure électronique de l’argon. On a une mise en commun des deux 
+électrons célibataires qui constitue la liaison covalente entre les deux atomes.
+</h3>
+<center><sommaire><a href= "Molecule_action.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<div id = "Part4">
+<h2> <souligne2> 3) La molécule de chlorure d'hydrogène (l'acide chlorhydrique): </souligne2></h2>
+</div>
+<h3>
+Le chlorure d’hydrogène est un gaz d’odeur piquante, il est composé de molécules formées d’un atome de <span class="rouge">chlore</span> et 
+d’un atome d’<span class="rouge">hydrogène</span>. Chaque atome en s’associant va acquérir la structure du gaz rare qui se trouve sur la même 
+ligne que lui. (L’hélium pour l’hydrogène et l’argon pour le chlore).
+</h3>
+<center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="600" height ="350" style ="border :1px solid black" > 
+<text class = "ligne2" x="200" y="30">Modèle de Bohr</text>
+<path d="M430 120 Q 500 260 570 120 Q 500 -20 430 120 Q 400 180 370 120 Q 400 60 430 120" stroke="rgb(255, 248, 220)" fill="none" id ="cheminmolecule3" />
+<circle cx="100" cy="120" r="10" style = "stroke : black ; stroke-width : 2px ; fill : rgb(232, 218, 239) " />
+<circle cx="100" cy="120" r="30" style = "stroke : black ; stroke-width : 2px ; fill : none " />
+<g id = "electron19">
+<circle cx="100" cy="90" r="5" style = "stroke : black ; stroke-width : 2px ; fill : green" />
+<animateTransform attributeName="transform" type="rotate" from="0,100,120" to ="360, 100, 120" begin="demarrer4.click" dur="7.5s" repeatCount="2"/> 
+</g>
+<text class = "ligne1" x="95" y="125">H</text>
+<circle cx="250" cy="120" r="10" style = "stroke : black ; stroke-width : 2px ; fill : rgb(232, 218, 239) " /><!--Noyau -->
+<circle cx="250" cy="120" r="30" style = "stroke : black ; stroke-width : 2px ; fill : none " /><!--Couche k -->
+<circle cx="250" cy="120" r="50" style = "stroke : black ; stroke-width : 2px ; fill : none " /><!--Couche L -->
+<circle cx="250" cy="120" r="70" style = "stroke : black ; stroke-width : 2px ; fill : none " /><!--Couche M -->
+<g id = "electron20">
+<circle cx="245" cy="90" r="5" style = "stroke : black ; stroke-width : 2px ; fill : red" /><!--K haut -->
+<circle cx="255" cy="90" r="5" style = "stroke : black ; stroke-width : 2px ; fill : red" /><!--K haut -->
+<animateTransform attributeName="transform" type="rotate" from="00,250,120" to ="360, 250, 120" begin="demarrer4.click" dur="7.5s" repeatCount="2"/>
+</g> 
+<g id = "electron20b">
+<circle cx="300" cy="115" r="5" style = "stroke : black ; stroke-width : 2px ; fill : red" /><!--L droite -->
+<circle cx="300" cy="125" r="5" style = "stroke : black ; stroke-width : 2px ; fill : red" /><!--L droite -->
+<circle cx="245" cy="170" r="5" style = "stroke : black ; stroke-width : 2px ; fill : red" /><!--L bas -->
+<circle cx="255" cy="170" r="5" style = "stroke : black ; stroke-width : 2px ; fill : red" /><!--L bas -->
+<circle cx="200" cy="115" r="5" style = "stroke : black ; stroke-width : 2px ; fill : red" /><!--L gauche -->
+<circle cx="200" cy="125" r="5" style = "stroke : black ; stroke-width : 2px ; fill : red" /><!--L gauche -->
+<circle cx="245" cy="70" r="5" style = "stroke : black ; stroke-width : 2px ; fill : red" /><!--L haut    -->
+<circle cx="255" cy="70" r="5" style = "stroke : black ; stroke-width : 2px ; fill : red" /><!--L haut    -->
+<animateTransform attributeName="transform" type="rotate" from="360,250,120" to ="0, 250, 120" begin="demarrer4.click" dur="7.5s" repeatCount="2"/> 
+</g>
+<g id = "electron20b">
+<circle cx="320" cy="115" r="5" style = "stroke : black ; stroke-width : 2px ; fill : red" /><!--M droite -->
+<circle cx="320" cy="125" r="5" style = "stroke : black ; stroke-width : 2px ; fill : red" /><!--M droite -->
+<circle cx="245" cy="190" r="5" style = "stroke : black ; stroke-width : 2px ; fill : red" /><!--M bas -->
+<circle cx="255" cy="190" r="5" style = "stroke : black ; stroke-width : 2px ; fill : red" /><!--M bas -->
+<circle cx="180" cy="115" r="5" style = "stroke : black ; stroke-width : 2px ; fill : red" /><!--M gauche -->
+<circle cx="245" cy="50" r="5" style = "stroke : black ; stroke-width : 2px ; fill : red" /><!--M haut    -->
+<circle cx="255" cy="50" r="5" style = "stroke : black ; stroke-width : 2px ; fill : red" /><!--M haut    -->
+<animateTransform attributeName="transform" type="rotate" from="0,250,120" to ="360, 250, 120" begin="demarrer4.click" dur="7.5s" repeatCount="2"/> 
+</g>
+<text class = "ligne1" x="243" y="125">Cl</text>
+<circle cx="400" cy="120" r="10" style = "stroke : black ; stroke-width : 2px ; fill : rgb(232, 218, 239) " />
+<circle cx="400" cy="120" r="30" style = "stroke : black ; stroke-width : 2px ; fill : none " />
+<text class = "ligne1" x="395" y="125">H</text>
+<circle cx="500" cy="120" r="10" style = "stroke : black ; stroke-width : 2px ; fill : rgb(232, 218, 239) " /><!--Noyau -->
+<circle cx="500" cy="120" r="30" style = "stroke : black ; stroke-width : 2px ; fill : none " /><!--Couche k -->
+<circle cx="500" cy="120" r="50" style = "stroke : black ; stroke-width : 2px ; fill : none " /><!--Couche L -->
+<circle cx="500" cy="120" r="70" style = "stroke : black ; stroke-width : 2px ; fill : none " /><!--Couche M -->
+<g id = "electron21">
+<circle cx="495" cy="90" r="5" style = "stroke : black ; stroke-width : 2px ; fill : red" /><!--K haut -->
+<circle cx="505" cy="90" r="5" style = "stroke : black ; stroke-width : 2px ; fill : red" /><!--K haut -->
+<animateTransform attributeName="transform" type="rotate" from="0,500,120" to ="360, 500, 120" begin="demarrer4.click" dur="7.5s" repeatCount="2"/> 
+</g>
+<g id = "electron21b">
+<circle cx="550" cy="115" r="5" style = "stroke : black ; stroke-width : 2px ; fill : red" /><!--L droite -->
+<circle cx="550" cy="125" r="5" style = "stroke : black ; stroke-width : 2px ; fill : red" /><!--L droite -->
+<circle cx="495" cy="170" r="5" style = "stroke : black ; stroke-width : 2px ; fill : red" /><!--L bas -->
+<circle cx="505" cy="170" r="5" style = "stroke : black ; stroke-width : 2px ; fill : red" /><!--L bas -->
+<circle cx="495" cy="70" r="5" style = "stroke : black ; stroke-width : 2px ; fill : red" /><!--L haut    -->
+<circle cx="505" cy="70" r="5" style = "stroke : black ; stroke-width : 2px ; fill : red" /><!--L haut    -->
+<circle cx="450" cy="115" r="5" style = "stroke : black ; stroke-width : 2px ; fill : red" /><!--L gauche -->
+<circle cx="450" cy="125" r="5" style = "stroke : black ; stroke-width : 2px ; fill : red" /><!--L gauche -->
+<animateTransform attributeName="transform" type="rotate" from="360,500,120" to ="0, 500, 120" begin="demarrer4.click" dur="7.5s" repeatCount="2"/> 
+</g>
+<g id = "electron21">
+<circle cx="570" cy="115" r="5" style = "stroke : black ; stroke-width : 2px ; fill : red" /><!--M droite -->
+<circle cx="570" cy="125" r="5" style = "stroke : black ; stroke-width : 2px ; fill : red" /><!--M droite -->
+<circle cx="495" cy="190" r="5" style = "stroke : black ; stroke-width : 2px ; fill : red" /><!--M bas -->
+<circle cx="505" cy="190" r="5" style = "stroke : black ; stroke-width : 2px ; fill : red" /><!--M bas -->
+<circle cx="495" cy="50" r="5" style = "stroke : black ; stroke-width : 2px ; fill : red" /><!--M haut    -->
+<circle cx="505" cy="50" r="5" style = "stroke : black ; stroke-width : 2px ; fill : red" /><!--M haut    -->
+<animateTransform attributeName="transform" type="rotate" from="0,500,120" to ="360, 500, 120" begin="demarrer4.click" dur="7.5s" repeatCount="2"/> 
+</g>
+<text class = "ligne1" x="493" y="125">Cl</text>
+<g id = "electron22">
+<circle cx="" cy="" r="5" style = "stroke : black ; stroke-width : 2px ; fill : green" /><!--K droite -->
+<animateMotion begin="demarrer4.click" dur="1s" repeatCount="15"><mpath xlink:href="#cheminmolecule3"/> </animateMotion> 
+</g>
+<g id = "electron23">
+<circle cx="" cy="" r="5" style = "stroke : black ; stroke-width : 2px ; fill : red" /><!--L gauche -->
+<animateMotion begin="demarrer4.click" dur="1.5s" repeatCount="10"><mpath xlink:href="#cheminmolecule3"/> </animateMotion> 
+</g>
+<g id = "electron24">
+<circle cx="430" cy="125" r="5" style = "stroke : black ; stroke-width : 2px ; fill : red" /><!--L gauche -->
+</g>
+<g id = "electron25">
+<circle cx="430" cy="115" r="5" style = "stroke : black ; stroke-width : 2px ; fill : green" /><!--L droite -->
+</g>
+<text class = "ligne2" x="200" y="230">Modèle de Lewis</text>
+<text class = "ligne2" x="100" y="275">H</text>
+<circle cx="120" cy="270" r="2" style = "stroke : black ; stroke-width : 2px ; fill : white" />
+<text class = "ligne2" x="250" y="275">Cl</text>
+<path d="M 250,255 L 265,255 " fill ="none" stroke ="black"/>
+<path d="M 250,285 L 265,285 " fill ="none" stroke ="black"/>
+<path d="M 275,275 L 275,260 " fill ="none" stroke ="black"/>
+<circle cx="240" cy="270" r="2" style = "stroke : black ; stroke-width : 2px ; fill : white" />
+<text class = "ligne2" x="410" y="275">H</text>
+<text class = "ligne2" x="430" y="267">_</text>
+<text class = "ligne2" x="450" y="275">Cl</text>
+<path d="M 450,255 L 465,255 " fill ="none" stroke ="black"/>
+<path d="M 450,285 L 465,285 " fill ="none" stroke ="black"/>
+<path d="M 475,275 L 475,260 " fill ="none" stroke ="black"/>
+<text class = "ligne2" x="100" y="325">H</text>
+<text class = "ligne2" x="150" y="325">+</text>
+<text class = "ligne2" x="200" y="325">Cl</text>
+<path d="M230 320 L420 320 L410 315 V325 L420 320" stroke="black" fill="black"  />
+<text class = "ligne2" x="430" y="325">HCl</text>
+</svg></center>
+<center>
+<div id="demarrer4"><input value="Lancer l'animation." onclick ="changeelectron4()" type="button"></div>
+</center><br>
+<rouge>Conseil: regarde la vidéo ci-dessous par e-profs.</rouge><br>
+<a href="https://www.youtube.com/watch?v=kZkDhbsMbzk" title="Schéma de Lewis – Explications   " target="_blank">Vidéo : Schéma de Lewis – Explications    : ( 3 min 30 )</a><br><br>
+<center><sommaire><a href= "Molecule_action.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<div id = "Part5">
+<h2> <souligne> II) Des molécules plus complexes: </souligne></h2>
+<h2> <souligne2> 1) La molécule de dioxygène: </souligne2></h2>
+</div>
+<center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="600" height ="300" style ="border :1px solid black" > 
+<text class = "ligne2" x="200" y="40">Modèle de Bohr</text>
+<path d="M450 100 Q 500 200 550 100 Q 500 00 450 100 Q 400 200 350 100 Q 400 00 450 100" stroke="rgb(255, 248, 220)" fill="none" id ="cheminmolecule5" />
+<circle cx="100" cy="100" r="10" style = "stroke : black ; stroke-width : 2px ; fill : rgb(232, 218, 239) " /><!--Noyau -->
+<circle cx="100" cy="100" r="30" style = "stroke : black ; stroke-width : 2px ; fill : none " /><!--Couche k -->
+<circle cx="100" cy="100" r="50" style = "stroke : black ; stroke-width : 2px ; fill : none " /><!--Couche L -->
+<text class = "ligne1" x="95" y="105">O</text>
+<g id = "electron26">
+<circle cx="95" cy="70" r="5" style = "stroke : black ; stroke-width : 2px ; fill : green" /><!--K haut -->
+<circle cx="105" cy="70" r="5" style = "stroke : black ; stroke-width : 2px ; fill : green" /><!--K haut -->
+<animateTransform attributeName="transform" type="rotate" from="360,100,100" to ="0,100,100" begin="demarrer5.click" dur="1.5s" repeatCount="10"/> 
+</g>
+<g id = "electron27">
+<circle cx="50" cy="95" r="5" style = "stroke : black ; stroke-width : 2px ; fill : green" /><!--L gauche -->
+<circle cx="50" cy="105" r="5" style = "stroke : black ; stroke-width : 2px ; fill : green" /><!--gauche -->
+<circle cx="95" cy="150" r="5" style = "stroke : black ; stroke-width : 2px ; fill : green" /><!--L bas -->
+<circle cx="150" cy="95" r="5" style = "stroke : black ; stroke-width : 2px ; fill : green" /><!--L droite -->
+<circle cx="95" cy="50" r="5" style = "stroke : black ; stroke-width : 2px ; fill : green" /><!--L haut    -->
+<circle cx="105" cy="50" r="5" style = "stroke : black ; stroke-width : 2px ; fill : green" /><!--L haut    -->
+<animateTransform attributeName="transform" type="rotate" from="0,100,100" to ="360, 100, 100" begin="demarrer5.click" dur="1.5s" repeatCount="10"/> 
+</g>
+<circle cx="250" cy="100" r="10" style = "stroke : black ; stroke-width : 2px ; fill : rgb(232, 218, 239) " /><!--Noyau -->
+<circle cx="250" cy="100" r="30" style = "stroke : black ; stroke-width : 2px ; fill : none " /><!--Couche k -->
+<circle cx="250" cy="100" r="50" style = "stroke : black ; stroke-width : 2px ; fill : none " /><!--Couche L -->
+<g id = "electron9">
+<circle cx="245" cy="70" r="5" style = "stroke : black ; stroke-width : 2px ; fill : red" /><!--K haut -->
+<circle cx="255" cy="70" r="5" style = "stroke : black ; stroke-width : 2px ; fill : red" /><!--K haut -->
+<animateTransform attributeName="transform" type="rotate" from="360,250,100" to ="0,250,100" begin="demarrer5.click" dur="1.5s" repeatCount="10"/> 
+</g>
+<g id = "electron28">
+<circle cx="300" cy="95" r="5" style = "stroke : black ; stroke-width : 2px ; fill : red" /><!--L droite -->
+<circle cx="300" cy="105" r="5" style = "stroke : black ; stroke-width : 2px ; fill : red" /><!--L droite -->
+<circle cx="245" cy="150" r="5" style = "stroke : black ; stroke-width : 2px ; fill : red" /><!--L bas -->
+<circle cx="200" cy="95" r="5" style = "stroke : black ; stroke-width : 2px ; fill : red" /><!--L gauche -->
+<circle cx="245" cy="50" r="5" style = "stroke : black ; stroke-width : 2px ; fill : red" /><!--L haut    -->
+<circle cx="255" cy="50" r="5" style = "stroke : black ; stroke-width : 2px ; fill : red" /><!--L haut    -->
+<animateTransform attributeName="transform" type="rotate" from="0,250,100" to ="360, 250, 100" begin="demarrer5.click" dur="1.5s" repeatCount="10"/> 
+</g>
+<text class = "ligne1" x="245" y="105">O</text>
+<circle cx="400" cy="100" r="10" style = "stroke : black ; stroke-width : 2px ; fill : rgb(232, 218, 239) " /><!--Noyau -->
+<circle cx="400" cy="100" r="30" style = "stroke : black ; stroke-width : 2px ; fill : none " /><!--Couche k -->
+<circle cx="400" cy="100" r="50" style = "stroke : black ; stroke-width : 2px ; fill : none " /><!--Couche L -->
+<g id = "electron29">
+<circle cx="395" cy="70" r="5" style = "stroke : black ; stroke-width : 2px ; fill : green" /><!--K haut -->
+<circle cx="405" cy="70" r="5" style = "stroke : black ; stroke-width : 2px ; fill : green" /><!--K haut -->
+<animateTransform attributeName="transform" type="rotate" from="360,400,100" to ="0,400,100" begin="demarrer5.click" dur="15s" repeatCount="1"/>
+</g>
+<g id = "electron30">
+<circle cx="355" cy="125" r="5" style = "stroke : black ; stroke-width : 2px ; fill : green" /><!--L gauche -->
+<circle cx="362" cy="135" r="5" style = "stroke : black ; stroke-width : 2px ; fill : green" /><!--L gauche -->
+
+
+<circle cx="362" cy="65" r="5" style = "stroke : black ; stroke-width : 2px ; fill : green" /><!--L haut    -->
+<circle cx="355" cy="75" r="5" style = "stroke : black ; stroke-width : 2px ; fill : green" /><!--L haut    -->
+<animateTransform attributeName="transform" type="rotate" from="0,400,100" to ="360, 400, 100" begin="demarrer5.click" dur="15s" repeatCount="1"/> 
+</g>
+<circle cx="500" cy="100" r="10" style = "stroke : black ; stroke-width : 2px ; fill : rgb(232, 218, 239) " /><!--Noyau -->
+<circle cx="500" cy="100" r="30" style = "stroke : black ; stroke-width : 2px ; fill : none " /><!--Couche k -->
+<circle cx="500" cy="100" r="50" style = "stroke : black ; stroke-width : 2px ; fill : none " /><!--Couche L -->
+<g id = "electron31">
+<circle cx="495" cy="70" r="5" style = "stroke : black ; stroke-width : 2px ; fill : red" /><!--K haut -->
+<circle cx="505" cy="70" r="5" style = "stroke : black ; stroke-width : 2px ; fill : red" /><!--K haut -->
+<animateTransform attributeName="transform" type="rotate" from="360,500,100" to ="0,500,100" begin="demarrer5.click" dur="15s" repeatCount="1"/> 
+</g>
+<g id = "electron32">
+<circle cx="545" cy="125" r="5" style = "stroke : black ; stroke-width : 2px ; fill : red" /><!--L droite -->
+<circle cx="538" cy="135" r="5" style = "stroke : black ; stroke-width : 2px ; fill : red" /><!--L droite -->
+
+
+<circle cx="538" cy="65" r="5" style = "stroke : black ; stroke-width : 2px ; fill : red" /><!--L haut    -->
+<circle cx="545" cy="75" r="5" style = "stroke : black ; stroke-width : 2px ; fill : red" /><!--L haut    -->
+<animateTransform attributeName="transform" type="rotate" from="0,500,100" to ="360, 500, 100" begin="demarrer5.click" dur="15s" repeatCount="1"/> 
+</g>
+<text class = "ligne1" x="395" y="105">O</text>
+<text class = "ligne1" x="495" y="105">O</text>
+
+<g id = "electron33">
+<circle cx="" cy="" r="5" style = "stroke : black ; stroke-width : 2px ; fill : green" /><!--L droite -->
+<animateMotion begin="demarrer5.click" dur="1s" repeatCount="15"><mpath xlink:href="#cheminmolecule5"/> </animateMotion> 
+</g>
+<g id = "electron34">
+<circle cx="" cy="" r="5" style = "stroke : black ; stroke-width : 2px ; fill : red" /><!--L gauche -->
+<animateMotion begin="demarrer5.click" dur="1.5s" repeatCount="10"><mpath xlink:href="#cheminmolecule5"/> </animateMotion> 
+</g>
+<g id = "electron33b">
+<circle cx="" cy="" r="5" style = "stroke : black ; stroke-width : 2px ; fill : green" /><!--L droite -->
+<animateMotion begin="demarrer5.click" dur="2.5s" repeatCount="7"><mpath xlink:href="#cheminmolecule5"/> </animateMotion> 
+</g>
+<g id = "electron34b">
+<circle cx="" cy="" r="5" style = "stroke : black ; stroke-width : 2px ; fill : red" /><!--L gauche -->
+<animateMotion begin="demarrer5.click" dur="2s" repeatCount="7.5"><mpath xlink:href="#cheminmolecule5"/> </animateMotion> 
+</g>
+<g id = "electron35">
+<circle cx="450" cy="95" r="5" style = "stroke : black ; stroke-width : 2px ; fill : red" /><!--L gauche -->
+<circle cx="450" cy="115" r="5" style = "stroke : black ; stroke-width : 2px ; fill : red" /><!--L bas -->
+</g>
+<g id = "electron36">
+<circle cx="450" cy="85" r="5" style = "stroke : black ; stroke-width : 2px ; fill : green" /><!--L droite -->
+<circle cx="450" cy="105" r="5" style = "stroke : black ; stroke-width : 2px ; fill : green" /><!--L bas -->
+</g>
+<text class = "ligne2" x="200" y="180">Modèle de Lewis</text>
+<text class = "ligne2" x="100" y="225">O</text>
+<path d="M 100,205 L 115,205 " fill ="none" stroke ="black"/>
+<path d="M 90,225 L 90,210 " fill ="none" stroke ="black"/>
+<circle cx="108" cy="235" r="2" style = "stroke : black ; stroke-width : 2px ; fill : white" />
+<circle cx="120" cy="220" r="2" style = "stroke : black ; stroke-width : 2px ; fill : white" />
+<text class = "ligne2" x="250" y="225">O</text>
+<path d="M 250,205 L 265,205 " fill ="none" stroke ="black"/>
+<path d="M 270,225 L 270,210 " fill ="none" stroke ="black"/>
+<circle cx="258" cy="235" r="2" style = "stroke : black ; stroke-width : 2px ; fill : white" />
+<circle cx="240" cy="220" r="2" style = "stroke : black ; stroke-width : 2px ; fill : white" />
+<text class = "ligne2" x="410" y="225">O</text>
+<path d="M 400,215 L 410,205 " fill ="none" stroke ="black"/>
+<path d="M 400,225 L 410,235 " fill ="none" stroke ="black"/>
+<text class = "ligne2" x="430" y="215">_</text>
+<text class = "ligne2" x="430" y="220">_</text>
+<text class = "ligne2" x="450" y="225">O</text>
+<path d="M 465,205 L 475,215 " fill ="none" stroke ="black"/>
+<path d="M 465,235 L 475,225 " fill ="none" stroke ="black"/>
+<text class = "ligne2" x="100" y="275">O</text>
+<text class = "ligne2" x="150" y="275">+</text>
+<text class = "ligne2" x="200" y="275">O</text>
+<path d="M230 270 L420 270 L410 265 V275 L420 270" stroke="black" fill="black"  />
+<text class = "ligne2" x="430" y="275">O</text>
+<text class = "ligne4" x="445" y="275">2</text>
+</svg></center>
+<center>
+<div id="demarrer5"><input value="Lancer l'animation." onclick ="changeelectron5()" type="button"></div>
+</center>
+<h3>
+<rouge>Quatre électrons circulent autour des deux noyaux, ce qui forme une double liaison entre les deux atomes. </rouge>
+</h3>
+<center><sommaire><a href= "Molecule_action.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<div id = "Part6">
+<h2> <souligne2> 2) La molécule de diazote: </souligne2></h2>
+</div>
+<center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="600" height ="300" style ="border :1px solid black" > 
+<text class = "ligne2" x="200" y="40">Modèle de Bohr</text>
+<path d="M445 100 Q 495 200 545 100 Q 495 00 445 100 Q 400 200 350 100 Q 400 00 445 100" stroke="rgb(255, 248, 220)" fill="none" id ="cheminmolecule6" />
+<circle cx="100" cy="100" r="10" style = "stroke : black ; stroke-width : 2px ; fill : rgb(232, 218, 239) " /><!--Noyau -->
+<circle cx="100" cy="100" r="30" style = "stroke : black ; stroke-width : 2px ; fill : none " /><!--Couche k -->
+<circle cx="100" cy="100" r="50" style = "stroke : black ; stroke-width : 2px ; fill : none " /><!--Couche L -->
+<text class = "ligne1" x="95" y="105">N</text>
+<g id = "electron37">
+<circle cx="95" cy="70" r="5" style = "stroke : black ; stroke-width : 2px ; fill : green" /><!--K haut -->
+<circle cx="105" cy="70" r="5" style = "stroke : black ; stroke-width : 2px ; fill : green" /><!--K haut -->
+<animateTransform attributeName="transform" type="rotate" from="360,100,100" to ="0,100,100" begin="demarrer6.click" dur="1.5s" repeatCount="10"/> 
+</g>
+<g id = "electron38">
+
+<circle cx="50" cy="105" r="5" style = "stroke : black ; stroke-width : 2px ; fill : green" /><!--gauche -->
+<circle cx="95" cy="150" r="5" style = "stroke : black ; stroke-width : 2px ; fill : green" /><!--L bas -->
+<circle cx="150" cy="95" r="5" style = "stroke : black ; stroke-width : 2px ; fill : green" /><!--L droite -->
+<circle cx="95" cy="50" r="5" style = "stroke : black ; stroke-width : 2px ; fill : green" /><!--L haut    -->
+<circle cx="105" cy="50" r="5" style = "stroke : black ; stroke-width : 2px ; fill : green" /><!--L haut    -->
+<animateTransform attributeName="transform" type="rotate" from="0,100,100" to ="360, 100, 100" begin="demarrer6.click" dur="1.5s" repeatCount="10"/> 
+</g>
+<circle cx="250" cy="100" r="10" style = "stroke : black ; stroke-width : 2px ; fill : rgb(232, 218, 239) " /><!--Noyau -->
+<circle cx="250" cy="100" r="30" style = "stroke : black ; stroke-width : 2px ; fill : none " /><!--Couche k -->
+<circle cx="250" cy="100" r="50" style = "stroke : black ; stroke-width : 2px ; fill : none " /><!--Couche L -->
+<g id = "electron39">
+<circle cx="245" cy="70" r="5" style = "stroke : black ; stroke-width : 2px ; fill : red" /><!--K haut -->
+<circle cx="255" cy="70" r="5" style = "stroke : black ; stroke-width : 2px ; fill : red" /><!--K haut -->
+<animateTransform attributeName="transform" type="rotate" from="360,250,100" to ="0,250,100" begin="demarrer6.click" dur="1.5s" repeatCount="10"/> 
+</g>
+<g id = "electron40">
+
+<circle cx="300" cy="105" r="5" style = "stroke : black ; stroke-width : 2px ; fill : red" /><!--L droite -->
+<circle cx="245" cy="150" r="5" style = "stroke : black ; stroke-width : 2px ; fill : red" /><!--L bas -->
+<circle cx="200" cy="95" r="5" style = "stroke : black ; stroke-width : 2px ; fill : red" /><!--L gauche -->
+<circle cx="245" cy="50" r="5" style = "stroke : black ; stroke-width : 2px ; fill : red" /><!--L haut    -->
+<circle cx="255" cy="50" r="5" style = "stroke : black ; stroke-width : 2px ; fill : red" /><!--L haut    -->
+<animateTransform attributeName="transform" type="rotate" from="0,250,100" to ="360, 250, 100" begin="demarrer6.click" dur="1.5s" repeatCount="10"/> 
+</g>
+<text class = "ligne1" x="245" y="105">N</text>
+<circle cx="400" cy="100" r="10" style = "stroke : black ; stroke-width : 2px ; fill : rgb(232, 218, 239) " /><!--Noyau -->
+<circle cx="400" cy="100" r="30" style = "stroke : black ; stroke-width : 2px ; fill : none " /><!--Couche k -->
+<circle cx="400" cy="100" r="50" style = "stroke : black ; stroke-width : 2px ; fill : none " /><!--Couche L -->
+<g id = "electron41">
+<circle cx="395" cy="70" r="5" style = "stroke : black ; stroke-width : 2px ; fill : green" /><!--K haut -->
+<circle cx="405" cy="70" r="5" style = "stroke : black ; stroke-width : 2px ; fill : green" /><!--K haut -->
+<animateTransform attributeName="transform" type="rotate" from="360,400,100" to ="0,400,100" begin="demarrer6.click" dur="15s" repeatCount="1"/>
+</g>
+<g id = "electron42">
+<circle cx="350" cy="95" r="5" style = "stroke : black ; stroke-width : 2px ; fill : green" /><!--L gauche -->
+<circle cx="350" cy="105" r="5" style = "stroke : black ; stroke-width : 2px ; fill : green" /><!--L gauche -->
+<animateTransform attributeName="transform" type="rotate" from="0,400,100" to ="360, 400, 100" begin="demarrer6.click" dur="15s" repeatCount="1"/> 
+</g>
+<circle cx="495" cy="100" r="10" style = "stroke : black ; stroke-width : 2px ; fill : rgb(232, 218, 239) " /><!--Noyau -->
+<circle cx="495" cy="100" r="30" style = "stroke : black ; stroke-width : 2px ; fill : none " /><!--Couche k -->
+<circle cx="495" cy="100" r="50" style = "stroke : black ; stroke-width : 2px ; fill : none " /><!--Couche L -->
+</g>
+<g id = "electron43">
+<circle cx="490" cy="70" r="5" style = "stroke : black ; stroke-width : 2px ; fill : red" /><!--K haut -->
+<circle cx="500" cy="70" r="5" style = "stroke : black ; stroke-width : 2px ; fill : red" /><!--K haut -->
+<animateTransform attributeName="transform" type="rotate" from="360,495,100" to ="0,495,100" begin="demarrer6.click" dur="15s" repeatCount="1"/>
+</g>
+<g id = "electron44">
+<circle cx="545" cy="95" r="5" style = "stroke : black ; stroke-width : 2px ; fill : red" /><!--L droite -->
+<circle cx="545" cy="105" r="5" style = "stroke : black ; stroke-width : 2px ; fill : red" /><!--L droite -->
+<animateTransform attributeName="transform" type="rotate" from="0,495,100" to ="360, 495, 100" begin="demarrer6.click" dur="15s" repeatCount="1"/> 
+</g>
+<text class = "ligne1" x="395" y="105">N</text>
+<text class = "ligne1" x="490" y="105">N</text>
+
+<g id = "electron45">
+<circle cx="" cy="" r="5" style = "stroke : black ; stroke-width : 2px ; fill : green" /><!--L droite -->
+<animateMotion begin="demarrer6.click" dur="1s" repeatCount="15"><mpath xlink:href="#cheminmolecule6"/> </animateMotion> 
+</g>
+<g id = "electron46">
+<circle cx="" cy="" r="5" style = "stroke : black ; stroke-width : 2px ; fill : red" /><!--L gauche -->
+<animateMotion begin="demarrer6.click" dur="1.2s" repeatCount="12.5"><mpath xlink:href="#cheminmolecule6"/> </animateMotion> 
+</g>
+<g id = "electron45b">
+<circle cx="" cy="" r="5" style = "stroke : black ; stroke-width : 2px ; fill : green" /><!--L droite -->
+<animateMotion begin="demarrer6.click" dur="1.5s" repeatCount="10"><mpath xlink:href="#cheminmolecule6"/> </animateMotion> 
+</g>
+<g id = "electron46b">
+<circle cx="" cy="" r="5" style = "stroke : black ; stroke-width : 2px ; fill : red" /><!--L gauche -->
+<animateMotion begin="demarrer6.click" dur="2s" repeatCount="7.5"><mpath xlink:href="#cheminmolecule6"/> </animateMotion> 
+</g>
+<g id = "electron45t">
+<circle cx="" cy="" r="5" style = "stroke : black ; stroke-width : 2px ; fill : green" /><!--L droite -->
+<animateMotion begin="demarrer6.click" dur="2.3s" repeatCount="6.5"><mpath xlink:href="#cheminmolecule6"/> </animateMotion> 
+</g>
+<g id = "electron46t">
+<circle cx="" cy="" r="5" style = "stroke : black ; stroke-width : 2px ; fill : red" /><!--L gauche -->
+<animateMotion begin="demarrer6.click" dur="2.5s" repeatCount="6"><mpath xlink:href="#cheminmolecule6"/> </animateMotion> 
+</g>
+<g id = "electron47">
+<circle cx="448" cy="85" r="5" style = "stroke : black ; stroke-width : 2px ; fill : red" /><!--L gauche -->
+<circle cx="448" cy="105" r="5" style = "stroke : black ; stroke-width : 2px ; fill : red" /><!--L bas -->
+<circle cx="448" cy="125" r="5" style = "stroke : black ; stroke-width : 2px ; fill : red" /><!--L bas -->
+</g>
+<g id = "electron48">
+<circle cx="448" cy="75" r="5" style = "stroke : black ; stroke-width : 2px ; fill : green" /><!--L droite -->
+<circle cx="448" cy="95" r="5" style = "stroke : black ; stroke-width : 2px ; fill : green" /><!--L bas -->
+<circle cx="448" cy="115" r="5" style = "stroke : black ; stroke-width : 2px ; fill : green" /><!--L bas -->
+</g>
+<text class = "ligne2" x="200" y="180">Modèle de Lewis</text>
+<text class = "ligne2" x="100" y="225">N</text>
+<path d="M 100,205 L 115,205 " fill ="none" stroke ="black"/>
+<circle cx="92" cy="220" r="2" style = "stroke : black ; stroke-width : 2px ; fill : white" />
+<circle cx="108" cy="235" r="2" style = "stroke : black ; stroke-width : 2px ; fill : white" />
+<circle cx="122" cy="220" r="2" style = "stroke : black ; stroke-width : 2px ; fill : white" />
+<text class = "ligne2" x="250" y="225">N</text>
+<path d="M 250,205 L 265,205 " fill ="none" stroke ="black"/>
+<circle cx="272" cy="220" r="2" style = "stroke : black ; stroke-width : 2px ; fill : white" />
+<circle cx="258" cy="235" r="2" style = "stroke : black ; stroke-width : 2px ; fill : white" />
+<circle cx="240" cy="220" r="2" style = "stroke : black ; stroke-width : 2px ; fill : white" />
+<text class = "ligne2" x="410" y="225">N</text>
+<path d="M 400,210 L 400,225 " fill ="none" stroke ="black"/>
+<text class = "ligne2" x="430" y="210">_</text>
+<text class = "ligne2" x="430" y="215">_</text>
+<text class = "ligne2" x="430" y="220">_</text>
+<text class = "ligne2" x="450" y="225">N</text>
+<path d="M 470,210 L 470,225 " fill ="none" stroke ="black"/>
+<text class = "ligne2" x="100" y="275">N</text>
+<text class = "ligne2" x="150" y="275">+</text>
+<text class = "ligne2" x="200" y="275">N</text>
+<path d="M230 270 L420 270 L410 265 V275 L420 270" stroke="black" fill="black"  />
+<text class = "ligne2" x="430" y="275">N</text>
+<text class = "ligne4" x="445" y="275">2</text>
+</svg></center>
+<center>
+<div id="demarrer6"><input value="Lancer l'animation." onclick ="changeelectron6()" type="button"></div>
+</center>
+<h3>
+<rouge>Six électrons circulent autour des deux noyaux, ce qui forme une triple liaison entre les deux atomes. <br>
+Entre deux atomes, il peut donc y avoir une, deux ou trois liaisons.</rouge>
+</h3>
+<rouge>Conseil: regarde la vidéo ci-dessous par Profponsonnet.</rouge><br>
+<a href="https://www.youtube.com/watch?v=FvdfN1SvW8M&list=PL4xczcLe8Kp7PPNOW_xpN5Btfh1Yq2ior&index=11&t=0s" title="Les liaisons dans une molécule  " target="_blank">Vidéo : Les liaisons dans une molécule  : ( 3 min 30 )</a><br><br>
+<center><sommaire><a href= "Molecule_action.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<div id = "Part7">
+<h2> <souligne> III) La régle de l'octet (du duet). </souligne></h2>
+<h2> <souligne2> 1) La régle de l'octet (du duet): </souligne2></h2>
+</div>
+Les gaz rares ne réagissent pratiquement jamais avec les autres éléments, ceci est dû au fait que leur couche électronique externe est <span class="rouge">complète</span>.
+<center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="550" height ="250" style ="border :1px solid black" > 
+<text class = "ligne2" x="200" y="40">Modèle de Bohr</text>
+<circle cx="100" cy="150" r="10" style = "stroke : black ; stroke-width : 2px ; fill : rgb(232, 218, 239) " /><!--Noyau -->
+<circle cx="100" cy="150" r="30" style = "stroke : black ; stroke-width : 2px ; fill : none " /><!--Couche k -->
+<text class = "ligne1" x="93" y="155">He</text>
+<g id = "electron7">
+<circle cx="95" cy="120" r="5" style = "stroke : black ; stroke-width : 2px ; fill : green" /><!--K haut -->
+<circle cx="105" cy="120" r="5" style = "stroke : black ; stroke-width : 2px ; fill : green" /><!--K haut -->
+<animateTransform attributeName="transform" type="rotate" from="360,100,150" to ="0,100,150" begin="demarrer7.click" dur="7.5s" repeatCount="2"/> 
+</g>
+
+<circle cx="250" cy="150" r="10" style = "stroke : black ; stroke-width : 2px ; fill : rgb(232, 218, 239) " /><!--Noyau -->
+<circle cx="250" cy="150" r="30" style = "stroke : black ; stroke-width : 2px ; fill : none " /><!--Couche k -->
+<circle cx="250" cy="150" r="50" style = "stroke : black ; stroke-width : 2px ; fill : none " /><!--Couche L -->
+
+<g id = "electron9">
+<circle cx="245" cy="120" r="5" style = "stroke : black ; stroke-width : 2px ; fill : red" /><!--K haut -->
+<circle cx="255" cy="120" r="5" style = "stroke : black ; stroke-width : 2px ; fill : red" /><!--K haut -->
+<animateTransform attributeName="transform" type="rotate" from="360,250,150" to ="0,250,150" begin="demarrer7.click" dur="7.5s" repeatCount="2"/> 
+</g>
+<g id = "electron10">
+<circle cx="300" cy="145" r="5" style = "stroke : black ; stroke-width : 2px ; fill : red" /><!--L droite -->
+<circle cx="300" cy="155" r="5" style = "stroke : black ; stroke-width : 2px ; fill : red" /><!--L droite -->
+<circle cx="245" cy="200" r="5" style = "stroke : black ; stroke-width : 2px ; fill : red" /><!--L bas -->
+<circle cx="255" cy="200" r="5" style = "stroke : black ; stroke-width : 2px ; fill : red" /><!--L bas -->
+<circle cx="200" cy="145" r="5" style = "stroke : black ; stroke-width : 2px ; fill : red" /><!--L gauche -->
+<circle cx="200" cy="155" r="5" style = "stroke : black ; stroke-width : 2px ; fill : red" /><!--L gauche -->
+<circle cx="245" cy="100" r="5" style = "stroke : black ; stroke-width : 2px ; fill : red" /><!--L haut    -->
+<circle cx="255" cy="100" r="5" style = "stroke : black ; stroke-width : 2px ; fill : red" /><!--L haut    -->
+<animateTransform attributeName="transform" type="rotate" from="0,250,150" to ="360, 250, 150" begin="demarrer7.click" dur="7.5s" repeatCount="2"/> 
+</g>
+
+<text class = "ligne1" x="243" y="155">Ne</text>
+<circle cx="420" cy="150" r="10" style = "stroke : black ; stroke-width : 2px ; fill : rgb(232, 218, 239) " /><!--Noyau -->
+<circle cx="420" cy="150" r="30" style = "stroke : black ; stroke-width : 2px ; fill : none " /><!--Couche k -->
+<circle cx="420" cy="150" r="50" style = "stroke : black ; stroke-width : 2px ; fill : none " /><!--Couche L -->
+<circle cx="420" cy="150" r="70" style = "stroke : black ; stroke-width : 2px ; fill : none " /><!--Couche M -->
+<g id = "electron11">
+<circle cx="415" cy="120" r="5" style = "stroke : black ; stroke-width : 2px ; fill : green" /><!--K haut -->
+<circle cx="425" cy="120" r="5" style = "stroke : black ; stroke-width : 2px ; fill : green" /><!--K haut -->
+<animateTransform attributeName="transform" type="rotate" from="360,420,150" to ="0,420,150" begin="demarrer7.click" dur="7.5s" repeatCount="2"/>
+</g>
+<g id = "electron12">
+<circle cx="370" cy="145" r="5" style = "stroke : black ; stroke-width : 2px ; fill : green" /><!--L gauche -->
+<circle cx="370" cy="155" r="5" style = "stroke : black ; stroke-width : 2px ; fill : green" /><!--L gauche -->
+<circle cx="415" cy="200" r="5" style = "stroke : black ; stroke-width : 2px ; fill : green" /><!--L bas -->
+<circle cx="425" cy="200" r="5" style = "stroke : black ; stroke-width : 2px ; fill : green" /><!--L bas -->
+<circle cx="415" cy="100" r="5" style = "stroke : black ; stroke-width : 2px ; fill : green" /><!--L haut    -->
+<circle cx="425" cy="100" r="5" style = "stroke : black ; stroke-width : 2px ; fill : green" /><!--L haut    -->
+<circle cx="470" cy="145" r="5" style = "stroke : black ; stroke-width : 2px ; fill : green" /><!--L droite -->
+<circle cx="470" cy="155" r="5" style = "stroke : black ; stroke-width : 2px ; fill : green" /><!--L droite -->
+<animateTransform attributeName="transform" type="rotate" from="0,420,150" to ="360, 420, 150" begin="demarrer7.click" dur="7.5s" repeatCount="2"/> 
+</g>
+<g id = "electron12b">
+<circle cx="350" cy="145" r="5" style = "stroke : black ; stroke-width : 2px ; fill : green" /><!--M gauche -->
+<circle cx="350" cy="155" r="5" style = "stroke : black ; stroke-width : 2px ; fill : green" /><!--M gauche -->
+<circle cx="415" cy="220" r="5" style = "stroke : black ; stroke-width : 2px ; fill : green" /><!--M bas -->
+<circle cx="425" cy="220" r="5" style = "stroke : black ; stroke-width : 2px ; fill : green" /><!--M bas -->
+<circle cx="415" cy="80" r="5" style = "stroke : black ; stroke-width : 2px ; fill : green" /><!--M haut    -->
+<circle cx="425" cy="80" r="5" style = "stroke : black ; stroke-width : 2px ; fill : green" /><!--M haut    -->
+<circle cx="490" cy="145" r="5" style = "stroke : black ; stroke-width : 2px ; fill : green" /><!--M droite -->
+<circle cx="490" cy="155" r="5" style = "stroke : black ; stroke-width : 2px ; fill : green" /><!--M droite -->
+<animateTransform attributeName="transform" type="rotate" from="360,420,150" to ="0, 420, 150" begin="demarrer7.click" dur="7.5s" repeatCount="2"/> 
+</g>
+<text class = "ligne1" x="413" y="155">Ar</text>
+</svg></center>
+<center>
+<div id="demarrer7"><input value="Lancer l'animation."  type="button"></div>
+</center>
+<h3>
+Hormis l’hélium qui ne contient que <span class="rouge">&nbsp;&nbsp;2&nbsp;&nbsp;</span> électrons, le néon et l’argon contiennent sur leur dernière couche <span class="rouge">&nbsp;&nbsp;8&nbsp;&nbsp;</span> 
+électrons. Tous les atomes souhaitent acquérir la structure du gaz rare qui est sur la même ligne qu’eux, 
+c’est pourquoi ils voudront (sauf l’hydrogène) avoir 8 électrons sur leur dernière couche et l’on dit qu’ils 
+satisfont <span class="rouge">à la règle de l’Octet, et à la règle du duet pour l’hydrogène</span>. Pour y parvenir, 
+les atomes mettront en commun leurs électrons célibataires. <rouge>Le nombre maximum de liaisons que l'on peut avoir entre deux atomes est trois.</rouge>
+</h3>
+<center><sommaire><a href= "Molecule_action.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<div id = "Part8">
+<h2> <souligne2> 2) La valence de l'atome: </souligne2></h2>
+</div>
+<h3>
+C’est le nombre <span class="rouge">de doublets qu’un atome partage avec ses voisins</span>.<br>
+Exemple :<br>
+<decale>La valence du carbone est <span class="rouge">&nbsp;&nbsp;&nbsp;4&nbsp;&nbsp;&nbsp;</span></decale><br>
+<decale>La valence de l'hydrogène est <span class="rouge">&nbsp;&nbsp;&nbsp;1&nbsp;&nbsp;&nbsp; </span></decale><br>
+<decale>La valence de l'oxygène est <span class="rouge">&nbsp;&nbsp;&nbsp;2&nbsp;&nbsp;&nbsp;</span></decale><br>
+<decale>La valence l'azote est <span class="rouge">&nbsp;&nbsp;&nbsp;3&nbsp;&nbsp;&nbsp;</span></decale><br><br>
+<rouge>On peut dire en fait que la valence correspond au nombre d'électrons célibataires qui peuvent être mis en commun pour réaliser une liaison de covalence.</rouge>
+</h3>
+<rouge>Conseil: regarde la vidéo ci-dessous par Le Lab’ STL .</rouge><br>
+<a href="https://www.youtube.com/watch?v=BGzfLwdLfps" title="Liaison covalente   " target="_blank">Vidéo : Liaison covalente   : ( 7 min 07 )</a><br><br>
+<center><sommaire><a href= "Molecule_action.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<div id = "Part9">
+<h2> <souligne> IV) Formule moléculaire </souligne></h2>
+</div>
+<h3>
+La formule moléculaire d’un corps pur indique <span class="rouge">la nature</span> et <span class="rouge">le nombre des atomes</span> constitutifs de la molécule.
+</h3>
+<rouge>Conseil: regarde la vidéo ci-dessous par Romain Bourdel-Chapuzot  .</rouge><br>
+<a href="https://www.youtube.com/watch?v=EThM1doqo_A" title="Les formules chimiques  " target="_blank">Vidéo : Les formules chimiques   : ( 5 min 22 )</a><br><br>
+<center><table>
+	<tr>
+	<td>Exemple C<sub>2</sub>H<sub>6</sub>O</td>
+	<td><img src="images/C2H6Obaton.jpg" alt="C2H6Obaton.jpg" id="C2H6Obaton"></td>
+	<td><img src="images/C2H6Oboule.jpg" alt="C2H6Oboule.jpg" id="C2H6Oboule"></td>
+	</tr>
+</table></center>
+<h1>* Les molécules ci-dessus ont été dessinées avec le logiciel Avogadro qui est un logiciel gratuit que l’on trouve sur internet.</h1>
+<h3>
+Cette molécule est composée de <span class="rouge">&nbsp;&nbsp;2&nbsp;&nbsp;</span> atomes de carbone, de <span class="rouge">&nbsp;&nbsp;6&nbsp;&nbsp;</span> atomes d’hydrogène et 
+d’<span class="rouge">un</span> atome d’oxygène.<br><br>
+<rouge><u>Règle :</u> L’indice situé en bas et à droite du symbole d’un élément indique le nombre d’atomes de cet élément présents dans la molécule.
+L’absence d’indice signifie qu’il n’y a qu’un seul atome de l’élément correspondant dans la molécule.</rouge>
+</h3>
+<center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="350" height ="200" style ="border :1px solid black" > 
+<text class = "ligne3" x="110" y="40">2</text>
+<text class = "ligne3" x="140" y="40">H</text>
+<text class = "ligne2" x="168" y="40">2</text>
+<text class = "ligne3" x="180" y="40">O</text>
+<path d="M 110,42 L 70,70 " fill ="none" stroke ="black"/>
+<path d="M 168,42 L 110,130 " fill ="none" stroke ="black"/>
+<path d="M 210,42 L 250,70 " fill ="none" stroke ="black"/>
+<text class = "ligne1" x="30" y="80">Nombre</text>
+<text class = "ligne1" x="20" y="100">de molécules</text>
+<text class = "ligne1" x="60" y="140">Nombre d’atomes</text>
+<text class = "ligne1" x="60" y="160">d'hydrogène contenu</text>
+<text class = "ligne1" x="60" y="180">dans la molécules</text>
+<text class = "ligne1" x="190" y="80">Nombre d’atomes</text>
+<text class = "ligne1" x="190" y="100">d'oxygène contenu</text>
+<text class = "ligne1" x="190" y="120">dans la molécules</text>
+</svg></center>
+<h3>
+2 H<sub>2</sub>O indique que l’on a <span class="rouge">&nbsp;&nbsp;2&nbsp;&nbsp;</span> molécules d’eau qui contiennent chacune <span class="rouge">&nbsp;&nbsp;2&nbsp;&nbsp;</span> 
+atomes d’hydrogène et <span class="rouge">&nbsp;&nbsp;1&nbsp;&nbsp;</span> atome d’oxygène soit au total <span class="rouge">&nbsp;&nbsp;4&nbsp;&nbsp;</span> 
+hydrogènes et <span class="rouge">&nbsp;&nbsp;2&nbsp;&nbsp;</span> oxygènes.
+</h3>
+<h3>
+<ul>Il existe plusieurs types de formules moléculaires :</ul>
+<li> La formule <span class="rouge">brute</span> :	<decale>Exemple : C<sub>2</sub>H<sub>6</sub></decale> &nbsp;&nbsp;<rouge>Elle met en évidence les atomes et leur nombre.</rouge>
+<li> La formule <span class="rouge">semi-développée</span> : <decale>Exemple : CH<sub>3</sub> - CH<sub>3</sub></decale>&nbsp;&nbsp;<rouge>Elle met en évidence les liaisons entre les carbones.</rouge>
+<li> La formule <span class="rouge">développée</span> :&nbsp;&nbsp;<rouge>Elle met en évidence toutes les liaisons entre les atomes.</rouge>
+
+<center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="200" height ="100" style ="border :0px solid black" > 
+<text class = "ligne1" x="30" y="50">H</text>
+<path d="M 50,45 L 60,45 " fill ="none" stroke ="black"/>
+<path d="M 75,35 L 75,25 " fill ="none" stroke ="black"/>
+<text class = "ligne1" x="70" y="15">H</text>
+<path d="M 75,55 L 75,65 " fill ="none" stroke ="black"/>
+<text class = "ligne1" x="70" y="85">H</text>
+<text class = "ligne1" x="70" y="50">C</text>
+<path d="M 90,45 L 100,45 " fill ="none" stroke ="black"/>
+<text class = "ligne1" x="110" y="50">C</text>
+<path d="M 115,35 L 115,25 " fill ="none" stroke ="black"/>
+<text class = "ligne1" x="110" y="15">H</text>
+<path d="M 115,55 L 115,65 " fill ="none" stroke ="black"/>
+<text class = "ligne1" x="110" y="85">H</text>
+<path d="M 130,45 L 140,45 " fill ="none" stroke ="black"/>
+<text class = "ligne1" x="150" y="50">H</text>
+</svg></center>
+</h3>
+<rouge>Conseil: regarde la vidéo ci-dessous par Profponsonnet  .</rouge><br>
+<a href="https://www.youtube.com/watch?v=hJ4OucSg1Ls&list=PL4xczcLe8Kp7PPNOW_xpN5Btfh1Yq2ior&index=11" title="Représentation d’une molécule  " target="_blank">Vidéo : Représentation d’une molécule   : ( 4 min 14 )</a><br><br>
+<rouge>Conseil: regarde la vidéo ci-dessous par Paul Olivier  .</rouge><br>
+<a href="https://www.youtube.com/watch?v=yRZxFKbLSvg" title="Comprendre la formule chimique d’une molécule " target="_blank">Vidéo : Comprendre la formule chimique d’une molécule  : ( 3 min 28 )</a><br><br>
+<center><p class="consigne"><U>Exercice :</U> Construire les molécules suivant le modèle de Bohr: &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+Le corrigé ne fera apparaitre qu'une image. Il suffit de passer la souris sur le mot solution sans cliquer pour voir cette image.
+</p></center>
+<rouge>Conseil: regarde la vidéo ci-dessous par e-profs  .</rouge><br>
+<a href="https://www.youtube.com/watch?v=bmV-Tbv2Me8" title="Schéma de Lewis " target="_blank">Vidéo : Schéma de Lewis  : ( 4 min 33 )</a><br><br>
+<center><p class="consigne"><U>Exercice :</U> Construire les molécules suivant le modèle de Bohr: &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+<center><table>
+	<tr>
+	<td>CH<sub>3</sub>Cl</td>
+	<td><a href="Molecule_action.html">Solution<span><img src="images/CH3Clbaton.jpg" alt="CH3Clbaton.jpg" id="CH3Clbaton"></span></a></td>
+	<td><a href="Molecule_action.html">Solution<span><img src="images/CH3Clboule.jpg" alt="CH3Clboule.jpg" id="CH3Clboule"></span></a></td>
+	</tr>
+	<tr>
+	<td>CCl<sub>4</sub></td>
+	<td><a href="Molecule_action.html">Solution<span><img src="images/CCl4baton.jpg" alt="CCl4baton.jpg" id="CCl4baton"></span></a></td>
+	<td><a href="Molecule_action.html">Solution<span><img src="images/CCl4boule.jpg" alt="CCl4boule.jpg" id="CCl4boule"></span></a></td>
+	</tr>
+	<tr>
+	<td>NH<sub>3</sub></td>
+	<td><a href="Molecule_action.html">Solution<span><img src="images/NH3baton.jpg" alt="NH3baton.jpg" id="NH3baton"></span></a></td>
+	<td><a href="Molecule_action.html">Solution<span><img src="images/NH3boule.jpg" alt="NH3boule.jpg" id="NH3boule"></span></a></td>
+	</tr>
+	<tr>
+	<td>CO<sub>2</sub></td>
+	<td><a href="Molecule_action.html">Solution<span><img src="images/CO2baton.jpg" alt="CO2baton.jpg" id="CO2baton"></span></a></td>
+	<td><a href="Molecule_action.html">Solution<span><img src="images/CO2boule.jpg" alt="CO2boule.jpg" id="CO2boule"></span></a></td>
+	</tr>
+</table></center><br>
+<center><sommaire><a href= "Molecule_action.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<div id = "Part10">
+<h2> <souligne> V) Le modèle moléculaire: </souligne></h2>
+</div>
+<h3>
+Pour représenter les atomes, on utilise des boules de couleurs différentes, appelées modèle atomique. 
+Chaque atome possède une couleur caractéristique :
+</h3>
+<h7></p></center>
+<center><table>
+	<tr>
+	<th>Nature <br> de l'atome</td>
+	<td>Hydrogène</td>
+	<td>Carbone</td>
+	<td>Oxygène</td>
+	<td>Soufre</td>
+	<td>Chlore</td>
+	<td>Azote</td>
+	</tr>
+	<tr>
+	<th>Couleur <br>de la boule</td>
+	<td>blanche</td>
+	<td>noire</td>
+	<td>rouge</td>
+	<td>jaune</td>
+	<td>verte</td>
+	<td>bleue</td>
+	</tr>
+	<tr>
+	<th>Vue</td>
+	<td><img src="images/Hboule.jpg" alt="Hboule.jpg" id="Hboule"></td>
+	<td><img src="images/Cboule.jpg" alt="Cboule.jpg" id="Cboule"></td>
+	<td><img src="images/Oboule.jpg" alt="Oboule.jpg" id="Oboule"></td>
+	<td><img src="images/Sboule.jpg" alt="Sboule.jpg" id="Sboule"></td>
+	<td><img src="images/Clboule.jpg" alt="Clboule.jpg" id="Clboule"></td>
+	<td><img src="images/Nboule.jpg" alt="Nboule.jpg" id="Nboule"></td>
+	</tr>
+</table></center></h7>
+<h3>
+Plusieurs représentations sont possibles, en faisant apparaître les liaisons, ou un modèle plus compact. 
+Chaque molécule est ici représentée deux fois. 
+</h3>
+<center><p class="consigne"><U>Exercice: </U>Compléter le tableau en écrivant sous chaque molécule la formule de celle-ci.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+On ne mettra dans une case que le symbole d'un atome avec une ou deux lettre ou le nombre d'atome correspondant. <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<input value="Correction" onclick="correction1()" type="button"> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form1">
+<center><table>
+	<tr>
+	<td><img src="images/HClbaton.jpg" alt="HClbaton.jpg" id="HClbaton"></td>
+	<td><img src="images/NH3baton.jpg" alt="NH3baton.jpg" id="NH3baton"></td>
+	<td><img src="images/H2Obaton.jpg" alt="H2Obaton.jpg" id="H2Obaton"></td>
+	<td><img src="images/CO2baton.jpg" alt="CO2baton.jpg" id="CO2baton"></td>
+	</tr>
+	<tr>
+	<td>La molécule de chlorure d'hydrogène</td>
+	<td>La molécule d'ammoniac</td>
+	<td>La molécule d'eau</td>
+	<td>La molécule de dioxyde de carbone</td>
+	</tr>
+	<tr>
+	<td><img src="images/HClboule.jpg" alt="HClboule.jpg" id="HClboule"></td>
+	<td><img src="images/NH3boule.jpg" alt="NH3boule.jpg" id="NH3boule"></td>
+	<td><img src="images/H2Oboule.jpg" alt="H2Oboule.jpg" id="H2Oboule"></td>
+	<td><img src="images/CO2boule.jpg" alt="CO2boule.jpg" id="CO2boule"></td>
+	</tr>
+	<tr>
+	<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="1" size="1";>
+	<input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2";></td>
+	<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="1" size="1";>
+	<input style = "text-align: center" onfocus='this.value = ""' maxlength="1" size="1";>
+	<sub><input style = "text-align: center" onfocus='this.value = ""' maxlength="1" size="1";></sub></td>
+	<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="1" size="1";>
+	<sub><input style = "text-align: center" onfocus='this.value = ""' maxlength="1" size="1";></sub>
+	<input style = "text-align: center" onfocus='this.value = ""' maxlength="1" size="1";></td>
+	<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="1" size="1";>
+	<input style = "text-align: center" onfocus='this.value = ""' maxlength="1" size="1";>
+	<sub><input style = "text-align: center" onfocus='this.value = ""' maxlength="1" size="1";></sub></td>
+	</tr>
+</table></center></form></h7><br>
+<rouge>Conseil: regarde la vidéo ci-dessous par Paul Olivier  .</rouge><br>
+<a href="https://www.youtube.com/watch?v=3nmxug62vmA&feature=youtu.be" title="Molécules et formules chimiques  " target="_blank">Vidéo : Molécules et formules chimiques   : ( 3 min 57 )</a><br><br>
+<center><p class="consigne"><U>Exercice: </U>Compléter le tableau. Toutes les cases doivent contenir un chiffre ou un nombre.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<input value="Correction" onclick="correction2()" type="button"> 
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</p></center>
+<form name="form2">
+<center><table>
+	<tr>
+	<th>Molécule</th>
+	<th>Nombre de molécules</th>
+	<th>Nombre d'atomes d'hydogène</th>
+	<th>Nombre d'atomes de carbone</th>
+	<th>Nombre d'atomes d'oxygène</th>
+	<th>Nombre d'atomes de soufre</th>
+	</tr>
+	<tr>
+	<th>3C<sub>4</sub>H<sub>6</sub>O</th>
+	<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="1" size="1";></td>
+	<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2";></td>
+	<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2";></td>
+	<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="1" size="1";></td>
+	<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="1" size="1";></td>
+	</tr>
+	<tr>
+	<th>C<sub>2</sub>H<sub>2</sub>O<sub>4</sub></th>
+	<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="1" size="1";></td>
+	<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="1" size="1";></td>
+	<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="1" size="1";></td>
+	<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="1" size="1";></td>
+	<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="1" size="1";></td>
+	</tr>
+	<tr>
+	<th>2C<sub>2</sub>H<sub>6</sub>S</th>
+	<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="1" size="1";></td>
+	<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2";></td>
+	<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="1" size="1";></td>
+	<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="1" size="1";></td>
+	<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="1" size="1";></td>
+	</tr>
+	<tr>
+	<th>3C<sub>8</sub>H<sub>18</sub></th>
+	<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="1" size="1";></td>
+	<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2";></td>
+	<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2";></td>
+	<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="1" size="1";></td>
+	<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="1" size="1";></td>
+	</tr>
+	<tr>
+	<th>H<sub>2</sub>SO<sub>4</sub></th>
+	<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="1" size="1";></td>
+	<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="1" size="1";></td>
+	<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="1" size="1";></td>
+	<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="1" size="1";></td>
+	<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="1" size="1";></td>
+	</tr>
+	<tr>
+	<th>4C<sub>6</sub>H<sub>13</sub>O</th>
+	<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="1" size="1";></td>
+	<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2";></td>
+	<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2";></td>
+	<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="1" size="1";></td>
+	<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="1" size="1";></td>
+	</tr>
+</table></center></form>
+<center><sommaire><a href= "Molecule_action.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<br><br><br><br><br><br><br>
+</body>
+
+
+</html>

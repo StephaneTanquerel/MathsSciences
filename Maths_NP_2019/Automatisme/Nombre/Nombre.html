@@ -1,0 +1,832 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html lang="fr">
+<?xml version="1.0" encoding="utf-8"?> 
+<head>
+ <meta charset="utf-8" />
+        <link rel="stylesheet" href="Stylenombre.css" />
+  <title>Nombres et calculs.</title>
+
+  <script type="text/javascript">
+   
+  function OnDragStart (target, evt)
+    {
+      evt.dataTransfer.effectAllowed = "copy";
+      evt.dataTransfer.setData("IdElement", target.id);
+      return false;
+    } 
+    function OnDropTarget (target, evt) {
+      var id = evt.dataTransfer.getData("IdElement");
+      evt.dataTransfer.dropEffect = "copy";
+      target.replaceChild(document.getElementById(id).cloneNode(true), target.childNodes[0]);
+      evt.preventDefault();
+      return false;  
+    }
+    function OnDropTargetOutils (target, evt){
+    	var image = new Image();
+    	image.src = localStorage.getItem('SrcCarte');
+    	image.id = localStorage.getItem('IdCarte');
+     	target.replaceChild(image, target.childNodes[0]);
+      	evt.preventDefault();
+      	return false;  
+    } 
+  
+function OuvrirFenetre(page) 
+	{
+	window.open(page,"popup","scrollbars=yes,left=50,width=400,height=500,");
+	}
+function fermer() { 
+	opener=self; 
+	self.close(); 
+	} 
+  
+function FuncBtnOver(Btn){
+if (Btn.className != 'FuncButtonDown'){Btn.className = 'FuncButtonUp';}
+}
+function FuncBtnOut(Btn){
+Btn.className = 'FuncButton';
+}
+function FuncBtnDown(Btn){
+Btn.className = 'FuncButtonDown';
+}
+function noVirgule(obj)
+{
+obj.value=obj.value.replace(/,/g,'.');
+obj.value=obj.value.replace(/ /g,'');
+}
+
+
+function correction1(){
+		if (document.form1.elements[0].value == "ex18") {document.form1.elements[0].style.color ="black"}
+		else {document.form1.elements[0].style.color ="red"};
+		if (document.form1.elements[1].value == "ex14") {document.form1.elements[1].style.color ="black"}
+		else {document.form1.elements[1].style.color ="red"};
+		if (document.form1.elements[2].value == "ex19") {document.form1.elements[2].style.color ="black"}
+		else {document.form1.elements[2].style.color ="red"};
+		if (document.form1.elements[3].value == "ex13") {document.form1.elements[3].style.color ="black"}
+		else {document.form1.elements[3].style.color ="red"};
+		if (document.form1.elements[4].value == "ex12") {document.form1.elements[4].style.color ="black"}
+		else {document.form1.elements[4].style.color ="red"};
+		if (document.form1.elements[5].value == "ex16") {document.form1.elements[5].style.color ="black"}
+		else {document.form1.elements[5].style.color ="red"};
+		if (document.form1.elements[6].value == "ex15") {document.form1.elements[6].style.color ="black"}
+		else {document.form1.elements[6].style.color ="red"};
+		if (document.form1.elements[7].value == "ex11") {document.form1.elements[7].style.color ="black"}
+		else {document.form1.elements[7].style.color ="red"};
+		if (document.form1.elements[8].value == "ex120") {document.form1.elements[8].style.color ="black"}
+		else {document.form1.elements[8].style.color ="red"};
+		if (document.form1.elements[9].value == "ex17") {document.form1.elements[9].style.color ="black"}
+		else {document.form1.elements[9].style.color ="red"};
+		if ((document.form1.elements[0].value == "ex18") && (document.form1.elements[1].value == "ex14")
+		&& (document.form1.elements[2].value == "ex19") && (document.form1.elements[3].value == "ex13") 
+		&& (document.form1.elements[4].value == "ex12") && (document.form1.elements[5].value == "ex16")
+		&& (document.form1.elements[6].value == "ex15") && (document.form1.elements[7].value == "ex11")
+		&& (document.form1.elements[8].value == "ex120") && (document.form1.elements[9].value == "ex17")){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}	
+function correction2(){
+		if (document.form2.elements[0].value == "ex22") {document.form2.elements[0].style.color ="black"}
+		else {document.form2.elements[0].style.color ="red"};
+		if (document.form2.elements[1].value == "ex23") {document.form2.elements[1].style.color ="black"}
+		else {document.form2.elements[1].style.color ="red"};
+		if (document.form2.elements[2].value == "ex28") {document.form2.elements[2].style.color ="black"}
+		else {document.form2.elements[2].style.color ="red"};
+		if (document.form2.elements[3].value == "ex23") {document.form2.elements[3].style.color ="black"}
+		else {document.form2.elements[3].style.color ="red"};
+		if (document.form2.elements[4].value == "ex22") {document.form2.elements[4].style.color ="black"}
+		else {document.form2.elements[4].style.color ="red"};
+		if (document.form2.elements[5].value == "ex25") {document.form2.elements[5].style.color ="black"}
+		else {document.form2.elements[5].style.color ="red"};
+		if (document.form2.elements[6].value == "ex28") {document.form2.elements[6].style.color ="black"}
+		else {document.form2.elements[6].style.color ="red"};
+		if (document.form2.elements[7].value == "ex25") {document.form2.elements[7].style.color ="black"}
+		else {document.form2.elements[7].style.color ="red"};
+		if (document.form2.elements[8].value == "ex22") {document.form2.elements[8].style.color ="black"}
+		else {document.form2.elements[8].style.color ="red"};
+		if (document.form2.elements[9].value == "ex24") {document.form2.elements[9].style.color ="black"}
+		else {document.form2.elements[9].style.color ="red"};
+		if (document.form2.elements[10].value == "ex28") {document.form2.elements[10].style.color ="black"}
+		else {document.form2.elements[10].style.color ="red"};
+		if (document.form2.elements[11].value == "ex24") {document.form2.elements[11].style.color ="black"}
+		else {document.form2.elements[11].style.color ="red"};
+		if (document.form2.elements[12].value == "ex21") {document.form2.elements[12].style.color ="black"}
+		else {document.form2.elements[12].style.color ="red"};
+		if (document.form2.elements[13].value == "ex24") {document.form2.elements[13].style.color ="black"}
+		else {document.form2.elements[13].style.color ="red"};
+		if (document.form2.elements[14].value == "ex27") {document.form2.elements[14].style.color ="black"}
+		else {document.form2.elements[14].style.color ="red"};
+		if (document.form2.elements[15].value == "ex24") {document.form2.elements[15].style.color ="black"}
+		else {document.form2.elements[15].style.color ="red"};
+		if (document.form2.elements[16].value == "ex21") {document.form2.elements[16].style.color ="black"}
+		else {document.form2.elements[16].style.color ="red"};
+		if (document.form2.elements[17].value == "ex26") {document.form2.elements[17].style.color ="black"}
+		else {document.form2.elements[17].style.color ="red"};
+		if (document.form2.elements[18].value == "ex27") {document.form2.elements[18].style.color ="black"}
+		else {document.form2.elements[18].style.color ="red"};
+		if (document.form2.elements[19].value == "ex26") {document.form2.elements[19].style.color ="black"}
+		else {document.form2.elements[19].style.color ="red"};
+		if ((document.form2.elements[0].value == "ex22") && (document.form2.elements[1].value == "ex23")
+		&& (document.form2.elements[2].value == "ex28") && (document.form2.elements[3].value == "ex23")
+		&& (document.form2.elements[4].value == "ex22") && (document.form2.elements[5].value == "ex25")
+		&& (document.form2.elements[6].value == "ex28") && (document.form2.elements[7].value == "ex25")
+		&& (document.form2.elements[8].value == "ex22") && (document.form2.elements[9].value == "ex24")
+		&& (document.form2.elements[10].value == "ex28") && (document.form2.elements[11].value == "ex24")
+		&& (document.form2.elements[12].value == "ex21") && (document.form2.elements[13].value == "ex24")
+		&& (document.form2.elements[14].value == "ex27") && (document.form2.elements[15].value == "ex24")
+		&& (document.form2.elements[16].value == "ex21") && (document.form2.elements[17].value == "ex26")
+		&& (document.form2.elements[18].value == "ex27") && (document.form2.elements[19].value == "ex26")){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}	
+function correction3(){
+		if (document.form3.elements[0].value == -12) {document.form3.elements[0].style.color ="black"}
+		else {document.form3.elements[0].style.color ="red"};
+		if (document.form3.elements[1].value == 22) {document.form3.elements[1].style.color ="black"}
+		else {document.form3.elements[1].style.color ="red"};
+		if (document.form3.elements[2].value == -18) {document.form3.elements[2].style.color ="black"}
+		else {document.form3.elements[2].style.color ="red"};
+		if (document.form3.elements[3].value == -13) {document.form3.elements[3].style.color ="black"}
+		else {document.form3.elements[3].style.color ="red"};
+		if (document.form3.elements[4].value == 0) {document.form3.elements[4].style.color ="black"}
+		else {document.form3.elements[4].style.color ="red"};
+		if (document.form3.elements[5].value == -7) {document.form3.elements[5].style.color ="black"}
+		else {document.form3.elements[5].style.color ="red"};
+		if (document.form3.elements[6].value == -10) {document.form3.elements[6].style.color ="black"}
+		else {document.form3.elements[6].style.color ="red"};
+		if (document.form3.elements[7].value == 20) {document.form3.elements[7].style.color ="black"}
+		else {document.form3.elements[7].style.color ="red"};
+		if ((document.form3.elements[0].value == -12) && (document.form3.elements[1].value == 22)
+		&& (document.form3.elements[2].value == -18) && (document.form3.elements[3].value == -13) 
+		&& (document.form3.elements[4].value == 0) && (document.form3.elements[5].value == -7)
+		&& (document.form3.elements[6].value == -10) && (document.form3.elements[7].value == 20)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction4(){
+		if (document.form4.elements[0].value == 6) {document.form4.elements[0].style.color ="black"}
+		else {document.form4.elements[0].style.color ="red"};
+		if (document.form4.elements[1].value == 12) {document.form4.elements[1].style.color ="black"}
+		else {document.form4.elements[1].style.color ="red"};
+		if (document.form4.elements[2].value == -6) {document.form4.elements[2].style.color ="black"}
+		else {document.form4.elements[2].style.color ="red"};
+		if (document.form4.elements[3].value == 31) {document.form4.elements[3].style.color ="black"}
+		else {document.form4.elements[3].style.color ="red"};
+		if (document.form4.elements[4].value == 27) {document.form4.elements[4].style.color ="black"}
+		else {document.form4.elements[4].style.color ="red"};
+		if (document.form4.elements[5].value == 4) {document.form4.elements[5].style.color ="black"}
+		else {document.form4.elements[5].style.color ="red"};
+		if (document.form4.elements[6].value == 19) {document.form4.elements[6].style.color ="black"}
+		else {document.form4.elements[6].style.color ="red"};
+		if (document.form4.elements[7].value == 24) {document.form4.elements[7].style.color ="black"}
+		else {document.form4.elements[7].style.color ="red"};
+		if (document.form4.elements[8].value == -5) {document.form4.elements[8].style.color ="black"}
+		else {document.form4.elements[8].style.color ="red"};
+		if (document.form4.elements[9].value == 24) {document.form4.elements[9].style.color ="black"}
+		else {document.form4.elements[9].style.color ="red"};
+		if (document.form4.elements[10].value == 24) {document.form4.elements[10].style.color ="black"}
+		else {document.form4.elements[10].style.color ="red"};
+		if (document.form4.elements[11].value == 0) {document.form4.elements[11].style.color ="black"}
+		else {document.form4.elements[11].style.color ="red"};
+		if ((document.form4.elements[0].value == 6) && (document.form4.elements[1].value == 12)
+		&& (document.form4.elements[2].value == -6) && (document.form4.elements[3].value == 31)
+		&& (document.form4.elements[4].value == 27) && (document.form4.elements[5].value == 4)
+		&& (document.form4.elements[6].value == 19) && (document.form4.elements[7].value == 24)
+		&& (document.form4.elements[8].value == -5) && (document.form4.elements[9].value == 24)
+		&& (document.form4.elements[10].value == 24) && (document.form4.elements[11].value == 0)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction5(){
+		if (document.form5.elements[0].value == 17) {document.form5.elements[0].style.color ="black"}
+		else {document.form5.elements[0].style.color ="red"};
+		if (document.form5.elements[1].value == "+") {document.form5.elements[1].style.color ="black"}
+		else {document.form5.elements[1].style.color ="red"};
+		if (document.form5.elements[2].value == 3) {document.form5.elements[2].style.color ="black"}
+		else {document.form5.elements[2].style.color ="red"};
+		if (document.form5.elements[3].value == "-") {document.form5.elements[3].style.color ="black"}
+		else {document.form5.elements[3].style.color ="red"};
+		if (document.form5.elements[4].value == 2) {document.form5.elements[4].style.color ="black"}
+		else {document.form5.elements[4].style.color ="red"};
+		if (document.form5.elements[5].value == "+") {document.form5.elements[5].style.color ="black"}
+		else {document.form5.elements[5].style.color ="red"};
+		if (document.form5.elements[6].value == 5) {document.form5.elements[6].style.color ="black"}
+		else {document.form5.elements[6].style.color ="red"};
+		if (document.form5.elements[7].value == 25) {document.form5.elements[7].style.color ="black"}
+		else {document.form5.elements[7].style.color ="red"};
+		if (document.form5.elements[8].value == 2) {document.form5.elements[8].style.color ="black"}
+		else {document.form5.elements[8].style.color ="red"};
+		if (document.form5.elements[9].value == 23) {document.form5.elements[9].style.color ="black"}
+		else {document.form5.elements[9].style.color ="red"};
+		if (document.form5.elements[10].value == -22) {document.form5.elements[10].style.color ="black"}
+		else {document.form5.elements[10].style.color ="red"};
+		if (document.form5.elements[11].value == "-") {document.form5.elements[11].style.color ="black"}
+		else {document.form5.elements[11].style.color ="red"};
+		if (document.form5.elements[12].value == 11) {document.form5.elements[12].style.color ="black"}
+		else {document.form5.elements[12].style.color ="red"};
+		if (document.form5.elements[13].value == "+") {document.form5.elements[13].style.color ="black"}
+		else {document.form5.elements[13].style.color ="red"};
+		if (document.form5.elements[14].value == 5) {document.form5.elements[14].style.color ="black"}
+		else {document.form5.elements[14].style.color ="red"};
+		if (document.form5.elements[15].value == "+") {document.form5.elements[15].style.color ="black"}
+		else {document.form5.elements[15].style.color ="red"};
+		if (document.form5.elements[16].value == 4) {document.form5.elements[16].style.color ="black"}
+		else {document.form5.elements[16].style.color ="red"};
+		if (document.form5.elements[17].value == 9) {document.form5.elements[17].style.color ="black"}
+		else {document.form5.elements[17].style.color ="red"};
+		if (document.form5.elements[18].value == 33) {document.form5.elements[18].style.color ="black"}
+		else {document.form5.elements[18].style.color ="red"};
+		if (document.form5.elements[19].value == -24) {document.form5.elements[19].style.color ="black"}
+		else {document.form5.elements[19].style.color ="red"};
+		if (document.form5.elements[20].value == 14) {document.form5.elements[20].style.color ="black"}
+		else {document.form5.elements[20].style.color ="red"};
+		if (document.form5.elements[21].value == "-") {document.form5.elements[21].style.color ="black"}
+		else {document.form5.elements[21].style.color ="red"};
+		if (document.form5.elements[22].value == 3) {document.form5.elements[22].style.color ="black"}
+		else {document.form5.elements[22].style.color ="red"};
+		if (document.form5.elements[23].value == "-") {document.form5.elements[23].style.color ="black"}
+		else {document.form5.elements[23].style.color ="red"};
+		if (document.form5.elements[24].value == 5) {document.form5.elements[24].style.color ="black"}
+		else {document.form5.elements[24].style.color ="red"};
+		if (document.form5.elements[25].value == "+") {document.form5.elements[25].style.color ="black"}
+		else {document.form5.elements[25].style.color ="red"};
+		if (document.form5.elements[26].value == 7) {document.form5.elements[26].style.color ="black"}
+		else {document.form5.elements[26].style.color ="red"};
+		if (document.form5.elements[27].value == 21) {document.form5.elements[27].style.color ="black"}
+		else {document.form5.elements[27].style.color ="red"};
+		if (document.form5.elements[28].value == 8) {document.form5.elements[28].style.color ="black"}
+		else {document.form5.elements[28].style.color ="red"};
+		if (document.form5.elements[29].value == 13) {document.form5.elements[29].style.color ="black"}
+		else {document.form5.elements[29].style.color ="red"};
+		if ((document.form5.elements[0].value == 17) && (document.form5.elements[1].value == "+")
+		&& (document.form5.elements[2].value == 3) && (document.form5.elements[3].value == "-")
+		&& (document.form5.elements[4].value == 2) && (document.form5.elements[5].value == "+")
+		&& (document.form5.elements[6].value == 5) && (document.form5.elements[7].value == 25)
+		&& (document.form5.elements[8].value == 2) && (document.form5.elements[9].value == 23)
+		&& (document.form5.elements[10].value == -22)  && (document.form5.elements[11].value == "-")
+		&& (document.form5.elements[12].value == 11) && (document.form5.elements[13].value == "+")
+		&& (document.form5.elements[14].value == 5) && (document.form5.elements[15].value == "+")
+		&& (document.form5.elements[16].value == 4) && (document.form5.elements[17].value == 9)
+		&& (document.form5.elements[18].value == 33) && (document.form5.elements[19].value == -24)
+		&& (document.form5.elements[20].value == 14) && (document.form5.elements[21].value == "-")
+		&& (document.form5.elements[22].value == 3) && (document.form5.elements[23].value == "-")
+		&& (document.form5.elements[24].value == 5) && (document.form5.elements[25].value == "+")
+		&& (document.form5.elements[26].value == 7)  && (document.form5.elements[27].value == 21)
+		&& (document.form5.elements[28].value == 8) && (document.form5.elements[29].value == 13)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}		
+function correction6(){
+		if (document.form6.elements[0].value == -40) {document.form6.elements[0].style.color ="black"}
+		else {document.form6.elements[0].style.color ="red"};
+		if (document.form6.elements[1].value == -64) {document.form6.elements[1].style.color ="black"}
+		else {document.form6.elements[1].style.color ="red"};
+		if (document.form6.elements[2].value == 84) {document.form6.elements[2].style.color ="black"}
+		else {document.form6.elements[2].style.color ="red"};
+		if (document.form6.elements[3].value == -48) {document.form6.elements[3].style.color ="black"}
+		else {document.form6.elements[3].style.color ="red"};
+		if ((document.form6.elements[0].value == -40) && (document.form6.elements[1].value == -64)
+		&& (document.form6.elements[2].value == 84) && (document.form6.elements[3].value == -48)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}		
+function correction7(){
+		if (document.form7.elements[0].value == -5) {document.form7.elements[0].style.color ="black"}
+		else {document.form7.elements[0].style.color ="red"};
+		if (document.form7.elements[1].value == -8) {document.form7.elements[1].style.color ="black"}
+		else {document.form7.elements[1].style.color ="red"};
+		if (document.form7.elements[2].value == -13) {document.form7.elements[2].style.color ="black"}
+		else {document.form7.elements[2].style.color ="red"};
+		if (document.form7.elements[3].value == -10) {document.form7.elements[3].style.color ="black"}
+		else {document.form7.elements[3].style.color ="red"};
+		if (document.form7.elements[4].value == -4) {document.form7.elements[4].style.color ="black"}
+		else {document.form7.elements[4].style.color ="red"};
+		if (document.form7.elements[5].value == -14) {document.form7.elements[5].style.color ="black"}
+		else {document.form7.elements[5].style.color ="red"};
+		if (document.form7.elements[6].value == 3) {document.form7.elements[6].style.color ="black"}
+		else {document.form7.elements[6].style.color ="red"};
+		if (document.form7.elements[7].value == -12) {document.form7.elements[7].style.color ="black"}
+		else {document.form7.elements[7].style.color ="red"};
+		if (document.form7.elements[8].value == -9) {document.form7.elements[8].style.color ="black"}
+		else {document.form7.elements[8].style.color ="red"};
+		if ((document.form7.elements[0].value == -5) && (document.form7.elements[1].value == -8)
+		&& (document.form7.elements[2].value == -13) && (document.form7.elements[3].value == -10)
+		&& (document.form7.elements[4].value == -4) && (document.form7.elements[5].value == -14)
+		&& (document.form7.elements[6].value == 3) && (document.form7.elements[7].value == -12)
+		&& (document.form7.elements[8].value == -9)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}		
+function correction8(){
+		if (document.form8.elements[0].value == -3) {document.form8.elements[0].style.color ="black"}
+		else {document.form8.elements[0].style.color ="red"};
+		if (document.form8.elements[1].value == "+") {document.form8.elements[1].style.color ="black"}
+		else {document.form8.elements[1].style.color ="red"};
+		if (document.form8.elements[2].value == 6) {document.form8.elements[2].style.color ="black"}
+		else {document.form8.elements[2].style.color ="red"};
+		if (document.form8.elements[3].value == 28) {document.form8.elements[3].style.color ="black"}
+		else {document.form8.elements[3].style.color ="red"};
+		if (document.form8.elements[4].value == "-") {document.form8.elements[4].style.color ="black"}
+		else {document.form8.elements[4].style.color ="red"};
+		if (document.form8.elements[5].value == 24) {document.form8.elements[5].style.color ="black"}
+		else {document.form8.elements[5].style.color ="red"};
+		if (document.form8.elements[6].value == -12) {document.form8.elements[6].style.color ="black"}
+		else {document.form8.elements[6].style.color ="red"};
+		if (document.form8.elements[7].value == "-") {document.form8.elements[7].style.color ="black"}
+		else {document.form8.elements[7].style.color ="red"};
+		if (document.form8.elements[8].value == 3) {document.form8.elements[8].style.color ="black"}
+		else {document.form8.elements[8].style.color ="red"};
+		if (document.form8.elements[9].value == 5) {document.form8.elements[9].style.color ="black"}
+		else {document.form8.elements[9].style.color ="red"};
+		if (document.form8.elements[10].value == "-") {document.form8.elements[10].style.color ="black"}
+		else {document.form8.elements[10].style.color ="red"};
+		if (document.form8.elements[11].value == 8) {document.form8.elements[11].style.color ="black"}
+		else {document.form8.elements[11].style.color ="red"};
+		if (document.form8.elements[12].value == -3) {document.form8.elements[12].style.color ="black"}
+		else {document.form8.elements[12].style.color ="red"};
+		if (document.form8.elements[13].value == "+") {document.form8.elements[13].style.color ="black"}
+		else {document.form8.elements[13].style.color ="red"};
+		if (document.form8.elements[14].value == 7) {document.form8.elements[14].style.color ="black"}
+		else {document.form8.elements[14].style.color ="red"};
+		if (document.form8.elements[15].value == "-") {document.form8.elements[15].style.color ="black"}
+		else {document.form8.elements[15].style.color ="red"};
+		if (document.form8.elements[16].value == 4) {document.form8.elements[16].style.color ="black"}
+		else {document.form8.elements[16].style.color ="red"};
+		if (document.form8.elements[17].value == -10) {document.form8.elements[17].style.color ="black"}
+		else {document.form8.elements[17].style.color ="red"};
+		if (document.form8.elements[18].value == "+") {document.form8.elements[18].style.color ="black"}
+		else {document.form8.elements[18].style.color ="red"};
+		if (document.form8.elements[19].value == 28) {document.form8.elements[19].style.color ="black"}
+		else {document.form8.elements[19].style.color ="red"};
+		if (document.form8.elements[20].value == "-") {document.form8.elements[20].style.color ="black"}
+		else {document.form8.elements[20].style.color ="red"};
+		if (document.form8.elements[21].value == 14) {document.form8.elements[21].style.color ="black"}
+		else {document.form8.elements[21].style.color ="red"};
+		if ((document.form8.elements[0].value == -3) && (document.form8.elements[1].value == "+")
+		&& (document.form8.elements[2].value == 6) && (document.form8.elements[3].value == 28)
+		&& (document.form8.elements[4].value == "-") && (document.form8.elements[5].value == 24)
+		&& (document.form8.elements[6].value == -12) && (document.form8.elements[7].value == "-")
+		&& (document.form8.elements[8].value == 3) && (document.form8.elements[9].value == 5)
+		&& (document.form8.elements[10].value == "-")  && (document.form8.elements[11].value == 8)
+		&& (document.form8.elements[12].value == -3) && (document.form8.elements[13].value == "+")
+		&& (document.form8.elements[14].value == 7) && (document.form8.elements[15].value == "-")
+		&& (document.form8.elements[16].value == 4) && (document.form8.elements[17].value == -10)
+		&& (document.form8.elements[18].value == "+") && (document.form8.elements[19].value == 28)
+		&& (document.form8.elements[20].value == "-") && (document.form8.elements[21].value == 14)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}	
+function correction9(){
+		if (document.form9.elements[0].value == 32700) {document.form9.elements[0].style.color ="black"}
+		else {document.form9.elements[0].style.color ="red"};
+		if (document.form9.elements[1].value == 0.044) {document.form9.elements[1].style.color ="black"}
+		else {document.form9.elements[1].style.color ="red"};
+		if (document.form9.elements[2].value == 1.25) {document.form9.elements[2].style.color ="black"}
+		else {document.form9.elements[2].style.color ="red"};
+		if (document.form9.elements[3].value == 50) {document.form9.elements[3].style.color ="black"}
+		else {document.form9.elements[3].style.color ="red"};
+		if (document.form9.elements[4].value == 0.012) {document.form9.elements[4].style.color ="black"}
+		else {document.form9.elements[4].style.color ="red"};
+		if (document.form9.elements[5].value == 325000) {document.form9.elements[5].style.color ="black"}
+		else {document.form9.elements[5].style.color ="red"};
+		if (document.form9.elements[6].value == 4.732) {document.form9.elements[6].style.color ="black"}
+		else {document.form9.elements[6].style.color ="red"};
+		if (document.form9.elements[7].value == 12500) {document.form9.elements[7].style.color ="black"}
+		else {document.form9.elements[7].style.color ="red"};
+		if ((document.form9.elements[0].value == 32700) && (document.form9.elements[1].value == 0.044)
+		&& (document.form9.elements[2].value == 1.25) && (document.form9.elements[3].value == 50)
+		&& (document.form9.elements[4].value == 0.012) && (document.form9.elements[5].value == 325000)
+		&& (document.form9.elements[6].value == 4.732) && (document.form9.elements[7].value == 12500)){
+			alert("Bien, vous venez de terminer la leçon.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}	
+
+
+
+
+</script>
+  
+</head>
+<body onload="cache();">
+<header>Nombres et calculs.
+<h1>Auteur: Daniel GENELLE &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(Optimisé pour Mozilla Firefox.)&nbsp;&nbsp;
+	<div id="fermer"><input value="Fermer cette feuille de cours en action." onclick="window.close()"  type="button"></div>
+	</h1 >
+</header>
+
+<center><p class="consigne">Pour pouvoir lire les mots de vocabulaire cachés (fond jaune), il suffit de passer la souris sur le mot.<br>
+</center></p>
+<center><div id = "Part0">
+<h2><souligne>Sommaire</souligne></h2>
+</div></center>
+<h3>
+<sommaire><a href= "Nombre.html#Part1">I) Comparer des décimaux.</a></sommaire><br>
+<sommaire><a href= "Nombre.html#Part2">II) Additionner des nombres relatifs.</a></sommaire><br>
+<sommaire1><a href= "Nombre.html#Part3">1)	Dans le cas de deux nombres.</a></sommaire1><br>
+<sommaire1><a href= "Nombre.html#Part4">2)	Dans le cas de plus de deux nombres.</a></sommaire1><br>
+<sommaire><a href= "Nombre.html#Part5">III) Soustraire des nombres relatifs.</a></sommaire><br>
+<sommaire><a href= "Nombre.html#Part6">IV) Multiplier des nombres relatifs.</a></sommaire><br>
+<sommaire><a href= "Nombre.html#Part7">V) Développer et réduire une expression.</a></sommaire><br>
+<sommaire><a href= "Nombre.html#Part8">VI) Multiplier et diviser par 10, 100, 1 000 etc...</a></sommaire><br>
+</h3>
+<div id = "Part1">
+<h2><souligne>I) Comparer des décimaux.</souligne></h2>
+<h3>
+Les nombres décimaux sont composés d’une partie entière et d’une partie décimale. Lorsque l’on additionne la partie 
+entière et la partie décimale d’un nombre, on retrouve le nombre décimal.<br>
+Soit le nombre décimal 12,36. Sa partie entière est <span id="rouge">12</span>, sa partie décimale est <span id="rouge">0,36</span>. 
+En effet partie entière + partie décimale = nombre décimal. <span id="rouge">12</span> + <span id="rouge">0,36</span> = <span id="rouge">12,36</span>.<br><br>
+Pour comparer des décimaux, il faut dans un premier temps reconnaitre le rang des chiffres qui composent ce nombre.<br><br>
+<rouge>Conseil: regarde la vidéo ci-dessous de la série m@ths et ticques.</rouge><br>
+<a href="https://www.youtube.com/watch?v=icGHAYyXaE4&feature=youtu.be" title="Reconnaitre le rang des chiffres" target="_blank">Vidéo : Reconnaitre le rang des chiffres: ( 5 min 38 )</a><br><br>
+<center><p class="consigne"><u>Exercice :</u> Donner le nom des rangs occupés par les chiffres formant le nombre <grand>8 462 710,539</grand>.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction1()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_nombre.html#aide_nombre_1')" type="button"> 
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<center><form name="form1">
+0 occupe le rang des <select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex11'>centaines</option>
+<option value = 'ex12'>centaines de mille</option><option value = 'ex13'>centièmes</option><option value = 'ex14'>dizaines</option>
+<option value = 'ex15'>dizaines de mille</option><option value = 'ex16'>dixièmes</option><option value = 'ex17'>millièmes</option>
+<option value = 'ex18'>unités</option><option value = 'ex19'>unités de mille</option><option value = 'ex120'>unités de million</option></select>.<br>
+1 occupe le rang des <select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex11'>centaines</option>
+<option value = 'ex12'>centaines de mille</option><option value = 'ex13'>centièmes</option><option value = 'ex14'>dizaines</option>
+<option value = 'ex15'>dizaines de mille</option><option value = 'ex16'>dixièmes</option><option value = 'ex17'>millièmes</option>
+<option value = 'ex18'>unités</option><option value = 'ex19'>unités de mille</option><option value = 'ex120'>unités de million</option></select>.<br>
+2 occupe le rang des <select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex11'>centaines</option>
+<option value = 'ex12'>centaines de mille</option><option value = 'ex13'>centièmes</option><option value = 'ex14'>dizaines</option>
+<option value = 'ex15'>dizaines de mille</option><option value = 'ex16'>dixièmes</option><option value = 'ex17'>millièmes</option>
+<option value = 'ex18'>unités</option><option value = 'ex19'>unités de mille</option><option value = 'ex120'>unités de million</option></select>.<br>
+3 occupe le rang des <select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex11'>centaines</option>
+<option value = 'ex12'>centaines de mille</option><option value = 'ex13'>centièmes</option><option value = 'ex14'>dizaines</option>
+<option value = 'ex15'>dizaines de mille</option><option value = 'ex16'>dixièmes</option><option value = 'ex17'>millièmes</option>
+<option value = 'ex18'>unités</option><option value = 'ex19'>unités de mille</option><option value = 'ex120'>unités de million</option></select>.<br>
+4 occupe le rang des <select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex11'>centaines</option>
+<option value = 'ex12'>centaines de mille</option><option value = 'ex13'>centièmes</option><option value = 'ex14'>dizaines</option>
+<option value = 'ex15'>dizaines de mille</option><option value = 'ex16'>dixièmes</option><option value = 'ex17'>millièmes</option>
+<option value = 'ex18'>unités</option><option value = 'ex19'>unités de mille</option><option value = 'ex120'>unités de million</option></select>.<br>
+5 occupe le rang des <select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex11'>centaines</option>
+<option value = 'ex12'>centaines de mille</option><option value = 'ex13'>centièmes</option><option value = 'ex14'>dizaines</option>
+<option value = 'ex15'>dizaines de mille</option><option value = 'ex16'>dixièmes</option><option value = 'ex17'>millièmes</option>
+<option value = 'ex18'>unités</option><option value = 'ex19'>unités de mille</option><option value = 'ex120'>unités de million</option></select>.<br>
+6 occupe le rang des <select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex11'>centaines</option>
+<option value = 'ex12'>centaines de mille</option><option value = 'ex13'>centièmes</option><option value = 'ex14'>dizaines</option>
+<option value = 'ex15'>dizaines de mille</option><option value = 'ex16'>dixièmes</option><option value = 'ex17'>millièmes</option>
+<option value = 'ex18'>unités</option><option value = 'ex19'>unités de mille</option><option value = 'ex120'>unités de million</option></select>.<br>
+7 occupe le rang des <select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex11'>centaines</option>
+<option value = 'ex12'>centaines de mille</option><option value = 'ex13'>centièmes</option><option value = 'ex14'>dizaines</option>
+<option value = 'ex15'>dizaines de mille</option><option value = 'ex16'>dixièmes</option><option value = 'ex17'>millièmes</option>
+<option value = 'ex18'>unités</option><option value = 'ex19'>unités de mille</option><option value = 'ex120'>unités de million</option></select>.<br>
+8 occupe le rang des <select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex11'>centaines</option>
+<option value = 'ex12'>centaines de mille</option><option value = 'ex13'>centièmes</option><option value = 'ex14'>dizaines</option>
+<option value = 'ex15'>dizaines de mille</option><option value = 'ex16'>dixièmes</option><option value = 'ex17'>millièmes</option>
+<option value = 'ex18'>unités</option><option value = 'ex19'>unités de mille</option><option value = 'ex120'>unités de million</option></select>.<br>
+9 occupe le rang des <select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex11'>centaines</option>
+<option value = 'ex12'>centaines de mille</option><option value = 'ex13'>centièmes</option><option value = 'ex14'>dizaines</option>
+<option value = 'ex15'>dizaines de mille</option><option value = 'ex16'>dixièmes</option><option value = 'ex17'>millièmes</option>
+<option value = 'ex18'>unités</option><option value = 'ex19'>unités de mille</option><option value = 'ex120'>unités de million</option></select>.<br>
+</form></center><br><br>
+Pour comparer des nombres décimaux, on compare d’abord les parties entières.<br>
+Si elles sont égales, on compare les dixièmes. S’ils sont égaux, on compare les centièmes. S’ils sont égaux, on 
+compare les millièmes etc…<br><br>
+<u>Exemple :</u> Comparer 215,178 et 215,174.<br><br>
+On compare les parties entières, elles sont égales à <span id="rouge">215</span>.<br>
+On compare les dixièmes, ils sont égaux à <span id="rouge">&nbsp;&nbsp;1&nbsp;&nbsp;</span>.<br>
+On compare les centièmes, ils sont égaux à <span id="rouge">&nbsp;&nbsp;7&nbsp;&nbsp;</span>.<br>
+On compare les millièmes 8 <span id="rouge">&nbsp;&nbsp;>&nbsp;&nbsp;</span> 4 alors 215,178 <span id="rouge">&nbsp;&nbsp;>&nbsp;&nbsp;</span> 215,174.<br><br>
+<rouge>Conseil: regarde la vidéo ci-dessous de la série m@ths et ticques.</rouge><br>
+<a href="https://www.youtube.com/watch?v=fr5GemewG4Q&feature=youtu.be" title="Comparer des nombres décimaux" target="_blank">Vidéo : Comparer des nombres décimaux: ( 5 min 15 )</a><br><br>
+<center><p class="consigne"><u>Exercice :</u> Compare les nombres décimaux suivants et indique quel rang est choisi pour la comparaison. 
+<rouge>(Les fautes de syntaxe sont volontaires pour ne pas orienter la solution.)</rouge>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction2()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_nombre.html#aide_nombre_2')" type="button"> 
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<center><form name="form2">
+a)	17,75 et 18,225	<br>
+17,75 <select name = 'ex2'> <option value = 'ex20'></option> <option value = 'ex21'>></option>
+<option value = 'ex22'><</option><option value = 'ex23'>la partie entière</option><option value = 'ex24'>le dixième</option>
+<option value = 'ex25'>le centième</option><option value = 'ex26'>le millième</option><option value = 'ex27'>supérieur(e)</option>
+<option value = 'ex28'>inférieur(e)</option></select> 18,225 car <select name = 'ex2'> <option value = 'ex20'></option> <option value = 'ex21'>></option>
+<option value = 'ex22'><</option><option value = 'ex23'>la partie entière</option><option value = 'ex24'>le dixième</option>
+<option value = 'ex25'>le centième</option><option value = 'ex26'>le millième</option><option value = 'ex27'>supérieur(e)</option>
+<option value = 'ex28'>inférieur(e)</option></select> de 17,75 est <select name = 'ex2'> <option value = 'ex20'></option> <option value = 'ex21'>></option>
+<option value = 'ex22'><</option><option value = 'ex23'>la partie entière</option><option value = 'ex24'>le dixième</option>
+<option value = 'ex25'>le centième</option><option value = 'ex26'>le millième</option><option value = 'ex27'>supérieur(e)</option>
+<option value = 'ex28'>inférieur(e)</option></select> à <select name = 'ex2'> <option value = 'ex20'></option> <option value = 'ex21'>></option>
+<option value = 'ex22'><</option><option value = 'ex23'>la partie entière</option><option value = 'ex24'>le dixième</option>
+<option value = 'ex25'>le centième</option><option value = 'ex26'>le millième</option><option value = 'ex27'>supérieur(e)</option>
+<option value = 'ex28'>inférieur(e)</option></select> de 18,225.<br><br>
+b)	4,66 et 4,686<br>
+4,66 <select name = 'ex2'> <option value = 'ex20'></option> <option value = 'ex21'>></option>
+<option value = 'ex22'><</option><option value = 'ex23'>la partie entière</option><option value = 'ex24'>le dixième</option>
+<option value = 'ex25'>le centième</option><option value = 'ex26'>le millième</option><option value = 'ex27'>supérieur(e)</option>
+<option value = 'ex28'>inférieur(e)</option></select> 4,686 car <select name = 'ex2'> <option value = 'ex20'></option> <option value = 'ex21'>></option>
+<option value = 'ex22'><</option><option value = 'ex23'>la partie entière</option><option value = 'ex24'>le dixième</option>
+<option value = 'ex25'>le centième</option><option value = 'ex26'>le millième</option><option value = 'ex27'>supérieur(e)</option>
+<option value = 'ex28'>inférieur(e)</option></select> de 4,66 est <select name = 'ex2'> <option value = 'ex20'></option> <option value = 'ex21'>></option>
+<option value = 'ex22'><</option><option value = 'ex23'>la partie entière</option><option value = 'ex24'>le dixième</option>
+<option value = 'ex25'>le centième</option><option value = 'ex26'>le millième</option><option value = 'ex27'>supérieur(e)</option>
+<option value = 'ex28'>inférieur(e)</option></select> à <select name = 'ex2'> <option value = 'ex20'></option> <option value = 'ex21'>></option>
+<option value = 'ex22'><</option><option value = 'ex23'>la partie entière</option><option value = 'ex24'>le dixième</option>
+<option value = 'ex25'>le centième</option><option value = 'ex26'>le millième</option><option value = 'ex27'>supérieur(e)</option>
+<option value = 'ex28'>inférieur(e)</option></select> de 4,686.<br><br>
+c)	7,215 et 7,54<br>
+7,215 <select name = 'ex2'> <option value = 'ex20'></option> <option value = 'ex21'>></option>
+<option value = 'ex22'><</option><option value = 'ex23'>la partie entière</option><option value = 'ex24'>le dixième</option>
+<option value = 'ex25'>le centième</option><option value = 'ex26'>le millième</option><option value = 'ex27'>supérieur(e)</option>
+<option value = 'ex28'>inférieur(e)</option></select> 7,54 car <select name = 'ex2'> <option value = 'ex20'></option> <option value = 'ex21'>></option>
+<option value = 'ex22'><</option><option value = 'ex23'>la partie entière</option><option value = 'ex24'>le dixième</option>
+<option value = 'ex25'>le centième</option><option value = 'ex26'>le millième</option><option value = 'ex27'>supérieur(e)</option>
+<option value = 'ex28'>inférieur(e)</option></select> de 7,215 est <select name = 'ex2'> <option value = 'ex20'></option> <option value = 'ex21'>></option>
+<option value = 'ex22'><</option><option value = 'ex23'>la partie entière</option><option value = 'ex24'>le dixième</option>
+<option value = 'ex25'>le centième</option><option value = 'ex26'>le millième</option><option value = 'ex27'>supérieur(e)</option>
+<option value = 'ex28'>inférieur(e)</option></select> à <select name = 'ex2'> <option value = 'ex20'></option> <option value = 'ex21'>></option>
+<option value = 'ex22'><</option><option value = 'ex23'>la partie entière</option><option value = 'ex24'>le dixième</option>
+<option value = 'ex25'>le centième</option><option value = 'ex26'>le millième</option><option value = 'ex27'>supérieur(e)</option>
+<option value = 'ex28'>inférieur(e)</option></select> de 7,54.<br><br>
+d)	18,5 et 18,39<br>
+18,5 <select name = 'ex2'> <option value = 'ex20'></option> <option value = 'ex21'>></option>
+<option value = 'ex22'><</option><option value = 'ex23'>la partie entière</option><option value = 'ex24'>le dixième</option>
+<option value = 'ex25'>le centième</option><option value = 'ex26'>le millième</option><option value = 'ex27'>supérieur(e)</option>
+<option value = 'ex28'>inférieur(e)</option></select> 18,39 car <select name = 'ex2'> <option value = 'ex20'></option> <option value = 'ex21'>></option>
+<option value = 'ex22'><</option><option value = 'ex23'>la partie entière</option><option value = 'ex24'>le dixième</option>
+<option value = 'ex25'>le centième</option><option value = 'ex26'>le millième</option><option value = 'ex27'>supérieur(e)</option>
+<option value = 'ex28'>inférieur(e)</option></select> de 18,5 est <select name = 'ex2'> <option value = 'ex20'></option> <option value = 'ex21'>></option>
+<option value = 'ex22'><</option><option value = 'ex23'>la partie entière</option><option value = 'ex24'>le dixième</option>
+<option value = 'ex25'>le centième</option><option value = 'ex26'>le millième</option><option value = 'ex27'>supérieur(e)</option>
+<option value = 'ex28'>inférieur(e)</option></select> à <select name = 'ex2'> <option value = 'ex20'></option> <option value = 'ex21'>></option>
+<option value = 'ex22'><</option><option value = 'ex23'>la partie entière</option><option value = 'ex24'>le dixième</option>
+<option value = 'ex25'>le centième</option><option value = 'ex26'>le millième</option><option value = 'ex27'>supérieur(e)</option>
+<option value = 'ex28'>inférieur(e)</option></select> de 18,39.<br><br>
+e)	114,365 et 114,36<br>
+114,365 <select name = 'ex2'> <option value = 'ex20'></option> <option value = 'ex21'>></option>
+<option value = 'ex22'><</option><option value = 'ex23'>la partie entière</option><option value = 'ex24'>le dixième</option>
+<option value = 'ex25'>le centième</option><option value = 'ex26'>le millième</option><option value = 'ex27'>supérieur(e)</option>
+<option value = 'ex28'>inférieur(e)</option></select> 114,36 car <select name = 'ex2'> <option value = 'ex20'></option> <option value = 'ex21'>></option>
+<option value = 'ex22'><</option><option value = 'ex23'>la partie entière</option><option value = 'ex24'>le dixième</option>
+<option value = 'ex25'>le centième</option><option value = 'ex26'>le millième</option><option value = 'ex27'>supérieur(e)</option>
+<option value = 'ex28'>inférieur(e)</option></select> de 114,365 est <select name = 'ex2'> <option value = 'ex20'></option> <option value = 'ex21'>></option>
+<option value = 'ex22'><</option><option value = 'ex23'>la partie entière</option><option value = 'ex24'>le dixième</option>
+<option value = 'ex25'>le centième</option><option value = 'ex26'>le millième</option><option value = 'ex27'>supérieur(e)</option>
+<option value = 'ex28'>inférieur(e)</option></select> à <select name = 'ex2'> <option value = 'ex20'></option> <option value = 'ex21'>></option>
+<option value = 'ex22'><</option><option value = 'ex23'>la partie entière</option><option value = 'ex24'>le dixième</option>
+<option value = 'ex25'>le centième</option><option value = 'ex26'>le millième</option><option value = 'ex27'>supérieur(e)</option>
+<option value = 'ex28'>inférieur(e)</option></select> de 114,36.<br><br>
+</form>
+</h3>
+<center><sommaire><a href= "Nombre.html#Part0">Retour au sommaire</a></sommaire><br></center>
+<div id="Part2">
+<h2><souligne>II) Additionner des nombres relatifs.</souligne></h2>
+</div>
+<h3>
+<rouge>Conseil: regarde la vidéo ci-dessous de la série m@ths et ticques.</rouge><br>
+<a href="https://www.youtube.com/watch?v=u-bqCheDpHc&feature=youtu.be" title="Addition et soustraction de nombres relatifs" target="_blank">Vidéo : Addition et soustraction de nombres relatifs: ( 9 min 03 )</a><br><br>
+On peut additionner des nombres relatifs positifs et négatifs. On ne parle pas de soustraction. (Attention : un nombre 
+sans signe est positif, 17 est positif et -17 est négatif.)<br><br>
+</h3>
+<div id="Part3">
+<h2><souligne2>1)	Dans le cas de deux nombres :</souligne2></h2>
+</div>
+<h3>
+-	Si on veut additionner deux nombres de même signe, on additionne les nombres et on garde le signe commun.<br>
+18 + 2 = 20	<br>
+(-18) + (-2) = -20<br><br>
+-	Si on veut additionner deux nombres de signes contraires, on soustrait celui qui a la plus petite valeur absolue 
+de celui qui a la plus grande et on garde le signe du nombre qui a la plus grande valeur absolue. (On appelle valeur 
+absolue d’un nombre, le nombre sans son signe.)<br>
+18 + (-23) = -5   <rouge>(On a fait 23 - 18 = 5 et on a affecté le signe de -23, ce qui fait -5)</rouge><br>
+-18 + 23 = 5  <rouge>(On a fait le même calcul 23 – 18 = 5 et on a affecté le signe de 23, ce qui fait 5)</rouge><br><br>
+<center><p class="consigne"><u>Exercice :</u> Sans utiliser de calculatrice additionner les nombres suivants :
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction3()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_nombre.html#aide_nombre_3')" type="button"> 
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<center><form name="form3">
+<center><table border="0" cellpadding="2" cellspacing="2" >
+<tr>
+<td align="center">&nbsp;&nbsp;&nbsp;-15 + 3 = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">&nbsp;&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;&nbsp;17 + 5 = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">&nbsp;&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;&nbsp;-10 – 8 = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">&nbsp;&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;&nbsp;13 – 26 = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">&nbsp;&nbsp;&nbsp;</td>
+</tr>
+<tr>
+<td align="center">&nbsp;&nbsp;&nbsp;-7 + 7 = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">&nbsp;&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;&nbsp;2 - 9 = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">&nbsp;&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;&nbsp;-5 - 5 = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">&nbsp;&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;&nbsp;13 + 7 = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">&nbsp;&nbsp;&nbsp;</td>
+</tr>
+</table></center></form>
+</h3>
+<center><sommaire><a href= "Nombre.html#Part0">Retour au sommaire</a></sommaire><br></center>
+<div id="Part4">
+<h2><souligne2>2)	Dans le cas de plus de deux nombres :</souligne2></h2>
+</div>
+<h3>
+On peut additionner les nombres deux par deux, mais il est souvent plus intéressant de regrouper les nombres positifs 
+et les nombres négatifs afin de finir par l’addition de deux nombres.<br>
+<r1>-7</r1> <v1>+ 3 + 6</v1> <r1>– 4 – 2</r1> <v1>+ 8</v1> = <v1>3 + 6 + 8</v1> <r1>– 7 – 4 – 2</r1> = <v1>17</v1> <r1>– 13</r1> = 4  <rouge>(Il n’est pas utile de les réécrire, on effectue 
+directement les additions <r1>-7</r1> <v1>+ 3 + 6</v1> <r1>– 4 – 2</r1> <v1>+ 8</v1>  = <v1>17</v1> <r1>– 13</r1> = 4)</rouge><br><br>
+<center><p class="consigne"><u>Exercice :</u> Sans utiliser de calculatrice additionner les nombres suivants :<rouge> On additionnera d'abord les nombres positifs puis les nombres négatifs.</rouge>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction4()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_nombre.html#aide_nombre_4')" type="button"> 
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<center><form name="form4">
+-9 + 3 – 2 – 1 + 2 + 1 = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> – 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> = 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"><br><br>
+9 – 16 – 8 + 22 – 3 = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> – 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> = 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"><br><br>
+-14 + 8 – 7 – 3 + 6 + 5 = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> – 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> = 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"><br><br>
+15 + 3 – 7 – 8 – 9 + 6 = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> – 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> = 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"><br><br>
+</form></center>
+</h3>
+<center><sommaire><a href= "Nombre.html#Part0">Retour au sommaire</a></sommaire><br></center>
+<div id="Part5">
+<h2><souligne>III)	Soustraire des nombres relatifs.</souligne></h2>
+</div>
+<h3>
+Pour soustraire un nombre relatif, on additionne son opposé puis on applique les règles de l’addition. 12 – (-3) = 
+12 + 3 = 15.<br>
+Il est plus simple lorsque deux signes se suivent d’appliquer la règle des signes suivante :<br>
+Deux signes identiques qui se suivent donnent + et deux signes différents qui se suivent  donnent -. Ce qui permet d'enlever les parenthèses, en effet <br>
+12 – (-3), on dispose de deux signes <span id="rouge">identiques</span> qui se suivent, on écrit 12 <span id="rouge">&nbsp;&nbsp;+&nbsp;&nbsp;</span> 3.<br>
+12 – (+3), on dispose de deux signes <span id="rouge">différents</span> qui se suivent, on écrit 12 <span id="rouge">&nbsp;&nbsp;–&nbsp;&nbsp;</span> 3.<br><br>
+<center><p class="consigne"><u>Exercice :</u> Sans utiliser de calculatrice, soustraire les nombres suivants après avoir supprimé les parenthèses :<rouge>Après avoir supprimé les parenthèses et mis l'opérateur dans les cases vertes, on additionnera d'abord les nombres positifs puis les nombres négatifs.</rouge>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction5()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_nombre.html#aide_nombre_5')" type="button"> 
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<center><form name="form5">
+(+17) – (-3) – (+2) – (-5) = 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> 
+&nbsp;<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> 
+&nbsp;<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">  
+&nbsp;<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> 
+= <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">  – 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">  = 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">.<br><br> 
+(-22) – (+11) – (-5) – (-4) = 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> 
+&nbsp;<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> 
+&nbsp;<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">  
+&nbsp;<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> 
+= <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">  – 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">  = 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">.<br><br>
+(+14) – (+3) – (+5) – (-7) = 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> 
+&nbsp;<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> 
+&nbsp;<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">  
+&nbsp;<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> 
+= <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">  – 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">  = 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">.<br><br>
+</form></center>
+</h3>
+<center><sommaire><a href= "Nombre.html#Part0">Retour au sommaire</a></sommaire><br></center>
+<div id="Part6">
+<h2><souligne>IV)	Multiplier des nombres relatifs.</souligne></h2>
+</div>
+<h3>
+<rouge>Conseil: regarde la vidéo ci-dessous de la série m@ths et ticques.</rouge><br>
+<a href="https://www.youtube.com/watch?v=p_-4EYjsOiA" title="Effectuer des calculs avec des nombres relatifs" target="_blank">Vidéo : Effectuer des calculs avec des nombres relatifs: ( 7 min 34 )</a><br><br>
+Pour multiplier des nombres relatifs, on multiplie les nombres en appliquant la règle des signes. Deux signes identiques 
+qui se suivent donnent + et deux signes différents qui se suivent  donnent -. <br>
+(-3) x (-5) = 15<br>
+(-3) x (+5) = -15<br><br>
+Lorsque dans une multiplication de nombres relatifs, on a plus de deux nombres. On peut compter le nombre de signes 
+moins.<br>
+Si le nombre de signes moins est <span id="rouge">pair</span>, le résultat sera <span id="rouge">positif</span>, s’il 
+est <span id="rouge">impair</span>, le résultat sera <span id="rouge">négatif</span>.<br>
+(-3) x (-5) x (-2), c’est un produit de trois nombres négatif, trois étant impair, le résultat sera négatif. En effet, 
+(-) x (-) = (+) et (+) x (-) = (-).<br><br>
+<center><p class="consigne"><u>Exercice :</u> Sans utiliser de calculatrice, multiplier les nombres suivants :
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction6()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_nombre.html#aide_nombre_6')" type="button"> 
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<center><form name="form6">
+(-5) x (-2) x (+4) x (-1) = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"><br><br>
+(+2) x (-2) x (+2) x (-2) x (+2) x (-2) = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"><br><br>
+(-7) x (-3) x (-1) x (-2) x (+2) = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"><br><br>
+(-2) x (-3) x (+1) x (-4) x (+2) = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"><br><br>
+</form></center>
+<u>Nota :</u> Pour diviser deux nombres relatifs, on applique la même règle que précédemment.<br><br>
+<center><p class="consigne"><u>Exercice :</u> Sans utiliser de calculatrice, faire les calculs avec les nombres suivants : <rouge>(Faire dans un premier temps les opérations prioritaires intermédiaires, puis donner le résultat)</rouge>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction7()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_nombre.html#aide_nombre_7')" type="button"> 
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<center><form name="form7">
+(-5) + (+2) x (-4) = (<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">) 
++ (<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">) 
+= <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"><br><br>
+(-10) + (+24) : (-6) = (<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">) 
++ (<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">) 
+= <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"><br><br>
+(-30) : (-10) + (+4) x (-3) = (<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">) 
++ (<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">) 
+= <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"><br><br>
+</form></center>
+</h3>
+<center><sommaire><a href= "Nombre.html#Part0">Retour au sommaire</a></sommaire><br></center>
+<div id="Part7">
+<h2><souligne>V)	Développer et réduire une expression.</souligne></h2>
+</div>
+<h3>
+Une expression littérale est une expression mathématique contenant <span id="rouge">une ou plusieurs lettres</span> qui désignent <span id="rouge">des nombres dont on ne connait pas la valeur</span>.<br>
+Développer une expression littérale, c’est la transformer en <span id="rouge">somme de facteurs algébriques</span>. La réduire c’est 
+regrouper les termes <span id="rouge">de même espèce</span>. Lorsque les lettres ont des exposants, on les classe <span id="rouge">par exposant décroissant</span>. 
+Il faudra faire attention aux signes moins en faisant les opérations entre parenthèses en premier.<br><br>
+<u>Exemples :</u><br><br>
+2(4c – 9) = 8c – 18<br>
+(3 + a)(-a – 4) = -3a -12 – a<sup>2</sup> – 4a = -a<sup>2</sup> – 7a – 12<br>
+2 – (4 + a)(a – 2) = 2 – (4a – 8 + a<sup>2</sup> – 2a) = 2 – (a<sup>2</sup> + 2a – 8) = 2 – a<sup>2</sup> – 2a + 8 = -a<sup>2</sup> – 2a + 10<br><br>
+<rouge>Conseil: regarde la vidéo ci-dessous de la série m@ths et ticques.</rouge><br>
+<a href="https://www.youtube.com/watch?v=S_ckQpWzmG8&feature=youtu.be" title="Développer une expression Niv 1" target="_blank">Vidéo : Développer une expression Niv 1: ( 6 min 51 )</a><br><br>
+<rouge>Conseil: regarde la vidéo ci-dessous de la série m@ths et ticques.</rouge><br>
+<a href="https://www.youtube.com/watch?v=URNld8xsXgM&feature=youtu.be" title="Développer une expression Niv 2" target="_blank">Vidéo : Développer une expression Niv 2: ( 6 min 44 )</a><br><br>
+<rouge>Conseil: regarde la vidéo ci-dessous de la série m@ths et ticques.</rouge><br>
+<a href="https://www.youtube.com/watch?v=qEUb4IU-HiY&feature=youtu.be" title="Réduire une expression" target="_blank">Vidéo : Réduire une expression: ( 6 min 19 )</a><br><br>
+<rouge>Conseil: regarde la vidéo ci-dessous de la série m@ths et ticques.</rouge><br>
+<a href="https://www.youtube.com/watch?v=4PTioyfnmqc&feature=youtu.be" title="Développer et réduire une expression" target="_blank">Vidéo : Développer et réduire une expression: ( 6 min 47 )</a><br><br>
+<center><p class="consigne"><u>Exercice :</u> Développer et réduire les expressions littérales. On ne donnera que le résultat. <rouge>(On mettra les opérateurs dans les cases vertes.)</rouge>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction8()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_nombre.html#aide_nombre_8')" type="button"> 
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<center><form name="form8">
+3(-<math>x</math> + 2) = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"><math>x</math>&nbsp;<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"><br><br>
+(7<math>x</math> – 6)4 = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"><math>x</math>&nbsp;<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"><br><br>
+-(8<math>x</math> + 3) – 4<math>x</math> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"><math>x</math>&nbsp;<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"><br><br>
+3(<math>x</math> – 2) – 2(1 – <math>x</math>) = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"><math>x</math>&nbsp;<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"><br><br>
+(1 – <math>x</math>)(3<math>x</math> – 4) = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"><math>x</math><sup>2</sup>&nbsp;<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"><math>x</math>&nbsp;<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"><br><br>
+2(3 – <math>x</math><sup>2</sup>) + 4(<math>x</math> – 1)(5 – 2<math>x</math>) = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"><math>x</math><sup>2</sup>&nbsp;<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"><math>x</math>&nbsp;<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"><br><br>
+</form></center>
+</h3>
+<center><sommaire><a href= "Nombre.html#Part0">Retour au sommaire</a></sommaire><br></center>
+<div id="Part8">
+<h2><souligne>VI)	Multiplier et diviser  par 10, 100, 1000.</souligne></h2>
+</div>
+<h3>
+Multiplier un nombre décimal par 10, 100, 1 000, c’est décaler la virgule de 1, 2 ou 3 rangs. Si on ne peut plus décaler la virgule, le nombre étant devenu entier, on ajoute des zéros.<br>
+3,83 x 10 = <span id="rouge">38,3</span>  (On décale la virgule de 1 rang)<br>
+0,4 x 100 = <span id="rouge">40</span> (Il faut décaler la virgule de deux rangs, on ne peut la décaler que de un rang, on ajoute un zéro)<br>
+732,3 x 1 000 = <span id="rouge">732 300</span> (On décale la virgule de un rang et on ajoute deux zéros)<br><br>
+<rouge>Conseil: regarde la vidéo ci-dessous de la série m@ths et ticques.</rouge><br>
+<a href="https://www.youtube.com/watch?v=pPnCPmWGqyo" title="Multiplier par 10, 100, 1 000" target="_blank">Vidéo : Multiplier par 10, 100, 1 000: ( 5 min 43 )</a><br><br>
+Pour diviser par 10, 100, 1 000, on décale la virgule de 1, 2 ou 3 rangs de sorte d’obtenir un nombre plus petit. Il faut décaler la virgule vers la gauche. Si on ne peut plus décaler la virgule, on ajoute également des zéros.<br>
+0,5 : 1 000 = <span id="rouge">0,000 5</span><br><br>
+<rouge>Conseil: regarde la vidéo ci-dessous de la série m@ths et ticques.</rouge><br>
+<a href="https://www.youtube.com/watch?v=pLlBl2V1CC4" title="Diviser par 10, 100, 1 000" target="_blank">Vidéo : Diviser par 10, 100, 1 000: ( 6 min 01 )</a><br><br>
+Pour multiplier un nombre par 0,1 ; 0,01 ; 0,001 ; cela revient à multiplier un nombre par un nombre plus petit que un et donc à diviser. Pour multiplier par 0,1 ; cela revient à diviser par 10. Pour multiplier par 0,01 ; cela revient à diviser par 100 etc…<br>
+6,3 x 0,01 = <span id="rouge">0,063</span><br><br>
+<rouge>Conseil: regarde la vidéo ci-dessous de la série m@ths et ticques.</rouge><br>
+<a href="https://www.youtube.com/watch?v=yKXry2gyoa8" title="Multiplier par 0,1; 0,01; 0,001" target="_blank">Vidéo : Multiplier par 0,1; 0,01; 0,001: ( 5 min 29 )</a><br><br>
+Pour diviser un nombre par 0,1 ; 0,01 ; 0,001 ; cela revient à diviser un nombre par un nombre plus petit que un et donc à multiplier. Pour diviser par 0,1 ; cela revient à multiplier  par 10. Pour diviser par 0,01 ; cela revient à multiplier par 100 etc…<br>
+45 : 0,01 = <span id="rouge">45 x 100</span> = <span id="rouge">4 500</span><br><br>
+<center><p class="consigne"><u>Exercice :</u> Faire les calculs sans utiliser la calculatrice.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction9()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_nombre.html#aide_nombre_9')" type="button"> 
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<center><form name="form9">
+32,7 x 1 000 = <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);"><br><br>
+4,4 : 100 = <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);"><br><br>
+0,0125 x 100 = <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);"><br><br>
+0,05 : 0,001 = <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);"><br><br>
+0,12 x 0,1 = <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);"><br><br>
+3 250 x 100 = <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);"><br><br>
+4 732 : 1000 = <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);"><br><br>
+125 : 0,01 = <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);"><br><br>
+</form></center>
+</h3>
+<center><sommaire><a href= "Nombre.html#Part0">Retour au sommaire</a></sommaire><br></center>
+<br><br><br><br><br><br><br><br><br><br><br><br>
+</body>
+</html>

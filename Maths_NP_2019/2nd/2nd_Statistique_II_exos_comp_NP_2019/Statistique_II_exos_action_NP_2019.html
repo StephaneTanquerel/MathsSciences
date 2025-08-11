@@ -1,0 +1,971 @@
+﻿<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html lang="fr">
+<?xml version="1.0" encoding="utf-8"?> 
+<head>
+ <meta charset="utf-8" />
+        <link rel="stylesheet" href="Stylestatistique_II_exos.css" />
+		<link rel="stylesheet" type="text/css" href="http://jsxgraph.uni-bayreuth.de/distrib/jsxgraph.css" />
+		<script type="text/javascript" src="http://jsxgraph.uni-bayreuth.de/distrib/jsxgraphcore.js"></script>
+		<script type="text/javascript" src="http://jsxgraph.uni-bayreuth.de/distrib/JXG.Curve.js"></script>
+  <title>CH IV) Statistique II Les indicateurs de position et de dispersion: exercices complémentaires.</title>
+
+  <script type="text/javascript">
+   
+  function OnDragStart (target, evt)
+    {
+      evt.dataTransfer.effectAllowed = "copy";
+      evt.dataTransfer.setData("IdElement", target.id);
+      return false;
+    } 
+    function OnDropTarget (target, evt) {
+      var id = evt.dataTransfer.getData("IdElement");
+      evt.dataTransfer.dropEffect = "copy";
+      target.replaceChild(document.getElementById(id).cloneNode(true), target.childNodes[0]);
+      evt.preventDefault();
+      return false;  
+    }
+    function OnDropTargetOutils (target, evt){
+    	var image = new Image();
+    	image.src = localStorage.getItem('SrcCarte');
+    	image.id = localStorage.getItem('IdCarte');
+     	target.replaceChild(image, target.childNodes[0]);
+      	evt.preventDefault();
+      	return false;  
+    } 
+  
+function OuvrirFenetre(page) 
+	{
+	window.open(page,"popup","scrollbars=yes,left=50,width=400,height=500,");
+	}
+function fermer() { 
+	opener=self; 
+	self.close(); 
+	} 
+  
+function FuncBtnOver(Btn){
+if (Btn.className != 'FuncButtonDown'){Btn.className = 'FuncButtonUp';}
+}
+function FuncBtnOut(Btn){
+Btn.className = 'FuncButton';
+}
+function FuncBtnDown(Btn){
+Btn.className = 'FuncButtonDown';
+}
+function noVirgule(obj)
+{
+obj.value=obj.value.replace(/,/g,'.');
+obj.value=obj.value.replace(/ /g,'');
+}
+
+function changerCodeCouleur(targat) {
+		if (targat.parentElement.id != "Truc" ) {
+			if(targat.className == "vide"){
+				targat.className = "bon";
+				targat.style.backgroundColor = "rgb(204, 204, 153)";
+			}else if(targat.className == "bon"){
+				targat.className = "vide";
+				targat.style.backgroundColor = "rgb(255, 248, 220)";
+			}else{
+				targat.className = "vide";
+				changerCodeCouleur(targat);
+			}
+		}
+	}
+
+function correction1(){
+		if (document.form1.elements[0].value == 24) {document.form1.elements[0].style.color ="black"}
+		else {document.form1.elements[0].style.color ="red"};
+		if (document.form1.elements[1].value == 24) {document.form1.elements[1].style.color ="black"}
+		else {document.form1.elements[1].style.color ="red"};
+		if (document.form1.elements[2].value == 25) {document.form1.elements[2].style.color ="black"}
+		else {document.form1.elements[2].style.color ="red"};
+		if (document.form1.elements[3].value == 25) {document.form1.elements[3].style.color ="black"}
+		else {document.form1.elements[3].style.color ="red"};
+		if (document.form1.elements[4].value == 25) {document.form1.elements[4].style.color ="black"}
+		else {document.form1.elements[4].style.color ="red"};
+		if (document.form1.elements[5].value == 25) {document.form1.elements[5].style.color ="black"}
+		else {document.form1.elements[5].style.color ="red"};
+		if (document.form1.elements[6].value == 27) {document.form1.elements[6].style.color ="black"}
+		else {document.form1.elements[6].style.color ="red"};
+		if (document.form1.elements[7].value == 27) {document.form1.elements[7].style.color ="black"}
+		else {document.form1.elements[7].style.color ="red"};
+		if (document.form1.elements[8].value == 28) {document.form1.elements[8].style.color ="black"}
+		else {document.form1.elements[8].style.color ="red"};
+		if (document.form1.elements[9].value == 32) {document.form1.elements[9].style.color ="black"}
+		else {document.form1.elements[9].style.color ="red"};
+		if (document.form1.elements[10].value == 33) {document.form1.elements[10].style.color ="black"}
+		else {document.form1.elements[10].style.color ="red"};
+		if (document.form1.elements[11].value == 34) {document.form1.elements[11].style.color ="black"}
+		else {document.form1.elements[11].style.color ="red"};
+		if (document.form1.elements[12].value == 36) {document.form1.elements[12].style.color ="black"}
+		else {document.form1.elements[12].style.color ="red"};
+		if (document.form1.elements[13].value == 40) {document.form1.elements[13].style.color ="black"}
+		else {document.form1.elements[13].style.color ="red"};
+		if (document.form1.elements[14].value == 41) {document.form1.elements[14].style.color ="black"}
+		else {document.form1.elements[14].style.color ="red"};
+		if (document.form1.elements[15].value == 15) {document.form1.elements[15].style.color ="black"}
+		else {document.form1.elements[15].style.color ="red"};
+		if (document.form1.elements[16].value == 24) {document.form1.elements[16].style.color ="black"}
+		else {document.form1.elements[16].style.color ="red"};
+		if (document.form1.elements[17].value == 41) {document.form1.elements[17].style.color ="black"}
+		else {document.form1.elements[17].style.color ="red"};
+		if (document.form1.elements[18].value == 25) {document.form1.elements[18].style.color ="black"}
+		else {document.form1.elements[18].style.color ="red"};
+		if (document.form1.elements[19].value == 4) {document.form1.elements[19].style.color ="black"}
+		else {document.form1.elements[19].style.color ="red"};
+		if (document.form1.elements[20].value == 25) {document.form1.elements[20].style.color ="black"}
+		else {document.form1.elements[20].style.color ="red"};
+		if (document.form1.elements[21].value == 41) {document.form1.elements[21].style.color ="black"}
+		else {document.form1.elements[21].style.color ="red"};
+		if (document.form1.elements[22].value == 24) {document.form1.elements[22].style.color ="black"}
+		else {document.form1.elements[22].style.color ="red"};
+		if (document.form1.elements[23].value == 17) {document.form1.elements[23].style.color ="black"}
+		else {document.form1.elements[23].style.color ="red"};
+		if (document.form1.elements[24].value == 15) {document.form1.elements[24].style.color ="black"}
+		else {document.form1.elements[24].style.color ="red"};
+		if (document.form1.elements[25].value == 3.75) {document.form1.elements[25].style.color ="black"}
+		else {document.form1.elements[25].style.color ="red"};
+		if (document.form1.elements[26].value == 4) {document.form1.elements[26].style.color ="black"}
+		else {document.form1.elements[26].style.color ="red"};
+		if (document.form1.elements[27].value == 25) {document.form1.elements[27].style.color ="black"}
+		else {document.form1.elements[27].style.color ="red"};
+		if (document.form1.elements[28].value == 11.25) {document.form1.elements[28].style.color ="black"}
+		else {document.form1.elements[28].style.color ="red"};
+		if (document.form1.elements[29].value == 12) {document.form1.elements[29].style.color ="black"}
+		else {document.form1.elements[29].style.color ="red"};
+		if (document.form1.elements[30].value == 34) {document.form1.elements[30].style.color ="black"}
+		else {document.form1.elements[30].style.color ="red"};
+		if (document.form1.elements[31].value == 7.5) {document.form1.elements[31].style.color ="black"}
+		else {document.form1.elements[31].style.color ="red"};
+		if (document.form1.elements[32].value == 8) {document.form1.elements[32].style.color ="black"}
+		else {document.form1.elements[32].style.color ="red"};
+		if (document.form1.elements[33].value == 27) {document.form1.elements[33].style.color ="black"}
+		else {document.form1.elements[33].style.color ="red"};
+		if ((document.form1.elements[0].value == 24) && (document.form1.elements[1].value == 24)
+		&& (document.form1.elements[2].value == 25) && (document.form1.elements[3].value == 25)
+		&& (document.form1.elements[4].value == 25) && (document.form1.elements[5].value == 25)
+		&& (document.form1.elements[6].value == 27) && (document.form1.elements[7].value == 27)
+		&& (document.form1.elements[8].value == 28) && (document.form1.elements[9].value == 32)
+		&& (document.form1.elements[10].value == 33)  && (document.form1.elements[11].value == 34)
+		&& (document.form1.elements[12].value == 36) && (document.form1.elements[13].value == 40)
+		&& (document.form1.elements[14].value == 41) && (document.form1.elements[15].value == 15)
+		&& (document.form1.elements[16].value == 24) && (document.form1.elements[17].value == 41)
+		&& (document.form1.elements[18].value == 25) && (document.form1.elements[19].value == 4)
+		&& (document.form1.elements[20].value == 25) && (document.form1.elements[21].value == 41)
+		&& (document.form1.elements[22].value == 24) && (document.form1.elements[23].value == 17)
+		&& (document.form1.elements[24].value == 15) && (document.form1.elements[25].value == 3.75)
+		&& (document.form1.elements[26].value == 4)  && (document.form1.elements[27].value == 25)
+		&& (document.form1.elements[28].value == 11.25) && (document.form1.elements[29].value == 12)
+		&& (document.form1.elements[30].value == 34) && (document.form1.elements[31].value == 7.5)
+		&& (document.form1.elements[32].value == 8) && (document.form1.elements[33].value == 27)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction2(){
+		if (document.form2.elements[0].value == "ex22") {document.form2.elements[0].style.color ="black"}
+		else {document.form2.elements[0].style.color ="red"};
+		if (document.form2.elements[1].value == 25) {document.form2.elements[1].style.color ="black"}
+		else {document.form2.elements[1].style.color ="red"};
+		if (document.form2.elements[2].value == 75) {document.form2.elements[2].style.color ="black"}
+		else {document.form2.elements[2].style.color ="red"};
+		if (document.form2.elements[3].value == 125) {document.form2.elements[3].style.color ="black"}
+		else {document.form2.elements[3].style.color ="red"};
+		if (document.form2.elements[4].value == 175) {document.form2.elements[4].style.color ="black"}
+		else {document.form2.elements[4].style.color ="red"};
+		if (document.form2.elements[5].value == 225) {document.form2.elements[5].style.color ="black"}
+		else {document.form2.elements[5].style.color ="red"};
+		if (document.form2.elements[6].value == "ex24") {document.form2.elements[6].style.color ="black"}
+		else {document.form2.elements[6].style.color ="red"};
+		if (document.form2.elements[7].value == 150) {document.form2.elements[7].style.color ="black"}
+		else {document.form2.elements[7].style.color ="red"};
+		if (document.form2.elements[8].value == 200) {document.form2.elements[8].style.color ="black"}
+		else {document.form2.elements[8].style.color ="red"};
+		if (document.form2.elements[9].value == 141.67) {document.form2.elements[9].style.color ="black"}
+		else {document.form2.elements[9].style.color ="red"};
+		if ((document.form2.elements[0].value == "ex22") && (document.form2.elements[1].value == 25)
+		&& (document.form2.elements[2].value == 75) && (document.form2.elements[3].value == 125)
+		&& (document.form2.elements[4].value == 175) && (document.form2.elements[5].value == 225)
+		&& (document.form2.elements[6].value == "ex24") && (document.form2.elements[7].value == 150)
+		&& (document.form2.elements[8].value == 200) && (document.form2.elements[9].value == 141.67)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction3(){
+		if (document.form3.elements[0].value == 1900) {document.form3.elements[0].style.color ="black"}
+		else {document.form3.elements[0].style.color ="red"};
+		if (document.form3.elements[1].value == 1300) {document.form3.elements[1].style.color ="black"}
+		else {document.form3.elements[1].style.color ="red"};
+		if (document.form3.elements[2].value == 2200) {document.form3.elements[2].style.color ="black"}
+		else {document.form3.elements[2].style.color ="red"};
+		if (document.form3.elements[3].value == 900) {document.form3.elements[3].style.color ="black"}
+		else {document.form3.elements[3].style.color ="red"};
+		if (document.form3.elements[4].value == 1900) {document.form3.elements[4].style.color ="black"}
+		else {document.form3.elements[4].style.color ="red"};
+		if (document.form3.elements[5].value == 1500) {document.form3.elements[5].style.color ="black"}
+		else {document.form3.elements[5].style.color ="red"};
+		if (document.form3.elements[6].value == 2200) {document.form3.elements[6].style.color ="black"}
+		else {document.form3.elements[6].style.color ="red"};
+		if (document.form3.elements[7].value == 700) {document.form3.elements[7].style.color ="black"}
+		else {document.form3.elements[7].style.color ="red"};
+		if ((Ex3a.checked==true) && (Ex3b.checked==false)) {Rep1.style.display = "none";}
+		else {Rep1.style.display = "block";};
+		if ((document.form3.elements[0].value == 1900) && (document.form3.elements[1].value == 1300)
+		&& (document.form3.elements[2].value == 2200) && (document.form3.elements[3].value == 900)
+		&& (document.form3.elements[4].value == 1900) && (document.form3.elements[5].value == 1500)
+		&& (document.form3.elements[6].value == 2200) && (document.form3.elements[7].value == 700)
+		&& (Ex3a.checked==true) && (Ex3b.checked==false)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction4(){
+		if (document.form4.elements[0].value == 14) {document.form4.elements[0].style.color ="black"}
+		else {document.form4.elements[0].style.color ="red"};
+		if (document.form4.elements[1].value == 52) {document.form4.elements[1].style.color ="black"}
+		else {document.form4.elements[1].style.color ="red"};
+		if (document.form4.elements[2].value == 28.6) {document.form4.elements[2].style.color ="black"}
+		else {document.form4.elements[2].style.color ="red"};
+		if (document.form4.elements[3].value == 23) {document.form4.elements[3].style.color ="black"}
+		else {document.form4.elements[3].style.color ="red"};
+		if (document.form4.elements[4].value == 19) {document.form4.elements[4].style.color ="black"}
+		else {document.form4.elements[4].style.color ="red"};
+		if (document.form4.elements[5].value == 42) {document.form4.elements[5].style.color ="black"}
+		else {document.form4.elements[5].style.color ="red"};
+		if ((document.form4.elements[0].value == 14) && (document.form4.elements[1].value == 52)
+		&& (document.form4.elements[2].value == 28.6) && (document.form4.elements[3].value == 23)
+		&& (document.form4.elements[4].value == 19) && (document.form4.elements[5].value == 42)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction5(){
+		if (document.form5.elements[0].value == 132) {document.form5.elements[0].style.color ="black"}
+		else {document.form5.elements[0].style.color ="red"};
+		if (document.form5.elements[1].value == 250) {document.form5.elements[1].style.color ="black"}
+		else {document.form5.elements[1].style.color ="red"};
+		if (document.form5.elements[2].value == 180) {document.form5.elements[2].style.color ="black"}
+		else {document.form5.elements[2].style.color ="red"};
+		if (document.form5.elements[3].value == 172) {document.form5.elements[3].style.color ="black"}
+		else {document.form5.elements[3].style.color ="red"};
+		if (document.form5.elements[4].value == 156) {document.form5.elements[4].style.color ="black"}
+		else {document.form5.elements[4].style.color ="red"};
+		if (document.form5.elements[5].value == 203) {document.form5.elements[5].style.color ="black"}
+		else {document.form5.elements[5].style.color ="red"};
+		if ((document.form5.elements[0].value == 132) && (document.form5.elements[1].value == 250)
+		&& (document.form5.elements[2].value == 180) && (document.form5.elements[3].value == 172)
+		&& (document.form5.elements[4].value == 156) && (document.form5.elements[5].value == 203)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}		
+function correction6(){
+		if (document.form6.elements[0].value == "ex62") {document.form6.elements[0].style.color ="black"}
+		else {document.form6.elements[0].style.color ="red"};
+		if (document.form6.elements[1].value == 3) {document.form6.elements[1].style.color ="black"}
+		else {document.form6.elements[1].style.color ="red"};
+		if (document.form6.elements[2].value == 1) {document.form6.elements[2].style.color ="black"}
+		else {document.form6.elements[2].style.color ="red"};
+		if (document.form6.elements[3].value == 8) {document.form6.elements[3].style.color ="black"}
+		else {document.form6.elements[3].style.color ="red"};
+		if (document.form6.elements[4].value == 3) {document.form6.elements[4].style.color ="black"}
+		else {document.form6.elements[4].style.color ="red"};
+		if (document.form6.elements[5].value == 10.5) {document.form6.elements[5].style.color ="black"}
+		else {document.form6.elements[5].style.color ="red"};
+		if (document.form6.elements[6].value == 10.5) {document.form6.elements[6].style.color ="black"}
+		else {document.form6.elements[6].style.color ="red"};
+		if (document.form6.elements[7].value == 13) {document.form6.elements[7].style.color ="black"}
+		else {document.form6.elements[7].style.color ="red"};
+		if (document.form6.elements[8].value == 15) {document.form6.elements[8].style.color ="black"}
+		else {document.form6.elements[8].style.color ="red"};
+		if (document.form6.elements[9].value == 18) {document.form6.elements[9].style.color ="black"}
+		else {document.form6.elements[9].style.color ="red"};
+		if (document.form6.elements[10].value == 20) {document.form6.elements[10].style.color ="black"}
+		else {document.form6.elements[10].style.color ="red"};
+		if (document.form6.elements[11].value == 5) {document.form6.elements[11].style.color ="black"}
+		else {document.form6.elements[11].style.color ="red"};
+		if (document.form6.elements[12].value == 12) {document.form6.elements[12].style.color ="black"}
+		else {document.form6.elements[12].style.color ="red"};
+		if (document.form6.elements[13].value == 15) {document.form6.elements[13].style.color ="black"}
+		else {document.form6.elements[13].style.color ="red"};
+		if (document.form6.elements[14].value == 19) {document.form6.elements[14].style.color ="black"}
+		else {document.form6.elements[14].style.color ="red"};
+		if (document.form6.elements[15].value == 3.76) {document.form6.elements[15].style.color ="black"}
+		else {document.form6.elements[15].style.color ="red"};
+		if (document.form6.elements[16].value == 5.89) {document.form6.elements[16].style.color ="black"}
+		else {document.form6.elements[16].style.color ="red"};
+		if ((document.form6.elements[0].value == "ex62") && (document.form6.elements[1].value == 3)
+		&& (document.form6.elements[2].value == 1) && (document.form6.elements[3].value == 8)
+		&& (document.form6.elements[4].value == 3) && (document.form6.elements[5].value == 10.5)
+		&& (document.form6.elements[6].value == 10.5) && (document.form6.elements[7].value == 13)
+		&& (document.form6.elements[8].value == 15) && (document.form6.elements[9].value == 18)
+		&& (document.form6.elements[10].value == 20)  && (document.form6.elements[11].value == 5)
+		&& (document.form6.elements[12].value == 12) && (document.form6.elements[13].value == 15)
+		&& (document.form6.elements[14].value == 19) && (document.form6.elements[15].value == 3.76)
+		&& (document.form6.elements[16].value == 5.89)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction7(){
+		if (document.form7.elements[0].value == "ex75") {document.form7.elements[0].style.color ="black"}
+		else {document.form7.elements[0].style.color ="red"};
+		if (document.form7.elements[1].value == "ex71") {document.form7.elements[1].style.color ="black"}
+		else {document.form7.elements[1].style.color ="red"};
+		if (document.form7.elements[2].value == "ex76") {document.form7.elements[2].style.color ="black"}
+		else {document.form7.elements[2].style.color ="red"};
+		if (document.form7.elements[3].value == "ex74") {document.form7.elements[3].style.color ="black"}
+		else {document.form7.elements[3].style.color ="red"};
+		if (document.form7.elements[4].value == "ex71") {document.form7.elements[4].style.color ="black"}
+		else {document.form7.elements[4].style.color ="red"};
+		if ((document.form7.elements[0].value == "ex75") && (document.form7.elements[1].value == "ex71")
+		&& (document.form7.elements[2].value == "ex76") && (document.form7.elements[3].value == "ex74")
+		&& (document.form7.elements[4].value == "ex71")){
+			alert("Bien, vous venez de terminer la série d'exercices complémentaires.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}	
+		
+function cache()
+	{
+	Rep1.style.display = "none";
+	}
+	
+
+
+ </script>
+  
+</head>
+<body onload="cache()">
+<header>CH IV Statistique II Les indicateurs de position et de dispersion: exercices complémentaires.
+<h1>Auteur: Daniel GENELLE &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(Optimisé pour Mozilla Firefox.)&nbsp;&nbsp;
+	<div id="fermer"><input value="Fermer cette feuille de cours en action." onclick="window.close()"  type="button"></div>
+	</h1 >
+</header>
+<center><p class="consigne">Pour pouvoir lire les mots de vocabulaire cachés (fond jaune), il suffit de passer la souris sur le mot.<br>
+</center></p>
+<center><div id = "Part0">
+<h2><souligne>Sommaire</souligne></h2>
+</div></center>
+<h3>
+<sommaire><a href= "Statistique_II_exos_action_NP_2019.html#Part1">Exercice N°1:</a></sommaire><br>
+<sommaire><a href= "Statistique_II_exos_action_NP_2019.html#Part2">Exercice N°2:</a></sommaire><br>
+<sommaire><a href= "Statistique_II_exos_action_NP_2019.html#Part3">Exercice N°3:</a></sommaire><br>
+<sommaire><a href= "Statistique_II_exos_action_NP_2019.html#Part4">Exercice N°4:</a></sommaire><br>
+<sommaire><a href= "Statistique_II_exos_action_NP_2019.html#Part5">Exercice N°5:</a></sommaire><br>
+<sommaire><a href= "Statistique_II_exos_action_NP_2019.html#Part6">Exercice N°6:</a></sommaire><br>
+</h3>
+<div id = "Part1">
+<h2><souligne>Exercice N°1:</souligne></h2>
+</div>
+<center><p class="consigne">Le responsable d’une start-up* effectue une étude statistique sur l’ensemble de ses 
+salariés. Le tableau ci-dessous indique l’âge des salariés de la start-up. Répondre aux questions.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction1()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_statistique_II_exos.html#aide_statistique_II_exos_1')" type="button"> 
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<h3>* Signifiant littéralement « entreprise qui démarre », la startup est liée à la notion d’expérimentation d'une 
+nouvelle activité, sur un nouveau marché, avec un risque difficile à évaluer.<br><br>
+<center><table border="1" cellpadding="5" cellspacing="5" >
+<tr>
+<td align="center" onclick="changerCodeCouleur(this)"><grand>32</grand></td>
+<td align="center" onclick="changerCodeCouleur(this)"><grand>24</grand></td>
+<td align="center" onclick="changerCodeCouleur(this)"><grand>33</grand></td>
+<td align="center" onclick="changerCodeCouleur(this)"><grand>36</grand></td>
+<td align="center" onclick="changerCodeCouleur(this)"><grand>25</grand></td>
+</tr>
+<tr>
+<td align="center" onclick="changerCodeCouleur(this)"><grand>41</grand></td>
+<td align="center" onclick="changerCodeCouleur(this)"><grand>28</grand></td>
+<td align="center" onclick="changerCodeCouleur(this)"><grand>27</grand></td>
+<td align="center" onclick="changerCodeCouleur(this)"><grand>27</grand></td>
+<td align="center" onclick="changerCodeCouleur(this)"><grand>40</grand></td>
+</tr>
+<tr>
+<td align="center" onclick="changerCodeCouleur(this)"><grand>25</grand></td>
+<td align="center" onclick="changerCodeCouleur(this)"><grand>34</grand></td>
+<td align="center" onclick="changerCodeCouleur(this)"><grand>25</grand></td>
+<td align="center" onclick="changerCodeCouleur(this)"><grand>25</grand></td>
+<td align="center" onclick="changerCodeCouleur(this)"><grand>24</grand></td>
+</tr>
+</table></center><br>
+<form name="form1">
+1)	Recopie les valeurs du tableau en les classant par ordre croissant. <rouge>Tu peux changer la couleur de la cellule du nombre que 
+tu viens de sélectionner afin de t'y retrouver en cliquant dessus, et revenir en arrière en cliquant une nouvelle fois...</rouge><br><br>
+<center><input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"> - 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"> - 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"> - 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"> - 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"> - 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"> - 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"> - 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"> - 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"> - 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"> - 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"> - 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"> - 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"> - 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"> - 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"></center><br><br>
+2)	A partir de la liste ci-dessus et sans utiliser la calculatrice, détermine les indicateurs statistiques suivants :<br><br>
+<center>N = <input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);">
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Min = <input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);">
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Max = <input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"></center><br><br>
+3)	Pour déterminer les indicateurs statistiques suivants, effectue les calculs demandés.<br><br>
+Pour déterminer le mode, tu identifies la valeur représentée le plus grand nombre de fois, cette valeur est <input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);">, 
+elle est représentée <input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);">
+ fois. 	Mod = <input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);">.<br><br>
+Pour déterminer l’étendue, tu calcules la différence entre la valeur la plus grande et la valeur la plus petite.	
+Etendue = <input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"> – 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"> 
+= <input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);">.<br><br>	
+Pour déterminer Q<sub>1</sub>, tu identifies le nombre de valeurs total N = <input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);">. 
+Puisque le premier quartile correspond à 25%, tu dois identifier la valeur qui correspond à 25%. Pour cela tu calcule 
+25% de N. 25% de N = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">. 
+Tu constates que cette valeur n’est pas entière et que tu ne peux pas prendre le nombre correspondant à la position de 
+cette valeur. Tu arrondis donc ce nombre à la valeur entière supérieure, ce qui fait <input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);">. 	
+Q<sub>1</sub> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);">.<br><br>
+Pour déterminer Q<sub>3</sub>, tu effectues la même démarche sachant que Q<sub>3</sub> est associé à 75%.
+75% de N correspond à <input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"> 
+qui arrondi à l’entier supérieur fait <input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);">.	
+Q<sub>3</sub> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);">.<br><br>	
+Pour déterminer Med, tu effectues la même démarche sachant que Med est associée à 50%. 50% de N correspond à 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);">  
+qui arrondi à l’entier supérieur fait <input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);">.	
+Med = <input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);">.<br><br>
+</form>
+</h3>
+<center><sommaire><a href= "Statistique_II_exos_action_NP_2019.html#Part0">Retour au sommaire</a></sommaire><br></center>
+<div id = "Part2">
+<h2><souligne>Exercice N°2:</souligne></h2>
+</div>
+<center><p class="consigne">Un magasin étudie les sommes dépensées par ses clients lors  de leurs achats pendant les fêtes. Répondre aux questions.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction2()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_statistique_II_exos.html#aide_statistique_II_exos_2')" type="button"> 
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<h3>
+<form name="form2">
+<center><table border="1" cellpadding="5" cellspacing="5" >
+<tr>
+<th align="center">Montant des achats (€)</th>
+<th align="center"><select name = 'ex2'> <option value = 'ex20'></option> <option value = 'ex21'>Base de calcul</option>
+<option value = 'ex22'>Centre de classe</option><option value = 'ex23'>qualitatif</option>
+<option value = 'ex24'>quantitatif continu</option><option value = 'ex25'>quantitatif discret</option><option value = 'ex26'>Valeur des achats</option></select></th>
+<th align="center">Effectifs</th>
+</tr>
+<tr>
+<td align="center">[0 ; 50[</td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);"></td>
+<td align="center">40</td>
+</tr>
+<tr>
+<td align="center">[50 ; 100[</td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);"></td>
+<td align="center">90</td>
+</tr>
+<tr>
+<td align="center">[100 ; 150[</td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);"></td>
+<td align="center">120</td>
+</tr>
+<tr>
+<td align="center">[150 ; 200[</td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);"></td>
+<td align="center">180</td>
+</tr>
+<tr>
+<td align="center">[200 ; 250[</td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);"></td>
+<td align="center">80</td>
+</tr>
+</table></center><br>
+1)	Complète le tableau après avoir choisi un titre à la colonne.<br><br>
+2)	Le type de caractère est <select name = 'ex2'> <option value = 'ex20'></option> <option value = 'ex21'>Base de calcul</option>
+<option value = 'ex22'>Centre de classe</option><option value = 'ex23'>qualitatif</option>
+<option value = 'ex24'>quantitatif continu</option><option value = 'ex25'>quantitatif discret</option><option value = 'ex26'>Valeur des achats</option></select>.<br><br>
+3)	Déterminer la classe modale et le montant moyen des sommes dépensées (arrondir au centime d’euro).<br><br>
+La classe modale est [<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);"> ; 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">[, 
+le montant moyen des dépenses est <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);"> €.<br><br>
+</form>
+</h3>
+<center><sommaire><a href= "Statistique_II_exos_action_NP_2019.html#Part0">Retour au sommaire</a></sommaire><br></center>
+<div id = "Part3">
+<h2><souligne>Exercice N°3:</souligne></h2>
+</div>
+<center><p class="consigne">Jean a obtenu un emploi dans une entreprise de 19 salariés. Parmi les 19 salariés, il y a deux apprentis. Parmi les salaires, ce sont les apprentis qui gagnent le moins. Répondre aux questions.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction3()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_statistique_II_exos.html#aide_statistique_II_exos_3')" type="button"> 
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci ou par un point rouge qui apparait à la question à corriger...</rouge>
+</p></center>
+<h3>
+Les salaires sont répartis dans le tableau suivant :
+<center><table border="1" cellpadding="5" cellspacing="5" >
+<tr>
+<th align="center">Salaires (€)</th>
+<td align="center">700</td>
+<td align="center">1 300</td>
+<td align="center">1 500</td>
+<td align="center">1 900</td>
+<td align="center">2 200</td>
+<td align="center">2 500</td>
+</tr>
+<tr>
+<th align="center">Nombre d'employés</th>
+<td align="center">2</td>
+<td align="center">3</td>
+<td align="center">4</td>
+<td align="center">5</td>
+<td align="center">3</td>
+<td align="center">2</td>
+</tr>
+</table></center><br>
+<form name="form3">
+1)	Voulant situer son salaire parmi les salariés, Jean effectue les calculs suivants que vous ferez à l’aide d’une 
+calculatrice :<br><br>
+<center>Salaire médian = <input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);"> €&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+1<sup>er</sup> quartile Q<sub>1</sub> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);"> €	<br><br>		
+3<sup>ème</sup> quartile  Q<sub>3</sub> =	<input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);"> €&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+Ecart interquartile Q<sub>3</sub> – Q<sub>1</sub> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);"> €.<br><br></center>
+2)	La secrétaire de l’entreprise de Jean lui dit de ne pas tenir compte du salaire des apprentis. Recalculer les valeurs précédentes sans tenir compte du salaire des apprentis.<br><br>
+<center>Salaire médian = <input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);"> €&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+1<sup>er</sup> quartile Q<sub>1</sub> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);"> €	<br><br>		
+3<sup>ème</sup> quartile  Q<sub>3</sub> =	<input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);"> €&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+Ecart interquartile Q<sub>3</sub> – Q<sub>1</sub> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);"> €.<br><br></center>
+3)	Cocher l’indicateur qui n’est pas modifié par la suppression de ces valeurs.<br><br>
+<center><input type= "checkbox" id="Ex3a" name="Ex3a" value="Ex3a"><label>Médiane</label>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input type= "checkbox" id="Ex3b" name="Ex3b" value="Ex3b"><label>Ecart interquartile</label>&nbsp;&nbsp;&nbsp;
+<svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="20" height ="20" style ="border :0px solid black"> 
+<g id="Rep1" >
+<circle cx="10" cy="10" r="3" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg><br><br></center>
+</form>
+</h3>
+<center><sommaire><a href= "Statistique_II_exos_action_NP_2019.html#Part0">Retour au sommaire</a></sommaire><br></center>
+<div id = "Part4">
+<h2><souligne>Exercice N°4:</souligne></h2>
+</div>
+<h3>
+Voici un tableau de valeurs correspondant aux âges des personnes d’un groupe de marcheurs.<br><br>
+<center><table border="1" cellpadding="5" cellspacing="5" >
+<tr>
+<th align="center">Ages (en années)</th>
+<td align="center">14</td>
+<td align="center">19</td>
+<td align="center">23</td>
+<td align="center">34</td>
+<td align="center">42</td>
+<td align="center">52</td>
+</tr>
+<tr>
+<th align="center">Nombre de personnes</th>
+<td align="center">15</td>
+<td align="center">8</td>
+<td align="center">22</td>
+<td align="center">17</td>
+<td align="center">21</td>
+<td align="center">2</td>
+</tr>
+</table></center><br>
+</h3>
+<center><p class="consigne">1)	Pour ce tableau déterminer l’âge minimal Min, l’âge maximal Max, l’âge moyen Moy, l’âge médian Med, les premiers et troisièmes quartiles. On arrondira les valeurs au dixième si nécessaire.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction4()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_statistique_II_exos.html#aide_statistique_II_exos_4')" type="button"> 
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<h3>
+<form name="form4">
+<center>Min = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+Max = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+Moy = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+Med = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+Q<sub>1</sub> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+Q<sub>3</sub> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></center>
+</form>
+<center><p class="consigne">2)	Représenter le diagramme «boite à moustache» de cette série. <rouge>Déplacer horizontalement les points 
+A, B, C, D et E le plus près possible des valeurs qui correspondent dans l'ordre aux caractéristiques du diagramme en 
+«boite à moustache»...</rouge>
+</p></center>
+</h3>
+<center><div id="box1" class="jxgbox" style="width:600px;  height:600px;"></div>
+<div><script>
+var b1 = JXG.JSXGraph.initBoard("box1", {boundingbox: [1, 6, 60, -1],  axis:true, grid:true, showFullscreen: true, });
+var ma = b1.create('glider', [10, 2, b1.defaultAxes.x]);
+var mb = b1.create('glider', [20, 2, b1.defaultAxes.x]);
+var mc = b1.create('glider', [30, 2, b1.defaultAxes.x]);
+var md = b1.create('glider', [40, 2, b1.defaultAxes.x]);
+var me = b1.create('glider', [50, 2, b1.defaultAxes.x]);
+var Q = [function() { return ma.X(); }, function() { return mb.X(); }, function() { return mc.X(); } , function() { return md.X(); }, function() { return me.X(); }];
+var b = b1.create('boxplot', [Q, 2, 1],{dir: 'horizontal', smallWidth: 0.25, color:'red'});
+
+function Valeur(){
+total=0;
+if ((ma.X() > 13.9) && (ma.X() < 14.1))
+{total+=1}
+else{alert("Le point A est mal placé...")};
+if ((mb.X() > 18.9) && (mb.X() < 19.1))
+{total+=1}
+else{alert("Le point B est mal placé...")};
+if ((mc.X() > 22.9) && (mc.X() < 23.1))
+{total+=1}
+else{alert("Le point C est mal placé...")};
+if ((md.X() > 41.9) && (md.X() < 42.1))
+{total+=1}
+else{alert("Le point D est mal placé...")};
+if ((me.X() > 51.9) && (me.X() < 52.1))
+{total+=1}
+else{alert("Le point E est mal placé...")};
+
+if (total == 5)
+{alert("Bien, votre diagramme est correct...")}
+else{alert("Il faut corriger le(s) point(s)  mal placé(s)...")};
+}
+</script></center><br><br>
+<center><input value="Correction du diagramme" onclick="Valeur()" type="button"></center><br><br>
+
+</h3>
+<center><sommaire><a href= "Statistique_II_exos_action_NP_2019.html#Part0">Retour au sommaire</a></sommaire><br></center>
+<div id = "Part5">
+<h2><souligne>Exercice N°5:</souligne></h2>
+</div>
+<h3>
+Les temps de réaction en ms d’un joueur de jeux vidéo sont regroupés dans le tableau ci-dessous.<br><br>
+<center><table border="1" cellpadding="5" cellspacing="5" >
+<tr>
+<td align="center">157</td>
+<td align="center">203</td>
+<td align="center">140</td>
+<td align="center">172</td>
+<td align="center">132</td>
+<td align="center">203</td>
+<td align="center">172</td>
+<td align="center">156</td>
+<td align="center">203</td>
+<td align="center">187</td>
+</tr>
+<tr>
+<td align="center">203</td>
+<td align="center">234</td>
+<td align="center">250</td>
+<td align="center">218</td>
+<td align="center">172</td>
+<td align="center">172</td>
+<td align="center">156</td>
+<td align="center">172</td>
+<td align="center">157</td>
+<td align="center">141</td>
+</tr>
+</table></center><br>
+<center><p class="consigne">1)	Afin d’évaluer les performances de ce joueur, vous calculerez le temps minimum Min, le temps maximum Max, le temps moyen Moy, le temps médian Med, les premiers et troisièmes quartiles.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction5()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_statistique_II_exos.html#aide_statistique_II_exos_5')" type="button"> 
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<h3>
+<form name="form5">
+<center>Min = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+Max = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+Moy = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+Med = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+Q<sub>1</sub> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+Q<sub>3</sub> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></center>
+</form>
+<center><p class="consigne">2)	Représenter le diagramme «boite à moustache» de cette série. <rouge>Déplacer horizontalement les points 
+A, B, C, D et E le plus près possible des valeurs qui correspondent dans l'ordre aux caractéristiques du diagramme en 
+«boite à moustache»...</rouge>
+</p></center>
+</h3>
+<center><div id="box2" class="jxgbox" style="width:600px;  height:600px;"></div>
+<div><script>
+
+var b2 = JXG.JSXGraph.initBoard("box2", {boundingbox: [120, 6, 260, -1],  axis:true, grid:true, showFullscreen: true, });
+
+	
+var na = b2.create('glider', [140, 2, b2.defaultAxes.x],{color:'green'});
+var nb = b2.create('glider', [150, 2, b2.defaultAxes.x],{color:'green'});
+var nc = b2.create('glider', [180, 2, b2.defaultAxes.x],{color:'green'});
+var nd = b2.create('glider', [230, 2, b2.defaultAxes.x],{color:'green'});
+var ne = b2.create('glider', [240, 2, b2.defaultAxes.x],{color:'green'});
+var Q = [function() { return na.X(); }, function() { return nb.X(); }, function() { return nc.X(); } , function() { return nd.X(); }, function() { return ne.X(); }];
+
+var b = b2.create('boxplot', [Q, 2, 1],{dir: 'horizontal', smallWidth: 0.25, color:'green'});
+
+ function Valeur1(){
+total=0;
+if ((na.X() > 131.9) && (na.X() < 132.1))
+{total+=1}
+else{alert("Le point A est mal placé...")};
+if ((nb.X() > 155.9) && (nb.X() < 156.1))
+{total+=1}
+else{alert("Le point B est mal placé...")};
+if ((nc.X() > 171.9) && (nc.X() < 172.1))
+{total+=1}
+else{alert("Le point C est mal placé...")};
+if ((nd.X() > 202.9) && (nd.X() < 203.1))
+{total+=1}
+else{alert("Le point D est mal placé...")};
+if ((ne.X() > 249.9) && (ne.X() < 250.1))
+{total+=1}
+else{alert("Le point E est mal placé...")};
+
+if (total == 5)
+{alert("Bien, votre diagramme est correct...")}
+else{alert("Il faut corriger le(s) point(s)  mal placé(s)...")};	
+}
+
+</script></center><br>
+<center><input value="Correction du diagramme" onclick="Valeur1()" type="button"></center><br><br>
+</h3>
+<center><sommaire><a href= "Statistique_II_exos_action_NP_2019.html#Part0">Retour au sommaire</a></sommaire><br></center>
+<div id = "Part6">
+<h2><souligne>Exercice N°6:</souligne></h2>
+</div>
+<h3>
+On a relevé les notes sur 20 de deux classes qui ont fait le même devoir.<br><br>
+<center><table border="1" cellpadding="5" cellspacing="5" >
+<tr>
+<th rowspan = "3">Classe A</th>
+<td align="center">5</td>
+<td align="center">10</td>
+<td align="center">12</td>
+<td align="center">3</td>
+<td align="center">18</td>
+<td align="center">4</td>
+<td align="center">12</td>
+<td align="center">8</td>
+</tr>
+<tr>
+<td align="center">7</td>
+<td align="center">9</td>
+<td align="center">11</td>
+<td align="center">10</td>
+<td align="center">9</td>
+<td align="center">13</td>
+<td align="center">12</td>
+<td align="center">14</td>
+</tr>
+<tr>
+<td align="center">12</td>
+<td align="center">4</td>
+<td align="center">6</td>
+<td align="center">16</td>
+<td align="center">15</td>
+<td align="center">14</td>
+<td align="center">8</td>
+<td align="center">9</td>
+</tr>
+</table><br><br>
+<table border="1" cellpadding="5" cellspacing="5" >
+<tr>
+<th rowspan = "3">Classe B</th>
+<td align="center">1</td>
+<td align="center">15</td>
+<td align="center">13</td>
+<td align="center">7</td>
+<td align="center">2</td>
+<td align="center">17</td>
+<td align="center">4</td>
+<td align="center">3</td>
+</tr>
+<tr>
+<td align="center">10</td>
+<td align="center">11</td>
+<td align="center">1</td>
+<td align="center">17</td>
+<td align="center">16</td>
+<td align="center">15</td>
+<td align="center">4</td>
+<td align="center">14</td>
+</tr>
+<tr>
+<td align="center">20</td>
+<td align="center">17</td>
+<td align="center">2</td>
+<td align="center">3</td>
+<td align="center">9</td>
+<td align="center">10</td>
+<td align="center">11</td>
+<td align="center">12</td>
+</tr>
+</table><br><br>
+<p class="consigne">Répondre aux questions 1) et 2).
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction6()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_statistique_II_exos.html#aide_statistique_II_exos_6')" type="button"> 
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<h3>
+<form name="form6">
+1)	Donner le type de caractère étudié.<br><br>
+<center>Le caractère étudié est <select name = 'ex6'> <option value = 'ex60'></option> 
+<option value = 'ex61'>qualitatif</option><option value = 'ex62'>quantitatif discret</option>
+<option value = 'ex63'>quantitatif continu</option></select>.</center><br><br>
+2)	Compléter le tableau de valeurs suivant : (les valeurs seront arrondies au centième si nécessaire.)<br><br>
+<center><table border="1" cellpadding="5" cellspacing="5" >
+<tr>
+<th >Indicateurs</th>
+<th >Classe A</th>
+<th >Classe B</th>
+</tr>
+<tr>
+<th >Minimum</th>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+</tr>
+<tr>
+<th >1<sup>er</sup> quartile</th>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+</tr>
+<tr>
+<th >Médiane</th>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+</tr>
+<tr>
+<th >3<sup>ème</sup> quartile</th>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+</tr>
+<tr>
+<th >Maximum</th>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+</tr>
+<tr>
+<th >Ecart interquartile</th>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+</tr>
+<tr>
+<th >Etendue</th>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+</tr>
+<tr>
+<th >Ecart type</th>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+</tr>
+</table></center><br><br>
+</form>
+3)	Représenter les diagrammes «boite à moustache » de ces séries. <rouge>Déplacer horizontalement les points A, B, C, D et E le plus 
+près possible des valeurs qui correspondent dans l'ordre aux caractéristiques du diagramme en «boite à moustache»...</rouge><br><br>
+</h3>
+<center><div id="box3" class="jxgbox" style="width:600px;  height:600px;"></div>
+<div><script>
+
+var b3 = JXG.JSXGraph.initBoard("box3", {boundingbox: [0, 6, 22, -1],  axis:true, grid:true, showFullscreen: true, });
+
+	
+var ia = b3.create('glider', [2, 2, b3.defaultAxes.x],{color:'green',name:'A<sub>B</sub>'});
+var ib = b3.create('glider', [5, 2, b3.defaultAxes.x],{color:'green',name:'B<sub>B</sub>'});
+var ic = b3.create('glider', [12, 2, b3.defaultAxes.x],{color:'green',name:'C<sub>B</sub>'});
+var id = b3.create('glider', [16, 2, b3.defaultAxes.x],{color:'green',name:'D<sub>B</sub>'});
+var ie = b3.create('glider', [21, 2, b3.defaultAxes.x],{color:'green',name:'E<sub>B</sub>'});
+
+var p = b3.create('axis',[[0,3],[22,3]],{withLabel: true, color: 'black'});
+var la = b3.create('glider', [2, 2, p], {color:'blue',name:'A<sub>A</sub>'});
+var lb = b3.create('glider', [5, 2, p], {color:'blue',name:'B<sub>A</sub>'});
+var lc = b3.create('glider', [12, 2, p], {color:'blue',name:'C<sub>A</sub>'});
+var ld = b3.create('glider', [16, 2, p], {color:'blue',name:'D<sub>A</sub>'});
+var le = b3.create('glider', [21, 2, p], {color:'blue',name:'E<sub>A</sub>'});
+
+b3.create('text', [1, 2, "Classe B"], {color:'green',fontSize:30});
+var Q = [function() { return ia.X(); }, function() { return ib.X(); }, function() { return ic.X(); } , function() { return id.X(); }, function() { return ie.X(); }];
+var b = b3.create('boxplot', [Q, 1, 1],{dir: 'horizontal', smallWidth: 0.25, color:'green'});
+
+b3.create('text', [1, 5, "Classe A"], {color:'blue',fontSize:30});
+var R = [function() { return la.X(); }, function() { return lb.X(); }, function() { return lc.X(); } , function() { return ld.X(); }, function() { return le.X(); }];
+var e = b3.create('boxplot', [R, 4, 1],{dir: 'horizontal', smallWidth: 0.25, color:'blue'});
+
+
+ function Valeur2(){
+total=0;
+if ((la.X() > 2.9) && (la.X() < 3.1))
+{total+=1}
+else{alert("Le point A_A est mal placé...")};
+if ((lb.X() > 7.9) && (lb.X() < 8.1))
+{total+=1}
+else{alert("Le point B_A est mal placé...")};
+if ((lc.X() > 10.4) && (lc.X() < 10.6))
+{total+=1}
+else{alert("Le point C_A est mal placé...")};
+if ((ld.X() > 12.9) && (ld.X() < 13.1))
+{total+=1}
+else{alert("Le point D_A est mal placé...")};
+if ((le.X() > 17.9) && (le.X() < 18.1))
+{total+=1}
+else{alert("Le point E_A est mal placé...")};
+
+if ((ia.X() > 0.9) && (ia.X() < 1.1))
+{total+=1}
+else{alert("Le point A_B est mal placé...")};
+if ((ib.X() > 2.9) && (ib.X() < 3.1))
+{total+=1}
+else{alert("Le point B_B est mal placé...")};
+if ((ic.X() > 10.4) && (ic.X() < 10.6))
+{total+=1}
+else{alert("Le point C_B est mal placé...")};
+if ((id.X() > 14.9) && (id.X() < 15.1))
+{total+=1}
+else{alert("Le point D_B est mal placé...")};
+if ((ie.X() > 19.9) && (ie.X() < 20.1))
+{total+=1}
+else{alert("Le point E_B est mal placé...")};
+
+if (total == 10)
+{alert("Bien, vos diagrammes sont corrects...")}
+else{alert("Il faut corriger le(s) point(s)  mal placé(s)...")};	
+}
+
+</script></center><br>
+<center><input value="Correction du diagramme" onclick="Valeur2()" type="button"><br><br>
+
+<p class="consigne">4)	Quelle est la meilleure classe ?
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction7()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_statistique_II_exos.html#aide_statistique_II_exos_7')" type="button"> 
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<h3>
+<form name="form7">
+Les deux classes ont la même note <select name = 'ex7'> <option value = 'ex70'></option> 
+<option value = 'ex71'>classe A</option><option value = 'ex72'>classe B</option>
+<option value = 'ex73'>hétérogénéité</option><option value = 'ex74'>homogénéité</option>
+<option value = 'ex75'>médiane</option><option value = 'ex76'>moins</option>
+<option value = 'ex77'>moyenne</option><option value = 'ex78'>plus</option></select>, mais la <select name = 'ex7'> <option value = 'ex70'></option> 
+<option value = 'ex71'>classe A</option><option value = 'ex72'>classe B</option>
+<option value = 'ex73'>hétérogénéité</option><option value = 'ex74'>homogénéité</option>
+<option value = 'ex75'>médiane</option><option value = 'ex76'>moins</option>
+<option value = 'ex77'>moyenne</option><option value = 'ex78'>plus</option></select> a des résultats plus resserrés autour de la médiane de même que 
+son étendue est <select name = 'ex7'> <option value = 'ex70'></option> 
+<option value = 'ex71'>classe A</option><option value = 'ex72'>classe B</option>
+<option value = 'ex73'>hétérogénéité</option><option value = 'ex74'>homogénéité</option>
+<option value = 'ex75'>médiane</option><option value = 'ex76'>moins</option>
+<option value = 'ex77'>moyenne</option><option value = 'ex78'>plus</option></select> grande. Ce que l’on peut 
+interpréter comme une plus grande <select name = 'ex7'> <option value = 'ex70'></option> 
+<option value = 'ex71'>classe A</option><option value = 'ex72'>classe B</option>
+<option value = 'ex73'>hétérogénéité</option><option value = 'ex74'>homogénéité</option>
+<option value = 'ex75'>médiane</option><option value = 'ex76'>moins</option>
+<option value = 'ex77'>moyenne</option><option value = 'ex78'>plus</option></select> des résultats des élèves. La 
+meilleure classe est donc la <select name = 'ex7'> <option value = 'ex70'></option> 
+<option value = 'ex71'>classe A</option><option value = 'ex72'>classe B</option>
+<option value = 'ex73'>hétérogénéité</option><option value = 'ex74'>homogénéité</option>
+<option value = 'ex75'>médiane</option><option value = 'ex76'>moins</option>
+<option value = 'ex77'>moyenne</option><option value = 'ex78'>plus</option></select>.
+</form><br><br>
+</h3>
+<center><sommaire><a href= "Statistique_II_exos_action_NP_2019.html#Part0">Retour au sommaire</a></sommaire><br></center>
+<br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
+
+
+
+
+
+</body>
+</html>

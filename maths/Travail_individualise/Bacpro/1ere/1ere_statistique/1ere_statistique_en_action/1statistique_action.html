@@ -1,0 +1,1417 @@
+﻿<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html lang="fr">
+<?xml version="1.0" encoding="utf-8"?> 
+<head>
+ <meta charset="utf-8" />
+        <link rel="stylesheet" href="Style1statistique.css" />
+  <title> CH IV)Stastistique.</title>
+
+  <script type="text/javascript">
+   
+  function OnDragStart (target, evt)
+    {
+      evt.dataTransfer.effectAllowed = "copy";
+      evt.dataTransfer.setData("IdElement", target.id);
+      return false;
+    } 
+    function OnDropTarget (target, evt) {
+      var id = evt.dataTransfer.getData("IdElement");
+      evt.dataTransfer.dropEffect = "copy";
+      target.replaceChild(document.getElementById(id).cloneNode(true), target.childNodes[0]);
+      evt.preventDefault();
+      return false;  
+    }
+    function OnDropTargetOutils (target, evt){
+    	var image = new Image();
+    	image.src = localStorage.getItem('SrcCarte');
+    	image.id = localStorage.getItem('IdCarte');
+     	target.replaceChild(image, target.childNodes[0]);
+      	evt.preventDefault();
+      	return false;  
+    } 
+  
+function OuvrirFenetre(page) 
+	{
+	window.open(page,"popup","scrollbars=yes,left=50,width=400,height=500,");
+	}
+function fermer() { 
+	opener=self; 
+	self.close(); 
+	} 
+  
+function FuncBtnOver(Btn){
+if (Btn.className != 'FuncButtonDown'){Btn.className = 'FuncButtonUp';}
+}
+function FuncBtnOut(Btn){
+Btn.className = 'FuncButton';
+}
+function FuncBtnDown(Btn){
+Btn.className = 'FuncButtonDown';
+}
+function noVirgule(obj)
+{
+obj.value=obj.value.replace(/,/g,'.');
+obj.value=obj.value.replace(/ /g,'');
+}
+
+
+function correction1(){
+		if ((document.form1.elements[0].value == "ex12") && (document.form1.elements[1].value == "ex11")
+		&& (document.form1.elements[2].value == "ex13") ){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}	
+function correction2(){
+		if ((document.form2.elements[0].value == "ex11") && (document.form2.elements[1].value == 65)
+		&& (document.form2.elements[2].value == 66) && (document.form2.elements[3].value == 69) 
+		&& (document.form2.elements[4].value == 74) && (document.form2.elements[5].value == 81)
+		&& (document.form2.elements[6].value == 13) && (document.form2.elements[7].value == 22) 
+		&& (document.form2.elements[8].value == 17) && (document.form2.elements[9].value == 9) 
+		&& (document.form2.elements[10].value == 6) && (document.form2.elements[11].value == 67)
+		&& (document.form2.elements[12].value == 0.194) && (document.form2.elements[13].value == 0.328) 
+		&& (document.form2.elements[14].value == 0.254) && (document.form2.elements[15].value == 0.134)
+		&& (document.form2.elements[16].value == 0.090) && (document.form2.elements[17].value == 1)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}	
+function correction3(){
+		if ((document.form3.elements[0].value == "ex13") && (document.form3.elements[1].value == "10;15")
+		&& (document.form3.elements[2].value == 11) && (document.form3.elements[3].value == 1.23) 
+		&& (document.form3.elements[4].value == "15;20") && (document.form3.elements[5].value == 45)
+		&& (document.form3.elements[6].value == 5.03) && (document.form3.elements[7].value == "20;25") 
+		&& (document.form3.elements[8].value == 158) && (document.form3.elements[9].value == 17.65) 
+		&& (document.form3.elements[10].value == "25;30") && (document.form3.elements[11].value == 223)
+		&& (document.form3.elements[12].value == 24.92) && (document.form3.elements[13].value == "30;35") 
+		&& (document.form3.elements[14].value == 274) && (document.form3.elements[15].value == 30.61)
+		&& (document.form3.elements[16].value == "35;40") && (document.form3.elements[17].value == 132) 
+		&& (document.form3.elements[18].value == 14.75) && (document.form3.elements[19].value == "40;45") 
+		&& (document.form3.elements[20].value == 44) && (document.form3.elements[21].value == 4.92)
+		&& (document.form3.elements[22].value == "45;50") && (document.form3.elements[23].value == 8) 
+		&& (document.form3.elements[24].value == 0.89) && (document.form3.elements[25].value == 895)
+		&& (document.form3.elements[26].value == 100) ){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}	
+function correction4(){
+		if ((document.form4.elements[0].value == "10;12") && (document.form4.elements[1].value == 11)
+		&& (document.form4.elements[2].value == "6;8") && (document.form4.elements[3].value == "14;16") 
+		&& (document.form4.elements[4].value == 7) && (document.form4.elements[5].value == 15)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction5(){
+		if ((document.form5.elements[0].value == 404) && (document.form5.elements[1].value == 23.76)
+		&& (document.form5.elements[2].value == 17)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction6(){
+		if ((document.form6.elements[0].value == 14) && (document.form6.elements[1].value == 15.35)
+		&& (document.form6.elements[2].value == 14) && (document.form6.elements[3].value == 40) 
+		&& (document.form6.elements[4].value == 40) && (document.form6.elements[5].value == 40)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction7(){
+		if ((document.form7.elements[0].value == "ex75") && (document.form7.elements[1].value == "ex74")
+		&& (document.form7.elements[2].value == "ex71") && (document.form7.elements[3].value == 0) 
+		&& (document.form7.elements[4].value == 2) && (document.form7.elements[5].value == 1)
+		&& (document.form7.elements[6].value == 10) && (document.form7.elements[7].value == 2) 
+		&& (document.form7.elements[8].value == 8) && (document.form7.elements[9].value == 3) 
+		&& (document.form7.elements[10].value == 6) && (document.form7.elements[11].value == 4)
+		&& (document.form7.elements[12].value == 4) && (document.form7.elements[13].value == 1) 
+		&& (document.form7.elements[14].value == "ex77") && (document.form7.elements[15].value == 2)
+		&& (document.form7.elements[16].value == 2) && (document.form7.elements[17].value == 2) 
+		&& (document.form7.elements[18].value == 2)) {
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction8(){
+		if ((document.form8.elements[0].value == 10) && (document.form8.elements[1].value == 0.82)
+		&& (document.form8.elements[2].value == 10) && (document.form8.elements[3].value == 3.56) 
+		&& (document.form8.elements[4].value == 10) && (document.form8.elements[5].value == 5.35)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction9(){
+		if ((document.form9.elements[0].value == 5) && (document.form9.elements[1].value == 1)
+		&& (document.form9.elements[2].value == 4) && (document.form9.elements[3].value == 4) 
+		&& (document.form9.elements[4].value == 2.8) && (document.form9.elements[5].value == 1.3)
+		&& (document.form9.elements[6].value == 2) 
+		&& (((document.form9.elements[7].value == "ex95") && (document.form9.elements[8].value == 2) 
+		&& (document.form9.elements[9].value == "ex92") && (document.form9.elements[10].value == "ex91")  
+		&& (document.form9.elements[11].value == 2) && (document.form9.elements[12].value == "ex93")) ||
+		((document.form9.elements[7].value == "ex91") && (document.form9.elements[8].value == 2) 
+		&& (document.form9.elements[9].value == "ex93") && (document.form9.elements[10].value == "ex95")  
+		&& (document.form9.elements[11].value == 2) && (document.form9.elements[12].value == "ex92")))
+		&& (document.form9.elements[13].value == 4) 
+		&& (((document.form9.elements[14].value == "ex91") && (document.form9.elements[15].value == 4)
+		&& (document.form9.elements[16].value == "ex92") && (document.form9.elements[17].value == "ex95") 
+		&& (document.form9.elements[18].value == 4) && (document.form9.elements[19].value == "ex93")) ||
+		((document.form9.elements[14].value == "ex95") && (document.form9.elements[15].value == 4)
+		&& (document.form9.elements[16].value == "ex93") && (document.form9.elements[17].value == "ex91") 
+		&& (document.form9.elements[18].value == 4) && (document.form9.elements[19].value == "ex92"))) 
+		&& (document.form9.elements[20].value == 4) && (document.form9.elements[21].value == 2)
+		&& (document.form9.elements[22].value == 2) && (document.form9.elements[23].value == "ex94") 
+		&& (document.form9.elements[24].value == 2) && (document.form9.elements[25].value == 4)) {
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction10(){
+		if ((document.form10.elements[0].value == 93) && (document.form10.elements[1].value == 4.5)
+		&& (document.form10.elements[2].value == 84) && (document.form10.elements[3].value == 102) 
+		&& (document.form10.elements[4].value == 9) && (document.form10.elements[5].value == 13)
+		&& (document.form10.elements[6].value == 28) && (document.form10.elements[7].value == 35) 
+		&& (document.form10.elements[8].value == 45) && (document.form10.elements[9].value == 36) 
+		&& (document.form10.elements[10].value == 19) && (document.form10.elements[11].value == 13)
+		&& (document.form10.elements[12].value == 10) && (document.form10.elements[13].value == 208) 
+		&& (document.form10.elements[14].value == 95) && (document.form10.elements[15].value == "ex102")) {
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction11(){
+		if ((document.form11.elements[0].value == 0.1) && (document.form11.elements[1].value == 0.4)
+		&& (document.form11.elements[2].value == 0.6) && (document.form11.elements[3].value == 0.8) 
+		&& (document.form11.elements[4].value == 1)) {
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction12(){
+		if ((document.form12.elements[0].value == 1) && (document.form12.elements[1].value == 3)
+		&& (document.form12.elements[2].value == 8) && (document.form12.elements[3].value == 9) 
+		&& (document.form12.elements[4].value == 10)) {
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction13(){
+		if ((document.form13.elements[0].value == 8) && (document.form13.elements[1].value == 12)
+		&& (document.form13.elements[2].value == 13) && (document.form13.elements[3].value == 18) 
+		&& (document.form13.elements[4].value == 20)) {
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction14(){
+		if ((document.form14.elements[0].value == 80) && (document.form14.elements[1].value == 82)
+		&& (document.form14.elements[2].value == 85) && (document.form14.elements[3].value == 100) 
+		&& (document.form14.elements[4].value == 102)) {
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction15(){
+		if ((document.form15.elements[0].value == 0.87) && (document.form15.elements[1].value == 1.13)
+		&& (document.form15.elements[2].value == 0.65) && (document.form15.elements[3].value == 0.48) 
+		&& (document.form15.elements[4].value == 0.879) && (document.form15.elements[5].value == 0.87)
+		&& (document.form15.elements[6].value == 90)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction16(){
+		if ((document.form16.elements[0].value == 5) && (document.form16.elements[1].value == 10)
+		&& (document.form16.elements[2].value == 15) && (document.form16.elements[3].value == 20) 
+		&& (document.form16.elements[4].value == 25) && (document.form16.elements[5].value == 22.5)
+		&& (document.form16.elements[6].value == 35) && (document.form16.elements[7].value == 30) 
+		&& (document.form16.elements[8].value == 45) && (document.form16.elements[9].value == 12.5) 
+		&& (document.form16.elements[10].value == 55) && (document.form16.elements[11].value == 5)
+		&& (document.form16.elements[12].value == 30) && (document.form16.elements[13].value == 40) 
+		&& (document.form16.elements[14].value == 70) && (document.form16.elements[15].value == 28)
+		&& (document.form16.elements[16].value == "ex162") && (document.form16.elements[17].value == "ex163")) {
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}	
+function correction17(){
+		if ((document.form17.elements[0].value == 12) && (document.form17.elements[1].value == 16)
+		&& (document.form17.elements[2].value == 20) && (document.form17.elements[3].value == 24)
+		&& (document.form17.elements[4].value == 18.7) && (document.form17.elements[5].value == 3.88)
+		&& (document.form17.elements[6].value == "ex172") && (document.form17.elements[7].value == "ex175")
+		&& (document.form17.elements[8].value == "ex173")) {
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}	
+function correction18(){
+		if ((document.form18.elements[0].value == 319) && (document.form18.elements[1].value == 321)
+		&& (document.form18.elements[2].value == 316) && (document.form18.elements[3].value == 5) 
+		&& (document.form18.elements[4].value == "ex185") && (document.form18.elements[5].value == "ex183")
+		&& (document.form18.elements[6].value == "ex184") && (((document.form18.elements[7].value == "ex181") 
+		&& (document.form18.elements[8].value == "ex182")) || ((document.form18.elements[7].value == "ex182") 
+		&& (document.form18.elements[8].value == "ex181"))) && (document.form18.elements[9].value == 319) 
+		&& (document.form18.elements[10].value == 1) && (document.form18.elements[11].value == 317)
+		&& (document.form18.elements[12].value == 321) && (document.form18.elements[13].value == 98.33) 
+		&& (document.form18.elements[14].value == 2) && (document.form18.elements[15].value == 1.67)) {
+			alert("Bien, vous venez de terminer la leçon...");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+		
+function cache()
+	{
+	affiche1.style.display = "none";
+	affiche2.style.display = "none";
+	affiche3.style.display = "none";
+	affiche4.style.display = "none";
+	}
+
+
+		
+  </script>
+  
+</head>
+<body onload="cache();">
+<header>CH IV Statistique .
+<h1>Auteur: Daniel GENELLE &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(Optimisé pour Mozilla Firefox.)&nbsp;&nbsp;
+	<div id="fermer"><input value="Fermer cette feuille de cours en action." onclick="window.close()"  type="button"></div>
+	</h1 >
+</header>
+
+<center><p class="consigne">Pour pouvoir lire les mots de vocabulaire cachés (fond jaune), il suffit de passer la souris sur le mot.<br>
+</center></p>
+<h3>
+<sommaire><a href= "1statistique_action.html#Part1">I) Rappels de seconde.</a></sommaire><br>
+<sommaire1><a href= "1statistique_action.html#Part1">1) Le caractère d'une série statistique.</a></sommaire1><br>
+<sommaire1><a href= "1statistique_action.html#Part2">2) La fréquence.</a></sommaire1><br>
+<sommaire1><a href= "1statistique_action.html#Part3">3) Les représentations graphiques.</a></sommaire1><br>
+<sommaire><a href= "1statistique_action.html#Part4">II) Les indicateurs de tendance centrale.</a></sommaire><br>
+<sommaire1><a href= "1statistique_action.html#Part4">1) Le mode, la calsse modale.</a></sommaire1><br>
+<sommaire1><a href= "1statistique_action.html#Part5">2) La moyenne.</a></sommaire1><br>
+<sommaire1><a href= "1statistique_action.html#Part6">3) La médiane d'une série statistique.</a></sommaire1><br>
+<sommaire><a href= "1statistique_action.html#Part7">III) Les indicateurs de dispersion: étendue, écart type, quartiles, écarts interquartile.</a></sommaire><br>
+<sommaire1><a href= "1statistique_action.html#Part7">1) L'étendue.</a></sommaire1><br>
+<sommaire1><a href= "1statistique_action.html#Part8">2) Evaluer la dispersion d'une série avec l'écart type.</a></sommaire1><br>
+<sommaire1><a href= "1statistique_action.html#Part9">3) Evaluer la dispersion d'une série avec l'écart interquartile.</a></sommaire1><br>
+<sommaire><a href= "1statistique_action.html#Part10">IV) La courbe de Gauss et la boite à moustaches.</a></sommaire><br>
+<sommaire1><a href= "1statistique_action.html#Part10">1) La courbe de Gauss.</a></sommaire1><br>
+<sommaire1><a href= "1statistique_action.html#Part11">2) la boite à moustaches.</a></sommaire1><br>
+<sommaire><a href= "1statistique_action.html#Part12">V) Problèmes.</a></sommaire><br>
+<sommaire><a href= "1statistique_action.html#Part13">VI) Quelques fonctions d'OpenOffice utilisables en statistique.</a></sommaire><br>
+</h3>
+<div id = "Part1">
+<h2><souligne>I) Rappels de seconde.</souligne></h2>
+<h2><souligne2>1) Le caractère d'une série statistique.</souligne2></h2>
+</div>
+<h3>
+<grand>&#9786;</grand> Le caractère d’une série statistique peut être <span id="rouge">qualitatif</span> ou <span id="rouge">quantitatif</span>. 
+Lorsqu’il est quantitatif, il sera ou <span id="rouge">discret</span> ou <span id="rouge">continu</span>.
+</h3>
+<center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="650" height ="250" style ="border :1px solid black"> 
+<text class = "ligne2" x="50" y="50">Caractère</text>
+<g id = "affiche1i" class ="pointe2">
+<rect x="140" y="30" width ="100" height ="30" fill ="yellow" />
+</g>
+<g id = "affiche1" class ="pointe2">
+<rect x="140" y="30" width ="100" height ="30" fill ="yellow" />
+<text class = "ligne2a" x="150" y="50">qualitatif</text>
+</g>
+<text class = "ligne2" x="300" y="50">Caractère</text>
+<g id = "affiche2i" class ="pointe2">
+<rect x="390" y="30" width ="100" height ="30" fill ="yellow" />
+</g>
+<g id = "affiche2" class ="pointe2">
+<rect x="390" y="30" width ="100" height ="30" fill ="yellow" />
+<text class = "ligne2a" x="400" y="50">quantitatif</text>
+</g>
+<path d="M440 70 L 340 170 M 340 160 L 340 170 L 350 170" stroke="black" fill="none" />
+<path d="M440 70 L 540 170 M 530 170 L 540 170 L 540 160" stroke="black" fill="none" />
+<g id = "affiche3i" class ="pointe2">
+<rect x="290" y="180" width ="100" height ="30" fill ="yellow" />
+</g>
+<g id = "affiche3" class ="pointe2">
+<rect x="290" y="180" width ="100" height ="30" fill ="yellow" />
+<text class = "ligne2a" x="310" y="200">discret</text>
+</g>
+<g id = "affiche4i" class ="pointe2">
+<rect x="490" y="180" width ="100" height ="30" fill ="yellow" />
+</g>
+<g id = "affiche4" class ="pointe2">
+<rect x="490" y="180" width ="100" height ="30" fill ="yellow" />
+<text class = "ligne2a" x="510" y="200">continu</text>
+</g>
+</svg></center>
+<center><p class="consigne">Compléter les phrases. <rouge>Il faut sélectionner les expressions.</rouge>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction1()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_1statistique.html#aide_1statistique_1')" type="button">
+</p></center>
+<form name="form1">
+Ex1 : L’étude porte sur le nombre de voitures rouges, vertes, bleues et noires qui se trouvent sur un parking.<br> 
+Le caractère étudié sera ici <select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex11'>quantitatif discret</option><option value = 'ex12'>qualitatif</option><option value = 'ex13'>quantitatif continu</option></select>.<br><br>
+Ex2 : L’étude porte sur le nombre de frères et sœurs qu’un élève de lycée peut avoir. Un élève pourra avoir 0 ; 1 ; 2 ; 3 ; 4  … frères et sœurs.<br> 
+Le caractère étudié sera ici <select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex11'>quantitatif discret</option><option value = 'ex12'>qualitatif</option><option value = 'ex13'>quantitatif continu</option></select>.<br><br>
+Ex3 : L’étude porte sur l’âge des élèves qui passent le bac. On pourra classer le nombre d’élèves dans des intervalles : [16 ; 17[ ; [17 ; 18[ ; [18 ; 19[ … <br> 
+Le caractère étudié ici sera ici <select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex11'>quantitatif discret</option><option value = 'ex12'>qualitatif</option><option value = 'ex13'>quantitatif continu</option></select>.<br><br>
+</form>
+<div id = "Part2">
+<h2><souligne2>2) La fréquence.</souligne2></h2>
+</div>
+<table>
+		<tr>	
+				<td rowspan="3" style="border:0px; "><grand>&#9786;</td>
+				<td rowspan="2" style="border:0px; ">&nbsp;&nbsp;La fréquence f<sub>i</sub> d’une valeur ou d’une classe de valeurs d’un caractère est le rapport&nbsp;&nbsp;</td>
+				<td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">&nbsp;n<sub>i</sub>&nbsp;<br>&#9473;</td>
+				<td rowspan="2" style="border:0px; ">où n<sub>i</sub> est l’effectif et N l’effectif total.</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; ">&nbsp;N&nbsp;</td>
+		</tr>
+</table>
+<center><table>
+		<tr>	
+				<td rowspan="2" style="border:0px; ">&nbsp;&nbsp;f<sub>i</sub> =&nbsp;&nbsp;</td>
+				<td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">&nbsp;n<sub>i</sub>&nbsp;<br>&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; ">&nbsp;N&nbsp;</td>
+		</tr>
+</table></center>
+<div id = "Part3">
+<h2><souligne2>3) Les représentations graphiques.</souligne2></h2>
+</div>
+<center><p class="consigne"><U>Exemple 1 :</U> La répartition selon la surface en m<sup>2</sup>, des 67 magasins d’un centre commercial est représenté par le diagramme en bâtons suivant.<br>
+a) Quel est la nature de ce caractère ?<br>
+b) A l’aide du graphique, compléter le tableau :
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction2()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_1statistique.html#aide_1statistique_2')" type="button">
+</p></center>
+<form name="form2">
+a) La nature du caractère est <select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex11'>quantitatif discret</option><option value = 'ex12'>qualitatif</option><option value = 'ex13'>quantitatif continu</option></select>.<br> 
+b) A l'aide du graphique, compléter le tableau.<br>
+<center><img draggable="false" src="images/exemple1.jpg" alt="exemple1.jpg" id="exemple1">
+<table border="1" cellpadding="5" cellspacing="5" >
+<tr>
+<th align="center">Surface d’un magasin (en m<sup>2</sup>)<br> x<sub>i</sub></th>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"></td>
+<td align="center">Total</td>
+</tr>
+<tr>
+<th align="center">Nombre de magasins<br> n<sub>i</sub></th>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"></td>
+</tr>
+<tr>
+<th align="center">Fréquence f<sub>i</sub><br>(arrondie à 0,001)</th>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"></td>
+</tr>
+</table></center></form>
+<center><p class="consigne"><U>Exemple 2 :</U> On relève dans une station service, une semaine donnée, le volume d’essence, acheté par 895 clients. Les résultats sont représentés par l’histogramme suivant :<br>
+a) Quelle est la nature de ce caractère ?<br>
+b) A l’aide du graphique, compléter le tableau :
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction3()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_1statistique.html#aide_1statistique_3')" type="button">
+</p></center>
+<form name="form3">
+a) La nature du caractère est <select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex11'>quantitatif discret</option><option value = 'ex12'>qualitatif</option><option value = 'ex13'>quantitatif continu</option></select>.<br> 
+b) A l'aide du graphique, compléter le tableau.<br>
+<center><img draggable="false" src="images/exemple2.jpg" alt="exemple2.jpg" id="exemple2">
+<table border="1" cellpadding="5" cellspacing="5" >
+<tr>
+<th align="center">Volume d'essence (en L)</th>
+<th align="center">Nombre de clients</th>
+<th align="center">Fréquence f<sub>i</sub><br>(en % arrondi au centième)</th>
+</tr>
+<tr>
+<td align="center">[&nbsp;<input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);">&nbsp;[</td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);"></td>
+</tr>
+<tr>
+<td align="center">[&nbsp;<input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);">&nbsp;[</td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);"></td>
+</tr>
+<tr>
+<td align="center">[&nbsp;<input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);">&nbsp;[</td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);"></td>
+</tr>
+<tr>
+<td align="center">[&nbsp;<input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);">&nbsp;[</td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);"></td>
+</tr>
+<tr>
+<td align="center">[&nbsp;<input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);">&nbsp;[</td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);"></td>
+</tr>
+<tr>
+<td align="center">[&nbsp;<input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);">&nbsp;[</td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);"></td>
+</tr>
+<tr>
+<td align="center">[&nbsp;<input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);">&nbsp;[</td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);"></td>
+</tr>
+<tr>
+<td align="center">[&nbsp;<input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);">&nbsp;[</td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);"></td>
+</tr>
+<tr>
+<td align="center">Total</td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);"></td>
+</tr>
+</table></center></form>
+<div id = "Part4">
+<h2><souligne>II) Les indicateurs de tendance centrale.</souligne></h2>
+<h2><souligne2>1) Le mode, la classe modale.</souligne2></h2>
+</div>
+<h3>
+<grand>&#9786;</grand> Le mode est la valeur du caractère ayant <span id="rouge">le plus grand effectif</span>. Une distribution avec un seul mode est dite <span id="rouge">unimodale</span>, 
+avec deux modes, elle est dite <span id="rouge">bimodale</span>.<br> Dans le cas de répartition en classes d’égales amplitudes, la classe modale désigne 
+celle qui a le <span id="rouge">plus grand effectif</span>. Le mode est le <span id="rouge">centre</span> de cette classe.
+</h3>
+<center><p class="consigne"><U>Exemple:</U> On dispose de deux séries de distances entre le domicile et le lycée (en km) rangées en classes. Compléter. <br>
+<rouge>Ecrire les classes modales et les modes dans l'ordre d'apparition.</rouge>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction4()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_1statistique.html#aide_1statistique_4')" type="button">
+</p></center>
+<form name="form4">
+<center><table border="1" cellpadding="5" cellspacing="5" >
+<tr>
+<td align="center"><img draggable="false" src="images/exemple3.jpg" alt="exemple3.jpg" id="exemple3"></td>
+<td align="center">La classe modale est: [&nbsp;<input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);">&nbsp;[.<br><br>
+Le mode est <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);">.</td>
+</tr>
+<tr>
+<td align="center"><img draggable="false" src="images/exemple4.jpg" alt="exemple4.jpg" id="exemple4"></td>
+<td align="center">Les classes modales sont: [&nbsp;<input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);">&nbsp;[ et [&nbsp;<input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);">&nbsp;[ .<br><br>
+Les modes sont <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);"> et <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);">.</td>
+</tr>
+</table></center></form>
+<div id = "Part5">
+<h2><souligne2>2) La moyenne.</souligne2></h2>
+</div>
+<h3>
+On a relevé les âges des participants à une manifestation sportive :<br><br>
+<center><table border="1" cellpadding="5" cellspacing="5" >
+	<tr>
+	<th align="center">&Acirc;ges x<sub>i</sub></th>
+	<td align="center">14</td>
+	<td align="center">17</td>
+	<td align="center">19</td>
+	<td align="center">20</td>
+	<td align="center">25</td>
+	<td align="center">38</td>
+	<td align="center">43</td>
+	<td align="center">50</td>
+	</tr>
+	<tr>
+	<th align="center">Effectifs n<sub>i</sub></th>
+	<td align="center">2</td>
+	<td align="center">3</td>
+	<td align="center">1</td>
+	<td align="center">5</td>
+	<td align="center">3</td>
+	<td align="center">1</td>
+	<td align="center">1</td>
+	<td align="center">1</td>
+	</tr>
+</table></center></h3>
+<span class="rouge">La moyenne <dessus>x&nbsp;</dessus> de cette série est obtenue en divisant la somme des valeurs n<sub>i</sub>&nbsp;.&nbsp;x<sub>i</sub> par l’effectif total N.</span>
+<center><p class="consigne">Calculer la moyenne de cette série statistique. <rouge>Donner le résultat au centième près.</rouge>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction5()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_1statistique.html#aide_1statistique_5')" type="button">
+</p></center>
+<form name="form5">
+<h3><center><table class = "fraction">
+        <tr>
+                <td rowspan="2" style="border:0px; "><dessus>x&nbsp;</dessus> = </td>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">&nbsp;<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3";><br>&#9473;&#9473;&#9473;</td>
+				<td rowspan="2" style="border:0px; ">&nbsp;=&nbsp;<input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6";></td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; "><input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2";></td>
+        </tr>
+</h3></table></center></form><br>
+<h3>
+Lorsque les valeurs sont regroupées en classes, <span class="rouge">la somme des valeurs est obtenue en multipliant chaque valeur centrale 
+par l’effectif de la classe</span>.<br><br>
+On peut obtenir la moyenne directement à l’aide de la calculatrice :  Voir <a href="../../../../../cours/Bac_pro/2bacpro/Cours_Bac_Pro_2nd_CH_IV_Stat2_Utilisation_de_la_calculatrice.pdf" title="En utilisant la calculatrice" target="_blank"> 2nd CH IV Statistique II Utilisation de la calculatrice. </a><br> <br>
+On peut également utiliser un tableur pour obtenir cette moyenne. Voir <a href="../../../../../cours/Bac_pro/2bacpro/Cours_Bac_Pro_2nd_CH_IV_Aide_Calcul_a_l_aide_du_tableur_calc.pdf" title="En utilisant le tableur" target="_blank">2nd Fiche Calcul des paramètres statistiques à l’aide du tableur.</a><br><br>
+L’interprétation de la moyenne est la suivante : <span class="rouge">L’âge moyen des participants à cette manifestation est de 23,76 ans</span>.<br><br>
+</h3>
+<div id = "Part6">
+<h2><souligne2>3) La médiane.</souligne2></h2>
+</div>
+<h3>
+La médiane Me de la série est un nombre qui découpe la liste des âges, rangée dans l’ordre croissant, en deux listes. 
+Si l’effectif total est impair, on obtient la médiane en prenant la valeur correspondant à l’effectif + 1 divisé par 2.<br>
+<table class = "fraction">
+        <tr>
+                <td rowspan="2" style="border:0px; ">La médiane correspond ici à la &nbsp;&nbsp;</td>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">&nbsp;17 + 1<br>&#9473;&#9473;&#9473;</td>
+				<td rowspan="2" style="border:0px; ">&nbsp;&nbsp; = 9<sup>ième</sup> valeur.</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; ">2</td>
+        </tr>
+</table><br>
+On place les âges des 17 participants à la manifestation sportive dans l’ordre croissant :<br><br>
+<center><table>
+	<tr>
+	<td><img  src="images/mediane1.jpg" alt="mediane1.jpg" id="mediane1"></td>
+	</tr>
+</table></center><br>
+Lorsque l’effectif est pair, la médiane sera la moyenne des deux valeurs correspondantes aux rangs 
+<center><table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">&nbsp;effectif<br>&#9473;&#9473;&#9473;</td>
+				<td rowspan="2" style="border:0px; ">&nbsp;&nbsp;et&nbsp;&nbsp;</td>
+				<td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">&nbsp;effectif<br>&#9473;&#9473;&#9473;</td>
+				<td rowspan="2" style="border:0px; ">&nbsp;+ 1.</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; ">2</td>
+				<td style="border: 0px ; ">2</td>
+        </tr>
+</table></center>
+<h3>
+On peut obtenir la médiane directement à l’aide de la calculatrice : Voir <a href="../../../../../cours/Bac_pro/2bacpro/Cours_Bac_Pro_2nd_CH_IV_Stat2_Utilisation_de_la_calculatrice.pdf" title="En utilisant la calculatrice" target="_blank">2 nd CH IV Statistique II Utilisation de la calculatrice. </a><br> <br>
+On peut également utiliser un tableur pour obtenir cette médiane: Voir <a href="../../../../../cours/Bac_pro/2bacpro/Cours_Bac_Pro_2nd_CH_IV_Aide_Calcul_a_l_aide_du_tableur_calc.pdf" title="En utilisant le tableur" target="_blank">2 nd Fiche Calcul des paramètres statistiques à l’aide du tableur.</a><br><br>
+L’interprétation de la médiane est la suivante : <span class="rouge">« La moitié des participants a 20 ans et moins de 20 ans et l’autre moitié a 20 ans et plus de 20 ans. »</span>
+</h3>
+<center><p class="consigne"><U>Exercice N°1:</U> Pour chaque série statistique : <br>
+1) Déterminer le ou les modes :<br>
+2) Déterminer, avec une calculatrice, la moyenne et la médiane.<br>
+<rouge>Les résultats ne seront pas arrondis....</rouge>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction6()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_1statistique.html#aide_1statistique_6')" type="button">
+</p></center>
+<form name="form6">
+<center><table border="1" cellpadding="5" cellspacing="5" >
+	<tr>
+	<th align="center">Valeurs x<sub>i</sub></th>
+	<td align="center">2</td>
+	<td align="center">8</td>
+	<td align="center">10</td>
+	<td align="center">14</td>
+	<td align="center">21</td>
+	<td align="center">25</td>
+	<td align="center">30</td>
+	</tr>
+	<tr>
+	<th align="center">Effectifs n<sub>i</sub></th>
+	<td align="center">3</td>
+	<td align="center">5</td>
+	<td align="center">7</td>
+	<td align="center">10</td>
+	<td align="center">8</td>
+	<td align="center">4</td>
+	<td align="center">3</td>
+	</tr>
+</table><br>
+Le mode = <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);"> ,
+la moyenne = <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);"> et 
+la médiane = <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);">.<br><br>
+<table border="1" cellpadding="5" cellspacing="5" >
+	<tr>
+	<th align="center">Valeurs x<sub>i</sub></th>
+	<td align="center">10</td>
+	<td align="center">15</td>
+	<td align="center">30</td>
+	<td align="center">40</td>
+	<td align="center">45</td>
+	<td align="center">50</td>
+	<td align="center">55</td>
+	<td align="center">65</td>
+	</tr>
+	<tr>
+	<th align="center">Effectifs n<sub>i</sub></th>
+	<td align="center">1</td>
+	<td align="center">1</td>
+	<td align="center">2</td>
+	<td align="center">4</td>
+	<td align="center">3</td>
+	<td align="center">2</td>
+	<td align="center">1</td>
+	<td align="center">1</td>
+	</tr>
+</table><br>
+Le mode = <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);">, 
+la moyenne = <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);"> et 
+la médiane = <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);">.<br><br>
+</center></form></h3>
+<center><p class="consigne"><U>Exercice N°2:</U> Dans une classe de première, on demande aux élèves le nombre d’activités sportives qu’ils pratiquent régulièrement. On obtient les réponses suivantes :
+2 élèves ne font aucun sport ; 10 élèves pratiquent un sport ; 8 élèves pratiquent deux sports ; 6 élèves pratiquent trois sports ; 4 élèves pratiquent quatre sports.<br>
+a) Déterminer la population et le caractère étudié. Quelle est la nature de ce caractère ?<br>
+b) Regrouper ces résultats dans un tableau.<br>
+c) Quel est le nombre d’activités sportives le plus fréquent dans cette classe.<br>
+d) Déterminer avec une calculatrice la moyenne de cette série statistique. Interpréter le résultat par une phrase.<br>
+e) Déterminer avec une calculatrice la médiane de cette série statistique. Interpréter le résultat par une phrase.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction7()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_1statistique.html#aide_1statistique_7')" type="button">
+</p></center>
+<form name="form7">
+<h3>
+a) La population correspond au <select name = 'ex7'> <option value = 'ex70'></option> <option value = 'ex71'>quantitatif discret</option>
+<option value = 'ex72'>qualitatif</option><option value = 'ex73'>quantitatif continu</option>
+<option value = 'ex74'>nombre d’activités sportives pratiquées</option><option value = 'ex75'>30 élèves de la classe</option>
+<option value = 'ex76'>la médiane</option><option value = 'ex77'> le mode</option></select>, 
+la caractère étudié correspond au <select name = 'ex7'> <option value = 'ex70'></option> <option value = 'ex71'>quantitatif discret</option>
+<option value = 'ex72'>qualitatif</option><option value = 'ex73'>quantitatif continu</option>
+<option value = 'ex74'>nombre d’activités sportives pratiquées</option><option value = 'ex75'>30 élèves de la classe</option>
+<option value = 'ex76'>la médiane</option><option value = 'ex77'> le mode</option></select>, 
+la nature de ce caratère est <select name = 'ex7'> <option value = 'ex70'></option> <option value = 'ex71'>quantitatif discret</option>
+<option value = 'ex72'>qualitatif</option><option value = 'ex73'>quantitatif continu</option>
+<option value = 'ex74'>nombre d’activités sportives pratiquées</option><option value = 'ex75'>30 élèves de la classe</option>
+<option value = 'ex76'>la médiane</option><option value = 'ex77'> le mode</option></select>.<br><br>
+b) Regrouper ces résultats dans un tableau.<br><br>
+<center><table border="1" cellpadding="5" cellspacing="5" >
+	<tr>
+	<th align="center">Nombre de sports x<sub>i</sub></th>
+	<th align="center">Nombre d'élèves n<sub>i</sub></th>
+	</tr>
+	<tr>
+	<tr>
+	<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);"></td>
+	<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);"></td>
+	</tr>
+	<tr>
+	<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);"></td>
+	<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);"></td>
+	</tr>
+	<tr>
+	<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);"></td>
+	<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);"></td>
+	</tr>
+	<tr>
+	<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);"></td>
+	<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);"></td>
+	</tr>
+	<tr>
+	<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);"></td>
+	<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);"></td>
+	</tr>
+</table></center><br><br>
+c) Le nombre d’activités sportives le plus fréquent dans cette classe est <input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);"> activités.<br>
+L’indicateur de tendance central associé est <select name = 'ex7'> <option value = 'ex70'></option> <option value = 'ex71'>quantitatif discret</option>
+<option value = 'ex72'>qualitatif</option><option value = 'ex73'>quantitatif continu</option>
+<option value = 'ex74'>nombre d’activités sportives pratiquées</option><option value = 'ex75'>30 élèves de la classe</option>
+<option value = 'ex76'>la médiane</option><option value = 'ex77'> le mode</option></select><br>
+d) La moyenne = <input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">.
+En moyenne, les élèves pratiquent <input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);"> activités sportives.<br>
+e) La médiane = <input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">.
+La moitié des élèves pratique <input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);"> activités sportives et moins.<br><br>
+</form></h3>
+<div id = "Part7">
+<h2><souligne>III) Les indicateurs de dispersion : Étendue, écart type, quartiles, écart interquartile :</souligne></h2>
+<h2><souligne2>1) L’étendue.</souligne2></h2>
+</div>
+<h3>
+<grand>&#9786;</grand> L’étendue est  <span id="rouge">la différence entre la plus grande et la plus petite valeur du caractère</span>.<br>
+</h3>
+<div id = "Part8">
+<h2><souligne2>2) Évaluer la dispersion d’une série avec l’écart type :</souligne2></h2>
+</div>
+<h3>
+<grand>&#9786;</grand>  L’écart type &sigma; indique la dispersion des valeurs de la série autour de leur moyenne.<br>
+- Sur la calculatrice Casio, l’écart type correspond à la valeur <rouge>x&sigma;n</rouge> ou <rouge>&sigma;x</rouge>.<br>
+- Sur la calculatrice TI, l’écart type correspond à la valeur <rouge>&sigma;x</rouge>.<br>
+</h3>
+<center><p class="consigne"> Voici le relevé de 3 notes de mathématiques de Théa, Hector et Basile.<br>
+Calculer  à l’aide de la calculatrice pour chaque élève la moyenne <dessus>x&nbsp;</dessus>  et l’écart type &sigma;.<br> <rouge>On arrondira au centième si nécessaire.</rouge>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction8()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_1statistique.html#aide_1statistique_8')" type="button">
+</p></center>
+<form name="form8">
+<h3>
+<center><table border="1" cellpadding="5" cellspacing="5" >
+	<tr>
+	<th >Théa</th>
+	<td>&nbsp;&nbsp;11&nbsp;&nbsp;</td>
+	<td>&nbsp;&nbsp;9&nbsp;&nbsp;</td>
+	<td>&nbsp;&nbsp;10&nbsp;&nbsp;</td>
+	<td><dessus>x&nbsp;</dessus> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);"></td>
+	<td>&sigma; = <input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);"></td>
+	</tr>
+	<tr>
+	<tr>
+	<th>Hector</th>
+	<td>&nbsp;&nbsp;7&nbsp;&nbsp;</td>
+	<td>&nbsp;&nbsp;15&nbsp;&nbsp;</td>
+	<td>&nbsp;&nbsp;8&nbsp;&nbsp;</td>
+	<td><dessus>x&nbsp;</dessus> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);"></td>
+	<td>&sigma; = <input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);"></td>
+	</tr>
+	<tr>
+	<th>Basile</th>
+	<td>&nbsp;&nbsp;11&nbsp;&nbsp;</td>
+	<td>&nbsp;&nbsp;3&nbsp;&nbsp;</td>
+	<td>16</td>
+	<td><dessus>x&nbsp;</dessus> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);"></td>
+	<td>&sigma; = <input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);"></td>
+	</tr>
+</table></center></form><br>
+Dans ce cas les moyennes sont les mêmes, les écarts types indiquent une plus grande régularité des notes pour Théa que pour Basile.<br>
+<grand>&#9786;</grand>  Le couple (moyenne ;  écart type) rend compte d’un certain point de vue de la série.
+</h3>
+<div id = "Part9">
+<h2><souligne2>3) Évaluer la dispersion d’une série avec l’écart interquartile :</souligne2></h2>
+</div>
+<h3>
+<grand>&#9786;</grand>  Le premier quartile Q<sub>1</sub> partage les valeurs du caractère, rangées en ordre croissant, en deux groupes : 
+le 1<sup>er</sup>  groupe représente à peu prés <span class="rouge">25 %</span> de l’effectif total et le 2<sup>ème</sup> groupe à peu près <span class="rouge">75 %</span>.<br>
+<grand>&#9786;</grand>  Le troisième quartile Q<sub>3</sub> partage les valeurs du caractère, rangées en ordre croissant, en deux groupes : 
+le 1<sup>er</sup>  groupe représente à peu prés <span class="rouge">75 %</span> de l’effectif total et le 2<sup>ème</sup> groupe à peu près <span class="rouge">25 %</span>.<br>
+<grand>&#9786;</grand>  L’écart interquartile Q<sub>3</sub> – Q<sub>1</sub> représente <span class="rouge">50 %</span> de  l’effectif total.<br>
+<grand>&#9786;</grand>  Le couple (médiane ;  écart interquartile) rend compte d’un certain point de vue de la série.<br>
+</h3>
+<center><p class="consigne"> La répartition des années d’ancienneté de 24 employés d’une entreprise est donnée par le tableau suivant :<br>
+1) Déterminer l’étendue de cette série. Interpréter ce résultat.<br>
+2) Déterminer, à l’aide de la calculatrice, la moyenne et l’écart type <rouge>On arrondira au dixième.</rouge><br>
+3) Déterminer, à l’aide de la calculatrice, le premier et le troisième quartile. Interpréter ces résultats.<br>
+4) Calculer l’écart interquartile Q<sub>3</sub> – Q<sub>1</sub>. Interpréter ce résultat.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction9()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_1statistique.html#aide_1statistique_9')" type="button">
+</p></center>
+<form name="form9">
+<h3>
+<center><table border="1" cellpadding="5" cellspacing="5" >
+	<tr>
+	<th >Années d’ancienneté x<sub>i</sub></th>
+	<td>&nbsp;&nbsp;1&nbsp;&nbsp;</td>
+	<td>&nbsp;&nbsp;2&nbsp;&nbsp;</td>
+	<td>&nbsp;&nbsp;3&nbsp;&nbsp;</td>
+	<td>&nbsp;&nbsp;4&nbsp;&nbsp;</td>
+	<td>&nbsp;&nbsp;5&nbsp;&nbsp;</td>
+	</tr>
+	<tr>
+	<th>Nombre d’employés n<sub>i</sub></th>
+	<td>&nbsp;&nbsp;5&nbsp;&nbsp;</td>
+	<td>&nbsp;&nbsp;5&nbsp;&nbsp;</td>
+	<td>&nbsp;&nbsp;7&nbsp;&nbsp;</td>
+	<td>&nbsp;&nbsp;4&nbsp;&nbsp;</td>
+	<td>&nbsp;&nbsp;3&nbsp;&nbsp;</td> 
+	</tr>
+</table></center>
+1) Déterminer l’étendue de cette série. Interpréter ce résultat.<br>
+L'étendue = <input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);"> - <input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);"> = 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);">.<br>
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);"> ans séparent les employés dont l’ancienneté est la plus petite de ceux dont l’ancienneté est la plus grande. <br><br>
+2) Déterminer, à l’aide de la calculatrice, la moyenne et l’écart type arrondis à 0,1.<br>
+<dessus>x&nbsp;</dessus> <input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);"> et &sigma; = <input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);">.<br><br>
+3) Déterminer, à l’aide de la calculatrice, le premier et le troisième quartile. Interpréter ces résultats.<br>
+Q<sub>1</sub> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);">.<br> 
+<select name = 'ex9'> <option value = 'ex90'></option> <option value = 'ex91'>75 %</option>
+<option value = 'ex92'>ans d'ancienneté et moins</option><option value = 'ex93'> ans d'ancienneté et plus</option>
+<option value = 'ex94'>50 %</option><option value = 'ex95'>25 %</option></select> des employés ont <input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);"> 
+<select name = 'ex9'> <option value = 'ex90'></option> <option value = 'ex91'>75 %</option>
+<option value = 'ex92'>ans d'ancienneté et moins</option><option value = 'ex93'>ans d'ancienneté et plus</option>
+<option value = 'ex94'>50 %</option><option value = 'ex95'>25 %</option></select> et 
+<select name = 'ex9'> <option value = 'ex90'></option> <option value = 'ex91'>75 %</option>
+<option value = 'ex92'>ans d'ancienneté et moins</option><option value = 'ex93'>ans d'ancienneté et plus</option>
+<option value = 'ex94'>50 %</option><option value = 'ex95'>25 %</option></select> des employés ont <input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);"> 
+<select name = 'ex9'> <option value = 'ex90'></option> <option value = 'ex91'>75 %</option>
+<option value = 'ex92'>ans d'ancienneté et moins</option><option value = 'ex93'>ans d'ancienneté et plus</option>
+<option value = 'ex94'>50 %</option><option value = 'ex95'>25 %</option></select>.<br>
+Q<sub>3</sub> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);">. <br>
+<select name = 'ex9'> <option value = 'ex90'></option> <option value = 'ex91'>75 %</option>
+<option value = 'ex92'>ans d'ancienneté et moins</option><option value = 'ex93'> ans d'ancienneté et plus</option>
+<option value = 'ex94'>50 %</option><option value = 'ex95'>25 %</option></select> des employés ont <input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);"> 
+<select name = 'ex9'> <option value = 'ex90'></option> <option value = 'ex91'>75 %</option>
+<option value = 'ex92'>ans d'ancienneté et moins</option><option value = 'ex93'>ans d'ancienneté et plus</option>
+<option value = 'ex94'>50 %</option><option value = 'ex95'>25 %</option></select> et 
+<select name = 'ex9'> <option value = 'ex90'></option> <option value = 'ex91'>75 %</option>
+<option value = 'ex92'>ans d'ancienneté et moins</option><option value = 'ex93'>ans d'ancienneté et plus</option>
+<option value = 'ex94'>50 %</option><option value = 'ex95'>25 %</option></select> des employés ont <input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);"> 
+<select name = 'ex9'> <option value = 'ex90'></option> <option value = 'ex91'>75 %</option>
+<option value = 'ex92'>ans d'ancienneté et moins</option><option value = 'ex93'>ans d'ancienneté et plus</option>
+<option value = 'ex94'>50 %</option><option value = 'ex95'>25 %</option></select>.<br><br>
+4) Calculer l’écart interquartile Q<sub>3</sub> – Q<sub>1</sub>. Interpréter ce résultat.<br>
+Q<sub>3</sub> – Q<sub>1</sub> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);"> - 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);"> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);">.<br>
+<select name = 'ex9'> <option value = 'ex90'></option> <option value = 'ex91'>75 %</option>
+<option value = 'ex92'>ans d'ancienneté et moins</option><option value = 'ex93'>ans d'ancienneté et plus</option>
+<option value = 'ex94'>50 %</option><option value = 'ex95'>25 %</option></select> des employés ont entre <input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);"> et
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);"> ans d'ancienneté.<br><br>
+</form></h3>
+<div id = "Part10">
+<h2><souligne>IV) La courbe de Gauss et la boite à moustaches :</souligne></h2>
+<h2><souligne2>1) La courbe de Gauss :</souligne2></h2>
+</div>
+<h3>
+Un laboratoire d’analyse biologiques étudie les taux de calcium (en mg/L) de 220 personnes. Les résultats sont représentés par un histogramme, 
+sur lequel la courbe tracée visualise l’allure de la série. Cette courbe, en forme de cloche, est appelée <rouge>courbe de Gauss</rouge>. <br>
+<grand>&#9786;</grand>  Pour une série statistique dont la représentation graphique a l’allure de la courbe de Gauss, les valeurs sont réparties à peu prés symétriquement autour de leur moyenne. 
+Environ 95 % d’entre elles appartiennent à l’intervalle [<dessus>x&nbsp;</dessus> - 2&sigma; ; <dessus>x&nbsp;</dessus> + 2&sigma;].<br>
+<center><img draggable="false" src="images/gauss.jpg" alt="gauss.jpg" id="gauss"></center><br>
+</h3>
+<center><p class="consigne"> Calculer, à l’aide de la calculatrice, les moyenne <rouge>(arrondie à l'unité)</rouge> et écart type <rouge>(arrondi au dixième)</rouge> de la série précédente.<br>
+Calculer <dessus>x&nbsp;</dessus> - 2&sigma; puis <dessus>x&nbsp;</dessus> + 2&sigma;.<br>
+Calculer le nombre de personnes dont le taux, en mg/L, est compris entre 84 et 102.<br>
+Exprimer ce nombre en pourcentage par rapport au nombre total de personnes <rouge>(arrondi à l'unité)</rouge>. Cela vous semble-t-il cohérent par rapport à l’affirmation de l’encadré précédent.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction10()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_1statistique.html#aide_1statistique_10')" type="button">
+</p></center>
+<form name="form10">
+<h3>
+Calculer, à l’aide de la calculatrice, les moyenne <rouge>(arrondie à l'unité)</rouge> et écart type <rouge>(arrondi au dixième)</rouge> de la série précédente.<br>
+<dessus>x&nbsp;</dessus> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);"> 
+&sigma; = <input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);"> <br><br>
+Calculer <dessus>x&nbsp;</dessus> - 2&sigma; puis <dessus>x&nbsp;</dessus> + 2&sigma;.<br>
+<dessus>x&nbsp;</dessus> - 2&sigma; =  <input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);"> et 
+<dessus>x&nbsp;</dessus> + 2&sigma; = <input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);"><br><br>
+Calculer le nombre de personnes dont le taux, en mg/L, est compris entre 84 et 102.<br>
+Nombre = <input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);"> +
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);"> + 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);"> + 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);"> +  
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);"> + 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);"> + 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);"> + 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);"> + 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);"> 
+= <input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);">.<br><br>
+Exprimer ce nombre en pourcentage par rapport au nombre total de personnes <rouge>(arrondi à l'unité)</rouge>. Cela vous semble-t-il cohérent par rapport à l’affirmation de l’encadré précédent.<br>
+Pourcentage = <input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);"> %.<br>
+Ce pourcentage <select name = 'ex10'> <option value = 'ex100'></option> <option value = 'ex101'>n'est pas</option>
+<option value = 'ex102'>est</option></select> cohérent par rapport à l’affirmation de l’encadré précédent.<br><br>
+</h3></form>
+<div id = "Part11">
+<h2><souligne2>2) La boîte à moustaches :</souligne2></h2>
+</div>
+<h3>
+<grand>&#9786;</grand>  On représente sur un graphique que l’on appelle « boîte à moustaches » un certain nombre d’indicateurs statistiques. Chaque « boîte » est délimitée par 
+les premiers et troisièmes quartiles, et les « moustaches » par les valeurs minimales et maximales de la série associée. 
+La médiane est marquée par le segment vertical à l’intérieur de la boîte.
+</h3>
+<center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="600" height ="200" style ="border :1px solid black"> 
+<path d="M40 50 L 160 50 M 160 90 L 160 10 L 500 10 L 500 90 L 160 90 M 500 50 L 560 50 M 40 40 L 40 60 M 560 40 L 560 60 M 360 10 L 360 90" stroke="black" fill="none" />
+<path d="M10 150 L 590 150 " stroke="blue" fill="none" />
+<path d="M40 150 L 40 100 M 35 105 L 40 100 L 45 105 " stroke="black" fill="none" style="stroke-dasharray:5 2"; />
+<text class = "ligne2a" x="25" y="180">Min</text>
+<path d="M160 150 L 160 100 M 155 105 L 160 100 L 165 105 " stroke="blue" fill="none" style="stroke-dasharray:5 2" />
+<text class = "ligne2a" x="145" y="180">Q</text>
+<text class = "ligne5a" x="160" y="185">1</text>
+<path d="M360 150 L 360 100 M 355 105 L 360 100 L 365 105 " stroke="blue" fill="none" style="stroke-dasharray:5 2" />
+<text class = "ligne2a" x="345" y="180">Me</text>
+<path d="M500 150 L 500 100 M 495 105 L 500 100 L 505 105 " stroke="blue" fill="none" style="stroke-dasharray:5 2" />
+<text class = "ligne2a" x="485" y="180">Q</text>
+<text class = "ligne5a" x="500" y="185">3</text>
+<path d="M560 150 L 560 100 M 555 105 L 560 100 L 565 105 " stroke="blue" fill="none" style="stroke-dasharray:5 2" />
+<text class = "ligne2a" x="545" y="180">Max</text>
+</svg></center>
+<center><p class="consigne"><U>Exercice 1a:</U> Compléter le tableau en y reportant la valeur des indicateurs statistiques donnés par le diagramme en boîte à moustaches.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction11()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_1statistique.html#aide_1statistique_11')" type="button">
+</p></center>
+<form name="form11">
+<h3><center>
+<img draggable="false" src="images/exercicea.jpg" alt="exercicea.jpg" id="exercicea"></center><br>
+<table border="1" cellpadding="5" cellspacing="5" >
+	<tr>
+	<th >Minimum</th>
+	<th>Premier quartile</th>
+	<th>Médiane</th>
+	<th>Troisième quartile</th>
+	<th>Maximum</th>
+	</tr>
+	<tr>
+	<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);"></td>
+	<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);"></td>
+	<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);"></td>
+	<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);"></td>
+	<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);"></td> 
+	</tr>
+</table></center></h3></form>
+<center><p class="consigne"><U>Exercice 1b:</U> Compléter le tableau en y reportant la valeur des indicateurs statistiques donnés par le diagramme en boîte à moustaches.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction12()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_1statistique.html#aide_1statistique_12')" type="button">
+</p></center>
+<form name="form12">
+<h3><center>
+<img draggable="false" src="images/exerciceb.jpg" alt="exerciceb.jpg" id="exerciceb"></center><br>
+<table border="1" cellpadding="5" cellspacing="5" >
+	<tr>
+	<th >Minimum</th>
+	<th>Premier quartile</th>
+	<th>Médiane</th>
+	<th>Troisième quartile</th>
+	<th>Maximum</th>
+	</tr>
+	<tr>
+	<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);"></td>
+	<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);"></td>
+	<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);"></td>
+	<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);"></td>
+	<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);"></td> 
+	</tr>
+</table></center></h3></form>
+<center><p class="consigne"><U>Exercice 1c:</U> Compléter le tableau en y reportant la valeur des indicateurs statistiques donnés par le diagramme en boîte à moustaches.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction13()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_1statistique.html#aide_1statistique_13')" type="button">
+</p></center>
+<form name="form13">
+<h3><center>
+<img draggable="false" src="images/exercicec.jpg" alt="exercicec.jpg" id="exercicec"></center><br>
+<table border="1" cellpadding="5" cellspacing="5" >
+	<tr>
+	<th >Minimum</th>
+	<th>Premier quartile</th>
+	<th>Médiane</th>
+	<th>Troisième quartile</th>
+	<th>Maximum</th>
+	</tr>
+	<tr>
+	<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);"></td>
+	<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);"></td>
+	<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);"></td>
+	<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);"></td>
+	<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);"></td> 
+	</tr>
+</table></center></h3></form>
+<center><p class="consigne"><U>Exercice 1d:</U> Compléter le tableau en y reportant la valeur des indicateurs statistiques donnés par le diagramme en boîte à moustaches.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction14()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_1statistique.html#aide_1statistique_14')" type="button">
+</p></center>
+<form name="form14">
+<h3><center>
+<img draggable="false" src="images/exerciced.jpg" alt="exerciced.jpg" id="exerciced"></center><br>
+<table border="1" cellpadding="5" cellspacing="5" >
+	<tr>
+	<th >Minimum</th>
+	<th>Premier quartile</th>
+	<th>Médiane</th>
+	<th>Troisième quartile</th>
+	<th>Maximum</th>
+	</tr>
+	<tr>
+	<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);"></td>
+	<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);"></td>
+	<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);"></td>
+	<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);"></td>
+	<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);"></td> 
+	</tr>
+</table></center></h3></form>
+<center><p class="consigne"><U>Exercice 2:</U> La glycémie à jeun est un test sanguin effectué lorsque le patient a passé 12 heures sans s’alimenter ni boire (sauf de l’eau). Pour une personne non diabétique, le taux normal de glycémie est compris entre 0,70 mg/L et 1,10 mg/L.
+Un laboratoire a réalisé des analyses de glycémie à jeun sur 50 personnes.<br>
+Les résultats sont regroupés dans le tableau suivant :<br>
+a) Quel est le taux de glycémie le plus fréquent de ces personnes ?<br>
+b) Quel est l’écart maximal des taux de glycémie de ces personnes ?<br>
+c) Quelle est la glycémie moyenne de ces personnes ?(Arrondir au millième)<br>
+d) Quel le taux médian de glycémie de ces personnes ?<br>
+e) Quel est le pourcentage de personnes dont le taux de glycémie est normal ?<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction15()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_1statistique.html#aide_1statistique_15')" type="button">
+</p></center>
+<form name="form15">
+<h3>
+<center><table border="1" cellpadding="5" cellspacing="5" >
+	<tr>
+	<th >Glycémié x<sub>i</sub> en mg/L</th>
+	<th>Nombre de personnes n<sub>i</sub></th>
+	</tr>
+	<tr>
+	<td>&nbsp;&nbsp;0,65&nbsp;&nbsp;</td>
+	<td>&nbsp;&nbsp;1&nbsp;&nbsp;</td>
+	</tr>
+	<tr>
+	<td>&nbsp;&nbsp;0,68&nbsp;&nbsp;</td>
+	<td>&nbsp;&nbsp;1&nbsp;&nbsp;</td>
+	</tr>
+	<tr>
+	<td>&nbsp;&nbsp;0,74&nbsp;&nbsp;</td>
+	<td>&nbsp;&nbsp;3&nbsp;&nbsp;</td>
+	</tr>
+	<tr>
+	<td>&nbsp;&nbsp;0,81&nbsp;&nbsp;</td>
+	<td>&nbsp;&nbsp;5&nbsp;&nbsp;</td>
+	</tr>
+	<tr>
+	<td>&nbsp;&nbsp;0,83&nbsp;&nbsp;</td> 
+	<td>&nbsp;&nbsp;10&nbsp;&nbsp;</td> 
+	</tr>
+	<tr>
+	<td>&nbsp;&nbsp;0,87&nbsp;&nbsp;</td>
+	<td>&nbsp;&nbsp;11&nbsp;&nbsp;</td>
+	</tr>
+	<tr>
+	<td>&nbsp;&nbsp;0,92&nbsp;&nbsp;</td>
+	<td>&nbsp;&nbsp;8&nbsp;&nbsp;</td>
+	</tr>
+	<tr>
+	<td>&nbsp;&nbsp;0,96&nbsp;&nbsp;</td>
+	<td>&nbsp;&nbsp;6&nbsp;&nbsp;</td>
+	</tr>
+	<tr>
+	<td>&nbsp;&nbsp;1,00&nbsp;&nbsp;</td>
+	<td>&nbsp;&nbsp;1&nbsp;&nbsp;</td>
+	</tr>
+	<tr>
+	<td>&nbsp;&nbsp;1,02&nbsp;&nbsp;</td> 
+	<td>&nbsp;&nbsp;1&nbsp;&nbsp;</td> 
+	</tr>
+	<tr>
+	<td>&nbsp;&nbsp;1,11&nbsp;&nbsp;</td>
+	<td>&nbsp;&nbsp;2&nbsp;&nbsp;</td>
+	</tr>
+	<tr>
+	<td>&nbsp;&nbsp;1,13&nbsp;&nbsp;</td> 
+	<td>&nbsp;&nbsp;1&nbsp;&nbsp;</td> 
+	</tr>
+</table></center><br>
+a) Le taux de glycémie le plus fréquent est <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> mg/L.<br><br>
+b) L’écart maximal est <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> – <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> 
+= <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">.<br><br>
+c) Moyenne <rouge>(arrondie au millième)</rouge> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> mg/L.<br><br>
+d) Me = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> mg/ L.<br><br>
+e) Pourcentage = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> %.<br><br>
+</h3></form>
+<div id = "Part12">
+<h2><souligne>V) Problèmes.</souligne></h2>
+</div>
+<h3>
+<center><p class="consigne"><U>Problème N°1:</U> Afin de proposer un service de bus, une enquête a été réalisée sur la durée du trajet, en minutes, 
+des 400 employés de l’entreprise « Fabric » pour se rendre sur leur lieu de travail. Ce service sera mis en place si la durée moyenne du trajet est supérieure à 20 minutes. <br>
+a) Compléter le tableau statistique suivant :<br>
+b) Quelle est la classe modale ? <br>
+c) Déterminer le pourcentage d’employés dont la durée du trajet est supérieure ou égale à 20 min.<br>
+d) Déterminer, à l’aide d’une calculatrice, la moyenne de cette série statistique.<br>
+e) Indiquer si le service de bus sera mis en place par l’entreprise. Justifier la réponse.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction16()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_1statistique.html#aide_1statistique_16')" type="button">
+</p></center>
+<form name="form16">
+<h3>
+<center><table border="1" cellpadding="5" cellspacing="5" >
+<tr>
+<th>Durée du trajet<br> en min.</th>
+<th>Centre de classe<br> x<sub>i</sub></th>
+<th>Nombre d'employés<br> n<sub>i</sub></th>
+<th>Fréquence f<sub>i</sub><br> (en %)</th>
+</tr>
+<tr>
+<td>[ 0 ; 10 [</td>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);"></td>
+<td>40</td>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);"></td>
+</tr>
+<tr>
+<td>[ 10 ; 20 [</td>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);"></td>
+<td>80</td>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);"></td>
+</tr>
+<tr>
+<td>[ 20 ; 30 [</td>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);"></td>
+<td>90</td>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);"></td>
+</tr>
+<tr>
+<td>[ 30 ; 40 [</td>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);"></td>
+<td>120</td>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);"></td>
+</tr>
+<tr>
+<td>[ 40 ; 50 [</td>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);"></td>
+<td>50</td>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);"></td>
+</tr>
+<tr>
+<td>[ 50 ; 60 [</td>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);"></td>
+<td>20</td>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);"></td>
+</tr>
+</table></center><br>
+b) La classe modale est [ <input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);"> ; <input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);"> [.<br><br>
+c) Le pourcentage d’employés dont la durée du trajet est supérieure ou égale à 20 min est <input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);"> %.<br><br>
+d) La moyenne de cette série statistique est <dessus>x&nbsp;</dessus> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);"> min.<br><br>
+e) Le service de bus <select name = 'ex16'> <option value = 'ex160'></option> <option value = 'ex161'>ne sera pas</option>
+<option value = 'ex162'>sera</option><option value = 'ex163'>supérieure</option><option value = 'ex164'>inférieure</option></select> mis en place car la durée moyenne du trajet est <select name = 'ex16'> <option value = 'ex160'></option> <option value = 'ex161'>ne sera pas</option>
+<option value = 'ex162'>sera</option><option value = 'ex163'>supérieure</option><option value = 'ex164'>inférieure</option></select> à 20 min.<br>
+</h3></form><br>
+<center><p class="consigne"><U>Problème N°2:</U> La vente du bois de chauffage ne peut pas se faire au « poids » car la masse varie de manière importante suivant les essences et le taux d’humidité du bois. On mesure le taux d’humidité en pourcentage des bûches livrées à l’aide d’un appareil. 
+Les mesures sont rassemblées dans le tableau. <br>
+a) Compléter le tableau statistique :<br>
+b) Déterminer l’indication moyenne <rouge>(arrondie au dixième)</rouge> de l’appareil ainsi que son écart type <rouge>(arrondi au centième)</rouge>. <br>
+c) On estime que le bois est prêt à l’emploi si l’indication moyenne de l’appareil est inférieure à 20 et l’écart type inférieur à 3. 
+Indiquer si le bois livré est prêt à l’emploi.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction17()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_1statistique.html#aide_1statistique_17')" type="button">
+</p></center>
+<form name="form17">
+<h3>
+a) Compléter le tableau statistique :<br>
+<center><table border="1" cellpadding="5" cellspacing="5" >
+<tr>
+	<th>Indications de l'appareil</th>
+	<th>Centres de classes</th>
+	<th>Nombre de bûches testées</th>
+</tr>
+<tr>
+	<td>&nbsp;&nbsp;[10 ; 14[&nbsp;&nbsp;</td>
+	<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);"></td>
+	<td>&nbsp;&nbsp;410&nbsp;&nbsp;</td>
+</tr>
+<tr>
+	<td>&nbsp;&nbsp;[14 ; 18[&nbsp;&nbsp;</td>
+	<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);"></td>
+	<td>&nbsp;&nbsp;820&nbsp;&nbsp;</td>
+</tr>
+<tr>
+	<td>&nbsp;&nbsp;[18 ; 22[&nbsp;&nbsp;</td>
+	<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);"></td>
+	<td>&nbsp;&nbsp;1100&nbsp;&nbsp;</td>
+</tr>
+<tr>
+	<td>&nbsp;&nbsp;[22 ; 26[&nbsp;&nbsp;</td>
+	<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);"></td>
+	<td>&nbsp;&nbsp;670&nbsp;&nbsp;</td>
+</tr>
+</table></center><br>
+b) Déterminer l’indication moyenne <rouge>(arrondie au dixième)</rouge> de l’appareil ainsi que son écart type <rouge>(arrondi au centième)</rouge>.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <dessus>x&nbsp;</dessus> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);"> % et 
+&sigma; =  <input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);"> %.<br><br>
+c) On estime que le bois est prêt à l’emploi si l’indication moyenne de l’appareil est inférieure à 20 et l’écart type inférieur à 3. 
+Indiquer si le bois livré est prêt à l’emploi.<br><br>
+Le bois livré <select name = 'ex17'> <option value = 'ex170'></option> <option value = 'ex171'>est</option><option value = 'ex172'>n'est pas</option><option value = 'ex173'>supérieur</option>
+<option value = 'ex174'>inférieur</option><option value = 'ex175'>l'écart type</option><option value = 'ex176'>moyenne</option></select> prêt à l’emploi car 
+<select name = 'ex17'> <option value = 'ex170'></option> <option value = 'ex171'>est</option><option value = 'ex172'>n'est pas</option><option value = 'ex173'>supérieur</option>
+<option value = 'ex174'>inférieur</option><option value = 'ex175'>l'écart type</option><option value = 'ex176'>moyenne</option></select> est 
+<select name = 'ex17'> <option value = 'ex170'></option> <option value = 'ex171'>est</option><option value = 'ex172'>n'est pas</option><option value = 'ex173'>supérieur</option>
+<option value = 'ex174'>inférieur</option><option value = 'ex175'>l'écart type</option><option value = 'ex176'>moyenne</option></select> à 3.<br>
+</h3></form><br>
+<center><p class="consigne"><U>Problème N°3:</U> Une machine produit des pièces usinées pour des accessoires de couture. On prélève un échantillon aléatoire de 120 pièces et on mesure leur rayon.  
+Les mesures sont rassemblées dans le tableau. <br>
+a)	Déterminer le mode et l’étendue de cette série. Interpréter les résultats obtenus.<br>
+b) Déterminer, à l’aide d’une calculatrice, le rayon moyen m de cette série de pièces et l’écart type . <rouge>(arrondir à l’unité)</rouge>. <br>
+c) Le rayon annoncé par l’entreprise est 319 mm : celui-ci correspond au rayon <dessus>x&nbsp;</dessus>  programmé par l’entreprise sur ses machines-outils. 
+Une étude statistique sur les performances des machines-outils achetées par cette entreprise a montré que, pour une dimension programmée <dessus>x&nbsp;</dessus>, 
+les dimensions effectivement obtenues ont graphiquement la forme d’une courbe de Gauss de moyenne <dessus>x&nbsp;</dessus>  et d’écart type &sigma; = 1 mm.<br>
+Calculer <dessus>x&nbsp;</dessus> - 2&sigma; et <dessus>x&nbsp;</dessus> + 2&sigma;.<br>
+d) Calculer, parmi les valeurs observées du tableau, le pourcentage de celles qui appartiennent à l’intervalle [ <dessus>x&nbsp;</dessus> - 2&sigma;  ; <dessus>x&nbsp;</dessus>  + 2&sigma; ] <rouge>(arrondir au centième)</rouge>.<br>
+e) On rejette les pièces dont le rayon se situe en dehors de l’intervalle 
+[ <dessus>x&nbsp;</dessus> - 2&sigma;  ; <dessus>x&nbsp;</dessus>  + 2&sigma; ]. Déterminer le nombre, puis le pourcentage de pièces rejetées dans le lot considéré <rouge>(arrondir au centième)</rouge>.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction18()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_1statistique.html#aide_1statistique_18')" type="button">
+</p></center>
+<form name="form18">
+<h3>
+<center><table border="1" cellpadding="5" cellspacing="5" >
+<tr>
+	<th>Rayon x<sub>i</sub> (en mm)</th>
+	<th>Nombre de pièces n<sub>i</sub></th>
+</tr>
+<tr>
+	<td>&nbsp;&nbsp;316&nbsp;&nbsp;</td>
+	<td>&nbsp;&nbsp;2&nbsp;&nbsp;</td>
+</tr>
+<tr>
+	<td>&nbsp;&nbsp;317&nbsp;&nbsp;</td>
+	<td>&nbsp;&nbsp;10&nbsp;&nbsp;</td>
+</tr>
+<tr>
+	<td>&nbsp;&nbsp;318&nbsp;&nbsp;</td>
+	<td>&nbsp;&nbsp;30&nbsp;&nbsp;</td>
+</tr>
+<tr>
+	<td>&nbsp;&nbsp;319&nbsp;&nbsp;</td>
+	<td>&nbsp;&nbsp;50&nbsp;&nbsp;</td>
+</tr>
+<tr>
+	<td>&nbsp;&nbsp;320&nbsp;&nbsp;</td>
+	<td>&nbsp;&nbsp;22&nbsp;&nbsp;</td>
+</tr>
+<tr>
+	<td>&nbsp;&nbsp;321&nbsp;&nbsp;</td>
+	<td>&nbsp;&nbsp;6&nbsp;&nbsp;</td>
+</tr>
+</table></center><br>
+a)	Déterminer le mode et l’étendue de cette série. Interpréter les résultats obtenus. Le mode = <input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);">  
+et l'étendue = <input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);"> - <input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);"> = 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);">.<br><br>
+Le nombre de pièces <select name = 'ex18'> <option value = 'ex180'></option> <option value = 'ex181'>la plus petite</option><option value = 'ex182'>la plus grande</option><option value = 'ex183'>319</option>
+<option value = 'ex184'>5</option><option value = 'ex185'>le plus important</option><option value = 'ex186'>le moins important</option></select> a un rayon de 
+<select name = 'ex18'> <option value = 'ex180'></option> <option value = 'ex181'>la plus petite</option><option value = 'ex182'>la plus grande</option><option value = 'ex183'>319</option>
+<option value = 'ex184'>5</option><option value = 'ex185'>le plus important</option><option value = 'ex186'>le moins important</option></select> mm.<br><br>
+Le rayon des pièces varie de <select name = 'ex18'> <option value = 'ex180'></option> <option value = 'ex181'>la plus petite</option><option value = 'ex182'>la plus grande</option><option value = 'ex183'>319</option>
+<option value = 'ex184'>5</option><option value = 'ex185'>le plus important</option><option value = 'ex186'>le moins important</option></select> mm entre 
+<select name = 'ex18'> <option value = 'ex180'></option> <option value = 'ex181'>la plus petite</option><option value = 'ex182'>la plus grande</option><option value = 'ex183'>319</option>
+<option value = 'ex184'>5</option><option value = 'ex185'>le plus important</option><option value = 'ex186'>le moins important</option></select> et 
+<select name = 'ex18'> <option value = 'ex180'></option> <option value = 'ex181'>la plus petite</option><option value = 'ex182'>la plus grande</option><option value = 'ex183'>319</option>
+<option value = 'ex184'>5</option><option value = 'ex185'>le plus important</option><option value = 'ex186'>le moins important</option></select>.<br><br>
+b) Déterminer, à l’aide d’une calculatrice, le rayon moyen m de cette série de pièces et l’écart type . <rouge>(arrondir à l’unité)</rouge>. <br>
+Le rayon moyen m = <input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);"> mm et l'écart type est de <input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);"> mm.<br><br>
+c) Le rayon annoncé par l’entreprise est 319 mm : celui-ci correspond au rayon <dessus>x&nbsp;</dessus>  programmé par l’entreprise sur ses machines-outils. 
+Une étude statistique sur les performances des machines-outils achetées par cette entreprise a montré que, pour une dimension programmée <dessus>x&nbsp;</dessus>, 
+les dimensions effectivement obtenues ont graphiquement la forme d’une courbe de Gauss de moyenne <dessus>x&nbsp;</dessus>  et d’écart type &sigma; = 1 mm.<br>
+Calculer <dessus>x&nbsp;</dessus> - 2&sigma; et <dessus>x&nbsp;</dessus> + 2&sigma;.<br>
+<dessus>x&nbsp;</dessus> - 2&sigma; = <input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);"> et <dessus>x&nbsp;</dessus> + 2&sigma; = <input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);">.<br><br>
+d) Calculer, parmi les valeurs observées du tableau, le pourcentage de celles qui appartiennent à l’intervalle [ <dessus>x&nbsp;</dessus> - 2&sigma;  ; <dessus>x&nbsp;</dessus>  + 2&sigma; ] <rouge>(arrondir au centième)</rouge>.<br>
+Le pourcentage = <input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"> %.<br><br>
+e) On rejette les pièces dont le rayon se situe en dehors de l’intervalle 
+[ <dessus>x&nbsp;</dessus> - 2&sigma;  ; <dessus>x&nbsp;</dessus>  + 2&sigma; ]. Déterminer le nombre, puis le pourcentage de pièces rejetées dans le lot considéré <rouge>(arrondir au centième)</rouge>.<br>
+Le nombre de pièces rejetté est <input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">, ce qui correspond à un pourcentage de <input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);">%.
+</h3></form><br>
+<div id = "Part13">
+<h2><souligne>VI) Quelques fonctions d’OpenOffice utilisables en Statistique .</souligne></h2>
+</div>
+<h3>
+On suppose une série de valeurs contenues dans le tableau (A1;H3). Cette série correspond aux relevés des prix du pain (en €) dans 24 boulangeries.<br><br>
+<center><img draggable="false" src="images/tableur.jpg" alt="tableur.jpg" id="tableur"></center><br><br>
+<center><table border="1" cellpadding="5" cellspacing="5" >
+<tr>
+	<th colspan ="3"><grand>&#9786;</grand> Organisation des données.</th>
+</tr>
+<tr>
+	<td>&nbsp;&nbsp;=SOMME(A1;H13)&nbsp;&nbsp;</td>
+	<td>&nbsp;&nbsp;21,90 €&nbsp;&nbsp;</td>
+	<td>&nbsp;&nbsp;Somme des valeurs&nbsp;&nbsp;</td>
+</tr>
+<tr>
+	<td>&nbsp;&nbsp;=SI(A1=1,1;1;0)&nbsp;&nbsp;</td>
+	<td>1</td>
+	<td>&nbsp;&nbsp;1 si la cellule A1 contient 1,1 et 0 dans le cas contraire.&nbsp;&nbsp;</td>
+</tr>
+<tr>
+	<td>&nbsp;&nbsp;=NB.SI(A1:H3;0,9)&nbsp;&nbsp;</td>
+	<td>8</td>
+	<td>&nbsp;&nbsp;Nombre de cellule où 0,9 apparaît.&nbsp;&nbsp;</td>
+</tr>
+<tr>
+	<td>&nbsp;&nbsp;=NB.SI(A1:H3;">0,9")&nbsp;&nbsp;</td>
+	<td>9</td>
+	<td>&nbsp;&nbsp;Nombre de cellules où la valeur est supérieure à 0,9.<br> Attention >0,9 est mis entre guillemets "  " sans espace.&nbsp;&nbsp;</td>
+</tr>
+<tr>
+	<td>&nbsp;&nbsp;= NB.SI(A1:H3;"<1,1")-NB.SI(A1:H3;">0,9")&nbsp;&nbsp;</td>
+	<td>14</td>
+	<td>&nbsp;&nbsp;Nombre de cellules où la valeur est supérieure à 0,9.<br> Attention >0,9 est mis entre guillemets "  " sans espace.&nbsp;&nbsp;</td>
+</tr>
+<tr>
+	<th colspan ="3"><grand>&#9786;</grand> Calculer des indicateurs de tendance centrale.</th>
+</tr>
+<tr>
+	<td>&nbsp;&nbsp;=MODE(A1:H3)&nbsp;&nbsp;</td>
+	<td>&nbsp;&nbsp;0,9&nbsp;&nbsp;</td>
+	<td>&nbsp;&nbsp;Mode Mo&nbsp;&nbsp;</td>
+</tr>
+<tr>
+	<td>&nbsp;&nbsp;=MOYENNE(A1:H3)&nbsp;&nbsp;</td>
+	<td>0,91 €</td>
+	<td>&nbsp;&nbsp;Moyenne <dessus>x&nbsp;</dessus>&nbsp;&nbsp;</td>
+</tr>
+<tr>
+	<td>&nbsp;&nbsp;=MEDIANE(A1:H3)&nbsp;&nbsp;</td>
+	<td>0,9</td>
+	<td>&nbsp;&nbsp;Médiane Me&nbsp;&nbsp;</td>
+</tr>
+<tr>
+	<th colspan ="3"><grand>&#9786;</grand> Calculer des indicateurs de dispersion.</th>
+</tr>
+<tr>
+	<td>&nbsp;&nbsp;=MIN(A1:H3)&nbsp;&nbsp;</td>
+	<td>&nbsp;&nbsp;0,70 €&nbsp;&nbsp;</td>
+	<td>&nbsp;&nbsp;Valeur minimale x<sub>min</sub>&nbsp;&nbsp;</td>
+</tr>
+<tr>
+	<td>&nbsp;&nbsp;=MAX(A1:H3)&nbsp;&nbsp;</td>
+	<td>1,20 €</td>
+	<td>&nbsp;&nbsp;Valeur maximale x<sub>max</sub>&nbsp;&nbsp;</td>
+</tr>
+<tr>
+	<td>&nbsp;&nbsp;=MAX(A1:H3)-MIN(A1:H3)&nbsp;&nbsp;</td>
+	<td>0,50 €</td>
+	<td>&nbsp;&nbsp;Étendue e&nbsp;&nbsp;</td>
+</tr>
+<tr>
+	<td>&nbsp;&nbsp;=QUARTILE(A1:H3;1)&nbsp;&nbsp;</td>
+	<td>&nbsp;&nbsp;0,8&nbsp;&nbsp;</td>
+	<td>&nbsp;&nbsp;Premier quartile Q<sub>1</sub>&nbsp;&nbsp;</td>
+</tr>
+<tr>
+	<td>&nbsp;&nbsp;=QUARTILE(A1:H3;2)&nbsp;&nbsp;</td>
+	<td>&nbsp;&nbsp;0,9&nbsp;&nbsp;</td>
+	<td>&nbsp;&nbsp;Deuxième quartile Q<sub>2</sub><br> correspond à la médiane.&nbsp;&nbsp;</td>
+</tr>
+<tr>
+	<td>&nbsp;&nbsp;=QUARTILE(A1:H3;3)&nbsp;&nbsp;</td>
+	<td>&nbsp;&nbsp;1&nbsp;&nbsp;</td>
+	<td>&nbsp;&nbsp;Troisième quartile Q<sub>3</sub>&nbsp;&nbsp;</td>
+</tr>
+<tr>
+	<td>&nbsp;&nbsp;=ECARTYPEP(A1:H3)&nbsp;&nbsp;</td>
+	<td>&nbsp;&nbsp;0,12&nbsp;&nbsp;</td>
+	<td>&nbsp;&nbsp;Écart type &sigma;. Attention il faut écrire écart type<br> avec un P au bout ECARTYPEP.&nbsp;&nbsp;</td>
+</tr>
+</table></center><br>
+
+
+<script>
+var affiche= {
+	Affiche1i: document.querySelector("#affiche1i") , 
+	Affiche1: document.querySelector("#affiche1") ,
+	Affiche2i: document.querySelector("#affiche2i") , 
+	Affiche2: document.querySelector("#affiche2") ,	
+	Affiche3i: document.querySelector("#affiche3i") , 
+	Affiche3: document.querySelector("#affiche3") ,
+	Affiche4i: document.querySelector("#affiche4i") , 
+	Affiche4: document.querySelector("#affiche4") ,	
+	}
+
+affiche.Affiche1.addEventListener("mouseout", function () {
+	affiche1.style.display = "none"
+	})
+affiche.Affiche1i.addEventListener("mouseover", function () {
+	affiche1.style.display = "block"
+	})
+affiche.Affiche2.addEventListener("mouseout", function () {
+	affiche2.style.display = "none"
+	})
+affiche.Affiche2i.addEventListener("mouseover", function () {
+	affiche2.style.display = "block"
+	})
+affiche.Affiche3.addEventListener("mouseout", function () {
+	affiche3.style.display = "none"
+	})
+affiche.Affiche3i.addEventListener("mouseover", function () {
+	affiche3.style.display = "block"
+	})
+affiche.Affiche4.addEventListener("mouseout", function () {
+	affiche4.style.display = "none"
+	})
+affiche.Affiche4i.addEventListener("mouseover", function () {
+	affiche4.style.display = "block"
+	})
+</script>
+
+</body>
+</html>

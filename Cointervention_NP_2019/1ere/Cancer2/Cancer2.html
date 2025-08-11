@@ -1,0 +1,607 @@
+﻿<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html lang="fr">
+<?xml version="1.0" encoding="utf-8"?> 
+<head>
+ <meta charset="utf-8" />
+        <link rel="stylesheet" href="Style_Cancer2.css" />
+  <title>Traitement et prévention du cancer.</title>
+
+  <script type="text/javascript">
+   
+  function OnDragStart (target, evt)
+    {
+      evt.dataTransfer.effectAllowed = "copy";
+      evt.dataTransfer.setData("IdElement", target.id);
+      return false;
+    } 
+    function OnDropTarget (target, evt) {
+      var id = evt.dataTransfer.getData("IdElement");
+	  evt.dataTransfer.dropEffect = "copy";
+	  target.replaceChild(document.getElementById(id).cloneNode(true), target.childNodes[0]);
+	  evt.preventDefault();
+      return false;  
+    }
+	function OnBadDropTarget(target, evt) {
+      var id = evt.dataTransfer.getData("IdElement");
+      evt.dataTransfer.dropEffect = "copy";
+      //alert("vous ne pouvez pas le déposer ici");
+      evt.preventDefault();
+      return false;  
+    }
+	function OnDropTargetOutils (target, evt){
+    	var image = new Image();
+    	image.src = localStorage.getItem('SrcCarte');
+    	image.id = localStorage.getItem('IdCarte');
+     	target.replaceChild(image, target.childNodes[0]);
+      	evt.preventDefault();
+      	return false;  
+    }
+  
+function OuvrirFenetre(page) 
+	{
+	window.open(page,"popup","scrollbars=yes,left=300,width=400,height=500,");
+	}
+function fermer() { 
+	opener=self; 
+	self.close(); 
+	} 
+  
+function FuncBtnOver(Btn){
+if (Btn.className != 'FuncButtonDown'){Btn.className = 'FuncButtonUp';}
+}
+function FuncBtnOut(Btn){
+Btn.className = 'FuncButton';
+}
+function FuncBtnDown(Btn){
+Btn.className = 'FuncButtonDown';
+}
+function noVirgule(obj)
+{
+obj.value=obj.value.replace(/,/g,'.');
+obj.value=obj.value.replace(/ /g,'');
+}
+
+function correction1(){
+		if (document.form1.elements[0].value == 0) {document.form1.elements[0].style.color ="black"}
+		else {document.form1.elements[0].style.color ="red"};
+		if (document.form1.elements[1].value == 3) {document.form1.elements[1].style.color ="black"}
+		else {document.form1.elements[1].style.color ="red"};
+		if (document.form1.elements[2].value == -3) {document.form1.elements[2].style.color ="black"}
+		else {document.form1.elements[2].style.color ="red"};
+		if (document.form1.elements[3].value == 0) {document.form1.elements[3].style.color ="black"}
+		else {document.form1.elements[3].style.color ="red"};
+		if (document.form1.elements[4].value == -6) {document.form1.elements[4].style.color ="black"}
+		else {document.form1.elements[4].style.color ="red"};
+		if (document.form1.elements[5].value == -3) {document.form1.elements[5].style.color ="black"}
+		else {document.form1.elements[5].style.color ="red"};
+		if (document.form1.elements[6].value == -8) {document.form1.elements[6].style.color ="black"}
+		else {document.form1.elements[6].style.color ="red"};
+		if (document.form1.elements[7].value == -7) {document.form1.elements[7].style.color ="black"}
+		else {document.form1.elements[7].style.color ="red"};
+		if (document.form1.elements[8].value == -12) {document.form1.elements[8].style.color ="black"}
+		else {document.form1.elements[8].style.color ="red"};
+		if (document.form1.elements[9].value == -8) {document.form1.elements[9].style.color ="black"}
+		else {document.form1.elements[9].style.color ="red"};
+		if (document.form1.elements[10].value == -16) {document.form1.elements[10].style.color ="black"}
+		else {document.form1.elements[10].style.color ="red"};
+		if (document.form1.elements[11].value == -12) {document.form1.elements[11].style.color ="black"}
+		else {document.form1.elements[11].style.color ="red"};
+		if ((document.form1.elements[0].value == 0) && (document.form1.elements[1].value == 3)
+		&& (document.form1.elements[2].value == -3) && (document.form1.elements[3].value == 0) 
+		&& (document.form1.elements[4].value == -6) && (document.form1.elements[5].value == -3)
+		&& (document.form1.elements[6].value == -8) && (document.form1.elements[7].value == -7) 
+		&& (document.form1.elements[8].value == -12) && (document.form1.elements[9].value == -8) 
+		&& (document.form1.elements[10].value == -16) && (document.form1.elements[11].value == -12)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction2(){
+		if (document.form2.elements[0].value == "") {document.form2.elements[0].style.color ="black"}
+		else {document.form2.elements[0].style.color ="red"};
+		if (document.form2.elements[1].value == "") {document.form2.elements[1].style.color ="black"}
+		else {document.form2.elements[1].style.color ="red"};
+		if (document.form2.elements[2].value == "") {document.form2.elements[2].style.color ="black"}
+		else {document.form2.elements[2].style.color ="red"};
+		if (document.form2.elements[3].value == 2) {document.form2.elements[3].style.color ="black"}
+		else {document.form2.elements[3].style.color ="red"};
+		if (document.form2.elements[4].value == 4) {document.form2.elements[4].style.color ="black"}
+		else {document.form2.elements[4].style.color ="red"};
+		if (document.form2.elements[5].value == 0) {document.form2.elements[5].style.color ="black"}
+		else {document.form2.elements[5].style.color ="red"};
+		if (document.form2.elements[6].value == 0) {document.form2.elements[6].style.color ="black"}
+		else {document.form2.elements[6].style.color ="red"};
+		if (document.form2.elements[7].value == 0) {document.form2.elements[7].style.color ="black"}
+		else {document.form2.elements[7].style.color ="red"};
+		if (document.form2.elements[8].value == 0) {document.form2.elements[8].style.color ="black"}
+		else {document.form2.elements[8].style.color ="red"};
+		if (document.form2.elements[9].value == 0) {document.form2.elements[9].style.color ="black"}
+		else {document.form2.elements[9].style.color ="red"};
+		if (document.form2.elements[10].value == 0) {document.form2.elements[10].style.color ="black"}
+		else {document.form2.elements[10].style.color ="red"};
+		if (document.form2.elements[11].value == 0) {document.form2.elements[11].style.color ="black"}
+		else {document.form2.elements[11].style.color ="red"};
+		if (document.form2.elements[12].value == 0) {document.form2.elements[12].style.color ="black"}
+		else {document.form2.elements[12].style.color ="red"};
+		if (document.form2.elements[13].value == 2.4) {document.form2.elements[13].style.color ="black"}
+		else {document.form2.elements[13].style.color ="red"};
+		if (document.form2.elements[14].value == 9) {document.form2.elements[14].style.color ="black"}
+		else {document.form2.elements[14].style.color ="red"};
+		if (document.form2.elements[15].value == "ex13") {document.form2.elements[15].style.color ="black"}
+		else {document.form2.elements[15].style.color ="red"};
+		if (document.form2.elements[16].value == 3) {document.form2.elements[16].style.color ="black"}
+		else {document.form2.elements[16].style.color ="red"};
+		if (document.form2.elements[17].value == 8) {document.form2.elements[17].style.color ="black"}
+		else {document.form2.elements[17].style.color ="red"};
+		if (document.form2.elements[18].value == 2.4) {document.form2.elements[18].style.color ="black"}
+		else {document.form2.elements[18].style.color ="red"};
+		if (document.form2.elements[19].value == 9) {document.form2.elements[19].style.color ="black"}
+		else {document.form2.elements[19].style.color ="red"};
+		if (document.form2.elements[20].value == 0.125) {document.form2.elements[20].style.color ="black"}
+		else {document.form2.elements[20].style.color ="red"};
+		if (document.form2.elements[21].value == "ex22") {document.form2.elements[21].style.color ="black"}
+		else {document.form2.elements[21].style.color ="red"};
+		if ((document.form2.elements[0].value == "") && (document.form2.elements[1].value == "")
+		&& (document.form2.elements[2].value == "") && (document.form2.elements[3].value == 2) 
+		&& (document.form2.elements[4].value == 4) && (document.form2.elements[5].value == 0)
+		&& (document.form2.elements[6].value == 0) && (document.form2.elements[7].value == 0) 
+		&& (document.form2.elements[8].value == 0) && (document.form2.elements[9].value == 0) 
+		&& (document.form2.elements[10].value == 0) && (document.form2.elements[11].value == 0)
+		&& (document.form2.elements[12].value == 0) && (document.form2.elements[13].value == 2.4)
+		&& (document.form2.elements[14].value == 9) && (document.form2.elements[15].value == "ex13")
+		&& (document.form2.elements[16].value == 3) && (document.form2.elements[17].value == 8)
+		&& (document.form2.elements[18].value == 2.4) && (document.form2.elements[19].value == 9)
+		&& (document.form2.elements[20].value == 0.125) && (document.form2.elements[21].value == "ex22")){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction3(){
+		if (document.form3.elements[0].value == 5) {document.form3.elements[0].style.color ="black"}
+		else {document.form3.elements[0].style.color ="red"};
+		if (document.form3.elements[1].value == -3) {document.form3.elements[1].style.color ="black"}
+		else {document.form3.elements[1].style.color ="red"};
+		if (document.form3.elements[2].value == "ex13") {document.form3.elements[2].style.color ="black"}
+		else {document.form3.elements[2].style.color ="red"};
+		if (document.form3.elements[3].value == "ex32") {document.form3.elements[3].style.color ="black"}
+		else {document.form3.elements[3].style.color ="red"};
+		if (document.form3.elements[4].value == 3) {document.form3.elements[4].style.color ="black"}
+		else {document.form3.elements[4].style.color ="red"};
+		if (document.form3.elements[5].value == 8) {document.form3.elements[5].style.color ="black"}
+		else {document.form3.elements[5].style.color ="red"};
+		if (document.form3.elements[6].value == 5) {document.form3.elements[6].style.color ="black"}
+		else {document.form3.elements[6].style.color ="red"};
+		if (document.form3.elements[7].value == -3) {document.form3.elements[7].style.color ="black"}
+		else {document.form3.elements[7].style.color ="red"};
+		if (document.form3.elements[8].value == 6) {document.form3.elements[8].style.color ="black"}
+		else {document.form3.elements[8].style.color ="red"};
+		if (document.form3.elements[9].value == 10) {document.form3.elements[9].style.color ="black"}
+		else {document.form3.elements[9].style.color ="red"};
+		if (document.form3.elements[10].value == "ex22") {document.form3.elements[10].style.color ="black"}
+		else {document.form3.elements[10].style.color ="red"};
+		if ((document.form3.elements[0].value == 5) && (document.form3.elements[1].value == -3)
+		&& (document.form3.elements[2].value == "ex13") && (document.form3.elements[3].value == "ex32") 
+		&& (document.form3.elements[4].value == 3) && (document.form3.elements[5].value == 8)
+		&& (document.form3.elements[6].value == 5) && (document.form3.elements[7].value == -3) 
+		&& (document.form3.elements[8].value == 6) && (document.form3.elements[9].value == 10) 
+		&& (document.form3.elements[10].value == "ex22")){
+			alert("Bien, vous venez de terminer la leçon.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}		
+
+		
+		
+	
+  </script>
+  
+</head>
+<body onload="cache()" ondragover="return false" ondrop="OnBadDropTarget(this, event);" >
+<header>Traitement et prévention du cancer.
+<h1>Auteurs: Rita SOUDANT (STMS) et Daniel GENELLE (Maths-Sciences) &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(Optimisé pour Mozilla Firefox.)&nbsp;&nbsp;
+	<div id="fermer"><input value="Fermer cette feuille de cours en action." onclick="window.close()"  type="button"></div>
+	</h1 >
+</header>
+
+<center><p class="consigne">Pour pouvoir lire les mots de vocabulaire cachés (fond coloré), il suffit de passer la souris sur le mot.<br>
+</center></p>
+<br>
+<center><div id = "Part0">
+<h2><souligne>Sommaire</souligne></h2>
+</div></center>
+<h3>
+<sommaire><a href= "Cancer2.html#Part1">Les objectifs.</a></sommaire><br>
+<sommaire><a href= "Cancer2.html#Part2">A- Les traitements et la prévention du cancer : </a></sommaire><br>
+<sommaire><a href= "Cancer2.html#Part3">B- Les rayonnements dans le traitement du cancer</a></sommaire><br>
+<sommaire1><a href= "Cancer2.html#Part4">1)	L’onde électromagnétique :</a></sommaire1><br>
+<sommaire1><a href= "Cancer2.html#Part5">2)	Le spectre électromagnétique :</a></sommaire1><br>
+<sommaire1><a href= "Cancer2.html#Part6">3)	Exercices</a></sommaire1><br>
+</h3><br>
+<div id = "Part1">
+<h2><souligne>Les objectifs.</souligne></h2>
+</div>
+<h3>
+<vert>Vous devez être capable de:<br><br>
+- justifier les facteurs favorisants.<br>
+- justifier les moyens de prévention et les traitements.<br>
+- identifier le domaine spectral d’un rayonnement électromagnétique à partir de sa longueur d’onde dans le vide.<br>
+- identifier des sources et détecteurs d’ondes électromagnétiques dans les objets de la vie courante.<br>
+</vert><br><br>
+<u>Situation professionnelle :</u><br>
+Vous travaillez en tant qu’aide à domicile pour l’AMF de Liévin. <br>
+Tous les jours, vous intervenez auprès de la famille de Madame Dupont, Mme Dupont est âgée de 36 ans. Le mari de Mme 
+Dupont travaille et ne rentre au foyer qu’après 18H30.<br>
+Madame Dupont rentre de la polyclinique de Liévin, suite au traitement contre un cancer colorectale. Elle est donc en convalescence.<br>
+Elle est maman de :<br>
+<decale>-	Floriane, 14 ans qui souffre d’obésité et de diabète.</decale><br>
+<decale>-	Thomas, 9 ans, asthmatique.</decale><br>
+<decale>-	Louis,  1 mois, qui est allergique aux protéines du lait de vache.</decale><br>
+Afin de pallier à son handicap, on a aménagé une chambre pour Mme Dupont dans le salon, au rez-de-chaussée.<br>
+Madame Dupont a besoin d’une aide à domicile pour :<br>
+<decale>- sa toilette complète, ainsi que les changes de Louis.</decale><br>
+<decale>- ses transferts du lit au fauteuil.</decale><br>
+<decale>- la préparation et l’aide aux repas + conseils pour l’alimentation.</decale><br>
+<decale>- l’entretien de la maison.</decale><br>
+<decale>- l’entretien du linge.</decale><br>
+<decale>- la gestion des documents administratifs.</decale><br><br>
+
+<u>Problématique :</u> <br><br>
+Comment pourrions-nous faire pour prévenir les cancers ?<br><br>	
+</h3>
+<center><sommaire><a href= "Cancer2.html#Part0">Retour au sommaire</a></sommaire><br></center>
+<div id = "Part2">
+<h2><souligne>A- Les traitements et la prévention du cancer : </souligne></h2>
+</div>
+<h3>
+<center><p class="consigne"><u>Travail à faire :</u> Répondre aux questions suivantes à partir de la vidéo (de la séance 1) et des documents 1 et 2. <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</p></center>
+<a href="https://www.youtube.com/watch?v=SJp_p8PaLLU" title="De la cellule au cancer 5 minutes pour comprendre" target="_blank">Vidéo : De la cellule au cancer 5 minutes pour comprendre (4 min 41)</a><br><br>
+<center><table border="1" cellpadding="5" cellspacing="5" >
+<tr>
+<th><rouge1><u>Document 1: Des moyens d’action pour combattre le cancer.</u></rouge1></th>
+</tr>
+<tr>
+<td>
+Lorsqu’on met en évidence une tumeur, on peut réaliser son ablation (l’enlever) par chirurgie mais dans la plupart 
+des cas on administre des médicaments qui vont détruire les cellules cancéreuses restantes : c’est la chimiothérapie. 
+La radiothérapie est un autre procédé thérapeutique qui permet de détruire les cellules cancéreuses en les irradiant 
+et en modifiant leur patrimoine génétique, empêchant ainsi la tumeur de se développer. D’autres cancers, comme celui 
+du sein et de la prostate, peuvent être traités par l’hormonothérapie qui consiste à rendre inefficace les hormones 
+du corps qui influencent la croissance d’une tumeur. Enfin, d’autres traitements novateurs existent comme 
+l’anti-angiogenèse qui vise à empêcher la formation de vaisseaux sanguins autour de la tumeur pour la priver de 
+dioxygène.<br>
+<tdroit>Source: Delagrave</tdroit>
+</td>
+</tr>
+</table></center><br><br>
+<center><table border="1" cellpadding="5" cellspacing="5" >
+<tr>
+<th colspan = "2"><rouge1><u>Document 2 : Les facteurs de risque.</u></rouge1></th>
+</tr>
+<tr>
+<td>
+Le combat contre le cancer commence par la prévention : il est nécessaire de supprimer ou de diminuer les facteurs de 
+risque.<br>
+<center><img draggable="false" ; src="images/Cancer1.JPG" alt="Cancer1.JPG" id="Cancer1"></center></td>
+<td>
+1 - <span class="rouge">Tabac</span><br>
+2 - <span class="rouge">Obésité</span><br>
+3 - <span class="rouge">Micro-organismes</span><br>
+4 - <span class="rouge">Inconnu</span><br>
+5 - <span class="rouge">Inactivité</span><br>
+6 - <span class="rouge">Alimentation</span><br>
+7 - <span class="rouge">Métiers</span><br>
+8 - <span class="rouge">Alcoolisme</span><br>
+9 - <span class="rouge">Génes</span><br>
+10 - <span class="rouge">Surexposition</span><br>
+11 - <span class="rouge">Pollution</span><br>
+12 - <span class="rouge">Médicaments</span><br><br>
+<tdroit>Source: Delagrave</tdroit></td>
+</tr>
+</table></center><br><br>
+<center><p class="consigne"><u>Travail à faire :</u> Repérer les facteurs favorisants dans le document 2 puis 
+réaliser une carte mentale sur les traitements existants et leur mode d’action, et sur les moyens de prévention du 
+cancer. <br>
+</p></center>
+</p></center><a href="CM_cancer2.html" target="_blank">Voir la carte mentale</a><br><br>
+</h3>
+<center><sommaire><a href= "Cancer2.html#Part0">Retour au sommaire</a></sommaire><br><br></center>
+<div id = "Part3">
+<h2><souligne>B- Les rayonnements dans le traitement du cancer: </souligne></h2>
+</div>
+<h3>
+Du <span class="rouge">rayonnement</span>, nous ne voyons que les ondes de la lumière, c’est-à-dire les ondes du domaine visible. Les rayons 
+gamma, X, ou les ondes radio sont « invisibles » à l’œil nu. Pourtant, nous baignons dans un bain permanent de rayons, 
+même si nous n’y sommes pas sensibles. Les rayonnements permettent, depuis la fin du XIXe siècle, d’explorer les 
+structures internes du corps humain. Paradoxalement, ces rayonnements « invisibles » permettent de franchir la 
+barrière de la chair, et révèlent ce que l’homme n’est pas capable de voir !<br><br>
+<center><img draggable="false" ; src="images/Rayonnement.JPG" alt="Rayonnement.JPG" id="Rayonnement"></center><br>
+La première application médicale du <span class="rouge">rayonnement</span> (synonyme de radiation) est la radiologie grâce à laquelle un 
+diagnostic est établi. Pour ce faire, on utilise certaines ondes électromagnétiques, qui présentent des propriétés 
+intéressantes d’interaction avec les tissus biologiques pour la formation d’images. Les <span class="rouge">rayons, dits ionisants</span>, sont 
+capables de traverser les tissus biologiques. Cette propriété permet de les utiliser pour obtenir des images 
+diagnostiques en radiographie, tomographie et scintigraphie.<br><br> 
+Le <span class="rouge">rayonnement</span> est aussi utilisé pour le traitement médical. Certains rayons ont la capacité de détruire les 
+cellules. Ils sont utilisés en radiothérapie, afin d’éliminer des cellules cancéreuses par exemple. Un <span class="rouge">rayonnement 
+ionisant</span> possède assez d'énergie pour créer des dommages dans la matière qu'il traverse, endommager ses constituants 
+cellulaires et l’ADN. En cas d'exposition à de fortes doses, il peut apparaître un dysfonctionnement de l'organisme, 
+des lésions cutanées aux <span class="rouge">radiodermites</span>.<br><br> 
+En fonction de leur longueur d'onde, les rayonnements électromagnétiques ont une application différente. Plus leur 
+énergie est élevée, plus les rayonnements ont la capacité de traverser les tissus biologiques.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(Cité des sciences et d'industrie)<br><br>
+</h3>
+<center><sommaire><a href= "Cancer2.html#Part0">Retour au sommaire</a></sommaire><br></center>
+<div id = "Part4">
+<h2><souligne2>1)	L’onde électromagnétique :</souligne2></h2>
+</div>
+<h3>	
+Une radiation électromagnétique est une forme de transfert d’énergie, sans déplacement de matière.<br><br>
+<a href="https://www.youtube.com/watch?v=LgOH6xxCBQA" title="C’est quoi une onde électromagnétique ? " target="_blank">Vidéo : C’est quoi une onde électromagnétique ?  (5 min 07)</a><br><br>
+Une onde électromagnétique se caractérise par sa longueur d’onde dans le vide &#955; (en m) et sa fréquence f  (en Hz) par la formule : <br>
+<center>&#955; = <table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">&nbsp;C&nbsp;<br>&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; ">&nbsp;f&nbsp;</td>
+		</tr>
+</table></center><br>
+« c est la vitesse de la lumière c = 300 000 000  m/s »<br>
+La vitesse de propagation d’une radiation électromagnétique dépend du milieu. La vitesse dans l’air est identique à 
+celle dans le vide.<br><br>
+</h3>
+<center><sommaire><a href= "Cancer2.html#Part0">Retour au sommaire</a></sommaire><br></center>
+<div id = "Part5">
+<h2><souligne2>2)	Le spectre électromagnétique :</souligne2></h2>
+</div>
+<h3>
+Le spectre électromagnétique est le classement des ondes électromagnétiques <span class="rouge">en fonction de leur fréquence</span>. 
+Le rayonnement électromagnétique est constitué d’un ensemble de radiations.<br><br>
+<center><img draggable="false" ; src="images/Spectre.JPG" alt="Spectre.JPG" id="Spectre"></center><br><br>
+Certains rayonnements sont ionisants (donc dangereux) et les autres non ionisants (moins dangereux).<br>
+<b>Le rayonnement non ionisant</b> n’a pas assez d’énergie pour ioniser les atomes ou les molécules (et ainsi leur 
+faire acquérir ou perdre des électrons).<br>
+Il y a plusieurs types de rayonnement non ionisant. Il comprend notamment les rayons ultraviolets proches, la lumière 
+visible, le rayonnement infrarouge, les micro-ondes et les ondes radio. Il ne peut ioniser les atomes, mais n’est pas 
+pour autant complètement inoffensif. Les micro-ondes sont assez énergétiques pour cuire nos aliments et l’ultraviolet, 
+pour nous donner un coup de soleil.<br>
+<b>Le rayonnement ionisant</b> a assez d’énergie pour éjecter des électrons de leur atome d’origine et libérer ainsi 
+des ions. <br>
+Le rayonnement ultraviolet lointain, les rayons X et les rayons gamma sont trois formes de rayonnement ionisant. Ce 
+type de rayonnement très énergétique peut rapidement provoquer le cancer, voire détruire des cellules sur le coup. 
+C’est pour cette raison que l’on nous fait porter un tablier de plomb pour prendre une radiographie dentaire et que 
+les techniciens se placent dans une salle différente pour utiliser les appareils de radiologie.<br>
+La quantité de rayonnement dans une seule radiographie n'est pas nocive! Mais le rayonnement d'un grand nombre de 
+rayons X pourrait être dangereux. C’est pourquoi les techniciens se placent dans une salle différente pour utiliser 
+les appareils de radiologie.<br><br>
+<a href="https://www.youtube.com/watch?v=3YoZDsDUOtA" title="Les effets des rayonnements sur la santé " target="_blank">Vidéo : Les effets des rayonnements sur la santé  (6 min 54)</a><br><br>
+Certains rayonnements sont utilisés en médecine pour dépister (radiologie) et soigner (radiothérapie) certaines 
+maladies comme le cancer.<br><br>
+<a href="https://www.youtube.com/watch?v=E1AQAHyHLFY" title="La radioprotection expliquée aux patients  " target="_blank">Vidéo : La radioprotection expliquée aux patients   (4 min 54)</a><br><br>
+<a href="https://www.youtube.com/watch?v=WR9ybeMk-9Y" title="Le saviez-vous ? Que sont les rayons X ? " target="_blank">Vidéo : Le saviez-vous ? Que sont les rayons X ?  (4 min 39)</a><br><br>
+<a href="https://www.youtube.com/watch?v=YIdajxS_ywY" title="Le saviez-vous ? Que sont les rayons Gamma ? " target="_blank">Vidéo : Le saviez-vous ? Que sont les rayons Gamma ?   (4 min 51)</a><br><br>
+Une autre utilisation des rayonnements est le transfert de l’information.<br><br>
+<a href="https://www.youtube.com/watch?v=g3aETl-9dfw" title="Comment ça marche ? Comment une onde transporte-t-elle l’information ?  " target="_blank">Vidéo : Comment ça marche ? Comment une onde transporte-t-elle l’information ?   (4 min 11)</a><br><br>
+<center><p class="consigne"><u>Travail à faire :</u> Le texte suivant explique de façon plus simple le spectre 
+électromagnétique. A toi de lire ce texte pour mieux comprendre.<br>
+</p></center>
+Ondes radio, micro-ondes,rayons X, infrarouge, lumière, tout ces noms désignent en fait le même phénomène : Les <rouge>ondes 
+électromagnétiques</rouge>. Un champ électromagnétique nous entoure en permanence, de la même manière que l'air nous entoure. 
+Et les ondes électromagnétiques sont des perturbations du champ électromagnétique, comme le son est une perturbation 
+de la pression de l'air. Ces perturbations, en un mot, ces ondes, se déplacent à la vitesse de la lumière, soit 300 000 kilomètres par seconde. <br>
+Les ondes électromagnétiques, comme n'importe quelle onde, sont caractérisées par leur longueur d'onde, et leur 
+fréquence. La lumière visible n'est qu'un cas particulier d'onde électromagnétique. Il en existe bien d’autres 
+types, mais on ne les appelle pas "lumière", même si c'en est. Chaque type de rayonnement est caractérisé par une 
+gamme de fréquence. Ici sont présentés tous les rayonnements électromagnétiques, en partant de ceux qui ont les plus 
+faibles fréquences : c'est ce qu'on appelle le <rouge>spectre électromagnétique</rouge>. <br>
+Les plus basses fréquences sont <rouge>les ondes radio</rouge>. Sur terre, elles sont produites par les antennes: les mouvements des 
+électrons dans les antennes produisent ces ondes radio. Les antennes sur les toits font l'inverse : les ondes produisent 
+des mouvements d'électrons, c'est à dire du courant électrique, dans les antennes réceptrices. C'est ce courant qui 
+est amplifié et transmis aux postes de radio ou de télévision, qui les transforme en son ou en image. <br>
+Les <rouge>micro-ondes</rouge> ont une fréquence un peu plus élevée. Les fours micro-ondes utilisent une fréquence très particulière, 
+pour chauffer les aliments (en fait, il s'agit d'une fréquence qui fait vibrer les molécules d'eau, donc qui les 
+chauffe). Les téléphones portables ont souvent tendance à utiliser des fréquences proches, ce qui a provoqué certaines 
+inquiétudes. Mais un téléphone a une puissance mille fois plus petite qu'un four, de toute façon. <br>
+A des fréquences encore un peu plus élevée, on trouve les <rouge>infrarouges</rouge>. Ils sont situés, comme leur nom 
+l'indique, juste sous la couleur rouge dans le domaine des fréquences. Ils sont surtout émis par les objets chauds 
+(comme notre corps, par exemple).<br> 
+Puis on trouve la <rouge>lumière visible</rouge> : les rayonnements de plus basse fréquence sont rouges. Ceux de plus haute fréquence 
+sont bleus et violets. On peut manipuler cette lumière grâce à des instruments d'optique : lentilles, prismes, etc.  
+C'est bien parce que cette lumière est facile à manipuler, que nous pouvons la voir. L'œil est juste un instrument 
+d'optique perfectionné. Il ne saisit donc qu'une gamme réduite du spectre électromagnétique. La lumière visible 
+commence à transporter pas mal d'énergie, car sa fréquence est assez grande. D'ailleurs, les plantes utilisent cette 
+lumière pour en tirer leur énergie. <br>
+Au delà du violet, on trouve les <rouge>ultra-violets</rouge>, à des fréquences plus élevées. On ne les voit pas, mais on peut sentir 
+leurs effets (coups de soleil...). C'est aussi la lumière noire. <br>
+Au dessus encore, les fréquences sont importantes, et cela signifie que la lumière transporte beaucoup d'énergie. 
+Tellement, que cela peut provoquer des brûlures, ou des dégâts. De plus, une onde électromagnétique de haute 
+fréquence est capable de traverser la matière. Cela peut être utile, mais cela signifie aussi que si elle fait des 
+dégâts, ils sont internes. Les ultra-violets sont déjà dangereux, car ils ne sont pas arrêtés par les couches 
+superficielles de la peau, comme la lumière visible. Et comme vous le savez, car vous avez déjà expérimenté les coups 
+de soleil, les ultra-violet, ça brûle.<br>
+Il y a plus énergétique encore : les <rouge>rayons X</rouge>, par exemple. Ils sont dangereux à haute dose, mais tellement pratiques 
+!  En fait, ils traversent sans problème votre corps, mais pas complètement. Ils traversent moins bien les os,  on les 
+utilise donc en radiographie. <br>
+Enfin, les plus énergétiques de tous sont les <rouge>rayons gamma</rouge>. C'est aussi de la lumière, mais tellement énergétique 
+qu'ils sont très dangereux, ils peuvent causer de graves dégâts aux êtres vivants. Par contre, et ça peut être un 
+problème, rien ne les arrête, ou presque : ils sont capables de traverser un coffre fort ! Du coup, cela signifie 
+aussi que bien que dangereux, ils ont plutôt tendance à traverser votre corps qu'à s'y arrêter, vous pensez. Ils sont 
+essentiellement produits par les réactions nucléaires. <br>
+Comme vous avez pu le voir, les ondes électromagnétiques sont extrêmement utiles, et donc présentes dans notre vie de 
+tous les jours. Cela couvre un grand nombre de phénomènes. On a mis du temps à comprendre que tous ces rayonnements 
+avaient la même nature. D'ailleurs, ils portent aujourd'hui encore des noms différents, mais c'est aussi parce qu'ils 
+se manipulent très différemment les uns des autres. <br>
+<a href="http://www.e-scio.net" title="http://www.e-scio.net" target="_blank">http://www.e-scio.net</a><br><br>
+</h3>
+<center><sommaire><a href= "Cancer2.html#Part0">Retour au sommaire</a></sommaire><br></center>
+<div id = "Part6">
+<h2><souligne2>3)	Exercices</souligne2></h2>
+</div>
+<h3>
+<center><p class="consigne"><u>Exercice N°1:</u> A partir du schéma précédent, donner un intervalle de longueurs 
+d’ondes pour les familles du spectre électromagnétique suivantes (Vous ne mettrez que les exposants des puissances de 
+10 dans les cases vertes). <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction1()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_Cancer2.html#aide_Cancer2_1')" type="button"> 
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form1">
+<center><table border="0" cellpadding="5" cellspacing="5" >
+<tr>
+<td>- Ondes radio&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td>10<sup><input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="4" size="4" onkeyup="noVirgule(this);"></sup> m</td>
+<td>&nbsp;<&nbsp;&#955;&nbsp;<&nbsp;</td>
+<td>10<sup><input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="4" size="4" onkeyup="noVirgule(this);"></sup> m</td>
+</tr>
+<tr>
+<td>- Micro-ondes&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td>10<sup><input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="4" size="4" onkeyup="noVirgule(this);"></sup> m</td>
+<td>&nbsp;<&nbsp;&#955;&nbsp;<&nbsp;</td>
+<td>10<sup><input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="4" size="4" onkeyup="noVirgule(this);"></sup> m</td>
+</tr>
+<tr>
+<td>- Infrarouges&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td>10<sup><input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="4" size="4" onkeyup="noVirgule(this);"></sup> m</td>
+<td>&nbsp;<&nbsp;&#955;&nbsp;<&nbsp;</td>
+<td>10<sup><input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="4" size="4" onkeyup="noVirgule(this);"></sup> m</td>
+</tr>
+<tr>
+<td><b>- Lumière visible</b>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td><b>4.10<sup>-7</sup> m</b></td>
+<td><b>&nbsp;<&nbsp;&#955;&nbsp;<&nbsp;</b></td>
+<td><b>8.10<sup>-7</sup> m</b></td>
+</tr>
+<tr>
+<td>- Ultraviolets&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td>10<sup><input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="4" size="4" onkeyup="noVirgule(this);"></sup> m</td>
+<td>&nbsp;<&nbsp;&#955;&nbsp;<&nbsp;</td>
+<td>8.10<sup><input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="4" size="4" onkeyup="noVirgule(this);"></sup> m</td>
+</tr>
+<tr>
+<td>- Rayons X&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td>10<sup><input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="4" size="4" onkeyup="noVirgule(this);"></sup> m</td>
+<td>&nbsp;<&nbsp;&#955;&nbsp;<&nbsp;</td>
+<td>10<sup><input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="4" size="4" onkeyup="noVirgule(this);"></sup> m</td>
+</tr>
+<tr>
+<td>- Rayons &#947;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td>10<sup><input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="4" size="4" onkeyup="noVirgule(this);"></sup> m</td>
+<td>&nbsp;<&nbsp;&#955;&nbsp;<&nbsp;</td>
+<td>10<sup><input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="4" size="4" onkeyup="noVirgule(this);"></sup> m</td>
+</tr>
+</table></center>
+</form>
+<center><p class="consigne"><u>Exercice N°2:</u> Un échange de données entre deux téléphones mobiles est réalisé à 
+l’aide du système Bluetooth sur une bande de fréquence 2,4 GHz. Répondre aux questions, on donne C = 3.10<sup>8</sup> m/s. 
+<rouge>On mettra les exposants dans les cases vertes...</rouge><br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction2()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_Cancer2.html#aide_Cancer2_2')" type="button"> 
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form2">
+a)	Quelle est la longueur d’ondes &#955; des ondes transportant l’information ?<br><br>
+<center><rouge>Compléter le tableau de conversion des GHz en Hz.</rouge><br>
+<table border="1" cellpadding="5" cellspacing="5" >
+<tr>
+<th>THz</th>
+<th>&nbsp;</th>
+<th>&nbsp;</th>
+<th>GHz</th>
+<th>&nbsp;</th>
+<th>&nbsp;</th>
+<th>MHz</th>
+<th>&nbsp;</th>
+<th>&nbsp;</th>
+<th>kHz</th>
+<th>hHz</th>
+<th>daHz</th>
+<th>Hz</th>
+</tr>
+<tr>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="1" size="1" onkeyup="noVirgule(this);"></td>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="1" size="1" onkeyup="noVirgule(this);"></td>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="1" size="1" onkeyup="noVirgule(this);"></td>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="1" size="1" onkeyup="noVirgule(this);"></td>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="1" size="1" onkeyup="noVirgule(this);"></td>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="1" size="1" onkeyup="noVirgule(this);"></td>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="1" size="1" onkeyup="noVirgule(this);"></td>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="1" size="1" onkeyup="noVirgule(this);"></td>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="1" size="1" onkeyup="noVirgule(this);"></td>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="1" size="1" onkeyup="noVirgule(this);"></td>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="1" size="1" onkeyup="noVirgule(this);"></td>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="1" size="1" onkeyup="noVirgule(this);"></td>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="1" size="1" onkeyup="noVirgule(this);"></td>
+</tr>
+</table><br><br>
+<rouge>Ecrire le résultat précédent sous forme scientifique.</rouge><br>
+2,4 GHz = <input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4" onkeyup="noVirgule(this);">
+.10<sup><input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="4" size="4" onkeyup="noVirgule(this);"></sup> Hz.<br><br>
+&#955; = <select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex11'>C.f</option>
+<option value = 'ex12'>f/C</option><option value = 'ex13'>C/f</option></select> = 
+<table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px"><input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4" onkeyup="noVirgule(this);">
+.10<sup><input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="4" size="4" onkeyup="noVirgule(this);"></sup><br>&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; "><input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4" onkeyup="noVirgule(this);">
+.10<sup><input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="4" size="4" onkeyup="noVirgule(this);"></sup></td>
+		</tr>
+</table> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);"> m.<br><br>
+</center>
+b)	Quel est le domaine spectral correspondant ?<br><br>
+<center>
+Le domaine spectrale correspond <select name = 'ex2'> <option value = 'ex20'></option> <option value = 'ex21'>aux ondes radio</option>
+<option value = 'ex22'>aux micro-ondes</option><option value = 'ex23'>aux infrarouges</option>
+<option value = 'ex24'>à la lumière visible</option><option value = 'ex25'>aux ultraviolets</option>
+<option value = 'ex26'>aux rayons X</option><option value = 'ex27'>aux rayons gamma</option></select>.
+</center>
+</form>
+<center><p class="consigne"><u>Exercice N°3:</u> Les ondes électromagnétiques émises par un radar de l’aviation civile 
+ont une longueur d’onde de 5 mm. Répondre aux questions, on donne C = 3.10<sup>8</sup> m/s. 
+<rouge>On mettra les exposants dans les cases vertes...</rouge><br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction3()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_Cancer2.html#aide_Cancer2_3')" type="button"> 
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form3">
+a)	Quelle est leur fréquence f ?<br><br>
+<center>
+5 mm = <input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4" onkeyup="noVirgule(this);">
+.10<sup><input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="4" size="4" onkeyup="noVirgule(this);"></sup> m.<br>
+<rouge>Ecrire le résultat précédent sous forme scientifique.</rouge><br><br>
+&#955; = <select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex11'>C.f</option>
+<option value = 'ex12'>f/C</option><option value = 'ex13'>C/f</option></select> alors f = 
+<select name = 'ex3'> <option value = 'ex30'></option> <option value = 'ex31'>&#955; / C</option>
+<option value = 'ex32'>C / &#955;</option><option value = 'ex33'>C.&#955;</option></select>  = 
+<table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px"><input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4" onkeyup="noVirgule(this);">
+.10<sup><input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="4" size="4" onkeyup="noVirgule(this);"></sup><br>&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; "><input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4" onkeyup="noVirgule(this);">
+.10<sup><input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="4" size="4" onkeyup="noVirgule(this);"></sup></td>
+		</tr>
+</table> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4" onkeyup="noVirgule(this);">
+.10<sup><input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="4" size="4" onkeyup="noVirgule(this);"></sup> Hz.<br><br>
+</center>
+b)	Quel est le domaine spectral correspondant ?<br><br>
+<center>
+Le domaine spectrale correspond <select name = 'ex2'> <option value = 'ex20'></option> <option value = 'ex21'>aux ondes radio</option>
+<option value = 'ex22'>aux micro-ondes</option><option value = 'ex23'>aux infrarouges</option>
+<option value = 'ex24'>à la lumière visible</option><option value = 'ex25'>aux ultraviolets</option>
+<option value = 'ex26'>aux rayons X</option><option value = 'ex27'>aux rayons gamma</option></select>.
+</center>
+</form>
+</h3>
+<center><sommaire><a href= "Cancer2.html#Part0">Retour au sommaire</a></sommaire><br></br></center>
+
+<br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
+
+
+
+
+
+</body>
+</html>

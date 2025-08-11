@@ -1,0 +1,529 @@
+﻿<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html lang="fr">
+<?xml version="1.0" encoding="utf-8"?> 
+<head>
+ <meta charset="utf-8" />
+        <link rel="stylesheet" href="Stylefluide.css" />
+  <title>La pression dans un fluide immobile.</title>
+
+  <script type="text/javascript">
+  
+  
+  function OnDragStart (target, evt)
+    {
+      evt.dataTransfer.effectAllowed = "copy";
+      evt.dataTransfer.setData("IdElement", target.id);
+      return false;
+    } 
+    function OnDropTarget (target, evt) {
+      var id = evt.dataTransfer.getData("IdElement");
+      evt.dataTransfer.dropEffect = "copy";
+      target.replaceChild(document.getElementById(id).cloneNode(true), target.childNodes[0]);
+      evt.preventDefault();
+      return false;  
+    }
+    function OnDropTargetOutils (target, evt){
+    	var image = new Image();
+    	image.src = localStorage.getItem('SrcCarte');
+    	image.id = localStorage.getItem('IdCarte');
+     	target.replaceChild(image, target.childNodes[0]);
+      	evt.preventDefault();
+      	return false;  
+    } 
+  
+function OuvrirFenetre(page) 
+	{
+	window.open(page,"popup","scrollbars=yes,left=50,width=400,height=500,");
+	}
+function fermer() { 
+	opener=self; 
+	self.close(); 
+	} 
+  
+function FuncBtnOver(Btn){
+if (Btn.className != 'FuncButtonDown'){Btn.className = 'FuncButtonUp';}
+}
+function FuncBtnOut(Btn){
+Btn.className = 'FuncButton';
+}
+function FuncBtnDown(Btn){
+Btn.className = 'FuncButtonDown';
+}
+function noVirgule(obj)
+{
+obj.value=obj.value.replace(/,/g,'.');
+obj.value=obj.value.replace(/ /g,'');
+}
+
+function correction1(){
+		if (document.form1.elements[0].value == "ex12") {document.form1.elements[0].style.color ="black"}
+		else {document.form1.elements[0].style.color ="red"};
+		if (document.form1.elements[1].value == 500000) {document.form1.elements[1].style.color ="black"}
+		else {document.form1.elements[1].style.color ="red"};
+		if (document.form1.elements[2].value == 5) {document.form1.elements[2].style.color ="black"}
+		else {document.form1.elements[2].style.color ="red"};
+		if (document.form1.elements[3].value == 1250000) {document.form1.elements[3].style.color ="black"}
+		else {document.form1.elements[3].style.color ="red"};
+		if (document.form1.elements[4].value == 12.5) {document.form1.elements[4].style.color ="black"}
+		else {document.form1.elements[4].style.color ="red"};
+		if (document.form1.elements[5].value == 6) {document.form1.elements[5].style.color ="black"}
+		else {document.form1.elements[5].style.color ="red"};
+		if (document.form1.elements[6].value == 13.5) {document.form1.elements[6].style.color ="black"}
+		else {document.form1.elements[6].style.color ="red"};
+		if ((document.form1.elements[0].value == "ex12") && (document.form1.elements[1].value == 500000)
+		&& (document.form1.elements[2].value == 5) && (document.form1.elements[3].value == 1250000) 
+		&& (document.form1.elements[4].value == 12.5) && (document.form1.elements[5].value == 6)
+		&& (document.form1.elements[6].value == 13.5)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}	
+function correction2(){
+		if (document.form2.elements[0].value == "ex21") {document.form2.elements[0].style.color ="black"}
+		else {document.form2.elements[0].style.color ="red"};
+		if (document.form2.elements[1].value == 3) {document.form2.elements[1].style.color ="black"}
+		else {document.form2.elements[1].style.color ="red"};
+		if (document.form2.elements[2].value == 0.0003) {document.form2.elements[2].style.color ="black"}
+		else {document.form2.elements[2].style.color ="red"};
+		if (document.form2.elements[3].value == 480) {document.form2.elements[3].style.color ="black"}
+		else {document.form2.elements[3].style.color ="red"};
+		if (document.form2.elements[4].value == "ex11") {document.form2.elements[4].style.color ="black"}
+		else {document.form2.elements[4].style.color ="red"};
+		if (document.form2.elements[5].value == 1600000) {document.form2.elements[5].style.color ="black"}
+		else {document.form2.elements[5].style.color ="red"};
+		if (document.form2.elements[6].value == 16) {document.form2.elements[6].style.color ="black"}
+		else {document.form2.elements[6].style.color ="red"};
+		if (document.form2.elements[7].value == 16) {document.form2.elements[7].style.color ="black"}
+		else {document.form2.elements[7].style.color ="red"};
+		if (document.form2.elements[8].value == "ex21") {document.form2.elements[8].style.color ="black"}
+		else {document.form2.elements[8].style.color ="red"};
+		if (document.form2.elements[9].value == 108) {document.form2.elements[9].style.color ="black"}
+		else {document.form2.elements[9].style.color ="red"};
+		if (document.form2.elements[10].value == 0.0108) {document.form2.elements[10].style.color ="black"}
+		else {document.form2.elements[10].style.color ="red"};
+		if (document.form2.elements[11].value == "ex31") {document.form2.elements[11].style.color ="black"}
+		else {document.form2.elements[11].style.color ="red"};
+		if (document.form2.elements[12].value == "ex42") {document.form2.elements[12].style.color ="black"}
+		else {document.form2.elements[12].style.color ="red"};
+		if (document.form2.elements[13].value == 17280) {document.form2.elements[13].style.color ="black"}
+		else {document.form2.elements[13].style.color ="red"};
+		if (document.form2.elements[14].value == 1728) {document.form2.elements[14].style.color ="black"}
+		else {document.form2.elements[14].style.color ="red"};
+		if (document.form2.elements[15].value == 1728) {document.form2.elements[15].style.color ="black"}
+		else {document.form2.elements[15].style.color ="red"};
+		if (document.form2.elements[16].value == 48) {document.form2.elements[16].style.color ="black"}
+		else {document.form2.elements[16].style.color ="red"};
+		if (document.form2.elements[17].value == 36) {document.form2.elements[17].style.color ="black"}
+		else {document.form2.elements[17].style.color ="red"};
+		if ((document.form2.elements[0].value == "ex21") && (document.form2.elements[1].value == 3)
+		&& (document.form2.elements[2].value == 0.0003) && (document.form2.elements[3].value == 480) 
+		&& (document.form2.elements[4].value == "ex11") && (document.form2.elements[5].value == 1600000)
+		&& (document.form2.elements[6].value == 16) && (document.form2.elements[7].value == 16) 
+		&& (document.form2.elements[8].value == "ex21") && (document.form2.elements[9].value == 108) 
+		&& (document.form2.elements[10].value == 0.0108) && (document.form2.elements[11].value == "ex31")
+		&& (document.form2.elements[12].value == "ex42") && (document.form2.elements[13].value == 17280)
+		&& (document.form2.elements[14].value == 1728) && (document.form2.elements[15].value == 1728)
+		&& (document.form2.elements[16].value == 48) && (document.form2.elements[17].value == 36)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}	
+function correction3(){
+		if (document.form3.elements[0].value == 0) {document.form3.elements[0].style.color ="black"}
+		else {document.form3.elements[0].style.color ="red"};
+		if (document.form3.elements[1].value == 0.76) {document.form3.elements[1].style.color ="black"}
+		else {document.form3.elements[1].style.color ="red"};
+		if (document.form3.elements[2].value == "ex12") {document.form3.elements[2].style.color ="black"}
+		else {document.form3.elements[2].style.color ="red"};
+		if (document.form3.elements[3].value == 101292.8) {document.form3.elements[3].style.color ="black"}
+		else {document.form3.elements[3].style.color ="red"};
+		if (document.form3.elements[4].value == 101292.8) {document.form3.elements[4].style.color ="black"}
+		else {document.form3.elements[4].style.color ="red"};
+		if (document.form3.elements[5].value == 1013) {document.form3.elements[5].style.color ="black"}
+		else {document.form3.elements[5].style.color ="red"};
+		if ((document.form3.elements[0].value == 0) && (document.form3.elements[1].value == 0.76)
+		&& (document.form3.elements[2].value == "ex12") && (document.form3.elements[3].value == 101292.8) 
+		&& (document.form3.elements[4].value == 101292.8) && (document.form3.elements[5].value == 1013)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}	
+function correction4(){
+		if (document.form4.elements[0].value == 0.5) {document.form4.elements[0].style.color ="black"}
+		else {document.form4.elements[0].style.color ="red"};
+		if (document.form4.elements[1].value == "ex12") {document.form4.elements[1].style.color ="black"}
+		else {document.form4.elements[1].style.color ="red"};
+		if (document.form4.elements[2].value == 4900) {document.form4.elements[2].style.color ="black"}
+		else {document.form4.elements[2].style.color ="red"};
+		if (document.form4.elements[3].value == 0.01) {document.form4.elements[3].style.color ="black"}
+		else {document.form4.elements[3].style.color ="red"};
+		if (document.form4.elements[4].value == "ex11") {document.form4.elements[4].style.color ="black"}
+		else {document.form4.elements[4].style.color ="red"};
+		if (document.form4.elements[5].value == "ex52") {document.form4.elements[5].style.color ="black"}
+		else {document.form4.elements[5].style.color ="red"};
+		if (document.form4.elements[6].value == 49) {document.form4.elements[6].style.color ="black"}
+		else {document.form4.elements[6].style.color ="red"};
+		if (document.form4.elements[7].value == 10) {document.form4.elements[7].style.color ="black"}
+		else {document.form4.elements[7].style.color ="red"};
+		if (document.form4.elements[8].value == "ex12") {document.form4.elements[8].style.color ="black"}
+		else {document.form4.elements[8].style.color ="red"};
+		if (document.form4.elements[9].value == 98000) {document.form4.elements[9].style.color ="black"}
+		else {document.form4.elements[9].style.color ="red"};
+		if (document.form4.elements[10].value == "ex11") {document.form4.elements[10].style.color ="black"}
+		else {document.form4.elements[10].style.color ="red"};
+		if (document.form4.elements[11].value == "ex52") {document.form4.elements[11].style.color ="black"}
+		else {document.form4.elements[11].style.color ="red"};
+		if (document.form4.elements[12].value == 980) {document.form4.elements[12].style.color ="black"}
+		else {document.form4.elements[12].style.color ="red"};
+		if (document.form4.elements[13].value == 980) {document.form4.elements[13].style.color ="black"}
+		else {document.form4.elements[13].style.color ="red"};
+		if (document.form4.elements[14].value == 49) {document.form4.elements[14].style.color ="black"}
+		else {document.form4.elements[14].style.color ="red"};
+		if (document.form4.elements[15].value == 20) {document.form4.elements[15].style.color ="black"}
+		else {document.form4.elements[15].style.color ="red"};
+		if ((document.form4.elements[0].value == 0.5) && (document.form4.elements[1].value == "ex12")
+		&& (document.form4.elements[2].value == 4900) && (document.form4.elements[3].value == 0.01) 
+		&& (document.form4.elements[4].value == "ex11") && (document.form4.elements[5].value == "ex52")
+		&& (document.form4.elements[6].value == 49) && (document.form4.elements[7].value == 10) 
+		&& (document.form4.elements[8].value == "ex12") && (document.form4.elements[9].value == 98000) 
+		&& (document.form4.elements[10].value == "ex11") && (document.form4.elements[11].value == "ex52")
+		&& (document.form4.elements[12].value == 980) && (document.form4.elements[13].value == 980)
+		&& (document.form4.elements[14].value == 49) && (document.form4.elements[15].value == 20)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+
+
+		
+  </script>
+  
+</head>
+<body>
+<header>La pression dans un fluide immobile.
+<h1>Auteur: Daniel GENELLE &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(Optimisé pour Mozilla Firefox.)&nbsp;&nbsp;
+	<div id="fermer"><input value="Fermer cette feuille de cours en action." onclick="window.close()"  type="button"></div>
+	</h1 >
+</header>
+
+<center><p class="consigne">Pour pouvoir lire les mots de vocabulaire cachés (fond jaune), il suffit de passer la souris sur le mot.<br>
+</center></p>
+<center><div id = "Part0">
+<h2><souligne>Sommaire</souligne></h2>
+</div></center>
+<h3>
+<sommaire><a href= "Fluide_action.html#Part1">I) Les fluide.</a></sommaire><br>
+<sommaire1><a href= "Fluide_action.html#Part2">1) Qu'est-ce qu'un fluide?</a></sommaire1><br>
+<sommaire1><a href= "Fluide_action.html#Part3">2) Fluide immobile.</a></sommaire1><br>
+<sommaire1><a href= "Fluide_action.html#Part4">3) Fluides compressibles ou incompressibles.</a></sommaire1><br>
+<sommaire><a href= "Fluide_action.html#Part5">II) La pression hydrostatique.</a></sommaire><br>
+<sommaire1><a href= "Fluide_action.html#Part6">1) Existence d'une force pressante dans un liquide.</a></sommaire1><br>
+<sommaire1><a href= "Fluide_action.html#Part7">2) Pression absolue et pression relative.</a></sommaire1><br>
+<sommaire1><a href= "Fluide_action.html#Part8">3) Principe fondamental de l'hydrostatique.</a></sommaire1><br>
+<sommaire1><a href= "Fluide_action.html#Part9">4) Principe de Pascal: le cric hydraulique.</a></sommaire1><br>
+<sommaire><a href= "Fluide_action.html#Part10">III) Exercices.</a></sommaire><br>
+<sommaire1><a href= "Fluide_action.html#Part11">1) Exercice N°1: Le baromètre au mercure.</a></sommaire1><br>
+<sommaire1><a href= "Fluide_action.html#Part12">2) Exercice N°2: L’expérience du crève tonneau.</a></sommaire1><br>
+</h3>
+<div id = "Part1">
+<h2> <souligne> I)	Les fluides : </souligne></h2>
+</div>
+<h3>
+Les fluides représentent les liquides ou les gaz. En fait, on appelle fluide tout ce qui n'est pas solide.
+</h3>
+<center><sommaire><a href= "Fluide_action.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<div id = "Part2">
+<h2> <souligne2>1)	Qu’est-ce qu’un fluide ?</souligne2></h2>
+</div>
+<h3>
+Un fluide est un corps composé de particules <span class="rouge">faiblement</span> liées les unes aux autres et pouvant donc facilement se 
+déplacer les unes par rapport aux autres. Parmi les fluides, on distingue les <span class="rouge">liquides</span> et les <span class="rouge">gaz</span>. <br>
+Les particules d’un liquide ne se dispersent pas dans l’espace mais il n’a pas de <span class="rouge">forme</span> propre : il prend la forme 
+du récipient qui le contient et sa surface de séparation avec l’air est plane et horizontale.<br>
+Les molécules d’un gaz se dispersent dans tout l’espace qui leur est offert, on dit que le gaz est <span class="rouge">« expansible »</span> ; 
+il n’y a donc pas de surface de séparation avec l’air auquel il peut se mélanger. Contrairement aux solides et 
+aux liquides, les gaz sont facilement <span class="rouge">compressibles</span>.<br><br>
+<u>En résumé :</u> Un fluide (liquide ou gaz) est un ensemble de particules microscopiques occupant un volume 
+dont la géométrie <span class="rouge">s'adapte</span> au récipient qui le contient.  Ainsi un liquide occupe un volume <span class="rouge">limité par une 
+surface libre</span> tandis qu'un gaz diffuse dans <span class="rouge">tout l'espace qui lui est offert</span>.<br><br>
+
+</h3>
+<center><sommaire><a href= "Fluide_action.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<div id = "Part3">
+<h2> <souligne2>2)	Fluide immobile :</souligne2></h2>
+</div>
+<h3>
+Un fluide est dit en <span class="rouge">équilibre (au repos)</span> s’il n’est animé <span class="rouge">d’aucun mouvement</span>. 
+Un verre contient de l’eau, cette eau ne bouge pas, on dit que le liquide est au repos.<br><br>
+</h3>
+<center><sommaire><a href= "Fluide_action.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<div id = "Part4">
+<h2> <souligne2>3)	Fluides compressibles ou incompressibles :</souligne2></h2>
+</div>
+<h3>
+On dispose de deux seringues, l’une contenant de l’eau et l’autre contenant de l’air. On dispose un bouchon à 
+l’extrémité de chaque seringue, on effectue une pression sur chaque piston.<br><br>
+<center><img  src="images/rect2.png" alt="rect2.png" id="rect2.png" width="600" height="800"></center><br><br>
+On constate que le piston de la seringue contenant de l’eau ne bouge pas, par contre celui contenant de l’air bouge 
+facilement. L’air est donc <span class="rouge">compressible</span>. On relâche les pistons de chaque seringue, le 
+piston de la seringue contenant de l’air reprend sa position initiale, le piston de la seringue contenant de l’eau 
+n’ayant pas bougé. On tire sur le piston de la seringue contenant de l’air, celui-ci se déplace facilement, l’air est 
+donc <span class="rouge">expansible</span>. <br><br>
+Les gaz sont des fluides <span class="rouge">compressibles</span> sous l’effet d’une force, le volume d’un gaz diminue. 
+L’augmentation des chocs entre les molécules induit <span class="rouge">une augmentation de pression</span>. Ils sont 
+également <span class="rouge">expansibles</span> et entrainent donc <span class="rouge">une diminution de pression</span>.<br>
+Les liquides sont <span class="rouge">incompressibles</span>, il est impossible de rapprocher davantage les particules qui le composent.<br><br>
+<rouge>Conseil: regarde la vidéo ci-dessous d'Unisciel.</rouge><br>
+<a href="https://www.youtube.com/watch?v=FvKCm4Naa4A" title="Compressibilités comparées de l’air et de l’eau " target="_blank">Vidéo : Compressibilités comparées de l’air et de l’eau : ( 1 min 04 )</a><br><br>
+</h3>
+<center><sommaire><a href= "Fluide_action.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<div id = "Part5">
+<h2> <souligne>II)	La pression hydrostatique :</souligne></h2>
+</div>
+<h3>
+On appelle pression hydrostatique la pression qui règne au sein d’un liquide en équilibre et qui est due à son propre 
+poids.<br><br>
+</h3>
+<center><sommaire><a href= "Fluide_action.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<div id = "Part6">
+<h2> <souligne2>1)	Existence d’une force pressante dans un liquide :</souligne2></h2>
+</div>
+<h3>
+On dispose d’un tube ouvert des deux cotés. On place un obturateur sur l’une des deux ouvertures (plaque retenue par 
+une ficelle). On plonge ce tube à obturateur dans une cuve remplie d’eau et on lâche la ficelle. On modifie 
+l’orientation de ce tube en l’inclinant de diverses façons.<br><br>
+<center><img  src="images/Obturateur.JPG" alt="Obturateur.JPG" id="Obturateur"></center><br><br>
+Le fait que l’obturateur reste appliqué contre le tube cylindrique, quelle que soit l’orientation de celui-ci, montre 
+que le liquide exerce sur lui une force pressante, constamment dirigée du liquide vers le tube. <br>
+<u>Conclusion :</u> Un liquide en équilibre exerce une force pressante sur toute portion de surface en contact avec 
+ce liquide.<br><br>
+On a démontré dans le chapitre précédent que cette pression dépendait de la profondeur (de la hauteur de liquide). 
+On constate également de cette pression dépend de <span class="rouge">la nature du liquide</span> et donc de <span class="rouge">sa masse volumique &#961;</span>.<br><br>
+<center><img  src="images/Rho.JPG" alt="Rho.JPG" id="Rho"></center><br><br>
+Plus la masse volumique du liquide <span class="rouge">augmente</span>, plus la pression au sein de ce liquide <span class="rouge">augmente</span>.<br><br>
+</h3>
+<center><sommaire><a href= "Fluide_action.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<div id = "Part7">
+<h2> <souligne2>2)	Pression absolue et pression relative</souligne2></h2>
+</div>
+<h3>
+<rouge>Conseil: regarde la vidéo ci-dessous de Sciences et Technologies de LABO.</rouge><br>
+<a href="https://www.youtube.com/watch?v=c8OcGAfH2VQ" title="Les différentes pressions " target="_blank">Vidéo : Les différentes pressions : ( 4 min 54 )</a><br><br>
+Lorsque l’on mesure la pression que subit un plongeur sous l’eau, on distingue plusieurs pressions. D’abord la 
+pression <span class="rouge">atmosphérique</span> qui agit sur l’eau elle-même, puis la pression de la colonne d’eau (pression hydrostatique) 
+qui est au dessus du plongeur que l’on appelle pression <span class="rouge">relative</span>. La somme de ces deux pressions correspond à la 
+pression <span class="rouge">absolue</span>.<br><br>
+<center>p<sub><span class="rouge">absolue</span></sub> = p<sub><span class="rouge">relative</span></sub> + p<sub><span class="rouge">atm</span></sub>.</center><br><br>
+<center><img  src="images/Pressions.JPG" alt="Pressions.JPG" id="Pressions"></center><br><br>
+</h3>
+<center><sommaire><a href= "Fluide_action.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<div id = "Part8">
+<h2> <souligne2>3)	Principe fondamental de l’hydrostatique :</souligne2></h2>
+</div>
+<h3>
+La pression en un point A d’un liquide est donnée par l’expression : <br><br>
+<center>p<sub>A</sub> = p<sub>atm</sub> + &#961;.g.h<sub>A</sub></center><br><br>
+La pression en un point B d’un liquide est donnée par l’expression : <br><br> 
+<center>p<sub>B</sub> = p<sub>atm</sub> + &#961;.g.h<sub>B</sub></center><br><br>
+Si l’on calcule la différence de pression entre ces deux points, on trouve :<br><br> 
+<center>p<sub>B</sub> – p<sub>A</sub> = p<sub>atm</sub> + &#961;.g.h<sub>B</sub> – (p<sub>atm</sub> + &#961;.g.h<sub>A</sub>) = p<sub>atm</sub> + &#961;.g.h<sub>B</sub> – p<sub>atm</sub> - &#961;.g.h<sub>A</sub> = &#961;.g.h<sub>B</sub> – &#961;.g.h<sub>A</sub> = &#961;.g.(h<sub>B</sub> – h<sub>A</sub>)</center><br><br> 
+<grand>&#9786;</grand>La différence de pression entre deux points d’un liquide au repos est donnée par la relation :<br>
+<center>p<sub>B</sub> – p<sub>A</sub> = <span class="rouge">&#961;.g.(h<sub>B</sub> – h<sub>A</sub>) = &#961;.g.h</span></center><br>
+p<sub>B</sub> – p<sub>A</sub> est en Pa<br>
+&#961; est la masse volumique exprimée en kg/m<sup>3</sup><br>
+g est l’intensité de la pesanteur exprimée en N/kg<br>
+h est la différence de niveau exprimée en m.<br><br>
+<center><img  src="images/Dpression.JPG" alt="Dpression.JPG" id="Dpression"></center><br><br>
+Voir T.P. Vérification du principe fondamental de l’hydrostatique.<br><br>
+<rouge>Conseil: regarde la vidéo ci-dessous par Doms Toolbox.</rouge><br>
+<a href="https://www.youtube.com/watch?v=B5EMUVGDWcQ" title="Le principe de l’hydrostatique " target="_blank">Vidéo : Le principe de l’hydrostatique : ( 4 min 59 )</a><br><br>
+La pression dépend de la masse volumique du liquide, elle dépend donc de la densité du liquide.<br><br>
+<center><img  src="images/PressionMV.JPG" alt="PressionMV.JPG" id="PressionMV"></center><br><br>
+<center><p class="consigne"><U>Exercice: </U>Calculer la pression relative de l’eau subie par un plongeur à une 
+profondeur de 50 m, puis à une profondeur de 125 m.  Donner les résultats en Pa, puis en bar. Quelle seraient 
+les pressions absolues correspondantes ? <br>
+On prendra g = 10 N/kg et &#961;<sub>eau</sub> = 1 000 kg/m<sup>3</sup>.
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<input value="Correction" onclick="correction1()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_fluide.html#aide_fluide_1')" type="button">
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<center><img  src="images/Plongeur.JPG" alt="Plongeur.JPG" id="Plongeur"><br><br>
+<form name="form1">
+p<sub>50m</sub> = <select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex11'>F/S</option>
+<option value = 'ex12'>&#961;.g.h</option><option value = 'ex13'>V.g.h</option></select> = 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8" onkeyup="noVirgule(this);"> Pa =
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8" onkeyup="noVirgule(this);"> bar.<br><br>
+p<sub>125m</sub> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8" onkeyup="noVirgule(this);"> Pa =
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8" onkeyup="noVirgule(this);"> bar.</center><br><br>
+Quelle seraient les pressions absolues correspondantes ?
+<center>
+p<sub>50m</sub> absolue = <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8" onkeyup="noVirgule(this);"> bar.<br><br>
+p<sub>125m</sub> absolue = <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8" onkeyup="noVirgule(this);"> bar.</center><br><br>
+</form>
+<center><img  src="images/Plongeur2.JPG" alt="Plongeur2.JPG" id="Plongeur2"><br><br>
+</h3>
+<center><sommaire><a href= "Fluide_action.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<div id = "Part9">
+<h2> <souligne2>4)	Principe de Pascal : le cric hydraulique.</souligne2></h2>
+</div>
+<h3>
+Deux seringues remplies d’eau sont reliées entre-elle par un tube, si l’on enfonce le piston de l’une des deux 
+seringues, cela aura pour effet de faire ressortir l’autre.<br><br>
+<center><img  src="images/Seringues.JPG" alt="Seringues.JPG" id="Seringues"></center><br><br>
+Les liquides sont incompressibles.  Toute variation de pression en un point d’un liquide se <span class="rouge">transmet intégralement</span> en 
+tous points du liquide.<br><br>
+De l’égalité des pressions on déduit :		<center>p = p’<br><br>
+<table class = "fraction" >
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">&nbsp;&nbsp;F&nbsp;&nbsp;<br>&#9473;&#9473;&#9473;&#9473;</td>
+        </tr>
+		<tr>
+                <td style="border: 0px ; ">&nbsp;&nbsp;S&nbsp;&nbsp;</td>
+        </tr>
+</table> = <table class = "fraction" >
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">&nbsp;&nbsp;F'&nbsp;&nbsp;<br>&#9473;&#9473;&#9473;&#9473;</td>
+        </tr>
+		<tr>
+                <td style="border: 0px ; ">&nbsp;&nbsp;S'&nbsp;&nbsp;</td>
+        </tr>
+</table> <=> F' = F<table class = "fraction" >
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">&nbsp;&nbsp;S'&nbsp;&nbsp;<br>&#9473;&#9473;&#9473;&#9473;</td>
+        </tr>
+		<tr>
+                <td style="border: 0px ; ">&nbsp;&nbsp;S&nbsp;&nbsp;</td>
+        </tr>
+</table>.</center><br><br>
+<rouge>Conseil: regarde la vidéo ci-dessous par Unisciel.</rouge><br>
+<a href="https://www.youtube.com/watch?v=i7SyYnXnI9s" title="Bras de fer avec des seringues " target="_blank">Vidéo : Bras de fer avec des seringues  : ( 1 min 28 )</a><br><br>
+<center><p class="consigne"><U>Exercice: </U>Un cric hydraulique destiné à soulever un véhicule est représenté par la figure suivante. 
+La section du petit piston est de 2 cm, celle du grand piston de 12 cm. Répondre aux questions.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<input value="Correction" onclick="correction2()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_fluide.html#aide_fluide_2')" type="button">
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<center><img  src="images/Cric.JPG" alt="Cric.JPG" id="Cric"></center><br><br>
+<form name="form2">
+-	On suppose que le petit piston exerce une force sur le liquide de 48 daN. Calculer en pascals la pression exercée 
+par le piston sur le liquide. Convertir ce résultat en bar. (Prendre &#960; = 3)<br><br>
+<center>S = <select name = 'ex2'> <option value = 'ex20'></option> <option value = 'ex21'>&#960;.r^<sup>2</sup></option>
+<option value = 'ex22'>2.&#960;.r</option><option value = 'ex23'>&#960;.D</option></select> = 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8" onkeyup="noVirgule(this);"> cm<sup>2</sup> =
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8" onkeyup="noVirgule(this);"> m<sup>2</sup>.<br><br>
+F = <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8" onkeyup="noVirgule(this);"> N.<br><br>
+p = <select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex11'>F/S</option>
+<option value = 'ex12'>&#961;.g.h</option><option value = 'ex13'>V.g.h</option></select> = 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8" onkeyup="noVirgule(this);"> Pa =
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4" onkeyup="noVirgule(this);">.10<sup>5</sup> Pa =
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8" onkeyup="noVirgule(this);"> bar.</center><br><br>
+-	On suppose que la pression exercée par le petit piston est 16.10<sup>5</sup> Pa. Énoncer le théorème de Pascal, 
+en déduire la pression exercée par le liquide sur le grand piston. Calculer l’intensité de la force pressante exercée 
+par le liquide sur le grand piston. Calculer le rapport des forces entre les deux pistons.<br><br>
+<center>
+<span class="rouge">Toute variation de pression en un point d’un liquide se transmet intégralement en tous points du liquide.</span><br><br>
+S' = <select name = 'ex2'> <option value = 'ex20'></option> <option value = 'ex21'>&#960;.r^<sup>2</sup></option>
+<option value = 'ex22'>2.&#960;.r</option><option value = 'ex23'>&#960;.D</option></select> = 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8" onkeyup="noVirgule(this);"> cm<sup>2</sup> =
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8" onkeyup="noVirgule(this);"> m<sup>2</sup>.<br><br>
+p = <select name = 'ex3'> <option value = 'ex30'></option> <option value = 'ex31'>F'/S'</option>
+<option value = 'ex32'>&#961;.g.h'</option><option value = 'ex33'>V.g.h'</option></select> <=> F' = 
+<select name = 'ex4'> <option value = 'ex40'></option> <option value = 'ex41'>S'/p</option>
+<option value = 'ex42'>p.S'</option><option value = 'ex43'>p/S'</option></select> = 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8" onkeyup="noVirgule(this);"> N =
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8" onkeyup="noVirgule(this);"> daN.<br><br>
+Le rapport des forces (en daN) est <table class = "fraction" >
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px"><input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8" onkeyup="noVirgule(this);"><br>&#9473;&#9473;&#9473;&#9473;</td>
+        </tr>
+		<tr>
+                <td style="border: 0px ; "><input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8" onkeyup="noVirgule(this);"></td>
+        </tr>
+</table> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8" onkeyup="noVirgule(this);">.<br><br>
+</center></form>
+</h3>
+<center><sommaire><a href= "Fluide_action.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<div id = "Part10">
+<h2> <souligne>III)	Exercices :</souligne></h2>
+</div>
+<div id = "Part11">
+<h2> <souligne2>1)	Exercice N°1 : le baromètre au mercure.</souligne2></h2>
+</div>
+<h3>
+<center><p class="consigne"><u>Expérience :</u> On remplit un tube d’environ 1 m de long avec du mercure et on le retourne sur une cuve contenant également du mercure.
+Le mercure baisse dans le tube, il se forme alors à l’extrémité de celui-ci un vide d’air.
+On mesure la hauteur de mercure dans le tube et on trouve à peu près 76 cm. Répondre aux questions.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<input value="Correction" onclick="correction3()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_fluide.html#aide_fluide_3')" type="button">
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<center><img  src="images/Mercure.JPG" alt="Mercure.JPG" id="Mercure"></center><br><br>
+<form name="form3">
+Quelle est la pression en B (vide d’air) ?<br><br>
+<center>La pression en B = <input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2" onkeyup="noVirgule(this);"> Pa puisque que l’on a un vide d’air.</center></br><br>
+Calculer la pression en A (pression atmosphérique). On donne &#961;<sub>Hg</sub> = 13 600 kg/m<sup>3</sup> et g = 9,8 N/kg.<br><br>
+<center>76 cm = <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8" onkeyup="noVirgule(this);"> m.<br>
+p<sub>B</sub> - p<sub>A</sub> = <select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex11'>F/S</option>
+<option value = 'ex12'>&#961;.g.h</option><option value = 'ex13'>V.g.h</option></select> 
+= <input style = "text-align: center" onfocus='this.value = ""' maxlength="10" size="10" onkeyup="noVirgule(this);"> Pa.<br>
+p<sub>Atm</sub> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="10" size="10" onkeyup="noVirgule(this);"> Pa.</center><br><br>
+L’unité de pression atmosphérique est très souvent donnée en hPa. Transformer la valeur précédente en hPa (arrondir à 
+l’unité)<br><br>
+<center>
+p<sub>Atm</sub> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="10" size="10" onkeyup="noVirgule(this);"> hPa.</center><br><br>
+On dira également que la pression atmosphérique est 1 atm (atmosphère).
+</form>
+</h3>
+<center><sommaire><a href= "Fluide_action.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+</div>
+<div id = "Part12">
+<h2> <souligne2>2)	Exercice N°2 : L’expérience du crève tonneau.</souligne2></h2>
+</div>
+<h3>
+<center><p class="consigne">Un tonneau de 1 m de hauteur est surmonté d’un tube fin de 9,5 m de haut. Le tonneau est 
+plein d’eau est le tube est vide.  Répondre aux questions.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<input value="Correction" onclick="correction4()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_fluide.html#aide_fluide_4')" type="button">
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<center><img  src="images/Tonneau.JPG" alt="Tonneau.JPG" id="Tonneau"></center><br><br>
+<form name="form4">
+Calculer la pression relative due au liquide au centre A du tonneau. (&#961;<sub>eau</sub> = 1 000 kg/m<sup>3</sup> et   g = 9,8 N/kg)<br><br>
+<center>La hauteur d'eau à prendre en compte dans le tonneau est h<sub>tonneau</sub> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8" onkeyup="noVirgule(this);"> m.<br>
+p<sub>A</sub> = <select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex11'>F/S</option>
+<option value = 'ex12'>&#961;.g.h</option><option value = 'ex13'>V.g.h</option></select> 
+= <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8" onkeyup="noVirgule(this);"> Pa.<br><br></center>
+Calculer la force qui s’exerce sur 1 dm<sup>2</sup> de surface autour du point A.<br><br>
+<center>1 dm<sup>2</sup> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8" onkeyup="noVirgule(this);"> m<sup>2</sup><br>
+p = <select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex11'>F/S</option>
+<option value = 'ex12'>&#961;.g.h</option><option value = 'ex13'>V.g.h</option></select> <=> F = 
+<select name = 'ex5'> <option value = 'ex50'></option> <option value = 'ex51'>S/p</option>
+<option value = 'ex52'>p.S</option><option value = 'ex53'>p/S</option></select> = 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8" onkeyup="noVirgule(this);"> N.</center><br><br>
+On remplit le tube sur une hauteur de 9,5 m. Calculer la nouvelle pression relative due au liquide en A. <br><br>
+<center>La hauteur d'eau à prendre en compte est h = <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8" onkeyup="noVirgule(this);"> m.<br>
+p<sub>A</sub> = <select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex11'>F/S</option>
+<option value = 'ex12'>&#961;.g.h</option><option value = 'ex13'>V.g.h</option></select> 
+= <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8" onkeyup="noVirgule(this);"> Pa.<br><br></center>
+Quelle est la nouvelle force pressante qui s’exerce sur 1 dm<sup>2</sup> autour du point A ?<br><br>
+<center>p = <select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex11'>F/S</option>
+<option value = 'ex12'>&#961;.g.h</option><option value = 'ex13'>V.g.h</option></select> <=> F = 
+<select name = 'ex5'> <option value = 'ex50'></option> <option value = 'ex51'>S/p</option>
+<option value = 'ex52'>p.S</option><option value = 'ex53'>p/S</option></select> = 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8" onkeyup="noVirgule(this);"> N.</center><br><br>
+Calculer le rapport des forces qui s’exercent sur 1 dm<sup>2</sup> de surface autour du point A.<br><br>
+<center>Rapport = <table class = "fraction" >
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px"><input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8" onkeyup="noVirgule(this);"><br>&#9473;&#9473;&#9473;&#9473;</td>
+        </tr>
+		<tr>
+                <td style="border: 0px ; "><input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8" onkeyup="noVirgule(this);"></td>
+        </tr>
+</table> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8" onkeyup="noVirgule(this);">.<br><br>
+Le tonneau n’est plus capable de résister à une telle pression et fuit de toute part.</center><br><br>
+</form>
+<rouge>Conseil: regarde la vidéo ci-dessous par Clipedia.</rouge><br>
+<a href="https://www.youtube.com/watch?v=6f4TFvaBGPQ" title="Le principe de Pascal  " target="_blank">Vidéo : Le principe de Pascal  : ( 25 min 49 )</a><br><br>
+</h3>
+<center><sommaire><a href= "Fluide_action.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<br><br><br><br><br><br><br><br>
+</body>
+</html>

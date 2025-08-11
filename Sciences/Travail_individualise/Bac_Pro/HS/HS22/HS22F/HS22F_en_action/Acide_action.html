@@ -1,0 +1,430 @@
+﻿<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html lang="fr">
+<?xml version="1.0" encoding="utf-8"?> 
+<head>
+ <meta charset="utf-8" />
+        <link rel="stylesheet" href="Styleacide.css" />
+  <title>Les grandeurs caractéristiques pour établir la composition d'une solution</title>
+
+  <script type="text/javascript">
+  
+  
+  function OnDragStart (target, evt)
+    {
+      evt.dataTransfer.effectAllowed = "copy";
+      evt.dataTransfer.setData("IdElement", target.id);
+      return false;
+    } 
+    function OnDropTarget (target, evt) {
+      var id = evt.dataTransfer.getData("IdElement");
+      evt.dataTransfer.dropEffect = "copy";
+      target.replaceChild(document.getElementById(id).cloneNode(true), target.childNodes[0]);
+      evt.preventDefault();
+      return false;  
+    }
+    function OnDropTargetOutils (target, evt){
+    	var image = new Image();
+    	image.src = localStorage.getItem('SrcCarte');
+    	image.id = localStorage.getItem('IdCarte');
+     	target.replaceChild(image, target.childNodes[0]);
+      	evt.preventDefault();
+      	return false;  
+    } 
+  
+function OuvrirFenetre(page) 
+	{
+	window.open(page,"popup","scrollbars=yes,left=50,width=400,height=500,");
+	}
+function fermer() { 
+	opener=self; 
+	self.close(); 
+	} 
+  
+function FuncBtnOver(Btn){
+if (Btn.className != 'FuncButtonDown'){Btn.className = 'FuncButtonUp';}
+}
+function FuncBtnOut(Btn){
+Btn.className = 'FuncButton';
+}
+function FuncBtnDown(Btn){
+Btn.className = 'FuncButtonDown';
+}
+
+function correction1(){
+		if ((document.form1.elements[0].value == "sol2") && (document.form1.elements[1].value == "coul4")){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}	
+function correction2(){
+		if ((pHA.checked==false) && (pHB.checked==true)	&& (pHC.checked==false)) {
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}	
+function correction3(){
+		if ((document.form2.elements[0].value == "val1") && ((document.form2.elements[1].value == "7.6") 
+		|| (document.form2.elements[1].value == "7,6")) &&
+		(document.form2.elements[2].value == "val4") && ((document.form2.elements[3].value == "8.2") 
+		|| (document.form2.elements[3].value == "8,2")) && ((document.form2.elements[4].value == "7.6") 
+		|| (document.form2.elements[4].value == "7,6"))&& ((document.form2.elements[5].value == "8.2") 
+		|| (document.form2.elements[5].value == "8,2"))) {
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}	
+function correction4(){
+		if ((pH2A.checked==false) && (pH2B.checked==true) && (pH2C.checked==false)) {
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}	
+function correction5(){
+		if ((pH3A.checked==false) && (pH3B.checked==true)) {
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}	
+function correction6(){
+		if ((((document.form3.elements[0].value == "1") && ((document.form3.elements[1].value == "35.5")
+		|| (document.form3.elements[1].value == "35,5"))) ||
+		((document.form3.elements[1].value == "1") && ((document.form3.elements[0].value == "35.5")
+		|| (document.form3.elements[0].value == "35,5")))) &&
+		((document.form3.elements[2].value == "36.5") || (document.form3.elements[2].value == "36,5")))
+		{	alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}	
+function correction7(){
+		if (((document.form4.elements[0].value == "13.7") || (document.form4.elements[0].value == "13,7"))
+		&& ((document.form4.elements[1].value == "36.5") || (document.form4.elements[1].value == "36,5"))
+		&& (document.form4.elements[2].value == "500"))
+			{	alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}	
+function correction8(){
+		if (document.form5.elements[0].value == "1800000") 
+			{	alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}	
+function correction9(){
+		if (((document.form6.elements[0].value == "13.7") || (document.form6.elements[0].value == "13,7"))
+		&& (document.form6.elements[1].value == "1800000")
+		&& ((document.form6.elements[2].value == "7.6") || (document.form6.elements[2].value == "7,6"))
+		&& (document.form6.elements[3].value == "-6"))
+			{	alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}	
+function correction10(){
+		if ((document.form7.elements[0].value == "8") 
+		&& (document.form7.elements[1].value == "-6")
+		&& (document.form7.elements[2].value == "5")) 
+			{	alert("Bravo, vous avez fini la leçon...");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}	
+		
+  </script>
+  
+</head>
+<body>
+<header>H.S.2.2.F  Reconnaitre le caractère acide ou basique d'une solution.
+<h1>Auteur: Daniel GENELLE &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(Optimisé pour Mozilla Firefox.)&nbsp;&nbsp;
+	<div id="fermer"><input value="Fermer cette feuille de cours en action." onclick="window.close()"  type="button"></div>
+	</h1 >
+</header>
+
+<center><p class="consigne">Pour pouvoir lire les mots de vocabulaire cachés (fond jaune), il suffit de passer la souris sur le mot.<br>
+</center></p>
+<h3>
+<sommaire><a href= "Acide_action.html#Part1">I) Différents milieux.</a></sommaire><br>
+<sommaire><a href= "Acide_action.html#Part2">II) Comment reconnaitre le caractère acide basique ou neutre d'une solution ?</a></sommaire><br>
+<sommaire1><a href= "Acide_action.html#Part2">a) Le pH.</a></sommaire1><br>
+<sommaire1><a href= "Acide_action.html#Part3">b) L'eau pure.</a></sommaire1><br>
+<sommaire1><a href= "Acide_action.html#Part4">c) La solution d'acide chlorhydrique.</a></sommaire1><br>
+<sommaire1><a href= "Acide_action.html#Part5">d) La solution de soude.</a></sommaire1><br>
+<sommaire><a href= "Acide_action.html#Part6">III) Exercices.</a></sommaire><br>
+<sommaire1><a href= "Acide_action.html#Part6">1) Indicateurs colorés.</a></sommaire1><br>
+<sommaire1><a href= "Acide_action.html#Part7">2) pH de l'eau d'une piscine.</a></sommaire1><br>
+</h3>
+<div id = "Part1">
+<h2> <souligne> I) Différents milieux. </souligne></h2>
+</div>
+<h3>
+On peut regrouper toutes les solutions dans différents milieux, quel sont-ils ?<br><br>
+Voir HS22F TP N°1 Reconnaissance de différents milieux à l’aide d’indicateurs colorés.<br><br>
+</h3>
+<div id = "Part2">
+<h2> <souligne> II) Comment reconnaitre le caractère acide basique ou neutre d'une solution ? </souligne></h2>
+</div>
+<h3>
+Toutes les solutions contiennent des molécules d’eau <span class="rouge">&nbsp;H<sub>2</sub>O&nbsp;</span>, des ions <span class="rouge">&nbsp;H<sup>+</sup>&nbsp;</span> qui dans l’eau forment 
+des ions <span class="rouge">&nbsp;H<sub>3</sub>O<sup>+</sup>&nbsp;</span> et des ions <span class="rouge">&nbsp;OH<sup>-</sup>&nbsp;</span>. Le caractère acide, basique ou neutre d’une solution 
+se mesure par le <span class="rouge">&nbsp;pH&nbsp;</span> de cette solution (<span class="rouge">&nbsp;pH&nbsp;</span> signifie <span class="rouge">potentiel Hydrogène</span>).<br>
+On quantifie la valeur du pH sur une échelle allant de <span class="rouge">&nbsp;0&nbsp;</span> à <span class="rouge">&nbsp;14&nbsp;</span>. Le pH d’une solution aqueuse caractérise cette 
+solution de la façon suivante :<br>
+<decale>- 	pH 	&lt; 7	La solution est <span class="rouge">acide</span></decale><br>
+<decale>-	pH = 7 	La solution est <span class="rouge">neutre</span></decale><br>
+<decale>-	pH 	&gt; 7 	La solution est <span class="rouge">basique</span></decale><br>
+Le pH est très important, le sang a un pH compris entre 7,3 et 7,5. Si le pH du sang descend à 7, c’est la mort 
+par coma, s’il monte à 7,8 c’est la mort par tétanos.<br><br>
+Pour mesurer le pH, ils existent plusieurs méthodes :<br>
+<decale>- L’utilisation <span class="rouge">d’indicateurs colorés</span>, comme l’expérience précédente.</decale><br>
+<decale>- L’utilisation <span class="rouge">de papier pH</span>. </decale><br>
+<decale>- L’utilisation <span class="rouge">du pH-mètre</span>.</decale><br>
+Voir HS22F TP N°2 Mesure du pH à l’aide de papier pH.
+</h3>
+<div id = "Part2">
+<h2> <souligne2>a) Le pH:</souligne2></h2>
+</div>
+<h3>
+Afin de comparer l’acidité des solutions, on s’intéresse à la concentration molaire en ions <span class="rouge">H<sub>3</sub>O<sup>+</sup></span>. 
+Cette concentration est souvent exprimée sous la forme 10<sup>-n</sup>, le pH sera alors calculer par la formule :
+<center>pH = <span class="rouge">- log [H<sub>3</sub>O<sup>+</sup>]</span></center>
+</h3>
+<div id = "Part3">
+<h2> <souligne2>b) L'eau pure:</souligne2></h2>
+</div>
+<h3>
+L’eau pure est très légèrement conductrice d’électricité, elle contient donc des ions. En fait ces ions proviennent 
+de l’autoprotolyse de l’eau suivant la réaction :<br>
+<center><grand>H<sub>2</sub>O&nbsp;&nbsp;&nbsp;+&nbsp;&nbsp;&nbsp;H<sub>2</sub>O&nbsp;&nbsp;&nbsp;&rlarr;&nbsp;&nbsp;&nbsp;H<sub>3</sub>O<sup>+</sup>&nbsp;&nbsp;&nbsp;+&nbsp;&nbsp;&nbsp;OH<sup>-</sup></grand></center>	
+Cette réaction se fait dans d’infimes proportions, environ 2 pour 550 000 000.<br>
+</h3>
+<center><table>
+	<tr>
+	<td><img  src="images/AUTOPROTOLYSE_DE_L_EAU.jpg" alt="AUTOPROTOLYSE_DE_L_EAU.jpg" id="AUTOPROTOLYSE_DE_L_EAU"></td>
+	</tr>
+</table></center>
+<h3>
+Dans le cas de l’eau pure, il y a donc autant d’ions <span class="rouge">H<sub>3</sub>O<sup>+</sup></span> que d’ions <span class="rouge">OH<sup>-</sup></span>. <br>
+[H<sub>3</sub>O<sup>+</sup>] = [OH<sup>-</sup>] = 10<sup>-7</sup> mol/L    ce qui explique que le pH de l’eau est <span class="rouge">&nbsp;&nbsp;7&nbsp;&nbsp;</span>. 
+&nbsp;&nbsp;&nbsp;<rouge>( [H<sub>3</sub>O<sup>+</sup>] signifie concentration en H<sub>3</sub>O<sup>+</sup> )</rouge><br>
+On peut définir le produit ionique de l’eau  [H<sub>3</sub>O<sup>+</sup>].[OH<sup>-</sup>] = <span class="rouge">10<sup>-14</sup></span> <br>
+</h3>
+<div id = "Part4">
+<h2> <souligne2>c) La solution d'acide chlohydrique:</souligne2></h2>
+</div>
+<h3>
+<center><grand>H<sub>2</sub>O&nbsp;&nbsp;&nbsp;+&nbsp;&nbsp;&nbsp;H<sub>2</sub>O&nbsp;&nbsp;&nbsp;&rlarr;&nbsp;&nbsp;&nbsp;<span class="rouge">H<sub>3</sub>O<sup>+</sup></span>&nbsp;&nbsp;&nbsp;+&nbsp;&nbsp;&nbsp;<span class="rouge">OH<sup>-</sup></span></grand><br>
+<h6><center><table>
+	<tr>
+	<td><img  src="images/H2OH3O+.jpg" alt="H2OH3O+.jpg" id="H2OH3O+"></td>
+	</tr>
+</table></center></h6>
+<grand>HCl&nbsp;&nbsp;&nbsp;+&nbsp;&nbsp;&nbsp;H<sub>2</sub>O&nbsp;&nbsp;&nbsp;&rlarr;&nbsp;&nbsp;&nbsp;<span class="rouge">H<sub>3</sub>O<sup>+</sup></span>&nbsp;&nbsp;&nbsp;+&nbsp;&nbsp;&nbsp;<span class="rouge">Cl<sup>-</sup></span></grand><br>
+<h6><center><table>
+	<tr>
+	<td><img  src="images/HClH2O.jpg" alt="HClH2O.jpg" id="HClH2O"></td>
+	</tr>
+</table></center></h6>
+_____________________________________________________________________<br>
+<grand>3&nbsp;H<sub>2</sub>O&nbsp;&nbsp;&nbsp;+&nbsp;&nbsp;&nbsp;HCl&nbsp;&nbsp;&nbsp;&rlarr;&nbsp;&nbsp;&nbsp;<span class="rouge">2&nbsp;H<sub>3</sub>O<sup>+</sup></span>&nbsp;&nbsp;&nbsp;+&nbsp;&nbsp;&nbsp;<span class="rouge">OH<sup>-</sup></span>&nbsp;&nbsp;&nbsp;+&nbsp;&nbsp;&nbsp;<span class="rouge">Cl<sup>-</sup></span></grand></center>	<br>		
+<h6><center><table>
+	<tr>
+	<td><img  src="images/Cl-H3O+.jpg" alt="Cl-H3O+.jpg" id="Cl-H3O+"></td>
+	</tr>
+</table></center></h6>
+<h1>* Schéma réalisé avec le logiciel Avogadro qui est un logiciel gratuit que l’on trouve sur internet.</h1>
+Cette réaction augmente le nombre d’ions <span class="rouge">H<sub>3</sub>O<sup>+</sup></span> par rapport au nombre d’ions <span class="rouge">OH<sup>-</sup></span>, la solution devient <span class="rouge">acide</span>.
+</h3>
+<div id = "Part5">
+<h2> <souligne2>d) La solution de soude:</souligne2></h2>
+</div>
+<h3>
+<center><grand>H<sub>2</sub>O&nbsp;&nbsp;&nbsp;+&nbsp;&nbsp;&nbsp;H<sub>2</sub>O&nbsp;&nbsp;&nbsp;&rlarr;&nbsp;&nbsp;&nbsp;<span class="rouge">H<sub>3</sub>O<sup>+</sup></span>&nbsp;&nbsp;&nbsp;+&nbsp;&nbsp;&nbsp;<span class="rouge">OH<sup>-</sup></span></grand><br>
+<h6><center><table>
+	<tr>
+	<td><img  src="images/H2OH3O+.jpg" alt="H2OH3O+.jpg" id="H2OH3O+"></td>
+	</tr>
+</table></center></h6>
+<grand>NaOH&nbsp;&nbsp;&nbsp;+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&rlarr;&nbsp;&nbsp;&nbsp;<span class="rouge">Na<sup>+</sup></span>&nbsp;&nbsp;&nbsp;+&nbsp;&nbsp;&nbsp;<span class="rouge">OH<sup>-</sup></span></grand><br>
+<h6><center><table>
+	<tr>
+	<td><img  src="images/NaOH.jpg" alt="NaOH.jpg" id="NaOH"></td>
+	</tr>
+</table></center></h6>
+_____________________________________________________________________<br>
+<grand>NaOH&nbsp;&nbsp;&nbsp;+&nbsp;&nbsp;&nbsp;2&nbsp;H<sub>2</sub>O&nbsp;&nbsp;&nbsp;&rlarr;&nbsp;&nbsp;&nbsp;<span class="rouge">Na<sup>+</sup></span>&nbsp;&nbsp;&nbsp;+&nbsp;&nbsp;&nbsp;<span class="rouge">H<sub>3</sub>O<sup>+</sup></span>&nbsp;&nbsp;&nbsp;+&nbsp;&nbsp;&nbsp;<span class="rouge">2&nbsp;OH<sup>-</sup></span></grand></center>	<br>		
+<h6><center><table>
+	<tr>
+	<td><img  src="images/NaOHH2O.jpg" alt="NaOHH2O.jpg" id="NaOHH2O"></td>
+	</tr>
+</table></center></h6>
+<h1>* Schéma réalisé avec le logiciel Avogadro qui est un logiciel gratuit que l’on trouve sur internet.</h1>
+Cette réaction augmente le nombre d’ions <span class="rouge">OH<sup>-</sup></span> par rapport au nombre d’ions <span class="rouge">H<sub>3</sub>O<sup>+</sup></span>, la solution devient <span class="rouge">basique</span>.
+</h3>
+<div id = "Part6">
+<h2> <souligne> III) Exercices: </souligne></h2>
+</div>
+<div id = "Part6">
+<h2> <souligne2>1) Indicateurs colorés:</souligne2></h2>
+</div>
+<h3>
+Le tableau ci-dessous indique les changements de teinte de trois indicateurs colorés en fonction du pH de la 
+solution testée.
+<h6><center><table>
+	<tr>
+	<td><img  src="images/indicat_universel.png" alt="indicat_universel.png" id="indicat_universel"></td>
+	</tr>
+</table></center></h6>
+<center><table>
+	<tr>
+	<th>Indicateur coloré</th>
+	<th>Teinte <br>avant virage</th>
+	<th>pH de la zone <br>de virage</th>
+	<th>Teinte <br>après virage</th>
+	</tr>
+	<tr>
+	<th>Bleu de bromothymol</th>
+	<td>Jaune</td>
+	<td>6,0 à 7,6</td>
+	<td>Bleu</td>
+	</tr>
+	<tr>
+	<th>Hélianthine</th>
+	<td>Rouge</td>
+	<td>3,1 à 4,4</td>
+	<td>Jaune</td>
+	</tr>
+	<tr>
+	<th>Phénolphtaléïne</th>
+	<td>Incolore</td>
+	<td>8,2 à 10,0</td>
+	<td>Rose</td>
+	</tr>
+</table></center>
+</h3>
+<center><p class="consigne">a) Une solution d’eau de javel a un pH = 10. Cette solution est-elle acide ou basique ?
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction1()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_acide.html#aide_acide_1')" type="button">
+</p></center>
+<form name="form1">
+<center><p class="consigne">- Cette solution est-elle acide ou basique ?
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</p></center>
+<h3>
+<decale3>Cette solution est :<select name = 'solution'><option value = 'sol0'></option>  <option value = 'sol1'>acide</option> 
+<option value = 'sol2'>basique</option></select></decale3><br>
+<center><p class="consigne">- On verse dans cette solution d’eau de javel quelques gouttes de bleu de bromothymol. 
+Quelle est la teinte prise par la solution ?
+</p></center>
+<decale3>La teinte prise par la solution est :<select name = 'couleur'> <option value = 'coul0'></option> <option value = 'coul1'>jaune</option> 
+<option value = 'coul2'>rouge</option> <option value = 'coul3'>incolore</option> 
+<option value = 'coul4'>bleue</option><option value = 'coul5'>rose</option> </select></decale3><br>
+</h3></form>
+<center><p class="consigne">b) On ajoute de l’eau dans la solution d’eau de javel. Préciser comment évolue le pH de la solution.<br>
+Cocher la bonne réponse. &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction2()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_acide.html#aide_acide_2')" type="button">
+</p></center>
+<h3>
+<decale3>Le pH&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<input type ='radio'  value = 'A' name = 'pH' id="pHA" ><span>augmente</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input type ='radio'  value = 'B' name = 'pH' id="pHB"><span>diminue</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+<input type ='radio'  value = 'C' name = 'pH' id="pHC"><span>ne change pas.</span></decale3>
+</h3>
+<center><p class="consigne">c) On prélève 2 échantillons de cette solution.
+On ajoute au premier quelques gouttes de bleu de bromothymol qui prend une couleur bleue.
+On ajoute au second quelques gouttes de phénolphtaléïne qui reste incolore. &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction3()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_acide.html#aide_acide_3')" type="button">
+</p></center>
+<form name="form2">
+<center><p class="consigne">- Quels renseignements sur le pH nous donne chacun de ces tests ?
+</p></center>
+<h3>
+<decale3>Le bleu de bromothymol nous indique que le pH est <select name = 'valpH'>  <option value = 'val0'></option><option value = 'val1'>supérieur</option> 
+<option value = 'val2'>inférieur</option></select> à <input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3";  >.</decale3><br><br>
+<decale3>La phénolphtaléïne nous indique que le pH est <select name = 'valpH'>  <option value = 'val00'></option><option value = 'val3'>supérieur</option> 
+<option value = 'val4'>inférieur</option></select> à <input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3";  >.</decale3><br><br>
+<center><p class="consigne">- En déduire un encadrement du pH de la solution.
+</p></center>
+<decale3>Le pH de la solution est compris entre <input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3";  > 
+et <input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3";  >.</decale3>
+</h3></form><br>
+<div id = "Part7">
+<h2> <souligne2>2) L'eau d'une piscine:</souligne2></h2>
+</div>
+<h6><center><table>
+	<tr>
+	<td><img  src="images/piscine.jpg" alt="piscine.jpg" id="piscine"></td>
+	</tr>
+</table></center></h6>
+<h3>
+<center><p class="consigne">a) Le pH d’une solution acide est-il inférieur à 7, égal à 7 ou supérieur à 7 ? &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction4()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_acide.html#aide_acide_4')" type="button">
+</p></center>
+<decale3>Le pH d’une solution acide est <input type ='radio'  value = 'D' name = 'pH2' id="pH2A" ><span>supérieur</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input type ='radio'  value = 'E' name = 'pH2' id="pH2B"><span>inférieur</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+<input type ='radio'  value = 'F' name = 'pH2' id="pH2C"><span>égal</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; à 7.</decale3><br><br>
+<center><p class="consigne">b) Le traitement du pH de l’eau d’une piscine est réalisé à l’aide d’un produit contenant 
+de l’acide chlorhydrique ( H<sup>+</sup> + Cl<sup>-</sup> ). Lorsque que l’on dissout ce produit dans l’eau, le pH de l'eau augmente-t-il ou 
+diminue-t-il ? &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction5()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_acide.html#aide_acide_5')" type="button">
+</p></center>
+<decale3>Le pH de l'eau &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<input type ='radio'  value = 'G' name = 'pH3' id="pH3A" ><span>augmente</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<input type ='radio'  value = 'H' name = 'pH3' id="pH3B"><span>diminue</span>.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <decale3><br><br>
+<center><p class="consigne">c) On dissout dans un bassin contenant 1 800 m<sup>3</sup> d’eau le produit de traitement qui 
+libère une masse m = 500 g d’acide chlorhydrique. - Calculer la masse molaire M de HCl.On donne : M(H) = 1 g/mol		
+M(Cl) = 35,5 g/mol <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction6()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_acide.html#aide_acide_6')" type="button">
+</p></center>
+<h3>
+<form name="form3">
+<center>La masse molaire moléculaire de HCL est 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4";> +
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4";> = 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4";> g/mol.<br><br>
+</center></form></h3><br>
+</h3>
+<center><p class="consigne">- Calculer le nombre de moles d’acide chlorhydrique contenues dans 500 g 
+( arrondir le résultat à 0,1). <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction7()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_acide.html#aide_acide_7')" type="button">
+</p></center>
+<form name="form4">
+<center><table>
+	<tr>
+	<th>Mol</th>
+	<td><span class="rouge">&nbsp;&nbsp;&nbsp;1&nbsp;&nbsp;&nbsp;</span></td>
+	<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4";></td>
+	</tr>
+	<tr>
+	<th>Masse (en g)</th>
+	<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4";></td>
+	<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4";></td>
+	</tr>
+</table></center></form>
+<center><p class="consigne">- Convertir en litres le volume d’eau de la piscine. <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction8()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_acide.html#aide_acide_8')" type="button">
+</p></center>
+<form name="form5">
+<h3>
+<decale>1 800 m<sup>3</sup> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7";> L.</decale>
+</h3></form>
+<center><p class="consigne">- Calculer la concentration molaire d’acide en mol/L. (On arrondira à un chiffre après la vigule et on donnera le résultat sous la forme d'une puissance de 10. <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction9()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_acide.html#aide_acide_9')" type="button">
+</p></center>
+<form name="form6">
+<center><table id = "fraction" >
+        <tr>
+                <td rowspan="2" style="border:0px; ">C = </td>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">&nbsp;<input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4";><br>&#9473;&#9473;&#9473;</td>
+        </tr>
+		<tr>
+                <td style="border: 0px ; "><input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7";></td>
+        </tr>
+</table><br>
+C = <input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3";>x 10<sup><input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2";></sup> mol/L.
+</center></form><br><br>
+<center><p class="consigne">- On suppose une concentration molaire de 8 x 10<sup>-6</sup> mol/L. Calculer le pH de l’eau après dissolution du produit (arrondir à l’unité). <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction10()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_acide.html#aide_acide_10')" type="button">
+</p></center>
+<h3>
+<form name="form7">
+<decale>pH = - log(<input style = "text-align: center" onfocus='this.value = ""' maxlength="1" size="1";>x 10<sup>
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2";></sup>) = <input style = "text-align: center" onfocus='this.value = ""' maxlength="1" size="1";>.</decale>
+</h3></form><br><br>
+</body>
+</html>

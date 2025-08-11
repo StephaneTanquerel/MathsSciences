@@ -1,0 +1,1176 @@
+﻿<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html lang="fr">
+<?xml version="1.0" encoding="utf-8"?> 
+<head>
+ <meta charset="utf-8" />
+        <link rel="stylesheet" href="Style_loi_intensite.css" />
+  <title>Tension Intensité Loi des noeuds et loi des mailles.</title>
+
+  <script type="text/javascript">
+   
+  function OnDragStart (target, evt)
+    {
+      evt.dataTransfer.effectAllowed = "copy";
+      evt.dataTransfer.setData("IdElement", target.id);
+      return false;
+    } 
+    function OnDropTarget (target, evt) {
+      var id = evt.dataTransfer.getData("IdElement");
+	  evt.dataTransfer.dropEffect = "copy";
+	  target.replaceChild(document.getElementById(id).cloneNode(true), target.childNodes[0]);
+	  evt.preventDefault();
+      return false;  
+    }
+	function OnBadDropTarget(target, evt) {
+      var id = evt.dataTransfer.getData("IdElement");
+      evt.dataTransfer.dropEffect = "copy";
+      //alert("vous ne pouvez pas le déposer ici");
+      evt.preventDefault();
+      return false;  
+    }
+	function OnDropTargetOutils (target, evt){
+    	var image = new Image();
+    	image.src = localStorage.getItem('SrcCarte');
+    	image.id = localStorage.getItem('IdCarte');
+     	target.replaceChild(image, target.childNodes[0]);
+      	evt.preventDefault();
+      	return false;  
+    }
+  
+function OuvrirFenetre(page) 
+	{
+	window.open(page,"popup","scrollbars=yes,left=300,width=400,height=500,");
+	}
+function fermer() { 
+	opener=self; 
+	self.close(); 
+	} 
+  
+function FuncBtnOver(Btn){
+if (Btn.className != 'FuncButtonDown'){Btn.className = 'FuncButtonUp';}
+}
+function FuncBtnOut(Btn){
+Btn.className = 'FuncButton';
+}
+function FuncBtnDown(Btn){
+Btn.className = 'FuncButtonDown';
+}
+function noVirgule(obj)
+{
+obj.value=obj.value.replace(/,/g,'.');
+obj.value=obj.value.replace(/ /g,'');
+}
+
+function correction1(){
+		var Reponse1 = document.getElementById("Reponse1").childNodes[0].id;
+		var Reponse2 = document.getElementById("Reponse2").childNodes[0].id;
+		var Reponse3 = document.getElementById("Reponse3").childNodes[0].id;
+		var Reponse4 = document.getElementById("Reponse4").childNodes[0].id;
+		var Reponse5 = document.getElementById("Reponse5").childNodes[0].id;
+		var Reponse6 = document.getElementById("Reponse6").childNodes[0].id;
+		if (Reponse1 == "Schema_interrupteur") {Rep1.style.display = "none";}
+		else {Rep1.style.display = "block";};
+		if (Reponse2 == "Schema_conducteur") {Rep2.style.display = "none";}
+		else {Rep2.style.display = "block";};
+		if (Reponse3 == "Schema_pile") {Rep3.style.display = "none";}
+		else {Rep3.style.display = "block";};
+		if (Reponse4 == "Schema_resistance") {Rep4.style.display = "none";}
+		else {Rep4.style.display = "block";};
+		if (Reponse5 == "Schema_lampe") {Rep5.style.display = "none";}
+		else {Rep5.style.display = "block";};
+		if (Reponse6 == "Schema_alternatif") {Rep6.style.display = "none";}
+		else {Rep6.style.display = "block";};
+		if ((Reponse1 == "Schema_interrupteur")&& (Reponse2 == "Schema_conducteur")	&& (Reponse3 == "Schema_pile")
+		&& (Reponse4 == "Schema_resistance")&& (Reponse5 == "Schema_lampe")&& (Reponse6 == "Schema_alternatif")){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction2(){
+		if (document.form2.elements[0].value == "ex13") {document.form2.elements[0].style.color ="black"}
+		else {document.form2.elements[0].style.color ="red"};
+		if (document.form2.elements[1].value == "ex14") {document.form2.elements[1].style.color ="black"}
+		else {document.form2.elements[1].style.color ="red"};
+		if (document.form2.elements[2].value == "ex15") {document.form2.elements[2].style.color ="black"}
+		else {document.form2.elements[2].style.color ="red"};
+		if (document.form2.elements[3].value == "ex11") {document.form2.elements[3].style.color ="black"}
+		else {document.form2.elements[3].style.color ="red"};
+		if (document.form2.elements[4].value == "ex12") {document.form2.elements[4].style.color ="black"}
+		else {document.form2.elements[4].style.color ="red"};
+		if (document.form2.elements[5].value == "ex17") {document.form2.elements[5].style.color ="black"}
+		else {document.form2.elements[5].style.color ="red"};
+		if (document.form2.elements[6].value == "ex16") {document.form2.elements[6].style.color ="black"}
+		else {document.form2.elements[6].style.color ="red"};
+		if ((document.form2.elements[0].value == "ex13") && (document.form2.elements[1].value == "ex14")
+		&& (document.form2.elements[2].value == "ex15") && (document.form2.elements[3].value == "ex11")
+		&& (document.form2.elements[4].value == "ex12") && (document.form2.elements[5].value == "ex17")
+		&& (document.form2.elements[6].value == "ex16")){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction3(){
+		if (document.form3.elements[0].value == 3) {document.form3.elements[0].style.color ="black"}
+		else {document.form3.elements[0].style.color ="red"};
+		if (document.form3.elements[1].value == 4) {document.form3.elements[1].style.color ="black"}
+		else {document.form3.elements[1].style.color ="red"};
+		if (document.form3.elements[2].value == 1) {document.form3.elements[2].style.color ="black"}
+		else {document.form3.elements[2].style.color ="red"};
+		if (document.form3.elements[3].value == 2) {document.form3.elements[3].style.color ="black"}
+		else {document.form3.elements[3].style.color ="red"};
+		if (document.form3.elements[4].value == 3) {document.form3.elements[4].style.color ="black"}
+		else {document.form3.elements[4].style.color ="red"};
+		if (document.form3.elements[5].value == "+") {document.form3.elements[5].style.color ="black"}
+		else {document.form3.elements[5].style.color ="red"};
+		if (document.form3.elements[6].value == 4) {document.form3.elements[6].style.color ="black"}
+		else {document.form3.elements[6].style.color ="red"};
+		if (document.form3.elements[7].value == "=") {document.form3.elements[7].style.color ="black"}
+		else {document.form3.elements[7].style.color ="red"};
+		if (document.form3.elements[8].value == 1) {document.form3.elements[8].style.color ="black"}
+		else {document.form3.elements[8].style.color ="red"};
+		if (document.form3.elements[9].value == "+") {document.form3.elements[9].style.color ="black"}
+		else {document.form3.elements[9].style.color ="red"};
+		if (document.form3.elements[10].value == 2) {document.form3.elements[10].style.color ="black"}
+		else {document.form3.elements[10].style.color ="red"};
+		if (document.form3.elements[11].value == 0.015) {document.form3.elements[11].style.color ="black"}
+		else {document.form3.elements[11].style.color ="red"};
+		if (document.form3.elements[12].value == 15) {document.form3.elements[12].style.color ="black"}
+		else {document.form3.elements[12].style.color ="red"};
+		if (document.form3.elements[13].value == 1) {document.form3.elements[13].style.color ="black"}
+		else {document.form3.elements[13].style.color ="red"};
+		if (document.form3.elements[14].value == "+") {document.form3.elements[14].style.color ="black"}
+		else {document.form3.elements[14].style.color ="red"};
+		if (document.form3.elements[15].value == 2) {document.form3.elements[15].style.color ="black"}
+		else {document.form3.elements[15].style.color ="red"};
+		if (document.form3.elements[16].value == "-") {document.form3.elements[16].style.color ="black"}
+		else {document.form3.elements[16].style.color ="red"};
+		if (document.form3.elements[17].value == 3) {document.form3.elements[17].style.color ="black"}
+		else {document.form3.elements[17].style.color ="red"};
+		if (document.form3.elements[18].value == 5) {document.form3.elements[18].style.color ="black"}
+		else {document.form3.elements[18].style.color ="red"};
+		if (document.form3.elements[19].value == "+") {document.form3.elements[19].style.color ="black"}
+		else {document.form3.elements[19].style.color ="red"};
+		if (document.form3.elements[20].value == 15) {document.form3.elements[20].style.color ="black"}
+		else {document.form3.elements[20].style.color ="red"};
+		if (document.form3.elements[21].value == "-") {document.form3.elements[21].style.color ="black"}
+		else {document.form3.elements[21].style.color ="red"};
+		if (document.form3.elements[22].value == 17) {document.form3.elements[22].style.color ="black"}
+		else {document.form3.elements[22].style.color ="red"};
+		if (document.form3.elements[23].value == 3) {document.form3.elements[23].style.color ="black"}
+		else {document.form3.elements[23].style.color ="red"};
+		if ((document.form3.elements[0].value == 3) && (document.form3.elements[1].value == 4)
+		&& (document.form3.elements[2].value == 1) && (document.form3.elements[3].value == 2)
+		&& (document.form3.elements[4].value == 3) && (document.form3.elements[5].value == "+")
+		&& (document.form3.elements[6].value == 4) && (document.form3.elements[7].value == "=")
+		&& (document.form3.elements[8].value == 1) && (document.form3.elements[9].value == "+")
+		&& (document.form3.elements[10].value == 2) && (document.form3.elements[11].value == 0.015)
+		&& (document.form3.elements[12].value == 15) && (document.form3.elements[13].value == 1)
+		&& (document.form3.elements[14].value == "+") && (document.form3.elements[15].value == 2)
+		&& (document.form3.elements[16].value == "-") && (document.form3.elements[17].value == 3)
+		&& (document.form3.elements[18].value == 5) && (document.form3.elements[19].value == "+")
+		&& (document.form3.elements[20].value == 15) && (document.form3.elements[21].value == "-")
+		&& (document.form3.elements[22].value == 17) && (document.form3.elements[23].value == 3)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction4(){
+		if (document.form4.elements[0].value == 0.85) {document.form4.elements[0].style.color ="black"}
+		else {document.form4.elements[0].style.color ="red"};
+		if (document.form4.elements[1].value == "ex22") {document.form4.elements[1].style.color ="black"}
+		else {document.form4.elements[1].style.color ="red"};
+		if (document.form4.elements[2].value == "ex24") {document.form4.elements[2].style.color ="black"}
+		else {document.form4.elements[2].style.color ="red"};
+		if ((document.form4.elements[0].value == 0.85) && (document.form4.elements[1].value == "ex22")
+		&& (document.form4.elements[2].value == "ex24") ){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction5(){
+		if (document.form5.elements[0].value == 1) {document.form5.elements[0].style.color ="black"}
+		else {document.form5.elements[0].style.color ="red"};
+		if (document.form5.elements[1].value == "=") {document.form5.elements[1].style.color ="black"}
+		else {document.form5.elements[1].style.color ="red"};
+		if (document.form5.elements[2].value == 2) {document.form5.elements[2].style.color ="black"}
+		else {document.form5.elements[2].style.color ="red"};
+		if (document.form5.elements[3].value == "+") {document.form5.elements[3].style.color ="black"}
+		else {document.form5.elements[3].style.color ="red"};
+		if (document.form5.elements[4].value == 3) {document.form5.elements[4].style.color ="black"}
+		else {document.form5.elements[4].style.color ="red"};
+		if (document.form5.elements[5].value == 1) {document.form5.elements[5].style.color ="black"}
+		else {document.form5.elements[5].style.color ="red"};
+		if (document.form5.elements[6].value == "-") {document.form5.elements[6].style.color ="black"}
+		else {document.form5.elements[6].style.color ="red"};
+		if (document.form5.elements[7].value == 2) {document.form5.elements[7].style.color ="black"}
+		else {document.form5.elements[7].style.color ="red"};
+		if (document.form5.elements[8].value == 4) {document.form5.elements[8].style.color ="black"}
+		else {document.form5.elements[8].style.color ="red"};
+		if (document.form5.elements[9].value == "-") {document.form5.elements[9].style.color ="black"}
+		else {document.form5.elements[9].style.color ="red"};
+		if (document.form5.elements[10].value == 0.85) {document.form5.elements[10].style.color ="black"}
+		else {document.form5.elements[10].style.color ="red"};
+		if (document.form5.elements[11].value == 3.15) {document.form5.elements[11].style.color ="black"}
+		else {document.form5.elements[11].style.color ="red"};
+		if ((document.form5.elements[0].value == 1) && (document.form5.elements[1].value == "=")
+		&& (document.form5.elements[2].value == 2) && (document.form5.elements[3].value == "+")
+		&& (document.form5.elements[4].value == 3) && (document.form5.elements[5].value == 1)
+		&& (document.form5.elements[6].value == "-") && (document.form5.elements[7].value == 2)
+		&& (document.form5.elements[8].value == 4) && (document.form5.elements[9].value == "-")
+		&& (document.form5.elements[10].value == 0.85) && (document.form5.elements[11].value == 3.15)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction6(){
+		if (document.form6.elements[0].value == "=") {document.form6.elements[0].style.color ="black"}
+		else {document.form6.elements[0].style.color ="red"};
+		if (document.form6.elements[1].value == "+") {document.form6.elements[1].style.color ="black"}
+		else {document.form6.elements[1].style.color ="red"};
+		if (document.form6.elements[2].value == "+") {document.form6.elements[2].style.color ="black"}
+		else {document.form6.elements[2].style.color ="red"};
+		if (document.form6.elements[3].value == "=") {document.form6.elements[3].style.color ="black"}
+		else {document.form6.elements[3].style.color ="red"};
+		if (document.form6.elements[4].value == "-") {document.form6.elements[4].style.color ="black"}
+		else {document.form6.elements[4].style.color ="red"};
+		if (document.form6.elements[5].value == "-") {document.form6.elements[5].style.color ="black"}
+		else {document.form6.elements[5].style.color ="red"};
+		if (document.form6.elements[6].value == 4) {document.form6.elements[6].style.color ="black"}
+		else {document.form6.elements[6].style.color ="red"};
+		if (document.form6.elements[7].value == "-") {document.form6.elements[7].style.color ="black"}
+		else {document.form6.elements[7].style.color ="red"};
+		if (document.form6.elements[8].value == 1) {document.form6.elements[8].style.color ="black"}
+		else {document.form6.elements[8].style.color ="red"};
+		if (document.form6.elements[9].value == "-") {document.form6.elements[9].style.color ="black"}
+		else {document.form6.elements[9].style.color ="red"};
+		if (document.form6.elements[10].value == 0.5) {document.form6.elements[10].style.color ="black"}
+		else {document.form6.elements[10].style.color ="red"};
+		if (document.form6.elements[11].value == 2.5) {document.form6.elements[11].style.color ="black"}
+		else {document.form6.elements[11].style.color ="red"};
+		if ((document.form6.elements[0].value == "=") && (document.form6.elements[1].value == "+")
+		&& (document.form6.elements[2].value == "+") && (document.form6.elements[3].value == "=")
+		&& (document.form6.elements[4].value == "-") && (document.form6.elements[5].value == "-")
+		&& (document.form6.elements[6].value == 4) && (document.form6.elements[7].value == "-")
+		&& (document.form6.elements[8].value == 1) && (document.form6.elements[9].value == "-")
+		&& (document.form6.elements[10].value == 0.5) && (document.form6.elements[11].value == 2.5)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction7(){
+		if (document.form7.elements[0].value == "+") {document.form7.elements[0].style.color ="black"}
+		else {document.form7.elements[0].style.color ="red"};
+		if (document.form7.elements[1].value == "+") {document.form7.elements[1].style.color ="black"}
+		else {document.form7.elements[1].style.color ="red"};
+		if (document.form7.elements[2].value == "+") {document.form7.elements[2].style.color ="black"}
+		else {document.form7.elements[2].style.color ="red"};
+		if (document.form7.elements[3].value == "=") {document.form7.elements[3].style.color ="black"}
+		else {document.form7.elements[3].style.color ="red"};
+		if (document.form7.elements[4].value == "=") {document.form7.elements[4].style.color ="black"}
+		else {document.form7.elements[4].style.color ="red"};
+		if (document.form7.elements[5].value == "-") {document.form7.elements[5].style.color ="black"}
+		else {document.form7.elements[5].style.color ="red"};
+		if (document.form7.elements[6].value == "-") {document.form7.elements[6].style.color ="black"}
+		else {document.form7.elements[6].style.color ="red"};
+		if (document.form7.elements[7].value == "-") {document.form7.elements[7].style.color ="black"}
+		else {document.form7.elements[7].style.color ="red"};
+		if (document.form7.elements[8].value == 6) {document.form7.elements[8].style.color ="black"}
+		else {document.form7.elements[8].style.color ="red"};
+		if (document.form7.elements[9].value == "-") {document.form7.elements[9].style.color ="black"}
+		else {document.form7.elements[9].style.color ="red"};
+		if (document.form7.elements[10].value == 3) {document.form7.elements[10].style.color ="black"}
+		else {document.form7.elements[10].style.color ="red"};
+		if (document.form7.elements[11].value == "-") {document.form7.elements[11].style.color ="black"}
+		else {document.form7.elements[11].style.color ="red"};
+		if (document.form7.elements[12].value == 1.5) {document.form7.elements[12].style.color ="black"}
+		else {document.form7.elements[12].style.color ="red"};
+		if (document.form7.elements[13].value == "-") {document.form7.elements[13].style.color ="black"}
+		else {document.form7.elements[13].style.color ="red"};
+		if (document.form7.elements[14].value == 0.5) {document.form7.elements[14].style.color ="black"}
+		else {document.form7.elements[14].style.color ="red"};
+		if (document.form7.elements[15].value == 1) {document.form7.elements[15].style.color ="black"}
+		else {document.form7.elements[15].style.color ="red"};
+		if ((document.form7.elements[0].value == "+") && (document.form7.elements[1].value == "+")
+		&& (document.form7.elements[2].value == "+") && (document.form7.elements[3].value == "=")
+		&& (document.form7.elements[4].value == "=") && (document.form7.elements[5].value == "-")
+		&& (document.form7.elements[6].value == "-") && (document.form7.elements[7].value == "-")
+		&& (document.form7.elements[8].value == 6) && (document.form7.elements[9].value == "-")
+		&& (document.form7.elements[10].value == 3) && (document.form7.elements[11].value == "-")
+		&& (document.form7.elements[12].value == 1.5) && (document.form7.elements[13].value == "-")
+		&& (document.form7.elements[14].value == 0.5) && (document.form7.elements[15].value == 1)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction8(){
+		if (document.form8.elements[0].value == "=") {document.form8.elements[0].style.color ="black"}
+		else {document.form8.elements[0].style.color ="red"};
+		if (document.form8.elements[1].value == "+") {document.form8.elements[1].style.color ="black"}
+		else {document.form8.elements[1].style.color ="red"};
+		if (document.form8.elements[2].value == "+") {document.form8.elements[2].style.color ="black"}
+		else {document.form8.elements[2].style.color ="red"};
+		if (document.form8.elements[3].value == "=") {document.form8.elements[3].style.color ="black"}
+		else {document.form8.elements[3].style.color ="red"};
+		if (document.form8.elements[4].value == "-") {document.form8.elements[4].style.color ="black"}
+		else {document.form8.elements[4].style.color ="red"};
+		if (document.form8.elements[5].value == "-") {document.form8.elements[5].style.color ="black"}
+		else {document.form8.elements[5].style.color ="red"};
+		if (document.form8.elements[6].value == 10) {document.form8.elements[6].style.color ="black"}
+		else {document.form8.elements[6].style.color ="red"};
+		if (document.form8.elements[7].value == "-") {document.form8.elements[7].style.color ="black"}
+		else {document.form8.elements[7].style.color ="red"};
+		if (document.form8.elements[8].value == 1) {document.form8.elements[8].style.color ="black"}
+		else {document.form8.elements[8].style.color ="red"};
+		if (document.form8.elements[9].value == "-") {document.form8.elements[9].style.color ="black"}
+		else {document.form8.elements[9].style.color ="red"};
+		if (document.form8.elements[10].value == 3) {document.form8.elements[10].style.color ="black"}
+		else {document.form8.elements[10].style.color ="red"};
+		if (document.form8.elements[11].value == 6) {document.form8.elements[11].style.color ="black"}
+		else {document.form8.elements[11].style.color ="red"};
+		if (document.form8.elements[12].value == "=") {document.form8.elements[12].style.color ="black"}
+		else {document.form8.elements[12].style.color ="red"};
+		if (document.form8.elements[13].value == "+") {document.form8.elements[13].style.color ="black"}
+		else {document.form8.elements[13].style.color ="red"};
+		if (document.form8.elements[14].value == "+") {document.form8.elements[14].style.color ="black"}
+		else {document.form8.elements[14].style.color ="red"};
+		if (document.form8.elements[15].value == "=") {document.form8.elements[15].style.color ="black"}
+		else {document.form8.elements[15].style.color ="red"};
+		if (document.form8.elements[16].value == "-") {document.form8.elements[16].style.color ="black"}
+		else {document.form8.elements[16].style.color ="red"};
+		if (document.form8.elements[17].value == "-") {document.form8.elements[17].style.color ="black"}
+		else {document.form8.elements[17].style.color ="red"};
+		if (document.form8.elements[18].value == 6) {document.form8.elements[18].style.color ="black"}
+		else {document.form8.elements[18].style.color ="red"};
+		if (document.form8.elements[19].value == "-") {document.form8.elements[19].style.color ="black"}
+		else {document.form8.elements[19].style.color ="red"};
+		if (document.form8.elements[20].value == 1.5) {document.form8.elements[20].style.color ="black"}
+		else {document.form8.elements[20].style.color ="red"};
+		if (document.form8.elements[21].value == "-") {document.form8.elements[21].style.color ="black"}
+		else {document.form8.elements[21].style.color ="red"};
+		if (document.form8.elements[22].value == 2) {document.form8.elements[22].style.color ="black"}
+		else {document.form8.elements[22].style.color ="red"};
+		if (document.form8.elements[23].value == 2.5) {document.form8.elements[23].style.color ="black"}
+		else {document.form8.elements[23].style.color ="red"};
+		if ((document.form8.elements[0].value == "=") && (document.form8.elements[1].value == "+")
+		&& (document.form8.elements[2].value == "+") && (document.form8.elements[3].value == "=")
+		&& (document.form8.elements[4].value == "-") && (document.form8.elements[5].value == "-")
+		&& (document.form8.elements[6].value == 10) && (document.form8.elements[7].value == "-")
+		&& (document.form8.elements[8].value == 1) && (document.form8.elements[9].value == "-")
+		&& (document.form8.elements[10].value == 3) && (document.form8.elements[11].value == 6)
+		&& (document.form8.elements[12].value == "=") && (document.form8.elements[13].value == "+")
+		&& (document.form8.elements[14].value == "+") && (document.form8.elements[15].value == "=")
+		&& (document.form8.elements[16].value == "-") && (document.form8.elements[17].value == "-")
+		&& (document.form8.elements[18].value == 6) && (document.form8.elements[19].value == "-")
+		&& (document.form8.elements[20].value == 1.5) && (document.form8.elements[21].value == "-")
+		&& (document.form8.elements[22].value == 2) && (document.form8.elements[23].value == 2.5)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction9(){
+		var Reponse7 = document.getElementById("Reponse7").childNodes[0].id;
+		var Reponse8 = document.getElementById("Reponse8").childNodes[0].id;
+		var Reponse9 = document.getElementById("Reponse9").childNodes[0].id;
+		if (Reponse7 == "Multiprise2") {Rep7.style.display = "none";}
+		else {Rep7.style.display = "block";};
+		if (Reponse8 == "Multiprise1") {Rep8.style.display = "none";}
+		else {Rep8.style.display = "block";};
+		if (Reponse9 == "Multiprise3") {Rep9.style.display = "none";}
+		else {Rep9.style.display = "block";};
+		if ((Reponse7 == "Multiprise2")&& (Reponse8 == "Multiprise1")	&& (Reponse9 == "Multiprise3")){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+
+function cache()
+	{
+	Rep1.style.display = "none";
+	Rep2.style.display = "none";
+	Rep3.style.display = "none";
+	Rep4.style.display = "none";
+	Rep5.style.display = "none";
+	Rep6.style.display = "none";
+	Rep7.style.display = "none";
+	Rep8.style.display = "none";
+	Rep9.style.display = "none";
+	imagevoltc.style.display = "none";
+	imageampc.style.display = "none";
+	imageExo1c.style.display = "none";	
+	imageExo3c.style.display = "none";	
+	}		
+		
+function cache1()
+	{imagevoltc.style.display = "none";
+	imagevolt.style.display = "block"}
+	
+function voir1()
+	{imagevolt.style.display = "none";
+	imagevoltc.style.display = "block"}
+
+function cache2()
+	{imageampc.style.display = "none";
+	imageamp.style.display = "block"}
+	
+function voir2()
+	{imageamp.style.display = "none";
+	imageampc.style.display = "block"}
+	
+function cache3()
+	{imageExo1c.style.display = "none";	}
+	
+function voir3()
+	{imageExo1c.style.display = "block"}
+
+function cache4()
+	{imageExo3c.style.display = "none";	}
+	
+function voir4()
+	{imageExo3c.style.display = "block"}
+				
+  </script>
+  
+</head>
+<body onload="cache()" ondragover="return false" ondrop="OnBadDropTarget(this, event);" >
+<header>Tension - Intensité - Loi des nœuds et loi des mailles
+<h1>Auteurs: Daniel GENELLE (Maths-Sciences) &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(Optimisé pour Mozilla Firefox.)&nbsp;&nbsp;
+	<div id="fermer"><input value="Fermer cette feuille de cours en action." onclick="window.close()"  type="button"></div>
+	</h1 >
+</header>
+
+<center><p class="consigne">Pour pouvoir lire les mots de vocabulaire cachés (fond jaune), il suffit de passer la souris sur le mot.<br>
+</center></p>
+<center><div id = "Part0">
+<h2><souligne>Sommaire</souligne></h2>
+</div></center>
+<h3>
+<sommaire><a href= "Loi_intensite.html#Part1">I)	Le circuit électrique :</a></sommaire><br>
+<sommaire><a href= "Loi_intensite.html#Part2">II)	Utilisation d’un multimètre :</a></sommaire><br>
+<sommaire1><a href= "Loi_intensite.html#Part3">1)	Mesure de la tension :</a></sommaire1><br>
+<sommaire1><a href= "Loi_intensite.html#Part4">2)	Mesure de l’intensité :</a></sommaire1><br>
+<sommaire1><a href= "Loi_intensite.html#Part5">3)	Mesure de la résistance :</a></sommaire1><br>
+<sommaire><a href= "Loi_intensite.html#Part6">III)	Loi des intensités :</a></sommaire><br>
+<sommaire><a href= "Loi_intensite.html#Part7">IV)	Exercices :</a></sommaire><br>
+<sommaire1><a href= "Loi_intensite.html#Part8">Exercice N°1 : </a></sommaire1><br>
+<sommaire1><a href= "Loi_intensite.html#Part9">Exercice N°2 : </a></sommaire1><br>
+<sommaire1><a href= "Loi_intensite.html#Part10">Exercice N°3 : </a></sommaire1><br>
+<sommaire1><a href= "Loi_intensite.html#Part11">Exercice N°4 : </a></sommaire1><br>
+<sommaire><a href= "Loi_intensite.html#Part12">V)	Les dangers de l’électricité :</a></sommaire><br>
+<sommaire1><a href= "Loi_intensite.html#Part13">1)	Protection des personnes :</a></sommaire1><br>
+<sommaire1><a href= "Loi_intensite.html#Part14">2)	Protection des appareils :</a></sommaire1><br>
+</h3><br>
+<div id = "Part1">
+<h2><souligne>I)	Le circuit électrique :</souligne></h2>
+</div>
+<h3>
+Un circuit électrique est un assemblage des composants suivants :<br>
+-	Une source d’énergie électrique que l’on appelle <span id="rouge">générateur</span> (piles, batteries d’accumulateurs, prise de courant…)<br>
+-	Un ou plusieurs <span id="rouge">récepteurs</span> qui consomment de l’énergie électrique et la transforme en une autre source d’énergie (lampe, 
+moteur, appareil…)<br>
+-	Des <span id="rouge">conducteurs</span> qui transportent le courant électrique et relient entre eux les composants.<br><br>
+Afin de réaliser des montages électriques, il est plus simple de schématiser ces montages plutôt que de les dessiner.<br><br>
+<center><p class="consigne">Associer chaque élément à son schéma.  <rouge>Il suffit de faire glisser le symbole face à son image</rouge>
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction1()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_loi_intensite.html#aide_loi_intensite_1')" type="button"> <rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci. 
+Un bouton rouge apparait sous les cases contenant des signes faux...</rouge>
+</p></center>
+<form name="form1">
+<center><table border="1" cellpadding="5" cellspacing="5" >
+<tr>
+<td align="center"><img draggable="false" src="images/Interrupteur.JPG" alt="Interrupteur.JPG" id="Interrupteur"></td>
+<td align="center"><div id="Reponse1" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+<td align="center"><img draggable="false" src="images/Conducteur.JPG" alt="Conducteur.JPG" id="Conducteur"></td>
+<td align="center"><div id="Reponse2" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+</tr>
+<tr>
+<td></td>
+<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="20" height ="20" style ="border :0px solid black"> 
+<g id="Rep1" >
+<circle cx="10" cy="10" r="10" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+<td></td>
+<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="20" height ="20" style ="border :0px solid black"> 
+<g id="Rep2" >
+<circle cx="10" cy="10" r="10" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+</tr>
+<tr>
+<td align="center"><img draggable="false" src="images/Pile.JPG" alt="Pile.JPG" id="Pile"></td>
+<td align="center"><div id="Reponse3" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+<td align="center"><img draggable="false" src="images/Resistance.JPG" alt="Resistance.JPG" id="Resistance"></td>
+<td align="center"><div id="Reponse4" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+</tr>
+<tr>
+<td></td>
+<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="20" height ="20" style ="border :0px solid black"> 
+<g id="Rep3" >
+<circle cx="10" cy="10" r="10" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+<td></td>
+<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="20" height ="20" style ="border :0px solid black"> 
+<g id="Rep4" >
+<circle cx="10" cy="10" r="10" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+</tr>
+<tr>
+<td align="center"><img draggable="false" src="images/Lampe.JPG" alt="Lampe.JPG" id="Lampe"></td>
+<td align="center"><div id="Reponse5" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+<td align="center"><img draggable="false" src="images/Prise.JPG" alt="Prise.JPG" id="Prise"></td>
+<td align="center"><div id="Reponse6" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+</tr>
+<tr>
+<td></td>
+<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="20" height ="20" style ="border :0px solid black"> 
+<g id="Rep5" >
+<circle cx="10" cy="10" r="10" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+<td></td>
+<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="20" height ="20" style ="border :0px solid black"> 
+<g id="Rep6" >
+<circle cx="10" cy="10" r="10" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+</tr>
+</table></center></form><br><br>
+<center><table border="0" cellpadding="5" cellspacing="5" >
+	<tr>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images/Schema_alternatif.JPG" alt="Schema_alternatif.JPG" id="Schema_alternatif"></td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images/Schema_conducteur.JPG" alt="Schema_conducteur.JPG" id="Schema_conducteur"></td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images/Schema_interrupteur.JPG" alt="Schema_interrupteur.JPG" id="Schema_interrupteur"></td>
+	</tr>
+	<tr>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images/Schema_pile.JPG" alt="Schema_pile.JPG" id="Schema_pile"></td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images/Schema_resistance.JPG" alt="Schema_resistance.JPG" id="Schema_resistance"></td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images/Schema_lampe.JPG" alt="Schema_lampe.JPG" id="Schema_lampe"></td>
+	</tr>
+</table></center><br><br>
+<rouge>Conseil: regarde la vidéo ci-dessous par e-profs.</rouge><br>
+<a href="https://www.youtube.com/watch?v=3x3Kl6NZAZ4&feature=youtu.be" title="Qu’est-ce qu’un circuit électrique  " target="_blank">Vidéo : Qu’est-ce qu’un circuit électrique   : ( 2 min 39 )</a><br><br>
+<rouge>Conseil: regarde la vidéo ci-dessous de Paul Olivier.</rouge><br>
+<a href="https://www.youtube.com/watch?v=0X_1Ih71nF0&list=PLfhwM6-fGWEGIGS0MLvbkKKtSxyz1Vjf7&index=14&t=0s" title="Symboles normalisés en électricité " target="_blank">Vidéo : Symboles normalisés en électricité    : ( 3 min 27 )</a><br><br>
+Les récepteurs peuvent être montés :<br>
+-	En <span id="rouge">série</span> : les uns à la suite des autres de sorte que le même courant les traverse successivement.<br>
+-	En <span id="rouge">dérivation</span> : le circuit forme alors plusieurs boucles, les raccords des boucles s’appellent des <span id="rouge">nœuds</span>.<br>
+<center><p class="consigne">Annotez les circuits suivants : 
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction2()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_loi_intensite.html#aide_loi_intensite_2')" type="button"> 
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form2">
+<center><table border="0" cellpadding="5" cellspacing="5" >
+<tr>
+<td align="center" rowspan="5"><img draggable="false" src="images/Montage_derivation.JPG" alt="Montage_derivation.JPG" id="Montage_derivation"></td>
+<td align="center"><select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex11'>Résistance</option>
+<option value = 'ex12'>Conducteur</option><option value = 'ex13'>Interrupteur</option>
+<option value = 'ex14'>Générateur de courant continu</option><option value = 'ex15'>lampe</option></select></td>
+<td align="center" rowspan="5"><img draggable="false" src="images/Montage_serie.JPG" alt="Montage_serie.JPG" id="Montage_serie"></td>
+</tr>
+<tr>
+<td align="center"><select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex11'>Résistance</option>
+<option value = 'ex12'>Conducteur</option><option value = 'ex13'>Interrupteur</option>
+<option value = 'ex14'>Générateur de courant continu</option><option value = 'ex15'>lampe</option></select></td>
+</tr>
+<tr>
+<td align="center"><select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex11'>Résistance</option>
+<option value = 'ex12'>Conducteur</option><option value = 'ex13'>Interrupteur</option>
+<option value = 'ex14'>Générateur de courant continu</option><option value = 'ex15'>lampe</option></select></td>
+</tr>
+<tr>
+<td align="center"><select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex11'>Résistance</option>
+<option value = 'ex12'>Conducteur</option><option value = 'ex13'>Interrupteur</option>
+<option value = 'ex14'>Générateur de courant continu</option><option value = 'ex15'>lampe</option></select></td>
+</tr>
+<tr>
+<td align="center"><select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex11'>Résistance</option>
+<option value = 'ex12'>Conducteur</option><option value = 'ex13'>Interrupteur</option>
+<option value = 'ex14'>Générateur de courant continu</option><option value = 'ex15'>lampe</option></select></td>
+</tr>
+<tr>
+<td align="center">Montage en <select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex16'>série</option>
+<option value = 'ex17'>dérivation</option></select></td>
+<td align="center">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td align="center">Montage en <select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex16'>série</option>
+<option value = 'ex17'>dérivation</option></select></td>
+</tr>
+</table></center></form><br>
+<rouge>Conseil: regarde la vidéo ci-dessous par e-profs.</rouge><br>
+<a href="https://www.youtube.com/watch?v=B3Z-vug8rFE&list=PLfhwM6-fGWEGIGS0MLvbkKKtSxyz1Vjf7&index=16&t=0s" title="Schématiser un circuit électrique   " target="_blank">Vidéo : Schématiser un circuit électrique    : ( 1 min 57 )</a><br><br>
+<rouge>Conseil: regarde la vidéo ci-dessous de Paul Olivier.</rouge><br>
+<a href="https://www.youtube.com/watch?v=8v45PFoXnng" title="Circuit électrique, dipôle en série, en dérivation  " target="_blank">Vidéo : Circuit électrique, dipôle en série, en dérivation     : ( 3 min 31 )</a><br><br>
+</h3>
+<center><sommaire><a href= "Loi_intensite.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<div id = "Part2">
+<h2><souligne>II)	Utilisation d’un multimètre :</souligne></h2>
+</div>
+<h3>
+Un multimètre permet d’effectuer plusieurs mesures : <span id="rouge">l’intensité</span>, <span id="rouge">la tension</span> et la <span id="rouge">résistance</span>.<br>
+De ce fait, s’il mesure l’intensité, il devient un <span id="rouge">ampèremètre</span>. S’il mesure la tension, il devient un <span id="rouge">voltmètre</span> et 
+s’il mesure la résistance, il devient un <span id="rouge">ohmmètre</span>. <br><br>
+</h3>
+<div id = "Part3">
+<h2><souligne2>1)	Mesure de la tension :</souligne2></h2>
+</div>
+<h3>
+Le voltmètre permet de mesurer la tension, dans ce cas il faut obligatoirement le brancher en dérivation. <br><br>
+<center><p class="consigne">Indiquez sur le schéma le sens du courant et la polarité des appareils polarisés.
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</p></center>
+<center><table border="0" cellpadding="5" cellspacing="5" >
+<tr>
+<td align="center"><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="300" height ="250" style ="border :1px solid black">
+<g id = "imagevolt"> 
+<image xlink:href="images/Schema_volt.JPG"  id ="Schema_volt" width="300" height="250"/> 
+</g>
+<g id = "imagevoltc"> 
+<image xlink:href="images/Schema_volt_c.JPG"  id ="Schema_volt_c" width="300" height="250"/> 
+</g>
+</svg><br><br>
+<input value="Faire apparaitre la solution" onclick="voir1()" type="button"><br>
+<input value="Cache la solution" onclick="cache1()" type="button"></center></td>
+<td align="center"><img draggable="false" src="images/Voltmetre.JPG" alt="Voltmetre.JPG" id="Voltmetre"></td>
+<td>-	Le courant entre dans le voltmètre par sa borne positive (identifiée V) et sort par sa borne 
+négative (identifiée COM).<br>
+-	Le sélecteur de fonction doit pointer vers la position  voltmètre.<br>
+	<img draggable="false" src="images/Vcontinu.JPG" alt="Vcontinu.JPG" id="Vcontinu"> en courant continu.<br>
+	<img draggable="false" src="images/Valternatif.JPG" alt="Valternatif.JPG" id="Valternatif"> en courant alternatif<br>
+-	Il faudra ajuster le calibre, la première mesure s’effectuant toujours sur le calibre le plus grand.<br>
+</td>
+</tr>
+</table></center><br>
+<rouge>Conseil: regarde la vidéo ci-dessous par Profponsonnet.</rouge><br>
+<a href="https://www.youtube.com/watch?v=Q9FBXstX2ZQ" title="Mesurer la tension du courant électrique  " target="_blank">Vidéo : Mesurer la tension du courant électrique   : ( 3 min 23 )</a><br><br>
+</h3>
+<center><sommaire><a href= "Loi_intensite.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<div id = "Part4">
+<h2><souligne2>2)	Mesure de l’intensité :</souligne2></h2>
+</div>
+<h3>
+L’ampèremètre permet de mesurer l’intensité, dans ce cas il faut obligatoirement le brancher en série.  <br><br>
+<center><p class="consigne">Indiquez sur le schéma le sens du courant et la polarité des appareils polarisés.
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</p></center>
+<center><table border="0" cellpadding="5" cellspacing="5" >
+<tr>
+<td align="center"><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="300" height ="250" style ="border :1px solid black">
+<g id = "imageamp"> 
+<image xlink:href="images/Schema_amp.JPG"  id ="Schema_amp" width="300" height="250"/> 
+</g>
+<g id = "imageampc"> 
+<image xlink:href="images/Schema_amp_c.JPG"  id ="Schema_amp_c" width="300" height="250"/> 
+</g>
+</svg><br><br>
+<input value="Faire apparaitre la solution" onclick="voir2()" type="button"><br>
+<input value="Cache la solution" onclick="cache2()" type="button"></center></td>
+<td align="center"><img draggable="false" src="images/Amperemetre.JPG" alt="Amperemetre.JPG" id="Amperemetre"></td>
+<td>-	Le courant entre dans l'ampèremètre par sa borne positive (identifiée 10A) et sort par sa borne 
+négative (identifiée COM).<br>
+-	Le sélecteur de fonction doit pointer vers la position  ampèremètre.<br>
+	<img draggable="false" src="images/Acontinu.JPG" alt="Acontinu.JPG" id="Acontinu"> en courant continu.<br>
+	<img draggable="false" src="images/Aalternatif.JPG" alt="Aalternatif.JPG" id="Aalternatif"> en courant alternatif<br>
+-	Il faudra ajuster le calibre, la première mesure s’effectuant toujours sur le calibre le plus grand (ici 10 A). 
+On utilise ensuite un plus petit calibre en fonction de la mesure.<br>
+</td>
+</tr>
+</table></center><br>
+<rouge>Conseil: regarde la vidéo ci-dessous par Profponsonnet.</rouge><br>
+<a href="https://www.youtube.com/watch?v=54bhMM5TD38" title="Mesurer l’intensité du courant électrique  " target="_blank">Vidéo : Mesurer l’intensité du courant électrique   : ( 3 min 48 )</a><br><br>
+</h3>
+<center><sommaire><a href= "Loi_intensite.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<div id = "Part5">
+<h2><souligne2>3)	Mesure de la résistance :</souligne2></h2>
+</div>
+<h3>
+L’ohmmètre permet de mesurer la résistance, le composant est alors isolé et hors tension.  <br><br>
+<center><table border="0" cellpadding="5" cellspacing="5" >
+<tr>
+<td align="center"><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="300" height ="250" style ="border :1px solid black">
+<g id = "imageohm"> 
+<image xlink:href="images/Schema_ohm.JPG"  id ="Schema_ohm" width="300" height="250"/> 
+</g>
+</svg><br><br>
+</td>
+<td align="center"><img draggable="false" src="images/Ohmmetre.JPG" alt="Ohmmetre.JPG" id="Ohmmetre"></td>
+<td>-	La résistance est alors isolée.<br>
+-	Il n’y a pas de sens de branchement puisque la résistance n’est pas polarisée.<br>
+-	Le sélecteur de fonction doit pointer sur la position « ohmmètre ».<br>
+-	Il faudra ajuster le calibre, la première mesure s’effectuant toujours sur le calibre le plus grand.
+<br>
+</td>
+</tr>
+</table></center><br>
+<rouge>Conseil: regarde la vidéo ci-dessous par Delphine Aladel.</rouge><br>
+<a href="https://www.youtube.com/watch?v=cCz6bLLnOpQ" title="Mesurer une résistance  " target="_blank">Vidéo : Mesurer une résistance  : ( 3 min 14 )</a><br><br>
+</h3>
+<center><sommaire><a href= "Loi_intensite.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<div id = "Part6">
+<h2><souligne>III)	Loi des intensités :</souligne></h2>
+</div>
+<h3>
+<a href="../T_P_N_2_Quelles_sont_les_lois_qui_regissent_les_intensites.pdf" title="Loi des intensités" target="_blank">T.P. N°2: Quelles sont les lois qui régissent les intensités? </a><br><br>
+<rouge>Conseil: regarde la vidéo ci-dessous par e-profs.</rouge><br>
+<a href="https://www.youtube.com/watch?v=XLHXlpJltdM&list=PLfhwM6-fGWEGIGS0MLvbkKKtSxyz1Vjf7&index=19&t=0s" title="Loi des intensités dans un circuit série  " target="_blank">Vidéo : Loi des intensités dans un circuit série : ( 2 min 50 )</a><br><br>
+<rouge>Conseil: regarde la vidéo ci-dessous par e-profs.</rouge><br>
+<a href="https://www.youtube.com/watch?v=RDzVDT5cgLE&list=PLfhwM6-fGWEGIGS0MLvbkKKtSxyz1Vjf7&index=20" title="Loi des intensités dans un circuit en dérivation  " target="_blank">Vidéo : Loi des intensités dans un circuit en dérivation   : ( 3 min 15 )</a><br><br>
+Lorsqu’un certain nombre d’appareils sont branchés sur une même prise, les intensités <span id="rouge">s’additionnent</span>. C’est ce que 
+l’on peut voir ci-dessous en comptant les électrons.<br><br>
+<center><img draggable="false" src="images/Multiprise.JPG" alt="Multiprise.JPG" id="Multiprise"></center><br><br>
+En comptant les électrons, on peut voir que I = I<sub>1</sub> <span id="rouge">&nbsp;&nbsp;+&nbsp;&nbsp;</span> I<sub>2</sub> <span id="rouge">&nbsp;&nbsp;+&nbsp;&nbsp;</span> I<sub>3</sub>. Un câble électrique alimentant plusieurs dipôles d’une 
+même installation est traversé par la <span id="rouge">somme</span> des intensités de chaque dipôle.<br><br>
+Vidéo: <a href="https://www.youtube.com/watch?v=jyMHzf_wvH0" title="Voyage en électricité Ep 03" target="_blank">Voyage en électricité Ep 03: Les trois mousquetaires : (5 min 23)</a><br><br>
+Faire passer beaucoup d’électrons (surintensité) dans un fil électrique provoque un risque d’échauffement de celui-ci 
+voire un risque d’incendie.<br>
+Pour cette raison, il existe une norme (NF C 15-100) fixant l’intensité maximale en fonction de la section du fil.<br><br>
+<center><table border="1" cellpadding="5" cellspacing="5" >
+<tr>
+<th>Courant nominal<br> maximal</th>
+<td align="center">&nbsp;&nbsp;10 A&nbsp;&nbsp;</td>
+<td align="center">20 A</td>
+<td align="center">25 A</td>
+<td align="center">32 A</td>
+</tr>
+<tr>
+<th>Section du conducteur<br> à protéger</th>
+<td align="center">&nbsp;&nbsp;1,5 mm<sup>2</sup>&nbsp;&nbsp;</td>
+<td align="center">2,5 mm<sup>2</sup></td>
+<td align="center">4 mm<sup>2</sup></td>
+<td align="center">6 mm<sup>2</sup></td>
+</tr>
+</table></center><br>
+</h3>
+<center><sommaire><a href= "Loi_intensite.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<div id = "Part7">
+<h2><souligne>IV)	Exercices :</souligne></h2>
+</div>
+<div id = "Part8">
+<h2><souligne2>Exercice N°1 : </souligne2></h2>
+</div>
+<h3>
+<center><p class="consigne">Schématiser un circuit contenant une pile de 4,5 V, un interrupteur, une lampe, 
+des fils conducteurs et un ampèremètre.<br>
+Vous ferez apparaître le sens du courant et les différents pôles sur les appareils polarisés.
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</p>
+<svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="300" height ="250" style ="border :1px solid black">
+<g id = "imageExo1c"> 
+<image xlink:href="images/Exo1c.JPG"  id ="Exo1c" width="300" height="250"/> 
+</g>
+</svg><br><br>
+<input value="Faire apparaitre la solution" onclick="voir3()" type="button">&nbsp;&nbsp;&nbsp;
+<input value="Cache la solution" onclick="cache3()" type="button"></center></center><br><br>
+</h3>
+<center><sommaire><a href= "Loi_intensite.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<div id = "Part9">
+<h2><souligne2>Exercice N°2 : </souligne2></h2>
+</div>
+<h3>
+<center><p class="consigne">On donne une portion de schéma montrant une dérivation à 4 branches. Répondre aux questions.
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction3()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_loi_intensite.html#aide_loi_intensite_3')" type="button"> 
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p>
+<form name="form3">
+<center><img draggable="false" src="images/Exo2.JPG" alt="Exo2.JPG" id="Exo2"><br><br>
+<p class="consigne">a)	Quels sont les courants entrants ? <rouge>On écrira les indices des courants dans l'ordre croissant.</rouge>
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</p>
+Les courants entrants sont I<sub><input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"></sub> et 
+I<sub><input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"></sub><br><br>
+<p class="consigne">b)	Quels sont les courants sortants ? <rouge>On écrira les indices des courants dans l'ordre croissant.</rouge>
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</p>
+Les courants sortants sont I<sub><input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"></sub> et 
+I<sub><input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"></sub><br><br>
+<p class="consigne">c)	Écrire la loi des nœuds appliquée à cet exercice. <rouge>On commencera par les courants entrants et on écrira les indices des courants 
+dans l'ordre croissant. On écrira les opérateurs et le signe égal dans les cases vertes.</rouge>
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</p>
+La loi des noeuds est la suivante: I<sub><input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"></sub> 
+&nbsp;<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp; 
+I<sub><input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"></sub>
+&nbsp;<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+I<sub><input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"></sub> 
+&nbsp;<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp; 
+I<sub><input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"></sub>
+<br><br>
+<p class="consigne">d)	Calculer I<sub>4</sub> sachant que I<sub>1</sub> = 5 mA, I<sub>2</sub> = 0,015 A et I<sub>3</sub> = 17 mA.
+<rouge>On écrira les indices des courants dans l'ordre croissant. On écrira les opérateurs dans les cases vertes.</rouge>
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</p>
+I<sub>2</sub> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"> A =
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"> mA.<br><br>
+I<sub>4</sub> =  I<sub><input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"></sub> 
+&nbsp;<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp; 
+I<sub><input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"></sub>
+&nbsp;<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+I<sub><input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"></sub><br><br>
+I<sub>4</sub> =  <input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"> 
+&nbsp;<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp; 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);">
+&nbsp;<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"><br><br> 
+I<sub>4</sub> =  <input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"> mA.
+</form></center>
+</h3>
+<center><sommaire><a href= "Loi_intensite.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<div id = "Part10">
+<h2><souligne2>Exercice N°3 : </souligne2></h2>
+</div>
+<h3>
+<center><p class="consigne">Soit le nœud N dans un circuit. On donne I<sub>1</sub> = 4 A  et   I<sub>2</sub> = 850 mA. <br>
+Donner le sens de I<sub>3</sub> et son intensité.
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction4()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_loi_intensite.html#aide_loi_intensite_4')" type="button"> 
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p>
+<center><img draggable="false" src="images/Exo3.JPG" alt="Exo3.JPG" id="Exo3"><br><br>
+<form name="form4">
+I<sub>2</sub> = 850 mA = <input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);">A.<br><br>
+Puisque I<sub>2</sub> <select name = 'ex2'> <option value = 'ex20'></option> <option value = 'ex21'>></option>
+<option value = 'ex22'><</option></select> I<sub>1</sub> alors I<sub>3</sub> aura le même sens que 
+<select name = 'ex2'> <option value = 'ex20'></option> <option value = 'ex23'>I1</option>
+<option value = 'ex24'>I2</option></select>.<br><br>
+</form>
+<svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="300" height ="250" style ="border :1px solid black">
+<g id = "imageExo3c"> 
+<image xlink:href="images/Exo3c.JPG"  id ="Exo3c" width="300" height="250"/> 
+</g>
+</svg><br><br>
+<input value="Faire apparaitre la solution" onclick="voir4()" type="button">&nbsp;&nbsp;&nbsp;
+<input value="Cache la solution" onclick="cache4()" type="button"></center></center><br><br>
+<center><p class="consigne">Soit le nœud N dans un circuit. On donne I<sub>1</sub> = 4 A  et   I<sub>2</sub> = 850 mA. <br>
+Donner l'intensité de de I<sub>3</sub>. <rouge>On écrira les indices des courants dans l'ordre croissant. On écrira les opérateurs et le signe = dans les cases vertes.</rouge>
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction5()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_loi_intensite.html#aide_loi_intensite_5')" type="button"> 
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p>
+<form name="form5">
+La loi des nœuds nous permet décrire :
+I<sub><input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"></sub> 
+&nbsp;<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp; 
+I<sub><input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"></sub>
+&nbsp;<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+I<sub><input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"></sub><br><br>
+et donc I<sub>3</sub> = I<sub><input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"></sub> 
+&nbsp;<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp; 
+I<sub><input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"></sub> = 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);">&nbsp;
+<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"> = 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"> A.<br><br>
+</form></center></h3>
+<center><sommaire><a href= "Loi_intensite.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<div id = "Part11">
+<h2><souligne2>Exercice N°4 : </souligne2></h2>
+</div>
+<h3>
+<center><p class="consigne">On a représenté, sur les schémas ci-après, les courants qui arrivent et qui partent aux nœuds de chaque circuit.
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</p>
+<center><p class="consigne">1) Rappeler la loi que doivent respecter les intensités des courants électriques.
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</p><br>
+<span id="rouge">La somme des courants entrants est égale à la somme des courants sortants.</span><br><br>
+<center><p class="consigne">2) Déterminer pour les schémas a, b et c l’intensité inconnue. <rouge>On écrira les indices des courants dans l'ordre croissant. On écrira les opérateurs et le signe = dans les cases vertes.</rouge>
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</p>
+<form name="form6">
+<center><table border="0" cellpadding="5" cellspacing="5" >
+<tr>
+<td align="center">a) <img draggable="false" src="images/Exo4a.JPG" alt="Exo4a.JPG" id="Exo4a"></td>
+<td>I<sub>1</sub> = 4 A, I<sub>2</sub> = ? A,  I<sub>3</sub> = 1 A et I<sub>4</sub> = 0,5 A.<br><br>
+I<sub>1</sub> <input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp; I<sub>2</sub> 
+<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp; 
+ I<sub>3</sub> <input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp; I<sub>4</sub> <br><br>
+ I<sub>2</sub> <input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp; I<sub>1</sub> 
+<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp; 
+ I<sub>3</sub> <input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp; I<sub>4</sub> <br><br>
+ I<sub>2</sub>  = <input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);">&nbsp;
+<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"> 
+<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"> = 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"> A.<br><br>
+<input value="Correction" onclick="correction6()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_loi_intensite.html#aide_loi_intensite_6')" type="button"> 
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge></td><br><br>
+</tr>
+</table></center></form><br>
+<form name="form7">
+<center><table border="0" cellpadding="5" cellspacing="5" >
+<tr>
+<td align="center">b) <img draggable="false" src="images/Exo4b.JPG" alt="Exo4b.JPG" id="Exo4b"></td>
+<td>I<sub>1</sub> = 3 A, I<sub>2</sub> = 1,5 A,  I<sub>3</sub> = 6 A , I<sub>4</sub> = 0,5 A et I<sub>5</sub> = ? A.<br><br>
+I<sub>1</sub> <input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp; I<sub>2</sub> 
+<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp; 
+ I<sub>4</sub> <input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp; I<sub>5</sub>
+<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp; I<sub>3</sub> <br><br>
+ I<sub>5</sub> <input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp; I<sub>3</sub> 
+<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp; 
+ I<sub>1</sub> <input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp; I<sub>2</sub>
+<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp; I<sub>4</sub>  <br><br>
+ I<sub>5</sub>  = <input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);">&nbsp;
+<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"> 
+<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"> 
+<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);">= 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"> A.<br><br>
+<input value="Correction" onclick="correction7()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_loi_intensite.html#aide_loi_intensite_7')" type="button"> 
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge></td><br><br>
+</tr>
+</table></center></form><br>
+<form name="form8">
+<center><table border="0" cellpadding="5" cellspacing="5" >
+<tr>
+<td align="center">c) <img draggable="false" src="images/Exo4c.JPG" alt="Exo4c.JPG" id="Exo4c"></td>
+<td>I<sub>1</sub> = 10 A, I<sub>2</sub> = 1 A,  I<sub>3</sub> = ? A , I<sub>4</sub> = 1,5 A, I<sub>5</sub> = ? A, 
+I<sub>6</sub> = 2 A et I<sub>7</sub> = 3 A.<br><br>
+I<sub>1</sub> <input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp; I<sub>2</sub> 
+<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp; 
+ I<sub>3</sub> <input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp; I<sub>7</sub> <br><br>
+ I<sub>3</sub> <input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp; I<sub>1</sub> 
+<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp; 
+ I<sub>2</sub> <input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp; I<sub>7</sub><br><br>
+ I<sub>3</sub>  = <input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);">&nbsp;
+<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"> 
+<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"> = 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"> A.<br><br>
+I<sub>3</sub> <input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp; I<sub>4</sub> 
+<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp; 
+ I<sub>5</sub> <input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp; I<sub>6</sub> <br><br>
+ I<sub>5</sub> <input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp; I<sub>3</sub> 
+<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp; 
+ I<sub>4</sub> <input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp; I<sub>6</sub><br><br>
+ I<sub>5</sub>  = <input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);">&nbsp;
+<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"> 
+<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"> = 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"> A.<br><br>
+<input value="Correction" onclick="correction8()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_loi_intensite.html#aide_loi_intensite_8')" type="button"> 
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge></td><br><br>
+</tr>
+</table></center></form><br>
+<center><p class="consigne">3) Associer chaque schéma au dessin de la multiprise correspondante.. <rouge>Il suffit de déplacer les multiprises à côté de leur schéma.</rouge>
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction9()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_loi_intensite.html#aide_loi_intensite_9')" type="button"> <rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci. 
+Un bouton rouge apparait sous les cases contenant des signes faux...</rouge>
+</p>
+<form name="form9">
+<center><table border="1" cellpadding="5" cellspacing="5" >
+<tr>
+<td align="center"><img draggable="false" src="images/Exo4a.JPG" alt="Exo4a.JPG" id="Exo4a"></td>
+<td align="center"><div id="Reponse7" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+<td align="center"><img draggable="false" src="images/Exo4b.JPG" alt="Exo4b.JPG" id="Exo4b"></td>
+<td align="center"><div id="Reponse8" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+</tr>
+<tr>
+<td></td>
+<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="20" height ="20" style ="border :0px solid black"> 
+<g id="Rep7" >
+<circle cx="10" cy="10" r="10" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+<td></td>
+<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="20" height ="20" style ="border :0px solid black"> 
+<g id="Rep8" >
+<circle cx="10" cy="10" r="10" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+</tr>
+<tr>
+<td align="center"><img draggable="false" src="images/Exo4c.JPG" alt="Exo4c.JPG" id="Exo4c"></td>
+<td align="center"><div id="Reponse9" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+</tr>
+<tr>
+<td></td>
+<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="20" height ="20" style ="border :0px solid black"> 
+<g id="Rep9" >
+<circle cx="10" cy="10" r="10" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+</tr>
+</table></center></form>
+<center><table border="0" cellpadding="5" cellspacing="5" >
+	<tr>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images/Multiprise1.JPG" alt="Multiprise1.JPG" id="Multiprise1"></td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images/Multiprise2.JPG" alt="Multiprise2.JPG" id="Multiprise2"></td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images/Multiprise3.JPG" alt="Multiprise3.JPG" id="Multiprise3"></td>
+</table></center></form><br><br>
+</h3>
+<center><sommaire><a href= "Loi_intensite.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<<div id = "Part12">
+<h2><souligne>V)	Les dangers de l’électricité :</souligne></h2>
+</div>
+<h3>
+Vidéo: <a href="https://www.youtube.com/watch?v=xYpJJgbftiE" title="Les dangers de l'électricité" target="_blank">Voyage en électricité: les dangers de l'électricité (5 min 24)</a><br><br>
+Êtes-vous capable d’identifier les différents éléments d’une installation électrique ?<br><br>
+<center><img draggable="false" src="images/Disjoncteur.JPG" alt="Disjoncteur.JPG" id="Disjoncteur"></center><br><br>
+Suivant certaines conditions, le corps humain conduit plus ou moins bien le courant électrique. L’intensité du 
+courant électrique est dangereuse pour l’homme à partir de 25 mA en fonction du temps de passage dans le corps.<br><br>
+<center><table border="1" cellpadding="5" cellspacing="5" >
+<tr>
+<th>INTENSITÉ</th>
+<th>TEMPS</th>
+<th>EFFETS</th>
+</tr>
+<tr>
+<td align="center">0,5 à 1 mA</td>
+<td align="center">-</td>
+<td align="center">Seuil de perception</td>
+</tr>
+<tr>
+<td align="center">8 mA</td>
+<td align="center">-</td>
+<td align="center">Choc au toucher, réaction brutale</td>
+</tr>
+<tr>
+<td align="center">10 mA</td>
+<td align="center">4 min 30 s</td>
+<td align="center">Contraction des muscles des membres, crispations durables</td>
+</tr>
+<tr>
+<td align="center">20 mA</td>
+<td align="center">60 s</td>
+<td align="center">Début de tétanisation de la cage thoracique</td>
+</tr>
+<tr>
+<td align="center">30 mA</td>
+<td align="center">30 s</td>
+<td align="center">Paralysie ventilatoire</td>
+</tr>
+<tr>
+<td align="center">40 mA</td>
+<td align="center">3 s</td>
+<td align="center">Fibrillation ventriculaire</td>
+</tr>
+<tr>
+<td align="center">75 mA</td>
+<td align="center">1 s</td>
+<td align="center">Fibrillation ventriculaire</td>
+</tr>
+<tr>
+<td align="center">300 mA</td>
+<td align="center">110 ms</td>
+<td align="center">Paralysie ventilatoire</td>
+</tr>
+<tr>
+<td align="center">500 mA</td>
+<td align="center">100 ms</td>
+<td align="center">Fibrillation ventriculaire</td>
+</tr>
+<tr>
+<td align="center">1 A</td>
+<td align="center">25 ms</td>
+<td align="center">Arrêt cardiaque</td>
+</tr>
+<tr>
+<td align="center">2 A</td>
+<td align="center">instantané</td>
+<td align="center">Centres nerveux atteints</td>
+</tr>
+</table></center><br><br>
+Il est donc nécessaire de respecter un système de protection des personnes.  Les appareils ont une tension et une 
+intensité nominale à ne pas dépasser, il faut donc également les protéger.<br><br>
+</h3>
+<center><sommaire><a href= "Loi_intensite.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<div id = "Part13">
+<h2><souligne2>1)	Protection des personnes : </souligne2></h2>
+</div>
+<h3>
+-	<u>Abaissement de la tension à une valeur non dangereuse :</u> Pour un jouet, on utilise un transformateur de sécurité 
+limitant la tension à 12 V. Ce transformateur assure en même temps une double isolation. Dans une salle de T.P., 
+la tension est limitée à 24 V.<br><br>
+<center><img draggable="false" src="images/Transformateur.JPG" alt="Transformateur.JPG" id="Transformateur"></center><br><br>
+-	Limitation de la quantité d’électricité : En cas d’anomalie, on réduit le temps de passage du courant dans le 
+corps en utilisant un disjoncteur différentiel. En effet , lorsque le disjoncteur détecte un défaut, il ouvre le 
+circuit (coupe le courant) dans un temps inférieur à 50 ms.<br><br>
+<center><img draggable="false" src="images/Disjoncteur_diff.JPG" alt="Disjoncteur_diff.JPG" id="Disjoncteur_diff"></center><br><br>
+Le disjoncteur différentiel coupe le courant lorsqu’il constate une différence entre les intensités des courants dans 
+les deux fils (phase et neutre). Un disjoncteur différentiel seul ne protège pas les personnes, il faut qu’il soit 
+couplé à une prise de terre symbolisée par <img draggable="false" src="images/Prise_t.JPG" alt="Prise_t.JPG" id="Prise_t">.<br><br>
+<center><img draggable="false" src="images/Protection_t.JPG" alt="Protection_t.JPG" id="Protection_t"></center><br><br>
+En effet, c’est parce que le courant part à la terre que le disjoncteur se déclenche. La prise de terre permet donc 
+l’évacuation des courants de défaut apparaissant lors du dysfonctionnement de l’appareil électrique. Le courant qui 
+s’échappe s’appelle courant de fuite, s’il s’échappe en priorité par la prise de terre, c’est que celle-ci a une 
+résistance plus faible que le corps humain.<br><br>
+<center><img draggable="false" src="images/Protection_t2.JPG" alt="Protection_t2.JPG" id="Protection_t2"></center><br><br>
+</h3>
+<center><sommaire><a href= "Loi_intensite.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<div id = "Part14">
+<h2><souligne2>2)	Protection des appareils : </souligne2></h2>
+</div>
+<h3>
+Elle est assurée par des disjoncteurs divisionnaires ou des fusibles regroupés dans un tableau électrique.<br>
+Le filament contenu dans le fusible fond quand l’intensité du courant électrique dépasse la valeur indiquée par le 
+calibre.<br><br>
+<center><img draggable="false" src="images/Fusible.JPG" alt="Fusible.JPG" id="Fusible"></center><br><br>
+Dans les installations récentes, les disjoncteurs divisionnaires remplacent les fusibles. Il faut remplacer un fusible 
+lorsque celui-ci est « grillé », alors que le disjoncteur fonctionne comme un interrupteur. Le but de ces appareils 
+est de limiter l’intensité.<br><br><br><br><br><br>
+Pour compléter cette information, vous pouvez en plus regarder cette vidéo de l'INRS.<br><br>
+Vidéo: <a href="https://www.youtube.com/watch?v=wyJbFJOdGGo" title="Napo dans Chocs électriques" target="_blank">Napo: Chocs électriques de l'INRS (10 min 07)</a><br><br>
+</h3>
+<center><sommaire><a href= "Loi_intensite.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<br><br><br><br><br>
+</body>
+</html>

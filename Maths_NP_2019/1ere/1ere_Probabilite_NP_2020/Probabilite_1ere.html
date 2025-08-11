@@ -1,0 +1,1350 @@
+﻿<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html lang="fr">
+<?xml version="1.0" encoding="utf-8"?> 
+<head>
+ <meta charset="utf-8" />
+        <link rel="stylesheet" href="Style_probabilite.css" />
+  <title>Probabilité 1ere.</title>
+
+  <script type="text/javascript">
+   
+  function OnDragStart (target, evt)
+    {
+      evt.dataTransfer.effectAllowed = "copy";
+      evt.dataTransfer.setData("IdElement", target.id);
+      return false;
+    } 
+    function OnDropTarget (target, evt) {
+      var id = evt.dataTransfer.getData("IdElement");
+      evt.dataTransfer.dropEffect = "copy";
+      target.replaceChild(document.getElementById(id).cloneNode(true), target.childNodes[0]);
+      evt.preventDefault();
+      return false;  
+    }
+    function OnDropTargetOutils (target, evt){
+    	var image = new Image();
+    	image.src = localStorage.getItem('SrcCarte');
+    	image.id = localStorage.getItem('IdCarte');
+     	target.replaceChild(image, target.childNodes[0]);
+      	evt.preventDefault();
+      	return false;  
+    } 
+  
+function OuvrirFenetre(page) 
+	{
+	window.open(page,"popup","scrollbars=yes,left=50,width=400,height=500,");
+	}
+function fermer() { 
+	opener=self; 
+	self.close(); 
+	} 
+  
+function FuncBtnOver(Btn){
+if (Btn.className != 'FuncButtonDown'){Btn.className = 'FuncButtonUp';}
+}
+function FuncBtnOut(Btn){
+Btn.className = 'FuncButton';
+}
+function FuncBtnDown(Btn){
+Btn.className = 'FuncButtonDown';
+}
+function noVirgule(obj)
+{
+obj.value=obj.value.replace(/,/g,'.');
+obj.value=obj.value.replace(/ /g,'');
+}
+
+
+function correction1(){
+		if (document.form1.elements[0].value == 4) {document.form1.elements[0].style.color ="black"}
+		else {document.form1.elements[0].style.color ="red"};
+		if (document.form1.elements[1].value == 5) {document.form1.elements[1].style.color ="black"}
+		else {document.form1.elements[1].style.color ="red"};
+		if (document.form1.elements[2].value == 6) {document.form1.elements[2].style.color ="black"}
+		else {document.form1.elements[2].style.color ="red"};
+		if (document.form1.elements[3].value == "") {document.form1.elements[3].style.color ="black"}
+		else {document.form1.elements[3].style.color ="red"};
+		if (document.form1.elements[4].value == 2) {document.form1.elements[4].style.color ="black"}
+		else {document.form1.elements[4].style.color ="red"};
+		if (document.form1.elements[5].value == 4) {document.form1.elements[5].style.color ="black"}
+		else {document.form1.elements[5].style.color ="red"};
+		if (document.form1.elements[6].value == 6) {document.form1.elements[6].style.color ="black"}
+		else {document.form1.elements[6].style.color ="red"};
+		if (document.form1.elements[7].value == "") {document.form1.elements[7].style.color ="black"}
+		else {document.form1.elements[7].style.color ="red"};
+		if (document.form1.elements[8].value == 4) {document.form1.elements[8].style.color ="black"}
+		else {document.form1.elements[8].style.color ="red"};
+		if (document.form1.elements[9].value == 6) {document.form1.elements[9].style.color ="black"}
+		else {document.form1.elements[9].style.color ="red"};
+		if (document.form1.elements[10].value == "") {document.form1.elements[10].style.color ="black"}
+		else {document.form1.elements[10].style.color ="red"};
+		if (document.form1.elements[11].value == "") {document.form1.elements[11].style.color ="black"}
+		else {document.form1.elements[11].style.color ="red"};
+		if (document.form1.elements[12].value == 2) {document.form1.elements[12].style.color ="black"}
+		else {document.form1.elements[12].style.color ="red"};
+		if (document.form1.elements[13].value == 6) {document.form1.elements[13].style.color ="black"}
+		else {document.form1.elements[13].style.color ="red"};
+		if (document.form1.elements[14].value == 0.333) {document.form1.elements[14].style.color ="black"}
+		else {document.form1.elements[14].style.color ="red"};
+		if ((document.form1.elements[0].value == 4) && (document.form1.elements[1].value == 5)
+		&& (document.form1.elements[2].value == 6) && (document.form1.elements[3].value == "") 
+		&& (document.form1.elements[4].value == 2) && (document.form1.elements[5].value == 4)
+		&& (document.form1.elements[6].value == 6) && (document.form1.elements[7].value == "") 
+		&& (document.form1.elements[8].value == 4) && (document.form1.elements[9].value == 6) 
+		&& (document.form1.elements[10].value == "") && (document.form1.elements[11].value == "")
+		&& (document.form1.elements[12].value == 2) && (document.form1.elements[13].value == 6)
+		&& (document.form1.elements[14].value == 0.333)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}	
+function correction2(){
+		if (document.form2.elements[0].value == "VALET") {document.form2.elements[0].style.color ="black"}
+		else {document.form2.elements[0].style.color ="red"};
+		if (document.form2.elements[1].value == "DAME") {document.form2.elements[1].style.color ="black"}
+		else {document.form2.elements[1].style.color ="red"};
+		if (document.form2.elements[2].value == "ROI") {document.form2.elements[2].style.color ="black"}
+		else {document.form2.elements[2].style.color ="red"};
+		if (document.form2.elements[3].value == "") {document.form2.elements[3].style.color ="black"}
+		else {document.form2.elements[3].style.color ="red"};
+		if (document.form2.elements[4].value == 12) {document.form2.elements[4].style.color ="black"}
+		else {document.form2.elements[4].style.color ="red"};
+		if (document.form2.elements[5].value == 32) {document.form2.elements[5].style.color ="black"}
+		else {document.form2.elements[5].style.color ="red"};
+		if (document.form2.elements[6].value == 0.375) {document.form2.elements[6].style.color ="black"}
+		else {document.form2.elements[6].style.color ="red"};
+		if (document.form2.elements[7].value == "ex12") {document.form2.elements[7].style.color ="black"}
+		else {document.form2.elements[7].style.color ="red"};
+		if (document.form2.elements[8].value == 0.625) {document.form2.elements[8].style.color ="black"}
+		else {document.form2.elements[8].style.color ="red"};
+		if (document.form2.elements[9].value == 4) {document.form2.elements[9].style.color ="black"}
+		else {document.form2.elements[9].style.color ="red"};
+		if (document.form2.elements[10].value == 32) {document.form2.elements[10].style.color ="black"}
+		else {document.form2.elements[10].style.color ="red"};
+		if (document.form2.elements[11].value == 0.125) {document.form2.elements[11].style.color ="black"}
+		else {document.form2.elements[11].style.color ="red"};
+		if (document.form2.elements[12].value == "ex15") {document.form2.elements[12].style.color ="black"}
+		else {document.form2.elements[12].style.color ="red"};
+		if (document.form2.elements[13].value == "ex13") {document.form2.elements[13].style.color ="black"}
+		else {document.form2.elements[13].style.color ="red"};
+		if (document.form2.elements[14].value == 0.5) {document.form2.elements[14].style.color ="black"}
+		else {document.form2.elements[14].style.color ="red"};
+		if ((document.form2.elements[0].value == "VALET") && (document.form2.elements[1].value == "DAME")
+		&& (document.form2.elements[2].value == "ROI") && (document.form2.elements[3].value == "") 
+		&& (document.form2.elements[4].value == 12) && (document.form2.elements[5].value == 32)
+		&& (document.form2.elements[6].value == 0.375) && (document.form2.elements[7].value == "ex12") 
+		&& (document.form2.elements[8].value == 0.625) && (document.form2.elements[9].value == 4) 
+		&& (document.form2.elements[10].value == 32) && (document.form2.elements[11].value == 0.125)
+		&& (document.form2.elements[12].value == "ex15") && (document.form2.elements[13].value == "ex13")
+		&& (document.form2.elements[14].value == 0.5)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction3(){
+		if (document.form3.elements[0].value == "ex14") {document.form3.elements[0].style.color ="black"}
+		else {document.form3.elements[0].style.color ="red"};
+		if (document.form3.elements[1].value == 3) {document.form3.elements[1].style.color ="black"}
+		else {document.form3.elements[1].style.color ="red"};
+		if (document.form3.elements[2].value == 6) {document.form3.elements[2].style.color ="black"}
+		else {document.form3.elements[2].style.color ="red"};
+		if (document.form3.elements[3].value == 0.5) {document.form3.elements[3].style.color ="black"}
+		else {document.form3.elements[3].style.color ="red"};
+		if (document.form3.elements[4].value == 2) {document.form3.elements[4].style.color ="black"}
+		else {document.form3.elements[4].style.color ="red"};
+		if (document.form3.elements[5].value == 6) {document.form3.elements[5].style.color ="black"}
+		else {document.form3.elements[5].style.color ="red"};
+		if (document.form3.elements[6].value == 0.333) {document.form3.elements[6].style.color ="black"}
+		else {document.form3.elements[6].style.color ="red"};
+		if (document.form3.elements[7].value == 1) {document.form3.elements[7].style.color ="black"}
+		else {document.form3.elements[7].style.color ="red"};
+		if (document.form3.elements[8].value == 6) {document.form3.elements[8].style.color ="black"}
+		else {document.form3.elements[8].style.color ="red"};
+		if (document.form3.elements[9].value == 0.167) {document.form3.elements[9].style.color ="black"}
+		else {document.form3.elements[9].style.color ="red"};
+		if (document.form3.elements[10].value == "ex11") {document.form3.elements[10].style.color ="black"}
+		else {document.form3.elements[10].style.color ="red"};
+		if ((document.form3.elements[11].value == 0.666) || (document.form3.elements[11].value == 0.667)) {document.form3.elements[11].style.color ="black"}
+		else {document.form3.elements[11].style.color ="red"};
+		if ((document.form3.elements[0].value == "ex14") && (document.form3.elements[1].value == 3)
+		&& (document.form3.elements[2].value == 6) && (document.form3.elements[3].value == 0.5) 
+		&& (document.form3.elements[4].value == 2) && (document.form3.elements[5].value == 6)
+		&& (document.form3.elements[6].value == 0.333) && (document.form3.elements[7].value == 1) 
+		&& (document.form3.elements[8].value == 6) && (document.form3.elements[9].value == 0.167) 
+		&& (document.form3.elements[10].value == "ex11") && ((document.form3.elements[11].value == 0.666)
+		|| (document.form3.elements[11].value == 0.667))){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction4(){
+		if (document.form4.elements[0].value == 6) {document.form4.elements[0].style.color ="black"}
+		else {document.form4.elements[0].style.color ="red"};
+		if (document.form4.elements[1].value == 4) {document.form4.elements[1].style.color ="black"}
+		else {document.form4.elements[1].style.color ="red"};
+		if (document.form4.elements[2].value == 10) {document.form4.elements[2].style.color ="black"}
+		else {document.form4.elements[2].style.color ="red"};
+		if (document.form4.elements[3].value == 194) {document.form4.elements[3].style.color ="black"}
+		else {document.form4.elements[3].style.color ="red"};
+		if (document.form4.elements[4].value == 96) {document.form4.elements[4].style.color ="black"}
+		else {document.form4.elements[4].style.color ="red"};
+		if (document.form4.elements[5].value == 290) {document.form4.elements[5].style.color ="black"}
+		else {document.form4.elements[5].style.color ="red"};
+		if (document.form4.elements[6].value == 200) {document.form4.elements[6].style.color ="black"}
+		else {document.form4.elements[6].style.color ="red"};
+		if (document.form4.elements[7].value == 100) {document.form4.elements[7].style.color ="black"}
+		else {document.form4.elements[7].style.color ="red"};
+		if (document.form4.elements[8].value == 300) {document.form4.elements[8].style.color ="black"}
+		else {document.form4.elements[8].style.color ="red"};
+		if (document.form4.elements[9].value == 200) {document.form4.elements[9].style.color ="black"}
+		else {document.form4.elements[9].style.color ="red"};
+		if (document.form4.elements[10].value == 300) {document.form4.elements[10].style.color ="black"}
+		else {document.form4.elements[10].style.color ="red"};
+		if (document.form4.elements[11].value == 0.667) {document.form4.elements[11].style.color ="black"}
+		else {document.form4.elements[11].style.color ="red"};
+		if (document.form4.elements[12].value == 10) {document.form4.elements[12].style.color ="black"}
+		else {document.form4.elements[12].style.color ="red"};
+		if (document.form4.elements[13].value == 300) {document.form4.elements[13].style.color ="black"}
+		else {document.form4.elements[13].style.color ="red"};
+		if (document.form4.elements[14].value == 0.033) {document.form4.elements[14].style.color ="black"}
+		else {document.form4.elements[14].style.color ="red"};
+		if (document.form4.elements[15].value == 6) {document.form4.elements[15].style.color ="black"}
+		else {document.form4.elements[15].style.color ="red"};
+		if (document.form4.elements[16].value == 300) {document.form4.elements[16].style.color ="black"}
+		else {document.form4.elements[16].style.color ="red"};
+		if (document.form4.elements[17].value == 0.02) {document.form4.elements[17].style.color ="black"}
+		else {document.form4.elements[17].style.color ="red"};
+		if (document.form4.elements[18].value == 194) {document.form4.elements[18].style.color ="black"}
+		else {document.form4.elements[18].style.color ="red"};
+		if (document.form4.elements[19].value == 300) {document.form4.elements[19].style.color ="black"}
+		else {document.form4.elements[19].style.color ="red"};
+		if (document.form4.elements[20].value == 0.647) {document.form4.elements[20].style.color ="black"}
+		else {document.form4.elements[20].style.color ="red"};
+		if (document.form4.elements[21].value == "ex21") {document.form4.elements[21].style.color ="black"}
+		else {document.form4.elements[21].style.color ="red"};
+		if (document.form4.elements[22].value == 0.68) {document.form4.elements[22].style.color ="black"}
+		else {document.form4.elements[22].style.color ="red"};
+		if ((document.form4.elements[0].value == 6) && (document.form4.elements[1].value == 4)
+		&& (document.form4.elements[2].value == 10) && (document.form4.elements[3].value == 194) 
+		&& (document.form4.elements[4].value == 96) && (document.form4.elements[5].value == 290)
+		&& (document.form4.elements[6].value == 200) && (document.form4.elements[7].value == 100) 
+		&& (document.form4.elements[8].value == 300) && (document.form4.elements[9].value == 200) 
+		&& (document.form4.elements[10].value == 300) && (document.form4.elements[11].value == 0.667)
+		&& (document.form4.elements[12].value == 10) && (document.form4.elements[13].value == 300)
+		&& (document.form4.elements[14].value == 0.033) && (document.form4.elements[15].value == 6)
+		&& (document.form4.elements[16].value == 300) && (document.form4.elements[17].value == 0.02)
+		&& (document.form4.elements[18].value == 194) && (document.form4.elements[19].value == 300)
+		&& (document.form4.elements[20].value == 0.647) && (document.form4.elements[21].value == "ex21")
+		&& (document.form4.elements[22].value == 0.68)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}	
+function correction5(){
+		if (document.form5.elements[0].value == 0.125) {document.form5.elements[0].style.color ="black"}
+		else {document.form5.elements[0].style.color ="red"};
+		if (document.form5.elements[1].value == 0.375) {document.form5.elements[1].style.color ="black"}
+		else {document.form5.elements[1].style.color ="red"};
+		if (document.form5.elements[2].value == 0.125) {document.form5.elements[2].style.color ="black"}
+		else {document.form5.elements[2].style.color ="red"};
+		if (document.form5.elements[3].value == 0.5) {document.form5.elements[3].style.color ="black"}
+		else {document.form5.elements[3].style.color ="red"};
+		if (document.form5.elements[4].value == 0.125) {document.form5.elements[4].style.color ="black"}
+		else {document.form5.elements[4].style.color ="red"};
+		if (document.form5.elements[5].value == 0.375) {document.form5.elements[5].style.color ="black"}
+		else {document.form5.elements[5].style.color ="red"};
+		if (document.form5.elements[6].value == 0.375) {document.form5.elements[6].style.color ="black"}
+		else {document.form5.elements[6].style.color ="red"};
+		if (document.form5.elements[7].value == 0.5) {document.form5.elements[7].style.color ="black"}
+		else {document.form5.elements[7].style.color ="red"};
+		if (document.form5.elements[8].value == 0.5) {document.form5.elements[8].style.color ="black"}
+		else {document.form5.elements[8].style.color ="red"};
+		if (document.form5.elements[9].value == 0.125) {document.form5.elements[9].style.color ="black"}
+		else {document.form5.elements[9].style.color ="red"};
+		if (document.form5.elements[10].value == 0.375) {document.form5.elements[10].style.color ="black"}
+		else {document.form5.elements[10].style.color ="red"};
+		if (document.form5.elements[11].value == 0.5) {document.form5.elements[11].style.color ="black"}
+		else {document.form5.elements[11].style.color ="red"};
+		if ((document.form5.elements[0].value == 0.125) && (document.form5.elements[1].value == 0.375)
+		&& (document.form5.elements[2].value == 0.125) && (document.form5.elements[3].value == 0.5) 
+		&& (document.form5.elements[4].value == 0.125) && (document.form5.elements[5].value == 0.375)
+		&& (document.form5.elements[6].value == 0.375) && (document.form5.elements[7].value == 0.5) 
+		&& (document.form5.elements[8].value == 0.5) && (document.form5.elements[9].value == 0.125) 
+		&& (document.form5.elements[10].value == 0.375) && (document.form5.elements[11].value == 0.5)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}		
+function correction6(){
+		if (document.form6.elements[0].value == "JJ") {document.form6.elements[0].style.color ="black"}
+		else {document.form6.elements[0].style.color ="red"};
+		if (document.form6.elements[1].value == "") {document.form6.elements[1].style.color ="black"}
+		else {document.form6.elements[1].style.color ="red"};
+		if (document.form6.elements[2].value == "") {document.form6.elements[2].style.color ="black"}
+		else {document.form6.elements[2].style.color ="red"};
+		if (document.form6.elements[3].value == 0.375) {document.form6.elements[3].style.color ="black"}
+		else {document.form6.elements[3].style.color ="red"};
+		if (document.form6.elements[4].value == 0.375) {document.form6.elements[4].style.color ="black"}
+		else {document.form6.elements[4].style.color ="red"};
+		if (document.form6.elements[5].value == 0.141) {document.form6.elements[5].style.color ="black"}
+		else {document.form6.elements[5].style.color ="red"};
+		if (document.form6.elements[6].value == "RJ") {document.form6.elements[6].style.color ="black"}
+		else {document.form6.elements[6].style.color ="red"};
+		if (document.form6.elements[7].value == "JJ") {document.form6.elements[7].style.color ="black"}
+		else {document.form6.elements[7].style.color ="red"};
+		if (document.form6.elements[8].value == "VJ") {document.form6.elements[8].style.color ="black"}
+		else {document.form6.elements[8].style.color ="red"};
+		if (document.form6.elements[9].value == 0.125) {document.form6.elements[9].style.color ="black"}
+		else {document.form6.elements[9].style.color ="red"};
+		if (document.form6.elements[10].value == 0.375) {document.form6.elements[10].style.color ="black"}
+		else {document.form6.elements[10].style.color ="red"};
+		if (document.form6.elements[11].value == 0.375) {document.form6.elements[11].style.color ="black"}
+		else {document.form6.elements[11].style.color ="red"};
+		if (document.form6.elements[12].value == 0.375) {document.form6.elements[12].style.color ="black"}
+		else {document.form6.elements[12].style.color ="red"};
+		if (document.form6.elements[13].value == 0.5) {document.form6.elements[13].style.color ="black"}
+		else {document.form6.elements[13].style.color ="red"};
+		if (document.form6.elements[14].value == 0.375) {document.form6.elements[14].style.color ="black"}
+		else {document.form6.elements[14].style.color ="red"};
+		if (document.form6.elements[15].value == 0.375) {document.form6.elements[15].style.color ="black"}
+		else {document.form6.elements[15].style.color ="red"};
+		if ((document.form6.elements[0].value == "JJ") && (document.form6.elements[1].value == "")
+		&& (document.form6.elements[2].value == "") && (document.form6.elements[3].value == 0.375) 
+		&& (document.form6.elements[4].value == 0.375) && (document.form6.elements[5].value == 0.141)
+		&& (document.form6.elements[6].value == "RJ") && (document.form6.elements[7].value == "JJ") 
+		&& (document.form6.elements[8].value == "VJ") && (document.form6.elements[9].value == 0.125) 
+		&& (document.form6.elements[10].value == 0.375) && (document.form6.elements[11].value == 0.375)
+		&& (document.form6.elements[12].value == 0.375) && (document.form6.elements[13].value == 0.5)
+		&& (document.form6.elements[14].value == 0.375) && (document.form6.elements[15].value == 0.375)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}		
+function correction7(){
+		if (document.form7.elements[0].value == 6) {document.form7.elements[0].style.color ="black"}
+		else {document.form7.elements[0].style.color ="red"};
+		if (document.form7.elements[1].value == 200) {document.form7.elements[1].style.color ="black"}
+		else {document.form7.elements[1].style.color ="red"};
+		if (document.form7.elements[2].value == 0.03) {document.form7.elements[2].style.color ="black"}
+		else {document.form7.elements[2].style.color ="red"};
+		if (document.form7.elements[3].value == 96) {document.form7.elements[3].style.color ="black"}
+		else {document.form7.elements[3].style.color ="red"};
+		if (document.form7.elements[4].value == 290) {document.form7.elements[4].style.color ="black"}
+		else {document.form7.elements[4].style.color ="red"};
+		if (document.form7.elements[5].value == 0.331) {document.form7.elements[5].style.color ="black"}
+		else {document.form7.elements[5].style.color ="red"};
+		if ((document.form7.elements[0].value == 6) && (document.form7.elements[1].value == 200)
+		&& (document.form7.elements[2].value == 0.03) && (document.form7.elements[3].value == 96) 
+		&& (document.form7.elements[4].value == 290) && (document.form7.elements[5].value == 0.331)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction8(){
+		if (document.form8.elements[0].value == 0.4) {document.form8.elements[0].style.color ="black"}
+		else {document.form8.elements[0].style.color ="red"};
+		if (document.form8.elements[1].value == 0.6) {document.form8.elements[1].style.color ="black"}
+		else {document.form8.elements[1].style.color ="red"};
+		if (document.form8.elements[2].value == 8) {document.form8.elements[2].style.color ="black"}
+		else {document.form8.elements[2].style.color ="red"};
+		if (document.form8.elements[3].value == 10) {document.form8.elements[3].style.color ="black"}
+		else {document.form8.elements[3].style.color ="red"};
+		if (document.form8.elements[4].value == 0.8) {document.form8.elements[4].style.color ="black"}
+		else {document.form8.elements[4].style.color ="red"};
+		if (document.form8.elements[5].value == 2) {document.form8.elements[5].style.color ="black"}
+		else {document.form8.elements[5].style.color ="red"};
+		if (document.form8.elements[6].value == 10) {document.form8.elements[6].style.color ="black"}
+		else {document.form8.elements[6].style.color ="red"};
+		if (document.form8.elements[7].value == 0.2) {document.form8.elements[7].style.color ="black"}
+		else {document.form8.elements[7].style.color ="red"};
+		if (document.form8.elements[8].value == 6) {document.form8.elements[8].style.color ="black"}
+		else {document.form8.elements[8].style.color ="red"};
+		if (document.form8.elements[9].value == 15) {document.form8.elements[9].style.color ="black"}
+		else {document.form8.elements[9].style.color ="red"};
+		if (document.form8.elements[10].value == 0.4) {document.form8.elements[10].style.color ="black"}
+		else {document.form8.elements[10].style.color ="red"};
+		if (document.form8.elements[11].value == 9) {document.form8.elements[11].style.color ="black"}
+		else {document.form8.elements[11].style.color ="red"};
+		if (document.form8.elements[12].value == 15) {document.form8.elements[12].style.color ="black"}
+		else {document.form8.elements[12].style.color ="red"};
+		if (document.form8.elements[13].value == 0.6) {document.form8.elements[13].style.color ="black"}
+		else {document.form8.elements[13].style.color ="red"};
+		if ((document.form8.elements[0].value == 0.4) && (document.form8.elements[1].value == 0.6)
+		&& (document.form8.elements[2].value == 8) && (document.form8.elements[3].value == 10) 
+		&& (document.form8.elements[4].value == 0.8) && (document.form8.elements[5].value == 2)
+		&& (document.form8.elements[6].value == 10) && (document.form8.elements[7].value == 0.2) 
+		&& (document.form8.elements[8].value == 6) && (document.form8.elements[9].value == 15) 
+		&& (document.form8.elements[10].value == 0.4) && (document.form8.elements[11].value == 9)
+		&& (document.form8.elements[12].value == 15) && (document.form8.elements[13].value == 0.6)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction9(){
+		if (document.form9.elements[0].value == 3) {document.form9.elements[0].style.color ="black"}
+		else {document.form9.elements[0].style.color ="red"};
+		if (document.form9.elements[1].value == 9) {document.form9.elements[1].style.color ="black"}
+		else {document.form9.elements[1].style.color ="red"};
+		if (document.form9.elements[2].value == 12) {document.form9.elements[2].style.color ="black"}
+		else {document.form9.elements[2].style.color ="red"};
+		if (document.form9.elements[3].value == 5) {document.form9.elements[3].style.color ="black"}
+		else {document.form9.elements[3].style.color ="red"};
+		if (document.form9.elements[4].value == 15) {document.form9.elements[4].style.color ="black"}
+		else {document.form9.elements[4].style.color ="red"};
+		if (document.form9.elements[5].value == 20) {document.form9.elements[5].style.color ="black"}
+		else {document.form9.elements[5].style.color ="red"};
+		if (document.form9.elements[6].value == 8) {document.form9.elements[6].style.color ="black"}
+		else {document.form9.elements[6].style.color ="red"};
+		if (document.form9.elements[7].value == 24) {document.form9.elements[7].style.color ="black"}
+		else {document.form9.elements[7].style.color ="red"};
+		if (document.form9.elements[8].value == 32) {document.form9.elements[8].style.color ="black"}
+		else {document.form9.elements[8].style.color ="red"};
+		if (document.form9.elements[9].value == 5) {document.form9.elements[9].style.color ="black"}
+		else {document.form9.elements[9].style.color ="red"};
+		if (document.form9.elements[10].value == 9) {document.form9.elements[10].style.color ="black"}
+		else {document.form9.elements[10].style.color ="red"};
+		if (document.form9.elements[11].value == 15) {document.form9.elements[11].style.color ="black"}
+		else {document.form9.elements[11].style.color ="red"};
+		if (document.form9.elements[12].value == 32) {document.form9.elements[12].style.color ="black"}
+		else {document.form9.elements[12].style.color ="red"};
+		if (document.form9.elements[13].value == 0.469) {document.form9.elements[13].style.color ="black"}
+		else {document.form9.elements[13].style.color ="red"};
+		if ((document.form9.elements[0].value == 3) && (document.form9.elements[1].value == 9)
+		&& (document.form9.elements[2].value == 12) && (document.form9.elements[3].value == 5) 
+		&& (document.form9.elements[4].value == 15) && (document.form9.elements[5].value == 20)
+		&& (document.form9.elements[6].value == 8) && (document.form9.elements[7].value == 24) 
+		&& (document.form9.elements[8].value == 32) && (document.form9.elements[9].value == 5) 
+		&& (document.form9.elements[10].value == 9) && (document.form9.elements[11].value == 15)
+		&& (document.form9.elements[12].value == 32) && (document.form9.elements[13].value == 0.469)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction10(){
+		if (document.form10.elements[0].value == 9) {document.form10.elements[0].style.color ="black"}
+		else {document.form10.elements[0].style.color ="red"};
+		if (document.form10.elements[1].value == 300) {document.form10.elements[1].style.color ="black"}
+		else {document.form10.elements[1].style.color ="red"};
+		if (document.form10.elements[2].value == 309) {document.form10.elements[2].style.color ="black"}
+		else {document.form10.elements[2].style.color ="red"};
+		if (document.form10.elements[3].value == 1) {document.form10.elements[3].style.color ="black"}
+		else {document.form10.elements[3].style.color ="red"};
+		if (document.form10.elements[4].value == 9690) {document.form10.elements[4].style.color ="black"}
+		else {document.form10.elements[4].style.color ="red"};
+		if (document.form10.elements[5].value == 9691) {document.form10.elements[5].style.color ="black"}
+		else {document.form10.elements[5].style.color ="red"};
+		if (document.form10.elements[6].value == 10) {document.form10.elements[6].style.color ="black"}
+		else {document.form10.elements[6].style.color ="red"};
+		if (document.form10.elements[7].value == 9990) {document.form10.elements[7].style.color ="black"}
+		else {document.form10.elements[7].style.color ="red"};
+		if (document.form10.elements[8].value == 10000) {document.form10.elements[8].style.color ="black"}
+		else {document.form10.elements[8].style.color ="red"};
+		if (document.form10.elements[9].value == "ex43") {document.form10.elements[9].style.color ="black"}
+		else {document.form10.elements[9].style.color ="red"};
+		if (document.form10.elements[10].value == 9990) {document.form10.elements[10].style.color ="black"}
+		else {document.form10.elements[10].style.color ="red"};
+		if (document.form10.elements[11].value == 10000) {document.form10.elements[11].style.color ="black"}
+		else {document.form10.elements[11].style.color ="red"};
+		if (document.form10.elements[12].value == 0.999) {document.form10.elements[12].style.color ="black"}
+		else {document.form10.elements[12].style.color ="red"};
+		if (document.form10.elements[13].value == "ex45") {document.form10.elements[13].style.color ="black"}
+		else {document.form10.elements[13].style.color ="red"};
+		if (document.form10.elements[14].value == 1) {document.form10.elements[14].style.color ="black"}
+		else {document.form10.elements[14].style.color ="red"};
+		if (document.form10.elements[15].value == 10) {document.form10.elements[15].style.color ="black"}
+		else {document.form10.elements[15].style.color ="red"};
+		if (document.form10.elements[16].value == 0.1) {document.form10.elements[16].style.color ="black"}
+		else {document.form10.elements[16].style.color ="red"};
+		if (document.form10.elements[17].value == "ex47") {document.form10.elements[17].style.color ="black"}
+		else {document.form10.elements[17].style.color ="red"};
+		if (document.form10.elements[18].value == 1) {document.form10.elements[18].style.color ="black"}
+		else {document.form10.elements[18].style.color ="red"};
+		if (document.form10.elements[19].value == 9691) {document.form10.elements[19].style.color ="black"}
+		else {document.form10.elements[19].style.color ="red"};
+		if (document.form10.elements[20].value == 0) {document.form10.elements[20].style.color ="black"}
+		else {document.form10.elements[20].style.color ="red"};
+		if (document.form10.elements[21].value == "ex44") {document.form10.elements[21].style.color ="black"}
+		else {document.form10.elements[21].style.color ="red"};
+		if (document.form10.elements[22].value == 9) {document.form10.elements[22].style.color ="black"}
+		else {document.form10.elements[22].style.color ="red"};
+		if (document.form10.elements[23].value == 10000) {document.form10.elements[23].style.color ="black"}
+		else {document.form10.elements[23].style.color ="red"};
+		if (document.form10.elements[24].value == 0.001) {document.form10.elements[24].style.color ="black"}
+		else {document.form10.elements[24].style.color ="red"};
+		if ((document.form10.elements[0].value == 9) && (document.form10.elements[1].value == 300)
+		&& (document.form10.elements[2].value == 309) && (document.form10.elements[3].value == 1) 
+		&& (document.form10.elements[4].value == 9690) && (document.form10.elements[5].value == 9691)
+		&& (document.form10.elements[6].value == 10) && (document.form10.elements[7].value == 9990) 
+		&& (document.form10.elements[8].value == 10000) && (document.form10.elements[9].value == "ex43") 
+		&& (document.form10.elements[10].value == 9990) && (document.form10.elements[11].value == 10000)
+		&& (document.form10.elements[12].value == 0.999) && (document.form10.elements[13].value == "ex45")
+		&& (document.form10.elements[14].value == 1) && (document.form10.elements[15].value == 10)
+		&& (document.form10.elements[16].value == 0.1) && (document.form10.elements[17].value == "ex47")
+		&& (document.form10.elements[18].value == 1) && (document.form10.elements[19].value == 9691)
+		&& (document.form10.elements[20].value == 0) && (document.form10.elements[21].value == "ex44")
+		&& (document.form10.elements[22].value == 9) && (document.form10.elements[23].value == 10000)
+		&& (document.form10.elements[24].value == 0.001)){
+			alert("Bien, vous venez de terminer la leçon.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}		
+
+
+		
+  </script>
+  
+</head>
+<body onload="cache();">
+<header>CH II Probabilités.
+<h1>Auteur: Daniel GENELLE &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(Optimisé pour Mozilla Firefox.)&nbsp;&nbsp;
+	<div id="fermer"><input value="Fermer cette feuille de contrôle en action." onclick="window.close()"  type="button"></div>
+	</h1 >
+</header>
+
+<center><p class="consigne">Pour pouvoir lire les mots de vocabulaire cachés (fond jaune), il suffit de passer la souris sur le mot.<br>
+</center></p>
+<center><div id = "Part0">
+<h2><souligne>Sommaire</souligne></h2>
+</div></center>
+<h3>
+<sommaire><a href= "Probabilite_1ere.html#Part1">I)	Vocabulaire (rappels) :</a></sommaire><br>
+<sommaire><a href= "Probabilite_1ere.html#Part2">II)	Évaluer une probabilité (rappels) :</a></sommaire><br>
+<sommaire><a href= "Probabilite_1ere.html#Part3">III) Propriétés des probabilités :</a></sommaire><br>
+<sommaire1><a href= "Probabilite_1ere.html#Part3">1)	Réunion et intersection d’événements :</a></sommaire1><br>
+<sommaire1><a href= "Probabilite_1ere.html#Part4">2)	Événements incompatibles, événements contraires :</a></sommaire1><br>
+<sommaire1><a href= "Probabilite_1ere.html#Part5">3)	Propriétés des probabilités :</a></sommaire1><br>
+<sommaire1><a href= "Probabilite_1ere.html#Part6">4)	Exercices :</a></sommaire1><br>
+<sommaire><a href= "Probabilite_1ere.html#Part7">IV)	Compléter et exploiter des représentations d’événements :</a></sommaire><br>
+<sommaire1><a href= "Probabilite_1ere.html#Part7">1)	Utilisation d’un tableau :</a></sommaire1><br>
+<sommaire1><a href= "Probabilite_1ere.html#Part8">2)	Utilisation d’un arbre :</a></sommaire1><br>
+<sommaire><a href= "Probabilite_1ere.html#Part9">V)	Déterminer une probabilité conditionnelle :</a></sommaire><br>
+<sommaire1><a href= "Probabilite_1ere.html#Part10">1) Utilisation d’un tableau croisé::</a></sommaire1><br>
+<sommaire1><a href= "Probabilite_1ere.html#Part11">2) Utilisation d’un arbre :</a></sommaire1><br>
+<sommaire1><a href= "Probabilite_1ere.html#Part12">3) Utilisation d’une formule :</a></sommaire1><br>
+<sommaire><a href= "Probabilite_1ere.html#Part13">VI)	Exercices :</a></sommaire><br>
+</h3>
+<h3>
+</h3>
+<div id = "Part1">
+<h2><souligne>I) Vocabulaire (rappels) :</souligne></h2>
+</div>
+<h3>
+<grand>&#9786;</grand>Une expérience aléatoire est <span class="rouge">une expérience dont le résultat est lié au hasard. Elle peut être répétée dans des 
+conditions identiques et les résultats ne sont pas prévisibles</span>.<br><br>
+<grand>&#9786;</grand>On appelle <span class="rouge">issue ou éventualité</span> le résultat possible d’une expérience aléatoire.
+ L’ensemble des issues ou éventualités est appelé <span class="rouge">Univers</span>, que l’on note <span class="rouge">&nbsp;&nbsp;&#937;&nbsp;&nbsp;</span> (Oméga en grec)<br>
+<u>Exemple :</u> Lorsque l’on jette un dé, l’univers <span class="rouge">&nbsp;&nbsp;&#937;&nbsp;&nbsp;</span>  = {<span class="rouge">1, 2, 3, 4, 5, 6</span>}<br><br>
+<grand>&#9786;</grand>On appelle événement <span class="rouge">l’ensemble constitué d’un certain nombre d’issues 
+d’une expérience aléatoire</span>.<br>
+<u>Exemple :</u> I est l’événement « Obtenir un chiffre impair ».<br><br>
+<grand>&#9786;</grand>On appelle échantillon de taille 50, le fait d’avoir lancer <span class="rouge">50 fois la pièce de monnaie</span>. 
+La fréquence d’obtenir  « PILE » est <span class="rouge">le rapport du nombre de cas favorables sur le nombre de cas possibles</span>.<br><br>
+</h3>
+<center><sommaire><a href= "Probabilite_1ere.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<div id = "Part2">
+<h2><souligne>II)	Évaluer une probabilité (rappels) :</souligne></h2>
+</div>
+<h3>
+<grand>&#9786;</grand>La probabilité d’une issue est la valeur vers laquelle la fréquence <span class="rouge">se stabilise</span>. 
+Une probabilité est un nombre compris entre <span class="rouge">0 et 1</span>. <br><br>
+<grand>&#9786;</grand>La somme des probabilités de toutes les issues d’une expérience aléatoire est égale à <span class="rouge">&nbsp;&nbsp;&nbsp;1&nbsp;&nbsp;&nbsp;</span>.<br><br>
+<grand>&#9786;</grand>On a une situation d’équiprobabilité quand <span class="rouge">les n événements élémentaires 
+d’une expérience aléatoire ont la même probabilité d’être réalisés</span>. La probabilité de chaque événement 
+élémentaire est p = <table class = "fraction" id ="rouge">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">&nbsp;&nbsp;&nbsp;1&nbsp;&nbsp;&nbsp;<br>&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; ">&nbsp;&nbsp;&nbsp;n&nbsp;&nbsp;&nbsp;</td>
+		</tr>
+</table>.<br><br>
+<rouge>Conseil: regarde la vidéo ci-dessous de la série m@ths et ticques.</rouge><br>
+<a href="https://www.youtube.com/watch?v=5ZNYG3e2g_k&feature=youtu.be" title="Dénombrer pour calculer une probabilité" target="_blank">Vidéo : Dénombrer pour calculer une probabilité: ( 5 min 11 )</a><br><br>
+</h3>
+<center><sommaire><a href= "Probabilite_1ere.html#Part0">Retour au sommaire</a></sommaire><br></center>
+<div id = "Part3">
+<h2><souligne>III)	Propriétés des probabilités : </souligne></h2>
+<h2><souligne2>1)	Réunion et intersection d’événements :</souligne2></h2>
+</div>
+<h3>
+On tire au hasard une carte dans un jeu de 32 cartes. L’univers est l’ensemble des 32 cartes du jeu. On s’intéresse 
+aux événements :<br>
+-	A : « La carte tirée est un as »<br>
+L’événement A est constitué de 4 événements élémentaires : As de pique, As de trèfle, As de carreau et As de cœur<br>
+-	B : « La carte tirée est un cœur »<br>
+L’événement B est constitué de 8 événements élémentaires : Tous les cœurs, du sept à l’as. <br><br>
+<grand>&#9786;</grand> La réunion de deux événements A et B est l’événement constitué des résultats qui réalisent l’événement A <span class="rouge">ou</span> l’événement B.<br>
+On note A &#8899; B  et on lit « A <span class="rouge">union</span> B »<br><br>
+L’événement A &#8899; B correspond à l’événement : « La carte tirée est <span class="rouge">un as ou un cœur</span> ».<br><br>
+<grand>&#9786;</grand> L’intersection de deux événements A et B est l’événement constitué des résultats qui réalisent 
+l’événement A <span class="rouge">et</span> l’événement B.<br>
+On note A &#8898; B  et on lit « A <span class="rouge">inter</span> B »<br><br>
+L’événement A &#8898; B correspond à l’événement : « La carte tirée est <span class="rouge">un as de cœur</span> ».<br><br>
+</h3><center><sommaire><a href= "Probabilite_1ere.html#Part0">Retour au sommaire</a></sommaire><br></center>
+<div id = "Part4">
+<h2><souligne2>2)	Événements incompatibles, événements contraires :</souligne2></h2>
+</div>
+<h3>
+On considère l’événement C : « La carte tirée est un valet. »  <br><br>
+<grand>&#9786;</grand> Les événements A et C sont <span class="rouge">incompatibles</span> car <span class="rouge">la carte 
+tirée ne peut être à la fois un as et un valet</span>.<br><br>
+<grand>&#9786;</grand>Deux événements sont contraires si : <br>
+<decale>- Ils n’ont <span class="rouge">aucun résultat en commun</span>.</decale><br>
+<decale>- La réunion de leur résultat forme <span class="rouge">l’univers</span>.</decale><br>
+<decale3>On note <dessus>A</dessus>  l’événement contraire de A. On lit « <span class="rouge">A barre</span> ».</decale3><br><br>
+A et <dessus>A</dessus> sont des évènements <span class="rouge">complémentaires</span>. A &#8898; <dessus>A</dessus> = <span class="rouge">&#8709;</span> et A &#8899; <dessus>A</dessus> = <span class="rouge">&#937;</span>.<br><br>
+Dans le cas présent, l’événement <dessus>A</dessus>  est : « <span class="rouge">La carte tirée n’est pas un as</span> .»<br><br>
+</h3>
+<center><sommaire><a href= "Probabilite_1ere.html#Part0">Retour au sommaire</a></sommaire><br></center>
+<div id = "Part5">
+<h2><souligne2>3)	Propriétés des probabilités :</souligne2></h2>
+</div>
+<h3>
+Soient deux événements A et B, <dessus>A</dessus>  est l’événement contraire de A.<br><br>
+<center><img draggable="false"  src="images/Coeur.JPG" alt="Coeur.JPG" id="Coeur"></center><br><br>
+<rouge>Si on souhaite calculer la probabilité p(A&#8899;B), c'est-à-dire la carte tirée est un as ou un cœur, on ne 
+peut pas se contenter d’additionner les deux probabilités p(A) + p(B). En effet l’issue « as de cœur » apparaitrait deux 
+fois.</rouge><br><br>
+<grand>&#9786;</grand> p(<dessus>A</dessus>) = <span class="rouge">1 - p(A)</span><br>
+<decale>p(A&#8899;B) = <span class="rouge">p(A) + p(B) – p(A&#8898;B)</span></decale><br>
+<decale>Si A et B sont incompatibles, alors P(A&#8898;B) = <span class="rouge">&nbsp;0&nbsp;</span> et p(A&#8899;B) = <span class="rouge">p(A) + p(B)</span>.</decale><br><br>
+<rouge>Conseil: regarde la vidéo ci-dessous de la série m@ths et ticques.</rouge><br>
+<a href="https://www.youtube.com/watch?v=y4P_BP-ldxk&feature=youtu.be" title="Calculer la probabilité d'une réunion  " target="_blank">Vidéo : Calculer la probabilité d'une réunion  : ( 6 min )</a><br><br>
+</h3>
+<center><sommaire><a href= "Probabilite_1ere.html#Part0">Retour au sommaire</a></sommaire><br></center>
+<div id = "Part6">
+<h2><souligne2>4) Exercices :</souligne2></h2>
+</div>
+<h3>
+<center><p class="consigne"><u>Exercice N°1 :</u> On lance un dé à six faces, on considère l’événement A « obtenir au moins 4 » et l’événement B « obtenir un nombre pair ». 
+Répondre aux questions.<br><rouge>On fera apparaitre les issues dans l'ordre croissant, le nombre de cases réponses est supérieur au nombre nécessaire. Remplir les cases à partir de la gauche...</rouge><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction1()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_probabilite1.html#aide_probabilite_1')" type="button"> <rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form1">
+Ecrire les issues correspondantes à :<br><br>
+<center>A = {<input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);"> ; 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);"> ; 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);"> ; 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);">}<br><br>
+B = {<input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);"> ; 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);"> ; 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);"> ; 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);">} <br><br>
+A&#8898;B = {<input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);"> ; 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);"> ; 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);"> ; 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);">}</center><br><br>
+Calculer p(A&#8898;B)  (arrondir au millième) :<br><br>
+<center>p(A&#8898;B) = <table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"><br>&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; "><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+		</tr>
+</table> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);">.</center></form><br><br>
+<center><p class="consigne"><u>Exercice N°2 :</u> Un jeu contient 32 cartes, la règle du jeu est la suivante : « Chaque joueur tire une carte, il gagne si c’est une figure.» Répondre aux questions.<br><rouge>On fera apparaitre les issues dans l'ordre croissant, le nombre de cases réponses est supérieur au nombre nécessaire. Remplir les cases à partir de la gauche...</rouge><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction2()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_probabilite1.html#aide_probabilite_2')" type="button"> <rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form2">
+L’événement A permettant de gagner est le tirage d’une figure. Ecrire les résultats correspondant à l’événement A.<br><br>
+<center>A = {<input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);this.value=this.value.toUpperCase()"> ; 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);this.value=this.value.toUpperCase()"> ; 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);this.value=this.value.toUpperCase()"> ; 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);this.value=this.value.toUpperCase()">}<br><br></center>
+Calculer p(A)  (arrondir au millième) :<br><br>
+<center>p(A) = <table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"><br>&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; "><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+		</tr>
+</table> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);">.</center><br><br>
+L’événement contraire de A est noté <dessus>A</dessus>. Déterminer la probabilité de l’événement <dessus>A</dessus>.<br><br>
+<center>p(<dessus>A</dessus>) = <select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex11'>p(A) + p(B) – p(A&#8898;B)</option>
+<option value = 'ex12'>1 - p(A)</option><option value = 'ex13'>p(A) + p(B)</option></select> = 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"></center><br><br>
+On modifie la règle du jeu : « Pour gagner, il faut tirer une figure ou un as ». Déterminer la probabilité de l’événement B : « tirer un as ».<br><br>
+<center>p(B) = <table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"><br>&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; "><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+		</tr>
+</table> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);">.</center><br><br>
+Les événements A et B sont-il incompatibles ? <select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex14'>non car on peut</option>
+<option value = 'ex15'>oui car on ne peut pas</option></select> tirer en même temps une figure et un as.<br><br>
+Calculer p(A&#8899;B).<br><br>
+<center>p(A&#8899;B) = <select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex11'>p(A) + p(B) – p(A&#8898;B)</option>
+<option value = 'ex12'>1 - p(A)</option><option value = 'ex13'>p(A) + p(B)</option></select> = 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"></center><br><br>
+</form>
+<center><p class="consigne"><u>Exercice N°3 :</u> On lance un dé à six faces, on considère les événements :<br>
+A « Obtenir un nombre impair ».<br>
+B « Obtenir 1 ou 6 ».<br>
+Répondre aux questions.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction3()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_probabilite1.html#aide_probabilite_3')" type="button"> <rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form3">
+a)	Les événements A et B sont-ils incompatibles ? <select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex14'>non car on peut</option>
+<option value = 'ex15'>oui car on ne peut pas</option></select> obtenir un nombre impair et un 1 ou un 6.<br><br>
+b)	Calculer les probabilités p(A), p(B) et p(A&#8898;B) (Arrondir au millième si nécessaire).<br><br>
+<center>p(A) = <table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"><br>&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; "><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+		</tr>
+</table> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);">.<br><br>
+p(B) = <table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"><br>&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; "><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+		</tr>
+</table> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);">.<br><br>
+p(A&#8898;B) = <table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"><br>&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; "><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+		</tr>
+</table> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);">.</center><br><br>
+c) Calculer p(A&#8899;B) (Arrondir au millième si nécessaire).<br><br>
+<center>p(A&#8899;B) = <select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex11'>p(A) + p(B) – p(A&#8898;B)</option>
+<option value = 'ex12'>1 - p(A)</option><option value = 'ex13'>p(A) + p(B)</option></select> = 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"></center><br><br>
+</form>
+</h3>
+<center><sommaire><a href= "Probabilite_1ere.html#Part0">Retour au sommaire</a></sommaire><br></center>
+<div id = "Part7">
+<h2><souligne>IV)	Compléter et exploiter des représentations d’événements :</souligne></h2>
+<h2><souligne2>1)	Utilisation d’un tableau :</souligne2></h2>
+</div>
+<h3>
+<rouge>Conseil: regarde la vidéo ci-dessous de la série m@ths et ticques.</rouge><br>
+<a href="https://www.youtube.com/watch?v=aVXgUHx6ICA&feature=youtu.be" title="Calculer une probabilité à l'aide d'un tableau  " target="_blank">Vidéo : Calculer une probabilité à l'aide d'un tableau  : ( 7 min 43)</a><br><br>
+Deux ateliers de production A et B ont fabriqué 300 pièces au total ; certaines avec un défaut. L’atelier A a produit 
+200 pièces dont 6 sont défectueuses. Le nombre total des pièces défectueuses est 10.<br>
+On note A la pièce provient de l’atelier A, B la pièce provient de l’atelier B et D la pièce présente un défaut.<br><br>
+<center><p class="consigne">Répondre aux questions :<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction4()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_probabilite1.html#aide_probabilite_4')" type="button"> <rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form4">
+Compléter le tableau suivant : <br><br>
+<center><table border="1" cellpadding="2" cellspacing="2" >
+<tr>
+<th align="center">&nbsp;&nbsp;&nbsp;</th>
+<th align="center">&nbsp;&nbsp;&nbsp;A&nbsp;&nbsp;&nbsp;</th>
+<th align="center">&nbsp;&nbsp;&nbsp;B&nbsp;&nbsp;&nbsp;</th>
+<th align="center">TOTAL</th>
+</tr>
+<tr>
+<th align="center">&nbsp;&nbsp;&nbsp;D&nbsp;&nbsp;&nbsp;</th>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"></td>
+</tr>
+<tr>
+<th align="center">&nbsp;&nbsp;&nbsp;<dessus>D</dessus>&nbsp;&nbsp;&nbsp;</th>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"></td>
+</tr>
+<tr>
+<th align="center">Total</th>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"></td>
+</tr>
+</table></center><br>
+Calculer les probabilités p(A), p(D) et p(A&#8898;D) (Arrondir au millième si nécessaire).<br><br>
+<center>p(A) = <table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"><br>&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; "><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+		</tr>
+</table> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);">.<br><br>
+p(D) = <table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"><br>&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; "><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+		</tr>
+</table> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);">.<br><br>
+p(A&#8898;D) = <table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"><br>&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; "><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+		</tr>
+</table> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);">.</center><br><br>
+Calculer la probabilité E1 qu’une pièce soit issue de l’atelier A et ne soit pas défectueuse. (Arrondir au millième.)<br><br>
+<center>p(E1) = <table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"><br>&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; "><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+		</tr>
+</table> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);">.</center><br><br>
+Calculer la probabilité E2 qu’une pièce soit issue de l’atelier A ou soit défectueuse. (Arrondir au millième si nécessaire.)<br><br>
+<center>p(E2) = <select name = 'ex2'> <option value = 'ex20'></option> <option value = 'ex21'>p(A) + p(D) – p(A&#8898;D)</option>
+<option value = 'ex22'>1 - p(E1)</option><option value = 'ex23'>p(A) + p(D)</option></select> = 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"></center><br><br>
+</form>
+</h3>
+<center><sommaire><a href= "Probabilite_1ere.html#Part0">Retour au sommaire</a></sommaire><br></center>
+<div id = "Part8">
+<h2><souligne2>2)	Utilisation d’un arbre :</souligne2></h2>
+</div>
+<h3>
+On considère une urne contenant 8 boules indiscernables au toucher. Une boule est rouge, trois sont jaunes et quatre 
+sont vertes.<br>
+Soit les événements :<br>
+R « obtenir une boule rouge ».<br>
+J « obtenir une boule jaune ».<br>
+V  « obtenir une boule verte ».<br>
+On effectue deux tirages successifs avec remise, c'est-à-dire que la boule tirée lors du premier tirage est remise 
+dans l’urne avant d’effectuer le second tirage. <br><br>
+<center><p class="consigne">Représenter l’arbre des possibles en précisant les probabilités pour chaque tirage. Cet 
+arbre est appelé <u>arbre pondéré</u>.<br>
+<rouge>(Arrondir au millième si nécessaire)</rouge><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction5()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_probabilite1.html#aide_probabilite_5')" type="button"> <rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form5">
+<center><table border="0" cellpadding="2" cellspacing="2" >
+<tr>
+<th>1<sup>er</sup> tirage</th>
+<td align="center">&nbsp;&nbsp;</td>
+<th colspan ="2">2<sup>ème</sup> tirage</th>
+</tr>
+<tr>
+<td align="center">&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;</td>
+</tr>
+<tr>
+<td align="center"></td>
+<td align="center"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"><br><img draggable="false"  src="images/Flechehd.JPG" alt="Flechehd.JPG" id="Flechehd"></td>
+<td bgcolor="red" align="center">&nbsp;&nbsp;R&nbsp;&nbsp;</td>
+</tr>
+<tr>
+<td align="center"></td>
+<td bgcolor="red" align="center">&nbsp;&nbsp;R&nbsp;&nbsp;</td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"><br><img draggable="false"  src="images/Fleche1d.JPG" alt="Fleche1d.JPG" id="Fleche1d"></td> 
+<td bgcolor="yellow" align="center">&nbsp;&nbsp;J&nbsp;&nbsp;</td>
+</tr>
+<tr>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"><br><img draggable="false"  src="images/Flechehd.JPG" alt="Flechehd.JPG" id="Flechehd"></td>
+<td align="center"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"><br><img draggable="false"  src="images/Flechebd.JPG" alt="Flechebd.JPG" id="Flechebd"></td>
+<td bgcolor="green" align="center">&nbsp;&nbsp;V&nbsp;&nbsp;</td>
+</tr>
+<tr>
+<td align="center">&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;</td>
+</tr>
+<tr>
+<td align="center"></td>
+<td align="center"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"><br><img draggable="false"  src="images/Flechehd.JPG" alt="Flechehd.JPG" id="Flechehd"></td>
+<td bgcolor="red" align="center">&nbsp;&nbsp;R&nbsp;&nbsp;</td>
+</tr>
+<tr>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"><br><img draggable="false"  src="images/Fleche1d.JPG" alt="Fleche1d.JPG" id="Fleche1d"></td> 
+<td bgcolor="yellow" align="center">&nbsp;&nbsp;J&nbsp;&nbsp;</td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"><br><img draggable="false"  src="images/Fleche1d.JPG" alt="Fleche1d.JPG" id="Fleche1d"></td>
+<td bgcolor="yellow" align="center">&nbsp;&nbsp;J&nbsp;&nbsp;</td>
+</tr>
+<tr>
+<td align="center"></td>
+<td align="center"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"><br><img draggable="false"  src="images/Flechebd.JPG" alt="Flechebd.JPG" id="Flechebd"></td>
+<td bgcolor="green" align="center">&nbsp;&nbsp;V&nbsp;&nbsp;</td>
+</tr>
+<tr>
+<td align="center">&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;</td>
+</tr>
+<tr>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"><br><img draggable="false"  src="images/Flechebd.JPG" alt="Flechebd.JPG" id="Flechebd"></td>
+<td align="center"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"><br><img draggable="false"  src="images/Flechehd.JPG" alt="Flechehd.JPG" id="Flechehd"></td>
+<td bgcolor="red" align="center">&nbsp;&nbsp;R&nbsp;&nbsp;</td>
+</tr>
+<tr>
+<td align="center"></td>
+<td bgcolor="green" align="center">&nbsp;&nbsp;V&nbsp;&nbsp;</td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"><br><img draggable="false"  src="images/Fleche1d.JPG" alt="Fleche1d.JPG" id="Fleche1d"></td>
+<td bgcolor="yellow" align="center">&nbsp;&nbsp;J&nbsp;&nbsp;</td>
+</tr>
+<tr>
+<td align="center"></td>
+<td align="center"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"><br><img draggable="false"  src="images/Flechebd.JPG" alt="Flechebd.JPG" id="Flechebd"></td>
+<td bgcolor="green" align="center">&nbsp;&nbsp;V&nbsp;&nbsp;</td>
+</tr>
+</table></center><br><br>
+</form>
+<u>Remarques : </u><br>
+<decale>- La somme des probabilités à partir d’un même nœud est égale à 1.</decale><br>
+<decale>- Sur un même chemin les probabilités se multiplient.</decale><br><br>
+<center><p class="consigne">Répondre aux questions. <rouge>On fera apparaitre 
+les issues dans l'ordre d'écriture R,J et V. Le nombre de cases réponses est supérieur au nombre nécessaire...</rouge><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction6()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_probabilite1.html#aide_probabilite_6')" type="button"> <rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<rouge>Pour ce qui suit les résultats seront donnés au millième si nécessaire.</rouge><br><br>
+<form name="form6">
+Quelle est la probabilité P1 d’obtenir deux boules jaunes ? Ecrire les issues possibles.<br><br>
+<center>Les issues possibles sont  { <input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);this.value=this.value.toUpperCase()">; 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);this.value=this.value.toUpperCase()">; 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);this.value=this.value.toUpperCase()"> }.<br><br>
+P1 = <input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"> x 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"> = 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);">.</center><br><br>
+</center>
+Quelle est la probabilité P2 d’obtenir une deuxième boule jaune ? Ecrire les issues possibles.<br><br>
+<center>Les issues possibles sont  { <input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);this.value=this.value.toUpperCase()">; 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);this.value=this.value.toUpperCase()">; 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);this.value=this.value.toUpperCase()"> }.<br><br>
+P2 = (<input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"> x 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);">) + 
+(<input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"> x 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);">) + 
+(<input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"> x 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);">)  
+ = <input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);">.<br>
+ <rouge>(Ecrire les opérations dans l'ordre d'apparition de l'arbre, de haut en bas...)</rouge></center><br><br>
+</center></form>
+<rouge>Conseil: regarde la vidéo ci-dessous de la série m@ths et ticques.</rouge><br>
+<a href="https://www.youtube.com/watch?v=gFnCzFIjtqk&feature=youtu.be" title="Calculer une probabilité à deux épreuves (arbre) " target="_blank">Vidéo : Calculer une probabilité à deux épreuves (arbre)   ( 8 min 32 )</a><br><br>
+<rouge>Conseil: regarde la vidéo ci-dessous de la série m@ths et ticques.</rouge><br>
+<a href="https://www.youtube.com/watch?v=fSGGe2-L3Ag" title="Calculer une probabilité à l'aide d'un arbre " target="_blank">Vidéo : Calculer une probabilité à l'aide d'un arbre   ( 8 min 34 )</a><br><br>
+</h3>
+<center><sommaire><a href= "Probabilite_1ere.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<div id = "Part9">
+<h2><souligne>V)	Déterminer une probabilité conditionnelle :</souligne></h2>
+</div>
+<h3>
+Une probabilité conditionnelle est la probabilité d’un événement sachant qu’un autre événement est réalisé. L’ 
+« univers des possibles  » est restreint par la condition.<br>
+Soient A et B deux événements tels que la probabilité de A est non nulle. La probabilité conditionnelle de B sachant 
+que A est réalisée, noté p<sub>A</sub>(B), est définie par :<br><br>
+<center>p<sub>A</sub>(B) = <table class = "fraction" id ="rouge">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">p(A&#8898;B)<br>&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; ">p(A)</td>
+		</tr>
+</table> avec p(A) &#8800; 0.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<rouge>p<sub>A</sub>(B) se lit probabilité de B sachant A.</rouge></center><br><br>
+Cette formule peut évoluer en utilisant le cardinal qui correspond à l’effectif (nombre d’issues possibles) :<br><br>
+<center>p<sub>A</sub>(B) = <table class = "fraction" id ="rouge">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">Card(A&#8898;B)<br>&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; ">card(A)</td>
+		</tr>
+</table> avec card(A) &#8800; 0.</center><br><br>
+</h3>
+<center><sommaire><a href= "Probabilite_1ere.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<div id = "Part10">
+<h2><souligne2>1)	Utilisation d’un tableau croisé:</souligne2></h2>
+</div>
+<h3>
+Reprenons le tableau précédent du IV-1 :<br><br>
+Deux ateliers de production A et B ont fabriqué 300 pièces au total ; certaines avec un défaut. L’atelier A a produit 
+200 pièces dont 6 sont défectueuses. Le nombre total des pièces défectueuses est 10.<br>
+On note A la pièce provient de l’atelier A, B la pièce provient de l’atelier B et D la pièce présente un défaut.<br><br>
+<center><table border="1" cellpadding="2" cellspacing="2" >
+<tr>
+<th align="center">&nbsp;&nbsp;&nbsp;</th>
+<th align="center">&nbsp;&nbsp;&nbsp;A&nbsp;&nbsp;&nbsp;</th>
+<th align="center">&nbsp;&nbsp;&nbsp;B&nbsp;&nbsp;&nbsp;</th>
+<th align="center">TOTAL</th>
+</tr>
+<tr>
+<th align="center">&nbsp;&nbsp;&nbsp;D&nbsp;&nbsp;&nbsp;</th>
+<td align="center">6</td>
+<td align="center">4</td>
+<td align="center">10</td>
+</tr>
+<tr>
+<th align="center">&nbsp;&nbsp;&nbsp;<dessus>D</dessus>&nbsp;&nbsp;&nbsp;</th>
+<td align="center">194</td>
+<td align="center">96</td>
+<td align="center">290</td>
+</tr>
+<tr>
+<th align="center">Total</th>
+<td align="center">200</td>
+<td align="center">100</td>
+<td align="center">300</td>
+</tr>
+</table></center>
+<center><p class="consigne"> Répondre aux questions. <rouge>Pour ce qui suit les résultats seront donnés au millième si nécessaire.</rouge><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction7()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_probabilite1.html#aide_probabilite_7')" type="button"> <rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form7">
+Parmi les pièces de l’atelier A, quelle est la probabilité d’obtenir une pièce défectueuse ? Cette fois-ci la 
+population de référence n’est plus la population totale mais la population de pièces fabriquées dans l’atelier A.<br><br>
+<center>On écrit p<sub>A</sub>(D) =  <table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"><br>&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; "><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+		</tr>
+</table> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);">.</center><br><br>
+Parmi les pièces non défectueuses, quelle est la probabilité d’obtenir une pièce provenant de l’atelier B ?<br>
+De même que précédemment la population de référence n’est plus la population totale mais la population de pièces non 
+défectueuses.<br><br>
+<center>On écrit p<sub><dessus>D</dessus></sub>(B) = = <table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"><br>&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; "><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+		</tr>
+</table> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);">.</center><br><br>
+</form>
+<rouge>Conseil: regarde la vidéo ci-dessous de la série m@ths et ticques.</rouge><br>
+<a href="https://www.youtube.com/watch?v=7tS60nk6Z2I&feature=youtu.be" title="Calculer une probabilité conditionnelle à l’aide d’un tableau (1)" target="_blank">Vidéo : Calculer une probabilité conditionnelle à l’aide d’un tableau (1) ( 8 min 32 )</a><br><br>
+<rouge>Conseil: regarde la vidéo ci-dessous de la série m@ths et ticques.</rouge><br>
+<a href="https://www.youtube.com/watch?v=Shh5IdHwqqw&feature=youtu.be" title="Calculer une probabilité conditionnelle à l’aide d’un tableau (2) " target="_blank">Vidéo : Calculer une probabilité conditionnelle à l’aide d’un tableau (2)  ( 9 min 58 )</a><br><br>
+</h3>
+<center><sommaire><a href= "Probabilite_1ere.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<div id = "Part11">
+<h2><souligne2>2)	Utilisation d’un arbre :</souligne2></h2>
+</div>
+<h3>
+<center><p class="consigne"> Une urne contient 25 boules : 10 bleues (B) et 15 vertes (V).<br>
+8 boules bleues et 6 boules vertes sont marquées Gagné (G).<br>
+On effectue un tirage, compléter l’arbre de probabilité, puis répondre aux questions.. 
+ <rouge>Pour ce qui suit les résultats seront donnés au millième si nécessaire.</rouge><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction8()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_probabilite1.html#aide_probabilite_8')" type="button"> <rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form8">
+<center><table border="0" cellpadding="2" cellspacing="2" >
+<tr>
+<td align="center">&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;</td>
+</tr>
+<tr>
+<td align="center"></td>
+<td align="center"></td>
+<td align="center">P<sub>B</sub>(G)<br><img draggable="false"  src="images/Flechehd.JPG" alt="Flechehd.JPG" id="Flechehd"></td>
+<td bgcolor="lightskyblue" align="center">&nbsp;&nbsp;G&nbsp;&nbsp;</td>
+</tr>
+<tr>
+<td align="center"></td>
+<td bgcolor="lightskyblue" align="center">&nbsp;&nbsp;B&nbsp;&nbsp;</td>
+<td align="center"></td> 
+<td align="center">&nbsp;&nbsp;&nbsp;&nbsp;</td>
+</tr>
+<tr>
+<td align="center">P(B) = <input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"><br><img draggable="false"  src="images/Flechehd.JPG" alt="Flechehd.JPG" id="Flechehd"></td>
+<td align="center"></td>
+<td align="center">P<sub>B</sub>(<dessus>G</dessus>)<br><img draggable="false"  src="images/Flechebd.JPG" alt="Flechebd.JPG" id="Flechebd"></td>
+<td bgcolor="lightskyblue" align="center">&nbsp;&nbsp;<dessus>G</dessus>&nbsp;&nbsp;</td>
+</tr>
+<tr>
+<td align="center">&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;</td>
+</tr>
+<tr>
+<td align="center">P(V) = <input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"><br><img draggable="false"  src="images/Flechebd.JPG" alt="Flechebd.JPG" id="Flechebd"></td>
+<td align="center"></td>
+<td align="center">P<sub>V</sub>(G)<br><img draggable="false"  src="images/Flechehd.JPG" alt="Flechehd.JPG" id="Flechehd"></td>
+<td bgcolor="lawngreen" align="center">&nbsp;&nbsp;G&nbsp;&nbsp;</td>
+</tr>
+<tr>
+<td align="center"></td>
+<td bgcolor="lawngreen" align="center">&nbsp;&nbsp;V&nbsp;&nbsp;</td>
+<td align="center"></td>
+<td align="center">&nbsp;&nbsp;&nbsp;&nbsp;</td>
+</tr>
+<tr>
+<td align="center"></td>
+<td align="center"></td>
+<td align="center">P<sub>B</sub>(<dessus>G</dessus>)<br><img draggable="false"  src="images/Flechebd.JPG" alt="Flechebd.JPG" id="Flechebd"></td>
+<td bgcolor="lawngreen" align="center">&nbsp;&nbsp;<dessus>G</dessus>&nbsp;&nbsp;</td>
+</tr>
+</table></center><br><br>
+Calculer les probabilités conditionnelles exprimées dans l'arbre.<br><br>
+<center>P<sub>B</sub>(G)  = <table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"><br>&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; "><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+		</tr>
+</table> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);">
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+P<sub>B</sub>(<dessus>G</dessus>) = <table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"><br>&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; "><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+		</tr>
+</table> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);">
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+P<sub>V</sub>(G) = = <table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"><br>&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; "><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+		</tr>
+</table> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);">
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+P<sub>V</sub>(<dessus>G</dessus>) = <table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"><br>&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; "><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+		</tr>
+</table> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);">
+</form></center><br><br>
+On veut connaitre la probabilité d’obtenir une boule bleue marquée Gagné, ce qui revient à calculer p(B&#8898;G).&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;	
+p(B&#8898;G) = <span class="rouge">p(B) x pB(G) = 0,4 x 0,8 = 0,32</span>.<br><br>
+<u>Remarque :</u> P(B&#8898;G) = P(B) x P<sub>B</sub>(G), ce qui en modifiant l’égalité redonne P<sub>B</sub>(G) = 
+<table class = "fraction" >
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">P(B&#8898;G)<br>&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; ">P(B)</td>
+		</tr>
+</table> .<br><br>
+<rouge>Conseil: regarde la vidéo ci-dessous de la série m@ths et ticques.</rouge><br>
+<a href="https://www.youtube.com/watch?v=Pc5kJBkPDbo&feature=youtu.be" title="Construire un arbre de probabilité conditionnelle " target="_blank">Vidéo : Construire un arbre de probabilité conditionnelle   ( 12 min 14 )</a><br><br>
+</h3>
+<center><sommaire><a href= "Probabilite_1ere.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<div id = "Part12">
+<h2><souligne2>3)	Utilisation d’une formule :</souligne2></h2>
+</div>
+<h3>
+On reprend l’exemple précédent :<br>
+Une urne contient 25 boules : 10 bleues (B) et 15 vertes (V).<br>
+8 boules bleues et 6 boules vertes sont marquées Gagné (G).<br>
+On effectue deux tirages successifs avec remise.<br>
+Soit B l’événement « On tire une boule bleue ».<br>
+Soit G l’événement « On tire une boule marquée Gagné ».<br>
+Soit B&#8898;G l’événement « On tire une boule bleue marquée Gagné ».<br><br>
+a)	Calculer la probabilité de tirer une boule marquée Gagné sachant qu’elle est bleue.<br><br>
+<center>On utilise la formule: P<sub>B</sub>(G) = <table class = "fraction" >
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">Card(B&#8898;G)<br>&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; ">card(B)</td>
+		</tr>
+</table> = <table class = "fraction" id = "rouge">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">8<br>&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; ">10</td>
+		</tr>
+</table> = <span class="rouge">&nbsp;&nbsp;0,8&nbsp;&nbsp;</span>.</center><br><br>
+b) Calculer la probabilité de tirer une boule marquée Gagné sachant qu’elle est verte.<br>
+<rouge>Il n’y a pas de lettre correspondante à l'événement « la boule tirée est verte », on peut simplement dire que si elle est verte, c’est qu’elle n’est pas bleue, on écrira l’événement :  <dessus>B </dessus>.</rouge><br><br>
+<center>On utilise la formule: P<sub><dessus>B</dessus></sub>(G) = <table class = "fraction" >
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">Card(<dessus>B</dessus>&#8898;G)<br>&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; ">card(<dessus>B</dessus>)</td>
+		</tr>
+</table> = <table class = "fraction" id = "rouge">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">6<br>&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; ">15</td>
+		</tr>
+</table> = <span class="rouge">&nbsp;&nbsp;0,4&nbsp;&nbsp;</span>.</center><br><br>
+<rouge>Conseil: regarde la vidéo ci-dessous de la série m@ths et ticques.</rouge><br>
+<a href="https://www.youtube.com/watch?v=FR49wu-pVmE&feature=youtu.be" title="Calculer une probabilité conditionnelle à l’aide de la formule " target="_blank">Vidéo : Calculer une probabilité conditionnelle à l’aide de la formule  ( 6 min 46 )</a><br><br>
+</h3>
+<center><sommaire><a href= "Probabilite_1ere.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<div id = "Part13">
+<h2><souligne>VI)	Exercices :</souligne></h2>
+</div>
+<h3>
+<center><p class="consigne"><u>Exercice N°1:</u> Dans un lot de 32 produits, 8 ont subi un contrôle C<sub>1</sub> et 12 un contrôle C<sub>2</sub> ; 3 ont subi les deux contrôles. Répondre aux questions.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction9()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_probabilite1.html#aide_probabilite_9')" type="button"> <rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form9">
+a)	Compléter le tableau.<br><br>
+<center><table border="1" cellpadding="2" cellspacing="2" >
+<tr>
+<th align="center">&nbsp;&nbsp;&nbsp;</th>
+<th align="center">&nbsp;&nbsp;&nbsp;C<sub>1</sub>&nbsp;&nbsp;&nbsp;</th>
+<th align="center">&nbsp;&nbsp;&nbsp;<dessus>C</dessus><sub>1</sub>&nbsp;&nbsp;&nbsp;</th>
+<th align="center">TOTAL</th>
+</tr>
+<tr>
+<th align="center">&nbsp;&nbsp;&nbsp;C<sub>2</sub>&nbsp;&nbsp;&nbsp;</th>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"></td>
+</tr>
+<tr>
+<th align="center">&nbsp;&nbsp;&nbsp;<dessus>C</dessus><sub>2</sub>&nbsp;&nbsp;&nbsp;</th>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"></td>
+</tr>
+<tr>
+<th align="center">Total</th>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"></td>
+</tr>
+</table></center><br><br>
+b)	Indiquer combien ont subi seulement :<br><br>
+<center>-	le contrôle C<sub>1</sub>.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"> produits ont subi seulement le contrôle C<sub>1</sub>.<br>
+-	le contrôle C<sub>2</sub>.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"> produits ont subi seulement le contrôle C<sub>2</sub>.</center><br><br>
+c)	On tire au hasard un produit dans ce lot. Calculer la probabilité que ce produit n’ait subi aucun contrôle 
+(arrondir au millième).<br><br>
+<center>P = <table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"><br>&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; "><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+		</tr>
+</table> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);">
+</center></form><br><br>
+<center><p class="consigne"><u>Exercice N°2:</u> Dans un village de 10 000 habitants, suite à un certain nombre de cas d’une maladie qui touche 0,1% des cas, un dépistage systématique est organisé.<br>
+L’information donnée est « Si vous êtes malade, le test sera positif dans 90% des cas ; si vous n’êtes pas malade, le test sera négatif dans 97% des cas ».<br>
+On considère les événements : <br>
+M  « La personne choisie est malade ».<br>
+T «  Le test est positif ».<br>
+Vous passez le test et le résultat est positif. Vous vous demandez si vous êtes malade.  Répondre aux questions.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction10()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_probabilite1.html#aide_probabilite_10')" type="button"> <rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form10">
+a)	Compléter le tableau croisé des effectifs (arrondir les valeurs à l’unité).<br><br>
+<center><table border="1" cellpadding="2" cellspacing="2" >
+<tr>
+<th align="center">&nbsp;&nbsp;&nbsp;</th>
+<th align="center">&nbsp;&nbsp;&nbsp;M&nbsp;&nbsp;&nbsp;</th>
+<th align="center">&nbsp;&nbsp;&nbsp;<dessus>M</dessus>&nbsp;&nbsp;&nbsp;</th>
+<th align="center">TOTAL</th>
+</tr>
+<tr>
+<th align="center">&nbsp;&nbsp;&nbsp;T&nbsp;&nbsp;&nbsp;</th>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"></td>
+</tr>
+<tr>
+<th align="center">&nbsp;&nbsp;&nbsp;<dessus>T</dessus>&nbsp;&nbsp;&nbsp;</th>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"></td>
+</tr>
+<tr>
+<th align="center">Total</th>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"></td>
+</tr>
+</table></center><br><br>
+<rouge>Attention, dans les menus déroulants, il est impossible d'écrire en indice ou en exposant. P<sub>M</sub>(<dessus>T</dessus>) s'écrira PM(<dessus>T</dessus>) 
+par exemple.</rouge><br><br>
+b)	Calculer la probabilité que la personne choisie ne soit pas malade (arrondir au millième si nécessaire).<br><br>
+<center><select name = 'ex4'> <option value = 'ex40'></option> <option value = 'ex41'>P<sub>T</sub>(M)</option>
+<option value = 'ex42'>P<sub>M</sub>(T)</option><option value = 'ex43'>P(M&#772;)</option>
+<option value = 'ex44'>P(M&#8898;T)</option><option value = 'ex45'>PM(T&#772;)</option>
+<option value = 'ex46'>P(M&#8899;T)</option><option value = 'ex47'>PT&#772;(M)</option></select> = <table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"><br>&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; "><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+		</tr>
+</table> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"><br><br>
+</center>
+c)	Calculer la probabilité que le test soit négatif sachant que la personne est malade (arrondir au millième si nécessaire).<br><br>
+<center><select name = 'ex4'> <option value = 'ex40'></option> <option value = 'ex41'>P<sub>T</sub>(M)</option>
+<option value = 'ex42'>P<sub>M</sub>(T)</option><option value = 'ex43'>P(M&#772;)</option>
+<option value = 'ex44'>P(M&#8898;T)</option><option value = 'ex45'>PM(T&#772;)</option>
+<option value = 'ex46'>P(M&#8899;T)</option><option value = 'ex47'>PT&#772;(M)</option></select> = <table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"><br>&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; "><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+		</tr>
+</table> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"><br><br>
+</center>
+d)	Calculer la probabilité que la personne choisie soit malade sachant que le test est négatif (arrondir au millième si nécessaire).<br><br>
+<center><select name = 'ex4'> <option value = 'ex40'></option> <option value = 'ex41'>P<sub>T</sub>(M)</option>
+<option value = 'ex42'>P<sub>M</sub>(T)</option><option value = 'ex43'>P(M&#772;)</option>
+<option value = 'ex44'>P(M&#8898;T)</option><option value = 'ex45'>PM(T&#772;)</option>
+<option value = 'ex46'>P(M&#8899;T)</option><option value = 'ex47'>PT&#772;(M)</option></select> = <table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"><br>&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; "><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+		</tr>
+</table> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"><br><br>
+</center>
+e)	Calculer la probabilité que la personne soit malade et que son test soit positif (arrondir au millième si nécessaire).<br><br>
+<center><select name = 'ex4'> <option value = 'ex40'></option> <option value = 'ex41'>P<sub>T</sub>(M)</option>
+<option value = 'ex42'>P<sub>M</sub>(T)</option><option value = 'ex43'>P(M&#772;)</option>
+<option value = 'ex44'>P(M&#8898;T)</option><option value = 'ex45'>PM(T&#772;)</option>
+<option value = 'ex46'>P(M&#8899;T)</option><option value = 'ex47'>PT&#772;(M)</option></select> = <table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"><br>&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; "><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+		</tr>
+</table> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"><br><br>
+</center>
+</form>
+</h3>
+<center><sommaire><a href= "Probabilite_1ere.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<br><br><br><br><br><br><br><br><br>
+</body>
+</html>

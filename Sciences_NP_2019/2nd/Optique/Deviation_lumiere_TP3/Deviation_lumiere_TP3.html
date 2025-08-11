@@ -1,0 +1,233 @@
+﻿<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html lang="fr">
+<?xml version="1.0" encoding="utf-8"?> 
+<head>
+ <meta charset="utf-8" />
+        <link rel="stylesheet" href="Style_Deviation_lumiere_TP3.css" />
+  <title>La déviation de la lumière: T.P. N°3.</title>
+
+  <script type="text/javascript">
+   
+  function OnDragStart (target, evt)
+    {
+      evt.dataTransfer.effectAllowed = "copy";
+      evt.dataTransfer.setData("IdElement", target.id);
+      return false;
+    } 
+    function OnDropTarget (target, evt) {
+      var id = evt.dataTransfer.getData("IdElement");
+	  evt.dataTransfer.dropEffect = "copy";
+	  target.replaceChild(document.getElementById(id).cloneNode(true), target.childNodes[0]);
+	  evt.preventDefault();
+      return false;  
+    }
+	function OnBadDropTarget(target, evt) {
+      var id = evt.dataTransfer.getData("IdElement");
+      evt.dataTransfer.dropEffect = "copy";
+      //alert("vous ne pouvez pas le déposer ici");
+      evt.preventDefault();
+      return false;  
+    }
+	function OnDropTargetOutils (target, evt){
+    	var image = new Image();
+    	image.src = localStorage.getItem('SrcCarte');
+    	image.id = localStorage.getItem('IdCarte');
+     	target.replaceChild(image, target.childNodes[0]);
+      	evt.preventDefault();
+      	return false;  
+    }
+  
+function OuvrirFenetre(page) 
+	{
+	window.open(page,"popup","scrollbars=yes,left=300,width=400,height=500,");
+	}
+function fermer() { 
+	opener=self; 
+	self.close(); 
+	} 
+  
+function FuncBtnOver(Btn){
+if (Btn.className != 'FuncButtonDown'){Btn.className = 'FuncButtonUp';}
+}
+function FuncBtnOut(Btn){
+Btn.className = 'FuncButton';
+}
+function FuncBtnDown(Btn){
+Btn.className = 'FuncButtonDown';
+}
+function noVirgule(obj)
+{
+obj.value=obj.value.replace(/,/g,'.');
+obj.value=obj.value.replace(/ /g,'');
+}
+
+function correction1(){
+		if ((document.form1.elements[0].value >= 37) && (document.form1.elements[0].value <= 41))
+		{document.form1.elements[0].style.color ="black"}
+		else {document.form1.elements[0].style.color ="red"};
+		if ((document.form1.elements[1].value >= 40) && (document.form1.elements[1].value <= 44)) 
+		{document.form1.elements[1].style.color ="black"}
+		else {document.form1.elements[1].style.color ="red"};
+		if (document.form1.elements[2].value == "ex32") {document.form1.elements[2].style.color ="black"}
+		else {document.form1.elements[2].style.color ="red"};
+		if (document.form1.elements[3].value == "ex31") {document.form1.elements[3].style.color ="black"}
+		else {document.form1.elements[3].style.color ="red"};
+		if ((document.form1.elements[0].value >= 37) && (document.form1.elements[0].value <= 41)
+		&& (document.form1.elements[1].value >= 40) && (document.form1.elements[1].value <= 44)	
+		&& (document.form1.elements[2].value == "ex32") && (document.form1.elements[3].value == "ex31")){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction2(){
+		if (document.form2.elements[0].value == "ex34") 	{document.form2.elements[0].style.color ="black"}
+		else {document.form2.elements[0].style.color ="red"};
+		if (document.form2.elements[1].value == "ex33") {document.form2.elements[1].style.color ="black"}
+		else {document.form2.elements[1].style.color ="red"};
+		if (document.form2.elements[2].value == 1.494) {document.form2.elements[2].style.color ="black"}
+		else {document.form2.elements[2].style.color ="red"};
+		if (document.form2.elements[3].value == 1.5) {document.form2.elements[3].style.color ="black"}
+		else {document.form2.elements[3].style.color ="red"};
+		if ((document.form2.elements[0].value == "ex34") && (document.form2.elements[1].value == "ex33") 
+		&& (document.form2.elements[2].value == 1.494)	&& (document.form2.elements[3].value == 1.5)){
+			alert("Bien, vous pouvez de terminer le T.P..");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+		
+  </script>
+  
+</head>
+<body onload="cache()" ondragover="return false" ondrop="OnBadDropTarget(this, event);" >
+<header>Déviation de la lumière: T.P. N°3: Déterminer l’angle limite de réfraction.
+<h1>Auteurs: Daniel GENELLE (Maths-Sciences) &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(Optimisé pour Mozilla Firefox.)&nbsp;&nbsp;
+	<div id="fermer"><input value="Fermer cette feuille de cours en action." onclick="window.close()"  type="button"></div>
+	</h1 >
+</header>
+
+<center><p class="consigne">Pour pouvoir lire les mots de vocabulaire cachés (fond jaune), il suffit de passer la souris sur le mot.<br>
+</center></p>
+<h3>
+<sommaire><a href= "Deviation_lumiere_TP3.html#Part1">I)	Ojectif:</a></sommaire><br>
+<sommaire><a href= "Deviation_lumiere_TP3.html#Part2">II)	Matériel:</a></sommaire><br>
+<sommaire><a href= "Deviation_lumiere_TP3.html#Part3">III) Données :</a></sommaire><br>
+<sommaire><a href= "Deviation_lumiere_TP3.html#Part4">IV)	Protocole expérimental :</a></sommaire><br>
+<sommaire><a href= "Deviation_lumiere_TP3.html#Part5">V) Observations :</a></sommaire><br>
+<sommaire><a href= "Deviation_lumiere_TP3.html#Part6">VI)	Explications :</a></sommaire><br>
+<br>
+Site d'entrainement <a href="http://phet.colorado.edu/sims/html/bending-light/latest/bending-light_fr.html" title="La déviation de la lumière" target="_blank">La déviation de la lumière</a><br>
+Il faut utiliser ce site de l'Université du Colorado qui fournit des simulations interractives pour les sciences et pour les maths. Ce site nous permettra de faire l'expérimentation.<br><br>
+</h3>
+<div id = "Part1">
+<h2><souligne>I)	Objectif :</souligne></h2>
+</div>
+<h3>
+L’objectif de ce T.P. est d’observer le phénomène de réflexion totale et de déterminer l’angle limite de réfraction.<br><br>
+</h3>
+<div id = "Part2">
+<h2><souligne>II)	Matériel :</souligne></h2>
+</div>
+<h3>
+Une source lumineuse<br>
+Un disque gradué<br>
+Un demi-cylindre transparent en verre. (Le plexiglas n'étant pas prévu dans le simulateur)<br><br>
+Pour le travail en ligne: <a href="http://phet.colorado.edu/sims/html/bending-light/latest/bending-light_fr.html" title="La déviation de la lumière" target="_blank">La déviation de la lumière</a><br><br>
+</h3>
+<div id = "Part3">
+<h2><souligne>III) Données :</souligne></h2>
+</div>
+<h3>
+Quand un rayon lumineux se propage d’un milieu 1 dans un milieu 2 d’indice plus petit, le rayon lumineux ne subit 
+plus de réfraction dès que l’angle d’incidence dépasse une valeur limite i<sub>L</sub>.<br><br>
+</h3>
+<div id = "Part4">
+<h2><souligne>IV)	Protocole expérimental :</souligne></h2>
+</div>
+<h3>
+Il faut lancer l'application : <a href="http://phet.colorado.edu/sims/html/bending-light/latest/bending-light_fr.html" title="La déviation de la lumière" target="_blank">La déviation de la lumière</a> et choisir Intro.<br><br>
+<center><img  src="images/Intro.JPG" alt="Intro.JPG" id="Intro"></center><br><br>
+Le premier milieu est l'air, on voudrait que ce premier milieu soit le verre, et que le second soit l'air. En effet 
+contrairement aux T.P. précédents, le rayon lumineux se propage d'un milieu d'indice plus grand vers un milieu d'indice plus petit.<rouge>Pour les étapes 1 à 4 on se réfère au schéma ci-dessous.)</rouge><br>
+<u>Etape 1:</u> On sélectionne le matériau du second milieu pour que celui-ci soit de l'air et celui du premier pour qu'il soit du verre. <br>
+<u>Etape 2:</u> On déplace le raporteur pour que la base (ligne des 90°) soit sur le dioptre. La ligne passant par les 0° doit se située sur la normale au dioptre.<br>
+<u>Etape 3:</u> On allume la source lumineuse.<br>
+On obtient trois rayons, un rayon incident i, un rayon réfléchi i' et un rayon réfracté r.<br>
+<u>Etape 4:</u> On déplace le lazer de façon à obtenir un angle incident i = 10°. (Ceci permet de controler le bon placement du rapporteur en regardant l'angle du rayon réfléchi.)<br><br>
+<center><img  src="images/Etape2.JPG" alt="Etape2.JPG" id="Etape2"></center><br><br>
+<rouge><u>Aide:</u> Il n'est pas évident avec le logiciel de se positionner exactement sur un angle, pensez que l'angle réfléchi a la même valeur que l'angle incident. 
+Il est plus facile d'observer la position du rayon en regardant l'angle réfléchi...</rouge><br><br>
+<center><p class="consigne">Compléter les phrases en même temps que vous faites l'expérience.&nbsp;&nbsp;<rouge>(Attention à la précision.)</rouge>
+&nbsp;&nbsp;&nbsp;&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<input value="Correction" onclick="correction1()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_Deviation_lumiere_TP3.html#aide_Deviation_lumière_TP3_1')" type="button">
+ <rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form1">
+Placer la source lumineuse de telle sorte que le pinceau incident i soit égal à 25°. Relever la valeur de l’angle de réfraction r.<br><br>
+<center>L'angle de réfraction r mesure: <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">°.</center><br><br>
+Augmenter la valeur de l’angle d’incidence i jusqu’à disparition du rayon réfracté. L’angle d’incidence correspondant 
+s’appelle l’angle limite de réfraction i<sub>L</sub>.<br><br>
+<center>i<sub>L</sub> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">°.</center><br><br>
+Augmenter la valeur au delà de la valeur i<sub>L</sub>. Observer le rayon lumineux et conclure.<br><br>
+<center>Au dela de la valeur limite i<sub>L</sub>, le rayon lumineux réfracté <select name = 'ex3'> <option value = 'ex30'></option> <option value = 'ex31'>s'intensifie</option>
+<option value = 'ex32'>disparait</option></select>, par contre le rayon réfléchi <select name = 'ex3'> <option value = 'ex30'></option> <option value = 'ex31'>s'intensifie</option>
+<option value = 'ex32'>disparait</option></select>. </center>
+</form>
+</h3>
+<div id = "Part5">
+<h2><souligne>V)	Observation :</souligne></h2>
+</div>
+<h3>
+La valeur de l’angle de réfraction r est <span class="rouge">supérieure</span> à la valeur de l’angle d’incidence i. Pour un angle d’incidence 
+i<sub>L</sub> appelé <span class="rouge">angle limite de réfraction</span>, le rayon réfracté <span class="rouge">disparaît</span>.<br>
+Lorsque l’angle incident i est supérieur à l’angle limite de réfraction i<sub>L</sub>, le rayon incident
+est entièrement <span class="rouge">réfléchi</span> à la surface de séparation des deux milieux, c’est le phénomène <span class="rouge">de réflexion totale</span>.<br><br>
+</h3>
+<div id = "Part6">
+<h2><souligne>VI)	Explication :</souligne></h2>
+</div>
+<h3>
+<grand>&#9786;</grand> Quand un rayon lumineux se propage d’un milieu 1 dans un milieu 2 d’indice plus petit, le rayon lumineux ne subit 
+plus de réfraction dès que l’angle d’incidence <span class="rouge">dépasse</span> une valeur limite i<sub>L</sub>. Le rayon incident est 
+totalement <span class="rouge">réfléchi</span>, c’est le phénomène <span class="rouge">de réflexion totale</span>.<br><br>
+On obtient l’angle limite d’incidence i<sub>L</sub> de la façon suivante :&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+sin i<sub>L</sub> = <table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px;">n<sub>2</sub><br>&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; ">n<sub>1</sub></td>
+		</tr>
+</table>.<br><br>
+<center><p class="consigne"><u>Application :</u> Sachant que l’indice de réfraction de l’air est égal à n<sub>2</sub> = 1 et que i<sub>L</sub> = 42°. Calculer l’indice de réfraction n<sub>1</sub> du verre.&nbsp;&nbsp;<rouge>(Attention à la précision.)</rouge>
+&nbsp;&nbsp;&nbsp;&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<input value="Correction" onclick="correction2()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_Deviation_lumiere_TP3.html#aide_Deviation_lumière_TP3_2')" type="button">
+ <rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form2">
+<center>sin i<sub>L</sub> = <table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px;">n<sub>2</sub><br>&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; ">n<sub>1</sub></td>
+		</tr>
+</table> <=> n<sub>1</sub> = <table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px;"><select name = 'ex3'> <option value = 'ex30'></option> <option value = 'ex33'>sin i<sub>L</sub></option>
+<option value = 'ex34'>n<sub>2</sub></option></select><br>&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; "><select name = 'ex3'> <option value = 'ex30'></option> <option value = 'ex33'>sin i<sub>L</sub></option>
+<option value = 'ex34'>n<sub>2</sub></option></select></td>
+		</tr>
+</table> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> <rouge>(Arrondir au millième)</rouge> soit
+n<sub>1</sub> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> <rouge>(Arrondir à l'unité)</rouge><br><br>
+</form></center></h3> 
+
+
+
+
+<br><br><br><br><br><br><br><br><br>
+</body>
+</html>

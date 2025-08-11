@@ -1,0 +1,933 @@
+﻿<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html lang="fr">
+<?xml version="1.0" encoding="utf-8"?> 
+<head>
+ <meta charset="utf-8" />
+        <link rel="stylesheet" href="Styleesterification.css" />
+  <title>La formation d'esters.</title>
+
+  <script type="text/javascript">
+  
+  
+  function OnDragStart (target, evt)
+    {
+      evt.dataTransfer.effectAllowed = "copy";
+      evt.dataTransfer.setData("IdElement", target.id);
+      return false;
+    } 
+    function OnDropTarget (target, evt) {
+      var id = evt.dataTransfer.getData("IdElement");
+      evt.dataTransfer.dropEffect = "copy";
+      target.replaceChild(document.getElementById(id).cloneNode(true), target.childNodes[0]);
+      evt.preventDefault();
+      return false;  
+    }
+    function OnDropTargetOutils (target, evt){
+    	var image = new Image();
+    	image.src = localStorage.getItem('SrcCarte');
+    	image.id = localStorage.getItem('IdCarte');
+     	target.replaceChild(image, target.childNodes[0]);
+      	evt.preventDefault();
+      	return false;  
+    } 
+  
+function OuvrirFenetre(page) 
+	{
+	window.open(page,"popup","scrollbars=yes,left=50,width=400,height=500,");
+	}
+function fermer() { 
+	opener=self; 
+	self.close(); 
+	} 
+  
+function FuncBtnOver(Btn){
+if (Btn.className != 'FuncButtonDown'){Btn.className = 'FuncButtonUp';}
+}
+function FuncBtnOut(Btn){
+Btn.className = 'FuncButton';
+}
+function FuncBtnDown(Btn){
+Btn.className = 'FuncButtonDown';
+}
+
+function noVirgule(obj)
+{
+obj.value=obj.value.replace(/,/g,'.');
+obj.value=obj.value.replace(/ /g,'');
+}
+
+function correction1(){
+		if (document.form1.elements[0].value == "CH") {document.form1.elements[0].style.color ="black"}
+		else {document.form1.elements[0].style.color ="red"};
+		if (document.form1.elements[1].value == 3) {document.form1.elements[1].style.color ="black"}
+		else {document.form1.elements[1].style.color ="red"};
+		if (document.form1.elements[2].value == "COOH") {document.form1.elements[2].style.color ="black"}
+		else {document.form1.elements[2].style.color ="red"};
+		if (document.form1.elements[3].value == "") {document.form1.elements[3].style.color ="black"}
+		else {document.form1.elements[3].style.color ="red"};
+		if (document.form1.elements[4].value == "sol12") {document.form1.elements[4].style.color ="black"}
+		else {document.form1.elements[4].style.color ="red"};
+		if (document.form1.elements[5].value == "CH") {document.form1.elements[5].style.color ="black"}
+		else {document.form1.elements[5].style.color ="red"};
+		if (document.form1.elements[6].value == 3) {document.form1.elements[6].style.color ="black"}
+		else {document.form1.elements[6].style.color ="red"};
+		if (document.form1.elements[7].value == "CH") {document.form1.elements[7].style.color ="black"}
+		else {document.form1.elements[7].style.color ="red"};
+		if (document.form1.elements[8].value == "") {document.form1.elements[8].style.color ="black"}
+		else {document.form1.elements[8].style.color ="red"};
+		if (document.form1.elements[9].value == "CH") {document.form1.elements[9].style.color ="black"}
+		else {document.form1.elements[9].style.color ="red"};
+		if (document.form1.elements[10].value == 2) {document.form1.elements[10].style.color ="black"}
+		else {document.form1.elements[10].style.color ="red"};
+		if (document.form1.elements[11].value == "CH") {document.form1.elements[11].style.color ="black"}
+		else {document.form1.elements[11].style.color ="red"};
+		if (document.form1.elements[12].value == 2) {document.form1.elements[12].style.color ="black"}
+		else {document.form1.elements[12].style.color ="red"};
+		if (document.form1.elements[13].value == "OH") {document.form1.elements[13].style.color ="black"}
+		else {document.form1.elements[13].style.color ="red"};
+		if (document.form1.elements[14].value == "") {document.form1.elements[14].style.color ="black"}
+		else {document.form1.elements[14].style.color ="red"};
+		if (document.form1.elements[15].value == "CH") {document.form1.elements[15].style.color ="black"}
+		else {document.form1.elements[15].style.color ="red"};
+		if (document.form1.elements[16].value == 3) {document.form1.elements[16].style.color ="black"}
+		else {document.form1.elements[16].style.color ="red"};
+		if (document.form1.elements[17].value == "sol27") {document.form1.elements[17].style.color ="black"}
+		else {document.form1.elements[17].style.color ="red"};
+		if (document.form1.elements[18].value == "sol24") {document.form1.elements[18].style.color ="black"}
+		else {document.form1.elements[18].style.color ="red"};
+		if (document.form1.elements[19].value == "sol31") {document.form1.elements[19].style.color ="black"}
+		else {document.form1.elements[19].style.color ="red"};
+		if ((document.form1.elements[0].value == "CH") && (document.form1.elements[1].value == 3)
+		&& (document.form1.elements[2].value == "COOH") && (document.form1.elements[3].value == "")
+		&& (document.form1.elements[4].value == "sol12") && (document.form1.elements[5].value == "CH")
+		&& (document.form1.elements[6].value == 3) && (document.form1.elements[7].value == "CH")
+		&& (document.form1.elements[8].value == "") && (document.form1.elements[9].value == "CH")
+		&& (document.form1.elements[10].value == 2)  && (document.form1.elements[11].value == "CH")
+		&& (document.form1.elements[12].value == 2) && (document.form1.elements[13].value == "OH")
+		&& (document.form1.elements[14].value == "") && (document.form1.elements[15].value == "CH")
+		&& (document.form1.elements[16].value == 3) && (document.form1.elements[17].value == "sol27")
+		&& (document.form1.elements[18].value == "sol24") && (document.form1.elements[19].value == "sol31")){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}	
+function correction2(){
+		if (document.form2.elements[0].value == "sol49") {document.form2.elements[0].style.color ="black"}
+		else {document.form2.elements[0].style.color ="red"};
+		if (document.form2.elements[1].value == "sol42") {document.form2.elements[1].style.color ="black"}
+		else {document.form2.elements[1].style.color ="red"};
+		if (document.form2.elements[2].value == "sol48") {document.form2.elements[2].style.color ="black"}
+		else {document.form2.elements[2].style.color ="red"};
+		if (document.form2.elements[3].value == "sol41") {document.form2.elements[3].style.color ="black"}
+		else {document.form2.elements[3].style.color ="red"};
+		if (document.form2.elements[4].value == "sol46") {document.form2.elements[4].style.color ="black"}
+		else {document.form2.elements[4].style.color ="red"};
+		if (document.form2.elements[5].value == "sol41") {document.form2.elements[5].style.color ="black"}
+		else {document.form2.elements[5].style.color ="red"};
+		if (document.form2.elements[6].value == "sol47") {document.form2.elements[6].style.color ="black"}
+		else {document.form2.elements[6].style.color ="red"};
+		if (document.form2.elements[7].value == "sol41") {document.form2.elements[7].style.color ="black"}
+		else {document.form2.elements[7].style.color ="red"};
+		if (document.form2.elements[8].value == "sol47") {document.form2.elements[8].style.color ="black"}
+		else {document.form2.elements[8].style.color ="red"};
+		if (document.form2.elements[9].value == "sol42") {document.form2.elements[9].style.color ="black"}
+		else {document.form2.elements[9].style.color ="red"};
+		if (document.form2.elements[10].value == "sol48") {document.form2.elements[10].style.color ="black"}
+		else {document.form2.elements[10].style.color ="red"};
+		if (document.form2.elements[11].value == "sol42") {document.form2.elements[11].style.color ="black"}
+		else {document.form2.elements[11].style.color ="red"};
+		if (document.form2.elements[12].value == "sol49") {document.form2.elements[12].style.color ="black"}
+		else {document.form2.elements[12].style.color ="red"};
+		if (document.form2.elements[13].value == "sol43") {document.form2.elements[13].style.color ="black"}
+		else {document.form2.elements[13].style.color ="red"};
+		if (document.form2.elements[14].value == "sol49") {document.form2.elements[14].style.color ="black"}
+		else {document.form2.elements[14].style.color ="red"};
+		if (document.form2.elements[15].value == "sol41") {document.form2.elements[15].style.color ="black"}
+		else {document.form2.elements[15].style.color ="red"};
+		if ((document.form2.elements[0].value == "sol49") && (document.form2.elements[1].value == "sol42")
+		&& (document.form2.elements[2].value == "sol48") && (document.form2.elements[3].value == "sol41")
+		&& (document.form2.elements[4].value == "sol46") && (document.form2.elements[5].value == "sol41")
+		&& (document.form2.elements[6].value == "sol47") && (document.form2.elements[7].value == "sol41")
+		&& (document.form2.elements[8].value == "sol47") && (document.form2.elements[9].value == "sol42")
+		&& (document.form2.elements[10].value == "sol48")  && (document.form2.elements[11].value == "sol42")
+		&& (document.form2.elements[12].value == "sol49") && (document.form2.elements[13].value == "sol43")
+		&& (document.form2.elements[14].value == "sol49") && (document.form2.elements[15].value == "sol41")){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction3(){
+		if (document.form3.elements[0].value == "CH") {document.form3.elements[0].style.color ="black"}
+		else {document.form3.elements[0].style.color ="red"};
+		if (document.form3.elements[1].value == 3) {document.form3.elements[1].style.color ="black"}
+		else {document.form3.elements[1].style.color ="red"};
+		if (document.form3.elements[2].value == "CH") {document.form3.elements[2].style.color ="black"}
+		else {document.form3.elements[2].style.color ="red"};
+		if (document.form3.elements[3].value == 2) {document.form3.elements[3].style.color ="black"}
+		else {document.form3.elements[3].style.color ="red"};
+		if (document.form3.elements[4].value == "COOH") {document.form3.elements[4].style.color ="black"}
+		else {document.form3.elements[4].style.color ="red"};
+		if (document.form3.elements[5].value == "") {document.form3.elements[5].style.color ="black"}
+		else {document.form3.elements[5].style.color ="red"};
+		if (document.form3.elements[6].value == "") {document.form3.elements[6].style.color ="black"}
+		else {document.form3.elements[6].style.color ="red"};
+		if (document.form3.elements[7].value == "") {document.form3.elements[7].style.color ="black"}
+		else {document.form3.elements[7].style.color ="red"};
+		if (document.form3.elements[8].value == "CH") {document.form3.elements[8].style.color ="black"}
+		else {document.form3.elements[8].style.color ="red"};
+		if (document.form3.elements[9].value == 3) {document.form3.elements[9].style.color ="black"}
+		else {document.form3.elements[9].style.color ="red"};
+		if (document.form3.elements[10].value == "OH") {document.form3.elements[10].style.color ="black"}
+		else {document.form3.elements[10].style.color ="red"};
+		if (document.form3.elements[11].value == "") {document.form3.elements[11].style.color ="black"}
+		else {document.form3.elements[11].style.color ="red"};
+		if (document.form3.elements[12].value == "") {document.form3.elements[12].style.color ="black"}
+		else {document.form3.elements[12].style.color ="red"};
+		if (document.form3.elements[13].value == "") {document.form3.elements[13].style.color ="black"}
+		else {document.form3.elements[13].style.color ="red"};
+		if (document.form3.elements[14].value == "") {document.form3.elements[14].style.color ="black"}
+		else {document.form3.elements[14].style.color ="red"};
+		if (document.form3.elements[15].value == "") {document.form3.elements[15].style.color ="black"}
+		else {document.form3.elements[15].style.color ="red"};
+		if ((document.form3.elements[0].value == "CH") && (document.form3.elements[1].value == 3)
+		&& (document.form3.elements[2].value == "CH") && (document.form3.elements[3].value == 2)
+		&& (document.form3.elements[4].value == "COOH") && (document.form3.elements[5].value == "")
+		&& (document.form3.elements[6].value == "") && (document.form3.elements[7].value == "")
+		&& (document.form3.elements[8].value == "CH") && (document.form3.elements[9].value == 3)
+		&& (document.form3.elements[10].value == "OH")  && (document.form3.elements[11].value == "")
+		&& (document.form3.elements[12].value == "") && (document.form3.elements[13].value == "")
+		&& (document.form3.elements[14].value == "") && (document.form3.elements[15].value == "")){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}	
+function correction4(){
+		if (document.form4.elements[0].value == "CH") {document.form4.elements[0].style.color ="black"}
+		else {document.form4.elements[0].style.color ="red"};
+		if (document.form4.elements[1].value == 3) {document.form4.elements[1].style.color ="black"}
+		else {document.form4.elements[1].style.color ="red"};
+		if (document.form4.elements[2].value == "CH") {document.form4.elements[2].style.color ="black"}
+		else {document.form4.elements[2].style.color ="red"};
+		if (document.form4.elements[3].value == 2) {document.form4.elements[3].style.color ="black"}
+		else {document.form4.elements[3].style.color ="red"};
+		if (document.form4.elements[4].value == "COOH") {document.form4.elements[4].style.color ="black"}
+		else {document.form4.elements[4].style.color ="red"};
+		if (document.form4.elements[5].value == "") {document.form4.elements[5].style.color ="black"}
+		else {document.form4.elements[5].style.color ="red"};
+		if (document.form4.elements[6].value == "") {document.form4.elements[6].style.color ="black"}
+		else {document.form4.elements[6].style.color ="red"};
+		if (document.form4.elements[7].value == "") {document.form4.elements[7].style.color ="black"}
+		else {document.form4.elements[7].style.color ="red"};
+		if (document.form4.elements[8].value == "CH") {document.form4.elements[8].style.color ="black"}
+		else {document.form4.elements[8].style.color ="red"};
+		if (document.form4.elements[9].value == 3) {document.form4.elements[9].style.color ="black"}
+		else {document.form4.elements[9].style.color ="red"};
+		if (document.form4.elements[10].value == "OH") {document.form4.elements[10].style.color ="black"}
+		else {document.form4.elements[10].style.color ="red"};
+		if (document.form4.elements[11].value == "") {document.form4.elements[11].style.color ="black"}
+		else {document.form4.elements[11].style.color ="red"};
+		if (document.form4.elements[12].value == "") {document.form4.elements[12].style.color ="black"}
+		else {document.form4.elements[12].style.color ="red"};
+		if (document.form4.elements[13].value == "") {document.form4.elements[13].style.color ="black"}
+		else {document.form4.elements[13].style.color ="red"};
+		if (document.form4.elements[14].value == "") {document.form4.elements[14].style.color ="black"}
+		else {document.form4.elements[14].style.color ="red"};
+		if (document.form4.elements[15].value == "") {document.form4.elements[15].style.color ="black"}
+		else {document.form4.elements[15].style.color ="red"};
+		if (document.form4.elements[16].value == "CH") {document.form4.elements[16].style.color ="black"}
+		else {document.form4.elements[16].style.color ="red"};
+		if (document.form4.elements[17].value == 3) {document.form4.elements[17].style.color ="black"}
+		else {document.form4.elements[17].style.color ="red"};
+		if (document.form4.elements[18].value == "CH") {document.form4.elements[18].style.color ="black"}
+		else {document.form4.elements[18].style.color ="red"};
+		if (document.form4.elements[19].value == 2) {document.form4.elements[19].style.color ="black"}
+		else {document.form4.elements[19].style.color ="red"};
+		if (document.form4.elements[20].value == "COO") {document.form4.elements[20].style.color ="black"}
+		else {document.form4.elements[20].style.color ="red"};
+		if (document.form4.elements[21].value == "") {document.form4.elements[21].style.color ="black"}
+		else {document.form4.elements[21].style.color ="red"};
+		if (document.form4.elements[22].value == "CH") {document.form4.elements[22].style.color ="black"}
+		else {document.form4.elements[22].style.color ="red"};
+		if (document.form4.elements[23].value == 3) {document.form4.elements[23].style.color ="black"}
+		else {document.form4.elements[23].style.color ="red"};
+		if (document.form4.elements[24].value == "H") {document.form4.elements[24].style.color ="black"}
+		else {document.form4.elements[24].style.color ="red"};
+		if (document.form4.elements[25].value == 2) {document.form4.elements[25].style.color ="black"}
+		else {document.form4.elements[25].style.color ="red"};
+		if (document.form4.elements[26].value == "O") {document.form4.elements[26].style.color ="black"}
+		else {document.form4.elements[26].style.color ="red"};
+		if (document.form4.elements[27].value == "") {document.form4.elements[27].style.color ="black"}
+		else {document.form4.elements[27].style.color ="red"};
+		if ((document.form4.elements[0].value == "CH") && (document.form4.elements[1].value == 3)
+		&& (document.form4.elements[2].value == "CH") && (document.form4.elements[3].value == 2)
+		&& (document.form4.elements[4].value == "COOH") && (document.form4.elements[5].value == "")
+		&& (document.form4.elements[6].value == "") && (document.form4.elements[7].value == "")
+		&& (document.form4.elements[8].value == "CH") && (document.form4.elements[9].value == 3)
+		&& (document.form4.elements[10].value == "OH")  && (document.form4.elements[11].value == "")
+		&& (document.form4.elements[12].value == "") && (document.form4.elements[13].value == "")
+		&& (document.form4.elements[14].value == "") && (document.form4.elements[15].value == "")
+		&& (document.form4.elements[16].value == "CH") && (document.form4.elements[17].value == 3)
+		&& (document.form4.elements[18].value == "CH") && (document.form4.elements[19].value == 2)
+		&& (document.form4.elements[20].value == "COO") && (document.form4.elements[21].value == "")
+		&& (document.form4.elements[22].value == "CH") && (document.form4.elements[23].value == 3)
+		&& (document.form4.elements[24].value == "H") && (document.form4.elements[25].value == 2)
+		&& (document.form4.elements[26].value == "O")  && (document.form4.elements[27].value == "")){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}	
+function correction5(){
+		if (document.form5.elements[0].value == "sol48") {document.form5.elements[0].style.color ="black"}
+		else {document.form5.elements[0].style.color ="red"};
+		if (document.form5.elements[1].value == "sol41") {document.form5.elements[1].style.color ="black"}
+		else {document.form5.elements[1].style.color ="red"};
+		if (document.form5.elements[2].value == "C") {document.form5.elements[2].style.color ="black"}
+		else {document.form5.elements[2].style.color ="red"};
+		if (document.form5.elements[3].value == 4) {document.form5.elements[3].style.color ="black"}
+		else {document.form5.elements[3].style.color ="red"};
+		if (document.form5.elements[4].value == "H") {document.form5.elements[4].style.color ="black"}
+		else {document.form5.elements[4].style.color ="red"};
+		if (document.form5.elements[5].value == 8) {document.form5.elements[5].style.color ="black"}
+		else {document.form5.elements[5].style.color ="red"};
+		if (document.form5.elements[6].value == "O") {document.form5.elements[6].style.color ="black"}
+		else {document.form5.elements[6].style.color ="red"};
+		if (document.form5.elements[7].value == 2) {document.form5.elements[7].style.color ="black"}
+		else {document.form5.elements[7].style.color ="red"};
+		if ((document.form5.elements[0].value == "sol48") && (document.form5.elements[1].value == "sol41")
+		&& (document.form5.elements[2].value == "C") && (document.form5.elements[3].value == 4)
+		&& (document.form5.elements[4].value == "H") && (document.form5.elements[5].value == 8)
+		&& (document.form5.elements[6].value == "O") && (document.form5.elements[7].value == 2)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+
+
+function correction6(){
+		if (document.form6.elements[0].value == "sol52") {document.form6.elements[0].style.color ="black"}
+		else {document.form6.elements[0].style.color ="red"};
+		if (document.form6.elements[1].value == "sol56") {document.form6.elements[1].style.color ="black"}
+		else {document.form6.elements[1].style.color ="red"};
+		if (document.form6.elements[2].value == "sol58") {document.form6.elements[2].style.color ="black"}
+		else {document.form6.elements[2].style.color ="red"};
+		if (document.form6.elements[3].value == "sol64") {document.form6.elements[3].style.color ="black"}
+		else {document.form6.elements[3].style.color ="red"};
+		if (document.form6.elements[4].value == "sol69") {document.form6.elements[4].style.color ="black"}
+		else {document.form6.elements[4].style.color ="red"};
+		if (document.form6.elements[5].value == "sol62") {document.form6.elements[5].style.color ="black"}
+		else {document.form6.elements[5].style.color ="red"};
+		if ((document.form6.elements[0].value == "sol52") && (document.form6.elements[1].value == "sol56")
+		&& (document.form6.elements[2].value == "sol58") && (document.form6.elements[3].value == "sol64")
+		&& (document.form6.elements[4].value == "sol69") && (document.form6.elements[5].value == "sol62")){
+			alert("Bien, vous venez de terminer la leçon.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+
+
+  </script>
+  
+</head>
+<body onload="cache();">
+<header>La formation d'esters.
+<h1>Auteur: Daniel GENELLE &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(Optimisé pour Mozilla Firefox.)&nbsp;&nbsp;
+	<div id="fermer"><input value="Fermer cette feuille de cours en action." onclick="window.close()"  type="button"></div>
+	</h1 >
+</header>
+
+<center><p class="consigne">Pour pouvoir lire les mots de vocabulaire cachés (fond jaune), il suffit de passer la souris sur le mot.<br>
+</center></p>
+<center><div id = "Part0">
+<h2><souligne>Sommaire</souligne></h2>
+</div></center>
+<h3>
+<sommaire><a href= "Esterification_action.html#Part1">I)	Formation d’un ester à partir d’un acide et d’un alcool :</a></sommaire><br>
+<sommaire1><a href= "Esterification_action.html#Part1">1)	Reconnaissance des esters :</a></sommaire1><br>
+<sommaire1><a href= "Esterification_action.html#Part2">2)	Estérification :</a></sommaire1><br>
+<sommaire1><a href= "Esterification_action.html#Part3">3)	Nomenclature d’un ester :</a></sommaire1><br>
+<sommaire1><a href= "Esterification_action.html#Part4">4)	Quelques esters caractéristiques :</a></sommaire1><br>
+<sommaire><a href= "Esterification_action.html#Part5">II)	L’équilibre estérification - hydrolyse :</a></sommaire><br>
+<sommaire><a href= "Esterification_action.html#Part6">III)	Exercices :</a></sommaire><br>
+</h3>
+<div id = "Part1">
+<h2> <souligne> I)	Formation d’un ester à partir d’un acide et d’un alcool :</souligne></h2>
+<h2> <souligne2>1)	Reconnaissance des esters :</souligne2></h2>
+</div>
+<h3>
+Les esters sont des composés <span class="rouge">odorants</span> que l’on trouve dans les huiles essentielles, les 
+fruits et qui sont utilisés en parfumerie. <br>
+Un ester est formé à partir d’un <span class="rouge">acide carboxylique</span> et d’un <span class="rouge">alcool</span>.<br><br>
+
+Parmi les deux molécules suivantes, reconnaître les groupements alcool et acide carboxylique. Quels sont les noms des 
+molécules représentées ? Écrire leur formule semi-développée.<br><br>
+<center><table border="2" cellpadding="2" cellspacing="2" >
+	<tr>
+	<th>Modèle moléculaire<br> éclaté</th>
+	<td><img  src="images/Ethanol.JPG" alt="Ethanol.JPG" id="Ethanol"></td>
+	<td><img  src="images/Ethanoique.JPG" alt="Ethanoique.JPG" id="Ethanoique"></td>
+	</tr>
+	<tr>
+	<th>Groupement <br>caractéristique</th>
+	<td><span class="rouge">-OH</span></td>
+	<td><span class="rouge">-COOH</span></td>
+	</tr>
+	<tr>
+	<th>Nom</th>
+	<td><span class="rouge">Ethanol</span></td>
+	<td><span class="rouge">Acide éthanoïque</span></td>
+	</tr>
+	<tr>
+	<th>Formule <br>semi-développée</th>
+	<td><span class="rouge">CH<sub>3</sub>-CH<sub>2</sub>-OH</span></td>
+	<td><span class="rouge">CH<sub>3</sub>-COOH</span></td>
+	</tr>
+</table></center><br><br>
+</h3>
+<div id = "Part2">
+<h2> <souligne2>2)	Estérification :</souligne2></h2>
+</div>
+<h3>
+Écrire sous chaque molécule non encore nommée son nom et sa formule semi-développée.<br><br>
+<center><table border="0" cellpadding="2" cellspacing="2" >
+	<tr>
+	<td><img  src="images/Ethanoique.JPG" alt="Ethanoique.JPG" id="Ethanoique"></td>
+	<td>&nbsp;&nbsp;+&nbsp;&nbsp;</td>
+	<td><img  src="images/Ethanol.JPG" alt="Ethanol.JPG" id="Ethanol"></td>
+	<td>&nbsp;&nbsp;<grand>&#8594;</grand>&nbsp;&nbsp;</td>
+	<td><img  src="images/Ester.JPG" alt="Ester.JPG" id="Ester"></td>
+	<td>&nbsp;&nbsp;+&nbsp;&nbsp;</td>
+	<td><img  src="images/Eau.JPG" alt="Eau.JPG" id="Eau"></td>
+	</tr>
+	<tr>
+	<td><span class="rouge">Acide éthanoïque</span></td>
+	<td>&nbsp;&nbsp;+&nbsp;&nbsp;</td>
+	<td><span class="rouge">Ethanol</span></td>
+	<td>&nbsp;&nbsp;<grand>&#8594;</grand>&nbsp;&nbsp;</td>
+	<td><span class="rouge">Ester</span></td>
+	<td>&nbsp;&nbsp;+&nbsp;&nbsp;</td>
+	<td><span class="rouge">Eau</span></td>
+	</tr>
+	<tr>
+	<td>&nbsp;</td>
+	<td>&nbsp;</td>
+	<td>&nbsp;</td>
+	<td>&nbsp;</td>
+	<td>&nbsp;</td>
+	<td>&nbsp;</td>
+	<td>&nbsp;</td>
+	</tr>
+	<tr>
+	<td><span class="rouge">CH<sub>3</sub>-COOH</span></td>
+	<td>&nbsp;&nbsp;+&nbsp;&nbsp;</td>
+	<td><span class="rouge">CH<sub>3</sub>-CH<sub>2</sub>-OH</span></td>
+	<td>&nbsp;&nbsp;<grand>&#8594;</grand>&nbsp;&nbsp;</td>
+	<td><span class="rouge">CH<sub>3</sub>-COO-CH<sub>3</sub>-CH<sub>3</sub></span></td>
+	<td>&nbsp;&nbsp;+&nbsp;&nbsp;</td>
+	<td><span class="rouge">H<sub>2</sub>O</span></td>
+	</tr>
+</table></center><br><br>
+</h3>
+<center><sommaire><a href= "Esterification_action.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<div id = "Part3">
+<h2> <souligne2>3)	Nomenclature d’un ester :</souligne2></h2>
+</div>
+<h3>
+Le nom d’un ester est toujours formé de deux parties :<br>
+<decale2>-	la première partie du nom est celui de l’acide carboxylique correspondant en remplaçant la terminaison « 
+<span class="rouge">oïque</span> » par la terminaison « <span class="rouge">oate</span> ».</decale2><br>
+<decale2>-	La deuxième partie du nom est celui de l’alcool correspondant en remplaçant la terminaison « <span class="rouge">anol</span> » par 
+la terminaison « <span class="rouge">yle</span> ».</decale2><br><br>
+Donner le nom de la molécule d’ester formée dans la réaction précédente : <br>Il s’agit de <span class="rouge">l’
+éthanoate d’éthyle</span>.<br><br>
+La formule générale d’un ester est de la forme <img  src="images/EsterG.JPG" alt="EsterG.JPG" id="EsterG"><br><br>
+<rouge>Conseil: regarde la vidéo ci-dessous de Pierre Richard ScPhysChim   .</rouge><br>
+<a href="https://www.youtube.com/watch?v=lKgUQNe2g80" title="Les esters " target="_blank">Vidéo : Les esters  : ( 10 min 28 )</a><br><br>
+Voir T.P. N° 1 Formation de l'éthanoate d'isoamyle.<br><br>
+</h3>
+<center><sommaire><a href= "Esterification_action.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<div id = "Part4">
+<h2> <souligne2>4)	Quelques esters caractéristiques :</souligne2></h2>
+</div>
+<h3>
+<center><table border="2" cellpadding="2" cellspacing="2" >
+	<tr>
+	<th>Nom de l'ester</th>
+	<th>Formule</th>
+	<th>Acide correspondant</th>
+	<th>Alcool correspondant</th>
+	<th>Senteur</th>
+	</tr>
+	<tr>
+	<td>Méthanoate <br>d'éthyle</td>
+	<td><img  src="images/Methanoateethyle.JPG" alt="Methanoateethyle.JPG" id="Methanoateethyle"></td>
+	<td>Acide méthanoïque<br><br><img  src="images/Methanoique.JPG" alt="Methanoique.JPG" id="Methanoique"></td>
+	<td>Ethanol<br><br><img  src="images/Ethanol2.JPG" alt="Ethanol2.JPG" id="Ethanol2"></td>
+	<td>Ester à l'odeur<br>de rhum<br><br><img  src="images/Rhum.JPG" alt="Rhum.JPG" id="Rhum"></td>
+	</tr>
+	<tr>
+	<td>Butanoate <br>d'éthyle</td>
+	<td><img  src="images/Butanoateethyle.JPG" alt="Butanoateethyle.JPG" id="Butanoateethyle"></td>
+	<td>Acide butanoïque<br><br><img  src="images/Butanoique.JPG" alt="Butanoique.JPG" id="Butanoique"></td>
+	<td>Ethanol<br><br><img  src="images/Ethanol2.JPG" alt="Ethanol2.JPG" id="Ethanol2"></td>
+	<td>Ester à l'odeur<br>d'ananas<br><br><img  src="images/Ananas.JPG" alt="Ananas.JPG" id="Ananas"></td>
+	</tr>
+	<tr>
+	<td>Ethanoate <br>de benzyle</td>
+	<td><img  src="images/Ethanoatebenzyle.JPG" alt="Ethanoatebenzyle.JPG" id="Ethanoatebenzyle"></td>
+	<td>Acide éthanoïque<br><br><img  src="images/Ethanoique2.JPG" alt="Ethanoique2.JPG" id="Ethanoique2"></td>
+	<td>Alcool benzylique<br><br><img  src="images/AlBenzylique.JPG" alt="AlBenzylique.JPG" id="AlBenzylique"></td>
+	<td>Ester à l'odeur<br>de jasmin<br><br><img  src="images/Jasmin.JPG" alt="Jasmin.JPG" id="Jasmin"></td>
+	</tr>
+</table></center><br><br>
+</h3>
+<center><sommaire><a href= "Esterification_action.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<div id = "Part5">
+<h2> <souligne>II)	L’équilibre estérification - hydrolyse :</souligne></h2>
+</div>
+<h3>
+<u>La réaction d’estérification :</u><br><br>
+<center><table border="0" cellpadding="2" cellspacing="2" >
+	<tr>
+	<td>acide carboxylique</td>
+	<td>&nbsp;&nbsp;+&nbsp;&nbsp;</td>
+	<td>alcool</td>
+	<td>&nbsp;&nbsp;<grand>&#8594;</grand>&nbsp;&nbsp;</td>
+	<td>ester</td>
+	<td>&nbsp;&nbsp;+&nbsp;&nbsp;</td>
+	<td>eau</td>
+	</tr>
+</table></center><br><br>
+La réaction d’estérification est limitée. L’ester et l’eau qui apparaissent réagissent ensemble pour redonner l’acide 
+carboxylique et l’alcool.<br><br>
+<u>La réaction d’hydrolyse est la réaction inverse de la réaction d’estérification :</u><br><br>
+<center><table border="0" cellpadding="2" cellspacing="2" >
+	<tr>
+	<td>ester</td>
+	<td>&nbsp;&nbsp;+&nbsp;&nbsp;</td>
+	<td>eau</td>
+	<td>&nbsp;&nbsp;<grand>&#8594;</grand>&nbsp;&nbsp;</td>
+	<td>acide carboxylique</td>
+	<td>&nbsp;&nbsp;+&nbsp;&nbsp;</td>
+	<td>alcool</td>
+	</tr>
+</table></center><br><br>
+<u>La réaction d’équilibre :</u><br><br>
+<center><table border="0" cellpadding="2" cellspacing="2" >
+	<tr>
+	<td rowspan = "2">acide carboxylique</td>
+	<td rowspan = "2">&nbsp;&nbsp;+&nbsp;&nbsp;</td>
+	<td rowspan = "2">alcool</td>
+	<td><bleu>Estérification<br>&nbsp;&nbsp;<grand><bleu>&#8594;</bleu></grand>&nbsp;&nbsp;</bleu></td>
+	<td rowspan = "2">ester</td>
+	<td rowspan = "2">&nbsp;&nbsp;+&nbsp;&nbsp;</td>
+	<td rowspan = "2">eau</td>
+	</tr>
+	<tr>
+	<td><rouge1>&nbsp;&nbsp;<br><grand><rouge1>&#8592;</rouge1></grand>&nbsp;&nbsp;<br>Hydrolyse</rouge1></td>
+	</tr>
+</table></center><br><br>
+L’ensemble des deux réactions, estérification et hydrolyse, constituent un <span class="rouge">équilibre</span>. Au 
+bout d’un certain temps de réaction, la formation de l’ester et de son hydrolyse se <span class="rouge">compense</span>.<br><br>
+</h3>
+<center><sommaire><a href= "Esterification_action.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<div id = "Part6">
+<h2> <souligne>III)	Exercices :</souligne></h2>
+</div>
+<h3>
+<center><p class="consigne"><u>Exercice N°1 :</u> L’éthanoate d’isoamyle (ou éthanoate de 3-méthylbutyle). Répondre aux questions.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction1()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_esterification.html#aide_esterification_1')" type="button"> 
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+L’éthanoate d’isoamyle (ou éthanoate de 3-méthylbutyle) a pour formule semi-développée :<br><br>
+<center><table border="0" cellpadding="2" cellspacing="2" >
+	<tr>
+	<td>CH<sub>3</sub></td>
+	<td>&#9472;</td>
+	<td>COO</td>
+	<td>&#9472;</td>
+	<td>CH<sub>2</sub></td>
+	<td>&#9472;</td>
+	<td>CH<sub>2</sub></td>
+	<td>&#9472;</td>
+	<td>CH</td>
+	<td>&#9472;</td>
+	<td>CH<sub>3</sub></td>
+	</tr>
+	<tr>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td>&#9474;</td>
+	<td></td>
+	<td></td>
+	</tr>
+	<tr>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td>CH<sub>3</sub></td>
+	<td></td>
+	<td></td>
+	</tr>
+</table></center><br><br>
+<form name="form1">
+a)	Retrouver la formule semi-développée et le nom de l’acide correspondant : 
+<rouge>( On complétera les cases à partir de la gauche, il faudra distinguer les cases en indice de couleur verte. 
+La fonction caractéristique sera obligatoirement à droite. Toutes les cases ne contiennent pas obligatoirement une valeur.) </rouge><br><br>
+<center><table border="0" cellpadding="2" cellspacing="2" >
+<tr>
+	<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4" onkeyup="noVirgule(this);">
+	<sub><input style = "text-align: center; background-color:rgb(51, 204, 0)" onfocus='this.value = ""' maxlength="1" size="1" onkeyup="noVirgule(this);"></sub></td>
+	<td>&#9472;</td>
+	<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4" onkeyup="noVirgule(this);">
+	<sub><input style = "text-align: center; background-color:rgb(51, 204, 0)" onfocus='this.value = ""' maxlength="1" size="1" onkeyup="noVirgule(this);"></sub></td>
+	</tr>
+</table><br><br>
+Il s'agit de l'<select name = 'sol1'><option value = 'sol10'></option>
+<option value = 'sol11'>acide méthanoïque</option><option value = 'sol12'>acide éthanoïque</option>
+<option value = 'sol13'>acide propanoïque</option><option value = 'sol14'>acide butanoïque</option>
+<option value = 'sol15'>acide pentanoïque</option><option value = 'sol16'>acide hexanoïque</option>
+<option value = 'sol17'>acide heptanoïque</option><option value = 'sol18'>acide octanoïque</option>
+<option value = 'sol19'>acide nonanoïque</option><option value = 'sol110'>acide decanoïque</option></select>.</center><br><br>
+b)	Retrouver la formule semi-développée et le nom de l’alcool correspondant : <rouge>( On complétera les cases à partir de la gauche, il faudra distinguer les cases en indice de couleur verte. 
+La fonction caractéristique sera obligatoirement à droite. Toutes les cases ne contiennent pas obligatoirement une valeur.) </rouge><br><br>
+<center><table border="0" cellpadding="2" cellspacing="2" >
+	<tr>
+	<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4" onkeyup="noVirgule(this);">
+	<sub><input style = "text-align: center; background-color:rgb(51, 204, 0)" onfocus='this.value = ""' maxlength="1" size="1" onkeyup="noVirgule(this);"></sub></td>
+	<td>&#9472;</td>
+	<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4" onkeyup="noVirgule(this);">
+	<sub><input style = "text-align: center; background-color:rgb(51, 204, 0)" onfocus='this.value = ""' maxlength="1" size="1" onkeyup="noVirgule(this);"></sub></td>
+	<td>&#9472;</td>
+	<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4" onkeyup="noVirgule(this);">
+	<sub><input style = "text-align: center; background-color:rgb(51, 204, 0)" onfocus='this.value = ""' maxlength="1" size="1" onkeyup="noVirgule(this);"></sub></td>
+	<td>&#9472;</td>
+	<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4" onkeyup="noVirgule(this);">
+	<sub><input style = "text-align: center; background-color:rgb(51, 204, 0)" onfocus='this.value = ""' maxlength="1" size="1" onkeyup="noVirgule(this);"></sub></td>
+	<td>&#9472;</td>
+	<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4" onkeyup="noVirgule(this);">
+	<sub><input style = "text-align: center; background-color:rgb(51, 204, 0)" onfocus='this.value = ""' maxlength="1" size="1" onkeyup="noVirgule(this);"></sub></td>
+	</tr>
+	<tr>
+	<td></td>
+	<td></td>
+	<td>&#9474;</td>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td></td>
+	</tr>
+	<tr>
+	<td></td>
+	<td></td>
+	<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4" onkeyup="noVirgule(this);">
+	<sub><input style = "text-align: center; background-color:rgb(51, 204, 0)" onfocus='this.value = ""' maxlength="1" size="1" onkeyup="noVirgule(this);"></sub></td>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td></td>
+	</tr>
+</table><br><br>
+Il s'agit du 3-<select name = 'sol2'><option value = 'sol20'></option>
+<option value = 'sol21'>méthan</option><option value = 'sol22'>éthan</option>
+<option value = 'sol23'>propan</option><option value = 'sol24'>butan</option>
+<option value = 'sol25'>pentan</option><option value = 'sol26'>acide hexan</option>
+<option value = 'sol27'>méthyl</option><option value = 'sol28'>éthyle</option>
+<option value = 'sol29'>propyle</option></select>
+<select name = 'sol2'><option value = 'sol20'></option>
+<option value = 'sol21'>méthan</option><option value = 'sol22'>éthan</option>
+<option value = 'sol23'>propan</option><option value = 'sol24'>butan</option>
+<option value = 'sol25'>pentan</option><option value = 'sol26'>acide hexan</option>
+<option value = 'sol27'>méthyl</option><option value = 'sol28'>éthyle</option>
+<option value = 'sol29'>propyle</option></select>-1-
+<select name = 'sol3'><option value = 'sol30'></option>
+<option value = 'sol31'>ol</option><option value = 'sol32'>al</option>
+<option value = 'sol33'>one</option></select>.</center><br><br>
+</form>
+<center><p class="consigne"><u>Exercice N°2 :</u> Nommer les esters suivants :
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction2()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_esterification.html#aide_esterification_2')" type="button"> 
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form2"><center>
+CH<sub>3</sub> &#9472; CH<sub>2</sub> &#9472; CH<sub>2</sub> &#9472; COO &#9472; CH<sub>2</sub> &#9472; CH<sub>3</sub>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<select name = 'sol4'><option value = 'sol40'></option>
+<option value = 'sol41'>de méthyle</option><option value = 'sol42'>d'éthyle</option>
+<option value = 'sol43'>de propyle</option><option value = 'sol44'>de butyle</option>
+<option value = 'sol45'>de pentyle</option><option value = 'sol46'>le méthanoate</option>
+<option value = 'sol47'>l'éthanoate</option><option value = 'sol48'>le propanoate</option>
+<option value = 'sol49'>le butanoate</option><option value = 'sol410'>le pentanoate</option></select>
+<select name = 'sol4'><option value = 'sol40'></option>
+<option value = 'sol41'>de méthyle</option><option value = 'sol42'>d'éthyle</option>
+<option value = 'sol43'>de propyle</option><option value = 'sol44'>de butyle</option>
+<option value = 'sol45'>de pentyle</option><option value = 'sol46'>le méthanoate</option>
+<option value = 'sol47'>l'éthanoate</option><option value = 'sol48'>le propanoate</option>
+<option value = 'sol49'>le butanoate</option><option value = 'sol410'>le pentanoate</option></select>.<br><br>
+CH<sub>3</sub> &#9472; CH<sub>2</sub> &#9472; COO &#9472; CH<sub>3</sub>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<select name = 'sol4'><option value = 'sol40'></option>
+<option value = 'sol41'>de méthyle</option><option value = 'sol42'>d'éthyle</option>
+<option value = 'sol43'>de propyle</option><option value = 'sol44'>de butyle</option>
+<option value = 'sol45'>de pentyle</option><option value = 'sol46'>le méthanoate</option>
+<option value = 'sol47'>l'éthanoate</option><option value = 'sol48'>le propanoate</option>
+<option value = 'sol49'>le butanoate</option><option value = 'sol410'>le pentanoate</option></select>
+<select name = 'sol4'><option value = 'sol40'></option>
+<option value = 'sol41'>de méthyle</option><option value = 'sol42'>d'éthyle</option>
+<option value = 'sol43'>de propyle</option><option value = 'sol44'>de butyle</option>
+<option value = 'sol45'>de pentyle</option><option value = 'sol46'>le méthanoate</option>
+<option value = 'sol47'>l'éthanoate</option><option value = 'sol48'>le propanoate</option>
+<option value = 'sol49'>le butanoate</option><option value = 'sol410'>le pentanoate</option></select>.<br><br>
+H &#9472; COO &#9472; CH<sub>3</sub>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<select name = 'sol4'><option value = 'sol40'></option>
+<option value = 'sol41'>de méthyle</option><option value = 'sol42'>d'éthyle</option>
+<option value = 'sol43'>de propyle</option><option value = 'sol44'>de butyle</option>
+<option value = 'sol45'>de pentyle</option><option value = 'sol46'>le méthanoate</option>
+<option value = 'sol47'>l'éthanoate</option><option value = 'sol48'>le propanoate</option>
+<option value = 'sol49'>le butanoate</option><option value = 'sol410'>le pentanoate</option></select>
+<select name = 'sol4'><option value = 'sol40'></option>
+<option value = 'sol41'>de méthyle</option><option value = 'sol42'>d'éthyle</option>
+<option value = 'sol43'>de propyle</option><option value = 'sol44'>de butyle</option>
+<option value = 'sol45'>de pentyle</option><option value = 'sol46'>le méthanoate</option>
+<option value = 'sol47'>l'éthanoate</option><option value = 'sol48'>le propanoate</option>
+<option value = 'sol49'>le butanoate</option><option value = 'sol410'>le pentanoate</option></select>.<br><br>
+CH<sub>3</sub> &#9472; COO &#9472; CH<sub>3</sub>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<select name = 'sol4'><option value = 'sol40'></option>
+<option value = 'sol41'>de méthyle</option><option value = 'sol42'>d'éthyle</option>
+<option value = 'sol43'>de propyle</option><option value = 'sol44'>de butyle</option>
+<option value = 'sol45'>de pentyle</option><option value = 'sol46'>le méthanoate</option>
+<option value = 'sol47'>l'éthanoate</option><option value = 'sol48'>le propanoate</option>
+<option value = 'sol49'>le butanoate</option><option value = 'sol410'>le pentanoate</option></select>
+<select name = 'sol4'><option value = 'sol40'></option>
+<option value = 'sol41'>de méthyle</option><option value = 'sol42'>d'éthyle</option>
+<option value = 'sol43'>de propyle</option><option value = 'sol44'>de butyle</option>
+<option value = 'sol45'>de pentyle</option><option value = 'sol46'>le méthanoate</option>
+<option value = 'sol47'>l'éthanoate</option><option value = 'sol48'>le propanoate</option>
+<option value = 'sol49'>le butanoate</option><option value = 'sol410'>le pentanoate</option></select>.<br><br>
+CH<sub>3</sub> &#9472; COO &#9472; CH<sub>2</sub> &#9472; CH<sub>3</sub>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<select name = 'sol4'><option value = 'sol40'></option>
+<option value = 'sol41'>de méthyle</option><option value = 'sol42'>d'éthyle</option>
+<option value = 'sol43'>de propyle</option><option value = 'sol44'>de butyle</option>
+<option value = 'sol45'>de pentyle</option><option value = 'sol46'>le méthanoate</option>
+<option value = 'sol47'>l'éthanoate</option><option value = 'sol48'>le propanoate</option>
+<option value = 'sol49'>le butanoate</option><option value = 'sol410'>le pentanoate</option></select>
+<select name = 'sol4'><option value = 'sol40'></option>
+<option value = 'sol41'>de méthyle</option><option value = 'sol42'>d'éthyle</option>
+<option value = 'sol43'>de propyle</option><option value = 'sol44'>de butyle</option>
+<option value = 'sol45'>de pentyle</option><option value = 'sol46'>le méthanoate</option>
+<option value = 'sol47'>l'éthanoate</option><option value = 'sol48'>le propanoate</option>
+<option value = 'sol49'>le butanoate</option><option value = 'sol410'>le pentanoate</option></select>.<br><br>
+CH<sub>3</sub> &#9472; CH<sub>2</sub> &#9472; COO &#9472; CH<sub>2</sub> &#9472; CH<sub>3</sub>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<select name = 'sol4'><option value = 'sol40'></option>
+<option value = 'sol41'>de méthyle</option><option value = 'sol42'>d'éthyle</option>
+<option value = 'sol43'>de propyle</option><option value = 'sol44'>de butyle</option>
+<option value = 'sol45'>de pentyle</option><option value = 'sol46'>le méthanoate</option>
+<option value = 'sol47'>l'éthanoate</option><option value = 'sol48'>le propanoate</option>
+<option value = 'sol49'>le butanoate</option><option value = 'sol410'>le pentanoate</option></select>
+<select name = 'sol4'><option value = 'sol40'></option>
+<option value = 'sol41'>de méthyle</option><option value = 'sol42'>d'éthyle</option>
+<option value = 'sol43'>de propyle</option><option value = 'sol44'>de butyle</option>
+<option value = 'sol45'>de pentyle</option><option value = 'sol46'>le méthanoate</option>
+<option value = 'sol47'>l'éthanoate</option><option value = 'sol48'>le propanoate</option>
+<option value = 'sol49'>le butanoate</option><option value = 'sol410'>le pentanoate</option></select>.<br><br>
+CH<sub>3</sub> &#9472; CH<sub>2</sub> &#9472; CH<sub>2</sub> &#9472; COO &#9472; CH<sub>2</sub> &#9472; CH<sub>2</sub> &#9472; CH<sub>3</sub>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<select name = 'sol4'><option value = 'sol40'></option>
+<option value = 'sol41'>de méthyle</option><option value = 'sol42'>d'éthyle</option>
+<option value = 'sol43'>de propyle</option><option value = 'sol44'>de butyle</option>
+<option value = 'sol45'>de pentyle</option><option value = 'sol46'>le méthanoate</option>
+<option value = 'sol47'>l'éthanoate</option><option value = 'sol48'>le propanoate</option>
+<option value = 'sol49'>le butanoate</option><option value = 'sol410'>le pentanoate</option></select>
+<select name = 'sol4'><option value = 'sol40'></option>
+<option value = 'sol41'>de méthyle</option><option value = 'sol42'>d'éthyle</option>
+<option value = 'sol43'>de propyle</option><option value = 'sol44'>de butyle</option>
+<option value = 'sol45'>de pentyle</option><option value = 'sol46'>le méthanoate</option>
+<option value = 'sol47'>l'éthanoate</option><option value = 'sol48'>le propanoate</option>
+<option value = 'sol49'>le butanoate</option><option value = 'sol410'>le pentanoate</option></select>.<br><br>
+CH<sub>3</sub> &#9472; CH<sub>2</sub> &#9472; CH<sub>2</sub> &#9472; COO &#9472; CH<sub>3</sub>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<select name = 'sol4'><option value = 'sol40'></option>
+<option value = 'sol41'>de méthyle</option><option value = 'sol42'>d'éthyle</option>
+<option value = 'sol43'>de propyle</option><option value = 'sol44'>de butyle</option>
+<option value = 'sol45'>de pentyle</option><option value = 'sol46'>le méthanoate</option>
+<option value = 'sol47'>l'éthanoate</option><option value = 'sol48'>le propanoate</option>
+<option value = 'sol49'>le butanoate</option><option value = 'sol410'>le pentanoate</option></select>
+<select name = 'sol4'><option value = 'sol40'></option>
+<option value = 'sol41'>de méthyle</option><option value = 'sol42'>d'éthyle</option>
+<option value = 'sol43'>de propyle</option><option value = 'sol44'>de butyle</option>
+<option value = 'sol45'>de pentyle</option><option value = 'sol46'>le méthanoate</option>
+<option value = 'sol47'>l'éthanoate</option><option value = 'sol48'>le propanoate</option>
+<option value = 'sol49'>le butanoate</option><option value = 'sol410'>le pentanoate</option></select>.
+</center></form><br>
+<center><p class="consigne"><u>Exercice N°3 :</u> On veut réaliser la réaction d’estérification entre l’acide 
+propanoïque  et le méthanol. Répondre aux questions.</p></center>
+<center><p class="consigne">a)	Écrire la formule semi-développée des réactifs : <rouge>( On complétera les cases à partir de la gauche, il faudra distinguer les cases en indice de couleur verte. 
+La fonction caractéristique sera obligatoirement à droite. Toutes les cases ne contiennent pas obligatoirement une valeur.) </rouge>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction3()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_esterification.html#aide_esterification_3')" type="button"> 
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form3">
+<center>L'acide propanoïque 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4" onkeyup="noVirgule(this);">
+<sub><input style = "text-align: center; background-color:rgb(51, 204, 0)" onfocus='this.value = ""' maxlength="1" size="1" onkeyup="noVirgule(this);"></sub>
+ &#9472; 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4" onkeyup="noVirgule(this);">
+<sub><input style = "text-align: center; background-color:rgb(51, 204, 0)" onfocus='this.value = ""' maxlength="1" size="1" onkeyup="noVirgule(this);"></sub>
+ &#9472; 
+ <input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4" onkeyup="noVirgule(this);">
+<sub><input style = "text-align: center; background-color:rgb(51, 204, 0)" onfocus='this.value = ""' maxlength="1" size="1" onkeyup="noVirgule(this);"></sub>
+ &#9472; 
+ <input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4" onkeyup="noVirgule(this);">
+<sub><input style = "text-align: center; background-color:rgb(51, 204, 0)" onfocus='this.value = ""' maxlength="1" size="1" onkeyup="noVirgule(this);"></sub>
+<br><br>
+Le méthanol
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4" onkeyup="noVirgule(this);">
+<sub><input style = "text-align: center; background-color:rgb(51, 204, 0)" onfocus='this.value = ""' maxlength="1" size="1" onkeyup="noVirgule(this);"></sub>
+ &#9472; 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4" onkeyup="noVirgule(this);">
+<sub><input style = "text-align: center; background-color:rgb(51, 204, 0)" onfocus='this.value = ""' maxlength="1" size="1" onkeyup="noVirgule(this);"></sub>
+ &#9472; 
+ <input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4" onkeyup="noVirgule(this);">
+<sub><input style = "text-align: center; background-color:rgb(51, 204, 0)" onfocus='this.value = ""' maxlength="1" size="1" onkeyup="noVirgule(this);"></sub>
+ &#9472; 
+ <input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4" onkeyup="noVirgule(this);">
+<sub><input style = "text-align: center; background-color:rgb(51, 204, 0)" onfocus='this.value = ""' maxlength="1" size="1" onkeyup="noVirgule(this);"></sub></center>
+</form><br>
+<center><p class="consigne">b)	Écrire l’équation de la réaction d’estérification :<rouge>( On écrira d'abord l'acide, 
+puis l'alcool et l'ester en appliquant les mêmes consignes que précédemment.) </rouge>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction4()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_esterification.html#aide_esterification_4')" type="button"> 
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form4">
+<center><input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4" onkeyup="noVirgule(this);">
+<sub><input style = "text-align: center; background-color:rgb(51, 204, 0)" onfocus='this.value = ""' maxlength="1" size="1" onkeyup="noVirgule(this);"></sub>
+ &#9472; 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4" onkeyup="noVirgule(this);">
+<sub><input style = "text-align: center; background-color:rgb(51, 204, 0)" onfocus='this.value = ""' maxlength="1" size="1" onkeyup="noVirgule(this);"></sub>
+ &#9472; 
+ <input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4" onkeyup="noVirgule(this);">
+<sub><input style = "text-align: center; background-color:rgb(51, 204, 0)" onfocus='this.value = ""' maxlength="1" size="1" onkeyup="noVirgule(this);"></sub>
+ &#9472; 
+ <input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4" onkeyup="noVirgule(this);">
+<sub><input style = "text-align: center; background-color:rgb(51, 204, 0)" onfocus='this.value = ""' maxlength="1" size="1" onkeyup="noVirgule(this);"></sub>
+&nbsp;&nbsp;<grand>+</grand>&nbsp;&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4" onkeyup="noVirgule(this);">
+<sub><input style = "text-align: center; background-color:rgb(51, 204, 0)" onfocus='this.value = ""' maxlength="1" size="1" onkeyup="noVirgule(this);"></sub>
+ &#9472; 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4" onkeyup="noVirgule(this);">
+<sub><input style = "text-align: center; background-color:rgb(51, 204, 0)" onfocus='this.value = ""' maxlength="1" size="1" onkeyup="noVirgule(this);"></sub>
+ &#9472; 
+ <input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4" onkeyup="noVirgule(this);">
+<sub><input style = "text-align: center; background-color:rgb(51, 204, 0)" onfocus='this.value = ""' maxlength="1" size="1" onkeyup="noVirgule(this);"></sub>
+ &#9472; 
+ <input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4" onkeyup="noVirgule(this);">
+<sub><input style = "text-align: center; background-color:rgb(51, 204, 0)" onfocus='this.value = ""' maxlength="1" size="1" onkeyup="noVirgule(this);"></sub>
+&nbsp;&nbsp;<grand>&#8594;</grand>&nbsp;&nbsp;<br>
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4" onkeyup="noVirgule(this);">
+<sub><input style = "text-align: center; background-color:rgb(51, 204, 0)" onfocus='this.value = ""' maxlength="1" size="1" onkeyup="noVirgule(this);"></sub>
+ &#9472; 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4" onkeyup="noVirgule(this);">
+<sub><input style = "text-align: center; background-color:rgb(51, 204, 0)" onfocus='this.value = ""' maxlength="1" size="1" onkeyup="noVirgule(this);"></sub>
+ &#9472; 
+ <input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4" onkeyup="noVirgule(this);">
+<sub><input style = "text-align: center; background-color:rgb(51, 204, 0)" onfocus='this.value = ""' maxlength="1" size="1" onkeyup="noVirgule(this);"></sub>
+ &#9472; 
+ <input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4" onkeyup="noVirgule(this);">
+<sub><input style = "text-align: center; background-color:rgb(51, 204, 0)" onfocus='this.value = ""' maxlength="1" size="1" onkeyup="noVirgule(this);"></sub>
+&nbsp;&nbsp;<grand>+</grand>&nbsp;&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4" onkeyup="noVirgule(this);">
+<sub><input style = "text-align: center; background-color:rgb(51, 204, 0)" onfocus='this.value = ""' maxlength="1" size="1" onkeyup="noVirgule(this);"></sub>
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4" onkeyup="noVirgule(this);">
+<sub><input style = "text-align: center; background-color:rgb(51, 204, 0)" onfocus='this.value = ""' maxlength="1" size="1" onkeyup="noVirgule(this);"></sub>
+ </form><br>
+<center><p class="consigne">c)	Nommer l’ester formé. Quel est sa formule brute ?
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction5()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_esterification.html#aide_esterification_5')" type="button"> 
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form5">
+<center>L’ester formé est <select name = 'sol4'><option value = 'sol40'></option>
+<option value = 'sol41'>de méthyle</option><option value = 'sol42'>d'éthyle</option>
+<option value = 'sol43'>de propyle</option><option value = 'sol44'>de butyle</option>
+<option value = 'sol45'>de pentyle</option><option value = 'sol46'>le méthanoate</option>
+<option value = 'sol47'>l'éthanoate</option><option value = 'sol48'>le propanoate</option>
+<option value = 'sol49'>le butanoate</option><option value = 'sol410'>le pentanoate</option></select>
+<select name = 'sol4'><option value = 'sol40'></option>
+<option value = 'sol41'>de méthyle</option><option value = 'sol42'>d'éthyle</option>
+<option value = 'sol43'>de propyle</option><option value = 'sol44'>de butyle</option>
+<option value = 'sol45'>de pentyle</option><option value = 'sol46'>le méthanoate</option>
+<option value = 'sol47'>l'éthanoate</option><option value = 'sol48'>le propanoate</option>
+<option value = 'sol49'>le butanoate</option><option value = 'sol410'>le pentanoate</option></select> 
+dont la formule brute est <input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2" onkeyup="noVirgule(this);">
+<sub><input style = "text-align: center; background-color:rgb(51, 204, 0)" onfocus='this.value = ""' maxlength="1" size="1" onkeyup="noVirgule(this);"></sub>
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2" onkeyup="noVirgule(this);">
+<sub><input style = "text-align: center; background-color:rgb(51, 204, 0)" onfocus='this.value = ""' maxlength="1" size="1" onkeyup="noVirgule(this);"></sub>
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2" onkeyup="noVirgule(this);">
+<sub><input style = "text-align: center; background-color:rgb(51, 204, 0)" onfocus='this.value = ""' maxlength="1" size="1" onkeyup="noVirgule(this);"></sub>.</center>
+</form><br>
+<center><p class="consigne">d)	Les pictogrammes présents sur l’étiquette d’un flacon de méthanol sont les suivants: Répondre aux questions. 
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction6()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_esterification.html#aide_esterification_6')" type="button"> 
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form6">
+<center><img  src="images/Pictogrammes.JPG" alt="Pictogrammes.JPG" id="Pictogrammes"></center><br><br>
+Que représentent-ils ? Quelles précautions doit-on prendre pour effectuer la manipulation ? <rouge>Donner les 
+caractéristique des pictogrammes dans l'ordre d'apparition.</rouge><br><br>
+Les pictogrammes signifient que le méthanol est  <select name = 'sol5'><option value = 'sol50'></option>
+<option value = 'sol51'>explosif</option><option value = 'sol52'>inflammable</option>
+<option value = 'sol53'>un comburant</option><option value = 'sol54'>un gaz sous pression</option>
+<option value = 'sol55'>corrosif</option><option value = 'sol56'>toxique</option>
+<option value = 'sol57'>toxique et irritant</option><option value = 'sol58'>cancérogène</option>
+<option value = 'sol59'>dangereux pour le milieu aquatique</option></select>  et 
+<select name = 'sol5'><option value = 'sol50'></option>
+<option value = 'sol51'>explosif</option><option value = 'sol52'>inflammable</option>
+<option value = 'sol53'>un comburant</option><option value = 'sol54'>un gaz sous pression</option>
+<option value = 'sol55'>corrosif</option><option value = 'sol56'>toxique</option>
+<option value = 'sol57'>toxique et irritant</option><option value = 'sol58'>cancérogène</option>
+<option value = 'sol59'>dangereux pour le milieu aquatique</option></select>, qu’il est 
+<select name = 'sol5'><option value = 'sol50'></option>
+<option value = 'sol51'>explosif</option><option value = 'sol52'>inflammable</option>
+<option value = 'sol53'>un comburant</option><option value = 'sol54'>un gaz sous pression</option>
+<option value = 'sol55'>corrosif</option><option value = 'sol56'>toxique</option>
+<option value = 'sol57'>toxique et irritant</option><option value = 'sol58'>cancérogène</option>
+<option value = 'sol59'>dangereux pour le milieu aquatique</option></select>. Il faut donc travailler 
+<select name = 'sol6'><option value = 'sol60'></option>
+<option value = 'sol61'>avec des lunettes</option><option value = 'sol62'>sous la hotte</option>
+<option value = 'sol63'>avec un casque</option><option value = 'sol64'>avec des gants</option>
+<option value = 'sol65'>avec des chaussures de sécurité</option><option value = 'sol66'>avec un masque</option>
+<option value = 'sol67'>avec une charlotte</option><option value = 'sol68'>en marchant</option>
+<option value = 'sol69'>avec une blouse</option></select>, 
+<select name = 'sol6'><option value = 'sol60'></option>
+<option value = 'sol61'>avec des lunettes</option><option value = 'sol62'>sous la hotte</option>
+<option value = 'sol63'>avec un casque</option><option value = 'sol64'>avec des gants</option>
+<option value = 'sol65'>avec des chaussures de sécurité</option><option value = 'sol66'>avec un masque</option>
+<option value = 'sol67'>avec une charlotte</option><option value = 'sol68'>en marchant</option>
+<option value = 'sol69'>avec une blouse</option></select>, 
+<select name = 'sol6'><option value = 'sol60'></option>
+<option value = 'sol61'>avec des lunettes</option><option value = 'sol62'>sous la hotte</option>
+<option value = 'sol63'>avec un casque</option><option value = 'sol64'>avec des gants</option>
+<option value = 'sol65'>avec des chaussures de sécurité</option><option value = 'sol66'>avec un masque</option>
+<option value = 'sol67'>avec une charlotte</option><option value = 'sol68'>en marchant</option>
+<option value = 'sol69'>avec une blouse</option></select>.
+</form><br>
+</h3>
+<center><sommaire><a href= "Esterification_action.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<br><br><br><br><br><br><br><br><br><br><br>
+</body>
+</html>

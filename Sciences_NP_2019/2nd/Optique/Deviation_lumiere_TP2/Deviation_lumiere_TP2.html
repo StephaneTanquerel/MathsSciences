@@ -1,0 +1,477 @@
+﻿<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html lang="fr">
+<?xml version="1.0" encoding="utf-8"?> 
+<head>
+ <meta charset="utf-8" />
+        <link rel="stylesheet" href="Style_Deviation_lumiere_TP2.css" />
+  <title>La déviation de la lumière: T.P. N°2.</title>
+
+  <script type="text/javascript">
+   
+  function OnDragStart (target, evt)
+    {
+      evt.dataTransfer.effectAllowed = "copy";
+      evt.dataTransfer.setData("IdElement", target.id);
+      return false;
+    } 
+    function OnDropTarget (target, evt) {
+      var id = evt.dataTransfer.getData("IdElement");
+	  evt.dataTransfer.dropEffect = "copy";
+	  target.replaceChild(document.getElementById(id).cloneNode(true), target.childNodes[0]);
+	  evt.preventDefault();
+      return false;  
+    }
+	function OnBadDropTarget(target, evt) {
+      var id = evt.dataTransfer.getData("IdElement");
+      evt.dataTransfer.dropEffect = "copy";
+      //alert("vous ne pouvez pas le déposer ici");
+      evt.preventDefault();
+      return false;  
+    }
+	function OnDropTargetOutils (target, evt){
+    	var image = new Image();
+    	image.src = localStorage.getItem('SrcCarte');
+    	image.id = localStorage.getItem('IdCarte');
+     	target.replaceChild(image, target.childNodes[0]);
+      	evt.preventDefault();
+      	return false;  
+    }
+  
+function OuvrirFenetre(page) 
+	{
+	window.open(page,"popup","scrollbars=yes,left=300,width=400,height=500,");
+	}
+function fermer() { 
+	opener=self; 
+	self.close(); 
+	} 
+  
+function FuncBtnOver(Btn){
+if (Btn.className != 'FuncButtonDown'){Btn.className = 'FuncButtonUp';}
+}
+function FuncBtnOut(Btn){
+Btn.className = 'FuncButton';
+}
+function FuncBtnDown(Btn){
+Btn.className = 'FuncButtonDown';
+}
+function noVirgule(obj)
+{
+obj.value=obj.value.replace(/,/g,'.');
+obj.value=obj.value.replace(/ /g,'');
+}
+
+function correction1(){
+		if ((document.form1.elements[1].value >= 5) && (document.form1.elements[1].value <= 9))
+		{document.form1.elements[1].style.color ="black"}
+		else {document.form1.elements[1].style.color ="red"};
+		if ((document.form1.elements[2].value >= 11) && (document.form1.elements[2].value <= 15)) 
+		{document.form1.elements[2].style.color ="black"}
+		else {document.form1.elements[2].style.color ="red"};
+		if ((document.form1.elements[3].value >= 17) && (document.form1.elements[3].value <= 21))
+		{document.form1.elements[3].style.color ="black"}
+		else {document.form1.elements[3].style.color ="red"};
+		if ((document.form1.elements[4].value >= 23) && (document.form1.elements[4].value <= 27))
+		{document.form1.elements[4].style.color ="black"}
+		else {document.form1.elements[4].style.color ="red"};
+		if ((document.form1.elements[5].value >= 28) && (document.form1.elements[5].value <= 32))
+		{document.form1.elements[5].style.color ="black"}
+		else {document.form1.elements[5].style.color ="red"};
+		if ((document.form1.elements[6].value >= 33) && (document.form1.elements[6].value <= 37))
+		{document.form1.elements[6].style.color ="black"}
+		else {document.form1.elements[6].style.color ="red"};
+		if ((document.form1.elements[1].value >= 5) && (document.form1.elements[1].value <= 9)
+		&& (document.form1.elements[2].value >= 11) && (document.form1.elements[2].value <= 15)	
+		&& (document.form1.elements[3].value >= 17) && (document.form1.elements[3].value <= 21)
+		&& (document.form1.elements[4].value >= 23) && (document.form1.elements[4].value <= 27)
+		&& (document.form1.elements[5].value >= 28) && (document.form1.elements[5].value <= 32)
+		&& (document.form1.elements[6].value >= 33) && (document.form1.elements[6].value <= 37)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction2(){
+		if (document.form1.elements[8].value == 0.174) {document.form1.elements[8].style.color ="black"}
+		else {document.form1.elements[8].style.color ="red"};
+		if (document.form1.elements[9].value == 0.342) {document.form1.elements[9].style.color ="black"}
+		else {document.form1.elements[9].style.color ="red"};
+		if (document.form1.elements[10].value == 0.5) {document.form1.elements[10].style.color ="black"}
+		else {document.form1.elements[10].style.color ="red"};
+		if (document.form1.elements[11].value == 0.643) {document.form1.elements[11].style.color ="black"}
+		else {document.form1.elements[11].style.color ="red"};
+		if (document.form1.elements[12].value == 0.766) {document.form1.elements[12].style.color ="black"}
+		else {document.form1.elements[12].style.color ="red"};
+		if (document.form1.elements[13].value == 0.866) {document.form1.elements[13].style.color ="black"}
+		else {document.form1.elements[13].style.color ="red"};
+		if ((document.form1.elements[8].value == 0.174) && (document.form1.elements[9].value == 0.342)
+		&& (document.form1.elements[10].value == 0.5) && (document.form1.elements[11].value == 0.643)
+		&& (document.form1.elements[12].value == 0.766) && (document.form1.elements[13].value == 0.866)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction3(){
+		if ((document.form1.elements[15].value >= 0.087) && (document.form1.elements[15].value <= 0.156))
+		{document.form1.elements[15].style.color ="black"}
+		else {document.form1.elements[15].style.color ="red"};
+		if ((document.form1.elements[16].value >= 0.191) && (document.form1.elements[16].value <= 0.259)) 
+		{document.form1.elements[16].style.color ="black"}
+		else {document.form1.elements[16].style.color ="red"};
+		if ((document.form1.elements[17].value >= 0.293) && (document.form1.elements[17].value <= 0.342))
+		{document.form1.elements[17].style.color ="black"}
+		else {document.form1.elements[17].style.color ="red"};
+		if ((document.form1.elements[18].value >= 0.391) && (document.form1.elements[18].value <= 0.454))
+		{document.form1.elements[18].style.color ="black"}
+		else {document.form1.elements[18].style.color ="red"};
+		if ((document.form1.elements[19].value >= 0.469) && (document.form1.elements[19].value <= 0.53))
+		{document.form1.elements[19].style.color ="black"}
+		else {document.form1.elements[19].style.color ="red"};
+		if ((document.form1.elements[20].value >= 0.545) && (document.form1.elements[20].value <= 0.602))
+		{document.form1.elements[20].style.color ="black"}
+		else {document.form1.elements[20].style.color ="red"};
+		if ((document.form1.elements[15].value >= 0.087) && (document.form1.elements[15].value <= 0.156)
+		&& (document.form1.elements[16].value >= 0.191) && (document.form1.elements[16].value <= 0.259)	
+		&& (document.form1.elements[17].value >= 0.293) && (document.form1.elements[17].value <= 0.342)
+		&& (document.form1.elements[18].value >= 0.391) && (document.form1.elements[18].value <= 0.454)
+		&& (document.form1.elements[19].value >= 0.469) && (document.form1.elements[19].value <= 0.53)
+		&& (document.form1.elements[20].value >= 0.545) && (document.form1.elements[20].value <= 0.602)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction4(){
+		if ((document.form1.elements[22].value >= 1.115) && (document.form1.elements[22].value <= 2))
+		{document.form1.elements[22].style.color ="black"}
+		else {document.form1.elements[22].style.color ="red"};
+		if ((document.form1.elements[23].value >= 1.32) && (document.form1.elements[23].value <= 1.79)) 
+		{document.form1.elements[23].style.color ="black"}
+		else {document.form1.elements[23].style.color ="red"};
+		if ((document.form1.elements[24].value >= 1.462) && (document.form1.elements[24].value <= 1.706))
+		{document.form1.elements[24].style.color ="black"}
+		else {document.form1.elements[24].style.color ="red"};
+		if ((document.form1.elements[25].value >= 1.416) && (document.form1.elements[25].value <= 1.645))
+		{document.form1.elements[25].style.color ="black"}
+		else {document.form1.elements[25].style.color ="red"};
+		if ((document.form1.elements[26].value >= 1.445) && (document.form1.elements[26].value <= 1.633))
+		{document.form1.elements[26].style.color ="black"}
+		else {document.form1.elements[26].style.color ="red"};
+		if ((document.form1.elements[27].value >= 1.439) && (document.form1.elements[27].value <= 1.589))
+		{document.form1.elements[27].style.color ="black"}
+		else {document.form1.elements[27].style.color ="red"};
+		if ((document.form1.elements[22].value >= 1.115) && (document.form1.elements[22].value <= 2)
+		&& (document.form1.elements[23].value >= 1.32) && (document.form1.elements[23].value <= 1.79)	
+		&& (document.form1.elements[24].value >= 1.462) && (document.form1.elements[24].value <= 1.706)
+		&& (document.form1.elements[25].value >= 1.416) && (document.form1.elements[25].value <= 1.645)
+		&& (document.form1.elements[26].value >= 1.445) && (document.form1.elements[26].value <= 1.633)
+		&& (document.form1.elements[27].value >= 1.439) && (document.form1.elements[27].value <= 1.589)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}		
+function correction5(){
+		if (document.form1.elements[29].value == 0.174) {document.form1.elements[29].style.color ="black"}
+		else {document.form1.elements[29].style.color ="red"};
+		if (document.form1.elements[30].value == 0.342) {document.form1.elements[30].style.color ="black"}
+		else {document.form1.elements[30].style.color ="red"};
+		if (document.form1.elements[31].value == 0.5) {document.form1.elements[31].style.color ="black"}
+		else {document.form1.elements[31].style.color ="red"};
+		if (document.form1.elements[32].value == 0.643) {document.form1.elements[32].style.color ="black"}
+		else {document.form1.elements[32].style.color ="red"};
+		if (document.form1.elements[33].value == 0.766) {document.form1.elements[33].style.color ="black"}
+		else {document.form1.elements[33].style.color ="red"};
+		if (document.form1.elements[34].value == 0.866) {document.form1.elements[34].style.color ="black"}
+		else {document.form1.elements[34].style.color ="red"};
+		if ((document.form1.elements[29].value == 0.174) && (document.form1.elements[30].value == 0.342)
+		&& (document.form1.elements[31].value == 0.5) && (document.form1.elements[32].value == 0.643)
+		&& (document.form1.elements[33].value == 0.766) && (document.form1.elements[34].value == 0.866)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction6(){
+		if ((document.form1.elements[36].value >= 0.131) && (document.form1.elements[36].value <= 0.234))
+		{document.form1.elements[36].style.color ="black"}
+		else {document.form1.elements[36].style.color ="red"};
+		if ((document.form1.elements[37].value >= 0.287) && (document.form1.elements[37].value <= 0.389)) 
+		{document.form1.elements[37].style.color ="black"}
+		else {document.form1.elements[37].style.color ="red"};
+		if ((document.form1.elements[38].value >= 0.44) && (document.form1.elements[38].value <= 0.513))
+		{document.form1.elements[38].style.color ="black"}
+		else {document.form1.elements[38].style.color ="red"};
+		if ((document.form1.elements[39].value >= 0.587) && (document.form1.elements[39].value <= 0.681))
+		{document.form1.elements[39].style.color ="black"}
+		else {document.form1.elements[39].style.color ="red"};
+		if ((document.form1.elements[40].value >= 0.704) && (document.form1.elements[40].value <= 0.795))
+		{document.form1.elements[40].style.color ="black"}
+		else {document.form1.elements[40].style.color ="red"};
+		if ((document.form1.elements[41].value >= 0.818) && (document.form1.elements[41].value <= 0.903))
+		{document.form1.elements[41].style.color ="black"}
+		else {document.form1.elements[41].style.color ="red"};
+		if ((document.form1.elements[36].value >= 0.131) && (document.form1.elements[36].value <= 0.234)
+		&& (document.form1.elements[37].value >= 0.287) && (document.form1.elements[37].value <= 0.389)	
+		&& (document.form1.elements[38].value >= 0.44) && (document.form1.elements[38].value <= 0.513)
+		&& (document.form1.elements[39].value >= 0.587) && (document.form1.elements[39].value <= 0.681)
+		&& (document.form1.elements[40].value >= 0.704) && (document.form1.elements[40].value <= 0.795)
+		&& (document.form1.elements[41].value >= 0.818) && (document.form1.elements[41].value <= 0.903)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction7(){
+		if ((document.form2.elements[0].value >= 1.366) && (document.form2.elements[0].value <= 1.727))
+		{document.form2.elements[0].style.color ="black"}
+		else {document.form2.elements[0].style.color ="red"};
+		if (document.form2.elements[1].value == "ex32") {document.form2.elements[1].style.color ="black"}
+		else {document.form2.elements[1].style.color ="red"};
+		if (document.form2.elements[2].value == "ex34") {document.form2.elements[2].style.color ="black"}
+		else {document.form2.elements[2].style.color ="red"};
+		if (document.form2.elements[3].value == "ex36") {document.form2.elements[3].style.color ="black"}
+		else {document.form2.elements[3].style.color ="red"};
+		if ((document.form2.elements[0].value >= 1.366) && (document.form2.elements[0].value <= 1.727)
+		&& (document.form2.elements[1].value == "ex32") && (document.form2.elements[2].value == "ex34")	
+		&& (document.form2.elements[3].value == "ex36")){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+
+		
+  </script>
+  
+</head>
+<body onload="cache()" ondragover="return false" ondrop="OnBadDropTarget(this, event);" >
+<header>Déviation de la lumière: T.P. N°2: Vérifier les lois de la réfraction .
+<h1>Auteurs: Daniel GENELLE (Maths-Sciences) &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(Optimisé pour Mozilla Firefox.)&nbsp;&nbsp;
+	<div id="fermer"><input value="Fermer cette feuille de cours en action." onclick="window.close()"  type="button"></div>
+	</h1 >
+</header>
+
+<center><p class="consigne">Pour pouvoir lire les mots de vocabulaire cachés (fond jaune), il suffit de passer la souris sur le mot.<br>
+</center></p>
+<h3>
+<sommaire><a href= "Deviation_lumiere_TP2.html#Part1">I)	Ojectif:</a></sommaire><br>
+<sommaire><a href= "Deviation_lumiere_TP2.html#Part2">II)	Matériel:</a></sommaire><br>
+<sommaire><a href= "Deviation_lumiere_TP2.html#Part3">III) Données :</a></sommaire><br>
+<sommaire><a href= "Deviation_lumiere_TP2.html#Part4">IV)	Protocole expérimental :</a></sommaire><br>
+<sommaire><a href= "Deviation_lumiere_TP2.html#Part5">V) Observations :</a></sommaire><br>
+<sommaire><a href= "Deviation_lumiere_TP2.html#Part6">VI)	Explications :</a></sommaire><br>
+<br>
+Site d'entrainement <a href="http://phet.colorado.edu/sims/html/bending-light/latest/bending-light_fr.html" title="La déviation de la lumière" target="_blank">La déviation de la lumière</a><br>
+Il faut utiliser ce site de l'Université du Colorado qui fournit des simulations interractives pour les sciences et pour les maths. Ce site nous permettra de faire l'expérimentation.<br><br>
+</h3>
+<div id = "Part1">
+<h2><souligne>I)	Objectif :</souligne></h2>
+</div>
+<h3>
+L’objectif de ce T.P. est de vérifier les lois de la réfraction. On vérifiera dans ce T.P. la seconde loi de la réfraction.<br><br>
+</h3>
+<div id = "Part2">
+<h2><souligne>II)	Matériel :</souligne></h2>
+</div>
+<h3>
+Une source lumineuse<br>
+Un disque gradué<br>
+Un demi-cylindre transparent en verre. (Le plexiglas n'étant pas prévu dans le simulateur)<br><br>
+Pour le travail en ligne: <a href="http://phet.colorado.edu/sims/html/bending-light/latest/bending-light_fr.html" title="La déviation de la lumière" target="_blank">La déviation de la lumière</a><br><br>
+</h3>
+<div id = "Part3">
+<h2><souligne>III) Données :</souligne></h2>
+</div>
+<h3>
+<decale2><u>a)	Première loi de la réfraction : </u></decale2><br><br>
+Le rayon incident, le rayon réfracté et la normale à la surface réfléchissante au point d’incidence I sont dans un 
+même plan.<br><br>
+<decale2><u>b)	Seconde loi de la réfraction : </u></decale2><br><br>
+Les sinus des angles d’incidence et de réfraction sont inversement proportionnels au indices de réfraction n<sub>1</sub> et 
+n<sub>2</sub> des milieux de propagation.<br><br>
+<center><table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">sin i<br>&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; ">sin r</td>
+		</tr>
+</table> = <table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">n<sub>2</sub><br>&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; ">n<sub>1</sub></td>
+		</tr>
+</table>.</center><br><br>
+</h3>
+<div id = "Part4">
+<h2><souligne>IV)	Protocole expérimental :</souligne></h2>
+</div>
+<h3>
+Il faut lancer l'application : <a href="http://phet.colorado.edu/sims/html/bending-light/latest/bending-light_fr.html" title="La déviation de la lumière" target="_blank">La déviation de la lumière</a> et choisir Intro.<br><br>
+<center><img  src="images/Intro.JPG" alt="Intro.JPG" id="Intro"></center><br><br>
+Le premier milieu est l'air, on voudrait que le deuxième milieu soit le verre.<rouge>Pour les étapes 1 à 4 on se réfère au schéma ci-dessous.)</rouge><br>
+<u>Etape 1:</u> On sélectionne le matériau du second milieu pour que celui-ci soit du verre. <br>
+<u>Etape 2:</u> On déplace le raporteur pour que la base (ligne des 90°) soit sur le dioptre. La ligne passant par les 0° doit se située sur la normale au dioptre.<br>
+<u>Etape 3:</u> On allume la source lumineuse.<br>
+On obtient trois rayons, un rayon incident i, un rayon réfléchi i' et un rayon réfracté r.<br>
+<u>Etape 4:</u> On déplace le lazer de façon à obtenir un angle incident i = 10°.(Ceci permet de controler le bon placement du rapporteur en regardant l'angle du rayon réfléchi.)<br><br>
+<center><img  src="images/Etape1.JPG" alt="Etape1.JPG" id="Etape1"></center><br><br>
+Mesurer de façon très précise les angles réfractés pour les valeurs demandées dans le tableau puis faire les calculs. 
+Pour calculer les sinus, on utilise la fonction sinus de sa calculatrice. <rouge>Il faut cependant verifier que celle-ci est bien en degrés (voir ci-dessous).</rouge><br><br>
+<center><img  src="images/Calculatrice.JPG" alt="Calculatrice.JPG" id="Calculatrice"></center><br><br>
+<rouge><u>Aide:</u> Il n'est pas évident avec le logiciel de se positionner exactement sur un angle, pensez que l'angle réfléchi a la même valeur que l'angle incident. 
+Il est plus facile d'observer la position du rayon en regardant l'angle réfléchi...</rouge>
+</h3>
+<div id = "Part5">
+<h2><souligne>V)	Observation :</souligne></h2>
+</div>
+<h3>
+L’indice de réfraction de l’air est n<sub>1</sub> = 1, celui du verre est n<sub>2</sub> = 1,5.<br><br>
+<center><p class="consigne">Remplir le tableau suivant donnant l'angle réfracté r à partir de l'angle incident i, 
+puis faire les calculs.&nbsp;&nbsp;<rouge>(Attention à la précision, ne mettre que des nombres dans le tableau. Un bouton correction permettra de corriger chaque ligne.)</rouge>
+&nbsp;&nbsp;&nbsp;&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_Deviation_lumiere_TP2.html#aide_Deviation_lumière_TP2_1')" type="button">
+ <rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form1">
+<center><table border="1" cellpadding="2" cellspacing="2" >
+<tr>
+<th>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</th>
+<th>&nbsp;&nbsp;&nbsp;i (en degré)&nbsp;&nbsp;&nbsp;</th>
+<td align="center">&nbsp;&nbsp;&nbsp;10&nbsp;&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;&nbsp;20&nbsp;&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;&nbsp;30&nbsp;&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;&nbsp;40&nbsp;&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;&nbsp;50&nbsp;&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;&nbsp;60&nbsp;&nbsp;&nbsp;</td>
+</tr>
+<tr>
+<th><input value="Correction" onclick="correction1()" type="button"></th>
+<th>&nbsp;&nbsp;&nbsp;r (en degré)&nbsp;&nbsp;&nbsp;</th>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+</tr>
+<tr>
+<th><input value="Correction" onclick="correction2()" type="button"></th>
+<th>&nbsp;&nbsp;&nbsp;sin i <rouge>(au millième)</rouge>&nbsp;&nbsp;&nbsp;</th>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+</tr>
+<tr>
+<th><input value="Correction" onclick="correction3()" type="button"></th>
+<th>&nbsp;&nbsp;&nbsp;sin r <rouge>(au millième)</rouge>&nbsp;&nbsp;&nbsp;</th>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+</tr>
+<tr>
+<th><input value="Correction" onclick="correction4()" type="button"></th>
+<th>&nbsp;&nbsp;&nbsp;<table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px;background-color:silver;">sin i<br>&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ;background-color:silver; ">sin r</td>
+		</tr>
+</table> <rouge>(au millième)</rouge>&nbsp;&nbsp;&nbsp;</th>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+</tr>
+<tr>
+<th><input value="Correction" onclick="correction5()" type="button"></th>
+<th>&nbsp;&nbsp;&nbsp;n<sub>1</sub> x sin i <rouge>(au millième)</rouge>&nbsp;&nbsp;&nbsp;</th>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+</tr>
+<tr>
+<th><input value="Correction" onclick="correction6()" type="button"></th>
+<th>&nbsp;&nbsp;&nbsp;n<sub>2</sub> x sin r <rouge>(au millième)</rouge>&nbsp;&nbsp;&nbsp;</th>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+</tr>
+</table></form></center><br><br>
+<center><p class="consigne">Compléter les phrases.&nbsp;&nbsp;<rouge>(Attention à la précision.)</rouge>
+&nbsp;&nbsp;&nbsp;&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<input value="Correction" onclick="correction7()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_Deviation_lumiere_TP2.html#aide_Deviation_lumière_TP2_2')" type="button">
+ <rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form2">
+Calculer la moyenne des rapports <table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px;">sin i<br>&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; ">sin r</td>
+		</tr>
+</table>, que peut-on dire de ces rapports ? <br><br>
+Le rapport <table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px;">sin i<br>&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; ">sin r</td>
+		</tr>
+</table> moyen = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> <rouge>(Arrondir au millième)</rouge>. 
+Aux erreurs de mesures près, le rapport moyen <table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px;">sin i<br>&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; ">sin r</td>
+		</tr>
+</table> est <select name = 'ex3'> <option value = 'ex30'></option> <option value = 'ex31'> trés différent de</option>
+<option value = 'ex32'>pratiquement égal à</option></select>  1,5. <br><br>
+Que peut-on dire des produits n<sub>1</sub> x sin i et n<sub>2</sub> x sin r ?<br><br>
+Aux erreurs de mesures près, les produits n<sub>1</sub> x sin i et n<sub>2</sub> x sin r sont <select name = 'ex3'> <option value = 'ex30'></option> <option value = 'ex33'> trés différents</option>
+<option value = 'ex34'>pratiquement égaux</option></select>.<br><br>
+<u>En conclusion,</u> si l'on suppose ne pas avoir fait d'erreur, il est possible de dire que les produits n<sub>1</sub> x sin i et n<sub>2</sub> x sin r sont 
+ <select name = 'ex3'> <option value = 'ex30'></option> <option value = 'ex35'>différents</option>
+<option value = 'ex36'>égaux</option></select>.<br><br>
+</form>
+</h3>
+<div id = "Part6">
+<h2><souligne>VI)	Explication :</souligne></h2>
+</div>
+<h3>
+Les sinus des angles d’incidences i et de réfraction r sont inversement <span class="rouge">proportionnels</span> aux indices de réfraction 
+n<sub>1</sub> et n<sub>2</sub> des milieux de propagation, donc <table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px;">sin i<br>&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; ">sin r</td>
+		</tr>
+</table> = <table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px;">n<sub>2</sub><br>&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; ">n<sub>1</sub></td>
+		</tr>
+</table>.<br><br>
+<grand>&#9786;</grand>Lorsqu’un rayon lumineux traverse un milieu moins réfringent d’indice n<sub>1</sub> vers un milieu plus réfringent d’indice n<sub>2</sub>, on obtient la relation entre les deux milieux, l’angle d’incidence i et l’angle de réfraction r:<br><br>
+<center><span class="rouge">n<sub>1</sub> x sin i = n<sub>2</sub> x sin r</span><br><br>
+<img  src="images/Conclusion.JPG" alt="Conclusion.JPG" id="Conclusion"></center> 
+
+
+
+
+<br><br><br><br><br><br><br><br><br>
+</body>
+</html>

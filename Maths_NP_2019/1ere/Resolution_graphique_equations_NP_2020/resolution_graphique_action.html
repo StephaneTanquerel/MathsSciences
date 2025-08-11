@@ -1,0 +1,456 @@
+﻿<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html lang="fr">
+<?xml version="1.0" encoding="utf-8"?> 
+<head>
+ <meta charset="utf-8" />
+        <link rel="stylesheet" href="Style_resolution_graphique.css" />
+  <title> Résolution graphique d'équations et d'inéquations.</title>
+
+  <script type="text/javascript">
+   
+  function OnDragStart (target, evt)
+    {
+      evt.dataTransfer.effectAllowed = "copy";
+      evt.dataTransfer.setData("IdElement", target.id);
+      return false;
+    } 
+    function OnDropTarget (target, evt) {
+      var id = evt.dataTransfer.getData("IdElement");
+      evt.dataTransfer.dropEffect = "copy";
+      target.replaceChild(document.getElementById(id).cloneNode(true), target.childNodes[0]);
+      evt.preventDefault();
+      return false;  
+    }
+    function OnDropTargetOutils (target, evt){
+    	var image = new Image();
+    	image.src = localStorage.getItem('SrcCarte');
+    	image.id = localStorage.getItem('IdCarte');
+     	target.replaceChild(image, target.childNodes[0]);
+      	evt.preventDefault();
+      	return false;  
+    } 
+  
+function OuvrirFenetre(page) 
+	{
+	window.open(page,"popup","scrollbars=yes,left=50,width=400,height=500,");
+	}
+function fermer() { 
+	opener=self; 
+	self.close(); 
+	} 
+  
+function FuncBtnOver(Btn){
+if (Btn.className != 'FuncButtonDown'){Btn.className = 'FuncButtonUp';}
+}
+function FuncBtnOut(Btn){
+Btn.className = 'FuncButton';
+}
+function FuncBtnDown(Btn){
+Btn.className = 'FuncButtonDown';
+}
+function noVirgule(obj)
+{
+obj.value=obj.value.replace(/,/g,'.');
+obj.value=obj.value.replace(/ /g,'');
+}
+
+
+function correction1(){
+		if (document.form1.elements[0].value == 12) {document.form1.elements[0].style.color ="black"}
+		else {document.form1.elements[0].style.color ="red"};
+		if (document.form1.elements[1].value == "") {document.form1.elements[1].style.color ="black"}
+		else {document.form1.elements[1].style.color ="red"};
+		if (document.form1.elements[2].value == "") {document.form1.elements[2].style.color ="black"}
+		else {document.form1.elements[2].style.color ="red"};
+		if (document.form1.elements[3].value == "ex12") {document.form1.elements[3].style.color ="black"}
+		else {document.form1.elements[3].style.color ="red"};
+		if ((document.form1.elements[0].value == 12) && (document.form1.elements[1].value == "")
+		&& (document.form1.elements[2].value == "") && (document.form1.elements[3].value == "ex12")){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}	
+function correction2(){
+		if (document.form2.elements[0].value == -2) {document.form2.elements[0].style.color ="black"}
+		else {document.form2.elements[0].style.color ="red"};
+		if (document.form2.elements[1].value == "") {document.form2.elements[1].style.color ="black"}
+		else {document.form2.elements[1].style.color ="red"};
+		if (document.form2.elements[2].value == "") {document.form2.elements[2].style.color ="black"}
+		else {document.form2.elements[2].style.color ="red"};
+		if ((document.form2.elements[0].value == -2) && (document.form2.elements[1].value == "")
+		&& (document.form2.elements[2].value == "")){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}	
+function correction3(){
+		if (document.form3.elements[0].value == 2.52) {document.form3.elements[0].style.color ="black"}
+		else {document.form3.elements[0].style.color ="red"};
+		if (document.form3.elements[1].value == "") {document.form3.elements[1].style.color ="black"}
+		else {document.form3.elements[1].style.color ="red"};
+		if (document.form3.elements[2].value == "") {document.form3.elements[2].style.color ="black"}
+		else {document.form3.elements[2].style.color ="red"};
+		if ((document.form3.elements[0].value == 2.52) && (document.form3.elements[1].value == "")
+		&& (document.form3.elements[2].value == "")){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction4(){
+		if (document.form4.elements[0].value == "[") {document.form4.elements[0].style.color ="black"}
+		else {document.form4.elements[0].style.color ="red"};
+		if (document.form4.elements[1].value == 0) {document.form4.elements[1].style.color ="black"}
+		else {document.form4.elements[1].style.color ="red"};
+		if (document.form4.elements[2].value == 12) {document.form4.elements[2].style.color ="black"}
+		else {document.form4.elements[2].style.color ="red"};
+		if (document.form4.elements[3].value == "[") {document.form4.elements[3].style.color ="black"}
+		else {document.form4.elements[3].style.color ="red"};
+		if (document.form4.elements[4].value == "ex21") {document.form4.elements[4].style.color ="black"}
+		else {document.form4.elements[4].style.color ="red"};
+		if ((document.form4.elements[0].value == "[") && (document.form4.elements[1].value == 0)
+		&& (document.form4.elements[2].value == 12) && (document.form4.elements[3].value == "[")
+		&& (document.form4.elements[4].value == "ex21")){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}	
+function correction5(){
+		if (document.form5.elements[0].value == "]") {document.form5.elements[0].style.color ="black"}
+		else {document.form5.elements[0].style.color ="red"};
+		if (document.form5.elements[1].value == -1) {document.form5.elements[1].style.color ="black"}
+		else {document.form5.elements[1].style.color ="red"};
+		if (document.form5.elements[2].value == 0) {document.form5.elements[2].style.color ="black"}
+		else {document.form5.elements[2].style.color ="red"};
+		if (document.form5.elements[3].value == "[") {document.form5.elements[3].style.color ="black"}
+		else {document.form5.elements[3].style.color ="red"};
+		if (document.form5.elements[4].value == "") {document.form5.elements[4].style.color ="black"}
+		else {document.form5.elements[4].style.color ="red"};
+		if (document.form5.elements[5].value == "") {document.form5.elements[5].style.color ="black"}
+		else {document.form5.elements[5].style.color ="red"};
+		if (document.form5.elements[6].value == "") {document.form5.elements[6].style.color ="black"}
+		else {document.form5.elements[6].style.color ="red"};
+		if (document.form5.elements[7].value == "") {document.form5.elements[7].style.color ="black"}
+		else {document.form5.elements[7].style.color ="red"};
+		if ((document.form5.elements[0].value == "]") && (document.form5.elements[1].value == -1)
+		&& (document.form5.elements[2].value == 0) && (document.form5.elements[3].value == "[")
+		&& (document.form5.elements[4].value == "") && (document.form5.elements[5].value == "")
+		&& (document.form5.elements[6].value == "") && (document.form5.elements[7].value == "")){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}		
+function correction6(){
+		if (document.form6.elements[0].value == "[") {document.form6.elements[0].style.color ="black"}
+		else {document.form6.elements[0].style.color ="red"};
+		if (document.form6.elements[1].value == -1) {document.form6.elements[1].style.color ="black"}
+		else {document.form6.elements[1].style.color ="red"};
+		if (document.form6.elements[2].value == 0) {document.form6.elements[2].style.color ="black"}
+		else {document.form6.elements[2].style.color ="red"};
+		if (document.form6.elements[3].value == "[") {document.form6.elements[3].style.color ="black"}
+		else {document.form6.elements[3].style.color ="red"};
+		if (document.form6.elements[4].value == "]") {document.form6.elements[4].style.color ="black"}
+		else {document.form6.elements[4].style.color ="red"};
+		if (document.form6.elements[5].value == 2) {document.form6.elements[5].style.color ="black"}
+		else {document.form6.elements[5].style.color ="red"};
+		if (document.form6.elements[6].value == 4) {document.form6.elements[6].style.color ="black"}
+		else {document.form6.elements[6].style.color ="red"};
+		if (document.form6.elements[7].value == "]") {document.form6.elements[7].style.color ="black"}
+		else {document.form6.elements[7].style.color ="red"};
+		if ((document.form6.elements[0].value == "[") && (document.form6.elements[1].value == -1)
+		&& (document.form6.elements[2].value == 0) && (document.form6.elements[3].value == "[") 
+		&& (document.form6.elements[4].value == "]") && (document.form6.elements[5].value == 2)
+		&& (document.form6.elements[6].value == 4) && (document.form6.elements[7].value == "]")){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}		
+function correction7(){
+		if (document.form7.elements[0].value == "[") {document.form7.elements[0].style.color ="black"}
+		else {document.form7.elements[0].style.color ="red"};
+		if (document.form7.elements[1].value == 0) {document.form7.elements[1].style.color ="black"}
+		else {document.form7.elements[1].style.color ="red"};
+		if (document.form7.elements[2].value == 8) {document.form7.elements[2].style.color ="black"}
+		else {document.form7.elements[2].style.color ="red"};
+		if (document.form7.elements[3].value == "[") {document.form7.elements[3].style.color ="black"}
+		else {document.form7.elements[3].style.color ="red"};
+		if (document.form7.elements[4].value == "]") {document.form7.elements[4].style.color ="black"}
+		else {document.form7.elements[4].style.color ="red"};
+		if (document.form7.elements[5].value == 10) {document.form7.elements[5].style.color ="black"}
+		else {document.form7.elements[5].style.color ="red"};
+		if (document.form7.elements[6].value == 12) {document.form7.elements[6].style.color ="black"}
+		else {document.form7.elements[6].style.color ="red"};
+		if (document.form7.elements[7].value == "]") {document.form7.elements[7].style.color ="black"}
+		else {document.form7.elements[7].style.color ="red"};
+		if (document.form7.elements[8].value == 0) {document.form7.elements[8].style.color ="black"}
+		else {document.form7.elements[8].style.color ="red"};
+		if (document.form7.elements[9].value == 8) {document.form7.elements[9].style.color ="black"}
+		else {document.form7.elements[9].style.color ="red"};
+		if (document.form7.elements[10].value == "ex31") {document.form7.elements[10].style.color ="black"}
+		else {document.form7.elements[10].style.color ="red"};
+		if (document.form7.elements[11].value == 10) {document.form7.elements[11].style.color ="black"}
+		else {document.form7.elements[11].style.color ="red"};
+		if (document.form7.elements[12].value == "ex31") {document.form7.elements[12].style.color ="black"}
+		else {document.form7.elements[12].style.color ="red"};
+		if (document.form7.elements[13].value == 12) {document.form7.elements[13].style.color ="black"}
+		else {document.form7.elements[13].style.color ="red"};
+		if ((document.form7.elements[0].value == "[") && (document.form7.elements[1].value == 0)
+		&& (document.form7.elements[2].value == 8) && (document.form7.elements[3].value == "[") 
+		&& (document.form7.elements[4].value == "]") && (document.form7.elements[5].value == 10)
+		&& (document.form7.elements[6].value == 12) && (document.form7.elements[7].value == "]") 
+		&& (document.form7.elements[8].value == 0) && (document.form7.elements[9].value == 8) 
+		&& (document.form7.elements[10].value == "ex31") && (document.form7.elements[11].value == 10)
+		&& (document.form7.elements[12].value == "ex31") && (document.form7.elements[13].value == 12)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+
+
+  </script>
+  
+</head>
+<body onload="cache();">
+<header>Résolution graphique d'équations et d'inéquations .
+<h1>Auteur: Daniel GENELLE &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(Optimisé pour Mozilla Firefox.)&nbsp;&nbsp;
+	<div id="fermer"><input value="Fermer cette feuille de contrôle en action." onclick="window.close()"  type="button"></div>
+	</h1 >
+</header>
+<center><p class="consigne">Pour pouvoir lire les mots de vocabulaire cachés (fond jaune), il suffit de passer la souris sur le mot.<br>
+</center></p>
+<center><div id = "Part0">
+<h2><souligne>Sommaire</souligne></h2>
+</div></center>
+<h3>
+<sommaire><a href= "resolution_graphique_action.html#Part1">I)	Résolution graphique d'équations :</a></sommaire><br>
+<sommaire1><a href= "resolution_graphique_action.html#Part2">1)	Activité :</a></sommaire1><br>
+<sommaire1><a href= "resolution_graphique_action.html#Part3">2) Définition:</a></sommaire1><br>
+<sommaire1><a href= "resolution_graphique_action.html#Part4">3) Exercices:</a></sommaire1><br>
+<sommaire><a href= "resolution_graphique_action.html#Part5">II) Résolution graphique d'inéquations:</a></sommaire><br>
+<sommaire1><a href= "resolution_graphique_action.html#Part6">1) Activité :</a></sommaire1><br>
+<sommaire1><a href= "resolution_graphique_action.html#Part7">2) Définition :</a></sommaire1><br>
+<sommaire1><a href= "resolution_graphique_action.html#Part8">3) Exercices : </a></sommaire1><br>
+</h3><br><br>
+<div id = "Part1">
+<h2><souligne>I)	Résolution graphique d'équations :</souligne></h2>
+</div>
+
+<div id = "Part2">
+<h2><souligne2>1) Activité :</souligne2></h2>
+</div>
+<h3>
+Une personne a été contaminée par une bactérie portant des antigènes (On appelle antigène toute substance étrangère 
+à l'organisme capable de déclencher une réponse immunitaire visant à l'éliminer). Pour lutter contre les antigènes, 
+l’organisme de la personne produit des anticorps. On modélise l’évolution de la quantité d’antigènes et d’anticorps 
+dans le sang de la personne contaminée au cours du temps (en jours) respectivement par les fonctions  f et g 
+représentées dans le repère ci-dessous.<br><br>
+<center><img draggable="false" src="images/Activite.JPG" alt="Activite.JPG" id="Activite"></center><br><br>
+La personne est considérée guérie lorsque la quantité d’anticorps présents dans le sang devient égale à la quantité 
+d’antigènes présents dans le sang. A partir de quand la personne est considérée guérie ?<br><br>
+<center><p class="consigne">Répondre aux questions. <rouge>Il y a plus de cases solutions que nécessaire, compléter ces cases dans l'ordre croissant en partant de la gauche.</rouge><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction1()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_resolution_graphique.html#aide_resolution_graphique_1')" type="button"> <rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p>
+a) Résoudre l'équation f(x) = g(x).<br><br>
+<form name="form1">
+<center>f(x) = g(x) pour x = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">, 
+x = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">, 
+x = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">.</center><br><br>
+b)	En déduire au bout de combien de temps la personne peut être considérée comme guérie.<br><br>
+La personne peut être considérée comme guérie 
+<select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex11'>avant 12 jours</option>
+<option value = 'ex12'>à partir du douzième jour</option><option value = 'ex13'>le douzième jour</option></select>.<br><br>
+</form>
+</h3>
+<center><sommaire><a href= "resolution_graphique_action.html#Part0">Retour au sommaire</a></sommaire><br></center>
+<div id = "Part3">
+<h2><souligne2>Définition:</souligne2></h2>
+</div>
+<h3>
+<grand>&#9786;</grand>Résoudre une équation de la forme f(x) = g(x) où f et g sont des fonctions numériques, c’est 
+trouver <span class="rouge">toutes les valeurs de x</span> pour lesquelles f(x) = g(x). Graphiquement les solutions d’une telle équation <span class="rouge">sont 
+les abscisses des points d’intersection</span> des courbes représentatives des fonctions f et g.<br>
+Si les courbes représentatives des fonctions f et g n’ont pas de points d’intersection, alors l’équation <span class="rouge">n’a pas de 
+solution</span>.<br><br>
+<rouge>Conseil: Regarde la vidéo ci-dessous.</rouge><br>
+<a href="https://www.youtube.com/watch?v=FCUd2muFEyI&feature=youtu.be" title="Résoudre graphiquement une équation " target="_blank">Vidéo : Résoudre graphiquement une équation  ( 3 min 03 )   m@aths et ticques</a><br><br>
+</h3>
+<center><sommaire><a href= "resolution_graphique_action.html#Part0">Retour au sommaire</a></sommaire><br></center>
+<div id = "Part4">
+<h2><souligne2>3) Exercices : </souligne2></h2>
+</div>
+<h3>
+<rouge>Conseil: Regarde la vidéo ci-dessous.</rouge><br>
+<a href="https://www.youtube.com/watch?v=aDTy88WAGg8&feature=youtu.be" title="Afficher une courbe avec une T.I. " target="_blank">Vidéo : Afficher une courbe avec une T.I.  (4 min 54) m@ths et ticques</a><br><br>
+<rouge>Conseil: Regarde la vidéo ci-dessous.</rouge><br>
+<a href="https://www.youtube.com/watch?v=eqPhMlF8l68&feature=youtu.be" title="Afficher une courbe avec une Casio " target="_blank">Vidéo : Afficher une courbe avec une Casio  (4 min 02) m@ths et ticques</a><br><br>
+<rouge>Conseil: Regarde la vidéo ci-dessous.</rouge><br>
+<a href="https://youtu.be/-ILcTXbhW5w" title="Afficher une courbe avec une Numworks " target="_blank">Vidéo : Afficher une courbe avec une Numworks  (1 min 38) </a><br><br>
+<rouge>Conseil: Regarde la vidéo ci-dessous.</rouge><br>
+<a href="https://www.youtube.com/watch?v=BVf0eNnVNEc&feature=youtu.be" title="Déterminer une intersection avec une T.I.  " target="_blank">Vidéo : Déterminer une intersection avec une T.I.  (6 min 16) m@ths et ticques</a><br><br>
+<rouge>Conseil: Regarde la vidéo ci-dessous.</rouge><br>
+<a href="https://www.youtube.com/watch?v=CMbGipTptMA&feature=youtu.be" title="Déterminer une intersection avec une Casio " target="_blank">Vidéo : Déterminer une intersection avec une Casio  (6 min 13) m@ths et ticques</a><br><br>
+<rouge>Conseil: Regarde la vidéo ci-dessous.</rouge><br>
+<a href="https://www.youtube.com/watch?v=2naWdNu6Z4E&feature=youtu.be" title="Déterminer une intersection entre deux courbes avec une T.I.  " target="_blank">Vidéo : Déterminer une intersection entre deux courbes avec une T.I.  (4 min 00) m@ths et ticques</a><br><br>
+<rouge>Conseil: Regarde la vidéo ci-dessous.</rouge><br>
+<a href="https://www.youtube.com/watch?v=IUBR63Mas-g&feature=youtu.be" title="Déterminer une intersection entre deux courbes avec une Casio  " target="_blank">Vidéo : Déterminer une intersection entre deux courbes avec une Casio  (2 min 41) m@ths et ticques</a><br><br>
+<rouge>Conseil: Regarde la vidéo ci-dessous.</rouge><br>
+<a href="https://youtu.be/1RjP93xj-Vs" title="Déterminer une intersection entre deux courbes avec une Numworks  " target="_blank">Vidéo : Déterminer une intersection entre deux courbes avec une Numworks  (0 min 39)</a><br><br>
+<center><p class="consigne"><u>Exercice N°1:</u> Soient f et g deux fonctions  définies sur [-3 ; 1] par  f(x) = -x<sup>2</sup> + 5x et g(x) = -14. Répondre aux questions.
+<rouge>Il y a plus de cases solutions que nécessaire, compléter ces cases dans l'ordre croissant en partant de la gauche.</rouge><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction2()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_resolution_graphique.html#aide_resolution_graphique_2')" type="button"> <rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form2">
+a)	A partir de la calculatrice, représenter graphiquement les fonctions f et g.<br><br>
+b)	Résoudre graphiquement f(x) = g(x).<br><br>
+<center>f(x) = g(x) pour x = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">, 
+x = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">, 
+x = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">.</center><br><br>
+</form>
+<center><p class="consigne"><u>Exercice N°2:</u> Soient f et g deux fonctions  définies sur [1 ; 5] par  f(x) = &#8730;x et g(x) = 
+<table class = "fraction" id = "vert">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">&nbsp;4<br>&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; ">x</td>
+        </tr>
+</table>. Répondre aux questions.
+<rouge>Il y a plus de cases solutions que nécessaire, compléter ces cases dans l'ordre croissant en partant de la gauche.</rouge><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction3()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_resolution_graphique.html#aide_resolution_graphique_3')" type="button"> <rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form3">
+a)	A partir de la calculatrice, représenter graphiquement les fonctions f et g.<br><br>
+b)	Résoudre graphiquement f(x) = g(x)  (arrondir au centième).<br><br>
+<center>f(x) = g(x) pour x = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">, 
+x = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">, 
+x = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">.</center><br><br>
+</form>
+</h3>
+<center><sommaire><a href= "resolution_graphique_action.html#Part0">Retour au sommaire</a></sommaire><br></center>
+<div id = "Part5">
+<h2><souligne>II)	Résolution graphique d’inéquations :</souligne></h2>
+</div>
+<div id = "Part6">
+<h2><souligne2>1)	Activité :</souligne2></h2>
+</div>
+<h3>
+<center><p class="consigne"> Reprenons l’activité précédente, et répondre à la question : « Pour quelle période la personne est considérée comme n’étant pas guérie ? »
+ <rouge>Pour faire apparaitre [, appuyer sur AltGr et 5 en même temps. Pour faire apparaitre ], appuyer sur AltGr et ° en même temps. 
+ Ces symboles seront diposés dans les cases vertes.</rouge><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction4()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_resolution_graphique.html#aide_resolution_graphique_4')" type="button"> <rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form4">
+a)	Résoudre graphiquement l’inéquation f(x) > g(x).<br><br>
+<center>f(x) > g(x) pour x &#8712; <input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"> 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> ; 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">
+<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"> .</center><br><br>
+b)	En déduire sur quel intervalle de temps la personne est considérée comme étant malade.<br><br>
+La personne est considérée comme étant malade 
+<select name = 'ex2'> <option value = 'ex20'></option> <option value = 'ex21'>avant le douzième jour</option>
+<option value = 'ex22'>au bout de 12 jours</option><option value = 'ex23'>le douzième jour</option></select>.<br><br>
+</form>
+</h3>
+<center><sommaire><a href= "resolution_graphique_action.html#Part0">Retour au sommaire</a></sommaire><br></center>
+<div id = "Part7">
+<h2><souligne2>2)	Définition :</souligne2></h2>
+</div>
+<h3>
+<grand>&#9786;</grand> Résoudre une inéquation de la forme f(x) &#8804; g(x) où f et g sont des fonctions numériques, 
+c’est trouver toutes les valeurs de x pour lesquelles f(x) <span class="rouge">est plus petit ou égal à</span> g(x). Graphiquement f(x) &#8804; g(x) 
+est l’ensemble <span class="rouge">des abscisses des points</span> pour lesquels la courbe de g est <span class="rouge">au dessus</span> de la courbe de f.<br>
+L’ensemble des solutions peut être <span class="rouge">un intervalle ou la réunion de plusieurs intervalles</span>.<br><br>
+<rouge>Conseil: Regarde la vidéo ci-dessous.</rouge><br>
+<a href="https://www.youtube.com/watch?v=3_6LcpumUh4&feature=youtu.be" title="Résoudre graphiquement une inéquation " target="_blank">Vidéo : Résoudre graphiquement une inéquation  (5 min 59) m@ths et ticques</a><br><br>
+</h3>
+<center><sommaire><a href= "resolution_graphique_action.html#Part0">Retour au sommaire</a></sommaire><br></center>
+<div id = "Part8">
+<h2><souligne2>3)	Exercices :</souligne2></h2>
+</div>
+<h3>
+<center><p class="consigne"><u>Exercice N°1:</u>Soient f et g deux fonctions définies sur [-3 ; 0,5] par f(x) = 
+<table class = "fraction" id = "vert">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">&nbsp;1<br>&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; ">x</td>
+        </tr>
+</table> – 1,5 et g(x) = -2,5x<sup>2</sup>. Répondre aux questions. 
+ <rouge>Pour faire apparaitre [, appuyer sur AltGr et 5 en même temps. Pour faire apparaitre ], appuyer sur AltGr et ° en même temps. 
+ Ces symboles seront diposés dans les cases vertes. Toutes les cases ne seront pas nécessairement utilisées. </rouge><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction5()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_resolution_graphique.html#aide_resolution_graphique_5')" type="button"> <rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form5">
+a)	A partir de la calculatrice, représenter graphiquement les fonctions f et g.<br>
+b)	Résoudre graphiquement f(x) < g(x).<br><br>
+<center>f(x) < g(x) pour x &#8712; <input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"> 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> ; 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">
+<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"> 
+&#8899; <input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"> 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> ; 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">
+<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);">.</center><br><br>
+</form>
+<center><p class="consigne"><u>Exercice N°2:</u>Soient f et g deux fonctions définies sur [-1 ; 4] par f(x) = 
+x<sup>2</sup> - 2x + 2 et g(x) = -x<sup>2</sup> + 2x + 2. Répondre aux questions. 
+ <rouge>Pour faire apparaitre [, appuyer sur AltGr et 5 en même temps. Pour faire apparaitre ], appuyer sur AltGr et ° en même temps. 
+ Ces symboles seront diposés dans les cases vertes.</rouge><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction6()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_resolution_graphique.html#aide_resolution_graphique_6')" type="button"> <rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form6">
+a)	A partir de la calculatrice, représenter graphiquement les fonctions f et g.<br>
+b)	Résoudre graphiquement f(x) > g(x).<br><br>
+<center>f(x) > g(x) pour x &#8712; <input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"> 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> ; 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">
+<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"> 
+&#8899; <input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"> 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> ; 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">
+<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"> .</center><br><br>
+</form>
+<center><p class="consigne"><u>Exercice N°3:</u>Les fonctions f et g représentées ci-dessous modélisent respectivement 
+les hauteurs d’eau en mètre dans les ports de Saint-Jean-de-Luz et Fécamp au cours des 12 premières heures de la journée. Répondre aux questions. 
+ <rouge>Pour faire apparaitre [, appuyer sur AltGr et 5 en même temps. Pour faire apparaitre ], appuyer sur AltGr et ° en même temps. 
+ Ces symboles seront diposés dans les cases vertes.</rouge><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction7()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_resolution_graphique.html#aide_resolution_graphique_7')" type="button"> <rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<center><img draggable="false" src="images/Exercice.JPG" alt="Exercice.JPG" id="Exercice"></center><br><br>
+<form name="form7">
+a)	Résoudre l’inéquation g(x) > f(x).<br><br>
+<center>g(x) > f(x) pour x &#8712; <input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"> 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> ; 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">
+<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"> 
+&#8899; <input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"> 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> ; 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">
+<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"> .</center><br><br>
+b)	En déduire à quelle heure la hauteur d’eau a été plus élevée à Fécamp qu’à Saint-Jean-de-Luz.<br><br>
+<center>La hauteur d’eau a été plus élevée à Fécamp qu’à Saint-Jean-de-Luz entre <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> h 
+et <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> h 
+<select name = 'ex3'> <option value = 'ex30'></option> <option value = 'ex31'>exclue</option>
+<option value = 'ex32'>inclue</option></select> 
+et entre <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> h 
+<select name = 'ex3'> <option value = 'ex30'></option> <option value = 'ex31'>exclue</option>
+<option value = 'ex32'>inclue</option></select> 
+et <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> h. <br><br>
+</center>
+</form>
+<rouge>Conseil: Regarde la vidéo ci-dessous pour d'autres exercices.</rouge><br>
+<a href="https://www.youtube.com/watch?v=t6UBUFu9kZA&feature=youtu.be" title="Exercice : résoudre graphiquement une équation ou une inéquation " target="_blank">Vidéo : Exercice, résoudre graphiquement une équation ou une inéquation  (6 min 08) m@ths et ticques</a><br><br>
+
+</h3>
+<center><sommaire><a href= "resolution_graphique_action.html#Part0">Retour au sommaire</a></sommaire><br></center>
+<br><br><br><br><br><br><br><br><br>
+</body>
+</html>

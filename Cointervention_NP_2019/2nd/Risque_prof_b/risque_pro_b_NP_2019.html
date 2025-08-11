@@ -1,0 +1,829 @@
+﻿<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html lang="fr">
+<?xml version="1.0" encoding="utf-8"?> 
+<head>
+ <meta charset="utf-8" />
+        <link rel="stylesheet" href="Style_risque_pro.css" />
+  <title>Prévention et enjeux</title>
+
+  <script type="text/javascript">
+   
+  function OnDragStart (target, evt)
+    {
+      evt.dataTransfer.effectAllowed = "copy";
+      evt.dataTransfer.setData("IdElement", target.id);
+      return false;
+    } 
+    function OnDropTarget (target, evt) {
+      var id = evt.dataTransfer.getData("IdElement");
+	  evt.dataTransfer.dropEffect = "copy";
+	  target.replaceChild(document.getElementById(id).cloneNode(true), target.childNodes[0]);
+	  evt.preventDefault();
+      return false;  
+    }
+	function OnBadDropTarget(target, evt) {
+      var id = evt.dataTransfer.getData("IdElement");
+      evt.dataTransfer.dropEffect = "copy";
+      //alert("vous ne pouvez pas le déposer ici");
+      evt.preventDefault();
+      return false;  
+    }
+	function OnDropTargetOutils (target, evt){
+    	var image = new Image();
+    	image.src = localStorage.getItem('SrcCarte');
+    	image.id = localStorage.getItem('IdCarte');
+     	target.replaceChild(image, target.childNodes[0]);
+      	evt.preventDefault();
+      	return false;  
+    }
+  
+function OuvrirFenetre(page) 
+	{
+	window.open(page,"popup","scrollbars=yes,left=100,width=400,height=550,");
+	}
+function fermer() { 
+	opener=self; 
+	self.close(); 
+	} 
+  
+function FuncBtnOver(Btn){
+if (Btn.className != 'FuncButtonDown'){Btn.className = 'FuncButtonUp';}
+}
+function FuncBtnOut(Btn){
+Btn.className = 'FuncButton';
+}
+function FuncBtnDown(Btn){
+Btn.className = 'FuncButtonDown';
+}
+function noVirgule(obj)
+{
+obj.value=obj.value.replace(/,/g,'.');
+obj.value=obj.value.replace(/ /g,'');
+}
+
+function correction1(){
+		var Reponse1 = document.getElementById("Reponse1").childNodes[0].id;
+		var Reponse2 = document.getElementById("Reponse2").childNodes[0].id;
+		var Reponse3 = document.getElementById("Reponse3").childNodes[0].id;
+		var Reponse4 = document.getElementById("Reponse4").childNodes[0].id;
+		if (Reponse1 == "Prev1") {Rep1.style.display = "none";}
+		else {Rep1.style.display = "block";};
+		if (Reponse2 == "Prev2") {Rep2.style.display = "none";}
+		else {Rep2.style.display = "block";};
+		if (Reponse3 == "Prev3") {Rep3.style.display = "none";}
+		else {Rep3.style.display = "block";};
+		if (Reponse4 == "Prev4") {Rep4.style.display = "none";}
+		else {Rep4.style.display = "block";};
+		if ((Reponse1 == "Prev1") && (Reponse2 == "Prev2")
+		&& (Reponse3 == "Prev3") && (Reponse4 == "Prev4")) {
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}	
+function correction2(){
+		var ReponseA = document.getElementById("ReponseA").childNodes[0].id;
+		var ReponseB = document.getElementById("ReponseB").childNodes[0].id;
+		var ReponseC = document.getElementById("ReponseC").childNodes[0].id;
+		var ReponseD = document.getElementById("ReponseD").childNodes[0].id;
+		var ReponseE = document.getElementById("ReponseE").childNodes[0].id;
+		var ReponseF = document.getElementById("ReponseF").childNodes[0].id;
+		var ReponseG = document.getElementById("ReponseG").childNodes[0].id;
+		var ReponseH = document.getElementById("ReponseH").childNodes[0].id;
+		var ReponseI = document.getElementById("ReponseI").childNodes[0].id;
+		var ReponseJ = document.getElementById("ReponseJ").childNodes[0].id;
+		var ReponseK = document.getElementById("ReponseK").childNodes[0].id;
+		if (ReponseA == "Obligation1") {Rep5.style.display = "none";}
+		else {Rep5.style.display = "block";};
+		if (ReponseB == "Obligation2") {Rep6.style.display = "none";}
+		else {Rep6.style.display = "block";};
+		if (ReponseC == "Obligation3") {Rep7.style.display = "none";}
+		else {Rep7.style.display = "block";};
+		if (ReponseD == "Obligation4") {Rep8.style.display = "none";}
+		else {Rep8.style.display = "block";};
+		if (ReponseE == "Obligation5") {Rep9.style.display = "none";}
+		else {Rep9.style.display = "block";};
+		if (ReponseF == "Obligation6") {Rep10.style.display = "none";}
+		else {Rep10.style.display = "block";};
+		if (ReponseG == "Obligation7") {Rep11.style.display = "none";}
+		else {Rep11.style.display = "block";};
+		if (ReponseH == "Obligation8") {Rep12.style.display = "none";}
+		else {Rep12.style.display = "block";};
+		if (ReponseI == "Obligation9") {Rep13.style.display = "none";}
+		else {Rep13.style.display = "block";};
+		if (ReponseJ == "Obligation10") {Rep14.style.display = "none";}
+		else {Rep14.style.display = "block";};
+		if (ReponseK == "Obligation11") {Rep15.style.display = "none";}
+		else {Rep15.style.display = "block";};
+		if ((ReponseA == "Obligation1") && (ReponseB == "Obligation2")
+		&& (ReponseC == "Obligation3") && (ReponseD == "Obligation4")
+		&& (ReponseE == "Obligation5") && (ReponseF == "Obligation6")
+		&& (ReponseG == "Obligation7") && (ReponseH == "Obligation8")
+		&& (ReponseI == "Obligation9") && (ReponseJ == "Obligation10")
+		&& (ReponseK == "Obligation11")) {
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction3(){
+		if (document.form3.elements[0].value == "ex12") {document.form3.elements[0].style.color ="black"}
+		else {document.form3.elements[0].style.color ="red"};
+		if (document.form3.elements[1].value == "ex14") {document.form3.elements[1].style.color ="black"}
+		else {document.form3.elements[1].style.color ="red"};
+		if (document.form3.elements[2].value == "ex11") {document.form3.elements[2].style.color ="black"}
+		else {document.form3.elements[2].style.color ="red"};
+		if (document.form3.elements[3].value == "ex13") {document.form3.elements[3].style.color ="black"}
+		else {document.form3.elements[3].style.color ="red"};
+		if ((document.form3.elements[0].value == "ex12") && (document.form3.elements[1].value == "ex14")
+		&& (document.form3.elements[2].value == "ex11")&& (document.form3.elements[3].value == "ex13")){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}		
+function correction4(){
+		if (document.form4.elements[0].value == 4.35) {document.form4.elements[0].style.color ="black"}
+		else {document.form4.elements[0].style.color ="red"};
+		if (document.form4.elements[1].value == 4.35) {document.form4.elements[1].style.color ="black"}
+		else {document.form4.elements[1].style.color ="red"};
+		if (document.form4.elements[2].value == "0.00") {document.form4.elements[2].style.color ="black"}
+		else {document.form4.elements[2].style.color ="red"};
+		if (document.form4.elements[3].value == 56.52) {document.form4.elements[3].style.color ="black"}
+		else {document.form4.elements[3].style.color ="red"};
+		if (document.form4.elements[4].value == 30.43) {document.form4.elements[4].style.color ="black"}
+		else {document.form4.elements[4].style.color ="red"};
+		if (document.form4.elements[5].value == "8.70") {document.form4.elements[5].style.color ="black"}
+		else {document.form4.elements[5].style.color ="red"};
+		if (document.form4.elements[6].value == 13.04) {document.form4.elements[6].style.color ="black"}
+		else {document.form4.elements[6].style.color ="red"};
+		if (document.form4.elements[7].value == "8.70") {document.form4.elements[7].style.color ="black"}
+		else {document.form4.elements[7].style.color ="red"};
+		if (document.form4.elements[8].value == 17.39) {document.form4.elements[8].style.color ="black"}
+		else {document.form4.elements[8].style.color ="red"};
+		if (document.form4.elements[9].value == 21.74) {document.form4.elements[9].style.color ="black"}
+		else {document.form4.elements[9].style.color ="red"};
+		if (document.form4.elements[10].value == 26.09) {document.form4.elements[10].style.color ="black"}
+		else {document.form4.elements[10].style.color ="red"};
+		
+		if (document.form4.elements[11].value == "0.00") {document.form4.elements[11].style.color ="black"}
+		else {document.form4.elements[11].style.color ="red"};
+		if (document.form4.elements[12].value == 21.74) {document.form4.elements[12].style.color ="black"}
+		else {document.form4.elements[12].style.color ="red"};
+		if (document.form4.elements[13].value == 17.39) {document.form4.elements[13].style.color ="black"}
+		else {document.form4.elements[13].style.color ="red"};
+		if (document.form4.elements[14].value == 4.35) {document.form4.elements[14].style.color ="black"}
+		else {document.form4.elements[14].style.color ="red"};
+		if (document.form4.elements[15].value == 4.35) {document.form4.elements[15].style.color ="black"}
+		else {document.form4.elements[15].style.color ="red"};
+		if (document.form4.elements[16].value == "8.70") {document.form4.elements[16].style.color ="black"}
+		else {document.form4.elements[16].style.color ="red"};
+		if (document.form4.elements[17].value == "100.00") {document.form4.elements[17].style.color ="black"}
+		else {document.form4.elements[17].style.color ="red"};
+		if (document.form4.elements[18].value == 4.35) {document.form4.elements[18].style.color ="black"}
+		else {document.form4.elements[18].style.color ="red"};
+		if (document.form4.elements[19].value == 17.39) {document.form4.elements[19].style.color ="black"}
+		else {document.form4.elements[19].style.color ="red"};
+		if (document.form4.elements[20].value == "100.00") {document.form4.elements[20].style.color ="black"}
+		else {document.form4.elements[20].style.color ="red"};
+		if (document.form4.elements[21].value == "8.70") {document.form4.elements[21].style.color ="black"}
+		else {document.form4.elements[21].style.color ="red"};
+		if (document.form4.elements[22].value == "0.00") {document.form4.elements[22].style.color ="black"}
+		else {document.form4.elements[22].style.color ="red"};
+		if (document.form4.elements[23].value == "0.00") {document.form4.elements[23].style.color ="black"}
+		else {document.form4.elements[23].style.color ="red"};
+		if (document.form4.elements[24].value == "100.00") {document.form4.elements[24].style.color ="black"}
+		else {document.form4.elements[24].style.color ="red"};
+		if ((document.form4.elements[0].value == 4.35) && (document.form4.elements[1].value == 4.35)
+		&& (document.form4.elements[2].value == "0.00") && (document.form4.elements[3].value == 56.52)
+		&& (document.form4.elements[4].value == 30.43) && (document.form4.elements[5].value == "8.70")
+		&& (document.form4.elements[6].value == 13.04) && (document.form4.elements[7].value == "8.70")
+		&& (document.form4.elements[8].value == 17.39) && (document.form4.elements[9].value == 21.74)
+		&& (document.form4.elements[10].value == 26.09) 
+		&& (document.form4.elements[11].value == "0.00") && (document.form4.elements[12].value == 21.74)
+		&& (document.form4.elements[13].value == 17.39) && (document.form4.elements[14].value == 4.35)
+		&& (document.form4.elements[15].value == 4.35) && (document.form4.elements[16].value == "8.70")
+		&& (document.form4.elements[17].value == "100.00") && (document.form4.elements[18].value == 4.35)
+		&& (document.form4.elements[19].value == 17.39) && (document.form4.elements[20].value == "100.00")
+		&& (document.form4.elements[21].value == "8.70") && (document.form4.elements[22].value == "0.00")
+		&& (document.form4.elements[23].value == "0.00") && (document.form4.elements[24].value == "100.00")){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction5(){
+		if (document.form5.elements[0].value == 30) {document.form5.elements[0].style.color ="black"}
+		else {document.form5.elements[0].style.color ="red"};
+		if (document.form5.elements[1].value == 30.43) {document.form5.elements[1].style.color ="black"}
+		else {document.form5.elements[1].style.color ="red"};
+		if (document.form5.elements[2].value == 25) {document.form5.elements[2].style.color ="black"}
+		else {document.form5.elements[2].style.color ="red"};
+		if (document.form5.elements[3].value == 26.09) {document.form5.elements[3].style.color ="black"}
+		else {document.form5.elements[3].style.color ="red"};
+		if (document.form5.elements[4].value == 23) {document.form5.elements[4].style.color ="black"}
+		else {document.form5.elements[4].style.color ="red"};
+		if (document.form5.elements[5].value == 21.74) {document.form5.elements[5].style.color ="black"}
+		else {document.form5.elements[5].style.color ="red"};
+		if (document.form5.elements[6].value == "ex12") {document.form5.elements[6].style.color ="black"}
+		else {document.form5.elements[6].style.color ="red"};
+		if (document.form5.elements[7].value == "ex15") {document.form5.elements[7].style.color ="black"}
+		else {document.form5.elements[7].style.color ="red"};
+		if ((document.form5.elements[0].value == 30) && (document.form5.elements[1].value == 30.43)
+		&& (document.form5.elements[2].value == 25) && (document.form5.elements[3].value == 26.09) 
+		&& (document.form5.elements[4].value == 23)&& (document.form5.elements[5].value == 21.74)
+		&& (document.form5.elements[6].value == "ex12")&& (document.form5.elements[7].value == "ex15")){
+			alert("Bien, vous venez de terminer la leçon.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+	
+
+		
+function cache()
+	{
+	Rep1.style.display = "none";
+	Rep2.style.display = "none";
+	Rep3.style.display = "none";
+	Rep4.style.display = "none";
+	Rep5.style.display = "none";
+	Rep6.style.display = "none";
+	Rep7.style.display = "none";
+	Rep8.style.display = "none";
+	Rep9.style.display = "none";
+	Rep10.style.display = "none";
+	Rep11.style.display = "none";
+	Rep12.style.display = "none";
+	Rep13.style.display = "none";
+	Rep14.style.display = "none";
+	Rep15.style.display = "none";
+	Stat2_Ex2.style.display = "none";
+	}
+	
+function voir1()
+	{Stat2_Ex2.style.display = "block"}
+	
+function cache1()
+	{Stat2_Ex2.style.display = "none"}
+
+		
+  </script>
+  
+</head>
+<body ondragover="return false" ondrop="OnBadDropTarget(this, event);" onload="cache()">
+<header>Prévention et enjeux.
+<h1>Auteurs: Rita SOUDANT (STMS) et Daniel GENELLE (Maths-Sciences) &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(Optimisé pour Mozilla Firefox.)&nbsp;&nbsp;
+	<div id="fermer"><input value="Fermer cette feuille de cours en action." onclick="window.close()"  type="button"></div>
+	</h1 >
+</header>
+
+<center><p class="consigne">Pour pouvoir lire les mots de vocabulaire cachés (fond jaune), il suffit de passer la souris sur le mot.<br>
+</center></p>
+<h3>
+<sommaire><a href= "risque_pro_b_NP_2019.html#Part1">Les objectifs:</a></sommaire><br>
+<sommaire><a href= "risque_pro_b_NP_2019.html#Part2">1) Les enjeux de la prévention :</a></sommaire><br>
+<sommaire1><a href= "risque_pro_b_NP_2019.html#Part2">a) Les mesures à prendre pour éviter les accidents :</a></sommaire1><br>
+<sommaire1><a href= "risque_pro_b_NP_2019.html#Part3">b)	Les pictogrammes d'obligation :</a></sommaire1><br>
+<sommaire><a href= "risque_pro_b_NP_2019.html#Part4">2) Les acteurs de prévention :</a></sommaire><br>
+<sommaire><a href= "risque_pro_b_NP_2019.html#Part5">3)  Comparaison avec les données nationales : </a></sommaire><br>
+</h3><br>
+<div id = "Part1">
+<h2><souligne>Les objectifs:</souligne></h2>
+</div>
+<h3>
+<vert>Vous devez être capable de:<br><br>
+- Définir le terme de prévention<br>
+- Proposer des mesures de prévention<br>
+- Identifier les pictogrammes d’obligation<br>
+- Identifier les acteurs de prévention<br>
+- Organiser des données statistiques à partir d’une enquête, notion de pourcentage</vert><br><br>
+
+<u>Situation professionnelle (rappel):</u><br>
+Le directeur de l’EHPAD fait le constat suivant : un grand nombre de salariés souffrent (douleurs articulaires, mal de dos…) et par conséquent s’absentent. Le bon fonctionnement de la structure pâtit de ses absences à répétition.
+Il tient donc à vous soumettre la problématique suivante : Comment pourrions-nous faire pour diminuer les arrêts de travail qui ont un impact négatif sur la structure et son image ? Pour répondre à cette problématique, vous réaliserez des statistiques afin de positionner la structure au regard des résultats nationaux.<br><br>
+<u>Problématique (rappel):</u><br>
+Comment pourrions-nous faire pour diminuer les arrêts de travail qui ont un impact négatif sur la structure et son image ?<br><br>
+</h3>
+<div id = "Part2">
+<h2><souligne>1) Les enjeux de la prévention :</souligne></h2>
+<h2><souligne1>a) Les mesures à prendre pour éviter les accidents : </souligne1></h2>
+</div>
+<h3>
+<rouge>Conseil: le travail peut être réalisé en binôme.</rouge><br>
+<center><p class="consigne">Pour chaque diapositive, indiquer les mesures à prendre afin de prévenir l’accident. <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<rouge1>(Il suffit de faires glisser la mesure à prendre qui vous convient à son emplacement.)
+	</rouge1><br><br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction1()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_risque_pro_b.html#aide_risque_pro_b_1')" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<rouge>Un bouton rouge apparait à côté des cases ne contenant pas la bonne mesure...</rouge>
+
+<br>&nbsp;&nbsp;
+</p>
+<table border="1" cellpadding="5" cellspacing="5" >
+<tr>
+<td align="center"><img draggable="false" ; src="images/Tombe.JPG" alt="Tombe.JPG" id="Tombe"></td>
+<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="20" height ="20" style ="border :0px solid black"> 
+<g id="Rep1" >
+<circle cx="10" cy="10" r="3" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+<td align="center"><div id="Reponse1" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+<th>&nbsp;&nbsp;</th>
+<td align="center"><img draggable="false" ; src="images/Trebuche.JPG" alt="Trebuche.JPG" id="Trebuche"></td>
+<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="20" height ="20" style ="border :0px solid black"> 
+<g id="Rep2" >
+<circle cx="10" cy="10" r="3" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+<td align="center"><div id="Reponse2" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+</tr>
+<tr>
+<td align="center"><img draggable="false" ; src="images/Lumbago.JPG" alt="Lumbago.JPG" id="Lumbago"></td>
+<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="20" height ="20" style ="border :0px solid black"> 
+<g id="Rep3" >
+<circle cx="10" cy="10" r="3" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+<td align="center"><div id="Reponse3" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+<th>&nbsp;&nbsp;</th>
+<td align="center"><img draggable="false" ; src="images/Coupe.JPG" alt="Coupe.JPG" id="Coupe"></td>
+<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="20" height ="20" style ="border :0px solid black"> 
+<g id="Rep4" >
+<circle cx="10" cy="10" r="3" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+<td align="center"><div id="Reponse4" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+</tr>
+</table></center><br><br>
+
+<table border="1" cellpadding="5" cellspacing="5" >
+<tr>
+<td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/Prev3.JPG" alt="Prev3.JPG" id="Prev3"></td>
+<td>&nbsp;&nbsp;</td>
+<td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/Prev1.JPG" alt="Prev1.JPG" id="Prev1"></td>
+<td>&nbsp;&nbsp;</td>
+<td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/Prev2.JPG" alt="Prev2.JPG" id="Prev2"></td>
+<td>&nbsp;&nbsp;</td>
+<td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/Prev4.JPG" alt="Prev4.JPG" id="Prev4"></td>
+</tr>
+</table></center><br><br>
+</h3>
+<div id = "Part3">
+<h2><souligne2>b) Les pictogrammes d'obligation (blancs sur fond bleu) :</souligne2></h2><br>
+</div>
+<center><p class="consigne">Replacer les pictogrammes d'obligation en fonction de leur définition<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<rouge1>(Il suffit de faires glisser le pictogramme qui vous convient à son emplacement, après avoir cliqué sur le bouton "Pictogrammes".)
+	</rouge1><br><br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction2()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_risque_pro_b.html#aide_risque_pro_b_2')" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Pictogrammes" onclick="OuvrirFenetre('outils.html')" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<rouge>Un bouton rouge apparait sous les cases ne contenant pas le bon pictogramme...</rouge>
+</p>
+<h3>
+<table border="1" cellpadding="5" cellspacing="5" >
+<tr>
+<td align="center" bgcolor="beige"><div id="ReponseA" class="caseReponse" ondragover="return false" ondrop="OnDropTargetOutils(this, event);"><img id=""></div></td>
+<td align="center" bgcolor="beige"<div id="ReponseB" class="caseReponse" ondragover="return false" ondrop="OnDropTargetOutils(this, event);"><img id=""></div></td>
+<td align="center" bgcolor="beige"><div id="ReponseC" class="caseReponse" ondragover="return false" ondrop="OnDropTargetOutils(this, event);"><img id=""></div></td>
+<td align="center" bgcolor="beige"><div id="ReponseD" class="caseReponse" ondragover="return false" ondrop="OnDropTargetOutils(this, event);"><img id=""></div></td>
+</tr>
+<tr>
+<td bgcolor="beige"><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="20" height ="20" style ="border :0px solid black"> 
+<g id="Rep5" >
+<circle cx="10" cy="10" r="3" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+<td bgcolor="beige"><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="20" height ="20" style ="border :0px solid black"> 
+<g id="Rep6" >
+<circle cx="10" cy="10" r="3" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+<td bgcolor="beige"><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="20" height ="20" style ="border :0px solid black"> 
+<g id="Rep7" >
+<circle cx="10" cy="10" r="3" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+<td bgcolor="beige"><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="20" height ="20" style ="border :0px solid black"> 
+<g id="Rep8" >
+<circle cx="10" cy="10" r="3" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+</tr>
+<tr>
+<td align="center" bgcolor="beige">Protection obligatoire<br> de la vue</td>
+<td align="center" bgcolor="beige">Protection obligatoire<br> de la tête</td>
+<td align="center" bgcolor="beige">Protection obligatoire<br> de l'ouïe</td>
+<td align="center" bgcolor="beige">Protection obligatoire<br> des voies<br> respiratoires</td>
+</tr>
+<tr>
+<td align="center"  bgcolor="bisque"><div id="ReponseE" class="caseReponse" ondragover="return false" ondrop="OnDropTargetOutils(this, event);"><img id=""></div></td>
+<td align="center"  bgcolor="bisque"><div id="ReponseF" class="caseReponse" ondragover="return false" ondrop="OnDropTargetOutils(this, event);"><img id=""></div></td>
+<td align="center"  bgcolor="bisque"><div id="ReponseG" class="caseReponse" ondragover="return false" ondrop="OnDropTargetOutils(this, event);"><img id=""></div></td>
+<td align="center"  bgcolor="bisque"><div id="ReponseH" class="caseReponse" ondragover="return false" ondrop="OnDropTargetOutils(this, event);"><img id=""></div></td>
+</tr>
+<tr>
+<td  bgcolor="bisque"><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="20" height ="20" style ="border :0px solid black"> 
+<g id="Rep9" >
+<circle cx="10" cy="10" r="3" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+<td  bgcolor="bisque"><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="20" height ="20" style ="border :0px solid black"> 
+<g id="Rep10" >
+<circle cx="10" cy="10" r="3" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+<td  bgcolor="bisque"><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="20" height ="20" style ="border :0px solid black"> 
+<g id="Rep11" >
+<circle cx="10" cy="10" r="3" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+<td  bgcolor="bisque"><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="20" height ="20" style ="border :0px solid black"> 
+<g id="Rep12" >
+<circle cx="10" cy="10" r="3" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+</tr>
+<tr>
+<td align="center"  bgcolor="bisque">Port du harnais<br> obligatoire</td>
+<td align="center"  bgcolor="bisque">Obligation<br> de marcher</td>
+<td align="center"  bgcolor="bisque">Obligation générale<br> (ex : respecter<br> les consignes)</td>
+<td align="center"  bgcolor="bisque">Protection obligatoire<br> des pieds</td>
+</tr>
+<tr>
+<td align="center" bgcolor="beige"><div id="ReponseI" class="caseReponse" ondragover="return false" ondrop="OnDropTargetOutils(this, event);"><img id=""></div></td>
+<td align="center" bgcolor="beige"><div id="ReponseJ" class="caseReponse" ondragover="return false" ondrop="OnDropTargetOutils(this, event);"><img id=""></div></td>
+<td align="center" bgcolor="beige"><div id="ReponseK" class="caseReponse" ondragover="return false" ondrop="OnDropTargetOutils(this, event);"><img id=""></div></td>
+<td align="center" bgcolor="beige">&nbsp;</td>
+</tr>
+<tr>
+<td bgcolor="beige"><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="20" height ="20" style ="border :0px solid black"> 
+<g id="Rep13" >
+<circle cx="10" cy="10" r="3" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+<td bgcolor="beige"><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="20" height ="20" style ="border :0px solid black"> 
+<g id="Rep14" >
+<circle cx="10" cy="10" r="3" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+<td bgcolor="beige"><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="20" height ="20" style ="border :0px solid black"> 
+<g id="Rep15" >
+<circle cx="10" cy="10" r="3" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+<td bgcolor="beige">&nbsp;&nbsp;&nbsp;</td>
+</tr>
+<tr>
+<td align="center" bgcolor="beige">Protection obligatoire<br> des mains</td>
+<td align="center" bgcolor="beige">Protection obligatoire<br> du corps</td>
+<td align="center" bgcolor="beige">Protection obligatoire<br> du visage</td>
+<td align="center" bgcolor="beige">&nbsp;</td>
+</tr>
+</table></center><br><br>
+</h3>
+<div id = "Part4">
+<h2><souligne2>3) Les acteurs de prévention :</souligne2></h2><br>
+</div>
+Faire l’exercice de la PRAP sur les acteurs intervenants en fonction de la situation.<br><br>
+<h3><center>
+<img draggable="false" src="images/Acteurs_prev.JPG" alt="Acteurs_prev.JPG" id="Acteurs_prev">
+</center></h3>
+<center><p class="consigne">A l’aide de l’organigramme des acteurs de prévention, répondre aux questions suivantes :<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction3()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_risque_pro_b.html#aide_risque_pro_b_3')" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<h3>
+<form name="form3">
+a) Une aide-soignante souffre de douleurs récurrentes et importantes à l’épaule droite lorsqu’elle travaille.<br>
+Ces douleurs deviennent handicapantes.<br>
+Quel acteur de prévention peut-elle solliciter ?<br><br>
+Réponse: <select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex11'>le salarié formateur PRAP</option>
+<option value = 'ex12'>le médecin du travail</option><option value = 'ex13'>le CSE (ancienne appellation CHSCT)</option>
+<option value = 'ex14'>le salarié formateur SST</option></select><br><br>
+b)	Le maire de la commune souhaite organiser des formations SST pour tout son personnel qui travaille dans les écoles.<br>
+Quel acteur de prévention peut-il solliciter ?<br><br>
+Réponse: <select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex11'>le salarié formateur PRAP</option>
+<option value = 'ex12'>le médecin du travail</option><option value = 'ex13'>le CSE (ancienne appellation CHSCT)</option>
+<option value = 'ex14'>le salarié formateur SST</option></select><br><br>
+c)	Un cadre de santé d’un EHPAD souhaite former son personnel AMP et Auxiliaires de vie pour prévenir les risques lors de l’aide à la manutention des personnes âgées.<br>
+Quel acteur de prévention peut-il solliciter ?<br><br>
+Réponse: <select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex11'>le salarié formateur PRAP</option>
+<option value = 'ex12'>le médecin du travail</option><option value = 'ex13'>le CSE (ancienne appellation CHSCT)</option>
+<option value = 'ex14'>le salarié formateur SST</option></select><br><br>
+d)	Un directeur d’un grand établissement de santé est informé d’un risque infectieux imminent dans un secteur de la structure qu’il dirige. 
+Le médecin du travail ne peut pas se déplacer rapidement.<br>
+Quel acteur de prévention peut-il solliciter ?<br><br>
+Réponse: <select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex11'>le salarié formateur PRAP</option>
+<option value = 'ex12'>le médecin du travail</option><option value = 'ex13'>le CSE (ancienne appellation CHSCT)</option>
+<option value = 'ex14'>le salarié formateur SST</option></select><br><br>
+</form></h3>
+<div id = "Part5">
+<h2><souligne>3)  Comparaison avec les données nationales : </souligne></h2>
+</div>
+<h3>
+La fréquence d’une valeur x<sub>i</sub> du caractère est le <span id="rouge">quotient de l’effectif n<sub>i</sub></span> de ce caractère par <span id="rouge">l’effectif total N</span>.<br>
+<decale2><table class = "fraction">
+        <tr>
+                <td rowspan="2" style="border:0px; ">&nbsp;&nbsp;&nbsp;&nbsp;f<sub>i</sub> =</td>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">&nbsp;n<sub>i</sub>&nbsp;<br>&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; ">N</td>
+        </tr>
+</table></decale2><br><br>
+<u>Remarques : </u>
+<decale>- la somme des fréquences est égale à 1.</décale><br>
+<decale2>- les fréquences peuvent être exprimées en pourcentage en multipliant f<sub>i</sub> par 100. Dans ce cas la somme des fréquences est égale à 100.</decale2>
+</h3>
+<center><p class="consigne">Après avoir recopier les résultats du dépouillement (vu dans la séance 1), calculer les fréquences en pourcentage (arrondir au centième).<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction4()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_risque_pro_b.html#aide_risque_pro_b_4')" type="button">
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p>
+<h3>
+<form name="form4">
+<table border="1" cellpadding="5" cellspacing="0" >
+<tr>
+<th colspan = "3">Analyse de la question 1</th>
+<td></td>
+<th colspan = "3">Analyse de la question 2</th>
+<td></td>
+<th colspan = "3">Analyse de la question 3</th>
+</tr>
+<tr>
+<th>Statut <br>professionnel</th>
+<th>Effectif n<sub>i</sub></th>
+<th>Fréquence f<sub>i</sub><br> en %</th>
+<td></td>
+<th>Type de<br> lésion</th>
+<th>Effectif n<sub>i</sub></th>
+<th>Fréquence f<sub>i</sub><br> en %</th>
+<td></td>
+<th>Âge</th>
+<th>Effectif n<sub>i</sub></th>
+<th>Fréquence f<sub>i</sub><br> en %</th>
+</tr>
+<tr>
+<td align="center">Non Connu</td>
+<td align="center">1</td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6";></td>
+<td></td>
+<td align="center">Tête et cou <br>+ yeux</td>
+<td align="center">1</td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6";></td>
+<td></td>
+<td align="center">Non précisé</td>
+<td align="center">0</td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6";></td>
+</tr>
+<tr>
+<td align="center">CDI</td>
+<td align="center">13</td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6";></td>
+<td></td>
+<td align="center">Membres supérieurs <br>y compris doigts <br>et mains</td>
+<td align="center">7</td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6";></td>
+<td></td>
+<td align="center">Inférieur à <br>20 ans</td>
+<td align="center">2</td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6";></td>
+</tr>
+<tr>
+<td align="center">CDD</td>
+<td align="center">3</td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6";></td>
+<td></td>
+<td align="center">Torse et organes</td>
+<td align="center">2</td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6";></td>
+<td></td>
+<td align="center">De 20 à 24 ans</td>
+<td align="center">4</td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6";></td>
+</tr>
+<tr>
+<td align="center">Intérimaire</td>
+<td align="center">5</td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6";></td>
+<td></td>
+<td align="center">Dos</td>
+<td align="center">6</td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6";></td>
+<td></td>
+<td align="center">De 25 à 29 ans</td>
+<td align="center">5</td>
+<td align="center">21,73</td>
+</tr>
+<tr>
+<td align="center">Apprentis / <br>élèves</td>
+<td align="center">0</td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6";></td>
+<td></td>
+<td align="center">Membres inférieurs</td>
+<td align="center">5</td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6";></td>
+<td></td>
+<td align="center">De 30 à 34 ans</td>
+<td align="center">4</td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6";></td>
+</tr>
+<tr>
+<td align="center">Autre contrat</td>
+<td align="center">1</td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6";></td>
+<td></td>
+<td align="center">Multiples endroits <br>du corps affectés</td>
+<td align="center">1</td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6";></td>
+<td></td>
+<td align="center">De 35 à 39 ans</td>
+<td align="center">2</td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6";></td>
+</tr>
+<tr>
+<td align="center">Total N =</td>
+<td align="center">23</td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6";></td>
+<td></td>
+<td align="center">Inconnue ou non <br>précisée</td>
+<td align="center">1</td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6";></td>
+<td></td>
+<td align="center">De 40 à 49 ans</td>
+<td align="center">4</td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6";></td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td align="center">Total N =</td>
+<td align="center">23</td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6";></td>
+<td></td>
+<td align="center">De 50 à 59 ans</td>
+<td align="center">2</td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6";></td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td align="center">De 60 à 64 ans</td>
+<td align="center">0</td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6";></td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td align="center">Supérieur ou égal<br> à 65 ans</td>
+<td align="center">0</td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6";></td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td align="center">Total N =</td>
+<td align="center">23</td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6";></td>
+</tr>
+</table></center></form></h3><br><br>
+<center><p class="consigne">Que peut-on dire des résultats de l’analyse de la question 2 en comparaison avec les données nationales 
+proposés par ce schéma? (On ne comparera que les trois plus grands pourcentages)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction5()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_risque_pro_b.html#aide_risque_pro_b_5')" type="button">
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p><br>
+
+<table border="1" cellpadding="5" cellspacing="0" >
+<tr>
+<th>Lésions occasionnées par<br> les accidents du travail</th>
+<th>&nbsp;&nbsp;&nbsp;%&nbsp;&nbsp;&nbsp;</th>
+<td rowspan = "16"  align="center"><img draggable="false" src="images/Accident_pro.JPG" alt="Accident_pro.JPG" id="Accident_pro"></td>
+</tr>
+<tr>
+<th colspan = "2">Répartition des AT selon le siège des lésions</th>
+</tr>
+<tr>
+<td align="center">Tête et cou y compris yeux </td>
+<td align="center">7</td>
+</tr>
+<tr>
+<td align="center">Membres supérieurs, y compris doigts et mains</td>
+<td align="center">30</td>
+</tr>
+<tr>
+<td align="center">Torse et organes</td>
+<td align="center">3</td>
+</tr>
+<tr>
+<td align="center">Dos</td>
+<td align="center">25</td>
+</tr>
+<tr>
+<td align="center">Membres inférieurs</td>
+<td align="center">23</td>
+</tr>
+<tr>
+<td align="center">Multiples endroits du corps affectés</td>
+<td align="center">6</td>
+</tr>
+<tr>
+<td align="center">Inconnue ou non précisée</td>
+<td align="center">5</td>
+</tr>
+<tr>
+<th colspan = "2">Répartition des AT selon la nature de lésion </th>
+</tr>
+<tr>
+<td align="center">Traumatismes internes </td>
+<td align="center">25</td>
+</tr>
+<tr>
+<td align="center">Chocs traumatiques</td>
+<td align="center">13</td>
+</tr>
+<tr>
+<td align="center">Entorses et foulures</td>
+<td align="center">13</td>
+</tr>
+<tr>
+<td align="center">Commotions et traumatismes internes</td>
+<td align="center">12</td>
+</tr>
+<tr>
+<td align="center">Blessures superficielles</td>
+<td align="center">7</td>
+</tr>
+<tr>
+<td align="center">Autre</td>
+<td align="center">30</td>
+</tr>
+</table></center>
+<h3>
+<form name="form5">
+A l'échelon national, les lésions occasionnées par les accidents du travail aux membres supérieurs, y compris doigts et mains représentent <input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6";> %.
+Dans notre EHPAD ce pourcentage est de <input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6";> %. <br>
+A l'échelon national, celles occasionnés par les accidents du travail au niveau du dos représentent <input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6";> %, dans notre EHPAD, ils représentent 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6";> %.<br>
+A l'échelon national, les lésions occasionnées par les accidents au niveau des membres inférieurs représentent <input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6";> %, dans notre EHPAD ce pourcentage est de 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6";> %. Nous pouvons donc affirmer que notre EHPAD 
+<select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex11'>n'est pas</option>
+<option value = 'ex12'>est</option><option value = 'ex13'>aux dos</option><option value = 'ex14'>aux membres supérieurs, y compris doigts et mains</option>
+<option value = 'ex15'>aux membres inférieurs</option></select> en conformité avec les résultats nationaux, et 
+même inférieurs en ce qui concernent les lésions occasionnées par les accidents du travail <select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex11'>n'est pas</option>
+<option value = 'ex12'>est</option><option value = 'ex13'>aux dos</option><option value = 'ex14'>aux membres supérieurs, y compris doigts et mains</option>
+<option value = 'ex15'>aux membres inférieurs</option></select>.<br><br>
+</form></h3>
+
+
+</body>
+</html>

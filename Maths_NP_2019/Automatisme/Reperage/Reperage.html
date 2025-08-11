@@ -1,0 +1,560 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html lang="fr">
+<?xml version="1.0" encoding="utf-8"?> 
+<head>
+ <meta charset="utf-8" />
+        <link rel="stylesheet" href="Stylereperage.css" />
+		<link rel="stylesheet" type="text/css" href="http://jsxgraph.uni-bayreuth.de/distrib/jsxgraph.css" />
+		<script type="text/javascript" src="http://jsxgraph.uni-bayreuth.de/distrib/jsxgraphcore.js"></script>
+		
+  <title>Repérage.</title>
+
+  <script type="text/javascript">
+   
+  function OnDragStart (target, evt)
+    {
+      evt.dataTransfer.effectAllowed = "copy";
+      evt.dataTransfer.setData("IdElement", target.id);
+      return false;
+    } 
+    function OnDropTarget (target, evt) {
+      var id = evt.dataTransfer.getData("IdElement");
+      evt.dataTransfer.dropEffect = "copy";
+      target.replaceChild(document.getElementById(id).cloneNode(true), target.childNodes[0]);
+      evt.preventDefault();
+      return false;  
+    }
+    function OnDropTargetOutils (target, evt){
+    	var image = new Image();
+    	image.src = localStorage.getItem('SrcCarte');
+    	image.id = localStorage.getItem('IdCarte');
+     	target.replaceChild(image, target.childNodes[0]);
+      	evt.preventDefault();
+      	return false;  
+    } 
+  
+function OuvrirFenetre(page) 
+	{
+	window.open(page,"popup","scrollbars=yes,left=50,width=400,height=500,");
+	}
+function fermer() { 
+	opener=self; 
+	self.close(); 
+	} 
+  
+function FuncBtnOver(Btn){
+if (Btn.className != 'FuncButtonDown'){Btn.className = 'FuncButtonUp';}
+}
+function FuncBtnOut(Btn){
+Btn.className = 'FuncButton';
+}
+function FuncBtnDown(Btn){
+Btn.className = 'FuncButtonDown';
+}
+function noVirgule(obj)
+{
+obj.value=obj.value.replace(/,/g,'.');
+obj.value=obj.value.replace(/ /g,'');
+}
+
+
+function correction1(){
+		if (document.form1.elements[0].value == -4.7) {document.form1.elements[0].style.color ="black"}
+		else {document.form1.elements[0].style.color ="red"};
+		if (document.form1.elements[1].value == -2.4) {document.form1.elements[1].style.color ="black"}
+		else {document.form1.elements[1].style.color ="red"};
+		if (document.form1.elements[2].value == 0.5) {document.form1.elements[2].style.color ="black"}
+		else {document.form1.elements[2].style.color ="red"};
+		if (document.form1.elements[3].value == 2.9) {document.form1.elements[3].style.color ="black"}
+		else {document.form1.elements[3].style.color ="red"};
+		if (document.form1.elements[4].value == 5) {document.form1.elements[4].style.color ="black"}
+		else {document.form1.elements[4].style.color ="red"};
+		if ((document.form1.elements[0].value == -4.7) && (document.form1.elements[1].value == -2.4)
+		&& (document.form1.elements[2].value == 0.5) && (document.form1.elements[3].value == 2.9) 
+		&& (document.form1.elements[4].value == 5)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}	
+function correction2(){
+		if ((ortho1.checked == false) && (ortho2.checked  == true)
+		&& (ortho3.checked  == true)&& (ortho4.checked  == false)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction3(){
+		if (document.form3.elements[0].value == -3.7) {document.form3.elements[0].style.color ="black"}
+		else {document.form3.elements[0].style.color ="red"};
+		if (document.form3.elements[1].value == -4.2) {document.form3.elements[1].style.color ="black"}
+		else {document.form3.elements[1].style.color ="red"};
+		if (document.form3.elements[2].value == -1.7) {document.form3.elements[2].style.color ="black"}
+		else {document.form3.elements[2].style.color ="red"};
+		if (document.form3.elements[3].value == 3.1) {document.form3.elements[3].style.color ="black"}
+		else {document.form3.elements[3].style.color ="red"};
+		if (document.form3.elements[4].value == 4.2) {document.form3.elements[4].style.color ="black"}
+		else {document.form3.elements[4].style.color ="red"};
+		if (document.form3.elements[5].value == -3.1) {document.form3.elements[5].style.color ="black"}
+		else {document.form3.elements[5].style.color ="red"};
+		if (document.form3.elements[6].value == 1.6) {document.form3.elements[6].style.color ="black"}
+		else {document.form3.elements[6].style.color ="red"};
+		if (document.form3.elements[7].value == 2.9) {document.form3.elements[7].style.color ="black"}
+		else {document.form3.elements[7].style.color ="red"};
+		if (document.form3.elements[8].value == 0) {document.form3.elements[8].style.color ="black"}
+		else {document.form3.elements[8].style.color ="red"};
+		if (document.form3.elements[9].value == 3.5) {document.form3.elements[9].style.color ="black"}
+		else {document.form3.elements[9].style.color ="red"};
+		if (document.form3.elements[10].value == -2.9) {document.form3.elements[10].style.color ="black"}
+		else {document.form3.elements[10].style.color ="red"};
+		if (document.form3.elements[11].value == 0) {document.form3.elements[11].style.color ="black"}
+		else {document.form3.elements[11].style.color ="red"};
+		if ((document.form3.elements[0].value == -3.7) && (document.form3.elements[1].value == -4.2)
+		&& (document.form3.elements[2].value == -1.7) && (document.form3.elements[3].value == 3.1)
+		&& (document.form3.elements[4].value == 4.2) && (document.form3.elements[5].value == -3.1)
+		&& (document.form3.elements[6].value == 1.6) && (document.form3.elements[7].value == 2.9)
+		&& (document.form3.elements[8].value == 0) && (document.form3.elements[9].value == 3.5)
+		&& (document.form3.elements[10].value == -2.9) && (document.form3.elements[11].value == 0)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction4(){
+		if (document.form4.elements[0].value == 4) {document.form4.elements[0].style.color ="black"}
+		else {document.form4.elements[0].style.color ="red"};
+		if (document.form4.elements[1].value == 1) {document.form4.elements[1].style.color ="black"}
+		else {document.form4.elements[1].style.color ="red"};
+		if (document.form4.elements[2].value == -1.2) {document.form4.elements[2].style.color ="black"}
+		else {document.form4.elements[2].style.color ="red"};
+		if (document.form4.elements[3].value == -0.2) {document.form4.elements[3].style.color ="black"}
+		else {document.form4.elements[3].style.color ="red"};
+		if (document.form4.elements[4].value == 0.8) {document.form4.elements[4].style.color ="black"}
+		else {document.form4.elements[4].style.color ="red"};
+		if (document.form4.elements[5].value == 1.2) {document.form4.elements[5].style.color ="black"}
+		else {document.form4.elements[5].style.color ="red"};
+		if (document.form4.elements[6].value == -0.8) {document.form4.elements[6].style.color ="black"}
+		else {document.form4.elements[6].style.color ="red"};
+		if (document.form4.elements[7].value == 0.8) {document.form4.elements[7].style.color ="black"}
+		else {document.form4.elements[7].style.color ="red"};
+		if (document.form4.elements[8].value == 1.4) {document.form4.elements[8].style.color ="black"}
+		else {document.form4.elements[8].style.color ="red"};
+		if (document.form4.elements[9].value == -0.8) {document.form4.elements[9].style.color ="black"}
+		else {document.form4.elements[9].style.color ="red"};
+		if (document.form4.elements[10].value == -0.8) {document.form4.elements[10].style.color ="black"}
+		else {document.form4.elements[10].style.color ="red"};
+		if (document.form4.elements[11].value == 4) {document.form4.elements[11].style.color ="black"}
+		else {document.form4.elements[11].style.color ="red"};
+		if (document.form4.elements[12].value == 3) {document.form4.elements[12].style.color ="black"}
+		else {document.form4.elements[12].style.color ="red"};
+		if (document.form4.elements[13].value == 2) {document.form4.elements[13].style.color ="black"}
+		else {document.form4.elements[13].style.color ="red"};
+		if ((document.form4.elements[0].value == 4) && (document.form4.elements[1].value == 1)
+		&& (document.form4.elements[2].value == -1.2) && (document.form4.elements[3].value == -0.2)
+		&& (document.form4.elements[4].value == 0.8) && (document.form4.elements[5].value == 1.2)
+		&& (document.form4.elements[6].value == -0.8) && (document.form4.elements[7].value == 0.8)
+		&& (document.form4.elements[8].value == 1.4) && (document.form4.elements[9].value == -0.8)
+		&& (document.form4.elements[10].value == -0.8) && (document.form4.elements[11].value == 4)
+		&& (document.form4.elements[12].value == 3) && (document.form4.elements[13].value == 2)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}		
+
+function correction5(){
+		if (document.form5.elements[0].value == 0) {document.form5.elements[0].style.color ="black"}
+		else {document.form5.elements[0].style.color ="red"};
+		if (document.form5.elements[1].value == 1.5) {document.form5.elements[1].style.color ="black"}
+		else {document.form5.elements[1].style.color ="red"};
+		if (document.form5.elements[2].value == "") {document.form5.elements[2].style.color ="black"}
+		else {document.form5.elements[2].style.color ="red"};
+		if (document.form5.elements[3].value == 0) {document.form5.elements[3].style.color ="black"}
+		else {document.form5.elements[3].style.color ="red"};
+		if (document.form5.elements[4].value == 1.5) {document.form5.elements[4].style.color ="black"}
+		else {document.form5.elements[4].style.color ="red"};
+		if (document.form5.elements[5].value == "") {document.form5.elements[5].style.color ="black"}
+		else {document.form5.elements[5].style.color ="red"};
+		if (document.form5.elements[6].value == 0.5) {document.form5.elements[6].style.color ="black"}
+		else {document.form5.elements[6].style.color ="red"};
+		if (document.form5.elements[7].value == 2) {document.form5.elements[7].style.color ="black"}
+		else {document.form5.elements[7].style.color ="red"};
+		if (document.form5.elements[8].value == "") {document.form5.elements[8].style.color ="black"}
+		else {document.form5.elements[8].style.color ="red"};
+		if (document.form5.elements[9].value == 0.5) {document.form5.elements[9].style.color ="black"}
+		else {document.form5.elements[9].style.color ="red"};
+		if (document.form5.elements[10].value == 2) {document.form5.elements[10].style.color ="black"}
+		else {document.form5.elements[10].style.color ="red"};
+		if (document.form5.elements[11].value == "") {document.form5.elements[11].style.color ="black"}
+		else {document.form5.elements[11].style.color ="red"};
+		if (document.form5.elements[12].value == 1) {document.form5.elements[12].style.color ="black"}
+		else {document.form5.elements[12].style.color ="red"};
+		if (document.form5.elements[13].value == "") {document.form5.elements[13].style.color ="black"}
+		else {document.form5.elements[13].style.color ="red"};
+		if (document.form5.elements[14].value == "") {document.form5.elements[14].style.color ="black"}
+		else {document.form5.elements[14].style.color ="red"};
+		if (document.form5.elements[15].value == 1) {document.form5.elements[15].style.color ="black"}
+		else {document.form5.elements[15].style.color ="red"};
+		if (document.form5.elements[16].value == "") {document.form5.elements[16].style.color ="black"}
+		else {document.form5.elements[16].style.color ="red"};
+		if (document.form5.elements[17].value == "") {document.form5.elements[17].style.color ="black"}
+		else {document.form5.elements[17].style.color ="red"};
+		if ((document.form5.elements[0].value == 0) && (document.form5.elements[1].value == 1.5)
+		&& (document.form5.elements[2].value == "") && (document.form5.elements[3].value == 0)
+		&& (document.form5.elements[4].value == 1.5) && (document.form5.elements[5].value == "")
+		&& (document.form5.elements[6].value == 0.5) && (document.form5.elements[7].value == 2)
+		&& (document.form5.elements[8].value == "") && (document.form5.elements[9].value == 0.5)
+		&& (document.form5.elements[10].value == 2)  && (document.form5.elements[11].value == "")
+		&& (document.form5.elements[12].value == 1) && (document.form5.elements[13].value == "")
+		&& (document.form5.elements[14].value == "") && (document.form5.elements[15].value == 1)
+		&& (document.form5.elements[16].value == "") && (document.form5.elements[17].value == "")){
+			alert("Bien, vous venez de terminer la leçon.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}	
+
+
+
+</script>
+  
+</head>
+<body onload="cache();">
+<header>Repérage.
+<h1>Auteur: Daniel GENELLE &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(Optimisé pour Mozilla Firefox.)&nbsp;&nbsp;
+	<div id="fermer"><input value="Fermer cette feuille de cours en action." onclick="window.close()"  type="button"></div>
+	</h1 >
+</header>
+
+<center><p class="consigne">Pour pouvoir lire les mots de vocabulaire cachés (fond jaune), il suffit de passer la souris sur le mot.<br>
+</center></p>
+<center><div id = "Part0">
+<h2><souligne>Sommaire</souligne></h2>
+</div></center>
+<h3>
+<sommaire><a href= "Reperage.html#Part1">I) Sur un axe.</a></sommaire><br>
+<sommaire><a href= "Reperage.html#Part2">II) Sur deux axes.</a></sommaire><br>
+<sommaire1><a href= "Reperage.html#Part3">1) Repère du plan.</a></sommaire1><br>
+<sommaire1><a href= "Reperage.html#Part4">2)	Coordonnées d'un point.</a></sommaire1><br>
+<sommaire1><a href= "Reperage.html#Part5">3)	Coordonnées d'un point d'une courbe.</a></sommaire1><br>
+<sommaire><a href= "Reperage.html#Part6">III) Résolution graphique d’équations :</a></sommaire><br>
+</h3>
+<div id = "Part1">
+<h2><souligne>I) Sur un axe.</souligne></h2>
+<h3>
+Un axe est une droite ou une demi-droite orientée et graduée qui sert de support à la <span id="rouge">représentation 
+graphique</span> d’un ensemble de nombres. L’un des points est <span id="rouge">l’origine</span> et un autre est 
+<span id="rouge">l’unité</span>. De ce point vers l’unité, on défini <span id="rouge">un sens.</span>.<br><br>
+<center><img draggable="false" src="images/Reperage1.JPG" alt="Reperage1.JPG" id="Reperage1"></center><br><br>
+Sur l’axe précédent, l’origine est bien souvent identifiée par la lettre O, une deuxième lettre souvent I définie <span id="rouge">
+une distance</span> entre ces deux points. Cette distance vaut <span id="rouge">une unité</span>. Chaque graduation 
+correspondra à autant de fois cette distance précédée d’un signe. Ce signe sera <span id="rouge">positif</span> si 
+l’on se déplace dans le sens de la flèche à partir de O et <span id="rouge">négatif</span> dans l’autre sens toujours 
+à partir de O. On dit que cet axe est muni d’un <span id="rouge">repère</span>. Les nombres qui graduent cet axe sont 
+des nombres <span id="rouge">relatifs</span>.<br>
+Lorsqu’un axe <span id="rouge">est gradué</span>, il n’a pas besoin de repère.<br><br>
+<center><img draggable="false" src="images/Reperage2.JPG" alt="Reperage2.JPG" id="Reperage2"></center><br><br>
+Lorsque l’on détermine la position (l’adresse) d’un objet ou d’un point sur un axe, cette adresse est généralement 
+appelée <span id="rouge">l’abscisse</span> du point. Cet axe est souvent identifié par la lettre x qui lui donne son 
+nom. On l’appelle <span id="rouge">l’axe des x</span>, mais plus encore <span id="rouge">l’axe des abscisses</span>.<br>
+L’adresse du point A sur l’axe précédent est <span id="rouge">&nbsp;&nbsp;3&nbsp;&nbsp;</span>, on dit que <span id="rouge">l’abscisse du point 
+A est 3</span> et on écrit <span id="rouge">A(3)</span>.<br><br>
+<rouge>Conseil: regarde la vidéo ci-dessous de la série m@ths et ticques.</rouge><br>
+<a href="https://www.youtube.com/watch?v=SImiMoRB0vU" title="Placer des nombres relatifs sur une droite graduée" target="_blank">Vidéo : Placer des nombres relatifs sur une droite graduée: ( 5 min 09 )</a><br><br>
+<center><p class="consigne"><u>Exercice N°1:</u> Quels sont les abscisses des points suivants. <rouge>Passez la souris sur l'axe pour zoomer...</rouge>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction1()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_reperage.html#aide_reperage_1')" type="button"> 
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center><br>
+<h3>
+<div class="zoom">
+<center><img draggable="false" src="images/Reperage3.JPG" alt="Reperage3.JPG" id="Reperage3"></center><br><br>
+</div>
+<center><form name="form1">
+A(<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+B(<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+C(<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+D(<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+E(<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">)<br><br>
+</form></center>
+<center><p class="consigne"><u>Exercice N°2:</u> Placer les points suivants sur l’axe gradué ci-dessous. <rouge>Il suffit de faire glisser les points le plus près possible de leur emplacement...</rouge>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</p></center>
+<h3>
+<center>A(3,2)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;B(-4,6)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;C(-1,9)
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;D(4)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;E(1,7)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;O(0)</center><br>
+</h3>
+<center><div id="box1" class="jxgbox" style="width:600px;  height:600px;"></div>
+<div><script>
+var b1 = JXG.JSXGraph.initBoard("box1", {boundingbox: [-6, 1, 6, -1],  axis:false, grid:true, showFullscreen: true, });
+
+var l1 = b1.create('axis', [[-6.0, 0.0], [6.0, 0.0]]);
+var la = b1.create('point',[-4.5,-0.5], {face:'x', size:6, name:'A'});
+var lb = b1.create('point',[-2.5,-0.5], {face:'x', size:6, name:'B'});
+var lc = b1.create('point',[-0.5,-0.5], {face:'x', size:6, name:'C'});
+var ld = b1.create('point',[1.5,-0.5], {face:'x', size:6, name:'D'});
+var le = b1.create('point',[3.5,-0.5], {face:'x', size:6, name:'E'});
+var lo = b1.create('point',[5.5,-0.5], {face:'x', size:6, name:'O'});
+function Valeur(){
+total=0;
+if ((la.X() > 3.1) && (la.X() < 3.3) && (la.Y() > -0.005) && (la.Y() < 0.005))
+{total+=1}
+else{alert("Le point A est mal placé...")};
+if ((lb.X() > -4.7) && (lb.X() < -4.5) && (lb.Y() > -0.005) && (lb.Y() < 0.005))
+{total+=1}
+else{alert("Le point B est mal placé...")};
+if ((lc.X() > -2) && (lc.X() < -1.8) && (lc.Y() > -0.005) && (lc.Y() < 0.005))
+{total+=1}
+else{alert("Le point C est mal placé...")};
+if ((ld.X() > 3.9) && (ld.X() < 4.1) && (ld.Y() > -0.005) && (ld.Y() < 0.005))
+{total+=1}
+else{alert("Le point D est mal placé...")};
+if ((le.X() > 1.6) && (le.X() < 1.8) && (le.Y() > -0.005) && (le.Y() < 0.005))
+{total+=1}
+else{alert("Le point E est mal placé...")};
+if ((lo.X() > -0.1) && (lo.X() < 0.1) && (lo.Y() > -0.005) && (lo.Y() < 0.005))
+{total+=1}
+else{alert("Le point O est mal placé...")};
+if (total == 6)
+{alert("Bien, votre graphique est correct...")}
+else{alert("Il faut corriger le(s) point(s)  mal placé(s)...")};
+}
+</script></center><br><br>
+<center><input value="Correction du graphique" onclick="Valeur()" type="button"></center><br>
+</h3>
+<center><sommaire><a href= "Reperage.html#Part0">Retour au sommaire</a></sommaire><br></center>
+<div id="Part2">
+<h2><souligne>II) Sur deux axes.</souligne></h2>
+</div>
+<div id = "Part3">
+<h2><souligne2>1) Repère du plan :</souligne2></h2>
+</div>
+<h3>
+Un repère dans un plan est formé de deux axes qui par commodité sont souvent perpendiculaires. 
+On distingue le repère <span class="rouge">orthonormé</span> et le repère <span class="rouge">orthogonal</span>. L’axe horizontal de ces repères est appelé axe des 
+<span class="rouge">abscisses</span> (a comme allongé). L’axe vertical est appelé axe <span class="rouge">des ordonnées</span> (o comme haut). On reporte la variable x 
+sur <span class="rouge">l’axe des abscisses</span> et son image y sur <span class="rouge">l’axe des ordonnées</span>. De ce fait l’axe des abscisses est aussi appelé 
+<span class="rouge">l’axe des x</span> et l’axe des ordonnées est appelé <span class="rouge">l’axe des y</span>.<br><br>
+<center><table border="0" cellpadding="2" cellspacing="2" >
+<tr>
+<td><img draggable="false" src="images/orthonorme.JPG" alt="orthonorme.JPG" id="orthonorme"></td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td><img draggable="false" src="images/orthogonal.JPG" alt="orthogonal.JPG" id="orthogonal"></td>
+</tr>
+</table></center>
+</h3>
+<center><p class="consigne">Qu’est-ce qui différentie un repère orthonormé, d’un repère orthogonal ? <rouge1>Cocher les
+affirmations correctes.</rouge1>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction2()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_reperage.html#aide_reperage_2')" type="button">
+</p></center>
+<h3>
+<form name="form2">
+<decale2><input type= "checkbox" name="ortho1" value="ortho1" id="ortho1">Dans un repère orthonormé, un cm en abscisse n’a pas la même valeur qu’un cm en
+ordonnée.</decale2><br>
+<decale2><input type= "checkbox" name="ortho2" value="ortho2" id="ortho2">Dans un repère orthonormé, un cm en abscisse a la même valeur qu’un cm en
+ordonnée.</decale2><br>
+<decale2><input type= "checkbox" name="ortho3" value="ortho3" id="ortho3">Dans un repère orthogonal, un cm en abscisse n’a pas la même valeur qu’un cm en
+ordonnée.</decale2><br>
+<decale2><input type= "checkbox" name="ortho4" value="ortho4" id="ortho4">Dans un repère orthogonal, un cm en abscisse a la même valeur qu’un cm en
+ordonnée.</decale2><br>
+</form></h3><br>
+<center><sommaire><a href= "Reperage.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<div id = "Part4">
+<h2><souligne2>2) Coordonnées d’un point :</souligne2></h2>
+</div>
+<h3>
+Un point est caractérisé par ses coordonnées (x ; y). La première valeur se positionne sur l’axe horizontal, on 
+l’appelle <span class="rouge">l’abscisse</span>. La seconde valeur se positionne sur l’axe vertical, on l’appelle 
+<span class="rouge">l’ordonnée</span>. On écrira souvent une lettre pour désigner un point : A ( <span class="rouge">
+abscisse</span> ; <span class="rouge">ordonnée</span> )<br><br>
+<rouge>Conseil: regarde la vidéo ci-dessous de la série m@ths et ticques.</rouge><br>
+<a href="https://www.youtube.com/watch?v=AHNYuKCoCvU" title="Placer des points dans un repère " target="_blank">Vidéo : Placer des points dans un repère : ( 9 min 45 )</a><br><br>
+</h3>
+<center><p class="consigne"><u>Exercice N°3:</u> Placer les points suivants dans le repère ci-dessous. <rouge>Il suffit de faire glisser les points le plus près possible de leur emplacement...</rouge>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</p>
+A(-2,7 ;-3,6)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;B(4,9 ;4,9)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;C(-4,2 ;1,7)
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;D(-2,5 ;-2,5)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;E(0 ; 3,4)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+O(0 ;0)</center><br>
+<center><div id="box2" class="jxgbox" style="width:600px;  height:600px;"></div>
+<div><script>
+var b2 = JXG.JSXGraph.initBoard("box2", {boundingbox: [-6, 6, 6, -6],  axis:true, grid:true, showFullscreen: true, });
+
+
+var a = b2.create('point',[-4.5,-5], {face:'x', size:6, name:'A'});
+var b = b2.create('point',[-2.5,-5], {face:'x', size:6, name:'B'});
+var c = b2.create('point',[-0.5,-5], {face:'x', size:6, name:'C'});
+var d = b2.create('point',[1.5,-5], {face:'x', size:6, name:'D'});
+var e = b2.create('point',[3.5,-5], {face:'x', size:6, name:'E'});
+var o = b2.create('point',[5.5,-5], {face:'x', size:6, name:'O'});
+function Valeur1(){
+total=0;
+if ((a.X() > -2.8) && (a.X() < -2.6) && (a.Y() > -3.7) && (a.Y() < -3.5))
+{total+=1}
+else{alert("Le point A est mal placé...")};
+if ((b.X() > 4.8) && (b.X() < 5.05) && (b.Y() > 4.8) && (b.Y() < 5.0))
+{total+=1}
+else{alert("Le point B est mal placé...")};
+if ((c.X() > -4.3) && (c.X() < -4.1) && (c.Y() > 1.6) && (c.Y() < 1.8))
+{total+=1}
+else{alert("Le point C est mal placé...")};
+if ((d.X() > -2.6) && (d.X() < -2.4) && (d.Y() > -2.6) && (d.Y() < -2.4))
+{total+=1}
+else{alert("Le point D est mal placé...")};
+if ((e.X() > -0.1) && (e.X() < 0.1) && (e.Y() > 3.3) && (e.Y() < 3.5))
+{total+=1}
+else{alert("Le point E est mal placé...")};
+if ((o.X() > -0.1) && (o.X() < 0.1) && (o.Y() > -0.1) && (o.Y() < 0.1))
+{total+=1}
+else{alert("Le point O est mal placé...")};
+if (total == 6)
+{alert("Bien, votre graphique est correct...")}
+else{alert("Il faut corriger le(s) point(s)  mal placé(s)...")};
+}
+</script></center><br>
+<h3>
+<center><input value="Correction du graphique" onclick="Valeur1()" type="button"></center><br>
+<center><p class="consigne"><u>Exercice N°4:</u> Lire les coordonnées des points. <rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction3()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_reperage.html#aide_reperage_3')" type="button">
+</p></center>
+<h3>
+Pour lire les coordonnées des points, il est parfois recommandé de tracer en pointillés et en partant de chaque point un segment
+parallèle à l'axe des abscisses vers l'axe des ordonnées et un segment parallèle à l'axe des ordonnées vers l'axe des abscisses.<br><br>
+<form name="form3">
+<center><table>
+<tr>
+<td><img draggable="false" src="images/Graphique1.JPG" alt="Graphique1.JPG" id="Graphique1"></td>
+<td>A (<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> ; 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">)<br><br>
+B (<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> ; 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">)<br><br>
+C (<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> ; 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">)<br><br>
+D (<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> ; 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">)<br><br>
+E (<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> ; 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">)<br><br>
+F (<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> ; 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">)</td>
+</tr>
+</table></center>
+</form>
+</h3>
+<center><sommaire><a href= "Reperage.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<div id = "Part5">
+<h2><souligne2>3) Coordonnées d’un point d'une courbe :</souligne2></h2>
+</div>
+<h3>
+Pour trouver l’abscisse d’un point d’une courbe, tu traces une droite parallèle à l’axe des <span class="rouge">ordonnées</span> qui part de la 
+courbe et qui coupe l’axe des abscisses. Ce point d’intersection correspond à l’abscisse recherché.<br>
+Pour trouver l’ordonnée, tu effectues la même démarche en traçant une droite parallèle à l’axe des <span class="rouge">abscisses</span> 
+qui part de la courbe et qui coupe l’axe des ordonnées.<br><br>
+<center><img draggable="false" src="images/Graphique2.JPG" alt="Graphique2.JPG" id="Graphique2"></center><br><br>
+Les coordonnées de A sont -2 et 1, on écrit A(-2 ; 1), les coordonnées de B sont 1 et -2, on écrit B(1 ;-2). Attention, 
+on écrit toujours <span class="rouge">l’abscisse</span> en premier et <span class="rouge">l’ordonnée</span> en second.<br><br>
+</h3>
+<center><p class="consigne"><u>Exercice N°5:</u> Complète à partir du graphique le tableau de valeurs et répondre aux questions. <rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction4()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_reperage.html#aide_reperage_4')" type="button">
+</p></center>
+<h3>
+<center><img draggable="false" src="images/Graphique3.JPG" alt="Graphique3.JPG" id="Graphique3"></center><br>
+<form name="form4">
+<center><table border="1" cellpadding="5" cellspacing="5" >
+<tr>
+<th>&nbsp;&nbsp;&nbsp;x&nbsp;&nbsp;&nbsp;</th>
+<td align="center" >-5</td>
+<td align="center" >-2</td>
+<td align="center" >-3</td>
+<td align="center" >-4</td>
+<td align="center" >-1</td>
+<td align="center" >0</td>
+<td align="center" >2</td>
+<td align="center" ><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+<td align="center" >3</td>
+<td align="center" >5</td>
+<td align="center" ><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+</tr>
+<tr>
+<th>&nbsp;&nbsp;&nbsp;y&nbsp;&nbsp;&nbsp;</th>
+<td align="center" ><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+<td align="center" ><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+<td align="center" ><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+<td align="center" ><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+<td align="center" ><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+<td align="center" ><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+<td align="center" ><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+<td align="center" >-2,6</td>
+<td align="center" ><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+<td align="center" ><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+<td align="center" >1,8</td>
+</tr>
+</table></center><br>
+Combien y-a-t-il de valeurs de x pour y = 1 ?&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Il y a <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> valeurs.<br><br>
+Combien y-a-t-il de valeurs de x pour y = -1,2 ?&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Il y a <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> valeurs.<br><br>
+Combien y-a-t-il de valeurs de x pour y = -2 ?&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Il y a <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> valeurs.<br><br>
+</form>
+</h3>
+<center><sommaire><a href= "Reperage.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<div id = "Part6">
+<h2><souligne>III)	Résolution graphique d’équations :</souligne></h2>
+<h3>
+La résolution graphique a l'inconvénient de ne fournir que des résultats <span class="rouge">approximatifs</span> en 
+raison de la précision limitée avec laquelle se fait une lecture d'abscisse ou d'ordonnée mais cette méthode à 
+l'avantage de pouvoir s'appliquer quelle que soit la complexité des fonctions.<br>
+Pour résoudre graphiquement une équation du type f(x) = g(x), il faut disposer des courbes représentatives des 
+fonctions f et g. Il faut alors repérer les points d’intersection des deux courbes et en déterminer leur abscisse.<br><br>
+<center><img draggable="false" src="images/Graphique4.JPG" alt="Graphique4.JPG" id="Graphique4"></center><br><br>
+La résolution f(x) = g(x) donne 3 points d’intersection et donc 3 solutions. Les solutions sont les <span class="rouge">
+antécédents</span> des fonctions aux points d’intersection.<br>
+<center>g(x) = g(x)  pour x = -2, x = 0 et x = 1. On écrira S = {-2 ; 0 ; 1}.</center><br><br>
+<rouge>Conseil: regarde la vidéo ci-dessous de la série m@ths et ticques.</rouge><br>
+<a href="https://www.youtube.com/watch?v=FCUd2muFEyI" title="Résoudre graphiquement une équation " target="_blank">Vidéo : Résoudre graphiquement une équation : ( 3 min 03 )</a><br><br>
+<center><p class="consigne"><u>Exercice N°6:</u> Résoudre graphiquement les équations suivantes. <rouge>On reportera les solutions dans l'odre croissant de la gauche vers la doite. 
+Attention, on dispose de plus de cases que de solutions, certaines resteront vides...</rouge>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction5()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_reperage.html#aide_reperage_5')" type="button"> <rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<h3>
+Les fonctions suivantes sont définies sur [-6 ; 6].<br><br>
+On dispose des fonctions f(x) = 2x<sup>2</sup> – 4x + 2, g(x) = -x + 2 et h(x) = x.<br><br>
+<center><img draggable="false" src="images/Graphique5.JPG" alt="Graphique5.JPG" id="Graphique5"></center><br><br>
+<form name="form5">
+Résoudre f(x) = g(x):&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;x = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> ; 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;x = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> ; 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;x = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> ; 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;S = {<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> ; 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> ; 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">}<br><br> 
+Résoudre f(x) = h(x):&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;x = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> ; 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;x = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> ; 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;x = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> ; 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;S = {<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> ; 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> ; 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">}<br><br> 
+Résoudre g(x) = h(x):&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;x = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> ; 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;x = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> ; 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;x = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> ; 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;S = {<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> ; 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> ; 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">}<br><br> 
+</form>
+
+
+
+
+
+
+
+
+
+
+
+
+
+<h3>
+
+</h3>
+<center><sommaire><a href= "Reperage.html#Part0">Retour au sommaire</a></sommaire><br></center>
+<br><br><br><br><br><br><br><br><br><br><br><br>
+</body>
+</html>

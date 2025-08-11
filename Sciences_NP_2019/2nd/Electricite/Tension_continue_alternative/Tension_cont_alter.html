@@ -1,0 +1,324 @@
+﻿<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html lang="fr">
+<?xml version="1.0" encoding="utf-8"?> 
+<head>
+ <meta charset="utf-8" />
+        <link rel="stylesheet" href="Style_Tension_cont_alter.css" />
+  <title>Tension continue et tension alternative.</title>
+
+  <script type="text/javascript">
+   
+  function OnDragStart (target, evt)
+    {
+      evt.dataTransfer.effectAllowed = "copy";
+      evt.dataTransfer.setData("IdElement", target.id);
+      return false;
+    } 
+    function OnDropTarget (target, evt) {
+      var id = evt.dataTransfer.getData("IdElement");
+	  evt.dataTransfer.dropEffect = "copy";
+	  target.replaceChild(document.getElementById(id).cloneNode(true), target.childNodes[0]);
+	  evt.preventDefault();
+      return false;  
+    }
+	function OnBadDropTarget(target, evt) {
+      var id = evt.dataTransfer.getData("IdElement");
+      evt.dataTransfer.dropEffect = "copy";
+      //alert("vous ne pouvez pas le déposer ici");
+      evt.preventDefault();
+      return false;  
+    }
+	function OnDropTargetOutils (target, evt){
+    	var image = new Image();
+    	image.src = localStorage.getItem('SrcCarte');
+    	image.id = localStorage.getItem('IdCarte');
+     	target.replaceChild(image, target.childNodes[0]);
+      	evt.preventDefault();
+      	return false;  
+    }
+  
+function OuvrirFenetre(page) 
+	{
+	window.open(page,"popup","scrollbars=yes,left=300,width=400,height=500,");
+	}
+function fermer() { 
+	opener=self; 
+	self.close(); 
+	} 
+  
+function FuncBtnOver(Btn){
+if (Btn.className != 'FuncButtonDown'){Btn.className = 'FuncButtonUp';}
+}
+function FuncBtnOut(Btn){
+Btn.className = 'FuncButton';
+}
+function FuncBtnDown(Btn){
+Btn.className = 'FuncButtonDown';
+}
+function noVirgule(obj)
+{
+obj.value=obj.value.replace(/,/g,'.');
+obj.value=obj.value.replace(/ /g,'');
+}
+
+function correction1(){
+		if (document.form1.elements[0].value == 310) {document.form1.elements[0].style.color ="black"}
+		else {document.form1.elements[0].style.color ="red"};
+		if (document.form1.elements[1].value == "ex13") {document.form1.elements[1].style.color ="black"}
+		else {document.form1.elements[1].style.color ="red"};
+		if (document.form1.elements[2].value == 1.409) {document.form1.elements[2].style.color ="black"}
+		else {document.form1.elements[2].style.color ="red"};
+		if ((document.form1.elements[0].value == 310) && (document.form1.elements[1].value == "ex13")
+		&& (document.form1.elements[2].value == 1.409) ){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction2(){
+		if (document.form2.elements[0].value == 5) {document.form2.elements[0].style.color ="black"}
+		else {document.form2.elements[0].style.color ="red"};
+		if (document.form2.elements[1].value == 5) {document.form2.elements[1].style.color ="black"}
+		else {document.form2.elements[1].style.color ="red"};
+		if (document.form2.elements[2].value == 4) {document.form2.elements[2].style.color ="black"}
+		else {document.form2.elements[2].style.color ="red"};
+		if (document.form2.elements[3].value == 20) {document.form2.elements[3].style.color ="black"}
+		else {document.form2.elements[3].style.color ="red"};
+		if (document.form2.elements[4].value == 0.02) {document.form2.elements[4].style.color ="black"}
+		else {document.form2.elements[4].style.color ="red"};
+		if (document.form2.elements[5].value == 50) {document.form2.elements[5].style.color ="black"}
+		else {document.form2.elements[5].style.color ="red"};
+		if (document.form2.elements[6].value == 0.02) {document.form2.elements[6].style.color ="black"}
+		else {document.form2.elements[6].style.color ="red"};
+		if ((document.form2.elements[0].value == 5) && (document.form2.elements[1].value == 5)
+		&& (document.form2.elements[2].value == 4) && (document.form2.elements[3].value == 20)
+		&& (document.form2.elements[4].value == 0.02) && (document.form2.elements[5].value == 50)
+		&& (document.form2.elements[6].value == 0.02)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+
+		
+		
+function cache()
+	{Courbe.style.display = "none";	}
+	
+function voircourbe()
+	{Points.style.display = "none";
+	Courbe.style.display = "block"}
+
+		
+  </script>
+  
+</head>
+<body onload="cache()" ondragover="return false" ondrop="OnBadDropTarget(this, event);" >
+<header>Tension continue et tension alternative
+<h1>Auteurs: Daniel GENELLE (Maths-Sciences) &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(Optimisé pour Mozilla Firefox.)&nbsp;&nbsp;
+	<div id="fermer"><input value="Fermer cette feuille de cours en action." onclick="window.close()"  type="button"></div>
+	</h1 >
+</header>
+
+<center><p class="consigne">Pour pouvoir lire les mots de vocabulaire cachés (fond jaune), il suffit de passer la souris sur le mot.<br>
+</center></p>
+<center><div id = "Part0">
+<h2><souligne>Sommaire</souligne></h2>
+</div></center>
+<h3>
+<sommaire><a href= "Tension_cont_alter.html#Part1">I)	Distinguer une tension continue d’une tension alternative :</a></sommaire><br>
+<sommaire><a href= "Tension_cont_alter.html#Part2">II)	Reconnaître une tension alternative périodique – Tension maximale et efficace :</a></sommaire><br>
+<sommaire><a href= "Tension_cont_alter.html#Part3">III)	Reconnaître une tension alternative périodique : Fréquence.</a></sommaire><br>
+</h3><br>
+Vidéo: <a href="https://www.youtube.com/watch?v=ScbeSDUiz8g" title="Voyage en électricité" target="_blank">Voyage en électricité: entre moins et plus  : (5 min 23)</a><br>
+<h3>
+De nombreux appareils fonctionnent à l’électricité, les uns fonctionnent en utilisant des piles, les autres en 
+utilisant le courant issu d’une prise électrique.<br><br>
+<center><img  src="images/pile.JPG" alt="pile.JPG" id="pile">&nbsp;&nbsp;
+<img  src="images/alternatif.JPG" alt="alternatif.JPG" id="alternatif"></center><br><br>
+Quelle est la différence entre ces deux courants électriques ?<br><br>
+Un courant électrique qu’il soit issu d’une pile ou d’une prise du secteur est caractérisé par sa <span id="rouge">tension électrique</span> 
+et son <span id="rouge">intensité</span>. Mais avant de définir la différence entre ces deux courants électriques, qu’est-ce que l’électricité ?<br><br>
+L'électricité, ou plutôt le courant électrique, est un déplacement de <span id="rouge">charges</span>, et bien souvent ce sont des <span id="rouge">électrons</span>, 
+car les <span id="rouge">électrons</span> sont très légers et se déplacent facilement.<br> 
+En général, les électrons se trouvent dans les atomes, et les atomes sont assez peu enclins à laisser leurs électrons 
+partir. Un matériau dans lequel les électrons ne sont pas trop attachés à leurs atomes est appelé matériau <span id="rouge"><b>conducteur</b></span>. 
+Un matériau conducteur laisse donc passer <span id="rouge">facilement</span> le courant électrique, puisqu'il permet à ses électrons de bouger 
+comme ils veulent. Les meilleurs conducteurs sont les <span id="rouge">métaux</span>, on les utilise pour canaliser l'électricité dans des 
+fils. L'eau « du robinet » est aussi un bon conducteur de l'électricité : elle contient pas mal d'<span id="rouge">ions</span>, qui sont des 
+porteurs de charges comme les électrons. Comme nous sommes pour une grande partie constitués d'eau, nous ne sommes pas 
+de mauvais conducteurs.<br>
+Un <span id="rouge"><b>isolant</b></span> est un matériau dans lequel les électrons sont bien attachés aux atomes. Le courant ne peut donc pas 
+passer dans un isolant. L'air, le plastique, par exemple sont de bons isolants. <br>
+<span><img  src="images/courant.JPG" alt="courant.JPG" id="courant"></span>
+Voici un fil électrique conduisant le courant. C'est comme un tuyau dans lequel les électrons circulent. En fait, ils 
+vont un peu dans tous les sens, comme le montrent les petites flèches qui donnent leur direction de déplacement. Mais 
+il y a toujours un mouvement d'ensemble, ici vers la droite, et c'est ça, le courant électrique. C'est comme une 
+foule de gens : même si certains vont à contre-courant, ou sur le côté il y a un déplacement d'ensemble de la foule 
+dans une direction donnée. Dans un fil électrique, c'est la force électrique qui pousse les électrons dans un certain 
+sens. Dans un fil électrique dans lequel le courant circule, on a donc un grand nombre d'électrons qui parcourent le 
+fil. Les électrons qui parcourent un fil font penser à de l'eau dans un tuyau. En fait, le parallèle avec l'eau sera 
+intéressant à explorer : <br>
+L'eau avance dans les tuyaux grâce à la pression. Plus la pression est importante, plus l'eau essaye de s'échapper. 
+Quand il n'y a plus de pression, l'eau n'a plus tendance à sortir. La première quantité importante pour comprendre 
+comment l'eau avance dans les tuyaux, c'est donc la pression. La seconde quantité importante, c'est le débit. Le 
+débit, c'est la quantité d'eau que le tuyau convoie. Une douche a un débit de quelques litres par minute. Ca n'est 
+pas parce que la pression est importante que le débit l'est. Dans un tuyau fermé, la pression est grande, mais aucune 
+eau ne s'échappe, le débit est donc nul.<br> 
+Avec l'électricité, c'est exactement la même chose ! C'est ce qu'on appelle la tension qui fait avancer les électrons, 
+et donc joue le même rôle que la pression. Cela donne avec quelle force la force électrique pousse les électrons dans 
+le fil. On mesure la tension en <span id="rouge">Volts (V)</span>. Une pile pousse les électrons avec une force de 
+1,5 V, alors que le courant dans les prises a une tension de 220 V. Dans les fils haute tension, la tension peut 
+atteindre plusieurs milliers de volts. <br>
+Et ce qui correspond au débit de l'eau pour les électrons, c'est ce qu'on appelle l'intensité. Plus les électrons 
+sont nombreux à passer dans le fil, plus on dit que l'intensité est forte. L'intensité se mesure en <span id="rouge">Ampères (A)</span>. 
+Quand les électrons ne peuvent pas passer, parce qu'il n'y a pas de matériau conducteur, l'intensité est nulle.<br> 
+Document extrait du cite : <a href="http://www.e-scio.net" title="http://www.e-scio.net" target="_blank">http://www.e-scio.net</a>
+</h3>
+<center><sommaire><a href= "Tension_cont_alter.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<div id = "Part1">
+<h2><souligne>I)	Distinguer une tension continue d’une tension alternative :</souligne></h2>
+</div>
+<h3>
+L’oscilloscope permet de visualiser l’évolution d’une <span id="rouge">tension électrique</span> en fonction du temps.<br><br>
+<center><img  src="images/Oscillo.JPG" alt="Oscillo.JPG" id="Oscillo"></center><br>
+Un autre appareil permet de mesurer la tension électrique, on l’appelle le <span id="rouge">voltmètre</span>.<br><br>
+<center><img  src="images/calibre20V.gif" alt="calibre20V.gif" id="calibre20V"></center><br>
+Le voltmètre comme l’oscilloscope se branchent dans un circuit électrique <span id="rouge">en dérivation</span>.<br>
+<a href="../T_P_N_1_Tension_alternative_continue.pdf" title="Tension continue et alternative" target="_blank">Voir le T.P. N° 1  Tension continue et tension alternative sinusoïdale.</a><br><br>
+</h3>
+<center><sommaire><a href= "Tension_cont_alter.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<div id = "Part2">
+<h2><souligne>II)	Reconnaître une tension alternative périodique – Tension maximale et efficace :</souligne></h2>
+</div>
+<h3>
+Vidéo: <a href="https://www.youtube.com/watch?v=14DTVr9rbIk" title="Voyage en électricité" target="_blank">Vidéo : Voyage en électricité: Courant alternatif et courant continu (5 min 23)</a><br><br>
+On réalise le montage ci-dessous :<br>
+<center><table border="0" cellpadding="5" cellspacing="5" >
+<tr>
+<td align="center"><img  src="images/Mont_alter.JPG" alt="Mont_alter.JPG" id="Mont_alter"></td>
+<td align="center"><img  src="images/Schema_alter.JPG" alt="Schema_alter.JPG" id="Schema_alter"></td>
+</tr>
+</table></center><br><br>
+<u>Attention :</u> Le  voltmètre, lorsqu’il est monté dans un circuit alternatif, doit être connecté sur la sortie 
+alternative.<br>
+Deux symboles apparaissent sur les appareils :<br>
+<ul>
+    <li>En courant continu : <img  src="images/Vcontinu.gif" alt="Vcontinu.gif" id="Vcontinu"></li>
+	<li>En courant alternatif : <img  src="images/Valternat.gif" alt="Valternat.gif" id="Valternat"></li>
+</ul>
+La lecture du voltmètre nous indique 220 V, l’oscillogramme obtenu est le suivant sachant que l’échelle donnée par 
+l’appareil est :<br><br>
+-	En abscisse : 1 carreau = 4 ms<br>
+-	En ordonnée : 1 carreau = 100 V<br>
+<center><p class="consigne">A partir de l'oscillogramme ci-dessous, répondre aux questions.
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction1()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_Tension_cont_alter.html#aide_Tension_cont_alter_1')" type="button"> 
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<center><img  src="images/Courbe_alter.JPG" alt="Courbe_alter.JPG" id="Courbe_alter"></center><br><br>
+<form name="form1">
+Déterminer à l’aide de l’échelle précédente la valeur de la tension maximale U<sub>m</sub>.&nbsp;&nbsp;&nbsp;&nbsp;  
+U<sub>m</sub> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);"> V.<br><br>
+Cette tension est-elle différente de celle lue sur le voltmètre ?  &nbsp;&nbsp;&nbsp;&nbsp;
+<select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex11'>On ne peut pas répondre à cette question</option>
+<option value = 'ex12'>Non puique que le voltmètre indique 310 V</option><option value = 'ex13'>Oui puisque le voltmètre indique 220 V</option></select>.<br><br>
+La tension lue sur le voltmètre est appelée tension efficace Ueff.<br><br>
+Calculer le rapport tension maximale sur tension efficace <rouge>(arrondir au millième)</rouge>   <table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">&nbsp;U<sub>m</sub><br>&#9473;&#9473;&#9473;</td>
+				<td rowspan="2" style="border:0px; ">&nbsp;&nbsp; =&nbsp;&nbsp;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; ">U<sub>eff</sub></td>
+		</tr>
+</table>
+<table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">&nbsp;310<br>&#9473;&#9473;&#9473;</td>
+				<td rowspan="2" style="border:0px; ">&nbsp;&nbsp; =&nbsp;&nbsp;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; ">220</td>
+		</tr>
+</table>
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);">.<br><br>
+Puisque &radic;2  = 1,414, compléter l'égalité     Um = <span id="rouge">Ueff x &radic;2 </span><br><br>
+Pour un courant alternatif sinusoïdal, la tension maximale Um et la tension efficace Ueff sont liées par la relation : Ueff x &radic;2<br><br>
+L ‘oscilloscope permet donc de mesurer une <span id="rouge">tension maximale</span> et le voltmètre une <span id="rouge">tension efficace</span>.
+</form></h3>
+<center><sommaire><a href= "Tension_cont_alter.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<div id = "Part3">
+<h2><souligne>III)	Reconnaître une tension alternative périodique : Fréquence.</souligne></h2>
+</div>
+<h3>
+On appelle période la partie de courbe qui se reproduit identique à elle-même. (Dans le cas présent, le passage 
+alternatif positif et négatif, représente une période).<br><br>
+<center><img  src="images/Periode.JPG" alt="Periode.JPG" id="Periode"></center><br><br>
+<u>Échelle :</u> <br>	
+En abscisse : 1 carreau = 4 ms<br>
+En ordonnée : 1 carreau = 100 V<br>
+<center><p class="consigne">A partir de l'oscillogramme ci-dessous, répondre aux questions.
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction2()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_Tension_cont_alter.html#aide_Tension_cont_alter_2')" type="button"> 
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<center><img  src="images/Courbe_alter.JPG" alt="Courbe_alter.JPG" id="Courbe_alter"></center><br><br>
+<form name="form2">
+Sur l’oscillogramme précédent, mesurer le temps mis pour que le spot décrive 1 période.
+Donner le résultat en secondes. On appelle T la période ( T comme Temps).<br><br>
+Quel est le nombre de divisions (carreaux) pour 1 période ?  Soit D le nombre de divisions. D = <input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);">.<br><br>
+Si on écrit T = nombre de divisions x valeur d'une division, compléter l'égalité: <rouge>(On respectera l'ordre d'écriture des termes.)</rouge><br><br>
+<center>T = <input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);"> x 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);"> = 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);"> ms =
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"> s.</center><br><br>
+A partir du résultat précédent calculer le  nombre de périodes réalisés en 1 seconde.<br><br>
+<center><table border="1" cellpadding="5" cellspacing="5" >
+<tr>
+<th>Période</th>
+<td align="center">1</td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"></td>
+</tr>
+<tr>
+<th>Temps<br> (s)</th>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"></td>
+<td align="center">1</td>
+</tr>
+</table></center><br><br>
+</form>
+On appelle fréquence la cadence à laquelle la tension se reproduit identiquement à elle-même en 1 s.  La fréquence 
+est donnée en Hertz. (Symbole Hz)<br><br>
+<center><table class = "fraction">
+        <tr>
+                
+				<td rowspan="2" style="border:0px; ">&nbsp;&nbsp;F =&nbsp;&nbsp;</td>
+				<td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">&nbsp;1<br>&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+        		<td style="border: 0px ; ">T</td>
+        </tr>
+</table>   et <table class = "fraction">
+        <tr>
+                
+				<td rowspan="2" style="border:0px; ">&nbsp;&nbsp;T =&nbsp;&nbsp;</td>
+				<td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">&nbsp;1<br>&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+        		<td style="border: 0px ; ">F</td>
+        </tr>
+</table></center><br><br>
+<rouge>Conseil: regarde la vidéo ci-dessous par Sophie Girardeau.</rouge><br>
+<a href="https://www.youtube.com/watch?v=O-ocB-IWXNo" title="Mesurer une période   " target="_blank">Vidéo : Mesurer une période  : ( 3 min 39 )</a><br><br>
+
+La fréquence du courant électrique d’une prise 220 V (courant E.D.F.) est <span id="rouge">50</span> Hz, c’est à dire que le courant 
+électrique dans cette prise change de sens <span id="rouge">100</span> fois en 1 seconde (<span id="rouge">50</span> allers, <span id="rouge">50</span> retours).<br> 
+En Amérique du Nord, cette fréquence est de 60 Hz et la tension de 120 V. Ce qui pose problème lorsque vous partez en voyage, en effet les 
+appareils électriques peuvent ne pas fonctionner correctement et surtout poser des problèmes de sécurité avec une 
+fréquence différente de celle initialement prévue.
+</h3>
+<center><sommaire><a href= "Tension_cont_alter.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<br><br><br><br><br>
+</body>
+</html>

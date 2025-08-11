@@ -1,0 +1,1467 @@
+﻿<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html lang="fr">
+<?xml version="1.0" encoding="utf-8"?> 
+<head>
+ <meta charset="utf-8" />
+        <link rel="stylesheet" href="Stylechimie_organique.css" />
+  <title>Chimie organique.</title>
+
+  <script type="text/javascript">
+  
+  
+  function OnDragStart (target, evt)
+    {
+      evt.dataTransfer.effectAllowed = "copy";
+      evt.dataTransfer.setData("IdElement", target.id);
+      return false;
+    } 
+    function OnDropTarget (target, evt) {
+      var id = evt.dataTransfer.getData("IdElement");
+      evt.dataTransfer.dropEffect = "copy";
+      target.replaceChild(document.getElementById(id).cloneNode(true), target.childNodes[0]);
+      evt.preventDefault();
+      return false;  
+    }
+    function OnDropTargetOutils (target, evt){
+    	var image = new Image();
+    	image.src = localStorage.getItem('SrcCarte');
+    	image.id = localStorage.getItem('IdCarte');
+     	target.replaceChild(image, target.childNodes[0]);
+      	evt.preventDefault();
+      	return false;  
+    } 
+  
+function OuvrirFenetre(page) 
+	{
+	window.open(page,"popup","scrollbars=yes,left=50,width=400,height=500,");
+	}
+function fermer() { 
+	opener=self; 
+	self.close(); 
+	} 
+  
+function FuncBtnOver(Btn){
+if (Btn.className != 'FuncButtonDown'){Btn.className = 'FuncButtonUp';}
+}
+function FuncBtnOut(Btn){
+Btn.className = 'FuncButton';
+}
+function FuncBtnDown(Btn){
+Btn.className = 'FuncButtonDown';
+}
+
+function noVirgule(obj)
+{
+obj.value=obj.value.replace(/,/g,'.');
+obj.value=obj.value.replace(/ /g,'');
+}
+
+function correction1(){
+		if (document.form1.elements[0].value == "C") {document.form1.elements[0].style.color ="black"}
+		else {document.form1.elements[0].style.color ="red"};
+		if (document.form1.elements[1].value == 11) {document.form1.elements[1].style.color ="black"}
+		else {document.form1.elements[1].style.color ="red"};
+		if (document.form1.elements[2].value == "H") {document.form1.elements[2].style.color ="black"}
+		else {document.form1.elements[2].style.color ="red"};
+		if (document.form1.elements[3].value == 24) {document.form1.elements[3].style.color ="black"}
+		else {document.form1.elements[3].style.color ="red"};
+		if (document.form1.elements[4].value == "") {document.form1.elements[4].style.color ="black"}
+		else {document.form1.elements[4].style.color ="red"};
+		if (document.form1.elements[5].value == "") {document.form1.elements[5].style.color ="black"}
+		else {document.form1.elements[5].style.color ="red"};
+		if (document.form1.elements[6].value == "C") {document.form1.elements[6].style.color ="black"}
+		else {document.form1.elements[6].style.color ="red"};
+		if (document.form1.elements[7].value == 8) {document.form1.elements[7].style.color ="black"}
+		else {document.form1.elements[7].style.color ="red"};
+		if (document.form1.elements[8].value == "H") {document.form1.elements[8].style.color ="black"}
+		else {document.form1.elements[8].style.color ="red"};
+		if (document.form1.elements[9].value == 18) {document.form1.elements[9].style.color ="black"}
+		else {document.form1.elements[9].style.color ="red"};
+		if (document.form1.elements[10].value == "") {document.form1.elements[10].style.color ="black"}
+		else {document.form1.elements[10].style.color ="red"};
+		if (document.form1.elements[11].value == "") {document.form1.elements[11].style.color ="black"}
+		else {document.form1.elements[11].style.color ="red"};
+		if (document.form1.elements[12].value == "C") {document.form1.elements[12].style.color ="black"}
+		else {document.form1.elements[12].style.color ="red"};
+		if (document.form1.elements[13].value == 18) {document.form1.elements[13].style.color ="black"}
+		else {document.form1.elements[13].style.color ="red"};
+		if (document.form1.elements[14].value == "H") {document.form1.elements[14].style.color ="black"}
+		else {document.form1.elements[14].style.color ="red"};
+		if (document.form1.elements[15].value == 36) {document.form1.elements[15].style.color ="black"}
+		else {document.form1.elements[15].style.color ="red"};
+		if (document.form1.elements[16].value == "O") {document.form1.elements[16].style.color ="black"}
+		else {document.form1.elements[16].style.color ="red"};
+		if (document.form1.elements[17].value == 2) {document.form1.elements[17].style.color ="black"}
+		else {document.form1.elements[17].style.color ="red"};
+		if (document.form1.elements[18].value == "C") {document.form1.elements[18].style.color ="black"}
+		else {document.form1.elements[18].style.color ="red"};
+		if (document.form1.elements[19].value == 3) {document.form1.elements[19].style.color ="black"}
+		else {document.form1.elements[19].style.color ="red"};
+		if (document.form1.elements[20].value == "H") {document.form1.elements[20].style.color ="black"}
+		else {document.form1.elements[20].style.color ="red"};
+		if (document.form1.elements[21].value == 8) {document.form1.elements[21].style.color ="black"}
+		else {document.form1.elements[21].style.color ="red"};
+		if (document.form1.elements[22].value == "O") {document.form1.elements[22].style.color ="black"}
+		else {document.form1.elements[22].style.color ="red"};
+		if (document.form1.elements[23].value == "") {document.form1.elements[23].style.color ="black"}
+		else {document.form1.elements[23].style.color ="red"};
+		if (document.form1.elements[24].value == "C") {document.form1.elements[24].style.color ="black"}
+		else {document.form1.elements[24].style.color ="red"};
+		if (document.form1.elements[25].value == 4) {document.form1.elements[25].style.color ="black"}
+		else {document.form1.elements[25].style.color ="red"};
+		if (document.form1.elements[26].value == "H") {document.form1.elements[26].style.color ="black"}
+		else {document.form1.elements[26].style.color ="red"};
+		if (document.form1.elements[27].value == 8) {document.form1.elements[27].style.color ="black"}
+		else {document.form1.elements[27].style.color ="red"};
+		if (document.form1.elements[28].value == "O") {document.form1.elements[28].style.color ="black"}
+		else {document.form1.elements[28].style.color ="red"};
+		if (document.form1.elements[29].value == "") {document.form1.elements[29].style.color ="black"}
+		else {document.form1.elements[29].style.color ="red"};
+		if (document.form1.elements[30].value == "C") {document.form1.elements[30].style.color ="black"}
+		else {document.form1.elements[30].style.color ="red"};
+		if (document.form1.elements[31].value == 12) {document.form1.elements[31].style.color ="black"}
+		else {document.form1.elements[31].style.color ="red"};
+		if (document.form1.elements[32].value == "H") {document.form1.elements[32].style.color ="black"}
+		else {document.form1.elements[32].style.color ="red"};
+		if (document.form1.elements[33].value == 26) {document.form1.elements[33].style.color ="black"}
+		else {document.form1.elements[33].style.color ="red"};
+		if (document.form1.elements[34].value == "O") {document.form1.elements[34].style.color ="black"}
+		else {document.form1.elements[34].style.color ="red"};
+		if (document.form1.elements[35].value == "") {document.form1.elements[35].style.color ="black"}
+		else {document.form1.elements[35].style.color ="red"};
+		if (document.form1.elements[36].value == "C") {document.form1.elements[36].style.color ="black"}
+		else {document.form1.elements[36].style.color ="red"};
+		if (document.form1.elements[37].value == 4) {document.form1.elements[37].style.color ="black"}
+		else {document.form1.elements[37].style.color ="red"};
+		if (document.form1.elements[38].value == "H") {document.form1.elements[38].style.color ="black"}
+		else {document.form1.elements[38].style.color ="red"};
+		if (document.form1.elements[39].value == 10) {document.form1.elements[39].style.color ="black"}
+		else {document.form1.elements[39].style.color ="red"};
+		if (document.form1.elements[40].value == "O") {document.form1.elements[40].style.color ="black"}
+		else {document.form1.elements[40].style.color ="red"};
+		if (document.form1.elements[41].value == "") {document.form1.elements[41].style.color ="black"}
+		else {document.form1.elements[41].style.color ="red"};
+		if (document.form1.elements[42].value == "C") {document.form1.elements[42].style.color ="black"}
+		else {document.form1.elements[42].style.color ="red"};
+		if (document.form1.elements[43].value == "") {document.form1.elements[43].style.color ="black"}
+		else {document.form1.elements[43].style.color ="red"};
+		if (document.form1.elements[44].value == "H") {document.form1.elements[44].style.color ="black"}
+		else {document.form1.elements[44].style.color ="red"};
+		if (document.form1.elements[45].value == 4) {document.form1.elements[45].style.color ="black"}
+		else {document.form1.elements[45].style.color ="red"};
+		if (document.form1.elements[46].value == "O") {document.form1.elements[46].style.color ="black"}
+		else {document.form1.elements[46].style.color ="red"};
+		if (document.form1.elements[47].value == "") {document.form1.elements[47].style.color ="black"}
+		else {document.form1.elements[47].style.color ="red"};
+		if (document.form1.elements[48].value == "C") {document.form1.elements[48].style.color ="black"}
+		else {document.form1.elements[48].style.color ="red"};
+		if (document.form1.elements[49].value == 6) {document.form1.elements[49].style.color ="black"}
+		else {document.form1.elements[49].style.color ="red"};
+		if (document.form1.elements[50].value == "H") {document.form1.elements[50].style.color ="black"}
+		else {document.form1.elements[50].style.color ="red"};
+		if (document.form1.elements[51].value == 14) {document.form1.elements[51].style.color ="black"}
+		else {document.form1.elements[51].style.color ="red"};
+		if (document.form1.elements[52].value == "O") {document.form1.elements[52].style.color ="black"}
+		else {document.form1.elements[52].style.color ="red"};
+		if (document.form1.elements[53].value == "") {document.form1.elements[53].style.color ="black"}
+		else {document.form1.elements[53].style.color ="red"};
+		if ((document.form1.elements[0].value == "C") && (document.form1.elements[1].value == 11)
+		&& (document.form1.elements[2].value == "H") && (document.form1.elements[3].value == 24)
+		&& (document.form1.elements[4].value == "") && (document.form1.elements[5].value == "")
+		&& (document.form1.elements[6].value == "C") && (document.form1.elements[7].value == 8)
+		&& (document.form1.elements[8].value == "H") && (document.form1.elements[9].value == 18)
+		&& (document.form1.elements[10].value == "")  && (document.form1.elements[11].value == "")
+		&& (document.form1.elements[12].value == "C") && (document.form1.elements[13].value == 18)
+		&& (document.form1.elements[14].value == "H") && (document.form1.elements[15].value == 36)
+		&& (document.form1.elements[16].value == "O") && (document.form1.elements[17].value == 2)
+		&& (document.form1.elements[18].value == "C") && (document.form1.elements[19].value == 3)
+		&& (document.form1.elements[20].value == "H") && (document.form1.elements[21].value == 8)
+		&& (document.form1.elements[22].value == "O") && (document.form1.elements[23].value == "")
+		&& (document.form1.elements[24].value == "C") && (document.form1.elements[25].value == 4)
+		&& (document.form1.elements[26].value == "H")  && (document.form1.elements[27].value == 8)
+		&& (document.form1.elements[28].value == "O") && (document.form1.elements[29].value == "")
+		&& (document.form1.elements[30].value == "C") && (document.form1.elements[31].value == 12)
+		&& (document.form1.elements[32].value == "H") && (document.form1.elements[33].value == 26)
+		&& (document.form1.elements[34].value == "O") && (document.form1.elements[35].value == "")
+		&& (document.form1.elements[36].value == "C") && (document.form1.elements[37].value == 4)
+		&& (document.form1.elements[38].value == "H") && (document.form1.elements[39].value == 10)
+		&& (document.form1.elements[40].value == "O") && (document.form1.elements[41].value == "")
+		&& (document.form1.elements[42].value == "C") && (document.form1.elements[43].value == "")
+		&& (document.form1.elements[44].value == "H") && (document.form1.elements[45].value == 4)
+		&& (document.form1.elements[46].value == "O") && (document.form1.elements[47].value == "")
+		&& (document.form1.elements[48].value == "C") && (document.form1.elements[49].value == 6)
+		&& (document.form1.elements[50].value == "H")  && (document.form1.elements[51].value == 14)
+		&& (document.form1.elements[52].value == "O") && (document.form1.elements[53].value == "")){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}	
+function correction2(){
+		if (document.form2.elements[0].value == "sol22") {document.form2.elements[0].style.color ="black"}
+		else {document.form2.elements[0].style.color ="red"};
+		if (document.form2.elements[1].value == "sol22") {document.form2.elements[1].style.color ="black"}
+		else {document.form2.elements[1].style.color ="red"};
+		if (document.form2.elements[2].value == "sol24") {document.form2.elements[2].style.color ="black"}
+		else {document.form2.elements[2].style.color ="red"};
+		if (document.form2.elements[3].value == "sol26") {document.form2.elements[3].style.color ="black"}
+		else {document.form2.elements[3].style.color ="red"};
+		if (document.form2.elements[4].value == "sol11") {document.form2.elements[4].style.color ="black"}
+		else {document.form2.elements[4].style.color ="red"};
+		if (document.form2.elements[5].value == "sol15") {document.form2.elements[5].style.color ="black"}
+		else {document.form2.elements[5].style.color ="red"};
+		if ((document.form2.elements[0].value == "sol22" ) && (document.form2.elements[1].value  == "sol22")
+		&& (document.form2.elements[2].value  == "sol24") && (document.form2.elements[3].value  == "sol26")
+		&& (document.form2.elements[4].value  == "sol11") && (document.form2.elements[5].value  == "sol15")) {
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction3(){
+		if (document.form3.elements[0].value == "sol22") {document.form3.elements[0].style.color ="black"}
+		else {document.form3.elements[0].style.color ="red"};
+		if (document.form3.elements[1].value == "sol11") {document.form3.elements[1].style.color ="black"}
+		else {document.form3.elements[1].style.color ="red"};
+		if (document.form3.elements[2].value == "sol13") {document.form3.elements[2].style.color ="black"}
+		else {document.form3.elements[2].style.color ="red"};
+		if (document.form3.elements[3].value == "sol22") {document.form3.elements[3].style.color ="black"}
+		else {document.form3.elements[3].style.color ="red"};
+		if (document.form3.elements[4].value == "sol11") {document.form3.elements[4].style.color ="black"}
+		else {document.form3.elements[4].style.color ="red"};
+		if (document.form3.elements[5].value == "sol21") {document.form3.elements[5].style.color ="black"}
+		else {document.form3.elements[5].style.color ="red"};
+		if (document.form3.elements[6].value == "sol16") {document.form3.elements[6].style.color ="black"}
+		else {document.form3.elements[6].style.color ="red"};
+		if (document.form3.elements[7].value == "sol23") {document.form3.elements[7].style.color ="black"}
+		else {document.form3.elements[7].style.color ="red"};
+		if (document.form3.elements[8].value == "solA13") {document.form3.elements[8].style.color ="black"}
+		else {document.form3.elements[8].style.color ="red"};
+		if (document.form3.elements[9].value == "solA11") {document.form3.elements[9].style.color ="black"}
+		else {document.form3.elements[9].style.color ="red"};
+		if (document.form3.elements[10].value == "solA12") {document.form3.elements[10].style.color ="black"}
+		else {document.form3.elements[10].style.color ="red"};
+		if ((document.form3.elements[0].value == "sol22") && (document.form3.elements[1].value == "sol11")
+		&& (document.form3.elements[2].value == "sol13") && (document.form3.elements[3].value == "sol22")
+		&& (document.form3.elements[4].value == "sol11") && (document.form3.elements[5].value == "sol21")
+		&& (document.form3.elements[6].value == "sol16") && (document.form3.elements[7].value == "sol23")
+		&& (document.form3.elements[8].value == "solA13") && (document.form3.elements[9].value == "solA11")
+		&& (document.form3.elements[10].value == "solA12")){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}	
+function correction4(){
+		if (document.form4.elements[4].value == "solB11") {document.form4.elements[4].style.color ="black"}
+		else {document.form4.elements[4].style.color ="red"};
+		if (document.form4.elements[5].value == "solB12") {document.form4.elements[5].style.color ="black"}
+		else {document.form4.elements[5].style.color ="red"};
+		if (document.form4.elements[10].value == "solB12") {document.form4.elements[10].style.color ="black"}
+		else {document.form4.elements[10].style.color ="red"};
+		if (document.form4.elements[11].value == "solB13") {document.form4.elements[11].style.color ="black"}
+		else {document.form4.elements[11].style.color ="red"};
+		if (document.form4.elements[16].value == "solB12") {document.form4.elements[16].style.color ="black"}
+		else {document.form4.elements[16].style.color ="red"};
+		if (document.form4.elements[17].value == "solB11") {document.form4.elements[17].style.color ="black"}
+		else {document.form4.elements[17].style.color ="red"};
+		if ((document.form4.elements[4].value == "solB11") && (document.form4.elements[5].value == "solB12")
+		&& (document.form4.elements[10].value == "solB12") && (document.form4.elements[11].value == "solB13")
+		&& (document.form4.elements[16].value == "solB12") && (document.form4.elements[17].value == "solB11")){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}	
+function correction5(){
+		if (Q1a.checked == true) {Rep1.style.display = "none";}
+		else {Rep1.style.display = "block";};
+		if (Q2d.checked == true) {Rep2.style.display = "none";}
+		else {Rep2.style.display = "block";};
+		if (Q3b.checked == true) {Rep3.style.display = "none";}
+		else {Rep3.style.display = "block";};
+		if (Q4a.checked == true) {Rep4.style.display = "none";}
+		else {Rep4.style.display = "block";};
+		if (Q5c.checked == true) {Rep5.style.display = "none";}
+		else {Rep5.style.display = "block";};
+		if (Q6c.checked == true) {Rep6.style.display = "none";}
+		else {Rep6.style.display = "block";};
+		if (Q7a.checked == true) {Rep7.style.display = "none";}
+		else {Rep7.style.display = "block";};
+		if (Q8b.checked == true) {Rep8.style.display = "none";}
+		else {Rep8.style.display = "block";};
+		if (Q9d.checked == true) {Rep9.style.display = "none";}
+		else {Rep9.style.display = "block";};
+		if ((Q1a.checked == true ) && (Q2d.checked  == true)
+		&& (Q3b.checked  == true) && (Q4a.checked  == true)
+		&& (Q5c.checked  == true) && (Q6c.checked  == true)
+		&& (Q7a.checked  == true) && (Q8b.checked  == true)
+		&& (Q9d.checked  == true)){
+			alert("Bien, vous venez de terminer la leçon.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+
+function cache()
+	{
+	formule1.style.display = "none";
+	formule2.style.display = "none";
+	formule_1a.style.display = "none";
+	formule_2a.style.display = "none";
+	formule_3a.style.display = "none";
+	formule_4a.style.display = "none";
+	formule_5a.style.display = "none";
+	formule_6a.style.display = "none";
+	Rep1.style.display = "none";
+	Rep2.style.display = "none";
+	Rep3.style.display = "none";
+	Rep4.style.display = "none";
+	Rep5.style.display = "none";
+	Rep6.style.display = "none";
+	Rep7.style.display = "none";
+	Rep8.style.display = "none";
+	Rep9.style.display = "none";
+	}
+function voir1()
+	{formule1.style.display = "block"}
+function cache1()
+	{formule1.style.display = "none"}	
+function voir2()
+	{formule2.style.display = "block"}
+function cache2()
+	{formule2.style.display = "none"}	
+function voir3()
+	{formule_1a.style.display = "block"}
+function cache3()
+	{formule_1a.style.display = "none"}	
+function voir4()
+	{formule_2a.style.display = "block"}
+function cache4()
+	{formule_2a.style.display = "none"}	
+function voir5()
+	{formule_3a.style.display = "block"}
+function cache5()
+	{formule_3a.style.display = "none"}	
+function voir6()
+	{formule_4a.style.display = "block"}
+function cache6()
+	{formule_4a.style.display = "none"}		
+function voir7()
+	{formule_5a.style.display = "block"}
+function cache7()
+	{formule_5a.style.display = "none"}	
+function voir8()
+	{formule_6a.style.display = "block"}
+function cache8()
+	{formule_6a.style.display = "none"}	
+  </script>
+  
+</head>
+<body onload="cache();">
+<header>Chimie organique.
+<h1>Auteur: Daniel GENELLE &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(Optimisé pour Mozilla Firefox.)&nbsp;&nbsp;
+	<div id="fermer"><input value="Fermer cette feuille de cours en action." onclick="window.close()"  type="button"></div>
+	</h1 >
+</header>
+
+<center><p class="consigne">Pour pouvoir lire les mots de vocabulaire cachés (fond jaune), il suffit de passer la souris sur le mot.<br>
+</center></p>
+<center><div id = "Part0">
+<h2><souligne>Sommaire</souligne></h2>
+</div></center>
+<h3>
+<sommaire><a href= "Chimie_organique_action.html#Part1">I)	Formule brute, formule développée,  semi-développée  et topologique :</a></sommaire><br>
+<sommaire1><a href= "Chimie_organique_action.html#Part2">1)	Formule brute :</a></sommaire1><br>
+<sommaire1><a href= "Chimie_organique_action.html#Part3">2)	La formule développée :</a></sommaire1><br>
+<sommaire1><a href= "Chimie_organique_action.html#Part4">3)	La formule semi-développée :</a></sommaire1><br>
+<sommaire1><a href= "Chimie_organique_action.html#Part5">4)	La formule topologique : (qui n’est pas au programme de bac pro)</a></sommaire1><br>
+<sommaire1><a href= "Chimie_organique_action.html#Part6">5)	Exercice : </a></sommaire1><br>
+<sommaire><a href= "Chimie_organique_action.html#Part7">II)	Les groupes fonctionnels en chimie organique :</a></sommaire><br>
+<sommaire1><a href= "Chimie_organique_action.html#Part8">1)	Le groupe hydroxyle :</a></sommaire1><br>
+<sommaire1><a href= "Chimie_organique_action.html#Part9">2)	Le groupe carbonyle :</a></sommaire1><br>
+<sommaire1><a href= "Chimie_organique_action.html#Part10">3) Le groupe carboxyle :</a></sommaire1><br>
+<sommaire><a href= "Chimie_organique_action.html#Part11">III) La nomenclature en chimie organique : (Uniquement pour la poursuite d’étude)</a></sommaire><br>
+<sommaire1><a href= "Chimie_organique_action.html#Part12">1) Les alcanes :</a></sommaire1><br>
+<sommaire1><a href= "Chimie_organique_action.html#Part13">2) Les composés organiques oxygénés :</a></sommaire1><br>
+<sommaire2><a href= "Chimie_organique_action.html#Part14">A) Les alcools :</a></sommaire2><br>
+<sommaire2><a href= "Chimie_organique_action.html#Part15">B) Les aldéhydes, les cétones et les acides carboxyliques :</a></sommaire2><br>
+<sommaire1><a href= "Chimie_organique_action.html#Part16">3) Pour déterminer le nom d’une molécule, prenons 3 exemples :</a></sommaire1><br>
+<sommaire1><a href= "Chimie_organique_action.html#Part17">4) Exercice :</a></sommaire1><br>
+<sommaire><a href= "Chimie_organique_action.html#Part18">Annexe :</a></sommaire><br>
+</h3>
+<div id = "Part1">
+<h2> <souligne> I)	Formule brute, formule développée,  semi-développée  et topologique :</souligne></h2>
+</div>
+<div id = "Part2">
+<h2> <souligne2>1)	Formule brute :</souligne2></h2>
+</div>
+<h3>
+L'expression formule brute s'emploie en chimie pour désigner la représentation la plus simple d'une molécule. 
+Elle est simplement obtenue par la juxtaposition des symboles atomiques des différents atomes qui composent la 
+molécule. Elle donne aussi un minimum d'information sur la composition stœchiométrique du composé considéré. 
+La formule brute informe ainsi sur la <span class="rouge">nature chimique</span> des atomes qui constituent la 
+molécule en question et sur <span class="rouge">le nombre</span> de ces atomes.<br><br>
+<u>Exemple :</u> 2H<sub>2</sub>O	la formule brute de l'eau s'écrit H<sub>2</sub>O, signifiant que la molécule 
+d’eau se compose de deux atomes d'hydrogène (H) et d'un atome d'oxygène (O).<br> 
+Notez que lorsqu'il n'apparait pas de nombre en indice, c'est que l'élément est représenté, dans la molécule, par un 
+seul atome. Le 2 initial correspond au coefficient stœchiométrique, il indique le nombre de molécules.<br><br>
+Voici quelques règles à suivre pour écrire la formule brute d'une molécule :
+<ul>
+<li>La plupart des espèces organiques sont notées par ordre alphabétique.</li>
+<li>Lorsqu'une molécule à un atome central, celui-ci est noté en premier.</li>
+<li>Dans les composés ioniques, ce sont les cations qui sont notés en premiers. Et les proportions de chaque ion 
+tiennent forcément compte de la neutralité électronique du composé. Ainsi les charges des ions n'apparaissent pas. 
+Comme c'est le cas pour le chlorure de calcium CaCl<sub>2</sub>, composé d'ions Ca<sup>2+</sup> et Cl<sup>-</sup>. 
+(Attention il faut deux ions Cl<sup>-</sup> pour un ion Ca<sup>2+</sup>). La formule ionique peut aussi s’écrire 
+(Ca<sup>2+</sup> ; 2Cl<sup>-</sup>).</li>
+<li>Elle peut se déduire du nom de la molécule. Le «di» de dihydrogène renseigne sur le nombre d'atomes d'hydrogène 
+que contient la molécule de formule brute H<sub>2</sub>. Tout comme le préfixe «mono» tient pour un seul atome et «tri» 
+pour trois.</li>
+</ul>
+<rouge>Conseil: regarde la vidéo ci-dessous de Paul Oliver .</rouge><br>
+<a href="https://www.youtube.com/watch?v=yRZxFKbLSvg" title="Comprendre la formule chimique d’une molécule " target="_blank">Vidéo : Comprendre la formule chimique d’une molécule   : ( 3 min 28 )</a><br><br>
+<rouge>Conseil: regarde la vidéo ci-dessous de Paul Oliver .</rouge><br>
+<a href="https://www.youtube.com/watch?v=FoaG3_bTXk8" title="Modèle moléculaire, formule et nom " target="_blank">Vidéo : Modèle moléculaire, formule et nom  : ( 4 min 16 )</a><br><br>
+Une fois la formule brute d'une molécule établie, il est possible de déduire la formule semi-développée ou encore la formule développée.<br><br>
+</h3>
+<div id = "Part3">
+<h2> <souligne2>2)	La formule développée :</souligne2></h2>
+</div>
+<h3>
+Partant de la formule brute d'une molécule, le chimiste est capable d'en écrire ce qu'il appelle une formule 
+développée. En d'autres termes, une représentation plane de cette entité moléculaire dans laquelle on utilise des 
+traits pour indiquer la présence de liaisons simples ou multiples entre les atomes, sans indication ou implication 
+concernant leurs orientations dans l'espace. Cette manière d'écrire renseigne sur l'agencement des atomes dans la 
+molécule.<br>
+Pour parvenir à écrire la formule développée d'une molécule, il est utile de connaître le nombre <span class="rouge">de 
+liaisons covalentes</span> que chaque atome qui la constitue est susceptible de former. Ce nombre est défini par les 
+règles de l'octet et du duet. Il est ainsi utile de savoir que l'hydrogène ne peut former d'une seule liaison 
+covalente simple. L'oxygène, par exemple, peut former deux liaisons simples ou une liaison double. Et le carbone, 
+quatre liaisons simples, deux liaisons simples et une double, deux liaisons doubles ou encore une liaison simple et 
+une liaison triple.<br><br>
+<u>Plusieurs exemples :</u><br><br>
+<decale><b>C<sub>3</sub>H<sub>8</sub></b></decale></u><br>
+Pour dessiner la formule développée de cette molécule, on se rappelle que la valence du carbone est 4 et celle de 
+l’hydrogène 1. Les carbones seront donc reliés entre eux et on complètera avec les hydrogènes.<br>
+<center><img  src="images/C3H8b.JPG" alt="C3H8b.JPG" id="C3H8b"></center><br><br>
+<decale><b>C<sub>4</sub>H<sub>10</sub></b></decale></u><br>
+Notez que l'écriture d'une formule développée permet de faire apparaître des groupes caractéristiques qui influencent 
+la réactivité de la molécule. Elle permet aussi de mettre à jour les isomères. Des molécules ayant la même composition, 
+mais présentant des enchaînements d'atomes différents. Ainsi la molécule de formule brute C<sub>4</sub>H<sub>10</sub> présente deux 
+isomères :<br>
+<center><img  src="images/C4H10c.JPG" alt="C4H10c.JPG" id="C4H10c">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<img  src="images/C4H10d.JPG" alt="C4H10d.JPG" id="C4H10d"></center><br><br>
+<decale><b>C<sub>2</sub>H<sub>4</sub></b></decale></u><br>
+On ne devrait pas rencontrer ce type de molécule car en bac pro on ne travaillera qu’avec de molécules ne comportant 
+que des simples liaisons entre les carbones.<br>
+<center><img  src="images/C2H4b.JPG" alt="C2H4b.JPG" id="C2H4b"></center><br><br>
+<decale><b>C<sub>3</sub>H<sub>8</sub>O</b></decale></u><br>
+Ils existent deux isomères en fonction de la position de l’oxygène.<br>
+<center><img  src="images/C3H8Oc.JPG" alt="C3H8Oc.JPG" id="C3H8Oc">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<img  src="images/C3H8Od.JPG" alt="C3H8Od.JPG" id="C3H8Od"></center><br><br>
+</h3>
+<center><sommaire><a href= "Chimie_organique_action.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<div id = "Part4">
+<h2> <souligne2>3)	La formule semi-développée :</souligne2></h2>
+</div>
+<h3>
+Tout comme la formule développée elle représente les atomes et leurs liaisons covalentes à l'exception des liaisons 
+avec un hydrogène, ces derniers sont notés de manière condensée (comme dans une formule brute) à coté du symbole de 
+l'atome auxquels ils sont liés.<br>
+Une telle formule à l'avantage de permettre de représenter plus simplement et rapidement les molécules organiques 
+(qui contiennent souvent de nombreux hydrogène) tout en continuant à montrer leur structure.<br><br>
+<decale><b>C<sub>3</sub>H<sub>8</sub></b></decale></u><br>
+<center><img  src="images/C3H8c.JPG" alt="C3H8c.JPG" id="C3H8c"></center><br><br>
+<decale><b>C<sub>4</sub>H<sub>10</sub></b></decale></u><br>
+<center><img  src="images/C4H10e.JPG" alt="C4H10e.JPG" id="C4H10e">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<img  src="images/C4H10f.JPG" alt="C4H10f.JPG" id="C4H10f"></center><br><br>
+<decale><b>C<sub>2</sub>H<sub>4</sub></b></decale></u><br>
+<center><img  src="images/C2H4c.JPG" alt="C2H4c.JPG" id="C2H4c"></center><br><br>
+<decale><b>C<sub>3</sub>H<sub>8</sub>O</b></decale></u><br>
+<center><img  src="images/C3H8Oe.JPG" alt="C3H8Oe.JPG" id="C3H8Oe">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<img  src="images/C3H8Of.JPG" alt="C3H8Of.JPG" id="C3H8Of"></center><br><br>
+<rouge>Conseil: regarde la vidéo ci-dessous de Paul Oliver .</rouge><br>
+<a href="https://www.youtube.com/watch?v=mObSA3j3svA" title="Formule brute, développée, semi-développée " target="_blank">Vidéo : Formule brute, développée, semi-développée : ( 4 min 18 )</a><br><br>
+<rouge>Conseil: regarde la vidéo ci-dessous de Paul Oliver .</rouge><br>
+<a href="https://www.youtube.com/watch?v=sAjbpTWuI7w" title="Ecrire la formule brute d’une molécule à partir d’une formule développée  ou semi-développée  " target="_blank">Vidéo : Ecrire la formule brute d’une molécule à partir d’une formule développée  ou semi-développée  : ( 4 min 05 )</a><br><br>
+</h3>
+<center><sommaire><a href= "Chimie_organique_action.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<div id = "Part5">
+<h2> <souligne2>4)	La formule topologique : (qui n’est pas au programme de bac pro)</souligne2></h2>
+</div>
+<h3>
+Ce type de formule très utilisé en biochimie pour représenter les grosses molécules (substances naturelles),  est une 
+représentation très simplifiée de la molécule: <br>
+<decale>- La chaîne carbonée est disposée en zigzag; c'est une ligne brisée qui peut comporter des ramifications;  
+Les atomes de carbone et les atomes d'hydrogène qui leur sont liés ne sont pas représentés.  Les liaisons multiples 
+sont mentionnées. </decale><br>
+<decale>- Les atomes autres que C et H figurent par leur symbole, ainsi que les atomes d'hydrogène qu'ils portent 
+éventuellement.</decale><br><br>
+<u>Exemple :</u> <b>C<sub>3</sub>H<sub>8</sub>O</b><br>
+<center><img  src="images/C3H8Og.JPG" alt="C3H8Og.JPG" id="C3H8Og">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<img  src="images/C3H8Oh.JPG" alt="C3H8Oh.JPG" id="C3H8Oh"></center><br><br>
+<rouge>Conseil: regarde la vidéo ci-dessous par e-profs  .</rouge><br>
+<a href="https://www.youtube.com/watch?v=dH9q7CMd1nA" title="De la formule semi-développée à la formule topologique  " target="_blank">Vidéo : De la formule semi-développée à la formule topologique : ( 3 min 13 )</a><br><br>
+</h3>
+<center><sommaire><a href= "Chimie_organique_action.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<div id = "Part6">
+<h2> <souligne2>5)	Exercice :</souligne2></h2>
+</div>
+<h3>
+<center><p class="consigne">Ecrire les formules brutes à partir des formules développées et semi-développées suivantes. 
+<rouge>( On complétera les cases à partir de la gauche, il faudra distinguer les cases en indice de couleur verte.) </rouge>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction1()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_chimie_organique.html#aide_chimie_organique_1')" type="button"> 
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form1">
+<center><table border="2" cellpadding="2" cellspacing="2" >
+	<tr>
+	<td><img  src="images/C11H24.JPG" alt="C11H24.JPG" id="C11H24"></td>
+	<td><img  src="images/C8H18.JPG" alt="C8H18.JPG" id="C8H18"></td>
+	<td><img  src="images/C18H36O2.JPG" alt="C18H36O2.JPG" id="C18H36O2"></td>
+	</tr>
+	<tr>
+	<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2" onkeyup="noVirgule(this);">
+	<sub><input style = "text-align: center; background-color:rgb(51, 204, 0)" onfocus='this.value = ""' maxlength="2" size="2" onkeyup="noVirgule(this);"></sub>
+	<input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2" onkeyup="noVirgule(this);">
+	<sub><input style = "text-align: center; background-color:rgb(51, 204, 0)" onfocus='this.value = ""' maxlength="2" size="2" onkeyup="noVirgule(this);"></sub>
+	<input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2" onkeyup="noVirgule(this);">
+	<sub><input style = "text-align: center; background-color:rgb(51, 204, 0)" onfocus='this.value = ""' maxlength="2" size="2" onkeyup="noVirgule(this);"></sub></td>
+	<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2" onkeyup="noVirgule(this);">
+	<sub><input style = "text-align: center; background-color:rgb(51, 204, 0)" onfocus='this.value = ""' maxlength="2" size="2" onkeyup="noVirgule(this);"></sub>
+	<input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2" onkeyup="noVirgule(this);">
+	<sub><input style = "text-align: center; background-color:rgb(51, 204, 0)" onfocus='this.value = ""' maxlength="2" size="2" onkeyup="noVirgule(this);"></sub>
+	<input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2" onkeyup="noVirgule(this);">
+	<sub><input style = "text-align: center; background-color:rgb(51, 204, 0)" onfocus='this.value = ""' maxlength="2" size="2" onkeyup="noVirgule(this);"></sub></td>
+	<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2" onkeyup="noVirgule(this);">
+	<sub><input style = "text-align: center; background-color:rgb(51, 204, 0)" onfocus='this.value = ""' maxlength="2" size="2" onkeyup="noVirgule(this);"></sub>
+	<input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2" onkeyup="noVirgule(this);">
+	<sub><input style = "text-align: center; background-color:rgb(51, 204, 0)" onfocus='this.value = ""' maxlength="2" size="2" onkeyup="noVirgule(this);"></sub>
+	<input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2" onkeyup="noVirgule(this);">
+	<sub><input style = "text-align: center; background-color:rgb(51, 204, 0)" onfocus='this.value = ""' maxlength="2" size="2" onkeyup="noVirgule(this);"></sub></td>
+	</tr>
+	<tr>
+	<td><img  src="images/C3H8Oi.JPG" alt="C3H8Oi.JPG" id="C3H8Oi"></td>
+	<td><img  src="images/C4H8O.JPG" alt="C4H8O.JPG" id="C4H8O"></td>
+	<td><img  src="images/C12H26O.JPG" alt="C12H26O.JPG" id="C12H26O"></td>
+	</tr>
+	<tr>
+	<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2" onkeyup="noVirgule(this);">
+	<sub><input style = "text-align: center; background-color:rgb(51, 204, 0)" onfocus='this.value = ""' maxlength="2" size="2" onkeyup="noVirgule(this);"></sub>
+	<input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2" onkeyup="noVirgule(this);">
+	<sub><input style = "text-align: center; background-color:rgb(51, 204, 0)" onfocus='this.value = ""' maxlength="2" size="2" onkeyup="noVirgule(this);"></sub>
+	<input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2" onkeyup="noVirgule(this);">
+	<sub><input style = "text-align: center; background-color:rgb(51, 204, 0)" onfocus='this.value = ""' maxlength="2" size="2" onkeyup="noVirgule(this);"></sub></td>
+	<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2" onkeyup="noVirgule(this);">
+	<sub><input style = "text-align: center; background-color:rgb(51, 204, 0)" onfocus='this.value = ""' maxlength="2" size="2" onkeyup="noVirgule(this);"></sub>
+	<input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2" onkeyup="noVirgule(this);">
+	<sub><input style = "text-align: center; background-color:rgb(51, 204, 0)" onfocus='this.value = ""' maxlength="2" size="2" onkeyup="noVirgule(this);"></sub>
+	<input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2" onkeyup="noVirgule(this);">
+	<sub><input style = "text-align: center; background-color:rgb(51, 204, 0)" onfocus='this.value = ""' maxlength="2" size="2" onkeyup="noVirgule(this);"></sub></td>
+	<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2" onkeyup="noVirgule(this);">
+	<sub><input style = "text-align: center; background-color:rgb(51, 204, 0)" onfocus='this.value = ""' maxlength="2" size="2" onkeyup="noVirgule(this);"></sub>
+	<input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2" onkeyup="noVirgule(this);">
+	<sub><input style = "text-align: center; background-color:rgb(51, 204, 0)" onfocus='this.value = ""' maxlength="2" size="2" onkeyup="noVirgule(this);"></sub>
+	<input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2" onkeyup="noVirgule(this);">
+	<sub><input style = "text-align: center; background-color:rgb(51, 204, 0)" onfocus='this.value = ""' maxlength="2" size="2" onkeyup="noVirgule(this);"></sub></td>
+	</tr>
+	<tr>
+	<td><img  src="images/C4H10O.JPG" alt="C4H10O.JPG" id="C4H10O"></td>
+	<td><img  src="images/CH4O.JPG" alt="CH4O.JPG" id="CH4O"></td>
+	<td><img  src="images/C6H14O.JPG" alt="C6H14O.JPG" id="C6H14O"></td>
+	</tr>
+	<tr>
+	<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2" onkeyup="noVirgule(this);">
+	<sub><input style = "text-align: center; background-color:rgb(51, 204, 0)" onfocus='this.value = ""' maxlength="2" size="2" onkeyup="noVirgule(this);"></sub>
+	<input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2" onkeyup="noVirgule(this);">
+	<sub><input style = "text-align: center; background-color:rgb(51, 204, 0)" onfocus='this.value = ""' maxlength="2" size="2" onkeyup="noVirgule(this);"></sub>
+	<input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2" onkeyup="noVirgule(this);">
+	<sub><input style = "text-align: center; background-color:rgb(51, 204, 0)" onfocus='this.value = ""' maxlength="2" size="2" onkeyup="noVirgule(this);"></sub></td>
+	<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2" onkeyup="noVirgule(this);">
+	<sub><input style = "text-align: center; background-color:rgb(51, 204, 0)" onfocus='this.value = ""' maxlength="2" size="2" onkeyup="noVirgule(this);"></sub>
+	<input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2" onkeyup="noVirgule(this);">
+	<sub><input style = "text-align: center; background-color:rgb(51, 204, 0)" onfocus='this.value = ""' maxlength="2" size="2" onkeyup="noVirgule(this);"></sub>
+	<input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2" onkeyup="noVirgule(this);">
+	<sub><input style = "text-align: center; background-color:rgb(51, 204, 0)" onfocus='this.value = ""' maxlength="2" size="2" onkeyup="noVirgule(this);"></sub></td>
+	<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2" onkeyup="noVirgule(this);">
+	<sub><input style = "text-align: center; background-color:rgb(51, 204, 0)" onfocus='this.value = ""' maxlength="2" size="2" onkeyup="noVirgule(this);"></sub>
+	<input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2" onkeyup="noVirgule(this);">
+	<sub><input style = "text-align: center; background-color:rgb(51, 204, 0)" onfocus='this.value = ""' maxlength="2" size="2" onkeyup="noVirgule(this);"></sub>
+	<input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2" onkeyup="noVirgule(this);">
+	<sub><input style = "text-align: center; background-color:rgb(51, 204, 0)" onfocus='this.value = ""' maxlength="2" size="2" onkeyup="noVirgule(this);"></sub></td>
+	</tr>
+</table></center><br><br>
+</form>
+</h3>
+<center><sommaire><a href= "Chimie_organique_action.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<div id = "Part7">
+<h2> <souligne>II)	Les groupes fonctionnels en chimie organique :</souligne></h2>
+</div>
+<h3>
+Les hydrocarbures sont des composés organiques ne contenant que les éléments <span class="rouge">hydrogène</span> et <span class="rouge">carbone</span>. La plupart des 
+hydrocarbures utilisés comme combustibles appartiennent à la famille des <span class="rouge">alcanes</span> comme nous l’avons vu en thermique 
+l’année dernière dans la combustion d’un hydrocarbure.<br>
+Les molécules organiques sont constituées de chaines plus ou moins longues d'atomes de carbone C, ce que l'on appelle 
+<span class="rouge">un squelette carboné</span>, liés à des atomes d'hydrogène. Lorsque des atomes, autres que l'hydrogène, sont liés aux atomes 
+de carbone d'une molécule organique, alors ils constituent <span class="rouge">des groupes caractéristiques</span> à l'origine de la réactivité 
+des molécules. <br><br>
+</h3>
+<center><sommaire><a href= "Chimie_organique_action.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<div id = "Part8">
+<h2> <souligne2>1)	Le groupe hydroxyle :</souligne2></h2>
+</div>
+<h3>
+Il est composé <span class="rouge">d’un atome d’hydrogène relié à un atome d’oxygène</span>, ce groupe peut être attaché à n’importe lequel des 
+alcanes. <img  src="images/OH.JPG" alt="OH.JPG" id="OH"><br><br>
+<center><table border="2" cellpadding="2" cellspacing="2" >
+	<tr>
+	<th>Groupe</th>
+	<th>Formule</th>
+	<th>Fonction</th>
+	<th>Exemple</th>
+	</tr>
+	<tr>
+	<td><grand>Hydroxyle</grand></td>
+	<td><img  src="images/COH.JPG" alt="COH.JPG" id="COH"></td>
+	<td><grand>Alcool</grand></td>
+	<td>Éthanol :<br><img  src="images/CH3CH2OH.JPG" alt="CH3CH2OH.JPG" id="CH3CH2OH"><br>
+	<img  src="images/CH3CH2OHb.JPG" alt="CH3CH2OHb.JPG" id="CH3CH2OHb"></td>
+	</tr>
+</table><br>
+Le nom de l’alcool est obtenu en remplaçant le « e » final de l’alcane par la terminaison <span class="rouge">« ol »</span> .</center><br><br>
+</h3>
+<center><sommaire><a href= "Chimie_organique_action.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<div id = "Part9">
+<h2> <souligne2>2)	Le groupe carbonyle :</souligne2></h2>
+</div>
+<h3>
+Il est composé d’un carbone relié à un <span class="rouge">oxygène par une double liaison</span>. Ce groupe peut-être attaché à n’importe lequel des alcanes. <img  src="images/CO.JPG" alt="CO.JPG" id="CO"><br><br>
+<center><table border="2" cellpadding="2" cellspacing="2" >
+	<tr>
+	<th>Groupe</th>
+	<th>Formule</th>
+	<th>Fonction</th>
+	<th>Exemple</th>
+	</tr>
+	<tr>
+	<td rowspan="2"><grand>Carbonyle</grand></td>
+	<td><img  src="images/RCOH.JPG" alt="RCOH.JPG" id="RCOH"></td>
+	<td><grand>Aldéhyde</grand><br>(ce groupe est<br>toujours en bout de<br>chaine)</td>
+	<td>Éthanal :<br><img  src="images/CH3COH.JPG" alt="CH3COH.JPG" id="CH3COH"><br>
+	<img  src="images/CH3COHb.JPG" alt="CH3COHb.JPG" id="CH3COHb"></td>
+	</tr>
+	<tr>
+	<td><img  src="images/RCOR.JPG" alt="RCOR.JPG" id="RCOR"></td>
+	<td><grand>Cétone</grand><br>(Ce groupe n'est<br>jamais en bout de <br>chaine)</td>
+	<td>Propanone :<br><img  src="images/CH3COCH3.JPG" alt="CH3COCH3.JPG" id="CH3COCH3"><br>
+	<img  src="images/CH3COCH3b.JPG" alt="CH3COCH3b.JPG" id="CH3COCH3b"></td>
+	</tr>
+</table><br>
+Le nom de l’aldéhyde est obtenu en remplaçant le « e » final de l’alcane par la terminaison <span class="rouge">« al »</span> .<br>
+Le nom d’une cétone est obtenu en remplaçant le « e » final de l’alcane par la terminaison <span class="rouge">« one »</span> .</center><br><br>
+</h3>
+<center><sommaire><a href= "Chimie_organique_action.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<div id = "Part10">
+<h2> <souligne2>3)	Le groupe carboxyle :</souligne2></h2>
+</div>
+<h3>
+Il est composé d'un atome de carbone, lié par une double liaison à un premier atome d'oxygène, et par une liaison 
+simple à un second atome d'oxygène, lui-même relié à un atome d'hydrogène. 
+<img  src="images/COOH.JPG" alt="COOH.JPG" id="COOH"><br><br>
+<center><table border="2" cellpadding="2" cellspacing="2" >
+	<tr>
+	<th>Groupe</th>
+	<th>Formule</th>
+	<th>Fonction</th>
+	<th>Exemple</th>
+	</tr>
+	<tr>
+	<td><grand>Carboxyle</grand></td>
+	<td><img  src="images/RCOOH.JPG" alt="RCOOH.JPG" id="RCOOH"></td>
+	<td><grand>Acide carboxylique</grand><br>(ce groupe est<br>toujours en bout de<br>chaine)</td>
+	<td>Acide éthanoïque:<br>(ou acide acétique)<br><img  src="images/CH3COOH.JPG" alt="CH3COOH.JPG" id="CH3COOH"><br>
+	<img  src="images/CH3COOHb.JPG" alt="CH3COOHb.JPG" id="CH3COOHb"></td>
+	</tr>
+</table><br>
+Le nom d’un acide carboxylique est obtenu en remplaçant le « e » final de l’alcane par la terminaison <span class="rouge">
+« oïque »</span>, l’ensemble est précédé du mot <span class="rouge">acide</span>.</center><br><br>
+<rouge>Conseil: regarde la vidéo ci-dessous de Paul Oliver .</rouge><br>
+<a href="https://www.youtube.com/watch?v=GMomwWiivSw" title="Groupe caractéristiques et familles fonctionnelles " target="_blank">Vidéo : Groupe caractéristiques et familles fonctionnelles : ( 4 min 35 )</a><br><br>
+</h3>
+<center><sommaire><a href= "Chimie_organique_action.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<div id = "Part11">
+<h2> <souligne>III)	La nomenclature en chimie organique : (Uniquement pour la poursuite d’étude)</souligne></h2>
+</div>
+<h3>
+La nomenclature permet de nommer un corps de formule connue ou d’écrire sa formule lorsque l’on connaît son nom.<br><br>
+</h3>
+<center><sommaire><a href= "Chimie_organique_action.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<div id = "Part12">
+<h2> <souligne2>1)	Les alcanes :</souligne2></h2>
+</div>
+<h3>
+Lorsque les alcanes sont ramifiés, les ramifications sont :<br><br>
+<decale>- des groupes alkyles : ils reprennent le même préfixe qui donne le nombre de carbone suivi de « yl ».</decale><br><br>
+<u>exemple :</u> CH<sub>3</sub>-&nbsp;&nbsp;&nbsp;<rouge>méth</rouge>yl&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+CH<sub>3</sub>-CH<sub>2</sub>-&nbsp;&nbsp;&nbsp;<rouge>éth</rouge>yl&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+CH<sub>3</sub>-CH<sub>3</sub>-CH<sub>2</sub>-&nbsp;&nbsp;&nbsp;<rouge>prop</rouge>yl<br><br>
+<decale>- d'autres groupes: formés d'atomes.&nbsp;&nbsp;&nbsp; -Cl <rouge>chloro</rouge></decale><br><br>
+<u>Application :</u> Observons les différentes étapes de la nomenclature des alcanes à partir de la molécule suivante.<br><br>
+<center><img  src="images/C11H24.JPG" alt="C11H24.JPG" id="C11H24"></center><br><br>
+<u>Étape 1 :</u> On recherche la chaîne carbonée la plus longue.<br><br>
+<center><img  src="images/Nomen1.JPG" alt="Nomen1.JPG" id="Nomen1"></center><br><br>
+L’alcane sera donc un <span class="rouge">octane</span>.<br><br>
+<u>Étape 2 :</u> Il faut ensuite numéroter les carbones de la chaîne la plus longue de sorte que les groupements 
+soient sur les carbones d’indice les plus petits.<br><br>
+On donc 2 possibilités.<br><br>
+<center><img  src="images/Nomen2.JPG" alt="Nomen2.JPG" id="Nomen2">&nbsp;&nbsp;&nbsp;ou&nbsp;&nbsp;&nbsp;
+<img  src="images/Nomen3.JPG" alt="Nomen3.JPG" id="Nomen3"></center><br><br>
+On choisira la première possibilité qui donne aux indices les nombres 3 et 5 pour les ramifications, ce qui est mieux que les indices 4 et 6.<br><br>
+<u>Étape 3 :</u> Puisqu'il existe deux groupements alkyles, ceux-ci seront énoncés par ordre alphabétique. On fera 
+précéder chaque groupement alkyle par le numéro d'indice du carbone auquel il est attaché suivi d'un tiret (exemple: 
+3-méthyl). Si ce groupement  existe plusieurs fois sur les carbones 3 et 4 par exemple, on écrirait 3,4-diméthyl.<br><br>
+Notre alcane sera donc le :   <span class="rouge">5-éthyl-3-méthyloctane</span><br><br>
+<rouge>Conseil: regarde la vidéo ci-dessous de Paul Oliver .</rouge><br>
+<a href="https://www.youtube.com/watch?v=K5n3C03vtDs" title="Nomenclature des alcanes " target="_blank">Vidéo : Nomenclature des alcanes : ( 6 min 22 )</a><br><br>
+<center><p class="consigne"><u>Exercice :</u> Donner le nom de l’hydrocarbure suivant. 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction2()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_chimie_organique.html#aide_chimie_organique_2')" type="button"> 
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<center><img  src="images/C8H18.JPG" alt="C8H18.JPG" id="C8H18"></center><br><br>
+<form name="form2">
+Cet hydrocarbure se nomme <select name = 'sol1'><option value = 'sol10'></option>
+<option value = 'sol11'>méth</option><option value = 'sol12'>éth</option>
+<option value = 'sol13'>prop</option><option value = 'sol14'>but</option>
+<option value = 'sol15'>pent</option><option value = 'sol16'>hex</option>
+<option value = 'sol17'>hept</option><option value = 'sol18'>oct</option>
+<option value = 'sol19'>non</option><option value = 'sol20'>dec</option>
+<option value = 'sol21'>1</option><option value = 'sol22'>2</option>
+<option value = 'sol23'>3</option><option value = 'sol24'>4</option>
+<option value = 'sol25'>di</option><option value = 'sol26'>tri</option></select>,
+<select name = 'sol1'><option value = 'sol10'></option>
+<option value = 'sol11'>méth</option><option value = 'sol12'>éth</option>
+<option value = 'sol13'>prop</option><option value = 'sol14'>but</option>
+<option value = 'sol15'>pent</option><option value = 'sol16'>hex</option>
+<option value = 'sol17'>hept</option><option value = 'sol18'>oct</option>
+<option value = 'sol19'>non</option><option value = 'sol20'>dec</option>
+<option value = 'sol21'>1</option><option value = 'sol22'>2</option>
+<option value = 'sol23'>3</option><option value = 'sol24'>4</option>
+<option value = 'sol25'>di</option><option value = 'sol26'>tri</option></select>,
+<select name = 'sol1'><option value = 'sol10'></option>
+<option value = 'sol11'>méth</option><option value = 'sol12'>éth</option>
+<option value = 'sol13'>prop</option><option value = 'sol14'>but</option>
+<option value = 'sol15'>pent</option><option value = 'sol16'>hex</option>
+<option value = 'sol17'>hept</option><option value = 'sol18'>oct</option>
+<option value = 'sol19'>non</option><option value = 'sol20'>dec</option>
+<option value = 'sol21'>1</option><option value = 'sol22'>2</option>
+<option value = 'sol23'>3</option><option value = 'sol24'>4</option>
+<option value = 'sol25'>di</option><option value = 'sol26'>tri</option></select>-
+<select name = 'sol1'><option value = 'sol10'></option>
+<option value = 'sol11'>méth</option><option value = 'sol12'>éth</option>
+<option value = 'sol13'>prop</option><option value = 'sol14'>but</option>
+<option value = 'sol15'>pent</option><option value = 'sol16'>hex</option>
+<option value = 'sol17'>hept</option><option value = 'sol18'>oct</option>
+<option value = 'sol19'>non</option><option value = 'sol20'>dec</option>
+<option value = 'sol21'>1</option><option value = 'sol22'>2</option>
+<option value = 'sol23'>3</option><option value = 'sol24'>4</option>
+<option value = 'sol25'>di</option><option value = 'sol26'>tri</option></select>
+<select name = 'sol1'><option value = 'sol10'></option>
+<option value = 'sol11'>méth</option><option value = 'sol12'>éth</option>
+<option value = 'sol13'>prop</option><option value = 'sol14'>but</option>
+<option value = 'sol15'>pent</option><option value = 'sol16'>hex</option>
+<option value = 'sol17'>hept</option><option value = 'sol18'>oct</option>
+<option value = 'sol19'>non</option><option value = 'sol20'>dec</option>
+<option value = 'sol21'>1</option><option value = 'sol22'>2</option>
+<option value = 'sol23'>3</option><option value = 'sol24'>4</option>
+<option value = 'sol25'>di</option><option value = 'sol26'>tri</option></select>yl
+<select name = 'sol1'><option value = 'sol10'></option>
+<option value = 'sol11'>méth</option><option value = 'sol12'>éth</option>
+<option value = 'sol13'>prop</option><option value = 'sol14'>but</option>
+<option value = 'sol15'>pent</option><option value = 'sol16'>hex</option>
+<option value = 'sol17'>hept</option><option value = 'sol18'>oct</option>
+<option value = 'sol19'>non</option><option value = 'sol20'>dec</option>
+<option value = 'sol21'>1</option><option value = 'sol22'>2</option>
+<option value = 'sol23'>3</option><option value = 'sol24'>4</option>
+<option value = 'sol25'>di</option><option value = 'sol26'>tri</option></select>ane.
+</form><br><br>
+<center><p class="consigne"><u>Exercice :</u> Dessiner la formule semi-développée des hydrocarbures suivants. 
+</p></center>
+<center>Le 2,2-diméthylpentane<br><br>
+<svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="600" height ="300" style ="border :1px solid black">
+<g id = "formule1"> 
+<image xlink:href="images/Dessiner_mol1.JPG"  id ="Dessiner_mol1" width="600" height="300"/> 
+</g>
+</svg><br><br>
+<input value="Faire apparaitre la solution" onclick="voir1()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Cache la solution" onclick="cache1()" type="button"></center><br><br>
+<center>Le 2,4-diméthylhexane<br><br>
+<svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="600" height ="300" style ="border :1px solid black">
+<g id = "formule2"> 
+<image xlink:href="images/Dessiner_mol2.JPG"  id ="dDssiner_mol2" width="600" height="300"/> 
+</g>
+</svg><br><br>
+<input value="Faire apparaitre la solution" onclick="voir2()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Cache la solution" onclick="cache2()" type="button"></center><br><br>
+</h3>
+<center><sommaire><a href= "Chimie_organique_action.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<div id = "Part13">
+<h2> <souligne2>2)	Les composés organiques oxygénés :</souligne2></h2>
+</div>
+<h3>
+L’oxygène possède 8 électrons, il peut donc établir 2 liaisons simples ou une liaison double.<br><br>
+<center>-O-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=O</center><br><br>
+Avec le carbone et l’hydrogène, trois types d’enchaînement sont possibles :<br><br>
+<center><img  src="images/Oxygene.JPG" alt="Oxygene.JPG" id="Oxygene"></center><br><br>
+Chacun de ces groupements confère aux molécules qui le contiennent un ensemble de propriétés, il constitue un groupe 
+fonctionnel.<br><br>
+</h3>
+<center><sommaire><a href= "Chimie_organique_action.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<div id = "Part14">
+<h2> <souligne3>A)	Les alcools :</souligne3></h2>
+</div>
+<h3>
+Les alcools sont des composés organiques contenant le groupement alcool <img  src="images/OH.JPG" alt="OH.JPG" id="OH"> lié à un carbone. Ce carbone est dit 
+fonctionnel, il ne possède que des liaisons simples.<br><br>
+<u>Nomenclature :</u> Les alcools sont nommés en prenant le nom de l’hydrocarbure correspondant et en remplaçant le 
+« e » final par la terminaison <span class="rouge">« ol »</span> précédé de son indice de position.<br><br>
+<center><table border="0" cellpadding="2" cellspacing="2" >
+	<tr>
+	<td><img  src="images/C3H8Oi.JPG" alt="C3H8Oi.JPG" id="C3H8Oi"></td>
+	<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+	<td><img  src="images/C4H10Oa.JPG" alt="C4H10Oa.JPG" id="C4H10Oa"></td>
+	</tr>
+	<tr>
+	<td>Le propan-1-ol</td>
+	<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+	<td>Le butan-2-ol</td>
+	</tr>
+</table></center><br><br>
+Suivant les liaisons établies par les carbones fonctionnels, on distingue 3 classes d’alcools.<br><br>
+<center><img  src="images/Alcool.JPG" alt="Alcool.JPG" id="Alcool"></center><br><br>
+Pour l’alcool primaire, le carbone fonctionnel est lié à <span class="rouge">&nbsp;&nbsp;1&nbsp;&nbsp;</span> seul carbone. Pour l’alcool 
+secondaire, il est lié à <span class="rouge">&nbsp;&nbsp;2&nbsp;&nbsp;</span> carbones et pour l’alcool tertiaire à 
+<span class="rouge">&nbsp;&nbsp;3&nbsp;&nbsp;</span> carbones.<br><br>
+<rouge>Conseil: regarde la vidéo ci-dessous de Paul Oliver .</rouge><br>
+<a href="https://www.youtube.com/watch?v=o6WFNQ0Qcw8" title="Nomenclature des alcools " target="_blank">Vidéo : Nomenclature des alcools : ( 5 min 51 )</a><br><br>
+<p class="consigne"><u>Exercice :</u> indiquer la classe et le nom de l’alcool. 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction3()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_chimie_organique.html#aide_chimie_organique_3')" type="button"> 
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form3">
+<center><table border="2" cellpadding="2" cellspacing="2" >
+	<tr>
+	<td><img  src="images/C4H10O.JPG" alt="C4H10O.JPG" id="C4H10O"></td>
+	<td><img  src="images/CH4O.JPG" alt="CH4O.JPG" id="CH4O"></td>
+	<td><img  src="images/C6H14O.JPG" alt="C6H14O.JPG" id="C6H14O"></td>
+	</tr>
+	<tr>
+	<td><select name = 'sol1'><option value = 'sol10'></option>
+<option value = 'sol11'>méth</option><option value = 'sol12'>éth</option>
+<option value = 'sol13'>prop</option><option value = 'sol14'>but</option>
+<option value = 'sol15'>pent</option><option value = 'sol16'>hex</option>
+<option value = 'sol17'>hept</option><option value = 'sol18'>oct</option>
+<option value = 'sol19'>non</option><option value = 'sol20'>dec</option>
+<option value = 'sol21'>1</option><option value = 'sol22'>2</option>
+<option value = 'sol23'>3</option><option value = 'sol24'>4</option>
+<option value = 'sol25'>di</option><option value = 'sol26'>tri</option></select>-
+<select name = 'sol1'><option value = 'sol10'></option>
+<option value = 'sol11'>méth</option><option value = 'sol12'>éth</option>
+<option value = 'sol13'>prop</option><option value = 'sol14'>but</option>
+<option value = 'sol15'>pent</option><option value = 'sol16'>hex</option>
+<option value = 'sol17'>hept</option><option value = 'sol18'>oct</option>
+<option value = 'sol19'>non</option><option value = 'sol20'>dec</option>
+<option value = 'sol21'>1</option><option value = 'sol22'>2</option>
+<option value = 'sol23'>3</option><option value = 'sol24'>4</option>
+<option value = 'sol25'>di</option><option value = 'sol26'>tri</option></select>yl
+<select name = 'sol1'><option value = 'sol10'></option>
+<option value = 'sol11'>méth</option><option value = 'sol12'>éth</option>
+<option value = 'sol13'>prop</option><option value = 'sol14'>but</option>
+<option value = 'sol15'>pent</option><option value = 'sol16'>hex</option>
+<option value = 'sol17'>hept</option><option value = 'sol18'>oct</option>
+<option value = 'sol19'>non</option><option value = 'sol20'>dec</option>
+<option value = 'sol21'>1</option><option value = 'sol22'>2</option>
+<option value = 'sol23'>3</option><option value = 'sol24'>4</option>
+<option value = 'sol25'>di</option><option value = 'sol26'>tri</option></select>an-
+<select name = 'sol1'><option value = 'sol10'></option>
+<option value = 'sol11'>méth</option><option value = 'sol12'>éth</option>
+<option value = 'sol13'>prop</option><option value = 'sol14'>but</option>
+<option value = 'sol15'>pent</option><option value = 'sol16'>hex</option>
+<option value = 'sol17'>hept</option><option value = 'sol18'>oct</option>
+<option value = 'sol19'>non</option><option value = 'sol20'>dec</option>
+<option value = 'sol21'>1</option><option value = 'sol22'>2</option>
+<option value = 'sol23'>3</option><option value = 'sol24'>4</option>
+<option value = 'sol25'>di</option><option value = 'sol26'>tri</option></select>-ol</td>
+	<td><select name = 'sol1'><option value = 'sol10'></option>
+<option value = 'sol11'>méth</option><option value = 'sol12'>éth</option>
+<option value = 'sol13'>prop</option><option value = 'sol14'>but</option>
+<option value = 'sol15'>pent</option><option value = 'sol16'>hex</option>
+<option value = 'sol17'>hept</option><option value = 'sol18'>oct</option>
+<option value = 'sol19'>non</option><option value = 'sol20'>dec</option>
+<option value = 'sol21'>1</option><option value = 'sol22'>2</option>
+<option value = 'sol23'>3</option><option value = 'sol24'>4</option>
+<option value = 'sol25'>di</option><option value = 'sol26'>tri</option></select>an-
+<select name = 'sol1'><option value = 'sol10'></option>
+<option value = 'sol11'>méth</option><option value = 'sol12'>éth</option>
+<option value = 'sol13'>prop</option><option value = 'sol14'>but</option>
+<option value = 'sol15'>pent</option><option value = 'sol16'>hex</option>
+<option value = 'sol17'>hept</option><option value = 'sol18'>oct</option>
+<option value = 'sol19'>non</option><option value = 'sol20'>dec</option>
+<option value = 'sol21'>1</option><option value = 'sol22'>2</option>
+<option value = 'sol23'>3</option><option value = 'sol24'>4</option>
+<option value = 'sol25'>di</option><option value = 'sol26'>tri</option></select>-ol</td>
+	<td><select name = 'sol1'><option value = 'sol10'></option>
+<option value = 'sol11'>méth</option><option value = 'sol12'>éth</option>
+<option value = 'sol13'>prop</option><option value = 'sol14'>but</option>
+<option value = 'sol15'>pent</option><option value = 'sol16'>hex</option>
+<option value = 'sol17'>hept</option><option value = 'sol18'>oct</option>
+<option value = 'sol19'>non</option><option value = 'sol20'>dec</option>
+<option value = 'sol21'>1</option><option value = 'sol22'>2</option>
+<option value = 'sol23'>3</option><option value = 'sol24'>4</option>
+<option value = 'sol25'>di</option><option value = 'sol26'>tri</option></select>an-
+<select name = 'sol1'><option value = 'sol10'></option>
+<option value = 'sol11'>méth</option><option value = 'sol12'>éth</option>
+<option value = 'sol13'>prop</option><option value = 'sol14'>but</option>
+<option value = 'sol15'>pent</option><option value = 'sol16'>hex</option>
+<option value = 'sol17'>hept</option><option value = 'sol18'>oct</option>
+<option value = 'sol19'>non</option><option value = 'sol20'>dec</option>
+<option value = 'sol21'>1</option><option value = 'sol22'>2</option>
+<option value = 'sol23'>3</option><option value = 'sol24'>4</option>
+<option value = 'sol25'>di</option><option value = 'sol26'>tri</option></select>-ol</td>
+	</tr>
+	<tr>
+	<td>(Alcool <select name = 'solA1'><option value = 'solA10'></option>
+<option value = 'solA11'>primaire</option><option value = 'solA12'>secondaire</option>
+<option value = 'solA13'>tertiaire</option></select>)</td>
+	<td>(Alcool <select name = 'solA1'><option value = 'solA10'></option>
+<option value = 'solA11'>primaire</option><option value = 'solA12'>secondaire</option>
+<option value = 'solA13'>tertiaire</option></select>)</td>
+	<td>(Alcool <select name = 'solA1'><option value = 'solA10'></option>
+<option value = 'solA11'>primaire</option><option value = 'solA12'>secondaire</option>
+<option value = 'solA13'>tertiaire</option></select>)</td>
+	</tr>
+</table></center>
+</form><br><br>
+<rouge>Conseil: regarde la vidéo ci-dessous de Videophysique.</rouge><br>
+<a href="https://www.youtube.com/watch?v=vNEd4yElckA" title="Nommer un alcool  " target="_blank">Vidéo : Nommer un alcool : ( 4 min 08 )</a><br><br>
+</h3>
+<center><sommaire><a href= "Chimie_organique_action.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<div id = "Part15">
+<h2> <souligne3>B)	Les aldéhydes, les cétones et les acides carboxyliques :</souligne3></h2>
+</div>
+<h3>
+Les molécules d’aldéhyde, de cétone et d’acide carboxylique comportent le groupement <img  src="images/COa.JPG" alt="COa.JPG" id="COa">.<br><br>
+<decale3><u>a) Les aldéhydes ont pour formule générale :</u> <img  src="images/RCOH.JPG" alt="RCOH.JPG" id="RCOH">.</decale3><br><br>
+<u>Nomenclature :</u> Les aldéhydes sont nommés en prenant le nom de l’hydrocarbure correspondant et en remplaçant le 
+« e » final par la terminaison <span class="rouge">« al »</span>. Il n’y a pas d’indice de position puisque le 
+groupement est toujours terminal.<br><br>
+<u>Exemple :</u> le propanal <img  src="images/C3H6O.JPG" alt="C3H6O.JPG" id="C3H6O"><br><br> 
+<decale3><u>b) Les cétones ont pour formule générale : </u> <img  src="images/RCOR.JPG" alt="RCOR.JPG" id="RCOR">.</decale3><br><br>
+<u>Nomenclature :</u> Les cétones sont nommées en prenant le nom de l’hydrocarbure correspondant et en remplaçant le 
+« e » final par la terminaison <span class="rouge">« one »</span>.<br><br>
+<u>Exemple :</u> la propanone (acétone)  <img  src="images/C3H6Oa.JPG" alt="C3H6Oa.JPG" id="C3H6Oa"><br><br> 
+<decale3><u>c) Les acides carboxyliques ont pour formule générale  </u> <img  src="images/RCOOH.JPG" alt="RCOOH.JPG" id="RCOOH">.</decale3><br><br>
+<u>Nomenclature :</u> Le nom des acides carboxyliques comporte le mot « acide » en raison du pH de leur solution 
+aqueuse suivi du nom de l’alcane correspondant, en remplaçant le « e » final par la terminaison <span class="rouge">
+« oïque »</span>, l’ensemble est précédé du mot <span class="rouge">acide</span>. <br><br>
+<u>Exemple :</u> L’acide stéarique (constituant des bougies)   <img  src="images/C18H36O2.JPG" alt="C18H36O2.JPG" id="C18H36O2"><br><br> 
+</h3>
+<center><sommaire><a href= "Chimie_organique_action.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<div id = "Part16">
+<h2> <souligne2>3)	Pour déterminer le nom d’une molécule, prenons 3 exemples :</souligne2></h2>
+</div>
+<h3>
+<center><table border="2" cellpadding="2" cellspacing="2" >
+	<tr>
+	<td><img  src="images/Molecule1.JPG" alt="Molecule1.JPG" id="Molecule1"></td>
+	<td><img  src="images/Molecule2.JPG" alt="Molecule2.JPG" id="Molecule2"></td>
+	<td><img  src="images/Molecule3.JPG" alt="Molecule3.JPG" id="Molecule3"></td>
+	</tr>
+</table></center><br><br>
+Repérer l’atome de carbone qui porte le groupement fonctionnel, c’est à dire l’atome de carbone qui n’est pas 
+uniquement lié à des atomes d’hydrogène ou à d’autres atomes de carbone (ci-dessous en grisé).<br><br>
+<center><table border="2" cellpadding="2" cellspacing="2" >
+	<tr>
+	<td><img  src="images/Molecule1a.JPG" alt="Molecule1a.JPG" id="Molecule1a"></td>
+	<td><img  src="images/Molecule2a.JPG" alt="Molecule2a.JPG" id="Molecule2a"></td>
+	<td><img  src="images/Molecule3a.JPG" alt="Molecule3a.JPG" id="Molecule3a"></td>
+	</tr>
+</table></center><br><br>
+Identifier la chaîne carbonée contenant le plus grand nombre d’atomes de carbone liés les uns aux autres incluant 
+l’atome de carbone fonctionnel. C’est la chaîne principale.<br><br>
+<center><table border="2" cellpadding="2" cellspacing="2" >
+	<tr>
+	<td><img  src="images/Molecule1b.JPG" alt="Molecule1b.JPG" id="Molecule1b"></td>
+	<td><img  src="images/Molecule2b.JPG" alt="Molecule2b.JPG" id="Molecule2b"></td>
+	<td><img  src="images/Molecule3b.JPG" alt="Molecule3b.JPG" id="Molecule3b"><br>
+	(Il peut y avoir plusieurs<br> solutions)</td>
+	</tr>
+</table></center><br><br>
+Numéroter la chaîne carbonée la plus longue se sorte que le carbone qui porte le groupe fonctionnel ait le plus 
+petit indice.<br><br>
+<center><table border="2" cellpadding="2" cellspacing="2" >
+	<tr>
+	<td><img  src="images/Molecule1c.JPG" alt="Molecule1c.JPG" id="Molecule1c"></td>
+	<td><img  src="images/Molecule2c.JPG" alt="Molecule2c.JPG" id="Molecule2c"></td>
+	<td><img  src="images/Molecule3c.JPG" alt="Molecule3c.JPG" id="Molecule3c"></td>
+	</tr>
+</table></center><br><br>
+Déterminer le radical du nom en fonction du nombre de carbones de la chaîne principale.<br><br>
+<center><table border="2" cellpadding="2" cellspacing="2" >
+	<tr>
+	<td><img  src="images/Molecule1c.JPG" alt="Molecule1c.JPG" id="Molecule1c"><br>
+	2 carbones, le radical est <br>« éthan »</td>
+	<td><img  src="images/Molecule2c.JPG" alt="Molecule2c.JPG" id="Molecule2c"><br>
+	4 carbones, le radical est <br>« butan »</td>
+	<td><img  src="images/Molecule3c.JPG" alt="Molecule3c.JPG" id="Molecule3c"><br>
+	4 carbones, le radical est <br>« butan »</td>
+	</tr>
+</table></center><br><br>
+Déterminer le suffixe d’après la nature du groupe fonctionnel.<br><br>
+<center><table border="2" cellpadding="2" cellspacing="2" >
+	<tr>
+	<td><img  src="images/Molecule1a.JPG" alt="Molecule1a.JPG" id="Molecule1a"><br>
+	Le suffixe est « oïque » car<br> le groupement fonctionnel <br>est un acide carboxylique</td>
+	<td><img  src="images/Molecule2a.JPG" alt="Molecule2a.JPG" id="Molecule2a"><br>
+	Le groupement fonctionnel<br> est un alcool, le suffixe<br> est « ol »</td>
+	<td><img  src="images/Molecule3a.JPG" alt="Molecule3a.JPG" id="Molecule3a"><br>
+	Le groupement fonctionnel<br> est un alcool, le suffixe<br> est « ol »</td>
+	</tr>
+</table></center><br><br>
+Déterminer le nom en précisant lorsque cela est nécessaire l’emplacement du groupement fonctionnel.<br><br>
+<center><table border="2" cellpadding="2" cellspacing="2" >
+	<tr>
+	<td><img  src="images/Molecule1c.JPG" alt="Molecule1c.JPG" id="Molecule1c"><br>
+	Il s’agit de <rouge>l’acide<br> éthanoïque</rouge>.</td>
+	<td><img  src="images/Molecule2c.JPG" alt="Molecule2c.JPG" id="Molecule2c"><br>
+	Il s’agit du <rouge>butan-2-ol</rouge>.</td>
+	<td><img  src="images/Molecule3c.JPG" alt="Molecule3c.JPG" id="Molecule3c"><br>
+	Le carbone 3 comporte une<br> ramification avec un <br>groupement méthyl.<br> Il s’agit du <br><rouge>
+	3-méthylbutan-2-ol</rouge>.</td>
+	</tr>
+</table></center><br><br>
+<rouge>Conseil: regarde la vidéo ci-dessous de Paul Olivier.</rouge><br>
+<a href="https://www.youtube.com/watch?v=l2jxhqaL330" title="Nomenclature en chimie organique " target="_blank">Vidéo : Nomenclature en chimie organique  : ( 8 min 50 )</a><br><br>
+</h3>
+<center><sommaire><a href= "Chimie_organique_action.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<div id = "Part17">
+<h2> <souligne2>4)	Exercice :</souligne2></h2>
+</div>
+<h3>
+<p class="consigne"><u>Exercice 1:</u> Donner la fonction caractéristique des molécules suivantes après avoir écrit leur formule semi-développée :
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction4()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_chimie_organique.html#aide_chimie_organique_4')" type="button"> 
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form4">
+<center><table border="2" cellpadding="2" cellspacing="2" >
+	<tr>
+	<td><img  src="images/Formule1.JPG" alt="Formule1.JPG" id="Formule1"></td>
+	<td><img  src="images/Formule2.JPG" alt="Formule2.JPG" id="Formule2"></td>
+	</tr>
+	<tr>
+	<td><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="400" height ="200" style ="border :1px solid black">
+<g id = "formule_1a"> 
+<image xlink:href="images/Formule1a.JPG"  id ="Formule1a" width="400" height="200"/> 
+</g>
+</svg><br><br>
+<input value="Faire apparaitre la solution" onclick="voir3()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Cache la solution" onclick="cache3()" type="button"></td>
+	<td><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="400" height ="200" style ="border :1px solid black">
+<g id = "formule_2a"> 
+<image xlink:href="images/Formule2a.JPG"  id ="Formule2a" width="400" height="200"/> 
+</g>
+</svg><br><br>
+<input value="Faire apparaitre la solution" onclick="voir4()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Cache la solution" onclick="cache4()" type="button"></td>
+	</tr>
+	<tr>
+	<td>Fonction <select name = 'solA1'><option value = 'solB10'></option>
+<option value = 'solB11'>alcool</option><option value = 'solB12'>aldéhyde</option>
+<option value = 'solB13'>cétone</option><option value = 'solB14'>Acide carboxylique</option></select></td>
+	<td>Fonction <select name = 'solA1'><option value = 'solB10'></option>
+<option value = 'solB11'>alcool</option><option value = 'solB12'>aldéhyde</option>
+<option value = 'solB13'>cétone</option><option value = 'solB14'>Acide carboxylique</option></select></td>
+	</tr>
+	<tr>
+	<th>&nbsp;&nbsp;</th>
+	<th>&nbsp;&nbsp;</th>
+	</tr>
+	<tr>
+	<td><img  src="images/Formule3.JPG" alt="Formule3.JPG" id="Formule3"></td>
+	<td><img  src="images/Formule4.JPG" alt="Formule4.JPG" id="Formule4"></td>
+	</tr>
+	<tr>
+	<td><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="400" height ="200" style ="border :1px solid black">
+<g id = "formule_3a"> 
+<image xlink:href="images/Formule3a.JPG"  id ="Formule3a" width="400" height="200"/> 
+</g>
+</svg><br><br>
+<input value="Faire apparaitre la solution" onclick="voir5()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Cache la solution" onclick="cache5()" type="button"></td>
+	<td><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="400" height ="200" style ="border :1px solid black">
+<g id = "formule_4a"> 
+<image xlink:href="images/Formule4a.JPG"  id ="Formule4a" width="400" height="200"/> 
+</g>
+</svg><br><br>
+<input value="Faire apparaitre la solution" onclick="voir6()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Cache la solution" onclick="cache6()" type="button"></td>
+	</tr>
+	<tr>
+	<td>Fonction <select name = 'solA1'><option value = 'solB10'></option>
+<option value = 'solB11'>alcool</option><option value = 'solB12'>aldéhyde</option>
+<option value = 'solB13'>cétone</option><option value = 'solB14'>Acide carboxylique</option></select></td>
+	<td>Fonction <select name = 'solA1'><option value = 'solB10'></option>
+<option value = 'solB11'>alcool</option><option value = 'solB12'>aldéhyde</option>
+<option value = 'solB13'>cétone</option><option value = 'solB14'>Acide carboxylique</option></select></td>
+	</tr>
+	<tr>
+	<th>&nbsp;&nbsp;</th>
+	<th>&nbsp;&nbsp;</th>
+	</tr>
+	<tr>
+	<td><img  src="images/Formule5.JPG" alt="Formule5.JPG" id="Formule5"></td>
+	<td><img  src="images/Formule6.JPG" alt="Formule6.JPG" id="Formule6"></td>
+	</tr>
+	<tr>
+	<td><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="400" height ="200" style ="border :1px solid black">
+<g id = "formule_5a"> 
+<image xlink:href="images/Formule5a.JPG"  id ="Formule5a" width="400" height="200"/> 
+</g>
+</svg><br><br>
+<input value="Faire apparaitre la solution" onclick="voir7()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Cache la solution" onclick="cache7()" type="button"></td>
+	<td><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="400" height ="200" style ="border :1px solid black">
+<g id = "formule_6a"> 
+<image xlink:href="images/Formule6a.JPG"  id ="Formule6a" width="400" height="200"/> 
+</g>
+</svg><br><br>
+<input value="Faire apparaitre la solution" onclick="voir8()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Cache la solution" onclick="cache8()" type="button"></td>
+	</tr>
+	<tr>
+	<td>Fonction <select name = 'solA1'><option value = 'solB10'></option>
+<option value = 'solB11'>alcool</option><option value = 'solB12'>aldéhyde</option>
+<option value = 'solB13'>cétone</option><option value = 'solB14'>Acide carboxylique</option></select></td>
+	<td>Fonction <select name = 'solA1'><option value = 'solB10'></option>
+<option value = 'solB11'>alcool</option><option value = 'solB12'>aldéhyde</option>
+<option value = 'solB13'>cétone</option><option value = 'solB14'>Acide carboxylique</option></select></td>
+	</tr>
+</table></center></form><br><br>
+
+<center><p class="consigne"><u>Exercice 2:</u> Cocher la réponse correcte :
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction5()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_chimie_organique.html#aide_chimie_organique_5')" type="button"> 
+<rouge>Les erreurs sont mises en évidence par un point rouge à coté de la question...</rouge>
+</p></center>
+<form name="form5">
+1- La formule moléculaire de la solution suivante <img  src="images/C3H6O2.JPG" alt="C3H6O2.JPG" id="C3H6O2"> est : <svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="20" height ="20" style ="border :0px solid black"> 
+<g id="Rep1" >
+<circle cx="10" cy="10" r="3" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td><br><br>
+<input type= "radio" name="Q1" value="Q1a" id="Q1a">C<sub>3</sub>H<sub>6</sub>O<sub>2</sub>.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input type= "radio" name="Q1" value="Q1b" id="Q1b">C<sub>3</sub>H<sub>5</sub>O<sub>2</sub>.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input type= "radio" name="Q1" value="Q1c" id="Q1c">C<sub>2</sub>H<sub>6</sub>O<sub>2</sub>.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br><br>
+2-	A quelle famille de composé organique appartient la molécule suivante <img  src="images/C18H36O2.JPG" alt="C18H36O2.JPG" id="C18H36O2"> ? <svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="20" height ="20" style ="border :0px solid black"> 
+<g id="Rep2" >
+<circle cx="10" cy="10" r="3" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td><br><br>
+<input type= "radio" name="Q2" value="Q2a" id="Q2a">la famille des alcools.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input type= "radio" name="Q2" value="Q2b" id="Q2b">la famille des aldéhydes.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input type= "radio" name="Q2" value="Q2c" id="Q2c">la famille des cétones.	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input type= "radio" name="Q2" value="Q2d" id="Q2d">la famille des acides carboxyliques.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br><br>
+3-	A quelle famille de composé organique appartient la molécule suivante <img  src="images/C4H8O.JPG" alt="C4H8O.JPG" id="C4H8O"> ?<svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="20" height ="20" style ="border :0px solid black"> 
+<g id="Rep3" >
+<circle cx="10" cy="10" r="3" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td><br><br>
+<input type= "radio" name="Q3" value="Q3a" id="Q3a">la famille des alcools.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input type= "radio" name="Q3" value="Q3b" id="Q3b">la famille des aldéhydes.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input type= "radio" name="Q3" value="Q3c" id="Q3c">la famille des cétones.	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input type= "radio" name="Q3" value="Q3d" id="Q3d">la famille des acides carboxyliques.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br><br>
+4-	A quelle famille de composé organique appartient la molécule suivante <img  src="images/C3H8Oi.JPG" alt="C3H8Oi.JPG" id="C3H8Oi"> ?<svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="20" height ="20" style ="border :0px solid black"> 
+<g id="Rep4" >
+<circle cx="10" cy="10" r="3" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td><br><br>
+<input type= "radio" name="Q4" value="Q4a" id="Q4a">la famille des alcools.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input type= "radio" name="Q4" value="Q4b" id="Q4b">la famille des aldéhydes.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input type= "radio" name="Q4" value="Q4c" id="Q4c">la famille des cétones.	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input type= "radio" name="Q4" value="Q4d" id="Q4d">la famille des acides carboxyliques.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br><br>
+5-	A quelle famille de composé organique appartient la molécule suivante <img  src="images/C4H8Oa.JPG" alt="C4H8Oa.JPG" id="C4H8Oa"> ?<svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="20" height ="20" style ="border :0px solid black"> 
+<g id="Rep5" >
+<circle cx="10" cy="10" r="3" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td><br><br>
+<input type= "radio" name="Q5" value="Q5a" id="Q5a">la famille des alcools.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input type= "radio" name="Q5" value="Q5b" id="Q5b">la famille des aldéhydes.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input type= "radio" name="Q5" value="Q5c" id="Q5c">la famille des cétones.	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input type= "radio" name="Q5" value="Q5d" id="Q5d">la famille des acides carboxyliques.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br><br>
+6-	Le groupe qui caractérise la famille <b>des aldéhydes</b> est :<svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="20" height ="20" style ="border :0px solid black"> 
+<g id="Rep6" >
+<circle cx="10" cy="10" r="3" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td><br><br>
+<input type= "radio" name="Q6" value="Q6a" id="Q6a"><img  src="images/RCOOHa.JPG" alt="RCOOHa.JPG" id="RCOOHa">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input type= "radio" name="Q6" value="Q6b" id="Q6b"><img  src="images/RCORa.JPG" alt="RCORa.JPG" id="RCORa">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input type= "radio" name="Q6" value="Q6c" id="Q6c"><img  src="images/RCOHa.JPG" alt="RCOHa.JPG" id="RCOHa">	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input type= "radio" name="Q6" value="Q6d" id="Q6d"><img  src="images/OH.JPG" alt="OH.JPG" id="OH">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br><br>
+7-	Le groupe qui caractérise la famille <b>des acides carboxyliques</b> est :<svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="20" height ="20" style ="border :0px solid black"> 
+<g id="Rep7" >
+<circle cx="10" cy="10" r="3" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td><br><br>
+<input type= "radio" name="Q7" value="Q7a" id="Q7a"><img  src="images/RCOOHa.JPG" alt="RCOOHa.JPG" id="RCOOHa">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input type= "radio" name="Q7" value="Q7b" id="Q7b"><img  src="images/RCORa.JPG" alt="RCORa.JPG" id="RCORa">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input type= "radio" name="Q7" value="Q7c" id="Q7c"><img  src="images/RCOHa.JPG" alt="RCOHa.JPG" id="RCOHa">	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input type= "radio" name="Q7" value="Q7d" id="Q7d"><img  src="images/OH.JPG" alt="OH.JPG" id="OH">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br><br>
+8-	Le groupe qui caractérise la famille <b>des cétones</b> est :<svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="20" height ="20" style ="border :0px solid black"> 
+<g id="Rep8" >
+<circle cx="10" cy="10" r="3" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td><br><br>
+<input type= "radio" name="Q8" value="Q8a" id="Q8a"><img  src="images/RCOOHa.JPG" alt="RCOOHa.JPG" id="RCOOHa">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input type= "radio" name="Q8" value="Q8b" id="Q8b"><img  src="images/RCORa.JPG" alt="RCORa.JPG" id="RCORa">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input type= "radio" name="Q8" value="Q8c" id="Q8c"><img  src="images/RCOHa.JPG" alt="RCOHa.JPG" id="RCOHa">	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input type= "radio" name="Q8" value="Q8d" id="Q8d"><img  src="images/OH.JPG" alt="OH.JPG" id="OH">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br><br>
+9-	Le groupe qui caractérise la famille <b>des alcools</b> est :<svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="20" height ="20" style ="border :0px solid black"> 
+<g id="Rep9" >
+<circle cx="10" cy="10" r="3" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td><br><br>
+<input type= "radio" name="Q9" value="Q9a" id="Q9a"><img  src="images/RCOOHa.JPG" alt="RCOOHa.JPG" id="RCOOHa">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input type= "radio" name="Q9" value="Q9b" id="Q9b"><img  src="images/RCORa.JPG" alt="RCORa.JPG" id="RCORa">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input type= "radio" name="Q9" value="Q9c" id="Q9c"><img  src="images/RCOHa.JPG" alt="RCOHa.JPG" id="RCOHa">	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input type= "radio" name="Q9" value="Q9d" id="Q9d"><img  src="images/OH.JPG" alt="OH.JPG" id="OH">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br><br>
+</form>
+</h3>
+<center><sommaire><a href= "Chimie_organique_action.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<div id = "Part18">
+<h2> <souligne>Annexe:</souligne></h2>
+</div>
+<h3>
+<u>Les noms des alcanes au delà de 10 carbones:</u><br><br>
+<center><table border="2" cellpadding="2" cellspacing="2" >
+	<tr>
+	<th>Formule moléculaire</th>
+	<th>n</th>
+	<th>Formule semi-développée</th>
+	<th>Nom</th>
+	</tr>
+	<tr>
+	<td>C<sub>11</sub>H<sub>24</sub></td>
+	<td>11</td>
+	<td>CH<sub>3</sub>-(CH<sub>2</sub>)<sub>9</sub>-CH<sub>3</sub></td>
+	<td>Undécane</td>
+	</tr>
+	<tr>
+	<td>C<sub>12</sub>H<sub>26</sub></td>
+	<td>12</td>
+	<td>CH<sub>3</sub>-(CH<sub>2</sub>)<sub>10</sub>-CH<sub>3</sub></td>
+	<td>Dodécane</td>
+	</tr>
+	<tr>
+	<td>C<sub>13</sub>H<sub>28</sub></td>
+	<td>13</td>
+	<td>CH<sub>3</sub>-(CH<sub>2</sub>)<sub>11</sub>-CH<sub>3</sub></td>
+	<td>Tridécane</td>
+	</tr>
+	<tr>
+	<td>C<sub>14</sub>H<sub>30</sub></td>
+	<td>14</td>
+	<td>CH<sub>3</sub>-(CH<sub>2</sub>)<sub>12</sub>-CH<sub>3</sub></td>
+	<td>Tétradécane</td>
+	</tr>
+	<tr>
+	<td>C<sub>15</sub>H<sub>32</sub></td>
+	<td>15</td>
+	<td>CH<sub>3</sub>-(CH<sub>2</sub>)<sub>13</sub>-CH<sub>3</sub></td>
+	<td>Pentadécane</td>
+	</tr>
+	<tr>
+	<td>C<sub>16</sub>H<sub>34</sub></td>
+	<td>16</td>
+	<td>CH<sub>3</sub>-(CH<sub>2</sub>)<sub>14</sub>-CH<sub>3</sub></td>
+	<td>Hexadécane</td>
+	</tr>
+	<tr>
+	<td>C<sub>17</sub>H<sub>36</sub></td>
+	<td>17</td>
+	<td>CH<sub>3</sub>-(CH<sub>2</sub>)<sub>15</sub>-CH<sub>3</sub></td>
+	<td>Heptadécane</td>
+	</tr>
+	<tr>
+	<td>C<sub>18</sub>H<sub>38</sub></td>
+	<td>18</td>
+	<td>CH<sub>3</sub>-(CH<sub>2</sub>)<sub>16</sub>-CH<sub>3</sub></td>
+	<td>Octodécane</td>
+	</tr>
+	
+	
+	<tr>
+	<td>C<sub>19</sub>H<sub>40</sub></td>
+	<td>19</td>
+	<td>CH<sub>3</sub>-(CH<sub>2</sub>)<sub>17</sub>-CH<sub>3</sub></td>
+	<td>Nonadécane</td>
+	</tr>
+	<tr>
+	<td>C<sub>20</sub>H<sub>42</sub></td>
+	<td>20</td>
+	<td>CH<sub>3</sub>-(CH<sub>2</sub>)<sub>18</sub>-CH<sub>3</sub></td>
+	<td>Eicosane</td>
+	</tr>
+	<tr>
+	<td>C<sub>21</sub>H<sub>44</sub></td>
+	<td>21</td>
+	<td>CH<sub>3</sub>-(CH<sub>2</sub>)<sub>19</sub>-CH<sub>3</sub></td>
+	<td>Heneicosane</td>
+	</tr>
+	<tr>
+	<td>C<sub>22</sub>H<sub>46</sub></td>
+	<td>22</td>
+	<td>CH<sub>3</sub>-(CH<sub>2</sub>)<sub>20</sub>-CH<sub>3</sub></td>
+	<td>Docosane</td>
+	</tr>
+	<tr>
+	<td>C<sub>23</sub>H<sub>48</sub></td>
+	<td>23</td>
+	<td>CH<sub>3</sub>-(CH<sub>2</sub>)<sub>21</sub>-CH<sub>3</sub></td>
+	<td>Tricosane</td>
+	</tr>
+	<tr>
+	<td>C<sub>24</sub>H<sub>50</sub></td>
+	<td>24</td>
+	<td>CH<sub>3</sub>-(CH<sub>2</sub>)<sub>22</sub>-CH<sub>3</sub></td>
+	<td>Tétracosane</td>
+	</tr>
+	<tr>
+	<td>C<sub>25</sub>H<sub>52</sub></td>
+	<td>25</td>
+	<td>CH<sub>3</sub>-(CH<sub>2</sub>)<sub>23</sub>-CH<sub>3</sub></td>
+	<td>Pentacosane</td>
+	</tr>
+	<tr>
+	<td>C<sub>26</sub>H<sub>54</sub></td>
+	<td>26</td>
+	<td>CH<sub>3</sub>-(CH<sub>2</sub>)<sub>24</sub>-CH<sub>3</sub></td>
+	<td>Hexacosane</td>
+	</tr>
+	<tr>
+	<td>C<sub>27</sub>H<sub>56</sub></td>
+	<td>27</td>
+	<td>CH<sub>3</sub>-(CH<sub>2</sub>)<sub>25</sub>-CH<sub>3</sub></td>
+	<td>Heptacosane</td>
+	</tr>
+	<tr>
+	<td>C<sub>28</sub>H<sub>58</sub></td>
+	<td>28</td>
+	<td>CH<sub>3</sub>-(CH<sub>2</sub>)<sub>26</sub>-CH<sub>3</sub></td>
+	<td>Octocosane</td>
+	</tr>
+	<tr>
+	<td>C<sub>29</sub>H<sub>60</sub></td>
+	<td>29</td>
+	<td>CH<sub>3</sub>-(CH<sub>2</sub>)<sub>27</sub>-CH<sub>3</sub></td>
+	<td>Nonacosane</td>
+	</tr>
+	<tr>
+	<td>C<sub>30</sub>H<sub>62</sub></td>
+	<td>30</td>
+	<td>CH<sub>3</sub>-(CH<sub>2</sub>)<sub>28</sub>-CH<sub>3</sub></td>
+	<td>Triacontane</td>
+	</tr>
+	<tr>
+	<td>C<sub>31</sub>H<sub>64</sub></td>
+	<td>31</td>
+	<td>CH<sub>3</sub>-(CH<sub>2</sub>)<sub>29</sub>-CH<sub>3</sub></td>
+	<td>Hentriacontane</td>
+	</tr>
+	<tr>
+	<td>C<sub>32</sub>H<sub>66</sub></td>
+	<td>32</td>
+	<td>CH<sub>3</sub>-(CH<sub>2</sub>)<sub>30</sub>-CH<sub>3</sub></td>
+	<td>Dotriacontane</td>
+	</tr>
+	<tr>
+	<td>C<sub>32</sub>H<sub>68</sub></td>
+	<td>33</td>
+	<td>CH<sub>3</sub>-(CH<sub>2</sub>)<sub>31</sub>-CH<sub>3</sub></td>
+	<td>Tritriacontane</td>
+	</tr>
+	<tr>
+	<td>...</td>
+	<td>...</td>
+	<td>...</td>
+	<td>...</td>
+	</tr>
+	<tr>
+	<td>C<sub>40</sub>H<sub>68</sub></td>
+	<td>40</td>
+	<td>CH<sub>3</sub>-(CH<sub>2</sub>)<sub>38</sub>-CH<sub>3</sub></td>
+	<td>Tétracontane</td>
+	</tr>
+	<tr>
+	<td>C<sub>50</sub>H<sub>102</sub></td>
+	<td>50</td>
+	<td>CH<sub>3</sub>-(CH<sub>2</sub>)<sub>48</sub>-CH<sub>3</sub></td>
+	<td>Pentacontane</td>
+	</tr>
+	<tr>
+	<td>...</td>
+	<td>...</td>
+	<td>...</td>
+	<td>...</td>
+	</tr>
+	<tr>
+	<td>C<sub>100</sub>H<sub>202</sub></td>
+	<td>100</td>
+	<td>CH<sub>3</sub>-(CH<sub>2</sub>)<sub>98</sub>-CH<sub>3</sub></td>
+	<td>Hectane</td>
+	</tr>
+	<tr>
+	<td>C<sub>132</sub>H<sub>266</sub></td>
+	<td>132</td>
+	<td>CH<sub>3</sub>-(CH<sub>2</sub>)<sub>130</sub>-CH<sub>3</sub></td>
+	<td>Dotriacontahectane</td>
+	</tr>
+</table></center><br><br>
+</h3>
+<center><sommaire><a href= "Chimie_organique_action.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<br><br><br><br><br><br>
+</body>
+</html>

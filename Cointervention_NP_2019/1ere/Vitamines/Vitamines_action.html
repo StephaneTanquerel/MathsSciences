@@ -1,0 +1,448 @@
+﻿<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html lang="fr">
+<?xml version="1.0" encoding="utf-8"?> 
+<head>
+ <meta charset="utf-8" />
+        <link rel="stylesheet" href="Stylevitamines.css" />
+  <title>Les vitamines et les éléments minéraux.</title>
+
+  <script type="text/javascript">
+  
+  
+  function OnDragStart (target, evt)
+    {
+      evt.dataTransfer.effectAllowed = "copy";
+      evt.dataTransfer.setData("IdElement", target.id);
+      return false;
+    } 
+    function OnDropTarget (target, evt) {
+      var id = evt.dataTransfer.getData("IdElement");
+      evt.dataTransfer.dropEffect = "copy";
+      target.replaceChild(document.getElementById(id).cloneNode(true), target.childNodes[0]);
+      evt.preventDefault();
+      return false;  
+    }
+    function OnDropTargetOutils (target, evt){
+    	var image = new Image();
+    	image.src = localStorage.getItem('SrcCarte');
+    	image.id = localStorage.getItem('IdCarte');
+     	target.replaceChild(image, target.childNodes[0]);
+      	evt.preventDefault();
+      	return false;  
+    } 
+  
+function OuvrirFenetre(page) 
+	{
+	window.open(page,"popup","scrollbars=yes,left=50,width=400,height=500,");
+	}
+function fermer() { 
+	opener=self; 
+	self.close(); 
+	} 
+  
+function FuncBtnOver(Btn){
+if (Btn.className != 'FuncButtonDown'){Btn.className = 'FuncButtonUp';}
+}
+function FuncBtnOut(Btn){
+Btn.className = 'FuncButton';
+}
+function FuncBtnDown(Btn){
+Btn.className = 'FuncButtonDown';
+}
+
+function noVirgule(obj)
+{
+obj.value=obj.value.replace(/,/g,'.');
+obj.value=obj.value.replace(/ /g,'');
+}
+
+function correction1(){
+		if (document.form1.elements[0].value == "C") {document.form1.elements[0].style.color ="black"}
+		else {document.form1.elements[0].style.color ="red"};
+		if (document.form1.elements[1].value == 20) {document.form1.elements[1].style.color ="black"}
+		else {document.form1.elements[1].style.color ="red"};
+		if (document.form1.elements[2].value == "H") {document.form1.elements[2].style.color ="black"}
+		else {document.form1.elements[2].style.color ="red"};
+		if (document.form1.elements[3].value == 30) {document.form1.elements[3].style.color ="black"}
+		else {document.form1.elements[3].style.color ="red"};
+		if (document.form1.elements[4].value == "O") {document.form1.elements[4].style.color ="black"}
+		else {document.form1.elements[4].style.color ="red"};
+		if (document.form1.elements[5].value == "") {document.form1.elements[5].style.color ="black"}
+		else {document.form1.elements[5].style.color ="red"};
+		if ((document.form1.elements[0].value == "C") && (document.form1.elements[1].value == 20)
+		&& (document.form1.elements[2].value == "H") && (document.form1.elements[3].value == 30)
+		&& (document.form1.elements[4].value == "O") && (document.form1.elements[5].value == "")){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}	
+function correction2(){
+		if (document.form2.elements[0].value == "C") {document.form2.elements[0].style.color ="black"}
+		else {document.form2.elements[0].style.color ="red"};
+		if (document.form2.elements[1].value == 20) {document.form2.elements[1].style.color ="black"}
+		else {document.form2.elements[1].style.color ="red"};
+		if (document.form2.elements[2].value == "H") {document.form2.elements[2].style.color ="black"}
+		else {document.form2.elements[2].style.color ="red"};
+		if (document.form2.elements[3].value == 28) {document.form2.elements[3].style.color ="black"}
+		else {document.form2.elements[3].style.color ="red"};
+		if (document.form2.elements[4].value == "O") {document.form2.elements[4].style.color ="black"}
+		else {document.form2.elements[4].style.color ="red"};
+		if (document.form2.elements[5].value == "") {document.form2.elements[5].style.color ="black"}
+		else {document.form2.elements[5].style.color ="red"};
+		if ((document.form2.elements[0].value == "C" ) && (document.form2.elements[1].value  == 20)
+		&& (document.form2.elements[2].value  == "H") && (document.form2.elements[3].value  == 28)
+		&& (document.form2.elements[4].value  == "O") && (document.form2.elements[5].value  == "")) {
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction3(){
+		if (document.form3.elements[0].value == "C") {document.form3.elements[0].style.color ="black"}
+		else {document.form3.elements[0].style.color ="red"};
+		if (document.form3.elements[1].value == 20) {document.form3.elements[1].style.color ="black"}
+		else {document.form3.elements[1].style.color ="red"};
+		if (document.form3.elements[2].value == "H") {document.form3.elements[2].style.color ="black"}
+		else {document.form3.elements[2].style.color ="red"};
+		if (document.form3.elements[3].value == 28) {document.form3.elements[3].style.color ="black"}
+		else {document.form3.elements[3].style.color ="red"};
+		if (document.form3.elements[4].value == "O") {document.form3.elements[4].style.color ="black"}
+		else {document.form3.elements[4].style.color ="red"};
+		if (document.form3.elements[5].value == 2) {document.form3.elements[5].style.color ="black"}
+		else {document.form3.elements[5].style.color ="red"};
+		if ((document.form3.elements[0].value == "C") && (document.form3.elements[1].value == 20)
+		&& (document.form3.elements[2].value == "H") && (document.form3.elements[3].value == 28)
+		&& (document.form3.elements[4].value == "O") && (document.form3.elements[5].value == 2)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}	
+function correction4(){
+		if (document.form4.elements[0].value == "C") {document.form4.elements[0].style.color ="black"}
+		else {document.form4.elements[0].style.color ="red"};
+		if (document.form4.elements[1].value == 6) {document.form4.elements[1].style.color ="black"}
+		else {document.form4.elements[1].style.color ="red"};
+		if (document.form4.elements[2].value == "H") {document.form4.elements[2].style.color ="black"}
+		else {document.form4.elements[2].style.color ="red"};
+		if (document.form4.elements[3].value == 8) {document.form4.elements[3].style.color ="black"}
+		else {document.form4.elements[3].style.color ="red"};
+		if (document.form4.elements[4].value == "O") {document.form4.elements[4].style.color ="black"}
+		else {document.form4.elements[4].style.color ="red"};
+		if (document.form4.elements[5].value == 6) {document.form4.elements[5].style.color ="black"}
+		else {document.form4.elements[5].style.color ="red"};
+		if ((document.form4.elements[0].value == "C") && (document.form4.elements[1].value == 6)
+		&& (document.form4.elements[2].value == "H") && (document.form4.elements[3].value == 8)
+		&& (document.form4.elements[4].value == "O") && (document.form4.elements[5].value == 6)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}	
+function correction5(){
+		if (document.form5.elements[0].value == "C") {document.form5.elements[0].style.color ="black"}
+		else {document.form5.elements[0].style.color ="red"};
+		if (document.form5.elements[1].value == 20) {document.form5.elements[1].style.color ="black"}
+		else {document.form5.elements[1].style.color ="red"};
+		if (document.form5.elements[2].value == "H") {document.form5.elements[2].style.color ="black"}
+		else {document.form5.elements[2].style.color ="red"};
+		if (document.form5.elements[3].value == 30) {document.form5.elements[3].style.color ="black"}
+		else {document.form5.elements[3].style.color ="red"};
+		if (document.form5.elements[4].value == "O") {document.form5.elements[4].style.color ="black"}
+		else {document.form5.elements[4].style.color ="red"};
+		if (document.form5.elements[5].value == "") {document.form5.elements[5].style.color ="black"}
+		else {document.form5.elements[5].style.color ="red"};
+		if (document.form5.elements[6].value == 286) {document.form5.elements[6].style.color ="black"}
+		else {document.form5.elements[6].style.color ="red"};
+		if (document.form5.elements[7].value == "C") {document.form5.elements[7].style.color ="black"}
+		else {document.form5.elements[7].style.color ="red"};
+		if (document.form5.elements[8].value == 20) {document.form5.elements[8].style.color ="black"}
+		else {document.form5.elements[8].style.color ="red"};
+		if (document.form5.elements[9].value == "H") {document.form5.elements[9].style.color ="black"}
+		else {document.form5.elements[9].style.color ="red"};
+		if (document.form5.elements[10].value == 28) {document.form5.elements[10].style.color ="black"}
+		else {document.form5.elements[10].style.color ="red"};
+		if (document.form5.elements[11].value == "O") {document.form5.elements[11].style.color ="black"}
+		else {document.form5.elements[11].style.color ="red"};
+		if (document.form5.elements[12].value == "") {document.form5.elements[12].style.color ="black"}
+		else {document.form5.elements[12].style.color ="red"};
+		if (document.form5.elements[13].value == 284) {document.form5.elements[13].style.color ="black"}
+		else {document.form5.elements[13].style.color ="red"};
+		if (document.form5.elements[14].value == "C") {document.form5.elements[14].style.color ="black"}
+		else {document.form5.elements[14].style.color ="red"};
+		if (document.form5.elements[15].value == 20) {document.form5.elements[15].style.color ="black"}
+		else {document.form5.elements[15].style.color ="red"};
+		if (document.form5.elements[16].value == "H") {document.form5.elements[16].style.color ="black"}
+		else {document.form5.elements[16].style.color ="red"};
+		if (document.form5.elements[17].value == 28) {document.form5.elements[17].style.color ="black"}
+		else {document.form5.elements[17].style.color ="red"};
+		if (document.form5.elements[18].value == "O") {document.form5.elements[18].style.color ="black"}
+		else {document.form5.elements[18].style.color ="red"};
+		if (document.form5.elements[19].value == 2) {document.form5.elements[19].style.color ="black"}
+		else {document.form5.elements[19].style.color ="red"};
+		if (document.form5.elements[20].value == 300) {document.form5.elements[20].style.color ="black"}
+		else {document.form5.elements[20].style.color ="red"};
+		if (document.form5.elements[21].value == "C") {document.form5.elements[21].style.color ="black"}
+		else {document.form5.elements[21].style.color ="red"};
+		if (document.form5.elements[22].value == 6) {document.form5.elements[22].style.color ="black"}
+		else {document.form5.elements[22].style.color ="red"};
+		if (document.form5.elements[23].value == "H") {document.form5.elements[23].style.color ="black"}
+		else {document.form5.elements[23].style.color ="red"};
+		if (document.form5.elements[24].value == 8) {document.form5.elements[24].style.color ="black"}
+		else {document.form5.elements[24].style.color ="red"};
+		if (document.form5.elements[25].value == "O") {document.form5.elements[25].style.color ="black"}
+		else {document.form5.elements[25].style.color ="red"};
+		if (document.form5.elements[26].value == 6) {document.form5.elements[26].style.color ="black"}
+		else {document.form5.elements[26].style.color ="red"};
+		if (document.form5.elements[27].value == 176) {document.form5.elements[27].style.color ="black"}
+		else {document.form5.elements[27].style.color ="red"};
+		if ((document.form5.elements[0].value == "C") && (document.form5.elements[1].value == 20)
+		&& (document.form5.elements[2].value == "H") && (document.form5.elements[3].value == 30)
+		&& (document.form5.elements[4].value == "O") && (document.form5.elements[5].value == "")
+		&& (document.form5.elements[6].value == 286) && (document.form5.elements[7].value == "C")
+		&& (document.form5.elements[8].value == 20) && (document.form5.elements[9].value == "H")
+		&& (document.form5.elements[10].value == 28)  && (document.form5.elements[11].value == "O")
+		&& (document.form5.elements[12].value == "") && (document.form5.elements[13].value == 284)
+		&& (document.form5.elements[14].value == "C") && (document.form5.elements[15].value == 20)
+		&& (document.form5.elements[16].value == "H") && (document.form5.elements[17].value == 28)
+		&& (document.form5.elements[18].value == "O") && (document.form5.elements[19].value == 2)
+		&& (document.form5.elements[20].value == 300) && (document.form5.elements[21].value == "C")
+		&& (document.form5.elements[22].value == 6) && (document.form5.elements[23].value == "H")
+		&& (document.form5.elements[24].value == 8) && (document.form5.elements[25].value == "O")
+		&& (document.form5.elements[26].value == 6)  && (document.form5.elements[27].value == 176)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction6(){
+		if (document.form6.elements[0].value == 2000) {document.form6.elements[0].style.color ="black"}
+		else {document.form6.elements[0].style.color ="red"};
+		if (document.form6.elements[1].value == "sol11") {document.form6.elements[1].style.color ="black"}
+		else {document.form6.elements[1].style.color ="red"};
+		if (document.form6.elements[2].value == 660) {document.form6.elements[2].style.color ="black"}
+		else {document.form6.elements[2].style.color ="red"};
+		if (document.form6.elements[3].value == "sol12") {document.form6.elements[3].style.color ="black"}
+		else {document.form6.elements[3].style.color ="red"};
+		if (document.form6.elements[4].value == 1) {document.form6.elements[4].style.color ="black"}
+		else {document.form6.elements[4].style.color ="red"};
+		if (document.form6.elements[5].value == 2000) {document.form6.elements[5].style.color ="black"}
+		else {document.form6.elements[5].style.color ="red"};
+		if (document.form6.elements[6].value == 660) {document.form6.elements[6].style.color ="black"}
+		else {document.form6.elements[6].style.color ="red"};
+		if (document.form6.elements[7].value == "sol11") {document.form6.elements[7].style.color ="black"}
+		else {document.form6.elements[7].style.color ="red"};
+		if (document.form6.elements[8].value == 247.5) {document.form6.elements[8].style.color ="black"}
+		else {document.form6.elements[8].style.color ="red"};
+		if (document.form6.elements[9].value == "sol12") {document.form6.elements[9].style.color ="black"}
+		else {document.form6.elements[9].style.color ="red"};
+		if (document.form6.elements[10].value == 1) {document.form6.elements[10].style.color ="black"}
+		else {document.form6.elements[10].style.color ="red"};
+		if (document.form6.elements[11].value == 750) {document.form6.elements[11].style.color ="black"}
+		else {document.form6.elements[11].style.color ="red"};
+		if (document.form6.elements[12].value == 750) {document.form6.elements[12].style.color ="black"}
+		else {document.form6.elements[12].style.color ="red"};
+		if (document.form6.elements[13].value == 0.75) {document.form6.elements[13].style.color ="black"}
+		else {document.form6.elements[13].style.color ="red"};
+		if ((document.form6.elements[0].value == 2000) && (document.form6.elements[1].value == "sol11")
+		&& (document.form6.elements[2].value == 660) && (document.form6.elements[3].value == "sol12")
+		&& (document.form6.elements[4].value == 1) && (document.form6.elements[5].value == 2000)
+		&& (document.form6.elements[6].value == 660) && (document.form6.elements[7].value == "sol11")
+		&& (document.form6.elements[8].value == 247.5) && (document.form6.elements[9].value == "sol12")
+		&& (document.form6.elements[10].value == 1)  && (document.form6.elements[11].value == 750)
+		&& (document.form6.elements[12].value == 750) && (document.form6.elements[13].value == 0.75)){
+			alert("Bien, vous venez de terminer la leçon.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+
+  </script>
+  
+</head>
+<body onload="cache();">
+<header>Les vitamines et les éléments minéraux
+<h1>Auteur: Daniel GENELLE &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(Optimisé pour Mozilla Firefox.)&nbsp;&nbsp;
+	<div id="fermer"><input value="Fermer cette feuille de cours en action." onclick="window.close()"  type="button"></div>
+	</h1 >
+</header>
+
+<center><p class="consigne">Pour pouvoir lire les mots de vocabulaire cachés (fond jaune), il suffit de passer la souris sur le mot.<br>
+</center></p>
+<center><div id = "Part0">
+<h2><souligne>Sommaire</souligne></h2>
+</div></center>
+<h3>
+<sommaire><a href= "Vitamines_action.html#Part1">1)	Les vitamines  liposolubles :</a></sommaire><br>
+<sommaire><a href= "Vitamines_action.html#Part2">2)	Les vitamines hydrosolubles :</a></sommaire><br>
+<sommaire><a href= "Vitamines_action.html#Part3">3)	Exercices :</a></sommaire><br><br>
+Les vitamines, du latin « vita », signifiant vie, sont des éléments indispensables à la vie des êtres humains. Les 
+vitamines sont des substances que l’organisme est incapable de synthétiser. Elles sont classées en fonction de leur 
+<span class="rouge">solubilité</span>.<br>
+</h3>
+<div id = "Part1">
+<h2> <souligne> 1)	Les vitamines  liposolubles :</souligne></h2>
+</div>
+<h3>
+Elles sont solubles dans les lipides, on les trouve donc dans les aliments riches en lipides.<br><br>
+<u>Exemple :</u> La vitamine A.<br><br>
+La vitamine A existe sous trois formes, le rétinol, le rétinal et l’acide rétinoïque. Ces molécules sont représentées 
+sous leur forme développée. Lorsque l’on écrit la formule brute d’une molécule, on écrit chaque atome en les prenant 
+<span class="rouge">dans l’ordre alphabétique</span>.<br><br>
+Le rétinol :<br><br>
+<center><p class="consigne">Déterminer la formule brute du rétinol. 
+<rouge>( On complétera les cases à partir de la gauche, il faudra distinguer les cases en indice de couleur verte.) </rouge>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction1()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_vitamines.html#aide_vitamines_1')" type="button"> 
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<center><img  src="images/Retinol.JPG" alt="Retinol.JPG" id="Retinol"></center><br><br>
+<form name="form1">
+<center><input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2" onkeyup="noVirgule(this);">
+	<sub><input style = "text-align: center; background-color:rgb(51, 204, 0)" onfocus='this.value = ""' maxlength="2" size="2" onkeyup="noVirgule(this);"></sub>
+	<input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2" onkeyup="noVirgule(this);">
+	<sub><input style = "text-align: center; background-color:rgb(51, 204, 0)" onfocus='this.value = ""' maxlength="2" size="2" onkeyup="noVirgule(this);"></sub>
+	<input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2" onkeyup="noVirgule(this);">
+	<sub><input style = "text-align: center; background-color:rgb(51, 204, 0)" onfocus='this.value = ""' maxlength="2" size="2" onkeyup="noVirgule(this);"></sub>
+</center></form><br><br>
+Le rétinal :<br><br>
+<center><p class="consigne">Déterminer la formule brute du rétinal. 
+<rouge>( On complétera les cases à partir de la gauche, il faudra distinguer les cases en indice de couleur verte.) </rouge>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction2()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_vitamines.html#aide_vitamines_2')" type="button"> 
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<center><img  src="images/Retinal.JPG" alt="Retinal.JPG" id="Retinal"></center><br><br>
+<form name="form2">
+<center><input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2" onkeyup="noVirgule(this);">
+	<sub><input style = "text-align: center; background-color:rgb(51, 204, 0)" onfocus='this.value = ""' maxlength="2" size="2" onkeyup="noVirgule(this);"></sub>
+	<input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2" onkeyup="noVirgule(this);">
+	<sub><input style = "text-align: center; background-color:rgb(51, 204, 0)" onfocus='this.value = ""' maxlength="2" size="2" onkeyup="noVirgule(this);"></sub>
+	<input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2" onkeyup="noVirgule(this);">
+	<sub><input style = "text-align: center; background-color:rgb(51, 204, 0)" onfocus='this.value = ""' maxlength="2" size="2" onkeyup="noVirgule(this);"></sub>
+</center></form><br><br>
+L’acide rétinoïque :<br><br>
+<center><p class="consigne">Déterminer la formule brute de l’acide rétinoïque . 
+<rouge>( On complétera les cases à partir de la gauche, il faudra distinguer les cases en indice de couleur verte.) </rouge>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction3()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_vitamines.html#aide_vitamines_3')" type="button"> 
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<center><img  src="images/Retinoique.JPG" alt="Retinoique.JPG" id="Retinoique"></center><br><br>
+<form name="form3">
+<center><input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2" onkeyup="noVirgule(this);">
+	<sub><input style = "text-align: center; background-color:rgb(51, 204, 0)" onfocus='this.value = ""' maxlength="2" size="2" onkeyup="noVirgule(this);"></sub>
+	<input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2" onkeyup="noVirgule(this);">
+	<sub><input style = "text-align: center; background-color:rgb(51, 204, 0)" onfocus='this.value = ""' maxlength="2" size="2" onkeyup="noVirgule(this);"></sub>
+	<input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2" onkeyup="noVirgule(this);">
+	<sub><input style = "text-align: center; background-color:rgb(51, 204, 0)" onfocus='this.value = ""' maxlength="2" size="2" onkeyup="noVirgule(this);"></sub>
+</center></form><br><br>
+</h3>
+<center><sommaire><a href= "Vitamines_action.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<div id = "Part2">
+<h2> <souligne>2)	Les vitamines hydrosolubles :</souligne></h2>
+</div>
+<h3>
+<u>Exemple :</u> La vitamine C    (ou l’acide ascorbique)<br><br>
+<center><p class="consigne">Déterminer la formule brute de la vitamine C . 
+<rouge>( On complétera les cases à partir de la gauche, il faudra distinguer les cases en indice de couleur verte.) </rouge>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction4()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_vitamines.html#aide_vitamines_4')" type="button"> 
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<center><img  src="images/VitamineC.JPG" alt="VitamineC.JPG" id="VitamineC"></center><br><br>
+<form name="form4">
+<center><input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2" onkeyup="noVirgule(this);">
+	<sub><input style = "text-align: center; background-color:rgb(51, 204, 0)" onfocus='this.value = ""' maxlength="2" size="2" onkeyup="noVirgule(this);"></sub>
+	<input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2" onkeyup="noVirgule(this);">
+	<sub><input style = "text-align: center; background-color:rgb(51, 204, 0)" onfocus='this.value = ""' maxlength="2" size="2" onkeyup="noVirgule(this);"></sub>
+	<input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2" onkeyup="noVirgule(this);">
+	<sub><input style = "text-align: center; background-color:rgb(51, 204, 0)" onfocus='this.value = ""' maxlength="2" size="2" onkeyup="noVirgule(this);"></sub>
+</center></form><br><br>
+</h3>
+<center><sommaire><a href= "Vitamines_action.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<div id = "Part3">
+<h2> <souligne>3)	Exercices :</souligne></h2>
+</div>
+<h3>
+<center><p class="consigne"><u>Exercice N°1:</u> A partir des masses molaires atomiques suivantes, écrire et calculer la masse molaire moléculaire des trois formes de la vitamine A, puis de la vitamine C.
+M(C) = 12 g/mol&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;M(H) = 1 g/mol&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;M(O) = 16 g/mol
+<rouge>( On complétera les cases à partir de la gauche, il faudra distinguer les cases en indice de couleur verte.) </rouge>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction5()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_vitamines.html#aide_vitamines_5')" type="button"> 
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form5">
+<center>Le rétinol : M(<input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2" onkeyup="noVirgule(this);">
+	<sub><input style = "text-align: center; background-color:rgb(51, 204, 0)" onfocus='this.value = ""' maxlength="2" size="2" onkeyup="noVirgule(this);"></sub>
+	<input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2" onkeyup="noVirgule(this);">
+	<sub><input style = "text-align: center; background-color:rgb(51, 204, 0)" onfocus='this.value = ""' maxlength="2" size="2" onkeyup="noVirgule(this);"></sub>
+	<input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2" onkeyup="noVirgule(this);">
+	<sub><input style = "text-align: center; background-color:rgb(51, 204, 0)" onfocus='this.value = ""' maxlength="2" size="2" onkeyup="noVirgule(this);"></sub>) = 
+	<input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);"> g/mol.<br><br>
+Le rétinal : M(<input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2" onkeyup="noVirgule(this);">
+	<sub><input style = "text-align: center; background-color:rgb(51, 204, 0)" onfocus='this.value = ""' maxlength="2" size="2" onkeyup="noVirgule(this);"></sub>
+	<input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2" onkeyup="noVirgule(this);">
+	<sub><input style = "text-align: center; background-color:rgb(51, 204, 0)" onfocus='this.value = ""' maxlength="2" size="2" onkeyup="noVirgule(this);"></sub>
+	<input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2" onkeyup="noVirgule(this);">
+	<sub><input style = "text-align: center; background-color:rgb(51, 204, 0)" onfocus='this.value = ""' maxlength="2" size="2" onkeyup="noVirgule(this);"></sub>) = 
+	<input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);"> g/mol.<br><br>	
+L'acide rétinoïque : M(<input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2" onkeyup="noVirgule(this);">
+	<sub><input style = "text-align: center; background-color:rgb(51, 204, 0)" onfocus='this.value = ""' maxlength="2" size="2" onkeyup="noVirgule(this);"></sub>
+	<input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2" onkeyup="noVirgule(this);">
+	<sub><input style = "text-align: center; background-color:rgb(51, 204, 0)" onfocus='this.value = ""' maxlength="2" size="2" onkeyup="noVirgule(this);"></sub>
+	<input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2" onkeyup="noVirgule(this);">
+	<sub><input style = "text-align: center; background-color:rgb(51, 204, 0)" onfocus='this.value = ""' maxlength="2" size="2" onkeyup="noVirgule(this);"></sub>) = 
+	<input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);"> g/mol.<br><br>
+La vitamine C : M(<input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2" onkeyup="noVirgule(this);">
+	<sub><input style = "text-align: center; background-color:rgb(51, 204, 0)" onfocus='this.value = ""' maxlength="2" size="2" onkeyup="noVirgule(this);"></sub>
+	<input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2" onkeyup="noVirgule(this);">
+	<sub><input style = "text-align: center; background-color:rgb(51, 204, 0)" onfocus='this.value = ""' maxlength="2" size="2" onkeyup="noVirgule(this);"></sub>
+	<input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2" onkeyup="noVirgule(this);">
+	<sub><input style = "text-align: center; background-color:rgb(51, 204, 0)" onfocus='this.value = ""' maxlength="2" size="2" onkeyup="noVirgule(this);"></sub>) = 
+	<input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);"> g/mol.<br><br>
+</center></form><br><br>
+<center><p class="consigne"><u>Exercice N°2:</u> Solubilité de la vitamine C :   La solubilité dans l'eau de la 
+vitamine C est de 0,33 g/mL. Répondre aux questions.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction6()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_vitamines.html#aide_vitamines_6')" type="button"> 
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form6">
+1 -	Quelle masse de vitamine C peut-on dissoudre dans 2 L d'eau ? <br><br>
+<center>2 L = <input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);"> mL.<br><br>
+<table border="2" cellpadding="2" cellspacing="2" >
+	<tr>
+	<th><select name = 'sol1'><option value = 'sol10'></option>
+	<option value = 'sol11'>Masse (g)</option><option value = 'sol12'>Volume (mL)</option></select></th>
+	<td>&nbsp;&nbsp;&nbsp;0,33&nbsp;&nbsp;&nbsp;</td>
+	<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);"></td>
+	</tr>
+	<tr>
+	<th><select name = 'sol1'><option value = 'sol10'></option>
+	<option value = 'sol11'>Masse (g)</option><option value = 'sol12'>Volume (mL)</option></select></th>
+	<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);"></td>
+	<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);"></td>
+	</tr>
+</table><br><br>
+Dans 2 litres d'eau on peut dissoudre <input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);"> g de vitamine C.</center><br><br>
+2 -	Quel volume d’eau sera nécessaire pour dissoudre 247,5 g de vitamine C (la réponse sera donnée en litres) ?<br><br>
+<center><table border="2" cellpadding="2" cellspacing="2" >
+	<tr>
+	<th><select name = 'sol1'><option value = 'sol10'></option>
+	<option value = 'sol11'>Masse (g)</option><option value = 'sol12'>Volume (mL)</option></select></th>
+	<td>&nbsp;&nbsp;&nbsp;0,33&nbsp;&nbsp;&nbsp;</td>
+	<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);"></td>
+	</tr>
+	<tr>
+	<th><select name = 'sol1'><option value = 'sol10'></option>
+	<option value = 'sol11'>Masse (g)</option><option value = 'sol12'>Volume (mL)</option></select></th>
+	<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);"></td>
+	<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);"></td>
+	</tr>
+</table><br><br>
+Il faudra <input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);"> mL 
+soit <input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);"> L 
+d’eau pour dissoudre 247,5 g de vitamine C.<br><br>
+</center></form>
+</h3>
+<center><sommaire><a href= "Vitamines_action.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<br><br><br><br><br><br>
+</body>
+</html>

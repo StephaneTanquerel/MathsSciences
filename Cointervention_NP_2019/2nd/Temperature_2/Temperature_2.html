@@ -1,0 +1,324 @@
+﻿<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html lang="fr">
+<?xml version="1.0" encoding="utf-8"?> 
+<head>
+ <meta charset="utf-8" />
+        <link rel="stylesheet" href="Style_temperature_2.css" />
+  <title>Les différents thermomètres et les modalités de prise de température.</title>
+
+  <script type="text/javascript">
+   
+  function OnDragStart (target, evt)
+    {
+      evt.dataTransfer.effectAllowed = "copy";
+      evt.dataTransfer.setData("IdElement", target.id);
+      return false;
+    } 
+    function OnDropTarget (target, evt) {
+      var id = evt.dataTransfer.getData("IdElement");
+	  evt.dataTransfer.dropEffect = "copy";
+	  target.replaceChild(document.getElementById(id).cloneNode(true), target.childNodes[0]);
+	  evt.preventDefault();
+      return false;  
+    }
+	function OnBadDropTarget(target, evt) {
+      var id = evt.dataTransfer.getData("IdElement");
+      evt.dataTransfer.dropEffect = "copy";
+      //alert("vous ne pouvez pas le déposer ici");
+      evt.preventDefault();
+      return false;  
+    }
+	function OnDropTargetOutils (target, evt){
+    	var image = new Image();
+    	image.src = localStorage.getItem('SrcCarte');
+    	image.id = localStorage.getItem('IdCarte');
+     	target.replaceChild(image, target.childNodes[0]);
+      	evt.preventDefault();
+      	return false;  
+    }
+  
+function OuvrirFenetre(page) 
+	{
+	window.open(page,"popup","scrollbars=yes,left=300,width=400,height=500,");
+	}
+function fermer() { 
+	opener=self; 
+	self.close(); 
+	} 
+  
+function FuncBtnOver(Btn){
+if (Btn.className != 'FuncButtonDown'){Btn.className = 'FuncButtonUp';}
+}
+function FuncBtnOut(Btn){
+Btn.className = 'FuncButton';
+}
+function FuncBtnDown(Btn){
+Btn.className = 'FuncButtonDown';
+}
+function noVirgule(obj)
+{
+obj.value=obj.value.replace(/,/g,'.');
+obj.value=obj.value.replace(/ /g,'');
+}
+
+
+
+
+		
+function cache()
+	{diagrammeC.style.display = "none";
+	diagrammeB.style.display = "none";
+	diagrammeLB.style.display = "none";}
+	
+function voir1()
+	{diagrammeC.style.display = "block"}
+function cache1()
+	{diagrammeC.style.display = "none"}
+function voir2()
+	{diagrammeB.style.display = "block"}
+function cache2()
+	{diagrammeB.style.display = "none"}
+function voir3()
+	{diagrammeLB.style.display = "block"}
+function cache3()
+	{diagrammeLB.style.display = "none"}
+
+
+		
+  </script>
+  
+</head>
+<body onload="cache()" ondragover="return false" ondrop="OnBadDropTarget(this, event);" >
+<header>Les différents thermomètres et les modalités de prise de température.
+<h1>Auteurs: Rita SOUDANT (STMS) et Daniel GENELLE (Maths-Sciences) &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(Optimisé pour Mozilla Firefox.)&nbsp;&nbsp;
+	<div id="fermer"><input value="Fermer cette feuille de cours en action." onclick="window.close()"  type="button"></div>
+	</h1 >
+</header>
+
+<center><p class="consigne">Pour pouvoir lire les mots de vocabulaire cachés (fond jaune), il suffit de passer la souris sur le mot.<br>
+</center></p>
+<h3>
+<sommaire><a href= "Temperature_2.html#Part1">Les objectifs:</a></sommaire><br>
+<sommaire><a href= "Temperature_2.html#Part2">Activité 1 : Comment un thermomètre mesure la température ?</a></sommaire><br>
+<sommaire><a href= "Temperature_2.html#Part3">I)	Le "thermomètre à liquide", le plus courant</a></sommaire><br>
+<sommaire1><a href= "Temperature_2.html#Part4">1)	Les thermomètres à mercure.</a></sommaire1><br>
+<sommaire1><a href= "Temperature_2.html#Part5">2)	Comment fabriquer le bon thermomètre selon les températures que l’on veut mesurer.</a></sommaire1><br>
+<sommaire><a href= "Temperature_2.html#Part6">II) "Les thermomètres à solide"</a></sommaire><br>
+<sommaire1><a href= "Temperature_2.html#Part7">1)	Le thermomètre à spirale :</a></sommaire1><br>
+<sommaire1><a href= "Temperature_2.html#Part8">2)	Le thermomètre à cristaux liquides :</a></sommaire1><br>
+<sommaire1><a href= "Temperature_2.html#Part9">3)	Les thermomètres électroniques :</a></sommaire1><br>
+<sommaire1><a href= "Temperature_2.html#Part10">4)	Les thermocouples :</a></sommaire1><br>
+<sommaire1><a href= "Temperature_2.html#Part11">5)	Le thermomètre à infrarouge.</a></sommaire1><br>
+<sommaire><a href= "Temperature_2.html#Part12">Activité 2 : Les modalités de la prise de température</a></sommaire><br>
+
+</h3><br>
+<div id = "Part1">
+<h2><souligne>Les objectifs:</souligne></h2>
+</div>
+<h3>
+<vert>Vous devez être capable de:<br><br>
+-	Caractériser les différentes modalités de la prise de température.<br>
+-	Connaitre différents types de thermomètres et leur principe de fonctionnement.
+</vert><br><br>
+<u>Situation professionnelle :</u><br>
+Vous évoluez au sein de la Pouponnière de Dainville comme auxiliaire de soins. Vous vous occupez des nouveaux nés admis récemment. 
+L’infirmière attache beaucoup d’importance à la surveillance de la température des nouveau-nés ainsi que de l’environnement dans 
+lequel ils se situent. Elle vous informe sur les mesures à prendre en conséquence.
+</h3>
+<div id = "Part2">
+<h2><souligne>Activité 1 : Comment un thermomètre mesure la température ?</souligne></h2>
+</div>
+<h3>
+<rouge>Conseil: regarde la vidéo ci-dessous.</rouge><br>
+<a href="https://www.youtube.com/watch?v=EEB8XK_Xt2Y" title="Les thermomètres" target="_blank">Vidéo : Les thermomètres : (5 min 49)</a><br><br>
+<u>Travail à faire :</u> En binôme, présenter un tableau récapitulant l’ensemble des thermomètres existants dans le document 1.<br><br>
+<rouge1><u>Document 1: </u></rouge1><br><br>
+Mesurer la température avec un thermomètre nous semble aujourd'hui très simple... mais il a fallu beaucoup 
+d'ingéniosité ! Car un thermomètre doit pouvoir mesurer, indirectement, l'effet de la température sur des liquides, 
+des solides, des gaz... Et qu'on puisse détecter un changement assez net. Voici comment on fait dans la pratique !<br><br>
+<b>La température est en fait <u>un degré de l'agitation des atomes</u>... et ce n'est pas facile d'aller leur demander à 
+quel point ils sont agités ! Par contre, on peut mesurer indirectement leur agitation car elle a un effet bien 
+visible sur la matière liquide, solide ou gazeuse. Mais encore faut-il trouver un moyen d'observer comment la matière 
+change et la mettre dans un dispositif qui devienne un thermomètre. Voici pourquoi et comment on a fabriqué quelques 
+"mesureurs de température" !</b><br><br>
+</h3>
+<div id = "Part3">
+<h2><souligne>I) Le "thermomètre à liquide", le plus courant</souligne></h2>
+</div>
+<h3>
+Pour "traduire" la température, ce type de thermomètre contient un tube de verre très fin dans lequel se trouve un 
+liquide. Ce liquide contenu un petit réservoir à la base du tube occupe un volume différent selon sa température : 
+il occupe un volume plus grand quand il fait chaud que quand il fait froid. <b>Le liquide va donc se dilater quand la 
+température augmente (et monter dans le tube) ou se contracter quand la température diminue (et redescendre dans le 
+tube).</b><br><br>
+<center><img draggable="false" ; src="images/Temperature1.JPG" alt="Temperature1.JPG" id="Temperature1"></center><br><br>
+</h3>
+<div id = "Part4">
+<h2><souligne2>1) Les thermomètres à mercure.</souligne2></h2>
+</div>
+<h3>
+Les thermomètres à mercure étaient très courants mais ils ont tendance à "disparaître de la circulation" parce que 
+le mercure est <b>très toxique et polluant</b>. Construire un "thermomètre à liquide" en utilisant du mercure était pourtant 
+très pratique : le mercure est un métal qui est liquide entre -39°C (en dessous, il devient solide) et + 400°C 
+(au-dessus, il devient gazeux).
+Avec une telle plage de mesure, on pouvait fabriquer toutes sortes de thermomètres pour à peu près toutes les 
+utilisations courantes d'un thermomètre : pour mesurer la température de l'air, pour mesurer la température du corps... 
+ou la température de la confiture en train de cuire ! Aujourd'hui, un bon "liquide de remplacement" pour ces 
+utilisations courantes est l'alcool (à condition de le colorer parce que l'alcool est transparent): 
+il est liquide entre – 80  °C et + 75°C. Et pour des températures plus basses, on utilise du toluène 
+(jusqu'à -90°C environ) ou du pentane (jusqu'à -220°C).<br>
+</h3>
+<div id = "Part5">
+<h2><souligne2>2)	Comment fabriquer le bon thermomètre selon les températures que l’on veut mesurer.</souligne2></h2>
+</div>
+<h3>
+Pour mesurer la température du corps humain, par exemple, pas besoin d'avoir un grand intervalle de mesure: 
+le corps est à 38°C plus ou moins quelques degrés. S'il va de 36°C à 43°C, c'est largement suffisant. Par contre, 
+il faut pourvoir lire clairement de petites différences de température : avoir 37,5°C n'est pas du tout la même chose 
+que 38°C pour le corps humain ! On fabrique donc:<br>
+- un réservoir où on met assez de liquide qui occupe tout le réservoir quand il est à 35°C, <br>
+- un tube en verre transparent avec un canal très fin au milieu pour que le liquide y monte à la moindre différence de température et on 
+pose le tout, bien en place, sur une plaque graduée en 1/10 de degré.<br><br>
+<center><img draggable="false" ; src="images/Temperature2.JPG" alt="Temperature2.JPG" id="Temperature2"></center><br><br>
+Pour un thermomètre "météo" qui peut indiquer la température entre -30°C et +50°C par exemple, on fera pareil mais 
+avec un réservoir où on met assez de liquide qui occupe tout le réservoir quand il est à -30°C et un canal assez 
+long et fin pour que le liquide arrive tout en haut quand il fait +50°C.<br><br>
+</h3>
+<div id = "Part6">
+<h2><souligne>II) "Les thermomètres à solide"</souligne></h2>
+</div>
+<h3>
+Pour mesurer la température, on peut utiliser le fait que les solides, eux aussi, se dilatent et se contractent. 
+Mais les solides ont aussi de nombreuses autres propriétés qui changent avec la température !<br>
+</h3>
+<div id = "Part7">
+<h2><souligne2>1) Le thermomètre à spirale :</souligne2></h2>
+</div>
+<h3>
+<center><table border="0" cellpadding="5" cellspacing="5" >
+<tr>
+<td align="center"><img draggable="false" ; src="images/Temperature3.JPG" alt="Temperature3.JPG" id="Temperature3"></td>
+<td>Il contient deux lames soudées l'une contre l'autre, chacune faite d'un métal différent. Si on enroule ce 
+bilame en "escargot",  il se déforme quand la température monte ou descend : il ne reste plus qu'à lire à quelle 
+température correspond la déformation en ajoutant une aiguille au bout de la spirale et un cadran gradué !<br>
+<b>On choisit deux matériaux qui réagissent très différemment à la température</b> comme du nickel (qui se dilate beaucoup 
+avec la température) et de l'invar (conçu, lui, pour justement ne pas se dilater).</td>
+<td align="center"><img draggable="false" ; src="images/Temperature4.JPG" alt="Temperature4.JPG" id="Temperature4"></td>
+</tr>
+</table></center>
+</h3>
+<div id = "Part8">
+<h2><souligne2>2) Le thermomètre à cristaux liquides :</souligne2></h2>
+</div>
+<h3>
+<b>Les cristaux liquides changent de couleur avec la température.</b> On fabrique des thermomètres à cristaux liquides en 
+utilisant différents cristaux liquides où chacun apparait très coloré à une température précise et plus sombre à 
+toutes les autres.<br>
+Une série de cristaux liquides placée sur une bandelette, en forme de chiffres qui indiquent la température de 
+chacun ou en forme de rectangle le long d'une échelle graduée, peut donc se transformer en thermomètre ! 
+Ce n'est pas très précis mais très pratique pour les aquariums ou en thermomètre médical frontal.<br><br>
+<center><img draggable="false" ; src="images/Temperature5.JPG" alt="Temperature5.JPG" id="Temperature5"></center><br>
+</h3>
+<div id = "Part9">
+<h2><souligne2>3)  Les thermomètres électroniques :</souligne2></h2>
+</div>
+<h3>
+<b>Les solides laissent circuler les électrons de façon différente selon la température.</b><br>
+Les <u>thermomètres électroniques</u> peuvent contenir différents composants capables de mesurer la température en 
+mesurant comment la résistance d'un matériau change avec la température. Il peut s'agir tout simplement d'un fil 
+métallique (car la résistance d'un métal change avec la température)<br>
+Si on connaît très bien comment la résistance du fil métallique varie avec la température, voilà qui permet une 
+mesure très précise et rapide !<br>
+Il suffit de faire passer un courant I à l'intérieur et de mesurer la tension U entre ses extrémités pour en déduire 
+sa résistance R (<b>U = R.I</b>). Un circuit électronique "traduit" ensuite la valeur de la résistance en température 
+et l'affiche !<br><br>
+<center><img draggable="false" ; src="images/Temperature6.JPG" alt="Temperature6.JPG" id="Temperature6"></center><br>
+</h3>
+<div id = "Part10">
+<h2><souligne2>4) Les thermocouples :</souligne2></h2>
+</div>
+<h3>
+Les thermocouples sont aussi utilisés dans des montages électriques. Ce sont des circuits composés de deux métaux 
+différents soudés l'un à l'autre où l'on utilise l'effet Seebeck.<br><br>
+<center><img draggable="false" ; src="images/Temperature7.JPG" alt="Temperature7.JPG" id="Temperature7"></center><br>
+Ce phénomène, découvert par le physicien allemand Thomas Seebeck en 1821, se produit quand on met les bouts de 2 fils 
+métalliques différents à des températures différentes : en soudant ensemble l'une des extrémités de ces fils, une 
+différence de tension apparait à l'autre bout. En la mesurant (avec un voltmètre), on peut alors déduire quelle est 
+la différence de température : pour chaque couple de métaux utilisés, on a des tables de valeurs qui permettent de 
+savoir à quelle différence de température correspond la différence de potentiel V que l'on a lue sur le voltmètre.  
+Les thermocouples sont très précis et peuvent déceler des variations de température d'un millionième de degré !<br>
+En utilisant différents couples métalliques, on peut ainsi mesurer des températures de -269 °C jusqu'aux environs de 2 300 °C. 
+Par contre, on ne peut pas déduire la valeur de la température : si l'on veut mesurer une valeur de température, il 
+faut que l'une des extrémités serve de référence... en mesurant sa température avec un thermomètre.<br>
+</h3>
+<div id = "Part11">
+<h2><souligne2>5)	Le thermomètre à infrarouge.</souligne2></h2>
+</div>
+<h3>
+Le thermomètre à infrarouge (que l'on appelle aussi pyromètre) ressent et mesure précisément les rayons infrarouges. 
+Et cela peut être très utile pour mesurer "à distance" si un câble n'est pas en train de surchauffer dans une armoire 
+électrique plutôt que d'aller y mettre la main.<br>
+<center><img draggable="false" ; src="images/Temperature8.JPG" alt="Temperature8.JPG" id="Temperature8"></center><br>
+En utilisant des capteurs à infrarouge dans une caméra (on parle de <u>caméra infrarouge</u> ou de caméra thermique), 
+on peut savoir à quelle température est chaque pixel... et donc savoir où une maison "perd" la chaleur du chauffage 
+en hiver... <br><br>
+</h3>
+<div id = "Part12">
+<h2><souligne>Activité 2 : Les modalités de la prise de température</souligne></h2>
+</div>
+<center><p class="consigne">Compléter le tableau suivant : <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</p></center>
+<h3>
+<center><table border="1" cellpadding="5" cellspacing="5" >
+<tr>
+<th align="center">Mode de prise de<br> température</th>
+<th align="center">Intérêts</th>
+<th align="center">Inconvénients / limites</th>
+</tr>
+<tr>
+<td align="center"><img draggable="false" ; src="images/Axillaire.JPG" alt="Axillaire.JPG" id="Axillaire"><br>
+<span id="rouge">Prise axillaire</span></td>
+<td align="center"><span id="rouge">Facile à mettre en œuvre. Non « invasive ».</span></td>
+<td align="center"><span id="rouge">Moins fiable que la température rectale,<br> 
+influencée par la température ambiante.<br>
+Dans certaines structures, il est parfois appliqué<br> (mais ce n’est pas
+systématique) une correction (+ 0,5 °C à + 0,8 °C).</span>
+</td>
+</tr>
+<tr>
+<td align="center"><img draggable="false" ; src="images/Buccale.JPG" alt="Buccale.JPG" id="Buccale"><br>
+<span id="rouge">Prise buccale</span></td>
+<td align="center"><span id="rouge">Prise de température peu « invasive »</span></td>
+<td align="center"><span id="rouge">Influencée par différents éléments : <br>
+ingestion d’aliments chauds ou froids, tabagisme…<br>
+Déconseillée chez les nourrissons et très jeunes enfants, les personnes inconscientes, agitées.</span></td>
+</tr>
+<tr>
+<td align="center"><img draggable="false" ; src="images/Tympanique.JPG" alt="Tympanique.JPG" id="Tympanique"><br>
+<span id="rouge">Prise tympanique</span></td>
+<td align="center"><span id="rouge">Prise rapide. Non « invasive »</span></td>
+<td align="center"><span id="rouge">Déconseillée lors d’otites, de bouchon de cérumen</span></td>
+</tr>
+<tr>
+<td align="center"><img draggable="false" ; src="images/Rectale.JPG" alt="Rectale.JPG" id="Rectale"><br>
+<span id="rouge">Prise rectale</span></td>
+<td align="center">Température la plus fiable</td>
+<td align="center"><span id="rouge">Stressante, prise difficile chez les personnes agitées,<br> 
+contamination possible par les micro-organismes fécaux.<br>
+Microtraumatismes possibles au niveau de l’anus en cas de prises répétées.</span></td>
+</tr>
+<tr>
+<td align="center"><img draggable="false" ; src="images/Frontale.JPG" alt="Frontale.JPG" id="Frontale"><br>
+<span id="rouge">Prise frontale ou temporale</span></td>
+<td align="center">Très facile et rapide à mettre en œuvre</td>
+<td align="center">Très facilement influencée par la température ambiante.<br>
+Manque de fiabilité.</td>
+</tr>
+
+</table></center><br><br><br><br><br><br><br><br><br><br>
+
+
+</body>
+</html>

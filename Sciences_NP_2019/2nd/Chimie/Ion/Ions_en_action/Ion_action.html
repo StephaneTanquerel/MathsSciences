@@ -1,0 +1,818 @@
+﻿<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html lang="fr">
+<?xml version="1.0" encoding="utf-8"?> 
+<head>
+ <meta charset="utf-8" />
+        <link rel="stylesheet" href="Styleions.css" />
+  <title>Les ions</title>
+
+  <script type="text/javascript">
+  
+  
+  function OnDragStart (target, evt)
+    {
+      evt.dataTransfer.effectAllowed = "copy";
+      evt.dataTransfer.setData("IdElement", target.id);
+      return false;
+    } 
+    function OnDropTarget (target, evt) {
+      var id = evt.dataTransfer.getData("IdElement");
+      evt.dataTransfer.dropEffect = "copy";
+      target.replaceChild(document.getElementById(id).cloneNode(true), target.childNodes[0]);
+      evt.preventDefault();
+      return false;  
+    }
+    function OnDropTargetOutils (target, evt){
+    	var image = new Image();
+    	image.src = localStorage.getItem('SrcCarte');
+    	image.id = localStorage.getItem('IdCarte');
+     	target.replaceChild(image, target.childNodes[0]);
+      	evt.preventDefault();
+      	return false;  
+    } 
+  
+function OuvrirFenetre(page) 
+	{
+	window.open(page,"popup","scrollbars=yes,left=50,width=400,height=500,");
+	}
+function fermer() { 
+	opener=self; 
+	self.close(); 
+	} 
+  
+function FuncBtnOver(Btn){
+if (Btn.className != 'FuncButtonDown'){Btn.className = 'FuncButtonUp';}
+}
+function FuncBtnOut(Btn){
+Btn.className = 'FuncButton';
+}
+function FuncBtnDown(Btn){
+Btn.className = 'FuncButtonDown';
+}
+
+function correction1(){
+		if (document.form1.elements[0].value == 12) {document.form1.elements[0].style.color ="black"}
+		else {document.form1.elements[0].style.color ="red"};
+		if (document.form1.elements[1].value == 12) {document.form1.elements[1].style.color ="black"}
+		else {document.form1.elements[1].style.color ="red"};
+		if (document.form1.elements[2].value == 12) {document.form1.elements[2].style.color ="black"}
+		else {document.form1.elements[2].style.color ="red"};
+		if (document.form1.elements[3].value == 10) {document.form1.elements[3].style.color ="black"}
+		else {document.form1.elements[3].style.color ="red"};
+		if (document.form1.elements[4].value == 12) {document.form1.elements[4].style.color ="black"}
+		else {document.form1.elements[4].style.color ="red"};
+		if (document.form1.elements[5].value == 12) {document.form1.elements[5].style.color ="black"}
+		else {document.form1.elements[5].style.color ="red"};
+		if ((document.form1.elements[0].value == 12) && (document.form1.elements[1].value == 12)
+		&& (document.form1.elements[2].value == 12) && (document.form1.elements[3].value == 10)
+		&& (document.form1.elements[4].value == 12) && (document.form1.elements[5].value == 12)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}	
+
+
+function correction_tableau(){
+		if ((Clat.checked==false) && (Clca.checked==false) && (Clan.checked==true) && 
+		(Clmo.checked==false) && (SOat.checked==false) &&
+		(SOca.checked==false) && (SOan.checked==true) && (SOmo.checked==false) && 
+		(CHat.checked==false) && (CHca.checked==false) &&
+		(CHan.checked==false) && (CHmo.checked==true) && (Hat.checked==true) && 
+		(Hca.checked==false) && (Han.checked==false) &&
+		(Hmo.checked==false) && (Cuat.checked==true) && (Cuca.checked==false) && 
+		(Cuan.checked==false) && (Cumo.checked==false) &&
+		(Baat.checked==false) && (Baca.checked==true) && (Baan.checked==false) && 
+		(Bamo.checked==false) && (O2at.checked==false) &&
+		(O2ca.checked==false) && (O2an.checked==false) && (O2mo.checked==true)	&& 
+		(COat.checked==false) && (COca.checked==false) &&
+		(COan.checked==false) && (COmo.checked==true)){
+			alert("Bien, vos résultats sont bons.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}		
+
+function correction_tableau2(){
+		if ((document.form2.elements[0].checked == true) && (document.form2.elements[1].checked == false)
+		&& (document.form2.elements[2].checked == true) && (document.form2.elements[3].checked == false)
+		&& (document.form2.elements[4].checked == false) && (document.form2.elements[5].checked == true)
+		&& (document.form2.elements[6].checked == false) && (document.form2.elements[7].checked == true)
+		&& (document.form2.elements[8].checked == true) && (document.form2.elements[9].checked == false)
+		&& (document.form2.elements[10].checked == true) && (document.form2.elements[11].checked == false)
+		&& (document.form2.elements[12].checked == false) && (document.form2.elements[13].checked == true)
+		&& (document.form2.elements[14].checked == false) && (document.form2.elements[15].checked == true)
+		&& (document.form2.elements[16].checked == true) && (document.form2.elements[17].checked == false)
+		&& (document.form2.elements[18].checked == true) && (document.form2.elements[19].checked == false)
+		&& (document.form2.elements[20].checked == false) && (document.form2.elements[21].checked == true)
+		&& (document.form2.elements[22].checked == true) && (document.form2.elements[23].checked == false)
+		&& (document.form2.elements[24].checked == true) && (document.form2.elements[25].checked == false)
+		&& (document.form2.elements[26].checked == true) && (document.form2.elements[27].checked == false)
+		&& (document.form2.elements[28].checked == false) && (document.form2.elements[29].checked == true)
+		&& (document.form2.elements[30].checked == false) && (document.form2.elements[31].checked == true)
+		&& (document.form2.elements[32].checked == true) && (document.form2.elements[33].checked == false)
+		&& (document.form2.elements[34].checked == true) && (document.form2.elements[35].checked == false)
+		&& (document.form2.elements[36].checked == false) && (document.form2.elements[37].checked == true)
+		&& (document.form2.elements[38].checked == true) && (document.form2.elements[39].checked == false)
+		){
+			alert("Bien, vous venez de terminer la leçon.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+		
+function deplaceelectron()
+{
+	if ((electron13.style.display = "block" ) && (electron9.style.display = "none" ))		
+	{ ((electron13.style.display = "none" ) && (electron9.style.display = "block" ) && (couche2.style.display = "none" )); 
+	setTimeout(suiteelectron, 3000)	}
+	if ((electron14.style.display = "block" ) && (electron9.style.display = "none" ) 
+	&& (couche2.style.display = "none" ) && (couche1.style.display = "none" ))		
+	{ ((electron14.style.display = "none" ) && (electron9.style.display = "block" ) && (couche1.style.display = "block" )); 
+	setTimeout(suiteelectron, 3000)	}
+}
+
+function suiteelectron()
+{
+((electron9.style.display = "none" )&& (electron14.style.display = "block" ) && (couche1.style.display = "none" )) ;}
+
+function cache()
+	{
+	electron9.style.display = "none";
+	electron14.style.display = "none";
+	lame = "vide";
+	sol = "vide";
+	LiquideT1.style.display = "none";
+	LiquideT5.style.display = "none";
+	LameFe.style.display = "none";
+	reactFe.style.display = "none";
+	reactAl.style.display = "none";
+	}
+
+
+		
+  </script>
+  
+</head>
+<body onload = "cache()">
+<header>
+Les éléments chimiques: L'ion.
+<h1>Auteur: Daniel GENELLE &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(Optimisé pour Mozilla Firefox.)&nbsp;&nbsp;
+	<div id="fermer"><input value="Fermer cette feuille de cours en action." onclick="window.close()"  type="button"></div>
+	</h1 >
+</header>
+
+<center><p class="consigne">Pour pouvoir lire les mots de vocabulaire cachés (fond jaune), il suffit de passer la souris sur le mot.<br>
+</center></p>
+<center><div id = "Part0">
+<h2><souligne>Sommaire</souligne></h2>
+</div></center>
+<h3>
+<sommaire><a href= "Ion_action.html#Part1">I) Le chlorure de sodium.</a></sommaire><br>
+<sommaire1><a href= "Ion_action.html#Part1">1) Combinaison du chlore et du sodium dans le chlorure de sodium :</a></sommaire1><br>
+<sommaire><a href= "Ion_action.html#Part2">II) Les ions monoatomiques</a></sommaire><br>
+<sommaire1><a href= "Ion_action.html#Part2">1) Les anions</a></sommaire1><br>
+<sommaire1><a href= "Ion_action.html#Part2">2) Les cations</a></sommaire1><br>
+<sommaire><a href= "Ion_action.html#Part3">III) les ions polyatomiques</a></sommaire><br>
+<sommaire1><a href= "Ion_action.html#Part3">1) les anions</a></sommaire1><br>
+<sommaire1><a href= "Ion_action.html#Part3">2) Les cations</a></sommaire1><br>
+<sommaire><a href= "Ion_action.html#Part4">IV) Les édifices ioniques</a></sommaire><br>
+<sommaire><a href= "Ion_action.html#Part8">V) Exercices</a></sommaire><br>
+<sommaire1><a href= "Ion_action.html#Part8">1) Exercice N°1:</a></sommaire1><br>
+<sommaire1><a href= "Ion_action.html#Part9">1) Exercice N°2:</a></sommaire1><br>
+</h3>
+<div id = "Part1">
+<h2> <souligne> I) Le chlorure de sodium: </souligne></h2>
+</div>
+<h3>
+Le chlorure de sodium est le nom scientifique du <span class="rouge">sel de cuisine</span>. Il contient les éléments 
+<span class="rouge">chlore</span> et <span class="rouge">sodium</span>.
+</h3>
+<div id = "Part1">
+<h2> <souligne2> 1) Combinaison du chlore et du sodium dans le chlorure de sodium : </souligne2></h2>
+</div>
+<h3>
+Représentation des deux éléments :   <math>  
+    <mmultiscripts>
+        <mi><grand>Na</grand></mi>      <!-- base expression -->  
+        <!-- <mi>d</mi>      <!-- postsubscript -->
+        <!-- <mi>c</mi>      <!-- postsuperscript -->
+        <mprescripts />
+        <mi>11</mi>      <!-- presubscript  bas -->
+        <mi>23</mi>      <!-- presuperscript  haut-->
+    </mmultiscripts>
+</math> et <math>  
+    <mmultiscripts>
+        <mi><grand>Cl</grand></mi>      <!-- base expression -->  
+        <!-- <mi>d</mi>      <!-- postsubscript -->
+        <!-- <mi>c</mi>      <!-- postsuperscript -->
+        <mprescripts />
+        <mi>17</mi>      <!-- presubscript  bas -->
+        <mi>35</mi>      <!-- presuperscript  haut-->
+    </mmultiscripts>
+</math><br><br>
+</h3>
+<center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="600" height ="250" style ="border :1px solid black" > 
+<circle cx="200" cy="120" r="10" style = "stroke : black ; stroke-width : 2px ; fill : rgb(232, 218, 239) " /><!--Noyau -->
+<circle cx="200" cy="120" r="30" style = "stroke : black ; stroke-width : 2px ; fill : none " /><!--Couche k -->
+<circle cx="200" cy="120" r="50" style = "stroke : black ; stroke-width : 2px ; fill : none " /><!--Couche L -->
+<circle cx="200" cy="120" r="70" style = "stroke : black ; stroke-width : 2px ; fill : none " /><!--Couche M -->
+<g id = "electron1">
+<circle cx="195" cy="90" r="5" style = "stroke : black ; stroke-width : 2px ; fill : green" /><!--K haut -->
+<circle cx="205" cy="90" r="5" style = "stroke : black ; stroke-width : 2px ; fill : green" /><!--K haut -->
+</g> 
+<g id = "electron2">
+<circle cx="250" cy="115" r="5" style = "stroke : black ; stroke-width : 2px ; fill : green" /><!--L droite -->
+<circle cx="250" cy="125" r="5" style = "stroke : black ; stroke-width : 2px ; fill : green" /><!--L droite -->
+<circle cx="195" cy="170" r="5" style = "stroke : black ; stroke-width : 2px ; fill : green" /><!--L bas -->
+<circle cx="205" cy="170" r="5" style = "stroke : black ; stroke-width : 2px ; fill : green" /><!--L bas -->
+<circle cx="150" cy="115" r="5" style = "stroke : black ; stroke-width : 2px ; fill : green" /><!--L gauche -->
+<circle cx="150" cy="125" r="5" style = "stroke : black ; stroke-width : 2px ; fill : green" /><!--L gauche -->
+<circle cx="195" cy="70" r="5" style = "stroke : black ; stroke-width : 2px ; fill : green" /><!--L haut    -->
+<circle cx="205" cy="70" r="5" style = "stroke : black ; stroke-width : 2px ; fill : green" /><!--L haut    -->
+</g>
+<g id = "electron3">
+<circle cx="270" cy="115" r="5" style = "stroke : black ; stroke-width : 2px ; fill : green" /><!--M droite -->
+</g>
+<text class = "ligne1" x="193" y="125">Na</text>
+<circle cx="450" cy="120" r="10" style = "stroke : black ; stroke-width : 2px ; fill : rgb(232, 218, 239) " /><!--Noyau -->
+<circle cx="450" cy="120" r="30" style = "stroke : black ; stroke-width : 2px ; fill : none " /><!--Couche k -->
+<circle cx="450" cy="120" r="50" style = "stroke : black ; stroke-width : 2px ; fill : none " /><!--Couche L -->
+<circle cx="450" cy="120" r="70" style = "stroke : black ; stroke-width : 2px ; fill : none " /><!--Couche M -->
+<g id = "electron4">
+<circle cx="445" cy="90" r="5" style = "stroke : black ; stroke-width : 2px ; fill : red" /><!--K haut -->
+<circle cx="455" cy="90" r="5" style = "stroke : black ; stroke-width : 2px ; fill : red" /><!--K haut -->
+</g>
+<g id = "electron5">
+<circle cx="500" cy="115" r="5" style = "stroke : black ; stroke-width : 2px ; fill : red" /><!--L droite -->
+<circle cx="500" cy="125" r="5" style = "stroke : black ; stroke-width : 2px ; fill : red" /><!--L droite -->
+<circle cx="445" cy="170" r="5" style = "stroke : black ; stroke-width : 2px ; fill : red" /><!--L bas -->
+<circle cx="455" cy="170" r="5" style = "stroke : black ; stroke-width : 2px ; fill : red" /><!--L bas -->
+<circle cx="445" cy="70" r="5" style = "stroke : black ; stroke-width : 2px ; fill : red" /><!--L haut    -->
+<circle cx="455" cy="70" r="5" style = "stroke : black ; stroke-width : 2px ; fill : red" /><!--L haut    -->
+<circle cx="400" cy="115" r="5" style = "stroke : black ; stroke-width : 2px ; fill : red" /><!--L gauche -->
+<circle cx="400" cy="125" r="5" style = "stroke : black ; stroke-width : 2px ; fill : red" /><!--L gauche -->
+</g>
+<g id = "electron6">
+<circle cx="520" cy="115" r="5" style = "stroke : black ; stroke-width : 2px ; fill : red" /><!--M droite -->
+<circle cx="520" cy="125" r="5" style = "stroke : black ; stroke-width : 2px ; fill : red" /><!--M droite -->
+<circle cx="445" cy="190" r="5" style = "stroke : black ; stroke-width : 2px ; fill : red" /><!--M bas -->
+<circle cx="455" cy="190" r="5" style = "stroke : black ; stroke-width : 2px ; fill : red" /><!--M bas -->
+<circle cx="445" cy="50" r="5" style = "stroke : black ; stroke-width : 2px ; fill : red" /><!--M haut    -->
+<circle cx="455" cy="50" r="5" style = "stroke : black ; stroke-width : 2px ; fill : red" /><!--M haut    -->
+<circle cx="380" cy="125" r="5" style = "stroke : black ; stroke-width : 2px ; fill : red" /><!--M gauche -->
+</g>
+<text class = "ligne1" x="443" y="125">Cl</text>
+</svg></center>
+<h3>
+Nous avons vu dans le chapitre précédent que les atomes doivent saturer leur couche électronique externe pour être 
+stables. Pour former une molécule, les atomes de chlore et de sodium vont devoir mettre en commun un ou plusieurs 
+électrons. Or le maximum d’électrons que pourra apporter le sodium est l’unique qu’il possède sur sa couche m. 
+L’atome de chlore qui partagera cet électron aura bien saturé sa dernière couche à 8 électrons, le sodium n’en 
+possédera malgré tout que deux …
+</h3>
+<center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="550" height ="250" style ="border :1px solid black" > 
+<circle cx="200" cy="120" r="10" style = "stroke : black ; stroke-width : 2px ; fill : rgb(232, 218, 239) " /><!--Noyau -->
+<circle cx="200" cy="120" r="30" style = "stroke : black ; stroke-width : 2px ; fill : none " /><!--Couche k -->
+<circle cx="200" cy="120" r="50" style = "stroke : black ; stroke-width : 2px ; fill : none " /><!--Couche L -->
+<circle cx="200" cy="120" r="70" style = "stroke : black ; stroke-width : 2px ; fill : none " /><!--Couche M -->
+<g id = "electron1">
+<circle cx="195" cy="90" r="5" style = "stroke : black ; stroke-width : 2px ; fill : green" /><!--K haut -->
+<circle cx="205" cy="90" r="5" style = "stroke : black ; stroke-width : 2px ; fill : green" /><!--K haut -->
+</g> 
+<g id = "electron2">
+<circle cx="250" cy="115" r="5" style = "stroke : black ; stroke-width : 2px ; fill : green" /><!--L droite -->
+<circle cx="250" cy="125" r="5" style = "stroke : black ; stroke-width : 2px ; fill : green" /><!--L droite -->
+<circle cx="195" cy="170" r="5" style = "stroke : black ; stroke-width : 2px ; fill : green" /><!--L bas -->
+<circle cx="205" cy="170" r="5" style = "stroke : black ; stroke-width : 2px ; fill : green" /><!--L bas -->
+<circle cx="150" cy="115" r="5" style = "stroke : black ; stroke-width : 2px ; fill : green" /><!--L gauche -->
+<circle cx="150" cy="125" r="5" style = "stroke : black ; stroke-width : 2px ; fill : green" /><!--L gauche -->
+<circle cx="195" cy="70" r="5" style = "stroke : black ; stroke-width : 2px ; fill : green" /><!--L haut    -->
+<circle cx="205" cy="70" r="5" style = "stroke : black ; stroke-width : 2px ; fill : green" /><!--L haut    -->
+</g>
+<g id = "electron3">
+<circle cx="270" cy="115" r="5" style = "stroke : black ; stroke-width : 2px ; fill : green" /><!--M droite -->
+</g>
+<text class = "ligne1" x="193" y="125">Na</text>
+<circle cx="340" cy="120" r="10" style = "stroke : black ; stroke-width : 2px ; fill : rgb(232, 218, 239) " /><!--Noyau -->
+<circle cx="340" cy="120" r="30" style = "stroke : black ; stroke-width : 2px ; fill : none " /><!--Couche k -->
+<circle cx="340" cy="120" r="50" style = "stroke : black ; stroke-width : 2px ; fill : none " /><!--Couche L -->
+<circle cx="340" cy="120" r="70" style = "stroke : black ; stroke-width : 2px ; fill : none " /><!--Couche M -->
+<g id = "electron4">
+<circle cx="335" cy="90" r="5" style = "stroke : black ; stroke-width : 2px ; fill : red" /><!--K haut -->
+<circle cx="345" cy="90" r="5" style = "stroke : black ; stroke-width : 2px ; fill : red" /><!--K haut -->
+</g>
+<g id = "electron5">
+<circle cx="390" cy="115" r="5" style = "stroke : black ; stroke-width : 2px ; fill : red" /><!--L droite -->
+<circle cx="390" cy="125" r="5" style = "stroke : black ; stroke-width : 2px ; fill : red" /><!--L droite -->
+<circle cx="335" cy="170" r="5" style = "stroke : black ; stroke-width : 2px ; fill : red" /><!--L bas -->
+<circle cx="345" cy="170" r="5" style = "stroke : black ; stroke-width : 2px ; fill : red" /><!--L bas -->
+<circle cx="335" cy="70" r="5" style = "stroke : black ; stroke-width : 2px ; fill : red" /><!--L haut    -->
+<circle cx="345" cy="70" r="5" style = "stroke : black ; stroke-width : 2px ; fill : red" /><!--L haut    -->
+<circle cx="290" cy="115" r="5" style = "stroke : black ; stroke-width : 2px ; fill : red" /><!--L gauche -->
+<circle cx="290" cy="125" r="5" style = "stroke : black ; stroke-width : 2px ; fill : red" /><!--L gauche -->
+</g>
+<g id = "electron6">
+<circle cx="410" cy="115" r="5" style = "stroke : black ; stroke-width : 2px ; fill : red" /><!--M droite -->
+<circle cx="410" cy="125" r="5" style = "stroke : black ; stroke-width : 2px ; fill : red" /><!--M droite -->
+<circle cx="335" cy="190" r="5" style = "stroke : black ; stroke-width : 2px ; fill : red" /><!--M bas -->
+<circle cx="345" cy="190" r="5" style = "stroke : black ; stroke-width : 2px ; fill : red" /><!--M bas -->
+<circle cx="335" cy="50" r="5" style = "stroke : black ; stroke-width : 2px ; fill : red" /><!--M haut    -->
+<circle cx="345" cy="50" r="5" style = "stroke : black ; stroke-width : 2px ; fill : red" /><!--M haut    -->
+<circle cx="270" cy="125" r="5" style = "stroke : black ; stroke-width : 2px ; fill : red" /><!--M gauche -->
+</g>
+<text class = "ligne1" x="333" y="125">Cl</text>
+<path d="M50 200 L 500 50 " stroke="black" />
+<path d="M50 50 L 500 200 " stroke="black" />
+</svg></center>
+<h3>
+Ce n’est donc pas le type de liaison possible entre ces deux atomes, nous n’aurons pas une molécule.
+En réalité, l’atome de sodium va perdre son unique électron de la couche m, cette couche m par obligation va donc 
+disparaître. L’atome de chlore quant à lui va récupérer cet électron. Chaque atome a atteint son niveau de 
+stabilité en ayant chacun sa dernière couche saturée.
+</h3>
+<center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="600" height ="250" style ="border :1px solid black" > 
+<path d="M270 115 L 280 125 L 290 115 L 300 125 L 310 115 L 320 125 L 330 115 L 340 125 L 350 115 L 360 125 L 370 115 L 380 115" stroke="rgb(255, 248, 220)" fill="none" id ="cheminelectron" />
+<circle cx="200" cy="120" r="10" style = "stroke : black ; stroke-width : 2px ; fill : rgb(232, 218, 239) " /><!--Noyau -->
+<circle cx="200" cy="120" r="30" style = "stroke : black ; stroke-width : 2px ; fill : none " /><!--Couche k -->
+<circle cx="200" cy="120" r="50" style = "stroke : black ; stroke-width : 2px ; fill : none " /><!--Couche L -->
+<g id ="couche1">
+<circle cx="200" cy="120" r="70" style = "stroke : black ; stroke-width : 0.5px ; fill : none ; "/><!--Couche M -->
+</g>
+-<g id ="couche2">
+<circle cx="200" cy="120" r="70" style = "stroke : black ; stroke-width : 2px ; fill : none " /><!--Couche M -->
+</g> 
+<g id = "electron7">
+<circle cx="195" cy="90" r="5" style = "stroke : black ; stroke-width : 2px ; fill : green" /><!--K haut -->
+<circle cx="205" cy="90" r="5" style = "stroke : black ; stroke-width : 2px ; fill : green" /><!--K haut -->
+</g> 
+<g id = "electron8">
+<circle cx="250" cy="115" r="5" style = "stroke : black ; stroke-width : 2px ; fill : green" /><!--L droite -->
+<circle cx="250" cy="125" r="5" style = "stroke : black ; stroke-width : 2px ; fill : green" /><!--L droite -->
+<circle cx="195" cy="170" r="5" style = "stroke : black ; stroke-width : 2px ; fill : green" /><!--L bas -->
+<circle cx="205" cy="170" r="5" style = "stroke : black ; stroke-width : 2px ; fill : green" /><!--L bas -->
+<circle cx="150" cy="115" r="5" style = "stroke : black ; stroke-width : 2px ; fill : green" /><!--L gauche -->
+<circle cx="150" cy="125" r="5" style = "stroke : black ; stroke-width : 2px ; fill : green" /><!--L gauche -->
+<circle cx="195" cy="70" r="5" style = "stroke : black ; stroke-width : 2px ; fill : green" /><!--L haut    -->
+<circle cx="205" cy="70" r="5" style = "stroke : black ; stroke-width : 2px ; fill : green" /><!--L haut    -->
+</g>
+<g id = "electron9">
+<circle cx="" cy="" r="5" style = "stroke : black ; stroke-width : 2px ; fill : green" /><!--M droite -->
+<animateMotion begin="demarrer.click" dur="3s" repeatCount="1"><mpath xlink:href="#cheminelectron"/> </animateMotion> 
+</g>
+<text class = "ligne1" x="193" y="125">Na</text>
+<circle cx="450" cy="120" r="10" style = "stroke : black ; stroke-width : 2px ; fill : rgb(232, 218, 239) " /><!--Noyau -->
+<circle cx="450" cy="120" r="30" style = "stroke : black ; stroke-width : 2px ; fill : none " /><!--Couche k -->
+<circle cx="450" cy="120" r="50" style = "stroke : black ; stroke-width : 2px ; fill : none " /><!--Couche L -->
+<circle cx="450" cy="120" r="70" style = "stroke : black ; stroke-width : 2px ; fill : none " /><!--Couche M -->
+<g id = "electron10">
+<circle cx="445" cy="90" r="5" style = "stroke : black ; stroke-width : 2px ; fill : red" /><!--K haut -->
+<circle cx="455" cy="90" r="5" style = "stroke : black ; stroke-width : 2px ; fill : red" /><!--K haut -->
+</g>
+<g id = "electron11">
+<circle cx="500" cy="115" r="5" style = "stroke : black ; stroke-width : 2px ; fill : red" /><!--L droite -->
+<circle cx="500" cy="125" r="5" style = "stroke : black ; stroke-width : 2px ; fill : red" /><!--L droite -->
+<circle cx="445" cy="170" r="5" style = "stroke : black ; stroke-width : 2px ; fill : red" /><!--L bas -->
+<circle cx="455" cy="170" r="5" style = "stroke : black ; stroke-width : 2px ; fill : red" /><!--L bas -->
+<circle cx="445" cy="70" r="5" style = "stroke : black ; stroke-width : 2px ; fill : red" /><!--L haut    -->
+<circle cx="455" cy="70" r="5" style = "stroke : black ; stroke-width : 2px ; fill : red" /><!--L haut    -->
+<circle cx="400" cy="115" r="5" style = "stroke : black ; stroke-width : 2px ; fill : red" /><!--L gauche -->
+<circle cx="400" cy="125" r="5" style = "stroke : black ; stroke-width : 2px ; fill : red" /><!--L gauche -->
+</g>
+<g id = "electron12">
+<circle cx="520" cy="115" r="5" style = "stroke : black ; stroke-width : 2px ; fill : red" /><!--M droite -->
+<circle cx="520" cy="125" r="5" style = "stroke : black ; stroke-width : 2px ; fill : red" /><!--M droite -->
+<circle cx="445" cy="190" r="5" style = "stroke : black ; stroke-width : 2px ; fill : red" /><!--M bas -->
+<circle cx="455" cy="190" r="5" style = "stroke : black ; stroke-width : 2px ; fill : red" /><!--M bas -->
+<circle cx="445" cy="50" r="5" style = "stroke : black ; stroke-width : 2px ; fill : red" /><!--M haut    -->
+<circle cx="455" cy="50" r="5" style = "stroke : black ; stroke-width : 2px ; fill : red" /><!--M haut    -->
+<circle cx="380" cy="125" r="5" style = "stroke : black ; stroke-width : 2px ; fill : red" /><!--M gauche -->
+</g>
+<text class = "ligne1" x="443" y="125">Cl</text>
+<g id = "electron13">
+<circle cx="270" cy="115" r="5" style = "stroke : black ; stroke-width : 2px ; fill : green" /><!--M droite -->
+</g>
+<g id = "electron14">
+<circle cx="380" cy="115" r="5" style = "stroke : black ; stroke-width : 2px ; fill : green" /><!--M droite -->
+</g>
+</svg></center>
+<center>
+<div id="demarrer"><input value="Lancer l'animation." onclick ="deplaceelectron()"  type="button"></div>
+</center>
+<h3>
+Effectuons maintenant le bilan des charges pour chacun des atomes nouvellement constitué.<br>
+<u>Rappel :</u> Un atome est électriquement neutre, les seuls éléments chargés sont les électrons (-) et les 
+protons (+). Il y a donc dans un atome <rouge>autant d’électrons que de protons</rouge>.<br><br>
+Pour le sodium Na : Il perd <span class="rouge">&nbsp;&nbsp;1&nbsp;&nbsp;</span> électron, il lui en reste <span class="rouge">&nbsp;&nbsp;10&nbsp;&nbsp;</span> et possède toujours <span class="rouge">&nbsp;&nbsp;11&nbsp;&nbsp;</span> protons.<br><br>
+Pour le chlore Cl :	 Il gagne <span class="rouge">&nbsp;&nbsp;1&nbsp;&nbsp;</span> électron, il en possède désormais <span class="rouge">&nbsp;&nbsp;18&nbsp;&nbsp;</span> pour <span class="rouge">&nbsp;&nbsp;17&nbsp;&nbsp;</span> protons.<br><br>
+Les atomes ne sont plus électriquement neutres, le sodium est devenu <span class="rouge">positif</span> et le chlore <span class="rouge">négatif</span>. 
+On dit que le sodium est l’ion positif <span class="rouge">&nbsp;&nbsp;Na<sup>+</sup>&nbsp;&nbsp;</span> et le 
+chlore l’ion négatif <span class="rouge">&nbsp;&nbsp;Cl<sup>-</sup>&nbsp;&nbsp;</span>.<br><br>
+<u>Règle :</u><span class="rouge">Un atome peut perdre ou gagner un ou plusieurs électrons afin d’être stable. 
+Il devient un ion positif (que l’on appelle cation) ou négatif (que l’on appelle anion)</span>.
+</h3>
+<center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="200" height ="150" style ="border :1px solid black" > 
+<text class = "ligne2" x="30" y="75">Na</text>
+<text class = "ligne2" x="50" y="65">+</text>
+<text class = "ligne2" x="70" y="35">Symbole de l'ion</text>
+<text class = "ligne2" x="80" y="85">Charge de l'ion</text>
+<text class = "ligne2" x="70" y="125">Nombre d'ion</text>
+<text class = "ligne1" x="90" y="145">(ici 1)</text>
+<path d="M40 60 L 50 30 L 68 30 " stroke="black" fill="none" />
+<path d="M60 60 L 80 60 L 100 70 " stroke="black" fill="none" />
+<path d="M30 75 L 40 123 L 68 123 " stroke="black" fill="none" />
+</svg></center><br>
+<center><p class="consigne"><U>Exercice: </U>Compléter le tableau en donnant la composition de l'atome et de l'ion.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction1()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_ion.html#aide_ion_1')" type="button"> 
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form1">
+<center><table>
+<caption>&nbsp;&nbsp;&nbsp;Composition de l'atome et de l'ion &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </caption>
+	<tbody>
+	<tr>
+	<th>&nbsp;&nbsp;&nbsp;</th>
+	<th>Nombre d'électrons</th>
+	<th>Nombre de protons</th>
+	<th>Nombre de neutrons</th>
+	</tr>
+	<tr>
+	<th><math>  
+    <mmultiscripts>
+        <mi><grand>Mg</grand></mi>      <!-- base expression -->  
+        <!-- <mi>d</mi>      <!-- postsubscript -->
+        <!-- <mi>c</mi>      <!-- postsuperscript -->
+        <mprescripts />
+        <mi>12</mi>      <!-- presubscript  bas -->
+        <mi>24</mi>      <!-- presuperscript  haut-->
+    </mmultiscripts>
+</math></th>
+	<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2";  ></td>
+	<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2";  ></td>
+	<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2";  ></td>
+	</tr>
+	<tr>
+	<th>Mg<sup>2+</sup></th>
+	<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2";  ></td>
+	<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2";  ></td>
+	<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2";  ></td>
+	</tr>
+	</tbody>
+</table></center></form>
+<rouge>Conseil: regarde la vidéo ci-dessous par Paul Olivier  .</rouge><br>
+<a href="https://www.youtube.com/watch?v=Ot-_jkH5o_Y" title="Qu’est-ce qu’un ion " target="_blank">Vidéo : Qu’est-ce qu’un ion : ( 3 min 39 )</a><br><br>
+<center><sommaire><a href= "Ion_action.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<div id = "Part2">
+<h2> <souligne> II) Les ions monoatomiques: </souligne></h2></div>
+<h3>
+Les ions monoatomiques sont obtenus à partir <span class="rouge">d’un seul atome</span> par perte ou gain d’un ou plusieurs <span class="rouge">électrons</span>.
+</h3>
+<rouge>Conseil: regarde la vidéo ci-dessous par Paul Olivier  .</rouge><br>
+<a href="https://www.youtube.com/watch?v=bTD1ggRG1Lg" title="Comment se forme un ion monoatomique  " target="_blank">Vidéo : Comment se forme un ion monoatomique  : ( 5 min 11 )</a><br><br>
+<div id = "Part2">
+<h2> <souligne3>1) Les anions: </souligne3></h2></div>
+<center><table>
+	<tr>
+	<th><span class="rouge">&nbsp;&nbsp;&nbsp;Cl<sup>-</sup>&nbsp;&nbsp;&nbsp;</span></th>
+	<td>Ion chlorure</td>
+	<td>Cl + e<sup>-</sup> --->Cl<sup>-</sup> </td>
+	<td></td>
+	<th><span class="rouge">&nbsp;&nbsp;&nbsp;I<sup>-</sup>&nbsp;&nbsp;&nbsp;</span></th>
+	<td>Ion iodure</td>
+	<td>I + e<sup>-</sup> --->I<sup>-</sup> </td>
+	</tr>
+	<tr>
+	<th><span class="rouge">&nbsp;&nbsp;&nbsp;Br<sup>-</sup>&nbsp;&nbsp;&nbsp;</span></th>
+	<td>Ion bromure</td>
+	<td>Br + e<sup>-</sup> --->Br<sup>-</sup> </td>
+	<td></td>
+	<th><span class="rouge">&nbsp;&nbsp;&nbsp;S<sup>2-</sup>&nbsp;&nbsp;&nbsp;</span></th>
+	<td>Ion sulfure</td>
+	<td>S + 2e<sup>-</sup> --->S<sup>2-</sup> </td>
+	</tr>
+</table></center>
+<div id = "Part2">
+<h2> <souligne3>2) Les cations: </souligne3></h2></div>
+<center><table>
+	<tr>
+	<th><span class="rouge">&nbsp;&nbsp;&nbsp;H<sup>+</sup>&nbsp;&nbsp;&nbsp;</span></th>
+	<td>Proton</td>
+	<td>H  --->H<sup>+</sup> + e<sup>-</sup> </td>
+	<td></td>
+	<th><span class="rouge">&nbsp;&nbsp;&nbsp;Cu<sup>2+</sup>&nbsp;&nbsp;&nbsp;</span></th>
+	<td>Ion cuivreux</td>
+	<td>Cu  --->Cu<sup>2+</sup> + 2e<sup>-</sup> </td>
+	</tr>
+	<tr>
+	<th><span class="rouge">&nbsp;&nbsp;&nbsp;Na<sup>+</sup>&nbsp;&nbsp;&nbsp;</span></th>
+	<td>Ion sodium</td>
+	<td>Na  --->Na<sup>+</sup> + e<sup>-</sup> </td>
+	<td></td>
+	<th><span class="rouge">&nbsp;&nbsp;&nbsp;Zn<sup>2+</sup>&nbsp;&nbsp;&nbsp;</span></th>
+	<td>Ion zinc</td>
+	<td>Zn  --->Zn<sup>2+</sup> + 2e<sup>-</sup> </td>
+	</tr>
+	<tr>
+	<th><span class="rouge">&nbsp;&nbsp;&nbsp;K<sup>+</sup>&nbsp;&nbsp;&nbsp;</span></th>
+	<td>Ion potassium</td>
+	<td>K  --->K<sup>+</sup> + e<sup>-</sup> </td>
+	<td></td>
+	<th><span class="rouge">&nbsp;&nbsp;&nbsp;Fe<sup>3+</sup>&nbsp;&nbsp;&nbsp;</span></th>
+	<td>Ion ferrique</td>
+	<td>Fe  --->Fe<sup>3+</sup> + 3e<sup>-</sup> </td>
+	</tr>
+	<tr>
+	<th><span class="rouge">&nbsp;&nbsp;&nbsp;Fe<sup>2+</sup>&nbsp;&nbsp;&nbsp;</span></th>
+	<td>Ion ferreux</td>
+	<td>Fe  --->Fe<sup>2+</sup> + 2e<sup>-</sup> </td>
+	<td></td>
+	<th><span class="rouge">&nbsp;&nbsp;&nbsp;Al<sup>3+</sup>&nbsp;&nbsp;&nbsp;</span></th>
+	<td>Ion aluminium</td>
+	<td>Al  --->Al<sup>3+</sup> + 3e<sup>-</sup> </td>
+	</tr>
+</table></center><br><br>
+<center><sommaire><a href= "Ion_action.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<div id = "Part3">
+<h2> <souligne>III) Les ions polyatomiques: </souligne></h2></div>
+<h3>
+Un ion polyatomique est un édifice chimique électriquement chargé formé de <span class="rouge">plusieurs atomes</span> liés entre eux par des 
+liaisons de <span class="rouge">covalence</span>.
+</h3>
+<div id = "Part3">
+<h2> <souligne3>1) Les anions: </souligne3></h2></div>
+<center><table>
+	<tr>
+	<th><span class="rouge">&nbsp;&nbsp;&nbsp;OH<sup>-</sup>&nbsp;&nbsp;&nbsp;</span></th>
+	<td>Ion hydroxyde</td>
+	<td></td>
+	<th><span class="rouge">&nbsp;&nbsp;&nbsp;MnO<sub>4</sub><sup>-</sup>&nbsp;&nbsp;&nbsp;</span></th>
+	<td>Ion permanganate</td>
+	</tr>
+	<tr>
+	<th><span class="rouge">&nbsp;&nbsp;&nbsp;NO<sub>3</sub><sup>-</sup>&nbsp;&nbsp;&nbsp;</span></th>
+	<td>Ion nitrate</td>
+	<td></td>
+	<th><span class="rouge">&nbsp;&nbsp;&nbsp;SO<sub>4</sub><sup>2-</sup>&nbsp;&nbsp;&nbsp;</span></th>
+	<td>Ion sulfate</td>
+	</tr>
+	</tr>
+	<tr>
+	<th><span class="rouge">&nbsp;&nbsp;&nbsp;CO<sub>3</sub><sup>2-</sup>&nbsp;&nbsp;&nbsp;</span></th>
+	<td>Ion carbonate</td>
+	<td></td>
+	<th>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</th>
+	<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+	</tr>
+</table></center>
+<div id = "Part3">
+<h2> <souligne3>2) Les cations: </souligne3></h2></div>
+<center><table>
+	<tr>
+	<th><span class="rouge">&nbsp;&nbsp;&nbsp;H<sub>3</sub>O<sup>+</sup>&nbsp;&nbsp;&nbsp;</span></th>
+	<td>Ion hydronium</td>
+	<td></td>
+	<th><span class="rouge">&nbsp;&nbsp;&nbsp;NH<sub>4</sub><sup>+</sup>&nbsp;&nbsp;&nbsp;</span></th>
+	<td>Ion ammonium</td>
+	</tr>
+</table></center><br><br>
+<center><sommaire><a href= "Ion_action.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<div id = "Part4">
+<h2> <souligne>IV) Les édifices ioniques: </souligne></h2></div>
+<h3>
+Ce sont des composés formés par l’assemblage de plusieurs <span class="rouge">ions</span>.<br>
+Le nombre d’ions de chaque espèce est tel que les charges s’équilibrent pour donner un composé ionique neutre 
+globalement. Les composés ioniques sont formés de <span class="rouge">motifs élémentaires</span> placés côte à côte et dont l’ensemble 
+constitue un <span class="rouge">cristal</span>.<br>
+Il n'y a plus de liaisons covalentes, les ions de charges opposées s'attirent mutuellement.
+</h3>
+<center><table>
+	<tr>
+	<td><img  src="images/cristal_ionique.jpg" alt="cristal_ionique.jpg" id="cristal_ionique"></td>
+	</tr>
+</table></center><br><br>
+<center><sommaire><a href= "Ion_action.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<div id = "Part8">
+<h2> <souligne>V) Exercices: </souligne></h2>
+<rouge>Conseil: regarde la vidéo ci-dessous par e-prof  .</rouge><br>
+<a href="https://www.youtube.com/watch?v=1311I5KB2i4&list=PLfhwM6-fGWEGIGS0MLvbkKKtSxyz1Vjf7&index=7&t=0s" title="Les ions – Anions et Cations  " target="_blank">Vidéo : Les ions – Anions et Cations  : ( 2 min 40 )</a><br><br>
+<h2> <souligne3>1) Exercice N°1: </souligne3></h2></div>
+<center><p class="consigne"><U>Exercice N°1: </U>Compléter le tableau en cochant les cases qui correspondent à la réalité.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction_tableau()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_ion.html#aide_ion_2')" type="button">
+</p></center>
+<center><table>
+	<caption>Atomes, ions ou molécules ?</caption>
+	<tbody>
+	<tr>
+	<th>&nbsp;&nbsp;&nbsp;</th>
+	<th>Atome</th> 
+	<th>Cation</th>
+	<th>Anion</th>
+	<th>Molécule</th>
+	</tr>
+	<tr>
+	<th>Cl<sup>-</sup></th>
+	<td><input name="Clat" type="checkbox" id="Clat"></td>
+	<td><input name="Clca" type="checkbox" id="Clca"></td>
+	<td><input name="Clan" type="checkbox" id="Clan"></td>
+	<td><input name="Clmo" type="checkbox" id="Clmo"></td>
+	</tr>
+	<tr>
+	<th>SO<sub>4</sub><sup>2-</sup></th>
+	<td><input name="SOat" type="checkbox" id="SOat"></td>
+	<td><input name="SOca" type="checkbox" id="SOca"></td>
+	<td><input name="SOan" type="checkbox" id="SOan"></td>
+	<td><input name="SOmo" type="checkbox" id="SOmo"></td>
+	</tr>
+	<tr>
+	<th>CH<sub>4</sub></th>
+	<td><input name="CHat" type="checkbox" id="CHat"></td>
+	<td><input name="CHca" type="checkbox" id="CHca"></td>
+	<td><input name="CHan" type="checkbox" id="CHan"></td>
+	<td><input name="CHmo" type="checkbox" id="CHmo"></td>
+	</tr>
+	<tr>
+	<th>H</th>
+	<td><input name="Hat" type="checkbox" id="Hat"></td>
+	<td><input name="Hca" type="checkbox" id="Hca"></td>
+	<td><input name="Han" type="checkbox" id="Han"></td>
+	<td><input name="Hmo" type="checkbox" id="Hmo"></td>
+	</tr>
+	<tr>
+	<th>Cu</th>
+	<td><input name="Cuat" type="checkbox" id="Cuat"></td>
+	<td><input name="Cuca" type="checkbox" id="Cuca"></td>
+	<td><input name="Cuan" type="checkbox" id="Cuan"></td>
+	<td><input name="Cumo" type="checkbox" id="Cumo"></td>
+	</tr>
+	<tr>
+	<th>Ba<sup>2+</sup></th>
+	<td><input name="Baat" type="checkbox" id="Baat"></td>
+	<td><input name="Baca" type="checkbox" id="Baca"></td>
+	<td><input name="Baan" type="checkbox" id="Baan"></td>
+	<td><input name="Bamo" type="checkbox" id="Bamo"></td>
+	</tr>
+	<tr>
+	<th>O<sub>2</sub></th>
+	<td><input name="O2at" type="checkbox" id="O2at"></td>
+	<td><input name="O2ca" type="checkbox" id="O2ca"></td>
+	<td><input name="O2an" type="checkbox" id="O2an"></td>
+	<td><input name="O2mo" type="checkbox" id="O2mo"></td>
+	</tr>
+	<tr>
+	<th>CO<sub>2</sub></th>
+	<td><input name="COat" type="checkbox" id="COat"></td>
+	<td><input name="COca" type="checkbox" id="COca"></td>
+	<td><input name="COan" type="checkbox" id="COan"></td>
+	<td><input name="COmo" type="checkbox" id="COmo"></td>
+	</tr>
+	</tbody>
+</table></center><br><br>
+<center><sommaire><a href= "Ion_action.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<div id = "Part9">
+<h2> <souligne3>2) Exercice N°2: </souligne3></h2></div>
+<center><p class="consigne"><U>Exercice N°2: </U>Compléter le tableau en cochant les cases qui correspondent à la réalité.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction_tableau2()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_ion.html#aide_ion_3')" type="button">
+</p></center>
+<form name="form2">
+<center><table>
+	<caption>Cation, anion, ions mono ou polyatomique ?</caption>
+	<tbody>
+	<tr>
+	<th>&nbsp;&nbsp;&nbsp;</th>
+	<th>Cation</th> 
+	<th>Anion</th>
+	<th>Ion monoatomique</th>
+	<th>Ion polyatomique</th>
+	</tr>
+	<tr>
+	<th>Ca<sup>2+</sup></th>
+	<td><input type="checkbox" ></td>
+	<td><input type="checkbox" ></td>
+	<td><input type="checkbox"></td>
+	<td><input type="checkbox"></td>
+	</tr>
+	<tr>
+	<th>SO<sub>4</sub><sup>2-</sup></th>
+	<td><input type="checkbox" ></td>
+	<td><input type="checkbox" ></td>
+	<td><input type="checkbox"></td>
+	<td><input type="checkbox"></td>
+	</tr>
+	<tr>
+	<th>Mg<sup>2+</sup></th>
+	<td><input type="checkbox" ></td>
+	<td><input type="checkbox" ></td>
+	<td><input type="checkbox"></td>
+	<td><input type="checkbox"></td>
+	</tr>
+	<tr>
+	<th>HCO<sub>3</sub><sup>-</sup></th>
+	<td><input type="checkbox" ></td>
+	<td><input type="checkbox" ></td>
+	<td><input type="checkbox"></td>
+	<td><input type="checkbox"></td>
+	</tr>
+	<tr>
+	<th>Na<sup>+</sup></th>
+	<td><input type="checkbox" ></td>
+	<td><input type="checkbox" ></td>
+	<td><input type="checkbox"></td>
+	<td><input type="checkbox"></td>
+	</tr>
+	<tr>
+	<th>Cl<sup>-</sup></th>
+	<td><input type="checkbox" ></td>
+	<td><input type="checkbox" ></td>
+	<td><input type="checkbox"></td>
+	<td><input type="checkbox"></td>
+	</tr>
+	<tr>
+	<th>K<sup>+</sup></th>
+	<td><input type="checkbox" ></td>
+	<td><input type="checkbox" ></td>
+	<td><input type="checkbox"></td>
+	<td><input type="checkbox"></td>
+	</tr>
+	<tr>
+	<th>NO<sub>3</sub><sup>-</sup></th>
+	<td><input type="checkbox" ></td>
+	<td><input type="checkbox" ></td>
+	<td><input type="checkbox"></td>
+	<td><input type="checkbox"></td>
+	</tr>
+	<tr>
+	<th>Be<sup>2+</sup></th>
+	<td><input type="checkbox" ></td>
+	<td><input type="checkbox" ></td>
+	<td><input type="checkbox"></td>
+	<td><input type="checkbox"></td>
+	</tr>
+	<tr>
+	<th>Br<sup>-</sup></th>
+	<td><input type="checkbox" ></td>
+	<td><input type="checkbox" ></td>
+	<td><input type="checkbox"></td>
+	<td><input type="checkbox"></td>
+	</tr>
+	</tbody>
+</table></center></form><br><br>
+<center><sommaire><a href= "Ion_action.html#Part0">Retour au sommaire</a></sommaire><br></center><br><br><br><br><br><br><br>
+<script>
+var lesflacons= {
+	SulfateCuII:	document.querySelector("#flaconT1"),
+	Vider:			document.querySelector("#vider"),
+	LameFeor:		document.querySelector("#LameFeorigine"),
+	LameFe:			document.querySelector("#LameFe"),
+	}
+
+lesflacons.SulfateCuII.addEventListener("click", function () {
+	LiquideT1.style.display = "block";
+	LiquideT5.style.display = "none";
+	reactFe.style.display = "none";
+	reactAl.style.display = "none";
+	sol= "CuSO4";
+	remplibecher();
+})
+
+lesflacons.Vider.addEventListener("click", function () {
+   	LiquideT1.style.display = "none";
+	LiquideT5.style.display = "none";
+	LameFe.style.display = "none";
+	reactFe.style.display = "none";
+	reactAl.style.display = "none";
+	sol ="";
+	lame = "";
+})
+
+lesflacons.LameFeor.addEventListener("click", function () {
+	LameFe.style.display = "block";
+	reactFe.style.display = "none";
+	reactAl.style.display = "none";
+	lame = "Fe";
+	remplibecher();
+})
+
+function remplibecher()
+{	reactFe.style.display = "none";	reactAl.style.display = "none";	
+if ((sol == "CuSO4") && (lame == "Fe"))	
+{setTimeout(function()	
+{ ((reactFe.style.display = "block") && (LiquideT1.style.display = "none") 	&& 
+(LiquideT5.style.display = "block")) }, 3000);	}	}
+
+
+	
+ 
+</script>
+
+
+
+</body>
+
+
+</html>

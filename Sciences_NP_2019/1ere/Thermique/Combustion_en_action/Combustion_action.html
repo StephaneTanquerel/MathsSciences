@@ -1,0 +1,1387 @@
+﻿<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html lang="fr">
+<?xml version="1.0" encoding="utf-8"?> 
+<head>
+ <meta charset="utf-8" />
+        <link rel="stylesheet" href="Stylecombustion.css" />
+  <title>Combustion du carbone et des hydrocarbures.</title>
+
+  <script type="text/javascript">
+   
+  function OnDragStart (target, evt)
+    {
+      evt.dataTransfer.effectAllowed = "copy";
+      evt.dataTransfer.setData("IdElement", target.id);
+      return false;
+    } 
+    function OnDropTarget (target, evt) {
+      var id = evt.dataTransfer.getData("IdElement");
+      evt.dataTransfer.dropEffect = "copy";
+      target.replaceChild(document.getElementById(id).cloneNode(true), target.childNodes[0]);
+      evt.preventDefault();
+      return false;  
+    }
+    function OnDropTargetOutils (target, evt){
+    	var image = new Image();
+    	image.src = localStorage.getItem('SrcCarte');
+    	image.id = localStorage.getItem('IdCarte');
+     	target.replaceChild(image, target.childNodes[0]);
+      	evt.preventDefault();
+      	return false;  
+    } 
+  
+function OuvrirFenetre(page) 
+	{
+	window.open(page,"popup","scrollbars=yes,left=50,width=400,height=500,");
+	}
+function fermer() { 
+	opener=self; 
+	self.close(); 
+	} 
+  
+function FuncBtnOver(Btn){
+if (Btn.className != 'FuncButtonDown'){Btn.className = 'FuncButtonUp';}
+}
+function FuncBtnOut(Btn){
+Btn.className = 'FuncButton';
+}
+function FuncBtnDown(Btn){
+Btn.className = 'FuncButtonDown';
+}
+function noVirgule(obj)
+{
+obj.value=obj.value.replace(/,/g,'.');
+obj.value=obj.value.replace(/ /g,'');
+}
+
+function correction1(){
+		if (document.form1.elements[0].value == "O") {document.form1.elements[0].style.color ="black"}
+		else {document.form1.elements[0].style.color ="red"};
+		if (document.form1.elements[1].value == 2) {document.form1.elements[1].style.color ="black"}
+		else {document.form1.elements[1].style.color ="red"};
+		if (document.form1.elements[2].value == "CO") {document.form1.elements[2].style.color ="black"}
+		else {document.form1.elements[2].style.color ="red"};
+		if (document.form1.elements[3].value == 2) {document.form1.elements[3].style.color ="black"}
+		else {document.form1.elements[3].style.color ="red"};
+		if (document.form1.elements[4].value == "H") {document.form1.elements[4].style.color ="black"}
+		else {document.form1.elements[4].style.color ="red"};
+		if (document.form1.elements[5].value == 2) {document.form1.elements[5].style.color ="black"}
+		else {document.form1.elements[5].style.color ="red"};
+		if (document.form1.elements[6].value == "O") {document.form1.elements[6].style.color ="black"}
+		else {document.form1.elements[6].style.color ="red"};
+		if ((document.form1.elements[0].value == "O") && (document.form1.elements[1].value == 2)
+		&& (document.form1.elements[2].value == "CO") && (document.form1.elements[3].value == 2)
+		&& (document.form1.elements[4].value == "H") && (document.form1.elements[5].value == 2)
+		&& (document.form1.elements[6].value == "O")){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}	
+function correction2(){
+		if (document.form2.elements[0].value == 1) {document.form2.elements[0].style.color ="black"}
+		else {document.form2.elements[0].style.color ="red"};
+		if (document.form2.elements[1].value == 1) {document.form2.elements[1].style.color ="black"}
+		else {document.form2.elements[1].style.color ="red"};
+		if (document.form2.elements[2].value == 4) {document.form2.elements[2].style.color ="black"}
+		else {document.form2.elements[2].style.color ="red"};
+		if (document.form2.elements[3].value == 2) {document.form2.elements[3].style.color ="black"}
+		else {document.form2.elements[3].style.color ="red"};
+		if (document.form2.elements[4].value == 2) {document.form2.elements[4].style.color ="black"}
+		else {document.form2.elements[4].style.color ="red"};
+		if (document.form2.elements[5].value == 3) {document.form2.elements[5].style.color ="black"}
+		else {document.form2.elements[5].style.color ="red"};
+		if (document.form2.elements[6].value == "r2") {document.form2.elements[6].style.color ="black"}
+		else {document.form2.elements[6].style.color ="red"};
+		if ((document.form2.elements[0].value == 1) && (document.form2.elements[1].value == 1) 
+		&& (document.form2.elements[2].value == 4) && (document.form2.elements[3].value == 2) 
+		&& (document.form2.elements[4].value == 2) && (document.form2.elements[5].value == 3)
+		&& (document.form2.elements[6].value == "r2")) {
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}	
+function correction3(){
+		if (document.form3.elements[0].value == 2) {document.form3.elements[0].style.color ="black"}
+		else {document.form3.elements[0].style.color ="red"};
+		if (document.form3.elements[1].value == 1) {document.form3.elements[1].style.color ="black"}
+		else {document.form3.elements[1].style.color ="red"};
+		if (document.form3.elements[2].value == 2) {document.form3.elements[2].style.color ="black"}
+		else {document.form3.elements[2].style.color ="red"};
+		if (document.form3.elements[3].value == 2) {document.form3.elements[3].style.color ="black"}
+		else {document.form3.elements[3].style.color ="red"};
+		if (document.form3.elements[4].value == 1) {document.form3.elements[4].style.color ="black"}
+		else {document.form3.elements[4].style.color ="red"};
+		if (document.form3.elements[5].value == 1) {document.form3.elements[5].style.color ="black"}
+		else {document.form3.elements[5].style.color ="red"};
+		if (document.form3.elements[6].value == 1) {document.form3.elements[6].style.color ="black"}
+		else {document.form3.elements[6].style.color ="red"};
+		if (document.form3.elements[7].value == 3) {document.form3.elements[7].style.color ="black"}
+		else {document.form3.elements[7].style.color ="red"};
+		if (document.form3.elements[8].value == 4) {document.form3.elements[8].style.color ="black"}
+		else {document.form3.elements[8].style.color ="red"};
+		if (document.form3.elements[9].value == 1) {document.form3.elements[9].style.color ="black"}
+		else {document.form3.elements[9].style.color ="red"};
+		if (document.form3.elements[10].value == 4) {document.form3.elements[10].style.color ="black"}
+		else {document.form3.elements[10].style.color ="red"};
+		if (document.form3.elements[11].value == 2) {document.form3.elements[11].style.color ="black"}
+		else {document.form3.elements[11].style.color ="red"};
+		if (document.form3.elements[12].value == 1) {document.form3.elements[12].style.color ="black"}
+		else {document.form3.elements[12].style.color ="red"};
+		if (document.form3.elements[13].value == 4) {document.form3.elements[13].style.color ="black"}
+		else {document.form3.elements[13].style.color ="red"};
+		if (document.form3.elements[14].value == 1) {document.form3.elements[14].style.color ="black"}
+		else {document.form3.elements[14].style.color ="red"};
+		if ((document.form3.elements[0].value == 2) && (document.form3.elements[1].value == 1)
+		&& (document.form3.elements[2].value == 2) && (document.form3.elements[3].value == 2)
+		&& (document.form3.elements[4].value == 1) && (document.form3.elements[5].value == 1)
+		&& (document.form3.elements[6].value == 1) && (document.form3.elements[7].value == 3)
+		&& (document.form3.elements[8].value == 4) && (document.form3.elements[9].value == 1)
+		&& (document.form3.elements[10].value == 4) && (document.form3.elements[11].value == 2)
+		&& (document.form3.elements[12].value == 1) && (document.form3.elements[13].value == 4)
+		&& (document.form3.elements[14].value == 1))
+		{	alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}	
+function correction4(){
+		if (document.form4.elements[0].value == "r14") {document.form4.elements[0].style.color ="black"}
+		else {document.form4.elements[0].style.color ="red"};
+		if (document.form4.elements[1].value == "r12") {document.form4.elements[1].style.color ="black"}
+		else {document.form4.elements[1].style.color ="red"};
+		if (document.form4.elements[2].value == 5) {document.form4.elements[2].style.color ="black"}
+		else {document.form4.elements[2].style.color ="red"};
+		if (document.form4.elements[3].value == "O") {document.form4.elements[3].style.color ="black"}
+		else {document.form4.elements[3].style.color ="red"};
+		if (document.form4.elements[4].value == 2) {document.form4.elements[4].style.color ="black"}
+		else {document.form4.elements[4].style.color ="red"};
+		if (document.form4.elements[5].value == 4) {document.form4.elements[5].style.color ="black"}
+		else {document.form4.elements[5].style.color ="red"};
+		if (document.form4.elements[6].value == "H") {document.form4.elements[6].style.color ="black"}
+		else {document.form4.elements[6].style.color ="red"};
+		if (document.form4.elements[7].value == 2) {document.form4.elements[7].style.color ="black"}
+		else {document.form4.elements[7].style.color ="red"};
+		if (document.form4.elements[8].value == "O") {document.form4.elements[8].style.color ="black"}
+		else {document.form4.elements[8].style.color ="red"};
+		if (document.form4.elements[9].value == 3) {document.form4.elements[9].style.color ="black"}
+		else {document.form4.elements[9].style.color ="red"};
+		if (document.form4.elements[10].value == "CO") {document.form4.elements[10].style.color ="black"}
+		else {document.form4.elements[10].style.color ="red"};
+		if (document.form4.elements[11].value == 2) {document.form4.elements[11].style.color ="black"}
+		else {document.form4.elements[11].style.color ="red"};
+		if ((document.form4.elements[0].value == "r14") && (document.form4.elements[1].value == "r12")
+		&& (document.form4.elements[2].value == 5) && (document.form4.elements[3].value == "O")
+		&& (document.form4.elements[4].value == 2) && (document.form4.elements[5].value == 4)
+		&& (document.form4.elements[6].value == "H") && (document.form4.elements[7].value == 2)
+		&& (document.form4.elements[8].value == "O") && (document.form4.elements[9].value == 3)
+		&& (document.form4.elements[10].value == "CO") && (document.form4.elements[11].value == 2))
+		{	alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}	
+function correction5(){
+		if (document.form5.elements[0].value == 1) {document.form5.elements[0].style.color ="black"}
+		else {document.form5.elements[0].style.color ="red"};
+		if (document.form5.elements[1].value == 2) {document.form5.elements[1].style.color ="black"}
+		else {document.form5.elements[1].style.color ="red"};
+		if (document.form5.elements[2].value == 1) {document.form5.elements[2].style.color ="black"}
+		else {document.form5.elements[2].style.color ="red"};
+		if (document.form5.elements[3].value == 2) {document.form5.elements[3].style.color ="black"}
+		else {document.form5.elements[3].style.color ="red"};
+		if (document.form5.elements[4].value == 1) {document.form5.elements[4].style.color ="black"}
+		else {document.form5.elements[4].style.color ="red"};
+		if (document.form5.elements[5].value == 2) {document.form5.elements[5].style.color ="black"}
+		else {document.form5.elements[5].style.color ="red"};
+		if (document.form5.elements[6].value == 1) {document.form5.elements[6].style.color ="black"}
+		else {document.form5.elements[6].style.color ="red"};
+		if (document.form5.elements[7].value == 2) {document.form5.elements[7].style.color ="black"}
+		else {document.form5.elements[7].style.color ="red"};
+		if (document.form5.elements[8].value == 16) {document.form5.elements[8].style.color ="black"}
+		else {document.form5.elements[8].style.color ="red"};
+		if (document.form5.elements[9].value == 64) {document.form5.elements[9].style.color ="black"}
+		else {document.form5.elements[9].style.color ="red"};
+		if (document.form5.elements[10].value == 44) {document.form5.elements[10].style.color ="black"}
+		else {document.form5.elements[10].style.color ="red"};
+		if (document.form5.elements[11].value == 36) {document.form5.elements[11].style.color ="black"}
+		else {document.form5.elements[11].style.color ="red"};
+		if (document.form5.elements[12].value == 80) {document.form5.elements[12].style.color ="black"}
+		else {document.form5.elements[12].style.color ="red"};
+		if (document.form5.elements[13].value == 80) {document.form5.elements[13].style.color ="black"}
+		else {document.form5.elements[13].style.color ="red"};
+		if ((document.form5.elements[0].value == 1) && (document.form5.elements[1].value == 2)
+		&& (document.form5.elements[2].value == 1) && (document.form5.elements[3].value == 2)
+		&& (document.form5.elements[4].value == 1) && (document.form5.elements[5].value == 2)
+		&& (document.form5.elements[6].value == 1) && (document.form5.elements[7].value == 2)
+		&& (document.form5.elements[8].value == 16) && (document.form5.elements[9].value == 64)
+		&& (document.form5.elements[10].value == 44) && (document.form5.elements[11].value == 36)
+		&& (document.form5.elements[12].value == 80) && (document.form5.elements[13].value == 80)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction6(){
+		if (document.form6.elements[0].value == 1) {document.form6.elements[0].style.color ="black"}
+		else {document.form6.elements[0].style.color ="red"};
+		if (document.form6.elements[1].value == 1) {document.form6.elements[1].style.color ="black"}
+		else {document.form6.elements[1].style.color ="red"};
+		if (document.form6.elements[2].value == 1) {document.form6.elements[2].style.color ="black"}
+		else {document.form6.elements[2].style.color ="red"};
+		if (document.form6.elements[3].value == 1) {document.form6.elements[3].style.color ="black"}
+		else {document.form6.elements[3].style.color ="red"};
+		if (document.form6.elements[4].value == 1) {document.form6.elements[4].style.color ="black"}
+		else {document.form6.elements[4].style.color ="red"};
+		if (document.form6.elements[5].value == 2) {document.form6.elements[5].style.color ="black"}
+		else {document.form6.elements[5].style.color ="red"};
+		if (document.form6.elements[6].value == 1) {document.form6.elements[6].style.color ="black"}
+		else {document.form6.elements[6].style.color ="red"};
+		if (document.form6.elements[7].value == 2) {document.form6.elements[7].style.color ="black"}
+		else {document.form6.elements[7].style.color ="red"};
+		if (document.form6.elements[8].value == 1) {document.form6.elements[8].style.color ="black"}
+		else {document.form6.elements[8].style.color ="red"};
+		if (document.form6.elements[9].value == 2) {document.form6.elements[9].style.color ="black"}
+		else {document.form6.elements[9].style.color ="red"};
+		if (document.form6.elements[10].value == 1) {document.form6.elements[10].style.color ="black"}
+		else {document.form6.elements[10].style.color ="red"};
+		if (document.form6.elements[11].value == 1) {document.form6.elements[11].style.color ="black"}
+		else {document.form6.elements[11].style.color ="red"};
+		if (document.form6.elements[12].value == 2) {document.form6.elements[12].style.color ="black"}
+		else {document.form6.elements[12].style.color ="red"};
+		if ((document.form6.elements[0].value == 1) && (document.form6.elements[1].value == 1)
+		&& (document.form6.elements[2].value == 1) && (document.form6.elements[3].value == 1)
+		&& (document.form6.elements[4].value == 1) && (document.form6.elements[5].value == 2)
+		&& (document.form6.elements[6].value == 1) && (document.form6.elements[7].value == 2)
+		&& (document.form6.elements[8].value == 1) && (document.form6.elements[9].value == 2)
+		&& (document.form6.elements[10].value == 1) && (document.form6.elements[11].value == 1)
+		&& (document.form6.elements[12].value == 2)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction7(){
+		if (document.form7.elements[0].value == "Na") {document.form7.elements[0].style.color ="black"}
+		else {document.form7.elements[0].style.color ="red"};
+		if (document.form7.elements[1].value == "sodium") {document.form7.elements[1].style.color ="black"}
+		else {document.form7.elements[1].style.color ="red"};
+		if (document.form7.elements[2].value == "Cl") {document.form7.elements[2].style.color ="black"}
+		else {document.form7.elements[2].style.color ="red"};
+		if (document.form7.elements[3].value == "chlore") {document.form7.elements[3].style.color ="black"}
+		else {document.form7.elements[3].style.color ="red"};
+		if (document.form7.elements[4].value == "O") {document.form7.elements[4].style.color ="black"}
+		else {document.form7.elements[4].style.color ="red"};
+		if (document.form7.elements[5].value == "oxygène") {document.form7.elements[5].style.color ="black"}
+		else {document.form7.elements[5].style.color ="red"};
+		if ((document.form7.elements[0].value == "Na") && (document.form7.elements[1].value == "sodium")
+		&& (document.form7.elements[2].value == "Cl") && (document.form7.elements[3].value == "chlore")
+		&& (document.form7.elements[4].value == "O") && ((document.form7.elements[5].value == "oxygène") 
+		|| (document.form7.elements[5].value == "oxygene"))){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction8(){
+		if (document.form8.elements[0].value == 1) {document.form8.elements[0].style.color ="black"}
+		else {document.form8.elements[0].style.color ="red"};
+		if (document.form8.elements[1].value == 23) {document.form8.elements[1].style.color ="black"}
+		else {document.form8.elements[1].style.color ="red"};
+		if (document.form8.elements[2].value == 1) {document.form8.elements[2].style.color ="black"}
+		else {document.form8.elements[2].style.color ="red"};
+		if (document.form8.elements[3].value == 35.5) {document.form8.elements[3].style.color ="black"}
+		else {document.form8.elements[3].style.color ="red"};
+		if (document.form8.elements[4].value == 1) {document.form8.elements[4].style.color ="black"}
+		else {document.form8.elements[4].style.color ="red"};
+		if (document.form8.elements[5].value == 16) {document.form8.elements[5].style.color ="black"}
+		else {document.form8.elements[5].style.color ="red"};
+		if (document.form8.elements[6].value == 23) {document.form8.elements[6].style.color ="black"}
+		else {document.form8.elements[6].style.color ="red"};
+		if (document.form8.elements[7].value == 35.5) {document.form8.elements[7].style.color ="black"}
+		else {document.form8.elements[7].style.color ="red"};
+		if (document.form8.elements[8].value == 16) {document.form8.elements[8].style.color ="black"}
+		else {document.form8.elements[8].style.color ="red"};
+		if (document.form8.elements[9].value == 74.5) {document.form8.elements[9].style.color ="black"}
+		else {document.form8.elements[9].style.color ="red"};
+		if ((document.form8.elements[0].value == 1) && (document.form8.elements[1].value == 23)
+		&& (document.form8.elements[2].value == 1) && (document.form8.elements[3].value == 35.5) 
+		&& (document.form8.elements[4].value == 1) && (document.form8.elements[5].value == 16)
+		&& (document.form8.elements[6].value == 23) && (document.form8.elements[7].value == 35.5) 
+		&& (document.form8.elements[8].value == 16) && (document.form8.elements[9].value == 74.5)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction9(){
+		if (document.form9.elements[0].value == 2) {document.form9.elements[0].style.color ="black"}
+		else {document.form9.elements[0].style.color ="red"};
+		if (document.form9.elements[1].value == 1) {document.form9.elements[1].style.color ="black"}
+		else {document.form9.elements[1].style.color ="red"};
+		if (document.form9.elements[2].value == 1) {document.form9.elements[2].style.color ="black"}
+		else {document.form9.elements[2].style.color ="red"};
+		if (document.form9.elements[3].value == 1) {document.form9.elements[3].style.color ="black"}
+		else {document.form9.elements[3].style.color ="red"};
+		if (document.form9.elements[4].value == 1) {document.form9.elements[4].style.color ="black"}
+		else {document.form9.elements[4].style.color ="red"};
+		if (document.form9.elements[5].value == "dichlore") {document.form9.elements[5].style.color ="black"}
+		else {document.form9.elements[5].style.color ="red"};
+		if (document.form9.elements[6].value == "Cl") {document.form9.elements[6].style.color ="black"}
+		else {document.form9.elements[6].style.color ="red"};
+		if (document.form9.elements[7].value == 2) {document.form9.elements[7].style.color ="black"}
+		else {document.form9.elements[7].style.color ="red"};
+		if ((document.form9.elements[0].value == 2) && (document.form9.elements[1].value == 1)
+		&& (document.form9.elements[2].value == 1) && (document.form9.elements[3].value == 1)
+		&& (document.form9.elements[4].value == 1) && (document.form9.elements[5].value == "dichlore")
+		&& (document.form9.elements[6].value == "Cl") && (document.form9.elements[7].value == 2)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction10(){
+		if (document.form10.elements[0].value == 2) {document.form10.elements[0].style.color ="black"}
+		else {document.form10.elements[0].style.color ="red"};
+		if (document.form10.elements[1].value == 2) {document.form10.elements[1].style.color ="black"}
+		else {document.form10.elements[1].style.color ="red"};
+		if (document.form10.elements[2].value == 1) {document.form10.elements[2].style.color ="black"}
+		else {document.form10.elements[2].style.color ="red"};
+		if (document.form10.elements[3].value == 0.25) {document.form10.elements[3].style.color ="black"}
+		else {document.form10.elements[3].style.color ="red"};
+		if (document.form10.elements[4].value == 0.5) {document.form10.elements[4].style.color ="black"}
+		else {document.form10.elements[4].style.color ="red"};
+		if (document.form10.elements[5].value == 0.25) {document.form10.elements[5].style.color ="black"}
+		else {document.form10.elements[5].style.color ="red"};
+		if (document.form10.elements[6].value == 2) {document.form10.elements[6].style.color ="black"}
+		else {document.form10.elements[6].style.color ="red"};
+		if (document.form10.elements[7].value == 4) {document.form10.elements[7].style.color ="black"}
+		else {document.form10.elements[7].style.color ="red"};
+		if (document.form10.elements[8].value == 2) {document.form10.elements[8].style.color ="black"}
+		else {document.form10.elements[8].style.color ="red"};
+		if ((document.form10.elements[0].value == 2) && (document.form10.elements[1].value == 2)
+		&& (document.form10.elements[2].value == 1) && (document.form10.elements[3].value == 0.25) 
+		&& (document.form10.elements[4].value == 0.5) && (document.form10.elements[5].value == 0.25)
+		&& (document.form10.elements[6].value == 2) && (document.form10.elements[7].value == 4) 
+		&& (document.form10.elements[8].value == 2)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction11(){
+		if (document.form11.elements[0].value == 4) {document.form11.elements[0].style.color ="black"}
+		else {document.form11.elements[0].style.color ="red"};
+		if (document.form11.elements[1].value == 4) {document.form11.elements[1].style.color ="black"}
+		else {document.form11.elements[1].style.color ="red"};
+		if (document.form11.elements[2].value == 1640) {document.form11.elements[2].style.color ="black"}
+		else {document.form11.elements[2].style.color ="red"};
+		if (document.form11.elements[3].value == 2) {document.form11.elements[3].style.color ="black"}
+		else {document.form11.elements[3].style.color ="red"};
+		if (document.form11.elements[4].value == 2) {document.form11.elements[4].style.color ="black"}
+		else {document.form11.elements[4].style.color ="red"};
+		if (document.form11.elements[5].value == 988) {document.form11.elements[5].style.color ="black"}
+		else {document.form11.elements[5].style.color ="red"};
+		if (document.form11.elements[6].value == 2) {document.form11.elements[6].style.color ="black"}
+		else {document.form11.elements[6].style.color ="red"};
+		if (document.form11.elements[7].value == 2) {document.form11.elements[7].style.color ="black"}
+		else {document.form11.elements[7].style.color ="red"};
+		if (document.form11.elements[8].value == 1598) {document.form11.elements[8].style.color ="black"}
+		else {document.form11.elements[8].style.color ="red"};
+		if (document.form11.elements[9].value == 4) {document.form11.elements[9].style.color ="black"}
+		else {document.form11.elements[9].style.color ="red"};
+		if (document.form11.elements[10].value == 4) {document.form11.elements[10].style.color ="black"}
+		else {document.form11.elements[10].style.color ="red"};
+		if (document.form11.elements[11].value == 1840) {document.form11.elements[11].style.color ="black"}
+		else {document.form11.elements[11].style.color ="red"};
+		if (document.form11.elements[12].value == 1640) {document.form11.elements[12].style.color ="black"}
+		else {document.form11.elements[12].style.color ="red"};
+		if (document.form11.elements[13].value == 988) {document.form11.elements[13].style.color ="black"}
+		else {document.form11.elements[13].style.color ="red"};
+		if (document.form11.elements[14].value == 1598) {document.form11.elements[14].style.color ="black"}
+		else {document.form11.elements[14].style.color ="red"};
+		if (document.form11.elements[15].value == 1840) {document.form11.elements[15].style.color ="black"}
+		else {document.form11.elements[15].style.color ="red"};
+		if (document.form11.elements[16].value == 2628) {document.form11.elements[16].style.color ="black"}
+		else {document.form11.elements[16].style.color ="red"};
+		if (document.form11.elements[17].value == 3438) {document.form11.elements[17].style.color ="black"}
+		else {document.form11.elements[17].style.color ="red"};
+		if (document.form11.elements[18].value == -810) {document.form11.elements[18].style.color ="black"}
+		else {document.form11.elements[18].style.color ="red"};
+		if ((document.form11.elements[0].value == 4) && (document.form11.elements[1].value == 4)
+		&& (document.form11.elements[2].value == 1640) && (document.form11.elements[3].value == 2) 
+		&& (document.form11.elements[4].value == 2) && (document.form11.elements[5].value == 988)
+		&& (document.form11.elements[6].value == 2) && (document.form11.elements[7].value == 2) 
+		&& (document.form11.elements[8].value == 1598) && (document.form11.elements[9].value == 4) 
+		&& (document.form11.elements[10].value == 4) && (document.form11.elements[11].value == 1840)
+		&& (document.form11.elements[12].value == 1640) && (document.form11.elements[13].value == 988)
+		&& (document.form11.elements[14].value == 1598) && (document.form11.elements[15].value == 1840)
+		&& (document.form11.elements[16].value == 2628) && (document.form11.elements[17].value == 3438)
+		&& (document.form11.elements[18].value == -810)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction12(){
+		if (document.form12.elements[0].value == 7) {document.form12.elements[0].style.color ="black"}
+		else {document.form12.elements[0].style.color ="red"};
+		if (document.form12.elements[1].value == 100) {document.form12.elements[1].style.color ="black"}
+		else {document.form12.elements[1].style.color ="red"};
+		if (document.form12.elements[2].value == 0.07) {document.form12.elements[2].style.color ="black"}
+		else {document.form12.elements[2].style.color ="red"};
+		if (document.form12.elements[3].value == 0.07) {document.form12.elements[3].style.color ="black"}
+		else {document.form12.elements[3].style.color ="red"};
+		if (document.form12.elements[4].value == 52.5) {document.form12.elements[4].style.color ="black"}
+		else {document.form12.elements[4].style.color ="red"};
+		if (document.form12.elements[5].value == 8) {document.form12.elements[5].style.color ="black"}
+		else {document.form12.elements[5].style.color ="red"};
+		if (document.form12.elements[6].value == 12) {document.form12.elements[6].style.color ="black"}
+		else {document.form12.elements[6].style.color ="red"};
+		if (document.form12.elements[7].value == 18) {document.form12.elements[7].style.color ="black"}
+		else {document.form12.elements[7].style.color ="red"};
+		if (document.form12.elements[8].value == 1) {document.form12.elements[8].style.color ="black"}
+		else {document.form12.elements[8].style.color ="red"};
+		if (document.form12.elements[9].value == 96) {document.form12.elements[9].style.color ="black"}
+		else {document.form12.elements[9].style.color ="red"};
+		if (document.form12.elements[10].value == 18) {document.form12.elements[10].style.color ="black"}
+		else {document.form12.elements[10].style.color ="red"};
+		if (document.form12.elements[11].value == 114) {document.form12.elements[11].style.color ="black"}
+		else {document.form12.elements[11].style.color ="red"};
+		if (document.form12.elements[12].value == 0.46) {document.form12.elements[12].style.color ="black"}
+		else {document.form12.elements[12].style.color ="red"};
+		if (document.form12.elements[13].value == 114) {document.form12.elements[13].style.color ="black"}
+		else {document.form12.elements[13].style.color ="red"};
+		if (document.form12.elements[14].value == 52.5) {document.form12.elements[14].style.color ="black"}
+		else {document.form12.elements[14].style.color ="red"};
+		if ((document.form12.elements[0].value == 7) && (document.form12.elements[1].value == 100)
+		&& (document.form12.elements[2].value == 0.07) && (document.form12.elements[3].value == 0.07) 
+		&& (document.form12.elements[4].value == 52.5) && (document.form12.elements[5].value == 8)
+		&& (document.form12.elements[6].value == 12) && (document.form12.elements[7].value == 18) 
+		&& (document.form12.elements[8].value == 1) && (document.form12.elements[9].value == 96) 
+		&& (document.form12.elements[10].value == 18) && (document.form12.elements[11].value == 114)
+		&& (document.form12.elements[12].value == 0.46) && (document.form12.elements[13].value == 114)
+		&& (document.form12.elements[14].value == 52.5)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction13(){
+		if (document.form13.elements[0].value == 12.5) {document.form13.elements[0].style.color ="black"}
+		else {document.form13.elements[0].style.color ="red"};
+		if (document.form13.elements[1].value == 8) {document.form13.elements[1].style.color ="black"}
+		else {document.form13.elements[1].style.color ="red"};
+		if (document.form13.elements[2].value == 9) {document.form13.elements[2].style.color ="black"}
+		else {document.form13.elements[2].style.color ="red"};
+		if (document.form13.elements[3].value == 8) {document.form13.elements[3].style.color ="black"}
+		else {document.form13.elements[3].style.color ="red"};
+		if (document.form13.elements[4].value ==0.46) {document.form13.elements[4].style.color ="black"}
+		else {document.form13.elements[4].style.color ="red"};
+		if (document.form13.elements[5].value ==3.68) {document.form13.elements[5].style.color ="black"}
+		else {document.form13.elements[5].style.color ="red"};
+		if ((document.form13.elements[0].value == 12.5) && (document.form13.elements[1].value == 8)
+		&& (document.form13.elements[2].value == 9) && (document.form13.elements[3].value == 8)
+		&& (document.form13.elements[4].value == 0.46) && (document.form13.elements[5].value == 3.68)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}	
+function correction14(){
+		if (document.form14.elements[0].value == 1) {document.form14.elements[0].style.color ="black"}
+		else {document.form14.elements[0].style.color ="red"};
+		if (document.form14.elements[1].value == 12) {document.form14.elements[1].style.color ="black"}
+		else {document.form14.elements[1].style.color ="red"};
+		if (document.form14.elements[2].value == 2) {document.form14.elements[2].style.color ="black"}
+		else {document.form14.elements[2].style.color ="red"};
+		if (document.form14.elements[3].value == 16) {document.form14.elements[3].style.color ="black"}
+		else {document.form14.elements[3].style.color ="red"};
+		if (document.form14.elements[4].value == 12) {document.form14.elements[4].style.color ="black"}
+		else {document.form14.elements[4].style.color ="red"};
+		if (document.form14.elements[5].value == 32) {document.form14.elements[5].style.color ="black"}
+		else {document.form14.elements[5].style.color ="red"};
+		if (document.form14.elements[6].value == 44) {document.form14.elements[6].style.color ="black"}
+		else {document.form14.elements[6].style.color ="red"};
+		if (document.form14.elements[7].value == 3.68) {document.form14.elements[7].style.color ="black"}
+		else {document.form14.elements[7].style.color ="red"};
+		if (document.form14.elements[8].value == 44) {document.form14.elements[8].style.color ="black"}
+		else {document.form14.elements[8].style.color ="red"};
+		if (document.form14.elements[9].value == 161.92) {document.form14.elements[9].style.color ="black"}
+		else {document.form14.elements[9].style.color ="red"};
+		if (document.form14.elements[10].value == "E") {document.form14.elements[10].style.color ="black"}
+		else {document.form14.elements[10].style.color ="red"};
+		if ((document.form14.elements[0].value == 1) && (document.form14.elements[1].value == 12)
+		&& (document.form14.elements[2].value == 2) && (document.form14.elements[3].value == 16) 
+		&& (document.form14.elements[4].value == 12) && (document.form14.elements[5].value == 32)
+		&& (document.form14.elements[6].value == 44) && (document.form14.elements[7].value == 3.68) 
+		&& (document.form14.elements[8].value == 44) && (document.form14.elements[9].value == 161.92) 
+		&& (document.form14.elements[10].value == "E")){
+			alert("Bien, vous venez de terminer la leçon.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+
+
+		
+  </script>
+  
+</head>
+<body onload="cache()">
+<header>Combustion du carbone et des hydrocarbures.
+<h1>Auteur: Daniel GENELLE &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(Optimisé pour Mozilla Firefox.)&nbsp;&nbsp;
+	<div id="fermer"><input value="Fermer cette feuille de cours en action." onclick="window.close()"  type="button"></div>
+	</h1 >
+</header>
+<center><p class="consigne">Pour pouvoir lire les mots de vocabulaire cachés (fond jaune), il suffit de passer la souris sur le mot.<br>
+</center></p>
+<center><div id = "Part0">
+<h2><souligne>Sommaire</souligne></h2>
+</div></center>
+<h3>
+<sommaire><a href= "Combustion_action.html#Part1">I) La réaction chimique.</a></sommaire><br>
+<sommaire1><a href= "Combustion_action.html#Part1">1) Combustion du carbone dans le dioxygène.</a></sommaire1><br>
+<sommaire1><a href= "Combustion_action.html#Part2">2) Combustion du méthane.</a></sommaire1><br>
+<sommaire1><a href= "Combustion_action.html#Part3">3) Equilibre d'une réaction chimique.</a></sommaire1><br>
+<sommaire1><a href= "Combustion_action.html#Part4">4) Exercices.</a></sommaire1><br>
+<sommaire1><a href= "Combustion_action.html#Part4">Exercice N°1:</a></sommaire1><br>
+<sommaire1><a href= "Combustion_action.html#Part5">Exercice N°2</a></sommaire1><br>
+<sommaire><a href= "Combustion_action.html#Part6">II) Conservation de la quantité de matière, des charges et des éléments.</a></sommaire><br>
+<sommaire1><a href= "Combustion_action.html#Part6">1) Conservation de la quantité de matière.</a></sommaire1><br>
+<sommaire1><a href= "Combustion_action.html#Part7">2) Conservation des charges.</a></sommaire1><br>
+<sommaire><a href= "Combustion_action.html#Part8">III) Problèmes.</a></sommaire><br>
+<sommaire1><a href= "Combustion_action.html#Part8">A) L'eau de javel.</a></sommaire1><br>
+<sommaire1><a href= "Combustion_action.html#Part9">B) Bilan molaire.</a></sommaire1><br>
+<sommaire><a href= "Combustion_action.html#Part10">IV)	Identifier les produits de la combustion complète d’un hydrocarbure :</a></sommaire><br>
+<sommaire1><a href= "Combustion_action.html#Part11">1)	Identifier les produits de la combustion complète d’un hydrocarbure :</a></sommaire1><br>
+<sommaire1><a href= "Combustion_action.html#Part12">2) La combustion d’un hydrocarbure est-elle toujours complète ?</a></sommaire1><br>
+<sommaire><a href= "Combustion_action.html#Part13">V)	Combustion d’un hydrocarbure : quels aspects énergétiques ?</a></sommaire><br>
+<sommaire1><a href= "Combustion_action.html#Part13">1)	Calcul de l’énergie fournie lors d’une réaction de combustion:</a></sommaire1><br>
+<sommaire1><a href= "Combustion_action.html#Part14">2)	Energie Thermique de combustion :</a></sommaire1><br>
+<sommaire1><a href= "Combustion_action.html#Part15">3)	Calcul de la quantité de CO<sub>2</sub> émis lors d’une réaction de combustion:</a></sommaire1><br>
+</h3>
+<div id = "Part1">
+<h2><souligne>I) La réaction chimique. </souligne></h2>
+<h2><souligne2>1) Combustion du carbone dans le dioxygène. </souligne2></h2>
+</div>
+<h3>
+La combustion du carbone dans le dioxygène produit du dioxyde de carbone. On écrit :<br><br>
+<center>Carbone 	+	Dioxygène 	&rarr;	Dioxyde de carbone</center><br>
+La ligne précédente est appelée <span class="rouge">équation chimique</span>. Par convention, on symbolise une réaction 
+chimique par une <span class="rouge">flèche</span>. On appelle <span class="rouge">« réactifs »</span> les composés qui 
+interviennent dans la réaction ( dans le cas ci-dessus les <span class="rouge">réactifs</span> sont le carbone et le dioxygène) 
+et on appelle <span class="rouge">« produits »</span> les composés formés après la réaction.<br>
+Écrivons l’équation chimique précédente à l’aide des formules moléculaires.<br>
+	<center>Carbone			<span class="rouge">&nbsp;&nbsp;C&nbsp;&nbsp;</span><br>
+	Dioxygène			<span class="rouge">&nbsp;&nbsp;O<sub>2&nbsp;&nbsp;</sub></span><br>
+	Dioxyde de carbone 	<span class="rouge">&nbsp;&nbsp;CO<sub>2</sub>&nbsp;&nbsp;</span><br><br>
+<grand><span class="rouge">&nbsp;&nbsp;C&nbsp;&nbsp;</span>	+	<span class="rouge">&nbsp;&nbsp;O<sub>2</sub>&nbsp;&nbsp;</span>	&rarr;	<span class="rouge">CO<sub>2</sub></span></center></grand><br>
+<center><table border="1" cellpadding="2" cellspacing="2" >
+	<tr>
+	<td><img  src="images/reaction_C.jpg" alt="reaction_C.jpg" id="reaction_C"></td>
+	</tr>
+</table></center>
+<h1>* Schéma réalisé avec le logiciel Avogadro qui est un logiciel gratuit que l’on trouve sur internet.</h1><br>
+Que constate-t-on ? On dispose d’un atome de carbone et de deux atomes d'oxygène à gauche que l’on retrouve à droite.<br><br>
+<center><table border="1" cellpadding="2" cellspacing="2" >
+	<tr>
+	<td><rouge>Une réaction chimique est un processus avec réarrangement des atomes constitutifs des réactifs pour donner 
+	de nouveaux corps appelés produits. Tous les atomes constitutifs des réactifs se retrouvent dans au moins un 
+	des produits, et dans les mêmes quantités. On dit qu’au cours d’une réaction chimique il y a conservation de la 
+	masse.</rouge></td>
+	</tr>
+</table></center><br>
+<U>Attention :</U> La dissolution d’un corps n’est pas une réaction chimique (dissolution du sel dans l’eau par exemple), 
+de même que le changement d’état d’un corps pur (Passage de l’état solide à l’état liquide).<br><br>
+<rouge>Conseil: regarde la vidéo ci-dessous de Paul Olivier .</rouge><br>
+<a href="https://www.youtube.com/watch?v=oWK4PByUrT4" title="Transformation chimique   " target="_blank">Vidéo : Transformation chimique   : ( 3 min 53 )</a><br><br>
+<center><table border="1" cellpadding="2" cellspacing="2" >
+	<tr>
+	<td>Pour bien rendre compte qu’il y a conservation des mêmes atomes, et qu’il y a le même nombre d’atomes de 
+	part et d’autre de l’équation, on affecte chaque réactif et chaque produit d’un nombre appelé coefficient 
+	<span class="rouge">stœchiométrique</span>. Il correspond au nombre minimum de moles de chaque réactif ou produit permettant cette 
+	conservation. Le coefficient 1 ne se note pas.</td>
+	</tr>
+</table></center><br>
+Dans le cas 	: <center><grand>&nbsp;&nbsp;C&nbsp;&nbsp;	+	&nbsp;&nbsp;O<sub>2</sub>&nbsp;&nbsp;	&rarr;	CO<sub>2</sub></grand></center><br>
+A <U>l'échelle atomique</U>, on dira qu'<span class="rouge">un</span> atome de carbone réagit avec <span class="rouge">une</span> 
+molécule de dioxygène pour donner <span class="rouge">une</span> molécule de dioxyde de carbone.<br>
+A <U>l'échelle humaine</U>, on dira qu'<span class="rouge">une mole</span> d'atomes de carbone réagit avec <span class="rouge">une mole</span> 
+molécules de dioxygène pour donner <span class="rouge">une mole</span> molécules de dioxyde de carbone.<br><br>
+</h3>
+<center><sommaire><a href= "Combustion_action.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<div id = "Part2">
+<h2><souligne2>2) Combustion du méthane dans le dioxygène. </souligne2></h2>
+</div>
+<h3>
+La combustion du méthane s’effectue dans le dioxygène et dégage du dioxyde de carbone et de l’eau.<br>
+<center>Méthane&nbsp;&nbsp;&nbsp;&nbsp;+&nbsp;&nbsp;&nbsp;&nbsp;Dioxygène&nbsp;&nbsp;&nbsp;&nbsp;	&rarr;	&nbsp;&nbsp;&nbsp;&nbsp;Dioxyde de carbone&nbsp;&nbsp;&nbsp;&nbsp; 	+	&nbsp;&nbsp;&nbsp;&nbsp;Eau</center><br>
+<center><table border="1" cellpadding="2" cellspacing="2" >
+	<tr>
+	<td><img  src="images/reaction_CH4.jpg" alt="reaction_CH4.jpg" id="reaction"></td>
+	</tr>
+</table></center>
+<h1>* Schéma réalisé avec le logiciel Avogadro qui est un logiciel gratuit que l’on trouve sur internet.</h1>
+<center><p class="consigne">Compléter la réaction chimique en donnant les formules moléculaires des corps manquants. <rouge>Respectez l'ordre des molécules..</rouge>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction1()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_combustion.html#aide_combustion_1')" type="button">
+<br><rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<h3>
+<form name="form1">
+<center><grand>&nbsp;&nbsp;CH<sub>4</sub>	+	&nbsp;&nbsp;<input style = "text-align: center ; font-size: 32px;" onfocus='this.value = ""' maxlength="1" size="1"onkeyup="noVirgule(this);"><sub><input style = "text-align: center; font-size: 32px" onfocus='this.value = ""' maxlength="1" size="1"onkeyup="noVirgule(this);"></sub>&nbsp;&nbsp;	&rarr;	
+&nbsp;&nbsp;<input style = "text-align: center; font-size: 32px" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"><sub><input style = "text-align: center; font-size: 32px" onfocus='this.value = ""' maxlength="1" size="1"onkeyup="noVirgule(this);"></sub>&nbsp;&nbsp; +	
+&nbsp;&nbsp;<input style = "text-align: center; font-size: 32px" onfocus='this.value = ""' maxlength="1" size="1"onkeyup="noVirgule(this);"><sub><input style = "text-align: center; font-size: 32px" onfocus='this.value = ""' maxlength="1" size="1"onkeyup="noVirgule(this);"></sub><input style = "text-align: center; font-size: 32px" onfocus='this.value = ""' maxlength="1" size="1"onkeyup="noVirgule(this);"></grand></center><br>
+</h3></form>
+<center><p class="consigne">Comptez le nombre d'atomes avant et après la réaction, puis répondre à la question.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction2()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_combustion.html#aide_combustion_2')" type="button">
+<br><rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<h3>
+<form name="form2">
+<center><table border="1" cellpadding="2" cellspacing="2" >
+	<tr>
+	<th>Eléments</th>
+	<th>Réactifs</th>
+	<th>Produits</th>
+	</tr>
+	<tr>
+	<th>C</th>
+	<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="1" size="1"onkeyup="noVirgule(this);"></td>
+	<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="1" size="1"onkeyup="noVirgule(this);"></td>
+	</tr>
+	<th>H</th>
+	<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="1" size="1"onkeyup="noVirgule(this);"></td>
+	<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="1" size="1"onkeyup="noVirgule(this);"></td>
+	</tr>
+	<th>O</th>
+	<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="1" size="1"onkeyup="noVirgule(this);"></td>
+	<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="1" size="1"onkeyup="noVirgule(this);"></td>
+	</tr>
+</table></center><br>
+Peut-on dire qu’une molécule de méthane réagit avec une molécule de dioxygène pour donner une molécule de dioxyde de carbone et une molécule d’eau ?  
+<select name = 'react1'> <option value = 'r0'></option> <option value = 'r1'>oui</option><option value = 'r2'>non</option></select>.
+</form></h3>
+<center><sommaire><a href= "Combustion_action.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<div id = "Part3">
+<h2><souligne2>3) Equilibre d'une réaction chimique. </souligne2></h2>
+</div>
+<h3>
+Pour équilibrer une réaction chimique, on compte le nombre d’atomes par espèce de part et d’autre de la flèche.
+<grand><center>&nbsp;&nbsp;CH<sub>4</sub>&nbsp;&nbsp;	+	&nbsp;&nbsp;O<sub>2</sub>&nbsp;&nbsp;	&rarr;
+&nbsp;&nbsp;CO<sub>2</sub>&nbsp;&nbsp;	+	&nbsp;&nbsp;H<sub>2</sub>O&nbsp;&nbsp;</center></grand><br>
+<center><table border="1" cellpadding="2" cellspacing="2" >
+	<tr>
+	<th>Atomes</th>
+	<th>Réactifs</th>
+	<th>&nbsp;&nbsp;&rarr;&nbsp;&nbsp;</th>
+	<th>Produits</th>
+	<th>Bilan</th>
+	</tr>
+	<tr>
+	<th>C</th>
+	<td align="center">1</td>
+	<td align="center">&nbsp;&nbsp;&rarr;&nbsp;&nbsp;</td>
+	<td align="center">1</td>
+	<td align="center">C'est équilibré</td>
+	</tr>
+	<th>H</th>
+	<td align="center">4</td>
+	<td align="center">&nbsp;&nbsp;&rarr;&nbsp;&nbsp;</td>
+	<td align="center">2</td>
+	<td align="center">Il manque 2 H<br> dans les produits</td>
+	</tr>
+</table></center><br>
+Les <rouge>coefficients stœchiométriques</rouge> ne sont donc pas systématiquement égaux à <rouge>1</rouge>. Il faudra donc modifier certains 
+coefficients pour que la réaction soit totale. On dit qu’il faut <rouge>équilibrer</rouge> la réaction.<br>
+Il faut donc que le nombre d’atomes d’hydrogène soit le <rouge>double</rouge> dans les produits, seule solution : On met un coefficient <rouge>2</rouge> 
+devant H<sub>2</sub>O  (On obtient donc <rouge>2 molécules d’eau</rouge>.)<br><br>
+L’équation provisoire est :<br>
+<grand><center>&nbsp;&nbsp;CH<sub>4</sub>&nbsp;&nbsp;	+	&nbsp;&nbsp;O<sub>2</sub>&nbsp;&nbsp;	&rarr;
+&nbsp;&nbsp;CO<sub>2</sub>&nbsp;&nbsp;	+	&nbsp;&nbsp;<rouge>2</rouge> H<sub>2</sub>O&nbsp;&nbsp;</center></grand><br>
+<center><table border="1" cellpadding="2" cellspacing="2" >
+	<tr>
+	<th>Atomes</th>
+	<th>Réactifs</th>
+	<th>&nbsp;&nbsp;&rarr;&nbsp;&nbsp;</th>
+	<th>Produits</th>
+	<th>Bilan</th>
+	</tr>
+	<th>O</th>
+	<td align="center">2</td>
+	<td align="center">&nbsp;&nbsp;&rarr;&nbsp;&nbsp;</td>
+	<td align="center">4</td>
+	<td align="center">Il manque 2 O<br> dans les réactifs</td>
+	</tr>
+</table></center><br>
+Il faut doubler le nombre d’atomes d’oxygène dans les réactifs. Pour cela, on met un coefficient 2 devant O<sub>2</sub> dans les réactifs.  (On obtient alors 2 molécules de dioxygène )
+On obtient de ce fait le même nombre d’atomes de chaque espèce de part et d’autre de la flèche.<br>
+L’équation définitive devient alors :
+<grand><center>&nbsp;&nbsp;CH<sub>4</sub>&nbsp;&nbsp;	+	&nbsp;&nbsp;<rouge>2</rouge> O<sub>2</sub>&nbsp;&nbsp;	&rarr;
+&nbsp;&nbsp;CO<sub>2</sub>&nbsp;&nbsp;	+	&nbsp;&nbsp;<rouge>2</rouge> H<sub>2</sub>O&nbsp;&nbsp;</center></grand><br>
+<rouge>Une molécule</rouge> de méthane réagit avec <rouge>deux molécules</rouge> de dioxygène pour donner <rouge>une molécule</rouge> de dioxyde de carbone et 
+<rouge>deux molécules</rouge> d’eau. <br><br>
+<rouge>Conseil: regarde la vidéo ci-dessous de Paul Olivier.</rouge><br>
+<a href="https://www.youtube.com/watch?v=VZVBS4OwwlE" title="Comment équilibrer une équation chimique  " target="_blank">Vidéo : Comment équilibrer une équation chimique  : ( 5 min 56 )</a><br><br>
+</h3>
+<center><sommaire><a href= "Combustion_action.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<div id = "Part4">
+<h2><souligne2>4) Exercices. </souligne2></h2>
+<h2><souligne3>Exercice N°1: </souligne2></h2>
+</div>
+<center><p class="consigne">Equilibrer les réactions suivantes. <rouge>Toutes les case doivent contenir une valeur. 
+On fera donc apparaitre le coefficient stoechiométrique 1 si nécessaire, alors qu'on ne le ferait pas sur une copie.</rouge>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction3()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_combustion.html#aide_combustion_3')" type="button">
+<br><rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<h3>
+<form name="form3">
+<grand><center><input style = "text-align: center; font-size: 32px" onfocus='this.value = ""' maxlength="1" size="1"onkeyup="noVirgule(this);">H<sub>2</sub>&nbsp;&nbsp;	+	&nbsp;&nbsp;<input style = "text-align: center; font-size: 32px" onfocus='this.value = ""' maxlength="1" size="1"onkeyup="noVirgule(this);"> O<sub>2</sub>&nbsp;&nbsp;	&rarr;
+&nbsp;&nbsp;<input style = "text-align: center; font-size: 32px" onfocus='this.value = ""' maxlength="1" size="1"onkeyup="noVirgule(this);"> H<sub>2</sub>O&nbsp;&nbsp;</center></grand><br>
+<grand><center><input style = "text-align: center; font-size: 32px" onfocus='this.value = ""' maxlength="1" size="1"onkeyup="noVirgule(this);">HCl&nbsp;&nbsp;	+	&nbsp;&nbsp;<input style = "text-align: center; font-size: 32px" onfocus='this.value = ""' maxlength="1" size="1"onkeyup="noVirgule(this);"> Zn&nbsp;&nbsp;	&rarr;
+&nbsp;&nbsp;<input style = "text-align: center; font-size: 32px" onfocus='this.value = ""' maxlength="1" size="1"onkeyup="noVirgule(this);"> H<sub>2</sub>&nbsp;&nbsp;	+	&nbsp;&nbsp;<input style = "text-align: center; font-size: 32px" onfocus='this.value = ""' maxlength="1" size="1"onkeyup="noVirgule(this);"> ZnCl<sub>2</sub></center></grand><br>
+<grand><center><input style = "text-align: center; font-size: 32px" onfocus='this.value = ""' maxlength="1" size="1"onkeyup="noVirgule(this);">Fe&nbsp;&nbsp;	+	&nbsp;&nbsp;<input style = "text-align: center; font-size: 32px" onfocus='this.value = ""' maxlength="1" size="1"onkeyup="noVirgule(this);"> H<sub>2</sub>O&nbsp;&nbsp;	&rarr;
+&nbsp;&nbsp;<input style = "text-align: center; font-size: 32px" onfocus='this.value = ""' maxlength="1" size="1"onkeyup="noVirgule(this);"> Fe<sub>3</sub>O<sub>4</sub>&nbsp;&nbsp;	+	&nbsp;&nbsp;<input style = "text-align: center; font-size: 32px" onfocus='this.value = ""' maxlength="1" size="1"onkeyup="noVirgule(this);"> H<sub>2</sub></center></grand><br>
+<grand><center><input style = "text-align: center; font-size: 32px" onfocus='this.value = ""' maxlength="1" size="1"onkeyup="noVirgule(this);">CuO&nbsp;&nbsp;	+	&nbsp;&nbsp;<input style = "text-align: center; font-size: 32px" onfocus='this.value = ""' maxlength="1" size="1"onkeyup="noVirgule(this);"> Cu<sub>2</sub>S&nbsp;&nbsp;	&rarr;
+&nbsp;&nbsp;<input style = "text-align: center; font-size: 32px" onfocus='this.value = ""' maxlength="1" size="1"onkeyup="noVirgule(this);"> Cu&nbsp;&nbsp;	+	&nbsp;&nbsp;<input style = "text-align: center; font-size: 32px" onfocus='this.value = ""' maxlength="1" size="1"onkeyup="noVirgule(this);"> SO<sub>2</sub></center></grand><br>
+</form></h3>
+<center><sommaire><a href= "Combustion_action.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<div id = "Part5">
+<h2><souligne3>Exercice N°2: </souligne2></h2>
+</div>
+<center><p class="consigne">En brûlant dans le dioxygène, le propane donne deux produits :<br>
+- Le premier forme de la buée sur un verre froid au-dessus de la flamme.<br>
+- Le second est un gaz qui trouble l’eau de chaux<br>
+Quels sont ces produits ? Puis écrire l’équation chimique équilibrée de la réaction.<rouge> Il faudra écrire les réactifs et les produits dans l'ordre. 
+Les coefficients stochiométriques seront écrits dans les cases sur fond vert...</rouge><br>   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction4()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_combustion.html#aide_combustion_4')" type="button">
+<br><rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<h3>
+<form name="form4">
+<center>Le premier est de <select name = 'react2' > <option value = 'r10'></option> <option value = 'r11'>l'oxygène O<sub>2</sub>
+</option><option value = 'r12'>dioxyde de carbone CO<sub>2</sub></option></option><option value = 'r13'>dihydrogène H<sub>2</sub>
+</option><option value = 'r14'>l'eau H<sub>2</sub>O</option></option></select> et le second du <select name = 'react2' > <option value = 'r10'></option> <option value = 'r11'>l'oxygène O<sub>2</sub>
+</option><option value = 'r12'>dioxyde de carbone CO<sub>2</sub></option></option><option value = 'r13'>dihydrogène H<sub>2</sub>
+</option><option value = 'r14'>l'eau H<sub>2</sub>O</option></option></select>.<br><br>
+
+C<sub>3</sub>H<sub>8</sub>&nbsp;&nbsp;	+	&nbsp;&nbsp;<input style = "text-align: center; background-color:rgb(100, 255, 0)"  onfocus='this.value = ""' maxlength="1" size="1"onkeyup="noVirgule(this);"> <input style = "text-align: center" onfocus='this.value = ""' maxlength="1" size="1"onkeyup="noVirgule(this);"><sub><input style = "text-align: center" onfocus='this.value = ""' maxlength="1" size="1"onkeyup="noVirgule(this);"></sub>&nbsp;&nbsp;	&rarr;
+&nbsp;&nbsp;<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1"onkeyup="noVirgule(this);"> <input style = "text-align: center" onfocus='this.value = ""' maxlength="1" size="1"onkeyup="noVirgule(this);"><sub><input style = "text-align: center" onfocus='this.value = ""' maxlength="1" size="1"onkeyup="noVirgule(this);"></sub><input style = "text-align: center" onfocus='this.value = ""' maxlength="1" size="1"onkeyup="noVirgule(this);">&nbsp;&nbsp;
++&nbsp;&nbsp;<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1"onkeyup="noVirgule(this);"> <input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"><sub><input style = "text-align: center" onfocus='this.value = ""' maxlength="1" size="1"onkeyup="noVirgule(this);"></sub></center><br>
+</form></h3>
+<center><sommaire><a href= "Combustion_action.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<div id = "Part6">
+<h2><souligne>II) Conservation de la quantité de matière, des charges et des éléments. </souligne></h2>
+</div>
+<H3>
+Nous avons vu précédemment que les éléments se conservent, en effet dans une équation chimique équilibrée, on 
+retrouve le même nombre d’atomes de chaque espèce avant et après la réaction.
+</H3>
+<div id = "Part6">
+<h2><souligne2>1) Conservation de la quantité de matière : </souligne2></h2>
+</div>
+<H3>
+Dans l'écriture d'une équation bilan d'une réaction chimique, les formules chimiques des réactifs et des produits  
+représentent:<br>
+<decale>- à l'échelle atomique: les molécules ou les atomes en présence.<br></decale>
+<decale>- à l'échelle humaine : les moles de molécules ou d'atomes des corps en réaction.<br></decale>
+<center><p class="consigne">Après avoir équilibré la réaction suivante, compléter le tableau. <rouge> Toutes les cases doivent contenir une valeur.
+ On fera donc apparaitre le coefficient stoechiométrique 1 si nécessaire, alors qu'on ne le ferait pas sur une copie...</rouge><br>
+On donne M(C) = 12 g/mol ; M(H) = 1 g/mol ; M(O) = 16 g/mol.  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction5()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_combustion.html#aide_combustion_5')" type="button">
+<br><rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form5">
+<center><table border="1" cellpadding="2" cellspacing="2" >
+	<tr>
+	<th>Equation bilan<br> à équilibrer</th>
+	<th><input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1"onkeyup="noVirgule(this);">CH<sub>4</sub></th>
+	<th>&nbsp;&nbsp;+&nbsp;&nbsp;</th>
+	<th><input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1"onkeyup="noVirgule(this);">O<sub>2</sub></th>
+	<th>&nbsp;&nbsp;&rarr;&nbsp;&nbsp;</th>
+	<th><input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1"onkeyup="noVirgule(this);">CO<sub>2</sub></th>
+	<th>&nbsp;&nbsp;+&nbsp;&nbsp;</th>
+	<th><input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1"onkeyup="noVirgule(this);">H<sub>2</sub>O</th>
+	</tr>
+	<th>Nombre de moles</th>
+	<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="1" size="1"onkeyup="noVirgule(this);"></td>
+	<td align="center">&nbsp;&nbsp;&nbsp;&nbsp;</td>
+	<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="1" size="1"onkeyup="noVirgule(this);"></td>
+	<td align="center">&nbsp;&nbsp;&nbsp;&nbsp;</td>
+	<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="1" size="1"onkeyup="noVirgule(this);"></td>
+	<td align="center">&nbsp;&nbsp;&nbsp;&nbsp;</td>
+	<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="1" size="1"onkeyup="noVirgule(this);"></td>
+	</tr>
+	</tr>
+	<th>Masse en g.</th>
+	<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"></td>
+	<td align="center">&nbsp;&nbsp;&nbsp;&nbsp;</td>
+	<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"></td>
+	<td align="center">&nbsp;&nbsp;&nbsp;&nbsp;</td>
+	<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"></td>
+	<td align="center">&nbsp;&nbsp;&nbsp;&nbsp;</td>
+	<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"></td>
+	</tr>
+	</tr>
+	<th>Masse totale en g.</th>
+	<td align="center" colspan = "3"><input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"></td>
+	<td align="center">&nbsp;&nbsp;&nbsp;&nbsp;</td>
+	<td align="center" colspan = "3"><input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"></td>
+	</tr>
+</table></center><br>
+Lors d'une réaction chimique, il y a conservation de la masse. Dans l'équation bilan, <span class="rouge">la somme des masses des  
+moles de réactifs est égale à la somme des masses des moles de produits de la réaction</span>.
+</form></H3>
+<center><sommaire><a href= "Combustion_action.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<div id = "Part7">
+<h2><souligne2>2) Conservation des charges : </souligne2></h2>
+</div>
+<center><p class="consigne"><U>Exercice:</U> Les réactions suivantes donnent lieu à la présence d’ions. Il convient donc d’équilibrer 
+les charges de la même manière que l’on équilibrerait les atomes. <rouge> Toutes les cases doivent contenir une valeur.
+ On fera donc apparaitre le coefficient stoechiométrique 1 si nécessaire, alors qu'on ne le ferait pas sur une copie...</rouge> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction6()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_combustion.html#aide_combustion_6')" type="button">
+<br><rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<h3>
+<form name="form6">
+<center><input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1";>Fe&nbsp;&nbsp;	+	&nbsp;&nbsp;<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1";>Cu<sup>2+</sup>&nbsp;&nbsp;	&rarr;
+&nbsp;&nbsp;<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1";>Fe<sup>2+</sup>&nbsp;&nbsp;	+	&nbsp;&nbsp;<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1";>Cu</center><br>
+<center><input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1";>Cu&nbsp;&nbsp;	+	&nbsp;&nbsp;<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1";> Ag<sup>+</sup>&nbsp;&nbsp;	&rarr;
+&nbsp;&nbsp;<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1";>Cu<sup>2+</sup>&nbsp;&nbsp;	+	&nbsp;&nbsp;<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1";>Ag</center><br>
+<center><input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1";>Zn&nbsp;&nbsp;	+	&nbsp;&nbsp;<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1";>H<sub>3</sub>O<sup>+</sup>&nbsp;&nbsp;	&rarr;
+&nbsp;&nbsp;<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1";>Zn<sup>2+</sup>&nbsp;&nbsp;	+	&nbsp;&nbsp;<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1";>H<sub>2</sub>
+	+	&nbsp;&nbsp;<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1";>H<sub>2</sub>O</center>
+</form>
+Au cours d’une réaction chimique, <span class="rouge">la somme des charges des réactifs et égale à la somme des charges des produits</span>.<br><br>
+<rouge>Conseil: regarde la vidéo ci-dessous de e-profs.</rouge><br>
+<a href="https://www.youtube.com/watch?v=5T4l93Tb_p0" title="Equilibrer une équation chimique  " target="_blank">Vidéo : Equilibrer une équation chimique  : ( 7 min 34 )</a><br><br>
+</h3>
+<center><sommaire><a href= "Combustion_action.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<div id = "Part8">
+<h2><souligne>III) Problèmes : </souligne></h2>
+<h2><souligne2>A) Le produit actif de l’eau de Javel. </souligne2></h2>
+</div>
+<h3>
+<center><p class="consigne">A) Le produit actif de l’eau de Javel est l’hypochlorite de sodium, de formule NaClO. &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</p></center>
+<center><p class="consigne">1) Donner le nom des éléments présents dans ce composé.<rouge> Citez les noms dans l'ordre d'apparition dans la molécule, écrire les noms en minuscule. Attention à l'orthographe et aux accents...</rouge> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction7()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_combustion.html#aide_combustion_7')" type="button">
+<br><rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form7">
+<center><table border="1" cellpadding="2" cellspacing="2" >
+	<tr>
+	<th>Atomes</th>
+	<th>Noms</th>
+	</tr>
+	<tr>
+	<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"></td>
+	<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"></td>
+	</tr>
+	<tr>
+	<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"></td>
+	<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"></td>
+	</tr>
+	<tr>
+	<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="1" size="1"onkeyup="noVirgule(this);"></td>
+	<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);"></td>
+	</tr>
+</table></center><br>
+</form></h3>
+<center><p class="consigne">2) Calculer la masse molaire moléculaire de NaClO.
+M(Na) = 23 g/mol ; M(Cl) = 35,5 g/mol ; M(O) = 16 g/mol
+<rouge> Citez les atomes dans l'ordre d'apparition dans la molécule. On écrira (nombre d'atomes x masse molaire atomique) et non l'inverse.</rouge> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction8()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_combustion.html#aide_combustion_8')" type="button">
+<br><rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form8">
+<center>La masse molaire moléculaire de l'hypochlorite de sodium NaClO est M = 
+(<input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);"> x
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);">) +
+(<input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);"> x
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);">) +
+(<input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);"> x
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);">) =<br>
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);"> +
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);"> +
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);"> = 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);"> g/mol.
+</center></form><br>
+<center><p class="consigne">3) Il est très dangereux et interdit de mélanger des produits ménagers. Une femme de 
+service d’un hôpital a mélangé deux de ces produits, l’un contenant de l’acide chlorhydrique de formule HCl et 
+l’autre de l’eau de Javel. Un dégagement gazeux très toxique s’est répandu.<br>
+Équilibrer l’équation de la réaction chimique. <rouge> Toutes les cases doivent contenir une valeur. On fera donc apparaitre le coefficient stoechiométrique 1 si nécessaire, alors qu'on ne le ferait pas sur une copie...</rouge><br>
+Vous donnerez le nom du gaz dangereux et sa formule.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction9()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_combustion.html#aide_combustion_9')" type="button">
+<br><rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<h3>
+<form name="form9">
+<center>
+<center><input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1";>HCl&nbsp;&nbsp;	+	&nbsp;&nbsp;<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1";>NaClO&nbsp;&nbsp;	&rarr;
+&nbsp;&nbsp;<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1";>H<sub>2</sub>O&nbsp;&nbsp;	+	&nbsp;&nbsp;<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1";>NaCl
+	+	&nbsp;&nbsp;<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1";>Cl<sub>2</sub><br><br>
+Le gaz dangereux est le <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);"> de formule <input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);";><sub><input style = "text-align: center" onfocus='this.value = ""' maxlength="1" size="1";></sub> .	
+	</center>
+</form></h3>
+<center><sommaire><a href= "Combustion_action.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<div id = "Part9">
+<h2><souligne2>B) Bilan molaire : </souligne2></h2>
+</div>
+<h3>
+<center><p class="consigne">Soit la réaction dont l’équation bilan s’écrit : &nbsp;&nbsp;C&nbsp;&nbsp;  +  &nbsp;&nbsp;2 PbO  &nbsp;&nbsp;&rarr;&nbsp;&nbsp;  
+2 Pb&nbsp;&nbsp;  +  &nbsp;&nbsp;CO<sub>2</sub>&nbsp;&nbsp; .<br>
+Compléter les phrases : <rouge> Toutes les cases doivent contenir une valeur...</rouge>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction10()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_combustion.html#aide_combustion_10')" type="button">
+<br><rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<h3>
+<form name="form10"><center>
+Si 1 mole de C réagit avec  <input style = "text-align: center" onfocus='this.value = ""' maxlength="1" size="1";> moles de PbO, 
+il se forme <input style = "text-align: center" onfocus='this.value = ""' maxlength="1" size="1";> moles de Pb et 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="1" size="1";> moles de CO<sub>2</sub>.<br><br>
+Si <input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);"> mole de C réagit avec  
+0,5 moles de PbO, il se forme <input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);">
+ moles de Pb et <input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);"> moles de CO<sub>2</sub>.<br><br>
+Si <input style = "text-align: center" onfocus='this.value = ""' maxlength="1" size="1";> mole de C réagit avec  
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="1" size="1";> moles de PbO, il se forme 4 
+moles de Pb et <input style = "text-align: center" onfocus='this.value = ""' maxlength="1" size="1";> moles de CO<sub>2</sub>.<br><br>
+</center></form></h3>
+<center><sommaire><a href= "Combustion_action.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<div id = "Part10">
+<h2><souligne>IV)	Identifier les produits de la combustion complète d’un hydrocarbure :</souligne></h2>
+</div>
+<h3>
+Le gaz naturel <img  src="images/Gaz.JPG" alt="Gaz.JPG" id="Gaz"> et le pétrole <img  src="images/Petrole.JPG" alt="Petrole.JPG" id="Petrole"> 
+forment les ressources naturelles  d’hydrocarbures. Aujourd’hui, la plus grande partie des hydrocarbures distribués 
+par les producteurs est brûlée dans le dioxygène de l’air pour produire de la chaleur. L’énergie thermique issue de 
+la combustion des hydrocarbures est utilisée pour fabriquer de l’électricité, actionner les moteurs des véhicules ou 
+chauffer les bâtiments.<br><br>
+<rouge>Conseil: regarde la vidéo ci-dessous de Profponsonnet.</rouge><br>
+<a href="https://www.youtube.com/watch?v=IAEIf6Fz5Jc" title="Les réactions de combustion " target="_blank">Vidéo : Les réactions de combustion  : ( 4 min 00 )</a><br><br>
+</h3>
+<center><sommaire><a href= "Combustion_action.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<div id = "Part11">
+<h2><souligne2>1)	Identifier les produits de la combustion complète d’un hydrocarbure :</souligne2></h2>
+</div>
+<h3>
+Les hydrocarbures sont des composés organiques ne contenant que les éléments <span class="rouge">hydrogène</span> et <span class="rouge">carbone</span>.<br>
+<u>Rappels :</u> Le carbone est <span class="rouge">tétravalent</span> et l’hydrogène <span class="rouge">monovalent</span>.<br>
+</h3><h6><center><table>
+	<tr>
+		<td><img  src="images/Hydrogene.JPG" alt="Hydrogene.JPG" id="Hydrogene"></td>
+		<td><img  src="images/Carbone.JPG" alt="Carbone.JPG" id="Carbone"></td>
+	</tr>
+</table></center></h6>
+<h3>La plupart des hydrocarbures utilisés comme combustibles appartiennent à la famille des <span class="rouge">alcanes</span>.<br><br>
+Les <span class="rouge">alcanes</span> ne comportent que des liaisons covalentes <span class="rouge">simples</span>. La formule brute générale des alcanes est : 	<br><br>
+<grand><center>C<sub>n</sub>H<sub>2n+2</sub></center></grand><br><br>
+La terminaison de leur nom est toujours « ane » précédé d’un préfixe.<br><br>
+<center><table border="1" cellpadding="2" cellspacing="2" >
+<tr>
+		<th>Nombre de <br>carbones</th>
+		<th>Préfixe</th>
+		<th>Nom</th>
+		<th>Formule <br>brute</th>
+		<th>Formule <br>semi-développée</th>
+	</tr>
+	<tr>
+		<td align="center">1</td>
+		<td align="center"><span class="rouge">méth</span></td>
+		<td align="center"><span class="rouge">méth</span>ane</td>
+		<td align="center">CH<sub>4</sub></td>
+		<td align="center"><img  src="images/Methane.JPG" alt="Methane.JPG" id="Methane"></td>
+	</tr>
+	<tr>
+		<td  align="center">2</td>
+		<td  align="center"><span class="rouge">éth</span></td>
+		<td  align="center"><span class="rouge">éth</span>ane</td>
+		<td  align="center">C<sub>2</sub>H<sub>6</sub></td>
+		<td  align="center"><img  src="images/Ethane.JPG" alt="Ethane.JPG" id="Ethane"></td>
+	</tr>
+	<tr>
+		<td  align="center">3</td>
+		<td  align="center"><span class="rouge">prop</span></td>
+		<td  align="center"><span class="rouge">prop</span>ane</td>
+		<td  align="center">C<sub>3</sub>H<sub>8</sub></td>
+		<td  align="center"><img  src="images/Propane.JPG" alt="Propane.JPG" id="Propane"></td>
+	</tr>
+	<tr>
+		<td  align="center">4</td>
+		<td  align="center"><span class="rouge">but</span></td>
+		<td  align="center"><span class="rouge">but</span>ane</td>
+		<td  align="center">C<sub>4</sub>H<sub>10</sub></td>
+		<td  align="center"><img  src="images/Butane.JPG" alt="Butane.JPG" id="Butane"></td>
+	</tr>
+	<tr>
+		<td  align="center">5</td>
+		<td  align="center"><span class="rouge">pent</span></td>
+		<td  align="center"><span class="rouge">pent</span>ane</td>
+		<td  align="center">C<sub>5</sub>H<sub>12</sub></td>
+		<td  align="center"><img  src="images/Pentane.JPG" alt="Pentane.JPG" id="Pentane"></td>
+	</tr>
+	<tr>
+		<td  align="center">6</td>
+		<td  align="center"><span class="rouge">hex</span></td>
+		<td  align="center"><span class="rouge">hex</span>ane</td>
+		<td  align="center">C<sub>6</sub>H<sub>14</sub></td>
+		<td  align="center"><img  src="images/Hexane.JPG" alt="Hexane.JPG" id="Hexane"></td>
+	</tr>
+	<tr>
+		<td  align="center">7</td>
+		<td  align="center"><span class="rouge">hept</span></td>
+		<td  align="center"><span class="rouge">hept</span>ane</td>
+		<td  align="center">C<sub>7</sub>H<sub>16</sub></td>
+		<td  align="center"><img  src="images/Heptane.JPG" alt="Heptane.JPG" id="Heptane"></td>
+	</tr>
+	<tr>
+		<td  align="center">8</td>
+		<td  align="center"><span class="rouge">oct</span></td>
+		<td  align="center"><span class="rouge">oct</span>ane</td>
+		<td  align="center">C<sub>8</sub>H<sub>18</sub></td>
+		<td  align="center"><img  src="images/Octane.JPG" alt="Octane.JPG" id="Octane"></td>
+	</tr>
+	<tr>
+		<td  align="center">9</td>
+		<td  align="center"><span class="rouge">non</span></td>
+		<td  align="center"><span class="rouge">non</span>ane</td>
+		<td  align="center">C<sub>9</sub>H<sub>20</sub></td>
+		<td  align="center"><img  src="images/Nonane.JPG" alt="Nonane.JPG" id="Nonane"></td>
+	</tr>
+	<tr>
+		<td  align="center">10</td>
+		<td  align="center"><span class="rouge">déc</span></td>
+		<td  align="center"><span class="rouge">déc</span>ane</td>
+		<td  align="center">C<sub>10</sub>H<sub>22</sub></td>
+		<td  align="center"><img  src="images/Decane.JPG" alt="Decane.JPG" id="Decane"></td>
+	</tr>
+	<tr>
+		<td  align="center">20</td>
+		<td  align="center">éicos</td>
+		<td  align="center">éicosane</td>
+		<td  align="center">C<sub>20</sub>H<sub>24</sub></td>
+		<td  align="center"><img  src="images/Eicosane.JPG" alt="Eicosane.JPG" id="Eicosane"></td>
+	</tr>
+</table></center><br><br>
+La chaîne carbonée des alcanes n’est pas toujours <span class="rouge">linéaire</span>. En effet à partir du butane, 
+la chaîne peut se <span class="rouge">ramifier</span>. Dans ce cas la formule brute est toujours la même, seule la 
+structure diffère. <br><br>
+<center><img  src="images/Isomere.JPG" alt="Isomere.JPG" id="Isomere"></center><br><br>
+Le butane et le méthylpropane sont des <span class="rouge">isomères</span>.<br><br>
+Observons le tableau suivant qui donne la constitution chimique des combustibles et des carburants usuels :<br><br>
+<center><table border="1" cellpadding="2" cellspacing="2" >
+<tr>
+		<th>Combustible ou<br>carburant</th>
+		<th>État à température <br>et pression <br>ordinaires</th>
+		<th>Constituants <br>chimiques</th>
+		<th>Formule chimique <br>brute</th>
+		
+	</tr>
+	<tr>
+		<td  align="center">Gaz de ville</td>
+		<td  align="center">Gazeux</td>
+		<td  align="center">Mélange <br>essentiellement de <br>méthane et un peu <br>d’éthane</td>
+		<td  align="center"><span class="rouge">CH<sub>4</sub> <br> C<sub>2</sub>H<sub>6</sub></span></td>
+	</tr>
+	<tr>
+		<td  align="center">Gaz stockés en <br>bouteille ou en cuve</td>
+		<td  align="center">Gazeux mais liquide <br>en bouteille ou en <br>cuve</td>
+		<td  align="center">Propane <br>Butane</td>
+		<td  align="center"><span class="rouge">C<sub>3</sub>H<sub>8</sub> <br> C<sub>4</sub>H<sub>10</sub></span></td>
+	</tr>
+	<tr>
+		<td  align="center">Essence (SP 95 ou 98)</td>
+		<td  align="center">Liquide</td>
+		<td  align="center">Mélange d’heptane et <br>d’octane <br>principalement</td>
+		<td  align="center"><span class="rouge">C<sub>7</sub>H<sub>16</sub> <br> C<sub>8</sub>H<sub>18</sub></span></td>
+	</tr>
+	<tr>
+		<td  align="center">Gazole</td>
+		<td  align="center">Liquide</td>
+		<td  align="center">Mélange de plusieurs <br>constituants dont le <br>dodécane</td>
+		<td  align="center"><span class="rouge">C<sub>12</sub>H<sub>26</sub> </span></td>
+	</tr>
+</table></center><br><br>
+</h3>
+<center><sommaire><a href= "Combustion_action.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<div id = "Part12">
+<h2><souligne2>2)	La combustion d’un hydrocarbure est-elle toujours complète ?</souligne2></h2>
+<h2><souligne3>a)	Analyse de documents.</souligne3></h2>
+</div>
+<h3>
+<center><img  src="images/affiche_monoxyde_carbone_2017.jpg" alt="affiche_monoxyde_carbone_2017.jpg" id="affiche_monoxyde_carbone_2017"></center><br><br>
+Le monoxyde de carbone (CO) est <b>un gaz incolore, inodore, toxique et potentiellement mortel</b> qui résulte d’une 
+combustion incomplète, et ce quel que soit le combustible utilisé : bois, butane, charbon, essence, fuel, gaz naturel, 
+pétrole, propane. Il diffuse très vite dans l’environnement. Chaque année, ce gaz toxique est responsable d’une 
+centaine de décès en France.<br>
+Au cours de la période de chauffe 2016-2017, 1 041 épisodes d’intoxication au CO survenus par accident et impliquant 
+35 540 personnes ont été signalés au système de surveillance de Santé publique France.<br>
+Des gestes simples contribuent pourtant à réduire les risques.<br>
+Pourtant, certains symptômes annonciateurs d’une intoxication au monoxyde de carbone existent. Maux de têtes, nausées 
+et vomissements sont notamment les premiers signes qui doivent alerter. Bien identifiés, ils permettent de réagir 
+rapidement et d’éviter le pire.<br>
+A l’approche du froid, de simples mesures de prévention et une bonne connaissance des symptômes peuvent aider à éviter 
+ces accidents. C’est pourquoi, l’Institut national de prévention et d’éducation pour la santé (Inpes) poursuit son 
+action d’information sur les gestes à adopter pour prévenir une intoxication au CO et sur les réflexes à avoir en cas 
+d’apparition des symptômes. <br>
+A disposition de tous, un dépliant rappelant les consignes d’entretien et les situations à risque est téléchargeable 
+sur le site:<br><center> <a href="https://solidarites-sante.gouv.fr/IMG/pdf/depliant_monoxyde_de_carbone.pdf" title="https://solidarites-sante.gouv.fr/IMG/pdf/depliant_monoxyde_de_carbone.pdf" target="_blank">https://solidarites-sante.gouv.fr/IMG/pdf/depliant_monoxyde_de_carbone.pdf</a></center><br>
+<b>Pourquoi est-ce si dangereux ?</b><br>
+Le CO est un gaz invisible : incolore, inodore et non irritant qui se diffuse très vite dans l’environnement. Après 
+avoir été respiré, il se fixe sur les globules rouges à la place de l’oxygène et peut s’avérer mortel en moins d’une 
+heure. En cas d’intoxication grave (chronique ou aiguë), les personnes gardent parfois des séquelles à vie : 
+migraines chroniques ou bien maladies neurologiques invalidantes (troubles de la coordination motrice, paralysies de 
+toutes formes). Ces intoxications sont suspectées de perturber le développement cérébral des enfants et notamment 
+leur fonctionnement intellectuel.<br><br></h3>
+<h2><souligne3>b)	Les réactions qui forment le monoxyde de carbone :</souligne3></h2>
+Tous les hydrocarbures brûlent dans l’air avec un dégagement de chaleur. Observons la combustion du méthane.<br><br>
+<h3><b><u>Dans un excès de dioxygène :</u></b><br><br>
+<center><grand>CH<sub>4</sub> + 2O<sub>2</sub> &rarr; CO<sub>2</sub> + 2 H<sub>2</sub>O</grand></center><br><br>
+La combustion du méthane est complète. Si l'arrivée d'air (oxygène) est suffisante, le gaz est bien brûlé ; la 
+flamme est bleue, il ne se forme alors que de la vapeur d'eau et du dioxyde de carbone.<br><br>
+<center><img  src="images/Bleue.JPG" alt="Bleue.JPG" id="Bleue"></center><br><br>
+<b><u>Lorsque le dioxygène fait fortement défaut :</u></b><br><br>
+<center><grand>CH<sub>4</sub> + O<sub>2</sub> &rarr; C + 2 H<sub>2</sub>O</grand></center><br><br>
+Il se forme sur les récipients des résidus noirs de carbone. S'il n'y a pas assez de dioxygène, la combustion est 
+alors incomplète, la flamme est très orange. Le gaz est mal brûlé, il reste du carbone (noir de fumée) et il peut se 
+former en plus du monoxyde de carbone (gaz très toxique).<br><br>
+<center><img  src="images/Orange.JPG" alt="Orange.JPG" id="Orange"></center><br><br>
+<b><u>Lorsque le dioxygène fait défaut :</u></b><br><br>
+<center><grand>CH<sub>4</sub> + 1,5O<sub>2</sub> &rarr; CO + 2 H<sub>2</sub>O</grand></center><br><br>
+Il se forme du monoxyde de carbone qui est un gaz incolore et inodore extrêmement toxique car il se combine avec le 
+fer de l’hémoglobine du sang de manière irréversible.<br><br>
+Le méthane étant lui-même un gaz incolore et inodore, les producteurs de gaz lui ont ajouté un gaz odorant afin de 
+détecter les éventuelles fuites. Dans les mines, les « coups de grisou » étaient difficiles à prévenir, le grisou 
+n’étant en fait que du méthane.<br><br>
+</h3>
+<center><sommaire><a href= "Combustion_action.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<div id = "Part13">
+<h2><souligne>V)	Combustion d’un hydrocarbure : quels aspects énergétiques ?</souligne></h2>
+<h2><souligne2>1)	Calcul de l’énergie fournie lors d’une réaction de combustion:</souligne2></h2>
+</div>
+<h3>
+La combustion est donc une réaction chimique au cours de laquelle les réactifs disparaissent pour laisser apparaître 
+de nouveaux corps, les produits de la réaction. Certaines réactions chimiques sont <span class="rouge">exothermiques</span>, c’est à dire 
+qu’elles produisent de la chaleur. (Dans une réaction chimique <span class="rouge">exothermique</span>, l'énergie dégagée par la formation de 
+liaisons dans les produits est supérieure à l'énergie requise pour briser les liaisons dans les réactifs. Le 
+contraire d’une réaction <span class="rouge">exothermique</span> est une réaction <span class="rouge">endothermique</span>, la température baisse au cours d’une telle 
+réaction.)<br><br>
+Il est possible de calculer la quantité d’énergie fournie lors d’une réaction chimique exothermique. Le tableau 
+suivant indique la quantité d’énergie correspondant à la destruction ou à la fabrication de certaines liaisons.<br><br>
+<center><table border="1" cellpadding="2" cellspacing="2" >
+<tr>
+		<th>&nbsp;&nbsp;&nbsp;</th>
+		<th>(kJ/mole)</th>
+		<th>&nbsp;&nbsp;&nbsp;</th>
+		<th>(kJ/mole)</th>
+		
+	</tr>
+	<tr>
+		<td  align="center">H-H</td>
+		<td  align="center">432</td>
+		<td  align="center">C=O</td>
+		<td  align="center">799</td>
+	</tr>
+	<tr>
+		<td  align="center">O=O</td>
+		<td  align="center">494</td>
+		<td  align="center">C-C</td>
+		<td  align="center">347</td>
+	</tr>
+	<tr>
+		<td  align="center">O-H</td>
+		<td  align="center">460</td>
+		<td  align="center">C=C</td>
+		<td  align="center">611</td>
+	</tr>
+	<tr>
+		<td  align="center">C-H</td>
+		<td  align="center">410</td>
+		<td  align="center">C=C (aromatic)</td>
+		<td  align="center">519</td>
+	</tr>
+	<tr>
+		<td  align="center">C-O</td>
+		<td  align="center">360</td>
+		<td  align="center">N=O</td>
+		<td  align="center">623</td>
+	</tr>
+</table></center><br><br>
+<u>Exemple 1:</u> 2H<sub>2</sub> + O<sub>2</sub> &rarr; 2H<sub>2</sub>O<br><br>
+H<sub>2</sub>: Destruction de 2 liaisons H-H &nbsp;&nbsp;&nbsp;  2 x 432 kJ = 864 kJ.<br>
+O<sub>2</sub>: Destruction de la double liaison O=O &nbsp;&nbsp;&nbsp; 1 x 494 kj = 494 kJ.<br> 
+H<sub>2</sub>O: Formation de 4 liaisons O-H &nbsp;&nbsp;&nbsp; 4 x 460 kJ = 1 840 kJ.<br><br>
+Chaleur = (Energie de destruction - énergie de formation) = (864 + 494) - 1 840 = - 482 kJ <rouge>(La valeur négative 
+indique que la réaction produit de la chaleur, qu’elle est donc exothermique.)</rouge>.<br><br>
+<u>Exemple 2:</u> CH<sub>4</sub> + 2O<sub>2</sub> &rarr; CO<sub>2</sub> + 2H<sub>2</sub>O<br><br>
+<center><p class="consigne">Calculer la quantité d'énergie fournie : <rouge>Ecrire les quantités d'énergie dans l'ordre d'apparition.</rouge><br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction11()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_combustion.html#aide_combustion_11')" type="button">
+<br><rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<h3>
+<form name="form11">
+CH<sub>4</sub>: Destruction de <input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"> liaisons C-H &nbsp;&nbsp;&nbsp; 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"> x 410 = <input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"> kJ.<br>
+O<sub>2</sub>: Destruction de <input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"> liaisons O=O &nbsp;&nbsp;&nbsp; 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"> x 494 = <input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"> kJ.<br>
+CO<sub>2</sub>: Destruction de <input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"> liaisons C=O &nbsp;&nbsp;&nbsp; 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"> x 799 = <input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"> kJ.<br>
+H<sub>2</sub>O: Destruction de <input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"> liaisons O-H &nbsp;&nbsp;&nbsp; 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"> x 460 = <input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"> kJ.<br><br>
+Chaleur = (<input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"> + <input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);">) - 
+(<input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"> + <input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);">) = 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"> - <input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"> = 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"> kJ.<br><br>
+</form>
+</h3>
+<center><sommaire><a href= "Combustion_action.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<div id = "Part14">
+<h2><souligne2>2)	Energie thermique de combustion :</souligne2></h2>
+</div>
+<h3>
+La combustion du carbone ou des hydrocarbures libère une énergie Thermique E (en joule) qui est <span class="rouge">proportionnelle</span> à la 
+masse m de carbone ou d’hydrocarbure (en kilogramme). Le coefficient de proportionnalité est appelé <span class="rouge">pouvoir 
+calorifique PC</span> (ou chaleur de combustion)  (en J/kg). Il dépend de l’hydrocarbure comme l’indique le tableau ci-dessous.<br><br>
+<center><table border="1" cellpadding="2" cellspacing="2" >
+<tr>
+		<th>Hydrocarbure</th>
+		<th>PC (en MJ/kg)</th>
+	</tr>
+	<tr>
+		<td  align="center">Méthane CH<sub>4</sub></td>
+		<td  align="center">50,0</td>
+	</tr>
+	<tr>
+		<td  align="center">Ethane C<sub>2</sub>H<sub>6</sub></td>
+		<td  align="center">47,8</td>
+	</tr>
+	<tr>
+		<td  align="center">Propane C<sub>3</sub>H<sub>8</sub></td>
+		<td  align="center">46,4</td>
+	</tr>
+	<tr>
+		<td  align="center">Butane C<sub>4</sub>H<sub>10</sub></td>
+		<td  align="center">45,8</td>
+	</tr>
+	<tr>
+		<td  align="center">Essence</td>
+		<td  align="center">47,3</td>
+	</tr>
+	<tr>
+		<td  align="center">Gazole</td>
+		<td  align="center">44,8</td>
+	</tr>
+	<tr>
+		<td  align="center">Bois</td>
+		<td  align="center">15</td>
+	</tr>
+	<tr>
+		<td  align="center">Charbon</td>
+		<td  align="center">Entre 15 et 27</td>
+	</tr>
+</table></center><br><br>
+<center><table border="1" cellpadding="2" cellspacing="2" >
+<td align="center">L’énergie thermique pour une masse m de combustible se calcule :<br>
+E = m.PC<br>
+E en J, m en kg et PC en J/kg</td>
+</table></center><br>
+</h3>
+<center><sommaire><a href= "Combustion_action.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<div id = "Part15">
+<h2><souligne2>3)	Calcul de la quantité de CO<sub>2</sub> émis lors d’une réaction de combustion:</souligne2></h2>
+</div>
+<h3>
+Le dioxyde de carbone émis lors des réactions de combustion  est l’un des principaux gaz à effet de serre. Ces gaz 
+bloquent et réfléchissent le rayonnement thermique infrarouge.<br><br>
+<center><img  src="images/gaz-a-effet-de-serre.jpg" alt="gaz-a-effet-de-serre.jpg" id="gaz-a-effet-de-serre" height="600" width="800"></center><br>
+Une voiture dont la consommation d’essence est de 7 L pour 100 km libère du CO<sub>2</sub> dans l’atmosphère. On 
+veut déterminer la masse de CO<sub>2</sub> produite par km afin de déduire la classe énergétique de la voiture. On 
+suppose que l’essence utilisée est de l’octane. La masse volumique de l’essence est  &#961;<sub>essence</sub> = 750 g/L.<br>
+On sait que M(H) = 1 g/mol, M(C) = 12 g/mol et M(O) = 16 g/mol.<br>
+Le tableau de classification énergétique est le suivant :<br><br>
+<center><img  src="images/echelle_co2.png" alt="echelle_co2.png" id="echelle_co2"></center><br>
+<center><p class="consigne">a)	Déterminer la quantité de matière de combustible consommée par km. Pour cela on calcule: <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction12()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_combustion.html#aide_combustion_12')" type="button">
+<br><rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form12">
+- Le volume d’essence pour 1 km sera de <table class = "fraction" >
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);";><br>&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; "><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);";></td>
+		</tr>
+</table> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);";> L.<br><br>
+- La masse d'essence correspondante sera de <input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);";> x 750 = <input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);";> g.<br><br>
+- la masse molaire moléculaire de l'octane sera M(C<sub>8</sub>H<sub>18</sub>) = (<input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2" onkeyup="noVirgule(this);";> x 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);";>) + 
+(<input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2" onkeyup="noVirgule(this);";> x 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);";>) =
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);";> + <input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);";> = 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);";> g/mol.<br>
+<center><rouge>Ecrire sous la forme (Nombre d'atomes x Masse molaire atomique), dans l'ordre d'apparition des atomes.</rouge></center><br><br>
+- la quantité de matière (nombre de moles) sera alors <rouge>(Arrondir au centième)</rouge> :<br><br>
+<center><table border="1" cellpadding="2" cellspacing="2" >
+	<tr>
+		<th>Mol de C<sub>8</sub>H<sub>18</sub></th>
+		<td  align="center">1</td>
+		<td  align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);";></td>
+	</tr>
+	<tr>
+		<th>Masse de C<sub>8</sub>H<sub>18</sub><br> (en g)</th>
+		<td  align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);";></td>
+		<td  align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);";></td>
+	</tr>
+</table></center><br><br>
+</form>
+<center><p class="consigne">b)	Ecrire l’équation équilibrée de la combustion de l’octane dans le dioxygène et c) compléter l'égalité de formation du CO<sub>2</sub>. <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction13()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_combustion.html#aide_combustion_13')" type="button">
+<br><rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form13">
+<center>C<sub>8</sub>H<sub>18</sub> + 
+<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);">O<sub>2</sub> &rarr; 
+<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);">CO<sub>2</sub> + 
+<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);">H<sub>2</sub>O</center><br><br>
+1 mole d'octane produit <input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);";> mole de CO<sub>2</sub> donc <input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);";> moles 
+d'octane produit <input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);";> moles de dioxyde de carbone.<br><br>
+</form>
+<center><p class="consigne">d)	Calculer la masse de CO<sub>2</sub> produite pour 1 km et e) indiquer la classe énergétique de la voiture. <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction14()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_combustion.html#aide_combustion_14')" type="button">
+<br><rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form14">
+- La masse molaire moléculaire du dioxyde de carbone sera M(CO<sub>2</sub>) = = (<input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2" onkeyup="noVirgule(this);";> x 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);";>) + 
+(<input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2" onkeyup="noVirgule(this);";> x 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);";>) =
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);";> + <input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);";> = 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);";> g/mol.<br>
+<center><rouge>Ecrire sous la forme (Nombre d'atomes x Masse molaire atomique), dans l'ordre d'apparition des atomes.</rouge></center><br><br>
+- la masse de CO<sub>2</sub> produite sera alors <rouge>(Arrondir au centième)</rouge> :<br><br>
+<center><table border="1" cellpadding="2" cellspacing="2" >
+	<tr>
+		<th>Mol de CO<sub>2</sub></th>
+		<td  align="center">1</td>
+		<td  align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);";></td>
+	</tr>
+	<tr>
+		<th>Masse de CO<sub>2</sub><br> (en g)</th>
+		<td  align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);";></td>
+		<td  align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);";></td>
+	</tr>
+</table></center><br><br>
+La classe énergétique de la voiture est <input style = "text-align: center" onfocus='this.value = ""' maxlength="1" size="1" onkeyup="this.value=this.value.toUpperCase()">.
+</form>
+</h3>
+<center><sommaire><a href= "Combustion_action.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<h3>
+</h3>
+<rouge>Conseil: regarde la vidéo ci-dessous de c'est pas sorcier.</rouge><br>
+<a href="https://www.youtube.com/watch?v=OxLZ-LVJ02Y" title="Le carbone : Les sorciers font leur bilan  " target="_blank">Vidéo : Le carbone : Les sorciers font leur bilan  ( 26 min 15 )</a><br><br>
+
+
+
+
+
+
+
+
+
+
+<br><br><br><br><br><br><br><br><br>
+</body>
+</html>

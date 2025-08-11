@@ -1,0 +1,394 @@
+﻿<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html lang="fr">
+<?xml version="1.0" encoding="utf-8"?> 
+<head>
+ <meta charset="utf-8" />
+        <link rel="stylesheet" href="Style_son_3.css" />
+  <title>Les dangers du son et sa prévention</title>
+
+  <script type="text/javascript">
+   
+  function OnDragStart (target, evt)
+    {
+      evt.dataTransfer.effectAllowed = "copy";
+      evt.dataTransfer.setData("IdElement", target.id);
+      return false;
+    } 
+    function OnDropTarget (target, evt) {
+      var id = evt.dataTransfer.getData("IdElement");
+	  evt.dataTransfer.dropEffect = "copy";
+	  target.replaceChild(document.getElementById(id).cloneNode(true), target.childNodes[0]);
+	  evt.preventDefault();
+      return false;  
+    }
+	function OnBadDropTarget(target, evt) {
+      var id = evt.dataTransfer.getData("IdElement");
+      evt.dataTransfer.dropEffect = "copy";
+      //alert("vous ne pouvez pas le déposer ici");
+      evt.preventDefault();
+      return false;  
+    }
+	function OnDropTargetOutils (target, evt){
+    	var image = new Image();
+    	image.src = localStorage.getItem('SrcCarte');
+    	image.id = localStorage.getItem('IdCarte');
+     	target.replaceChild(image, target.childNodes[0]);
+      	evt.preventDefault();
+      	return false;  
+    }
+  
+function OuvrirFenetre(page) 
+	{
+	window.open(page,"popup","scrollbars=yes,left=300,width=400,height=500,");
+	}
+function fermer() { 
+	opener=self; 
+	self.close(); 
+	} 
+  
+function FuncBtnOver(Btn){
+if (Btn.className != 'FuncButtonDown'){Btn.className = 'FuncButtonUp';}
+}
+function FuncBtnOut(Btn){
+Btn.className = 'FuncButton';
+}
+function FuncBtnDown(Btn){
+Btn.className = 'FuncButtonDown';
+}
+function noVirgule(obj)
+{
+obj.value=obj.value.replace(/,/g,'.');
+obj.value=obj.value.replace(/ /g,'');
+}
+
+function correction1(){
+		if (document.form1.elements[0].value == "ex22") {document.form1.elements[0].style.color ="black"}
+		else {document.form1.elements[0].style.color ="red"};
+		if (document.form1.elements[1].value == "ex21") {document.form1.elements[1].style.color ="black"}
+		else {document.form1.elements[1].style.color ="red"};
+		if ((document.form1.elements[0].value == "ex22") && (document.form1.elements[1].value == "ex21")){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+
+
+	
+  </script>
+  
+</head>
+<body onload="cache()" ondragover="return false" ondrop="OnBadDropTarget(this, event);" >
+<header>Les dangers du son et sa prévention
+<h1>Auteurs: Rita SOUDANT (STMS) et Daniel GENELLE (Maths-Sciences) &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(Optimisé pour Mozilla Firefox.)&nbsp;&nbsp;
+	<div id="fermer"><input value="Fermer cette feuille de cours en action." onclick="window.close()"  type="button"></div>
+	</h1 >
+</header>
+
+<center><p class="consigne">Pour pouvoir lire les mots de vocabulaire cachés (fond jaune), il suffit de passer la souris sur le mot.<br>
+</center></p>
+<h3>
+<sommaire><a href= "Son_3.html#Part1">Les objectifs:</a></sommaire><br>
+<sommaire><a href= "Son_3.html#Part2">Activité 1 : Toutes les fréquences sont-elles audibles ?</a></sommaire><br>
+<sommaire1><a href= "Son_3.html#Part3">Le niveau d’intensité acoustique :</a></sommaire1><br>
+<sommaire1><a href= "Son_3.html#Part4">L’échelle du bruit :</a></sommaire1><br>
+<sommaire1><a href= "Son_3.html#Part5">Comment préserver son audition ?</a></sommaire1><br>
+<sommaire2><a href= "Son_3.html#Part6">Fréquence et décibels :</a></sommaire2><br>
+<sommaire2><a href= "Son_3.html#Part7">Le temps d’exposition:</a></sommaire2><br>
+<sommaire><a href= "Son_3.html#Part8">Activité 2 : Otites et surdités</a></sommaire><br>
+<sommaire1><a href= "Son_3.html#Part8">L'otite : </a></sommaire1><br>
+<sommaire1><a href= "Son_3.html#Part9">Les surdités : </a></sommaire1><br>
+</h3><br>
+<div id = "Part1">
+<h2><souligne>Les objectifs:</souligne></h2>
+</div>
+<h3>
+<vert>Vous devez être capable de:<br><br>
+- Définir otite, citer les mécanismes d’apparition, justifier les facteurs favorisants 	l’otite, 
+énoncer les signes cliniques, les conséquences et évolution potentielles, 	indiquer les moyens de prévention et de 
+traitement<br>
+- Enoncer les différents types de surdité et les causes, proposer les moyens de prévention<br>
+- Exploiter une échelle de niveau d’intensité acoustique<br>
+</vert><br><br>
+<u>Situation professionnelle :</u><br>
+Vous évoluez au sein de la Pouponnière de Dainville comme auxiliaire de soins. Vous vous occupez des nouveaux nés 
+admis récemment. L’infirmière vous demande de porter une attention toute particulière à Manon qui souffre de son 
+oreille droite. Elle a du mal à dormir.
+</h3>
+<div id = "Part2">
+<h2><souligne>Activité 1 : Toutes les fréquences sont-elles audibles ?</souligne></h2>
+</div>
+<h3>
+Une norme s'est imposée selon laquelle l'oreille humaine percevrait les sons dans des fréquences comprises entre 20 
+Hz et 20 000 Hz. Cette normalisation ne correspond pas à la réalité psycho acoustique de chacun, c'est seulement une 
+moyenne.<br><br>
+Les sons audibles pour l’homme sont <span id="rouge">graves</span> si la fréquence est comprise entre 20 Hz et 300 Hz, ils sont <span id="rouge">médiums</span> 
+jusque 5 000 Hz et <span id="rouge">aigus</span> au delà.<br><br>
+<center><img  src="images/Sons_audibles.JPG" alt="Sons_audibles.JPG" id="Sons_audibles"></center><br><br>
+Hormis les sons audibles par l’homme, on remarque qu’ils existent les infrasons dont la fréquence est <span id="rouge">inférieure</span> à 
+20 Hz et les ultrasons dont la fréquence est <span id="rouge">supérieure</span> à 20 000 Hz.<br><br>
+</h3>
+<div id = "Part3">
+<h2><souligne2>Le niveau d’intensité acoustique :</souligne2></h2>
+</div>
+<h3>
+Le son est une onde, comme une vague sur l’eau. Plus la vague est haute, plus elle sera puissante; elle possède 
+beaucoup plus d’énergie qu’une petite vague! De la même façon, un son fort transporte plus d’énergie et fait 
+davantage bouger nos tympans et tous les mécanismes de nos oreilles. Si le son est trop fort, qu’il transporte trop 
+d’énergie, il peut casser notre système auditif et nous rendre sourds.<br><br>
+<center><img  src="images/Onde.JPG" alt="Onde.JPG" id="Onde"></center><br><br>
+Pour mesurer la force du son, on parle de l’amplitude de l’onde. Lorsqu’une onde est dessinée sur un graphique, 
+l’amplitude correspond à la hauteur de l’onde. Mais à quoi correspond la hauteur d’une onde dans la vie ?<br><br>
+Pour mesurer cette amplitude, on doit mesurer l’énergie que transporte le son. Si on parle à voix basse, les ondes ou 
+vagues de sons qui voyagent dans l’air feront vibrer les tympans de ceux qui nous écoutent, mais très peu. Ainsi, 
+des appareils permettent de savoir quelle pression fera le son de notre chuchotement ou de notre cri.<br><br>
+La grandeur traduisant l’intensité de la sensation auditive est le niveau d’intensité acoustique L (de l’anglais « Level » : 
+niveau). Il s’exprime en <span id="rouge">décibels</span> (dB) et est mesuré par un sonomètre.<br><br>
+<center><img  src="images/Sonometre.JPG" alt="Sonometre.JPG" id="Sonometre"></center><br><br>
+</h3>
+<div id = "Part4">
+<h2><souligne2>L’échelle du bruit :</souligne2></h2>
+</div>
+<h3>
+<rouge>Conseil: regarde la vidéo ci-dessous.</rouge><br>
+<a href="https://videos.reseau-canope.fr/tdc/son/08-son.mp4" title="L'agression sonore" target="_blank">Vidéo : L'agression sonore   TDC Canopé (13 min 8)</a><br>
+Pour mieux comprendre les différents niveaux sonores, l’échelle du bruit permet de se projeter dans une situation 
+donnée. Aussi appelée « échelle des décibels », celle-ci se base sur des logarithmes : 3 décibels supplémentaires 
+suffisent ainsi à doubler le niveau sonore, alors que 10 décibels le multiplient par 10.<br><br>
+<center><table border="0" cellpadding="5" cellspacing="5" >
+<tr>
+<td><img  src="images/Echelle_bruit.JPG" alt="Echelle_bruit.JPG" id="Echelle_bruit"></td>
+<td>L’échelle du bruit s’étend de 0 dB (seuil d’audibilité) à 130 dB (seuil de la douleur). <br>
+La plupart des sons de la vie courante sont compris entre 30 et 90 décibels. <br>
+On trouve des niveaux supérieurs à 90 dB essentiellement dans la vie professionnelle <br>
+(industrie, armée, artisanat…) et dans certaines activités de loisirs (chasse, musique, <br>
+sports mécaniques). Les discothèques et salles de concert ont, quant à elles, un niveau sonore <br>
+maximal autorisé de 105 dB. Certaines sources (avions, fusées, canons) émettent des <br>
+niveaux supérieurs à 130 dB et pouvant aller jusqu’à 200 dB.</td>
+</tr>
+</table></center>
+</h3>
+<div id = "Part5">
+<h2><souligne2>Comment préserver son audition ?</souligne2></h2>
+</div>
+<h3>
+Pour préserver son audition, il est possible de s’éloigner de la source de bruit ou d’utiliser un isolant phonique.<br><br>
+</h3>
+<div id = "Part6">
+<h2><souligne3>Fréquence et décibels :</souligne3></h2>
+</div>
+<h3>
+Le schéma ci-dessous exprime le champ auditif humain, il met en relation la fréquence et l’intensité acoustique.<br><br>
+<center><img  src="images/champ_auditif.JPG" alt="champ_auditif.JPG" id="champ_auditif"></center><br><br>
+<center><p class="consigne">Répondre aux questions.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction1()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_son_3.html#aide_son_1')" type="button">
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<center><form name="form1">
+-	Que peut-on dire d’un son de 60 dB à une fréquence de 50 Hz ? <select name = 'ex2'> <option value = 'ex20'></option> <option value = 'ex21'>douloureux</option>
+<option value = 'ex22'>inaudible</option><option value = 'ex23'>inexistant</option><option value = 'ex24'>intense</option>
+</select>  <br><br>
+-	Que peut-on dire d’un son de 120 dB à une fréquence de 2000 Hz ? <select name = 'ex2'> <option value = 'ex20'></option> <option value = 'ex21'>douloureux</option>
+<option value = 'ex22'>inaudible</option><option value = 'ex23'>inexistant</option><option value = 'ex24'>intense</option>
+</select>  <br><br>
+</form></center>
+</h3>
+<div id = "Part7">
+<h2><souligne3>Le temps d’exposition:</souligne3></h2>
+</div>
+<h3>
+C’est la durée pendant laquelle un travailleur est soumis à un  bruit.<br><br>
+La valeur limite d’exposition (VLE) au bruit est la valeur d’exposition à ne pas dépasser pour qu’il y ait 
+compatibilité avec la santé des travailleurs notamment avec la protection de l’ouïe.<br><br>
+<table border="1" cellpadding="5" cellspacing="5" >
+	<tr>
+	<th>Niveau sonore<br> de la phase bruyante<br> en dB(A)</th>
+	<th>Durée d'exposition<br> quotidienne<br> maximale</th>
+	</tr>
+	<tr>
+	<td align="center">85</td>
+	<td align="center">8 h</td>
+	</tr>
+	<tr>
+	<td align="center">88</td>
+	<td align="center">4 h</td>
+	</tr>
+	<tr>
+	<td align="center">91</td>
+	<td align="center">2 h</td>
+	</tr>
+	<tr>
+	<td align="center">94</td>
+	<td align="center">1 h</td>
+	</tr>
+	<tr>
+	<td align="center">97</td>
+	<td align="center">30 min</td>
+	</tr>
+	<tr>
+	<td align="center">100</td>
+	<td align="center">15 min</td>
+	</tr>
+	<tr>
+	<td align="center">103</td>
+	<td align="center">7 min 30 s</td>
+	</tr>
+	<tr>
+	<td align="center">106</td>
+	<td align="center">3 min 45 s</td>
+	</tr>
+	<tr>
+	<td align="center">109</td>
+	<td align="center">1 min 52 s</td>
+	</tr>
+	<tr>
+	<td align="center">112</td>
+	<td align="center">56 s</td>
+	</tr>
+	<tr>
+	<td align="center">115</td>
+	<td align="center">28 s</td>
+	</tr>
+</table><br>
+</h3>
+<div id = "Part8">
+<h2><souligne>Activité 2 : Otites et surdités</souligne></h2>
+<h2><souligne2>L'otite : </souligne2></h2>
+</div>
+<h3>
+<center><p class="consigne">Travail à faire : Répondre aux questions suivantes à l’aide du document ci-dessous.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</p></center>
+<center><table border="1" cellpadding="5" cellspacing="5" rules=none>
+<tr>
+<td colspan ="2"><b><u>Document : Les caractéristiques des différentes otites</u></b></td>
+</tr>
+<tr>
+<td>L'otite est une inflammation ou infection de l'oreille externe ou moyenne.<br>
+&#9679; <b>L'otite externe</b> touche l'oreille externe et le tympan.<br>
+<b>Les mécanismes d'apparition:</b> <span id="noire">bouchon de cérumen, infection du conduit<br>
+externe (eczéma), présence d'eau (Syaphyloccocus auréus)</span>.<br>
+&#8594; <b>Les facteurs favorisants:</b> défense locale perturbée (<b>desquamation</b>,<br>
+humidité...).<br>
+&#8594; <b>Les signes cliniques:</b> douleur touchant le pavillon, le conduit, écoulement,<br>
+perte de l'acuité auditive, démangeaison, douleur à la mastication...<br>
+&#8594; <b>Les évolutions potentielles:</b> atteinte de la peau, du cartilage environnant.<br>
+&#8594; <b>Les moyens de prévention:</b> éviter l'humidité en séchant le conduit auditif<br>
+après les séances de nage, éviter l'utilisation de coton tige.<br>
+&#8594; <b>Les traitements:</b> antalgiques, antibiotiques.<br><br>
+</td>
+<td><img  src="images/Eustache.JPG" alt="Eustache.JPG" id="Eustache"></td>
+</tr>
+<tr>
+<td colspan ="2">&#9679; <b>L'otite moyenne</b> peut être une otite aiguë ou séreuse.<br>
+<b>L'otite aiguë</b> est une infection <b>ORL</b> (oto-thino-laryngée). Elle apparait le plus souvent suite à une rhi-<br>
+nopharyngite. La paroi mucociliaire de la trompe d'Eustache, qui est une barrière naturelle, est alté-<br>
+rée, des bactéries (Haemiphilus influenzinum) peuvent remonter dans l'oreille moyenne et proliférer.<br>
+<b>L'otite séreuse</b> est due à la présence d'un liquide jaune épais stérile qui s'accumule autour des osselets.<br>
+Cette affection est causée par un mauvais fonctionnement de la trompe d'Eustache.<br>
+&#8594; <b>Les signes cliniques:</b> douleur vive ayant pour origine une pression sur le tympan, bourdonnements<br>
+d'oreille, hypoacousie, fièvre.<br>
+&#8594; <b>Les évolutions potentielles:</b> rupture du tympan (cicatrisation spontanée), surdité de transmission.<br>
+&#8594; <b>Les moyens de prévention:</b> en cas de rhume, se moucher régulièrement une narine à la fois, se laver<br>
+les fosses nasales avec du sérum physiologique.<br>
+&#8594; <b>Les traitements:</b> antalgiques, paracenthèse (incision du tympan), pour diminuer la pression et la douleur.
+ </td>
+</tr>
+</table></center><br>
+<center><p class="consigne">1)	A l’aide du document ci-dessus, souligner les mécanismes d’apparition d’une otite externe.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<rouge>Rechercher les réponses dans le texte. Si votre réponse est bonne, elle changera de couleur en passant la souris devant...</rouge>
+</p></center>
+<center><p class="consigne">2)	Quelle est la cause la plus courante d’une otite moyenne ?<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</p></center>
+<span id="rouge">Elle apparaît, le plus souvent, suite à une rhinopharyngite.</span>
+<center><p class="consigne">3)	Justifier les moyens de prévention d’une otite aiguë.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</p></center>
+<span id="rouge">Se moucher régulièrement, se laver le nez avec du sérum physiologique pour éviter aux bactéries de remonter par 
+la trompe d’Eustache à l’oreille moyenne.</span><br><br>
+<center><table border="1" cellpadding="5" cellspacing="5" >
+<tr>
+<th><rouge1><u>A retenir</u></rouge1></th>
+</tr>
+<tr>
+<td><span id="rouge"><b><u> L'otite:</u></b><br><br>
+<u>Définition :</u> inflammation aigue ou chronique de l’oreille.<br>
+<u>Causes :</u> virus ou bactéries (remontent vers l’oreille par la trompe d’eustache)<br>
+<u>Facteurs favorisants :</u> infection virale, rhinopharyngite, rhume, pharyngite<br>
+<u>Signes cliniques :</u> formation de pus, douleurs intenses, hyperthermie, irritabilité<br>
+<u>Traitement :</u> antibiotique (bactéries) ; drains (évacuer le liquide)<br>
+<u>Prévention :</u> vaccin à large spectre (agit sur un nombre important de bactéries)<br>
+<u>Complications :</u> rupture du tympan, otites séreuses, perte d’audition, otite chronique<br>
+<br></span>
+</td>
+</tr>
+</table></center><br>
+</h3>
+<div id = "Part9">
+<h2><souligne2>Les surdités : </souligne2></h2>
+</div>
+<h3>
+<rouge>Conseil: regarde la vidéo ci-dessous.</rouge><br>
+<a href="https://www.youtube.com/watch?v=bAWJtcEhWu8" title="Le bruit et les jeunes" target="_blank">Vidéo : Le bruit et les jeunes&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2 minutes tout compris  (2 min 36)</a><br>
+<center><p class="consigne">Travail à faire : Répondre aux questions suivantes à l’aide du document ci-dessous.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</p></center>
+<center><table class="justifie" border="1" cellpadding="5" cellspacing="5" rules=none>
+<tr>
+<td colspan ="2"><b><u>Document : Surdité de transmission et surdité de perception  <tdroit>Nathan technique</tdroit></u></b></td>
+</tr>
+<tr>
+<td>&#9679; <b>La pathologie:</b> la surdité est<br>
+une perte de l'audition.<br>
+- Lorsqu'elle provient d'une mau-<br>
+vaise propagation des vibrations<br>
+sonores dans l'oreille externe ou<br>
+dans l'oreille moyenne, il s'agit<br>
+de <b>surdité de transmission</b>.<br>
+- Lorsqu'elle provient de<br>
+lésion des structures nerveuses,<br>
+celles de l'oreille interne (cellules<br>
+ciliées responsables de la per-<br>
+ception des sons), du nerf auditif<br>
+ou des aires auditives du cer-<br>
+veau, il s'agit alors d'une <b>surdité<br>
+de perception</b> qui touche les <b>sons<br>
+aigus</b>. On parle de <b>surdité mixte</b><br>
+lorsque l'oreille externe ou <br>
+l'oreille moyenne et l'oreille<br>
+externe sont atteintes.<br><br>
+</td>
+<td><img  src="images/Surdite.JPG" alt="Surdite.JPG" id="Surdite"></td>
+</tr>
+<tr>
+<td colspan ="2">&#9679; <b>Les moyens de prévention</b><br>
+- <b>Pour la surdité de transmission:</b> pratiquer une hygiène adaptée de l'oreille externe (ne pas introduire <br>
+profondément de coton-tige dans le conduit auditif), prévenir les otites par une hygiène du nez, surtout<br>
+en cas de rhume (mouchage, instillation de sérum physiologique).<br>
+- <b>Pour la surdité de perception:</b> préserver les cellules ciliées réceptrices de l'audition en limitant l'exposition<br>
+aux bruits d'une intensité supérieure à 80 dB(A) par des mesures collectives ou individuelles (port de protection<br>
+auditive comme les bouchons d'oreille), dépister le plus précocement la surdité congénitale.</td>
+</tr>
+</table></center><br><br>
+<center><p class="consigne">1)	Lire le document ci-dessus et définir la surdité de transmission et la surdité de perception.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</p></center>
+<span id="rouge">La surdité de transmission touche l’oreille externe ou l’oreille moyenne. La surdité de perception 
+touche l’oreille interne.</span><br><br>
+<center><p class="consigne">2)	Indiquer de quel type de surdité les jeunes sont, le plus souvent, atteint en raison 
+de l’utilisation d’écouteurs audio.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</p></center>
+<span id="rouge">Ils sont atteints de surdité de perception.</span><br><br>
+<center><p class="consigne">3)	Indiquer les moyens de prévention liés à une surdité touchant l’oreille interne.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</p></center>
+<span id="rouge">Il faut protéger les cellules cillées par des mesures collectives (réglementation), des mesures 
+individuelles (port de protections auditives).</span><br><br>
+
+<br><br><br><br><br><br>
+
+</body>
+</html>

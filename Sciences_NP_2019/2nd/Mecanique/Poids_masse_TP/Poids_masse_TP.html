@@ -1,0 +1,510 @@
+﻿<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html lang="fr">
+<?xml version="1.0" encoding="utf-8"?> 
+<head>
+ <meta charset="utf-8" />
+        <link rel="stylesheet" href="Style_Poids_masse_TP.css" />
+		<script src="snap.svg-min.js"></script>
+  <title>T.P. Établir une relation entre poids et masse</title>
+
+  <script type="text/javascript">
+   
+  function OnDragStart (target, evt)
+    {
+      evt.dataTransfer.effectAllowed = "copy";
+      evt.dataTransfer.setData("IdElement", target.id);
+      return false;
+    } 
+    function OnDropTarget (target, evt) {
+      var id = evt.dataTransfer.getData("IdElement");
+	  evt.dataTransfer.dropEffect = "copy";
+	  target.replaceChild(document.getElementById(id).cloneNode(true), target.childNodes[0]);
+	  evt.preventDefault();
+      return false;  
+    }
+	function OnBadDropTarget(target, evt) {
+      var id = evt.dataTransfer.getData("IdElement");
+      evt.dataTransfer.dropEffect = "copy";
+      //alert("vous ne pouvez pas le déposer ici");
+      evt.preventDefault();
+      return false;  
+    }
+	function OnDropTargetOutils (target, evt){
+    	var image = new Image();
+    	image.src = localStorage.getItem('SrcCarte');
+    	image.id = localStorage.getItem('IdCarte');
+     	target.replaceChild(image, target.childNodes[0]);
+      	evt.preventDefault();
+      	return false;  
+    }
+  
+function OuvrirFenetre(page) 
+	{
+	window.open(page,"popup","scrollbars=yes,left=300,width=400,height=500,");
+	}
+function fermer() { 
+	opener=self; 
+	self.close(); 
+	} 
+  
+function FuncBtnOver(Btn){
+if (Btn.className != 'FuncButtonDown'){Btn.className = 'FuncButtonUp';}
+}
+function FuncBtnOut(Btn){
+Btn.className = 'FuncButton';
+}
+function FuncBtnDown(Btn){
+Btn.className = 'FuncButtonDown';
+}
+function noVirgule(obj)
+{
+obj.value=obj.value.replace(/,/g,'.');
+obj.value=obj.value.replace(/ /g,'');
+}
+
+function correction1(){
+		if (document.form1.elements[0].value == 374.8) {document.form1.elements[0].style.color ="black"}
+		else {document.form1.elements[0].style.color ="red"};
+		if (document.form1.elements[1].value == 520.1) {document.form1.elements[1].style.color ="black"}
+		else {document.form1.elements[1].style.color ="red"};
+		if (document.form1.elements[2].value == 132.0) {document.form1.elements[2].style.color ="black"}
+		else {document.form1.elements[2].style.color ="red"};
+		if (document.form1.elements[3].value == 830.4) {document.form1.elements[3].style.color ="black"}
+		else {document.form1.elements[3].style.color ="red"};
+		if (document.form1.elements[4].value == 214.1) {document.form1.elements[4].style.color ="black"}
+		else {document.form1.elements[4].style.color ="red"};
+		if ((document.form1.elements[0].value == 374.8) && (document.form1.elements[1].value == 520.1)
+		&& (document.form1.elements[2].value == 132.0) && (document.form1.elements[3].value == 830.4)
+		&& (document.form1.elements[4].value == 214.1)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction2(){
+		if (document.form2.elements[0].value == "C") {document.form2.elements[0].style.color ="black"}
+		else {document.form2.elements[0].style.color ="red"};
+		if (document.form2.elements[1].value == "E") {document.form2.elements[1].style.color ="black"}
+		else {document.form2.elements[1].style.color ="red"};
+		if (document.form2.elements[2].value == "A") {document.form2.elements[2].style.color ="black"}
+		else {document.form2.elements[2].style.color ="red"};
+		if (document.form2.elements[3].value == "B") {document.form2.elements[3].style.color ="black"}
+		else {document.form2.elements[3].style.color ="red"};
+		if (document.form2.elements[4].value == "D") {document.form2.elements[4].style.color ="black"}
+		else {document.form2.elements[4].style.color ="red"};
+		if (document.form2.elements[5].value == 0.132) {document.form2.elements[5].style.color ="black"}
+		else {document.form2.elements[5].style.color ="red"};
+		if (document.form2.elements[6].value == 0.2141) {document.form2.elements[6].style.color ="black"}
+		else {document.form2.elements[6].style.color ="red"};
+		if (document.form2.elements[7].value == 0.3748) {document.form2.elements[7].style.color ="black"}
+		else {document.form2.elements[7].style.color ="red"};
+		if (document.form2.elements[8].value == 0.5201) {document.form2.elements[8].style.color ="black"}
+		else {document.form2.elements[8].style.color ="red"};
+		if (document.form2.elements[9].value == 0.8304) {document.form2.elements[9].style.color ="black"}
+		else {document.form2.elements[9].style.color ="red"};
+		if (document.form2.elements[10].value == 1.3) {document.form2.elements[10].style.color ="black"}
+		else {document.form2.elements[10].style.color ="red"};
+		if (document.form2.elements[11].value == 2.1) {document.form2.elements[11].style.color ="black"}
+		else {document.form2.elements[11].style.color ="red"};
+		if (document.form2.elements[12].value == 3.6) {document.form2.elements[12].style.color ="black"}
+		else {document.form2.elements[12].style.color ="red"};
+		if (document.form2.elements[13].value == 5.1) {document.form2.elements[13].style.color ="black"}
+		else {document.form2.elements[13].style.color ="red"};
+		if (document.form2.elements[14].value == 8.1) {document.form2.elements[14].style.color ="black"}
+		else {document.form2.elements[14].style.color ="red"};
+		if (document.form2.elements[15].value == 9.85) {document.form2.elements[15].style.color ="black"}
+		else {document.form2.elements[15].style.color ="red"};
+		if (document.form2.elements[16].value == 9.81) {document.form2.elements[16].style.color ="black"}
+		else {document.form2.elements[16].style.color ="red"};
+		if (document.form2.elements[17].value == 9.61) {document.form2.elements[17].style.color ="black"}
+		else {document.form2.elements[17].style.color ="red"};
+		if (document.form2.elements[18].value == 9.81) {document.form2.elements[18].style.color ="black"}
+		else {document.form2.elements[18].style.color ="red"};
+		if (document.form2.elements[19].value == 9.75) {document.form2.elements[19].style.color ="black"}
+		else {document.form2.elements[19].style.color ="red"};
+		if ((document.form2.elements[0].value == "C") && (document.form2.elements[1].value == "E")
+		&& (document.form2.elements[2].value == "A") && (document.form2.elements[3].value == "B")
+		&& (document.form2.elements[4].value == "D") && (document.form2.elements[5].value == 0.132)
+		&& (document.form2.elements[6].value == 0.2141) && (document.form2.elements[7].value == 0.3748)
+		&& (document.form2.elements[8].value == 0.5201) && (document.form2.elements[9].value == 0.8304)
+		&& (document.form2.elements[10].value == 1.3) && (document.form2.elements[11].value == 2.1)
+		&& (document.form2.elements[12].value == 3.6) && (document.form2.elements[13].value == 5.1)
+		&& (document.form2.elements[14].value == 8.1) && (document.form2.elements[15].value == 9.85)
+		&& (document.form2.elements[16].value == 9.81) && (document.form2.elements[17].value == 9.61)
+		&& (document.form2.elements[18].value == 9.81) && (document.form2.elements[19].value == 9.75)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction3(){
+		if (document.form3.elements[0].value == "ex12") {document.form3.elements[0].style.color ="black"}
+		else {document.form3.elements[0].style.color ="red"};
+		if (document.form3.elements[1].value == 9.77) {document.form3.elements[1].style.color ="black"}
+		else {document.form3.elements[1].style.color ="red"};
+		if (document.form3.elements[2].value == "ex14") {document.form3.elements[2].style.color ="black"}
+		else {document.form3.elements[2].style.color ="red"};
+		if (document.form3.elements[3].value == "ex16") {document.form3.elements[3].style.color ="black"}
+		else {document.form3.elements[3].style.color ="red"};
+		if (document.form3.elements[4].value == "ex18") {document.form3.elements[4].style.color ="black"}
+		else {document.form3.elements[4].style.color ="red"};
+		if ((document.form3.elements[0].value == "ex12" ) && (document.form3.elements[1].value  == 9.77)
+		&& (document.form3.elements[2].value  == "ex14")&& (document.form3.elements[3].value  == "ex16")
+		&& (document.form3.elements[4].value  == "ex18")){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}		
+		
+		
+		
+		
+function cache1()
+	{Graphe.style.display = "none";}
+	
+function voir1()
+	{Graphe.style.display = "block"}
+		
+  </script>
+  
+</head>
+<body onload="cache()" ondragover="return false" ondrop="OnBadDropTarget(this, event);" >
+<header>T.P. Établir une relation entre poids et masse.
+<h1>Auteurs: Daniel GENELLE (Maths-Sciences) &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(Optimisé pour Mozilla Firefox.)&nbsp;&nbsp;
+	<div id="fermer"><input value="Fermer cette feuille de cours en action." onclick="window.close()"  type="button"></div>
+	</h1 >
+</header>
+
+<center><p class="consigne">Pour pouvoir lire les mots de vocabulaire cachés (fond jaune), il suffit de passer la souris sur le mot.<br>
+</center></p>
+<h3>
+<sommaire><a href= "Poids_masse_TP.html#Part1">I)	Ojectif:</a></sommaire><br>
+<sommaire><a href= "Poids_masse_TP.html#Part2">II)	Matériel:</a></sommaire><br>
+<sommaire><a href= "Poids_masse_TP.html#Part3">III) Données :</a></sommaire><br>
+<sommaire><a href= "Poids_masse_TP.html#Part4">IV)	Protocole expérimental :</a></sommaire><br>
+<sommaire><a href= "Poids_masse_TP.html#Part5">V) Observations :</a></sommaire><br>
+<sommaire><a href= "Poids_masse_TP.html#Part6">VI)	Explications :</a></sommaire><br>
+<br>
+</h3>
+<div id = "Part1">
+<h2><souligne>I)	Objectif :</souligne></h2>
+</div>
+<h3>
+L’objectif de ce T.P. est de montrer l’existence d’une relation entre poids et masse et d’en proposer la formule.<br><br>
+</h3>
+<div id = "Part2">
+<h2><souligne>II)	Matériel :</souligne></h2>
+</div>
+<h3>
+-	Un support (potence) muni d’une tige perpendiculaire<br>
+-	Un dynamomètre<br>
+-	Cinq objets que l’on peut suspendre étiquetés A, B, C, D et E<br>
+-	Une balance de précision ( au dg)<br>
+</h3>
+<div id = "Part3">
+<h2><souligne>III) Données :</souligne></h2>
+</div>
+<h3>
+La masse d’un corps est une grandeur <span class="rouge">invariable</span> qui dépend de <span class="rouge">la quantité de matière</span>. Elle se mesure avec <span class="rouge">une balance</span>. 
+La terre exerce sur tout objet une action à distance répartie sur l’ensemble des points de l’objet. Le poids <span class="vecteur">P</span> est la force <span class="rouge">unique</span> équivalente à l’action de la terre sur l’objet.
+</h3>
+<div id = "Part4">
+<h2><souligne>IV)	Protocole expérimental :</souligne></h2>
+</div>
+<h3>
+<rouge>Les cinq objets sont supposés être sur une balance au dixième, leur masse est affichée. Attention, les objets 
+sont emballés de façon à avoir la même présentation extérieure, mais les matériaux de fabrication sont différents. 
+Leur masse n'est donc pas proportionnelle à leur taille. Pour accrocher chaque masse au dynamomètre, il suffit de 
+cliquer une fois sur celle-ci. Lorsque la masse est accrochée, son poids apparait.</rouge><br><br> 
+<script>
+var s = Snap(900,380);
+		// création d'un canevas SVG de 700 par 380
+var pos_x = 100, pos_y = 200;
+var lineaireh = s.gradient("l(0, 0, 1, 0) black:20-white-black"); // couleur des masses
+var rond0 = s.circle(pos_x,pos_y - 50,5).attr({ fill: 'black' });
+var carre0 = s.rect(pos_x - 30,pos_y - 50  + 2,60,110).attr({ fill: lineaireh , stroke:'black',strokeWidth: "1" });
+var texte0 = s.text(pos_x - 10,pos_y + 10,"A");
+texte0.addClass("ligne6");
+var carre10 = s.rect(pos_x - 30, pos_y + 60,60,40).attr({ fill: "white" , stroke:'black',strokeWidth: "1" });
+var texte10 = s.text(pos_x - 27,pos_y + 85,"374.8 g");
+texte10.addClass("ligne2");
+var masse0 = s.group(rond0,carre0,texte0);
+var rond1 = s.circle(2*pos_x,pos_y - 30,5).attr({ fill: 'black' });
+var carre1 = s.rect(2*pos_x - 30,pos_y -30 + 2,60,90).attr({ fill: lineaireh , stroke:'black',strokeWidth: "1" });
+var texte1 = s.text(2*pos_x - 10,pos_y + 20,"B");
+texte1.addClass("ligne6");
+var carre11 = s.rect(2*pos_x - 30, pos_y + 60,60,40).attr({ fill: "white" , stroke:'black',strokeWidth: "1" });
+var texte11 = s.text(2*pos_x - 27,pos_y + 85,"520.1 g");
+texte11.addClass("ligne2");
+var masse1 = s.group(rond1,carre1,texte1);
+var rond2 = s.circle(3*pos_x,pos_y - 70,5).attr({ fill: 'black' });
+var carre2 = s.rect(3*pos_x - 30,pos_y - 70 + 2,60,130).attr({ fill: lineaireh , stroke:'black',strokeWidth: "1" });
+var texte2 = s.text(3*pos_x - 10,pos_y + 10,"C");
+texte2.addClass("ligne6");
+var carre12 = s.rect(3*pos_x - 30, pos_y + 60,60,40).attr({ fill: "white" , stroke:'black',strokeWidth: "1" });
+var texte12 = s.text(3*pos_x - 27,pos_y + 85,"132.0 g");
+texte12.addClass("ligne2");
+var masse2 = s.group(rond2,carre2,texte2);
+var rond3 = s.circle(4*pos_x,pos_y + 10,5).attr({ fill: 'black' });
+var carre3 = s.rect(4*pos_x - 30,pos_y + 10 + 2,60,50).attr({ fill: lineaireh , stroke:'black',strokeWidth: "1" });
+var texte3 = s.text(4*pos_x - 10,pos_y + 50,"D");
+texte3.addClass("ligne6");
+var carre13 = s.rect(4*pos_x - 30, pos_y + 60,60,40).attr({ fill: "white" , stroke:'black',strokeWidth: "1" });
+var texte13 = s.text(4*pos_x - 27,pos_y + 85,"830.4 g");
+texte13.addClass("ligne2");
+var masse3 = s.group(rond3,carre3,texte3);
+var rond4 = s.circle(5*pos_x,pos_y,5).attr({ fill: 'black' });
+var carre4 = s.rect(5*pos_x - 30,pos_y + 2,60,60).attr({ fill: lineaireh , stroke:'black',strokeWidth: "1" });
+var texte4 = s.text(5*pos_x - 10,pos_y + 40,"E");
+texte4.addClass("ligne6");
+var carre14 = s.rect(5*pos_x - 30, pos_y + 60,60,40).attr({ fill: "white" , stroke:'black',strokeWidth: "1" });
+var texte14 = s.text(5*pos_x - 27,pos_y + 85,"214.1 g");
+texte14.addClass("ligne2");
+var masse4 = s.group(rond4,carre4,texte4);
+var dynamo = s.polyline( 700,0 , 700,5 , 650,10 , 750,15 , 650,20 , 750,25 , 650,30 , 750,35 , 650,40 , 750,45 , 
+650,50 , 750,55 , 650,60 , 750,65 , 700,67 , 700,150 ).attr({fill : "none" ,stroke:"black",strokeWidth: "2"});
+var curseurs= s.rect(680,75 , 40,10).attr({fill : "red" ,stroke:"black",strokeWidth: "2"});
+var textecur = s.text(650,88,"0");
+textecur.addClass("ligne2");
+var textecurd = s.text(750,88,"N");
+textecurd.addClass("ligne2");
+var potence = s.path( "M 600,0 L 800,0 L 800,350 M 550,350 L 850,350 M 750,0 L 800,50 ").attr({fill : "none" ,stroke:"black",strokeWidth: "8"});
+
+var masseA = masse0.clone();
+masseA.transform('t600,0');
+masse0.click(afficheMA);
+var masseB = masse1.clone();
+masseB.transform('t500,-20');
+masse1.click(afficheMB);
+var masseC = masse2.clone();
+masseC.transform('t400,25');
+masse2.click(afficheMC);
+var masseD = masse3.clone();
+masseD.transform('t300,-60');
+masse3.click(afficheMD);
+var masseE = masse4.clone();
+masseE.transform('t200,-50');
+masse4.click(afficheME);
+
+function cache()
+	{
+masseA.attr({display : "none"}); 
+masseB.attr({display : "none"}); 
+masseC.attr({display : "none"}); 
+masseD.attr({display : "none"}); 
+masseE.attr({display : "none"}); 
+Graphe.style.display = "none";
+	}	
+	
+
+function afficheMA()
+{
+cache();
+masseA.attr({display : "block"});
+textecur.attr({text : "3,6"});
+} 
+function afficheMB()
+{
+cache();
+masseB.attr({display : "block"});
+textecur.attr({text : "5,1"});
+} 
+function afficheMC()
+{
+cache();
+masseC.attr({display : "block"});
+textecur.attr({text : "1,3"});
+} 
+function afficheMD()
+{
+cache();
+masseD.attr({display : "block"});
+textecur.attr({text : "8,1"});
+} 
+function afficheME()
+{
+cache();
+masseE.attr({display : "block"});
+textecur.attr({text : "2,1"});
+} 
+
+</script>
+
+</h3>
+<h3>
+<center><p class="consigne">a)	Déterminer la masse en gramme de chaque objet à l'aide de la balance.&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp;&nbsp;<br>
+<input value="Correction" onclick="correction1()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_Poids_masse_TP.html#aide_Poids_masse_TP_1')" type="button">
+ <rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form1">
+<center><table border="1" cellpadding="2" cellspacing="2" >
+<tr>
+<th align="center">&nbsp;&nbsp;&nbsp;Objet A&nbsp;&nbsp;&nbsp;</th>
+<th align="center">&nbsp;&nbsp;&nbsp;Objet B&nbsp;&nbsp;&nbsp;</th>
+<th align="center">&nbsp;&nbsp;&nbsp;Objet C&nbsp;&nbsp;&nbsp;</th>
+<th align="center">&nbsp;&nbsp;&nbsp;Objet D&nbsp;&nbsp;&nbsp;</th>
+<th align="center">&nbsp;&nbsp;&nbsp;Objet E&nbsp;&nbsp;&nbsp;</th>
+</tr>
+<tr>
+<td>M<sub>A</sub> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);"></td>
+<td>M<sub>B</sub> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);"></td>
+<td>M<sub>C</sub> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);"></td>
+<td>M<sub>D</sub> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);"></td>
+<td>M<sub>E</sub> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);"></td>
+</tr>
+</table>
+</center></form><br>
+<center><p class="consigne">b)	Classer les objets du plus léger au plus lourd. Effectuer les conversions pour 
+obtenir les masses m en kilogramme et reporter les résultats dans le tableau ci-dessous <rouge>(Ne pas arrondir)</rouge>.<br>
+c)	Suspendre chaque objet au crochet du dynamomètre et noter son poids P (en newton) dans le tableau ci-dessus.<br>
+d)	Compléter pour chaque objet le rapport P/m  dans le tableau ci-dessus.&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp;&nbsp;<br>
+<input value="Correction" onclick="correction2()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_Poids_masse_TP.html#aide_Poids_masse_TP_2')" type="button">
+ <rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form2">
+<center><table border="1" cellpadding="2" cellspacing="2" >
+<tr>
+<th align="center">&nbsp;&nbsp;&nbsp;Objet &nbsp;&nbsp;&nbsp;</th>
+<th align="center">&nbsp;&nbsp;&nbsp;<input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);this.value=this.value.toUpperCase()">&nbsp;&nbsp;&nbsp;</th>
+<th align="center">&nbsp;&nbsp;&nbsp;<input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);this.value=this.value.toUpperCase()">&nbsp;&nbsp;&nbsp;</th>
+<th align="center">&nbsp;&nbsp;&nbsp;<input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);this.value=this.value.toUpperCase()">&nbsp;&nbsp;&nbsp;</th>
+<th align="center">&nbsp;&nbsp;&nbsp;<input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);this.value=this.value.toUpperCase()">&nbsp;&nbsp;&nbsp;</th>
+<th align="center">&nbsp;&nbsp;&nbsp;<input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);this.value=this.value.toUpperCase()">&nbsp;&nbsp;&nbsp;</th>
+</tr>
+<tr>
+<th align="center">&nbsp;&nbsp;&nbsp;Masse m (en kg) &nbsp;&nbsp;&nbsp;</th>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);"></td>
+</tr>
+<tr>
+<th align="center">&nbsp;&nbsp;&nbsp;Poids P (en N) &nbsp;&nbsp;&nbsp;</th>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);"></td>
+</tr>
+<tr>
+<th align="center">&nbsp;&nbsp;&nbsp;Rapports <table class = "fraction">
+        <tr>
+                <td style="background-color: silver; border-bottom:2px solid #000;border:0px ; border-bottom:2px">&nbsp;&nbsp;P&nbsp;&nbsp;<br>&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="background-color: silver; border: 0px ; ">&nbsp;&nbsp;m&nbsp;&nbsp;</span></td>
+		</tr>
+</table> (en N/kg) &nbsp;&nbsp;&nbsp;<br><rouge>(Arrondir au centième.)</rouge></th>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);"></td>
+</tr>
+</table>
+</center></form><br>
+<center><p class="consigne">e)	Pour chaque objet, placer les coordonnées (m ; P) qui le représentent dans le repère ci-dessous.&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp;&nbsp;</p></center>
+<center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="600" height ="540" style ="border :1px solid black">
+<g id = "Graphe"> 
+<image xlink:href="images/Courbe.JPG"  id ="Courbe" width="600" height="540"/> 
+</g>
+</svg><br><br>
+<input value="Faire apparaitre la solution" onclick="voir1()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Cache la solution" onclick="cache1()" type="button"></center><br>
+
+</h3>
+<div id = "Part5">
+<h2><souligne>V)	Observation :</souligne></h2>
+</div>
+<h3>
+<center><p class="consigne">Compléter le texte.&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp;&nbsp;<br>
+<input value="Correction" onclick="correction3()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_Poids_masse_TP.html#aide_Poids_masse_TP_3')" type="button">
+ <rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form3">
+Les rapports <table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">&nbsp;&nbsp;P&nbsp;&nbsp;<br>&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; ">&nbsp;&nbsp;m&nbsp;&nbsp;</span></td>
+		</tr>
+</table>  sont <select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex11'>trés différents</option>
+<option value = 'ex12'>pratiquement égaux</option></select>: leur valeur est environ égale à 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);"> <rouge>(Calculer leur moyenne arrondie au centième.)</rouge>. 
+Les points sur le graphique <select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex13'>ne sont pas alignés</option>
+<option value = 'ex14'>sont alignés</option></select>.Le poids et la masse sont des grandeurs <select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex15'>inversement proportionnelles</option>
+<option value = 'ex16'>proportionnelles</option></select>. On désigne le quotient <table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">&nbsp;&nbsp;P&nbsp;&nbsp;<br>&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; ">&nbsp;&nbsp;m&nbsp;&nbsp;</span></td>
+		</tr>
+</table>  par la lettre g, on écrit <table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">&nbsp;&nbsp;P&nbsp;&nbsp;<br>&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; ">&nbsp;&nbsp;m&nbsp;&nbsp;</span></td>
+		</tr>
+</table>  = g.	<br>
+On peut donc écrire   P = <select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex17'>m/g</option>
+<option value = 'ex18'>m.g</option></select>.  P s’exprime en N,  m en kg et g en N/kg.<br><br>
+<grand>&#9786;</grand> <span class="rouge">En un même lieu, l’intensité du poids d’un objet et la masse de cet objet sont reliés par la 
+relation : P = m . g&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;g est appelé intensité de pesanteur et est donnée en N/kg. </span><br><br>
+</form></h3>
+<div id = "Part6">
+<h2><souligne>VI)	Explications :</souligne></h2>
+</div>
+<h3>
+L’intensité de la pesanteur, g, dépend du lieu. Elle vaut environ 9,8 N/kg à la surface de la terre, mais seulement 
+1,6 N/kg à la surface de la lune. Attention, il ne faut pas confondre poids et masse, la masse d’un objet se mesure 
+avec une balance, elle caractérise la quantité de matière qui le constitue. Elle ne dépend pas de l’endroit où se 
+trouve l’objet, elle est invariable alors que le poids d’un objet est lié à l’attraction terrestre et dépend du lieu.<br><br>
+Quelques valeurs de g en fonction du lieu.<br><br>
+<center><table border="1" cellpadding="5" cellspacing="5" >
+	<tr>
+	<th>Lieu</th>
+	<td align="center">Équateur</td>
+	<td align="center">Paris</td>
+	<td align="center">Pôle</td>
+	<td align="center">550 km d'altitude</td>
+	</tr>
+	<tr>
+	<th>Valeur</th>
+	<td align="center">g = 9,78 N/kg</td>
+	<td align="center">g = 9,81 N/kg</td>
+	<td align="center">g = 9,83 N/kg</td>
+	<td align="center">g = 8,44 N/kg</td>
+	</tr>
+	<tr>
+	<th>Lieu</th>
+	<td align="center">Lune</td>
+	<td align="center">Mars</td>
+	<td align="center">Saturne</td>
+	<td align="center">Jupiter</td>
+	</tr>
+	<tr>
+	<th>Valeur</th>
+	<td align="center">g = 1,6 N/kg</td>
+	<td align="center">g = 3,7 N/kg</td>
+	<td align="center">g = 10,5 N/kg</td>
+	<td align="center">g = 25 N/kg</td>
+	</tr>
+</table></center>
+</h3>
+
+
+
+
+
+<br><br><br><br><br><br><br><br><br>
+</body>
+</html>

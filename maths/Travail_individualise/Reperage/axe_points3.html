@@ -1,0 +1,163 @@
+<html>
+<head>
+<title>Points et droites avec GEOGEBRA - GeoGebra Feuille de travail dynamique</title>
+<meta name="generator" content="GeoGebra">
+<script type="text/javascript" src="asciimathml.js"></script>
+<style type="text/css"><!--body { font-family:Helvetica,sans-serif; margin-left:40px }--></style>
+<script type="text/javascript">
+function mettre_points(){
+	var applet=document.ggbApplet;
+	applet.setMode(1);
+	applet.setRepaintingActive(true);
+	}
+function deplace_points(){
+	var applet=document.ggbApplet;
+	applet.setMode(0);
+	applet.setRepaintingActive(true);
+	}
+function trace_droite_2_points(){
+	var applet=document.ggbApplet;
+	applet.setMode(2);
+	applet.setRepaintingActive(true);
+	}
+function efface_construction(){
+	var applet=document.ggbApplet;
+	applet.reset();
+	}
+function efface_obj(){
+	var applet=document.ggbApplet;
+	applet.setMode(6);
+	}
+function voir_construit(){
+	var applet=document.ggbApplet;
+	total=0;
+	totalA=0
+	if (((document.forms[1].elements[0].value) == "1") || ((document.forms[1].elements[0].value) == "+1")){
+	totalA=totalA+1;
+	}
+	if (((document.forms[1].elements[1].value) == "1.5") || ((document.forms[1].elements[1].value) == "+1.5") || ((document.forms[1].elements[1].value) == "1,5") || ((document.forms[1].elements[1].value) == "+1,5")){
+	totalA=totalA+1;
+	}
+	if (((document.forms[1].elements[2].value) == "2") || ((document.forms[1].elements[2].value) == "+2")){
+	totalA=totalA+1;
+	}
+	if (((document.forms[1].elements[3].value) == "2,5") || ((document.forms[1].elements[3].value) == "2.5") || ((document.forms[1].elements[3].value) == "+2.5") || ((document.forms[1].elements[3].value) == "+2,5")){
+	totalA=totalA+1;
+	}
+	if (((document.forms[1].elements[4].value) == "0.5") || ((document.forms[1].elements[4].value) == "0,5") || ((document.forms[1].elements[4].value) == "+0,5") || ((document.forms[1].elements[4].value) == "+0.5")){
+	totalA=totalA+1;
+	}
+	if (((document.forms[1].elements[5].value) == "-0.5") || ((document.forms[1].elements[5].value) == "-0,5")){
+	totalA=totalA+1;
+	}
+	if (((document.forms[1].elements[6].value) == "-1") || ((document.forms[1].elements[6].value) == "- 1")){
+	totalA=totalA+1;
+	}
+	if (totalA == 7){}
+	else
+	{alert("Il y a erreur dans le tableau, il faut corriger \!");
+	}
+	if ((applet.exists("A") == true) && (((Math.round(applet.getXcoord("A")*10))/10) == 0)  && (((Math.round(applet.getYcoord("A")*10))/10) == 1)) {
+	total=total+1;
+	}
+	if ((applet.exists("B") == true) && (((Math.round(applet.getXcoord("B")*10))/10) == 1) && (((Math.round(applet.getYcoord("B")*10))/10) == 1.5)) {
+	total=total+1;
+	}
+	if ((applet.exists("C") == true) && (((Math.round(applet.getXcoord("C")*10))/10) == 2) && (((Math.round(applet.getYcoord("C")*10))/10) == 2)) {
+	total=total+1;
+	}
+	if ((applet.exists("D") == true) && (((Math.round(applet.getXcoord("D")*10))/10) == 3) && (((Math.round(applet.getYcoord("D")*10))/10) == 2.5)) {
+	total=total+1;
+	}
+	if ((applet.exists("E") == true) && (((Math.round(applet.getXcoord("E")*10))/10) == -1) && (((Math.round(applet.getYcoord("E")*10))/10) == 0.5)) {
+	total=total+1;
+	}
+	if ((applet.exists("F") == true) && (((Math.round(applet.getXcoord("F")*10))/10) == -3) && (((Math.round(applet.getYcoord("F")*10))/10) == -0.5)) {
+	total=total+1;
+	}
+	if ((applet.exists("G") == true) &&(((Math.round(applet.getXcoord("G")*10))/10) == -4) && (((Math.round(applet.getYcoord("G")*10))/10) == -1)) {
+	total=total+1;
+	}
+	if ((applet.exists("a") == true) && (applet.getValueString("a") == "a: x - 2y = -2") || (applet.getValueString("a") == "a: -x + 2y = 2"))  {
+	total=total+1;
+	}
+	else
+	{alert("Tu n'as pas tracé la droite (AC)");}
+	if (total == 8){}
+	else
+	{alert("Il y a erreur dans la construction, il faut corriger \!");
+	}
+	if (document.forms[1].elements[7].checked){
+	total=total+1;
+	}
+	if (((document.forms[1].elements[9].value) == "3") || ((document.forms[1].elements[9].value) == "+3")){
+	total=total+1;
+	}
+	if (((document.forms[1].elements[10].value) == "0")){
+	total=total+1;
+	}
+	if ((totalA == 7) &&(total == 11)){
+	alert("Bravo, l'exercice est bon \!");}
+	else
+	{alert("Il y a erreur, il faut corriger \!");
+	}
+	}
+</script>
+</head>
+<body style="color: rgb(0, 0, 0); background-color: rgb(255, 255, 204);" alink="#000099" link="#000099" vlink="#990099">
+<table border="0" width="900" style="text_align:center">
+<tr><td><center><h2>Fonction affine avec GEOGEBRA</h2></center>
+<tr valign="top"><td><applet name="ggbApplet" code="http://lplagrangemaths.free.fr/maths/Travail_individualise/Reperage/geogebra.GeoGebraApplet" codebase="./" archive="geogebra.jar" width="514" height="498" >
+	<param name="filename" value="axe_points.ggb">
+	<param name="framePossible" value="false">
+	<param name="showResetIcon" value="false">
+	<param name="enableRightClick" value="false">
+	<param name="showMenuBar" value="false">
+	<param name="showToolBar" value="false">
+	<param name="showToolBarHelp" value="false">
+	<param name="showAlgebraInput" value="false">
+Sorry, the GeoGebra Applet could not be started. Please make sure that Java 1.4.2 (or later) is installed and active in your browser (<a href="http://java.sun.com/getjava">Click here to install Java now</a>)
+</applet>
+<p><span style="font-size:small">Daniel GENELLE, Créé avec <a href="http://www.geogebra.org" target="_blank" >GeoGebra</a></span></p></td>
+<td align="center"><form>
+	<p><input type="button" value="Mettre un point" onclick="mettre_points()"> <input type="button" value="Déplace un point" onclick="deplace_points()">	
+	<p><input type="button" value="Trace une droite entre deux points" onclick="trace_droite_2_points()">	
+	<p><input type="button" value="Efface la construction" onclick="efface_construction()"> <input type="button" value="Efface un objet" onclick="efface_obj()">
+</form>	
+<p>
+<HR>
+<div align="left">
+<U>Exercice N°3 :</U> On considère la fonction affine `x -> 1/2x + 1 `.<BR>
+a) Compléter le tableau de valeur. (Ne pas mettre d'espaces)
+</div>
+<form name="form1">
+<div>
+<table border="1" width="300" style="text-align:center" bgcolor="#F0E68C">
+<tr><td>Points<td>A<td>B<td>C<td>D<td>E<td>F<td>G
+<tr><td>`x`<td>0<td>1<td>2<td>3<td>-1<td>-3<td>-4
+<tr><td>`1/2x+1`
+<td><input type="text" style="text-align:center" onfocus='this.value = ""' size = 4 maxlength="4" name"point_a">
+<td><input type="text" style="text-align:center" onfocus='this.value = ""' size = 4 maxlength="4" name"point_b">
+<td><input type="text" style="text-align:center" onfocus='this.value = ""' size = 4 maxlength="4" name"point_c">
+<td><input type="text" style="text-align:center" onfocus='this.value = ""' size = 4 maxlength="4" name"point_d">
+<td><input type="text" style="text-align:center" onfocus='this.value = ""' size = 4 maxlength="4" name"point_e">
+<td><input type="text" style="text-align:center" onfocus='this.value = ""' size = 4 maxlength="4" name"point_f">
+<td><input type="text" style="text-align:center" onfocus='this.value = ""' size = 4 maxlength="4" name"point_g">
+</table>
+</div>
+<div align="left">
+<BR>b) Placer tous les points sur le graphique ci-contre.<BR>
+<BR>c) Tracer la  droite (AC) et obligatoirement celle passant<BR> par A et C.<BR>
+<BR>d) Cette droite passe-t-elle par l'ensemble des points du graphique ? <input type="radio" name="lineaire" value="Oui">Oui
+<input type="radio" name="lineaire" value="Non">Non<BR>
+<BR>e) Lire sur le graphique : (Ne pas mettre d'espace)
+<BR> L'image de 4 : <input type="text" style="text-align:center" onfocus='this.value = ""' size = 4 maxlength="4" name"point_h"> 
+  L'image de -2 : <input type="text" style="text-align:center" onfocus='this.value = ""' size = 4 maxlength="4" name"point_i">.
+</div>
+</form>
+</p>
+<form><p><input type="button" value="Correction" onclick="voir_construit()">	
+</td></tr>
+
+</table></body>
+</html>

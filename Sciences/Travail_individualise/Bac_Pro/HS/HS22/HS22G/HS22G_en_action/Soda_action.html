@@ -1,0 +1,719 @@
+﻿<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html lang="fr">
+<?xml version="1.0" encoding="utf-8"?> 
+<head>
+ <meta charset="utf-8" />
+        <link rel="stylesheet" href="Stylesoda.css" />
+  <title>La composition des liquides : le soda</title>
+
+  <script type="text/javascript">
+  
+  
+  function OnDragStart (target, evt)
+    {
+      evt.dataTransfer.effectAllowed = "copy";
+      evt.dataTransfer.setData("IdElement", target.id);
+      return false;
+    } 
+    function OnDropTarget (target, evt) {
+      var id = evt.dataTransfer.getData("IdElement");
+      evt.dataTransfer.dropEffect = "copy";
+      target.replaceChild(document.getElementById(id).cloneNode(true), target.childNodes[0]);
+      evt.preventDefault();
+      return false;  
+    }
+    function OnDropTargetOutils (target, evt){
+    	var image = new Image();
+    	image.src = localStorage.getItem('SrcCarte');
+    	image.id = localStorage.getItem('IdCarte');
+     	target.replaceChild(image, target.childNodes[0]);
+      	evt.preventDefault();
+      	return false;  
+    } 
+  
+function OuvrirFenetre(page) 
+	{
+	window.open(page,"popup","scrollbars=yes,left=50,width=400,height=500,");
+	}
+function fermer() { 
+	opener=self; 
+	self.close(); 
+	} 
+  
+function FuncBtnOver(Btn){
+if (Btn.className != 'FuncButtonDown'){Btn.className = 'FuncButtonUp';}
+}
+function FuncBtnOut(Btn){
+Btn.className = 'FuncButton';
+}
+function FuncBtnDown(Btn){
+Btn.className = 'FuncButtonDown';
+}
+
+function correction1(){
+		if ((document.form1.elements[0].value == "coul2") && (document.form1.elements[1].value == "coul4")){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}	
+function correction2(){
+		if ((document.form2.elements[0].value == "C2") && (document.form2.elements[1].value == "C7") 
+		&& (document.form2.elements[2].value == "C8") && (document.form2.elements[3].value == "C3") 
+		&& (document.form2.elements[4].value == "C5") && (document.form2.elements[5].value == "C1")
+		&& (document.form2.elements[6].value == "C6") && (((document.form2.elements[7].value == "C5")
+		&& (document.form2.elements[8].value == "C1")) || ((document.form2.elements[7].value == "C1")
+		&& (document.form2.elements[8].value == "C5"))) && (document.form2.elements[9].value == "C4")
+		&& (document.form2.elements[10].value == "C1")) {
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}	
+function correction3(){
+		if ((document.form3.elements[0].value == "10") && (document.form3.elements[1].value == "15")
+		&& ((document.form3.elements[2].value == "0.02") || (document.form3.elements[2].value == "0,02")))
+		{	alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}	
+function correction4(){
+		if (((document.form4.elements[0].value == "0.02") || (document.form4.elements[0].value == "0,02"))
+		&& (document.form4.elements[1].value == "15") && (document.form4.elements[2].value == "10") 
+		&& ((document.form4.elements[3].value == "0.03") || (document.form4.elements[3].value == "0,03")))
+		{	alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}	
+function correction5(){
+		if ((((document.form5.elements[0].value == "6") && (document.form5.elements[1].value == "12")) 
+		|| ((document.form5.elements[0].value == "12") && (document.form5.elements[1].value == "6")))
+		&& (((document.form5.elements[2].value == "1") && (document.form5.elements[3].value == "8")) 
+		|| ((document.form5.elements[2].value == "8") && (document.form5.elements[3].value == "1")))
+		&&(((document.form5.elements[4].value == "7") && (document.form5.elements[5].value == "16")) 
+		|| ((document.form5.elements[4].value == "16") && (document.form5.elements[5].value == "7")))
+		&& (document.form5.elements[6].value == "72") && (document.form5.elements[7].value == "8") 
+		&& (document.form5.elements[8].value == "112") 	&& (document.form5.elements[9].value == "192")){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction6(){
+		if (((document.form6.elements[0].value == "0.03") || (document.form5.elements[0].value == "0,03")) 
+		&& (document.form6.elements[1].value == "192") && ((document.form6.elements[2].value == "5.76") 
+		|| (document.form5.elements[2].value == "5,76"))){
+			alert("Bien, vous avez terminé la leçon.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function cache()
+{
+	sol = "vide";
+	solglc = "vide";
+	liquf = "vide";
+	liqu = "vide";
+	sulfate.style.display = "none";
+	eau.style.display = "none";
+	sulfateeau.style.display = "none";
+	liquidetrouble.style.display = "none";
+	flamme.style.display = "none";
+	liquFel.style.display = "none";
+	liquFelgluc.style.display = "none";
+	liquFelglucreac.style.display = "none";
+	gluc.style.display = "none";
+	eluant0.style.display = "none";
+	eluant1.style.display = "none";
+	eluant2.style.display = "none";
+	eluant3.style.display = "none";
+	eluant4.style.display = "none";
+}
+function reactionchaux()
+{liquidetrouble.style.display  = "none";
+pepere2.style.display  = "none";
+{setTimeout(function()
+	{liquidetrouble.style.display  = "block"; }, 6000);}
+}
+
+function flam()
+{
+flamme.style.display = "block";
+}
+
+
+		
+  </script>
+  
+</head>
+<body onload="cache()">
+<header>H.S.2.2.G  La composition des liquides: le soda.
+<h1>Auteur: Daniel GENELLE &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(Optimisé pour Mozilla Firefox.)&nbsp;&nbsp;
+	<div id="fermer"><input value="Fermer cette feuille de cours en action." onclick="window.close()"  type="button"></div>
+	</h1 >
+</header>
+
+<center><p class="consigne">Pour pouvoir lire les mots de vocabulaire cachés (fond jaune), il suffit de passer la souris sur le mot.<br>
+</center></p>
+<h3>
+<sommaire><a href= "Soda_action.html#Part1">I) Mettre en évidence l'eau dans un liquide.</a></sommaire><br>
+<sommaire><a href= "Soda_action.html#Part2">II) Identifier le gaz présent dans les boissons gazeuses.</a></sommaire><br>
+<sommaire><a href= "Soda_action.html#Part3">III) Identifier la présence de glucide dans un soda.</a></sommaire><br>
+<sommaire><a href= "Soda_action.html#Part4">IV) Identifier les colorants contenus dans une boisson.</a></sommaire><br>
+<sommaire1><a href= "Soda_action.html#Part4">1) La capillarité.</a></sommaire1><br>
+<sommaire1><a href= "Soda_action.html#Part5">2) Principe de chromatographie.</a></sommaire1><br>
+<sommaire><a href= "Soda_action.html#Part6">V) Dosage de l'acide citrique présent dans le soda.</a></sommaire><br>
+<sommaire><a href= "Soda_action.html#Part7">VI) Exercices.</a></sommaire><br>
+<sommaire1><a href= "Soda_action.html#Part7">1) Chromatographie sur couche mince.</a></sommaire1><br>
+<sommaire1><a href= "Soda_action.html#Part8">2) Dosage de l'acide citrique dans un soda.</a></sommaire1><br>
+</h3>
+<div id = "Part1">
+<h2> <souligne> I) Mettre en évidence l'eau dans un liquide. </souligne></h2>
+</div>
+<h3>
+Lorsqu’il s’hydrate, le sulfate de cuivre anhydre devient <span class="rouge">bleu</span> ce qui permet de détecter la présence <span class="rouge">d’eau</span>.<br><br>
+<center><p class="consigne">Faites l'expérience, il faut mettre dans la coupelle du sulfate de cuivre anhydre, puis ajouter de l'eau. Pour cela, cliquer sur les éléments.</p></center>
+</h3>
+<center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="400" height ="250" style ="border :1px solid black" > 
+<g id ="recipient">
+<path d="M 240 200 Q300 240 360 200 Q 300 160 240 200 Q 300 280 360 200 " stroke="black" fill="rgb(210,210,210)"   />
+</g>
+<g id ="sulfate">
+<path d="M 260 210 Q 300 190 340 210 Q 300 230 260 210" stroke="black" fill="white"   />
+</g>
+<g id ="eau">
+<path d="M 280 218 Q 300 200 320 218 Q 300 225 280 218" stroke="black" fill="white"   />
+</g>
+<g id ="sulfateeau">
+<path d="M 280 218 Q 300 200 320 218 Q 300 225 280 218" stroke="black" fill="rgb(0, 191, 255)"   />
+</g>
+<g id="flaconT0" class ="FuncButton">
+<path d="M80,70 Q80,85 50,100 v100 h100 v-100 Q120,85 120,70 v-20 h-40 v20 z" class ="flacon5"/>
+<path d="M80,70 h40 v-20 h-40 z" class ="bouchon" />
+<path d="M50,120 h100 v50 h-100 z" class ="etiquette" />
+<text class = "ligne1 debut" x="60" y="140">Sulfate de</text> 
+<text class = "ligne1 debut" x="60" y="160">Cu anhydre</text>
+<path d="M50,120 h100 v50 h-100 z" class ="etiquettesup" />
+<animateMotion begin="flaconT0.click" repeatCount="1" dur="1s"  path = "M320,30 v5 " rotate="auto" />
+</g>
+<g id ="bouteau" class ="FuncButton">
+<path d="M300 60 L 300 140 Q 330 150 360 140 L 360 60 Q 330 70 300 60 " stroke="black" fill="white" />
+<path d="M300 60 Q 310 60 320 40 L 340 40 Q 350 60 360 60" stroke="black" fill="white" />
+<rect x="320" y="30" width="20" height="10" stroke="black" fill="black" />
+<text class = "ligne1 debut" x="315" y="100">Eau</text>
+<text class = "ligne1 debut" x="301" y="120">distillée</text>
+<animateMotion begin="bouteau.click" repeatCount="1" dur="1s"  path = "M330,-190 v20 " rotate="auto" />
+</g>
+<g id="vider" class ="FuncButton">
+<rect x="30" y="225" width="160" height="20" stroke="black" fill="rgb(255, 248, 220)" />
+<text class = "ligne1 debut" x="40" y="240">Vider le récipient</text> 
+<rect x="30" y="225" width="160" height="20" stroke="black" fill="rgb(255, 248, 220)" opacity="0.1";/>
+</g>
+</svg></center>
+<center><p class="consigne">Compléter l'expression suivante.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction1()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_soda.html#aide_soda_1')" type="button">
+</p></center>
+<form name="form1">
+<h3>
+<decale>En présence d'eau, le sulfate de cuivre anhydre de couleur initialement 
+ <select name = 'couleur'> <option value = 'coul0'></option> <option value = 'coul1'>jaune</option> 
+<option value = 'coul2'>blanche</option> <option value = 'coul3'>incolore</option> 
+<option value = 'coul4'>bleue</option><option value = 'coul5'>rose</option> </select>
+prend une couleur <select name = 'couleur'> <option value = 'coul0'></option> <option value = 'coul1'>jaune</option> 
+<option value = 'coul2'>blanche</option> <option value = 'coul3'>incolore</option> 
+<option value = 'coul4'>bleue</option><option value = 'coul5'>rose</option> </select>.</decale><br>
+</h3></form>
+<h3>
+Voir HS22G TP N°1 Que contient un soda : Liquide et gaz ?
+</h3>
+<div id = "Part2">
+<h2> <souligne> II) Identifier le gaz présent dans les boissons acqueuses. </souligne></h2>
+</div>
+<h3>
+En se <span class="rouge">troublant</span>, l’eau de chaux met en évidence la présence du <span class="rouge">dioxyde de carbone</span> que l’on appelle également <span class="rouge">gaz 
+carbonique</span> de formule <span class="rouge">CO<sub>2</sub></span>.<br>
+<center><grand>Ca(OH)<sub>2</sub>&nbsp;&nbsp;&nbsp;+&nbsp;&nbsp;&nbsp;CO<sub>2</sub>&nbsp;&nbsp;&nbsp;&rlarr;&nbsp;&nbsp;&nbsp;CaCO<sub>3</sub>&nbsp;&nbsp;&nbsp;+&nbsp;&nbsp;&nbsp;
+H<sub>2</sub>0</grand></center>
+En mettant en évidence les ions.
+<center><grand>Ca<sup>2+</sup>&nbsp;&nbsp;&nbsp;+&nbsp;&nbsp;&nbsp;2OH<sup>-</sup>&nbsp;&nbsp;&nbsp;+&nbsp;&nbsp;&nbsp;CO<sub>2</sub>&nbsp;&nbsp;&nbsp;&rlarr;&nbsp;&nbsp;&nbsp;Ca<sup>2+</sup>&nbsp;&nbsp;&nbsp;+&nbsp;&nbsp;&nbsp;
+CO<sub>3</sub><sup>2-</sup>&nbsp;&nbsp;&nbsp;+&nbsp;&nbsp;&nbsp;H<sub>2</sub>O</grand></center>
+<center><table>
+	<tr>
+	<td><img  src="images/eau_chaux.jpg" alt="eau_chaux.jpg" id="eau_chaux"></td>
+	</tr>
+</table></center>
+<h1>* Schéma réalisé avec le logiciel Avogadro qui est un logiciel gratuit que l’on trouve sur internet.</h1><br>
+<center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="400" height ="250" style ="border :1px solid black" > 
+<defs><path d="M 300,25 L165,15" id ="chemin"/> </defs>
+<symbol id = "pepere"><image xlink:href="images/gpere.jpg" width="80" height="80"  />
+</symbol>
+<g id = "pepere2">
+<use xlink:href="#pepere"  x = "300" y = "25" />
+</g>
+<g id ="visage">
+<use xlink:href="#pepere"   />
+<animateMotion begin="demarrer1.click" dur="5s" fill ="freeze"  > <mpath xlink:href ="#chemin" /> </animateMotion>
+</use>
+</g>
+<g id = "rectangle1">
+<rect x="0" y="0" width ="80" height ="80" fill ="rgb(255, 248, 220)" />
+</g>
+<g id = "tubeessai">
+<path d="M 100 110 Q 100 130 120 130 Q 120 110 100 110 L 50 160 Q 50 180 70 180 L 120 130" stroke="black" fill="rgb(248, 248, 245)" "  /><!--tube à essai -->
+<path d="M 70 160 L 170 60 L 175 65 L 75 165 L 70 160 " stroke="black" fill="red"   /><!--paille -->
+<path d="M 100 110 Q 100 130 120 130"  stroke="black" fill="none"  /><!-- haut du tube -->
+</g>
+<g id = "liquide">
+<path d="M 70 140 L 50 160 Q 50 180 70 180 L 110 140" stroke="black" fill="white" opacity="0.5"  /><!--liquide -->
+</g>
+<g id = "liquidetrouble">
+<path d="M 70 140 L 50 160 Q 50 180 70 180 L 110 140" stroke="black" fill="white" opacity="1"  /><!--liquide -->
+</g>
+<text class = "ligne1 debut" x="160" y="200">eau de chaux</text>
+<path d="M 155 190 L 60 170 " stroke="black" /><!--trait -->
+</svg></center>
+<center>
+<div id="demarrer1"><input value="Lancer l'animation." onclick ="reactionchaux()" type="button"></div>
+</center>
+Voir HS22G TP N°1 Que contient un soda : Liquide et gaz ?
+</h3>
+<div id = "Part3">
+<h2> <souligne>III) Identifier la présence de glucide dans un soda.</souligne></h2>
+</div>
+<center><table>
+	<tr>
+	<td><img  src="images/glucose.jpg" alt="glucose.jpg" id="glucose"></td>
+	</tr>
+</table></center>
+<h1>* Schéma réalisé avec le logiciel Avogadro qui est un logiciel gratuit que l’on trouve sur internet.</h1>
+<h3>
+On met en évidence le glucose dans une boisson en utilisant de la liqueur de Fehling. En effet 
+la liqueur de Fehling , initialement <span class="rouge">bleue</span>, vire au <span class="rouge">rouge brique</span> en présence de glucose.<br>
+<center><p class="consigne">Faites l'expérience, il faut mettre dans le tube à essai de la solution de glucose, de la liqueur de Fehling, puis allumer le bec bunzène. Pour cela, cliquer sur les éléments.</p></center>
+</h3>
+
+<center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="400" height ="400" style ="border :1px solid black" > 
+<g id = "tubeessai">
+<path d="M 180 250 Q 200 260 220 250 L 220 150 Q 200 160 180 150 L 180 250 M 180 150 Q 200 140 220 150 Q 200 160 180 150 " stroke="black" fill="rgb(248, 248, 245)" "  /><!--tube à essai -->
+</g>
+<g id = "liquFel">
+<path d="M 180 250 Q 200 260 220 250 L 220 220 Q 200 230 180 220 L 180 250 " stroke="black" fill="rgb(0, 191, 255)"   /><!--li Fel -->
+</g>
+<g id = "gluc">
+<path d="M 180 250 Q 200 260 220 250 L 220 220 Q 200 230 180 220 L 180 250 " stroke="black" fill="rgb(255, 255, 255)"   /><!--li Fel -->
+</g>
+<g id = "liquFelgluc">
+<path d="M 180 250 Q 200 260 220 250 L 220 190 Q 200 200 180 190 L 180 250 " stroke="black" fill="rgb(0, 191, 255)"   /><!--li Fel -->
+</g>
+<g id = "liquFelglucreac">
+<path d="M 180 250 Q 200 260 220 250 L 220 190 Q 200 200 180 190 L 180 250 " stroke="black" fill="rgb(223, 109, 20)"   /><!--li Fel -->
+</g>
+<g id="flaconT1" class ="FuncButton">
+<path d="M80,70 Q80,85 50,100 v100 h100 v-100 Q120,85 120,70 v-20 h-40 v20 z" class ="flacon1"/>
+<path d="M80,70 h40 v-20 h-40 z" class ="bouchon" />
+<path d="M50,120 h100 v50 h-100 z" class ="etiquette" />
+<text class = "ligne1 debut" x="60" y="140">Liqueur de</text> 
+<text class = "ligne1 debut" x="75" y="160">Fehling</text>
+<path d="M50,120 h100 v50 h-100 z" class ="etiquettesup" />
+<animateMotion begin="flaconT1.click" repeatCount="1" dur="1s"  path = "M250 20 v 1 " rotate="auto" />
+</g>
+<g id ="bouteau2" class ="FuncButton">
+<path d="M300 60 L 300 140 Q 330 150 360 140 L 360 60 Q 330 70 300 60 " stroke="black" fill="white" />
+<path d="M300 60 Q 310 60 320 40 L 340 40 Q 350 60 360 60" stroke="black" fill="white" />
+<rect x="320" y="30" width="20" height="10" stroke="black" fill="black" />
+<text class = "ligne1 debut" x="301" y="90">Solution</text>
+<text class = "ligne1 debut" x="320" y="110">de</text>
+<text class = "ligne1 debut" x="303" y="130">glucose</text>
+<animateMotion begin="bouteau2.click" repeatCount="1" dur="1s"  path = "M 230 -210 v10 " rotate="auto" />
+</g>
+<g id ="chalumeau" class ="FuncButton">
+<path d="M 170 380 Q 200 410 230 380 Q 200 350 170 380 " stroke="black" fill="rgb(210, 33, 47)"   /><!--bec b base -->
+<path d="M 190 380 L  210 380 L 210 280 Q 200 290 190 280 L 190 380 M 190 280  Q 200 270 210 280 Q 200 290 190 280 " stroke="black" fill="rgb(204, 192, 180)"   /><!--bec b tige -->
+<path d="M 188 330 Q 200 335 212 330 Q 217 320 212 310 Q 200 305 188 310 Q 183 315 188 330" stroke="black" fill="rgb(204, 192, 180) "  /><!--bec b virole -->
+<circle cx="200" cy="320" r="8" style = "stroke : black ; stroke-width : 1px ; fill : rgb(213, 212, 218); "  /><!--bec b virole air -->
+<path d="M 210 350 L 250 350 L 250 340 L 210 340 L 210 350" stroke="black" fill="rgb(204, 192, 180)"   /><!--bec b base -->
+</g>
+<g id ="flamme" >
+<path d="M 190 280 Q 190 260 200 255 Q 210 260 210 280 Q 200 285 190 280" stroke="black" fill="rgb(177, 242, 242)" class ="reacfla"  /><!--bec b base -->
+<path d="M 195 280 Q 195 260 200 255 Q 205 260 205 280 Q 198 285 192 280" stroke="black" fill="rgb(121, 294, 232)" class ="reacflb"/>
+</g>
+<g id ="vider2" class ="FuncButton">
+<rect x="30" y="325" width="120" height="20" stroke="black" fill="rgb(255, 248, 220)" />
+<text class = "ligne1 debut" x="40" y="340">Vider le tube</text> 
+<rect x="30" y="325" width="120" height="20" stroke="black" fill="rgb(255, 248, 220)" opacity="0.1";/>
+</g>
+</svg></center>
+<div id = "Part4">
+<h2> <souligne>IV) Identifier les colorants contenus dans une boisson.</souligne></h2>
+</div>
+<div id = "Part4">
+<h2> <souligne2>1) La capillarité.</souligne2></h2>
+</div>
+<h6>
+<center><table>
+	<tr>
+	<td><img  src="images/capillarite.jpg" alt="capillarite.jpg" id="capillarite"></td>
+	</tr>
+</table></center>
+</h6>
+<h3>
+On remarque souvent sur les parties basses des vieux murs des maisons des traces d'humidité qui remontent à partir du sol. Lorsque je pose un papier buvard sur une tache d'encre, je vois la tache s'élargir dans le papier. Lorsque je pose une éponge sur une surface trempée, l'eau est aspirée par l'éponge. C'est le phénomène de capillarité. 
+La capillarité est donc la tendance d'un liquide à être attiré à l'intérieur d'un objet poreux. Défiant les lois de la gravité, l'eau est ainsi capable de remonter dans un mur posé sur un sol humide, à près d'un mètre cinquante de hauteur ! 
+Nous allons utiliser le phénomène de capillarité en chromatographie.
+</h3>
+<div id = "Part5">
+<h2> <souligne2>2) Principe de chromatographie.</souligne2></h2>
+</div>
+<h3>
+Nous plaçons une feuille de papier chromatographique dans une cuve transparente en verre contenant un éluant. 
+L'éluant est simplement un solvant (comme l'eau) qui par capillarité va monter lentement dans la feuille poreuse (comme dans le mur. cf. exemple précédent).
+Avant de mettre la feuille dans la cuve, nous traçons une ligne horizontale à 1 cm du bas de la feuille. que nous appellerons ligne de dépôt. Nous déposons ensuite une goutte d'un produit à analyser sur cette ligne. 
+Attention, la goutte ne doit pas se trouver dans l'éluant. En général on mettra 3 à 4 mm de hauteur d'éluant dans la cuve.
+Nous plaçons le papier chromatographique dans la cuve. L'éluant monte progressivement entraînant avec lui les éléments chimiques présent dans la tache.
+<h6><center><table>
+	<tr>
+	<td><img  src="images/chromato.gif" alt="chromato.gif" id="chromato"></td>
+	</tr>
+</table></center></h6>
+<h2> <souligne2>Explication:</souligne2></h2>
+Puisque les taches ne sont pas à la même hauteur, c'est que les espèces chimiques différentes ne sont pas entraînées à la même vitesse par l'éluant dans la porosité du papier. <br>
+Le papier chromatographique permet donc de trier les espèces chimiques grâce à la hauteur atteinte. On peut donc mettre en évidence et séparer différents colorants.<br><br>
+Voir HS22G TP N°2 Que contient un soda : Les glucides et les colorants ?<br>
+</h3>
+<div id = "Part6">
+<h2> <souligne>V) Dosage de l'acide citrique présent dans le soda.</souligne></h2>
+</div>
+<h3>
+On utilise le principe du dosage acido-basique. C’est une manipulation qui consiste à faire réagir une base sur un 
+acide (ou inversement). Elle permet de déterminer la concentration de l’acide connaissant celle de la base 
+(ou inversement).<br>
+Dans un bécher, on dispose de la solution à doser. On connaît le volume de cette solution mais pas sa concentration.<br>
+Dans la burette, la concentration de la solution est connue avec un volume à déterminer grâce à la manipulation.<br>
+Le dosage acido-basique consiste à déterminer le volume de base à ajouter à la solution d’acide (ou inversement) de sorte qu’il y ait autant 
+d’ion OH<sup>-</sup> apportés par la solution basique que d’ion H<sub>3</sub>O<sup>+</sup> contenus dans la solution acide.
+On repère cette équivalence par un changement de couleur d’un indicateur coloré qui correspond à une évolution du pH.<br>
+<center>On utilisera l’égalité 		C<sub>A</sub>.V<sub>A</sub> = C<sub>B</sub>.V<sub>B</sub></center><br>
+<decale>Avec :</decale><br>
+<decale2>C<sub>A</sub> = la concentration de l’acide en mol/L</decale2><br>
+<decale2>V<sub>A</sub> = le volume de l’acide en mL</decale2><br>
+<decale2>C<sub>B</sub> = la concentration de la base en mol/L</decale2><br>
+<decale2>V<sub>B</sub> = le volume de la base en mL</decale2><br><br>
+<center><table>
+	<tr>
+	<td><img  src="images/DOSAGE_HCl_par_NaOH.jpg" alt="DOSAGE_HCl_par_NaOH.jpg" id="DOSAGE_HCl_par_NaOH"></td>
+	</tr>
+</table></center><br>
+Voir HS22G TP N°3 Que contient un soda : Dosage de l’acide citrique ?<br><br>
+</h3>
+<div id = "Part7">
+<h2> <souligne>VI) Exercices.</souligne></h2>
+</div>
+<div id = "Part7">
+<h2> <souligne2>1) Chromatographie sur couche mince de la menthe.</souligne2></h2>
+</div>
+<h3>
+<center><p class="consigne">Après avoir lancé l'animation. Compléter le texte à trous.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction2()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_soda.html#aide_soda_2')" type="button">
+</p></center>
+<center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="400" height ="400" style ="border :1px solid black" > 
+<g id = "cuve">
+<path d="M 100 150 Q 200 180 300 150 Q 200 120 100 150 L 100 350 Q 200 380 300 350 L 300 150" stroke="black" fill="white" />
+</g>
+<g = "feuille0>
+<rect x="120" y="140" width="160" height="210" stroke="black" fill="white" ;/> <!--feuille -->
+<path d="M 100 150 Q 200 180 300 150 L 100 150" stroke="black" fill="white" />
+<path d="M 120 310  L 280 310 V 309 L 120 309 V 310" stroke="black" fill="black" /><!--trait bas -->
+<circle cx="140" cy="310" r="5" style = "stroke : black ; stroke-width : 2px ; fill : green " />
+<text class = "ligne1 debut" x="150" y="330">M</text>
+<circle cx="200" cy="310" r="5" style = "stroke : black ; stroke-width : 2px ; fill : yellow " />
+<text class = "ligne1 debut" x="210" y="330">J</text> 
+<circle cx="260" cy="310" r="5" style = "stroke : black ; stroke-width : 2px ; fill : blue " />
+<text class = "ligne1 debut" x="270" y="330">B</text> 
+</g>
+<g id = "eluant0">
+<path d="M 100 350 Q 200 380 300 350 V 340 L 100 340 V 350" stroke="black" fill="rgb(119, 119, 119)" opacity="0.3" />
+</g>
+<g id = "eluant1">
+<rect x="120" y="300" width="160" height="40"  stroke="black" fill="rgb(119, 119, 119)" opacity="0.3" /> 
+</g>
+<g id = "eluant2">
+<rect x="120" y="260" width="160" height="80"  stroke="black" fill="rgb(119, 119, 119)" opacity="0.3" /> 
+<path d="M 130 280 Q 140 270 150 280 Q 140 300 130 280" stroke="black" fill="blue" opacity="0.3"/><!--menthe -->
+<path d="M " stroke="black" fill="yellow" /><!--jaune -->
+<path d="M 250 280 Q 260 270 270 280 Q 260 300 250 280" stroke="black" fill="blue" opacity="0.3"/><!--bleue -->
+</g>
+<g id = "eluant3">
+<rect x="120" y="220" width="160" height="120"  stroke="black" fill="rgb(119, 119, 119)" opacity="0.3" /> 
+<path d="M 130 240 Q 140 230 150 240 Q 140 260 130 240" stroke="black" fill="blue" opacity="0.4"/><!--menthe -->
+<path d="M 130 280 Q 140 270 150 280 Q 140 300 130 280" stroke="black" fill="yellow" opacity="0.3" /><!--menthe -->
+<path d="M 190 280 Q 200 270 210 280 Q 200 300 190 280" stroke="black" fill="yellow" opacity="0.3"/><!--jaune -->
+<path d="M 250 240 Q 260 230 270 240 Q 260 260 250 240" stroke="black" fill="blue" opacity="0.4"/><!--bleue -->
+</g>
+<g id = "eluant4">
+<rect x="120" y="180" width="160" height="160"  stroke="black" fill="rgb(119, 119, 119)" opacity="0.3" /> 
+<path d="M 130 200 Q 140 190 150 200 Q 140 220 130 200" stroke="black" fill="blue" opacity="0.4"/><!--menthe -->
+<path d="M 130 240 Q 140 220 150 240 Q 140 300 130 240" stroke="black" fill="yellow" opacity="0.3" /><!--menthe -->
+<path d="M 190 240 Q 200 220 210 240 Q 200 300 190 240" stroke="black" fill="yellow" opacity="0.3"/><!--jaune -->
+<path d="M 250 200 Q 260 190 270 200 Q 260 220 250 200" stroke="black" fill="blue" opacity="0.4"/><!--bleue -->
+</g>
+
+</svg></center
+<h3>
+<center>
+<div id="demarrer2"><input value="Lancer l'animation." onclick ="chromato()" type="button"></div>
+</center><br>
+<form name="form2">
+Au cours de l’expérience, l’éluant progresse <select name = 'chromato'> <option value = 'C0'></option> <option value = 'C1'>jaune(s)</option> 
+<option value = 'C2'>verticalement</option> <option value = 'C3'>vitesse</option> <option value = 'C4'>niveau</option><option value = 'C5'>bleue</option> 
+<option value = 'C6'>tâches</option><option value = 'C7'>haut</option><option value = 'C8'>dépôts</option></select> vers le <select name = 'chromato'> <option value = 'C0'></option> <option value = 'C1'>jaune(s)</option> 
+<option value = 'C2'>verticalement</option> <option value = 'C3'>vitesse</option> <option value = 'C4'>niveau</option><option value = 'C5'>bleue</option> 
+<option value = 'C6'>tâches</option><option value = 'C7'>haut</option><option value = 'C8'>dépôts</option></select>. L’éluant entraîne avec lui les espèces 
+chimiques contenues dans les <select name = 'chromato'> <option value = 'C0'></option> <option value = 'C1'>jaune(s)</option> 
+<option value = 'C2'>verticalement</option> <option value = 'C3'>vitesse</option> <option value = 'C4'>niveau</option><option value = 'C5'>bleue</option> 
+<option value = 'C6'>tâches</option><option value = 'C7'>haut</option><option value = 'C8'>dépôts</option></select>. Chaque espèce progresse à sa propre <select name = 'chromato'> <option value = 'C0'></option> <option value = 'C1'>jaune(s)</option> 
+<option value = 'C2'>verticalement</option> <option value = 'C3'>vitesse</option> <option value = 'C4'>niveau</option><option value = 'C5'>bleue</option> 
+<option value = 'C6'>tâches</option><option value = 'C7'>haut</option><option value = 'C8'>dépôts</option></select>. L’espèce de couleur <select name = 'chromato'> <option value = 'C0'></option> <option value = 'C1'>jaune(s)</option> 
+<option value = 'C2'>verticalement</option> <option value = 'C3'>vitesse</option> <option value = 'C4'>niveau</option><option value = 'C5'>bleue</option> 
+<option value = 'C6'>tâches</option><option value = 'C7'>haut</option><option value = 'C8'>dépôts</option></select> 
+progresse plus vite que l’espèce de couleur <select name = 'chromato'> <option value = 'C0'></option> <option value = 'C1'>jaune(s)</option> 
+<option value = 'C2'>verticalement</option> <option value = 'C3'>vitesse</option> <option value = 'C4'>niveau</option><option value = 'C5'>bleue</option> 
+<option value = 'C6'>tâches</option><option value = 'C7'>haut</option><option value = 'C8'>dépôts</option></select>.
+Le sirop de menthe donne deux <select name = 'chromato'> <option value = 'C0'></option> <option value = 'C1'>jaune(s)</option> 
+<option value = 'C2'>verticalement</option> <option value = 'C3'>vitesse</option> <option value = 'C4'>niveau</option><option value = 'C5'>bleue</option> 
+<option value = 'C6'>tâches</option><option value = 'C7'>haut</option><option value = 'C8'>dépôts</option></select> de couleur <select name = 'chromato'> <option value = 'C0'></option> <option value = 'C1'>jaune(s)</option> 
+<option value = 'C2'>verticalement</option> <option value = 'C3'>vitesse</option> <option value = 'C4'>niveau</option><option value = 'C5'>bleue</option> 
+<option value = 'C6'>tâches</option><option value = 'C7'>haut</option><option value = 'C8'>dépôts</option></select> et <select name = 'chromato'> <option value = 'C0'></option> <option value = 'C1'>jaune(s)</option> 
+<option value = 'C2'>verticalement</option> <option value = 'C3'>vitesse</option> <option value = 'C4'>niveau</option><option value = 'C5'>bleue</option> 
+<option value = 'C6'>tâches</option><option value = 'C7'>haut</option><option value = 'C8'>dépôts</option></select>. Les tâches bleues ont toutes les deux migré au 
+même <select name = 'chromato'> <option value = 'C0'></option> <option value = 'C1'>jaune(s)</option> 
+<option value = 'C2'>verticalement</option> <option value = 'C3'>vitesse</option> <option value = 'C4'>niveau</option><option value = 'C5'>bleue</option> 
+<option value = 'C6'>tâches</option><option value = 'C7'>haut</option><option value = 'C8'>dépôts</option></select>, il en est de même pour les tâches <select name = 'chromato'> <option value = 'C0'></option> <option value = 'C1'>jaune(s)</option> 
+<option value = 'C2'>verticalement</option> <option value = 'C3'>vitesse</option> <option value = 'C4'>niveau</option><option value = 'C5'>bleue</option> 
+<option value = 'C6'>tâches</option><option value = 'C7'>haut</option><option value = 'C8'>dépôts</option></select>.
+</form>
+</h3><br>
+<div id = "Part8">
+<h2> <souligne2>2) Dosage de l'acide citrique dans un soda.</souligne2></h2>
+</div>
+<h3>
+<center><p class="consigne">Répondre au questions.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</p></center>
+<h3>
+Le dosage acido-basique consiste à déterminer le volume de base à ajouter à la solution d’acide de sorte qu’il y ait 
+autant d’ion OH<sup>-</sup> apportés par la solution basique que d’ion H<sub>3</sub>O<sup>+</sup> contenus dans la solution acide.
+On repère cette équivalence par un changement de couleur de la phénolphtaléïne  qui correspond à une évolution du pH.
+On utilisera l’égalité 		C<sub>A</sub>.V<sub>A</sub> = C<sub>B</sub>.V<sub>B</sub><br>
+<decale>Avec :<br></decale>
+<decale2>C<sub>A</sub> = la concentration de l’acide en mol/L<br></decale2>
+<decale2>V<sub>A</sub> = le volume de l’acide en mL<br></decale2>
+<decale2>C<sub>B</sub> = la concentration de la base en mol/L<br></decale2>
+<decale2>V<sub>B</sub> = le volume de la base en mL<br></decale2>
+<center><table>
+	<tr>
+	<td><img  src="images/Dosage1.jpg" alt="Dosage1.jpg" id="Dosage1"></td>
+	<td><img  src="images/Dosage2.jpg" alt="Dosage2.jpg" id="Dosage2"></td>
+	</tr>
+</table></center><br>
+<U>Avant le dosage</U><br><br>
+On remplit la burette avec la solution d’hydroxyde de sodium 0,02 mol/L, on ajuste le zéro.<br>
+A l’aide de la pipette jaugée munie de son système d’aspiration, on prélève 10 mL de solution contenue dans le bécher « soda » que l'on verse dans le bécher « dosage ».
+On ajoute 10 mL d’eau distillée dans le bécher « dosage » à l’aide de l’éprouvette graduée.
+On ajoute 5 gouttes de phénolphtaléïne.<br><br>
+<U>Après le dosage</U><br><br>
+Le volume équivalent d’hydroxyde de sodium versé est de 15 mL.<br>
+<center><p class="consigne">Question 1: Identifier les valeurs suivantes.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction3()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_soda.html#aide_soda_3')" type="button">
+</p></center>
+<form name="form3">
+<center><table>
+	<tr>
+	<td>V<sub>A</sub> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4";> mL.</td>
+	<td>V<sub>B</sub> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4";> mL</td>
+	<td>C<sub>B</sub> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4";> mol/L.</td>
+	</tr>
+</table></center></form><br>
+<center><p class="consigne">Question 2: Déterminer la concentration molaire C<sub>A</sub> (en mol/L) de l’acide citrique. <rouge>Il faut mettre les valeurs correspondantes dans les bonne cases.</rouge>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction4()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_soda.html#aide_soda_4')" type="button">
+</p></center>
+<center><table id = "fraction" >
+        <tr>
+                <td rowspan="2" style="border:0px; ">C<sub>A</sub> = </td>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">&nbsp;C<sub>B</sub> x V<sub>B</sub><br>&#9473;&#9473;&#9473;</td>
+        </tr>
+		<tr>
+                <td style="border: 0px ; ">V<sub>A</sub></td>
+        </tr>
+</table></center><br><br>
+<form name="form4">
+<center><table id = "fraction2" >
+        <tr>
+                <td rowspan="2" style="border:0px; ">C<sub>A</sub> = </td>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">&nbsp;<input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4";>&nbsp;x&nbsp;
+				<input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4";><br>&#9473;&#9473;&#9473;</td>
+        </tr>
+		<tr>
+                <td style="border: 0px ; "><input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4";></td>
+        </tr>
+</table><br><br>
+C<sub>A</sub> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4";> mol/L.
+</center></form>
+<center><p class="consigne">Question 3: Calculer la masse molaire moléculaire M de l’acide citrique de formule brute C<sub>6</sub>H<sub>8</sub>O<sub>7</sub>. 
+On donne M(C) = 12 g/mol ; M(H) = 1 g/mol ; M(O) = 16 g/mol.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction5()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_soda.html#aide_soda_5')" type="button">
+</p></center>
+<form name="form5">
+<center>La masse molaire moléculaire de l'acide citrique C<sub>6</sub>H<sub>8</sub>O<sub>7</sub> est M = 
+(<input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2";> x
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2";>) +
+(<input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2";> x
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2";>) +
+(<input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2";> x
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2";>) =<br>
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3";> +
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3";> +
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3";> = 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3";> g/mol.
+</center></form><br>
+<center><p class="consigne">Question 4: Calculer la concentration massique (C<sub>m</sub> en g/L) de l’acide citrique en utilisant la relation 
+C<sub>m</sub> = C<sub>A</sub> x M. <rouge>Il faut mettre les valeurs correspondantes dans les bonne cases.</rouge>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction6()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_soda.html#aide_soda_6')" type="button">
+</p></center>
+<form name="form6">
+<center>C<sub>m</sub> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4";> x
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4";> =  
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4";> g/L.</center>
+</form><br>
+</h3>
+
+
+<script>
+var lesflacons= {
+	Bouteau:	document.querySelector("#bouteau"),
+	SulfateCuII:	document.querySelector("#flaconT0"),
+	Vider:	document.querySelector("#vider"),
+	Chalumeau: document.querySelector("#chalumeau"),
+	FlaconT1: document.querySelector("#flaconT1"),
+	Bouteau2:	document.querySelector("#bouteau2"),
+	Vider2:	document.querySelector("#vider2"),
+	}
+lesflacons.Chalumeau.addEventListener("click", function () {
+	flamme.style.display = "block";
+	feu();
+	{setTimeout(function()
+	{flamme.style.display  = "none"; }, 10000);}
+})
+lesflacons.FlaconT1.addEventListener("click", function () {
+	liquf = "oui";
+	realf();
+})
+lesflacons.Bouteau2.addEventListener("click", function () {
+	solglc = "oui";
+	realf();
+})
+lesflacons.Vider2.addEventListener("click", function () {
+	gluc.style.display = "none";
+	liquFel.style.display = "none";
+	liquFelgluc.style.display = "none";
+	liquFelglucreac.style.display = "none";
+	liquf= "vide";
+	solglc= "vide";
+})
+
+lesflacons.SulfateCuII.addEventListener("click", function () {
+	sulfate.style.display = "block";
+	sol= "CuSO4";
+	reaction();
+})
+lesflacons.Bouteau.addEventListener("click", function () {
+	eau.style.display = "block";
+	liqu= "eau";
+	reaction();
+})
+lesflacons.Vider.addEventListener("click", function () {
+	sulfate.style.display = "none";
+	eau.style.display = "none";
+	sulfateeau.style.display = "none";
+	liqu= "vide";
+	sol= "vide";
+})
+
+function reaction()
+{
+	if ((sol == "CuSO4") && (liqu == "vide")) 
+	{sulfate.style.display = "block"; }
+	if ((sol == "vide") && (liqu == "eau") ) 
+	{eau.style.display = "block"; }
+	if ((sol == "CuSO4") && (liqu == "eau") ) 
+	{setTimeout(function()
+	{sulfateeau.style.display  = "block"; }, 1500);}
+}
+function realf()
+{
+if ((solglc == "oui") && (liquf == "vide")) 
+	{gluc.style.display = "block"; }
+if ((solglc == "vide") && (liquf == "oui")) 
+	{liquFel.style.display = "block"; }
+if ((solglc == "oui") && (liquf == "oui")) 
+	{liquFelgluc.style.display = "block"; }
+}
+function feu()
+{
+if ((solglc == "oui") && (liquf == "oui")) 
+	{liquFelgluc.style.display = "block"; 
+	{setTimeout(function()
+	{liquFelgluc.style.display  = "none"; 
+	liquFelglucreac.style.display  = "block";}, 6000);}}
+}
+function chromato()
+{eluant0.style.display = "none";
+	eluant1.style.display = "none";
+	eluant2.style.display = "none";
+	eluant3.style.display = "none";
+	eluant4.style.display = "none";
+{setTimeout(function()
+	{eluant0.style.display  = "block"; chromato1();}, 2000);}
+}
+function chromato1()
+{
+{setTimeout(function()
+	{eluant1.style.display  = "block";chromato2();}, 5000);}
+}
+function chromato2()
+{
+{setTimeout(function()
+	{eluant1.style.display  = "none"; 
+	eluant2.style.display  = "block";
+	chromato3();}, 5000);}
+}
+function chromato3()
+{
+{setTimeout(function()
+	{eluant2.style.display  = "none"; 
+	eluant3.style.display  = "block";
+	chromato4();}, 5000);}
+}
+function chromato4()
+{
+{setTimeout(function()
+	{eluant3.style.display  = "none"; 
+	eluant4.style.display  = "block";
+	}, 5000);}
+}
+
+
+</script>
+
+</body>
+</html>

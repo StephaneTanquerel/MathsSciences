@@ -1,0 +1,2389 @@
+﻿<!DOCTYPE html>
+
+<html>    
+<head>
+        <meta charset="utf-8" />
+        <link rel="stylesheet" href="stylecarreau.css" />
+        <title>Dame de carreau</title>
+	
+	<script type="text/javascript">
+    function OnDragStart (target, evt)
+    {
+      evt.dataTransfer.effectAllowed = "copy";
+      evt.dataTransfer.setData("IdElement", target.id);
+      return false;
+    } 
+    function OnDropTarget (target, evt) {
+      var id = evt.dataTransfer.getData("IdElement");
+      evt.dataTransfer.dropEffect = "copy";
+      target.replaceChild(document.getElementById(id).cloneNode(true), target.childNodes[0]);
+      evt.preventDefault();
+      return false;  
+    }
+    function OnDropTargetOutils (target, evt){
+    	var image = new Image();
+    	image.src = localStorage.getItem('SrcCarte');
+    	image.id = localStorage.getItem('IdCarte');
+     	target.replaceChild(image, target.childNodes[0]);
+      	evt.preventDefault();
+      	return false;  
+    }
+
+	function FuncBtnOver(Btn){
+	if (Btn.className != 'FuncButtonDown'){Btn.className = 'FuncButtonUp';}
+	}
+	function FuncBtnOut(Btn){
+	Btn.className = 'FuncButton';
+	}
+	function FuncBtnDown(Btn){
+	Btn.className = 'FuncButtonDown';
+	}
+	
+	function fermer() { 
+	opener=self; 
+	self.close(); 
+	} 
+	
+		
+	function OuvrirFenetre(page) 
+	{
+	window.open(page,"popup","scrollbars=yes,left=100,width=400,height=350,");
+	}
+	function correction1(){
+		if ((Col1.checked==false) && (Col2.checked==false) && (Col3.checked==true) && 
+		(Col4.checked==false) && (Col5.checked==false)){
+			alert("Bien, faites l'exercice suivant.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}	
+	function correction2(){
+	if ((document.form1.elements[0].value == "nouvelle") || (document.form1.elements[0].value == "Nouvelle")
+	|| (document.form1.elements[0].value == "NOUVELLE")){
+			alert("Bien, faites l'exercice suivant.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}	
+	function correction3(){
+		if (document.form2.elements[0].value == "80"){
+			alert("Bien, faites l'exercice suivant.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+	function correction4(){
+	if ((document.form3.elements[0].value == "eche") || (document.form3.elements[0].value == "Eche")
+	|| (document.form3.elements[0].value == "ECHE")){
+			alert("Bien, faites l'exercice suivant.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}	
+	function correction5(){
+		var ReponseA = document.getElementById("ReponseA").childNodes[0].id;
+		if(ReponseA == "Dcar_ex5_5" ){
+			alert("Bien, faites l'exercice suivant.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+	function correction6(){
+		if (document.form4.elements[0].value == "333"){
+			alert("Bien, faites l'exercice suivant.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+	function correction7(){
+		if ((Col6.checked==false) && (Col7.checked==false) && (Col8.checked==true) && 
+		(Col9.checked==false) && (Col10.checked==false)){
+			alert("Bien, faites l'exercice suivant.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}	
+	function correction8(){
+	if (document.form5.elements[0].value == "0"){
+			alert("Bien, faites l'exercice suivant.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}	
+	function correction9(){
+		var ReponseB = document.getElementById("ReponseB").childNodes[0].id;
+		if(ReponseB == "Dcar_ex9_2" ){
+			alert("Bien, faites l'exercice suivant.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+	function correction10(){
+		var ReponseC = document.getElementById("ReponseC").childNodes[0].id;
+		if(ReponseC == "Dcar_ex10_1"){
+			alert("Bien, faites l'exercice suivant.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+	function correction11(){
+	if ((Col11.checked==false) && (Col12.checked==false) && (Col13.checked==true) && 
+		(Col14.checked==false) && (Col15.checked==false)){
+			alert("Bien, faites l'exercice suivant.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}	
+	function correction12(){
+		if ((document.form6.elements[0].value == "eclair") || (document.form6.elements[0].value == "Eclair") || (document.form6.elements[0].value == "ECLAIR") ||
+		(document.form6.elements[0].value == "éclair") || (document.form6.elements[0].value == "&Eacute;clair") || (document.form6.elements[0].value == "&Eacute;CLAIR")){
+			alert("Bien, faites l'exercice suivant.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+	function correction13(){
+		var ReponseD = document.getElementById("ReponseD").childNodes[0].id;
+		if(ReponseD == "Dcar_ex13_1"){
+			alert("Bien, faites l'exercice suivant.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+	function correction14(){
+		if (document.form7.elements[0].value == "37"){
+			alert("Bien, faites l'exercice suivant.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+	function correction15(){
+		if ((document.form8.elements[0].value == "bille") || (document.form8.elements[0].value == "Bille") || (document.form8.elements[0].value == "BILLE")){
+			alert("Bien, faites l'exercice suivant.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+	function correction16(){
+		if (document.form9.elements[0].value == "3"){
+			alert("Bien, faites l'exercice suivant.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+	function correction17(){
+		if ((Col16.checked==false) && (Col17.checked==false) && (Col18.checked==false) && 
+		(Col19.checked==true) && (Col20.checked==false)){
+			alert("Bien, faites l'exercice suivant.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}	
+	function correction18(){
+		if (document.form10.elements[0].value == "4"){
+			alert("Bien, faites l'exercice suivant.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+	function correction19(){
+		if ((document.form11.elements[0].value == "aie") || (document.form11.elements[0].value == "Aie") || (document.form11.elements[0].value == "AIE")){
+			alert("Bien, faites l'exercice suivant.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+	function correction20(){
+		if ((document.form12.elements[0].value == "pert") || (document.form12.elements[0].value == "Pert") || (document.form12.elements[0].value == "PERT")){
+			alert("Bien, faites l'exercice suivant.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+	function correction21(){
+	if (document.form13.elements[0].value == "18"){
+			alert("Bien, faites l'exercice suivant.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}	
+	function correction22(){
+		if ((Col21.checked==false) && (Col22.checked==false) && (Col23.checked==true) && 
+		(Col24.checked==false) && (Col25.checked==false)){
+			alert("Bien, faites l'exercice suivant.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+	function correction23(){
+	if ((Col26.checked==false) && (Col27.checked==true) && (Col28.checked==false) && 
+		(Col29.checked==false) && (Col30.checked==false)){
+			alert("Bien, faites l'exercice suivant.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+	function correction24(){
+	if (document.form14.elements[0].value == "480") {
+			alert("Bien, faites l'exercice suivant.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+	function correction25(){
+		if ((document.form15.elements[0].value == "pin") || (document.form15.elements[0].value == "Pin") || (document.form15.elements[0].value == "PIN")){
+			alert("Bien, faites l'exercice suivant.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+	function correction26(){
+		var ReponseE = document.getElementById("ReponseE").childNodes[0].id;
+		if(ReponseE == "Dcar_ex26_3"){
+			alert("Bien, faites l'exercice suivant.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+	function correction27(){
+	if (document.form16.elements[0].value == "3"){
+			alert("Bien, faites l'exercice suivant.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}		
+	function correction28(){
+		var ReponseF = document.getElementById("ReponseF").childNodes[0].id;
+		if(ReponseF == "Dcar_ex28_1"){
+			alert("Bien, faites l'exercice suivant.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+	function correction29(){
+	if (document.form17.elements[0].value == "61"){
+			alert("Bien, faites l'exercice suivant.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}	
+	function correction30(){
+	if ((document.form18.elements[0].value == "plat") || (document.form18.elements[0].value == "Plat") || (document.form18.elements[0].value == "PLAT")){
+			alert("Bien, faites l'exercice suivant.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+	function correction31(){
+	if ((document.form19.elements[0].value == "brin") || (document.form19.elements[0].value == "Brin") || (document.form19.elements[0].value == "BRIN")){
+			alert("Bien, faites l'exercice suivant.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+	function correction32(){
+		if (document.form20.elements[0].value == "24"){
+			alert("Bien, faites l'exercice suivant.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}	
+	function correction33(){
+	if ((document.formC1.elements[0].value == "9") && (document.formC2.elements[0].value == "3")  && (document.formC3.elements[0].value == "4")
+	&& (document.formC4.elements[0].value == "0") && (document.formC5.elements[0].value == "4") && (document.formC6.elements[0].value == "2")
+	&& (document.formC7.elements[0].value == "4") && (document.formC8.elements[0].value == "1") && (document.formC9.elements[0].value == "8")
+	&& (document.formC10.elements[0].value == "6") && (document.formC11.elements[0].value == "2") && (document.formC12.elements[0].value == "1")
+	&& (document.formC13.elements[0].value == "5") && (document.formC14.elements[0].value == "6") && (document.formC15.elements[0].value == "4")
+	&& (document.formC16.elements[0].value == "2") && (document.formC17.elements[0].value == "5") && (document.formC18.elements[0].value == "3")
+	&& (document.formC19.elements[0].value == "8") && (document.formC20.elements[0].value == "4") && (document.formC21.elements[0].value == "4")
+	&& (document.formC22.elements[0].value == "6") && (document.formC23.elements[0].value == "1") && (document.formC24.elements[0].value == "1")
+	&& (document.formC25.elements[0].value == "6") && (document.formC26.elements[0].value == "0") && (document.formC27.elements[0].value == "0")
+	&& (document.formC28.elements[0].value == "6")){
+			alert("Bien, faites l'exercice suivant.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+	function correction34(){
+		var ReponseG = document.getElementById("ReponseG").childNodes[0].id;
+		if(ReponseG == "Dcar_ex34_5"){
+			alert("Bien, faites l'exercice suivant.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+	function correction35(){
+	if (document.form21.elements[0].value == "3") {
+			alert("Bien, faites l'exercice suivant.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+	function correction36(){
+	if ((document.form22.elements[0].value == "coupe") || (document.form22.elements[0].value == "Coupe") 
+	|| (document.form22.elements[0].value == "COUPE")){
+			alert("Bien, faites l'exercice suivant.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+	function correction37(){
+		if (document.form23.elements[0].value == "40"){
+			alert("Bien, faites l'exercice suivant.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+	function correction38(){
+		if  (((document.form24.elements[0].value == "animal") || (document.form24.elements[0].value == "Animal") 
+	|| (document.form24.elements[0].value == "ANIMAL")) && ((document.form25.elements[0].value == "2"))){
+			alert("Bien, faites l'exercice suivant.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+	function correction39(){
+		var ReponseH = document.getElementById("ReponseH").childNodes[0].id;
+		if(ReponseH == "Dcar_ex39_3"){
+			alert("Bien, faites l'exercice suivant.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+	function correction40(){
+	if ((document.formD1.elements[0].value == "6") && (document.formD2.elements[0].value == "4")  && (document.formD3.elements[0].value == "3")
+	&& (document.formD4.elements[0].value == "9") && (document.formD5.elements[0].value == "8") && (document.formD6.elements[0].value == "4")
+	&& (document.formD7.elements[0].value == "5") && (document.formD8.elements[0].value == "1") && (document.formD9.elements[0].value == "8")
+	&& (document.formD10.elements[0].value == "6") && (document.formD11.elements[0].value == "2") && (document.formD12.elements[0].value == "2")
+	&& (document.formD13.elements[0].value == "3") && (document.formD14.elements[0].value == "5") && (document.formD15.elements[0].value == "8")
+	&& (document.formD16.elements[0].value == "4") && (document.formD17.elements[0].value == "4") && (document.formD18.elements[0].value == "5")
+	&& (document.formD19.elements[0].value == "4") && (document.formD20.elements[0].value == "9") && (document.formD21.elements[0].value == "7")
+	&& (document.formD22.elements[0].value == "3") && (document.formD23.elements[0].value == "1") && (document.formD24.elements[0].value == "1")
+	&& (document.formD25.elements[0].value == "6") && (document.formD26.elements[0].value == "8") && (document.formD27.elements[0].value == "0")
+	&& (document.formD28.elements[0].value == "2")){
+			alert("Bien, vous venez de terminer la série.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+  </script>
+</head>
+		
+<body>
+    
+	<header>
+	Dame de carreau
+	<div id ="instruction" align="right">
+	Auteur: Daniel GENELLE avec l'aide ponctuelle de Benjamen LELONG&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(Optimisé pour Mozilla Firefox.)&nbsp;&nbsp;
+	<div id="fermer"><input value="Fermer cette feuille d'exercices" onclick="window.close()"  type="button"></div>
+	</div>
+	</header>
+	
+	<nav>
+		<ul>
+			<li><a href= "Dcarreau.html#introduction">Présentation</a></li></br>
+			<li><a href= "Dcarreau.html#Ex1">Exercice N°1</a></li>
+			<li><a href= "Dcarreau.html#Ex2">Exercice N°2</a></li>
+			<li><a href= "Dcarreau.html#Ex3">Exercice N°3</a></li>
+			<li><a href= "Dcarreau.html#Ex4">Exercice N°4</a></li>
+			<li><a href= "Dcarreau.html#Ex5">Exercice N°5</a></li>
+			<li><a href= "Dcarreau.html#Ex6">Exercice N°6</a></li>
+			<li><a href= "Dcarreau.html#Ex7">Exercice N°7</a></li>
+			<li><a href= "Dcarreau.html#Ex8">Exercice N°8</a></li>
+			<li><a href= "Dcarreau.html#Ex9">Exercice N°9</a></li>
+			<li><a href= "Dcarreau.html#Ex10">Exercice N°10</a></li>
+			<li><a href= "Dcarreau.html#Ex11">Exercice N°11</a></li>
+			<li><a href= "Dcarreau.html#Ex12">Exercice N°12</a></li>
+			<li><a href= "Dcarreau.html#Ex13">Exercice N°13</a></li>
+			<li><a href= "Dcarreau.html#Ex14">Exercice N°14</a></li>
+			<li><a href= "Dcarreau.html#Ex15">Exercice N°15</a></li>
+			<li><a href= "Dcarreau.html#Ex16">Exercice N°16</a></li>
+			<li><a href= "Dcarreau.html#Ex17">Exercice N°17</a></li>
+			<li><a href= "Dcarreau.html#Ex18">Exercice N°18</a></li>
+			<li><a href= "Dcarreau.html#Ex19">Exercice N°19</a></li>
+			<li><a href= "Dcarreau.html#Ex20">Exercice N°20</a></li>
+			<li><a href= "Dcarreau.html#Ex21">Exercice N°21</a></li>
+			<li><a href= "Dcarreau.html#Ex22">Exercice N°22</a></li>
+			<li><a href= "Dcarreau.html#Ex23">Exercice N°23</a></li>
+			<li><a href= "Dcarreau.html#Ex24">Exercice N°24</a></li>
+			<li><a href= "Dcarreau.html#Ex25">Exercice N°25</a></li>
+			<li><a href= "Dcarreau.html#Ex26">Exercice N°26</a></li>
+			<li><a href= "Dcarreau.html#Ex27">Exercice N°27</a></li>
+			<li><a href= "Dcarreau.html#Ex28">Exercice N°28</a></li>
+			<li><a href= "Dcarreau.html#Ex29">Exercice N°29</a></li>
+			<li><a href= "Dcarreau.html#Ex30">Exercice N°30</a></li>
+			<li><a href= "Dcarreau.html#Ex31">Exercice N°31</a></li>
+			<li><a href= "Dcarreau.html#Ex32">Exercice N°32</a></li>
+			<li><a href= "Dcarreau.html#Ex33">Exercice N°33</a></li>
+			<li><a href= "Dcarreau.html#Ex34">Exercice N°34</a></li>
+			<li><a href= "Dcarreau.html#Ex35">Exercice N°35</a></li>
+			<li><a href= "Dcarreau.html#Ex36">Exercice N°36</a></li>
+			<li><a href= "Dcarreau.html#Ex37">Exercice N°37</a></li>
+			<li><a href= "Dcarreau.html#Ex38">Exercice N°38</a></li>
+			<li><a href= "Dcarreau.html#Ex39">Exercice N°39</a></li>
+			<li><a href= "Dcarreau.html#Ex40">Exercice N°40</a></li>
+		</ul>
+	</nav>
+	
+<section>
+	
+	<div id = "introduction">
+	<h1>Présentation:</h1>
+	L'utilisation des tests psychotechniques destinés à la sélection du personnel existe depuis de nombreuses années.
+	De nombreux concours y font appel, certains tests peuvent même compléter le portrait psychologique du candidat.
+	Les exercices présentés ici s'inspirent de tests originaux que nous n'avons pas le droit de reproduire 
+	car ils sont déposés et restent la propriété de leurs auteurs.
+	La découverte de ces exercices permettra au candidat d'être plus réactif lorsqu'il sera confronté à ces tests.
+	En effet, trop souvent, leur première utilisation est chronophage. Sans entrainement au préalable, les résultats seront 
+	rarement probants...</br>
+	A l'aide des tests psychotechniques, la sélection peut paraitre arbitraire. Elle est cependant un des moyens de
+	diminuer le nombre de candidats initial.
+	</br></br></br></br></br></br></br></br></br></br>
+	</div>
+	<div id="Ex1">
+	<div id = "raisonnement">
+	<h1><U>Exercice N°1:</U>&nbsp;&nbsp;&nbsp;Tests de raisonnement:</h1>
+	Ce type d'exercice est appelé test de raisonnement. Il fait autant appel à la logique qu'au sens de l'observation.
+	Il convient de trouver une lettre, un chiffre, un mot...
+	<div id ="instruction">
+	<center>
+	(Il suffit de cocher la cases correspondante au mot à écarter.)
+	</center></br>
+	</div>
+	Quelle figure faut-il écarter?</br></br>
+	<form><center><table border="0" cellpadding="0" cellspacing="0" >
+	<tr>
+	<td><img draggable="false" src="images6/Dcar_ex1_1.png" alt="Dcar_ex1_1.png" id="Dcar_ex1_1"></td>
+	<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+	<td><img draggable="false" src="images6/Dcar_ex1_2.png" alt="Dcar_ex1_2.png" id="Dcar_ex1_2"></td>
+	<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+	<td><img draggable="false" src="images6/Dcar_ex1_3.png" alt="Dcar_ex1_3.png" id="Dcar_ex1_3"></td>
+	<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+	<td><img draggable="false" src="images6/Dcar_ex1_4.png" alt="Dcar_ex1_4.png" id="Dcar_ex1_4"></td>
+	<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+	<td><img draggable="false" src="images6/Dcar_ex1_5.png" alt="Dcar_ex1_5.png" id="Dcar_ex1_5"></td>
+	</tr>
+	<tr>
+	<td><input type="checkbox" name="Col1" id="Col1"></td>
+	<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+	<td><input type="checkbox" name="Col2" id="Col2"></td>
+	<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+	<td><input type="checkbox" name="Col3" id="Col3"></td>
+	<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+	<td><input type="checkbox" name="Col4" id="Col4"></td>
+	<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+	<td><input type="checkbox" name="Col5" id="Col5"></td>
+	</tr>
+	</form></center></table></br>
+	</div></div>
+	<center><input value="Correction" onclick="correction1()" type="button">
+	<input value="Aide" onclick="OuvrirFenetre('aide_Dcarreau.html#aideDc_1')" type="button">
+	</center></br>
+	</br></br></br></br></br></br></br></br></br></br>
+	<div id ="Ex2">
+	<div id = "raisonnement">
+	<h1><U>Exercice N°2:</U>&nbsp;&nbsp;&nbsp;Tests de raisonnement:</h1>
+	Ce type d'exercice est appelé test de raisonnement. Il fait autant appel à la logique qu'au sens de l'observation 
+	et aux connaissances.
+	Il convient de trouver une lettre, un chiffre, un mot...
+	<div id ="instruction">
+	<center>
+	(Il suffit d'écrire la réponse dans la case vide.)
+	</center>
+	</div></br>
+	Quel mot s'inscrit entre parenthèses. Le nombre de points correspond au nombre de lettres.</br></br>
+	<center><table style=" text-align: center" border="0" cellpadding="0" cellspacing="0" >
+	<tr>
+	<td bgcolor="silver">&nbsp;VALISE&nbsp;&nbsp;&nbsp;&nbsp;</td>
+	<td bgcolor="silver">&nbsp;(BAGAGE)&nbsp;&nbsp;&nbsp;&nbsp;</td>
+	<td bgcolor="silver">&nbsp;CONNAISSANCE&nbsp;&nbsp;&nbsp;&nbsp;</td>
+	</tr>
+	<tr>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	</tr>
+	<tr>
+	<td bgcolor="silver">&nbsp;NEUVE&nbsp;&nbsp;&nbsp;&nbsp;(</td>
+	<td bgcolor="silver"><form name="form1"><input style="text-transform:uppercase ; text-align: center;" onfocus='this.value = ""' maxlength="8" size="8"; value="........"></form></td>
+	<td bgcolor="silver">)&nbsp;&nbsp;&nbsp;RECIT&nbsp;</td>
+	</tr>
+	</table>
+	</center></br>
+	<center><input value="Correction" onclick="correction2()" type="button">
+	<input value="Aide" onclick="OuvrirFenetre('aide_Dcarreau.html#aideDc_2')" type="button">
+	</center>
+	</div></div>
+	</br></br></br></br></br></br></br></br></br></br>
+	<div id ="Ex3">
+	<div id = "raisonnement">
+	<h1><U>Exercice N°3:</U>&nbsp;&nbsp;&nbsp;Tests de raisonnement:</h1>
+	Ce type d'exercice est appelé test de raisonnement. Il fait autant appel à la logique qu'au sens de l'observation 
+	et aux connaissances.
+	Il convient de trouver une lettre, un chiffre, un mot...
+	<div id ="instruction">
+	<center>
+	(Il suffit d'écrire la réponse dans la case vide.)
+	</center>
+	</div></br>
+	Quel nombre manque.</br></br>
+	<center><table style=" text-align: center" border="1" cellpadding="3" cellspacing="3" >
+	<tr>
+	<td bgcolor="silver">&nbsp;212&nbsp;</td>
+	<td>&nbsp;&nbsp;</td>
+	<td bgcolor="silver">&nbsp;179&nbsp;</td>
+	<td>&nbsp;&nbsp;</td>
+	<td bgcolor="silver">&nbsp;146&nbsp;</td>
+	<td>&nbsp;&nbsp;</td>
+	<td bgcolor="silver">&nbsp;113&nbsp;</td>
+	<td>&nbsp;&nbsp;</td>
+	<td bgcolor="silver"><form name="form2"><input style="text-transform:uppercase ; text-align: center;" onfocus='this.value = ""' maxlength="2" size="2" ></form></td>
+	</tr>
+	</table>
+	</center></br>
+	<center><input value="Correction" onclick="correction3()" type="button">
+	<input value="Aide" onclick="OuvrirFenetre('aide_Dcarreau.html#aideDc_3')" type="button">
+	</center>
+	</div></div>
+	</br></br></br></br></br></br></br></br></br></br>
+	<div id ="Ex4">
+	<div id = "raisonnement">
+	<h1><U>Exercice N°4:</U>&nbsp;&nbsp;&nbsp;Tests de raisonnement:</h1>
+	Ce type d'exercice est appelé test de raisonnement. Il fait autant appel à la logique qu'au sens de l'observation 
+	et aux connaissances.
+	Il convient de trouver une lettre, un chiffre, un mot...
+	<div id ="instruction">
+	<center>
+	(Il suffit d'écrire la réponse dans la case vide.)
+	</center>
+	</div></br>
+	Trouver un mot qui forme un autre mot avec chacune des lettres. Le nombre de points correspond au nombre de lettres. (Appât fixé à l'hameçon.)</br></br>
+	<svg width="500" height="230">
+   	<line x1="160" y1="25" x2="350"  y2="125"
+	style="fill:none;stroke:black;stroke-width:1px;" />
+	<line x1="160" y1="50" x2="350"  y2="125"
+	style="fill:none;stroke:black;stroke-width:1px;" />
+	<line x1="160" y1="75" x2="350"  y2="125"
+	style="fill:none;stroke:black;stroke-width:1px;" />
+	<line x1="160" y1="100" x2="350"  y2="125"
+	style="fill:none;stroke:black;stroke-width:1px;" />
+	<line x1="160" y1="125" x2="350"  y2="125"
+	style="fill:none;stroke:black;stroke-width:1px;" />
+	<line x1="160" y1="150" x2="350"  y2="125"
+	style="fill:none;stroke:black;stroke-width:1px;" />
+	<line x1="160" y1="175" x2="350"  y2="125"
+	style="fill:none;stroke:black;stroke-width:1px;" />
+	<line x1="160" y1="200" x2="350"  y2="125"
+	style="fill:none;stroke:black;stroke-width:1px;" />
+	<line x1="160" y1="225" x2="350"  y2="125"
+	style="fill:none;stroke:black;stroke-width:1px;" />
+	<text x="120" y="25" style="stroke:red" >S</text>
+	<text x="120" y="50" style="stroke:red">FL</text>
+	<text x="120" y="75" style="stroke:red">P</text>
+	<text x="120" y="100" style="stroke:red">PR</text>
+	<text x="120" y="125" style="stroke:red">CR</text>
+	<text x="120" y="150" style="stroke:red">L</text>
+	<text x="120" y="175" style="stroke:red">M</text>
+	<text x="120" y="200" style="stroke:red">BR</text>
+	<text x="120" y="225" style="stroke:red">B</text>
+	<text x="355" y="125" style="stroke:red">(&nbsp;.&nbsp;.&nbsp;.&nbsp;.&nbsp;)</text>
+	</svg>
+	<center><div id="table"><table  border="0" cellpadding="2" cellspacing="2" >
+	<tr>
+	<td>Le mot est :</td>
+	<td><form name="form3"><input style="text-transform:uppercase ; text-align: center;" onfocus='this.value = ""' maxlength="4" size="4"; value="...."></form></td>
+	</tr>
+	</table></div></center></br>
+	<center><input value="Correction" onclick="correction4()" type="button">
+	<input value="Aide" onclick="OuvrirFenetre('aide_Dcarreau.html#aideDc_4')" type="button">
+	</center>
+	</div></div>
+	</br></br></br></br></br></br></br></br></br></br>
+	<div id ="Ex5">
+	<div id = "serie_graphique">
+		<h1><U>Exercice N°5:</U>&nbsp;&nbsp;&nbsp;Test des séries graphiques:</h1>
+	Ce type d'exercice est appelé test des séries graphiques. Il convient de déterminer la loi de progression 
+	des premières figures afin de déterminer celle qui manque parmi plusieurs figures proposées.</br>
+	<div id ="instruction">
+	<center>
+	(Il suffit de faires glisser la figure qui vous semble compléter la série à son emplacement.)
+	</center>
+	</div>
+	<p>
+	<center><table border="0" cellpadding="2" cellspacing="2" >
+	<tr>
+	<td><img draggable="false" src="images6/Dcar_ex5_a.png" alt="Dcar_ex5_a.png" id="Dcar_ex5_a"></td>
+	<td><img draggable="false" src="images6/Dcar_ex5_b.png" alt="Dcar_ex5_b.png" id="Dcar_ex5_b"></td>
+	<td><img draggable="false" src="images6/Dcar_ex5_c.png" alt="Dcar_ex5_c.png" id="Dcar_ex5_c"></td>
+	<td><div id="ReponseA" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	</tr>
+	</table>
+	</center>
+	</br>
+	<center><table border="0" cellpadding="5" cellspacing="5" >
+	<tr>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images6/Dcar_ex5_1.png" alt="Dcar_ex5_1.png" id="Dcar_ex5_1"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images6/Dcar_ex5_2.png" alt="Dcar_ex5_2.png" id="Dcar_ex5_2"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images6/Dcar_ex5_3.png" alt="Dcar_ex5_3.png" id="Dcar_ex5_3"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images6/Dcar_ex5_4.png" alt="Dcar_ex5_4.png" id="Dcar_ex5_4"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images6/Dcar_ex5_5.png" alt="Dcar_ex5_5.png" id="Dcar_ex5_5"></td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images6/Dcar_ex5_6.png" alt="Dcar_ex5_6.png" id="Dcar_ex5_6"></td>
+    </tr>
+	</table>
+	</center>
+	</p>
+	<center><input value="Correction" onclick="correction5()" type="button">
+	<input value="Aide" onclick="OuvrirFenetre('aide_Dcarreau.html#aideDc_5')" type="button">
+	</center>
+	</div></div>
+	</br></br></br></br></br></br></br></br></br></br>
+	<div id ="Ex6">
+	<div id = "raisonnement">
+	<h1><U>Exercice N°6:</U>&nbsp;&nbsp;&nbsp;Tests de raisonnement:</h1>
+	Ce type d'exercice est appelé test de raisonnement. Il fait autant appel à la logique qu'au sens de l'observation 
+	et aux connaissances.
+	Il convient de trouver une lettre, un chiffre, un mot...
+	<div id ="instruction">
+	<center>
+	(Il suffit d'écrire la réponse dans la case vide.)
+	</center>
+	</div></br>
+	Trouver le nombre manquant.</br></br>
+	<center><table style=" text-align: center" border="0" cellpadding="0" cellspacing="0" >
+	<tr>
+	<td bgcolor="silver">&nbsp;234&nbsp;&nbsp;(</td>
+	<td bgcolor="silver">333</td>
+	<td bgcolor="silver">)&nbsp;&nbsp;567&nbsp;</td>
+	</tr>
+	<tr>
+	<td bgcolor="silver">&nbsp;345&nbsp;&nbsp;(</td>
+	<td bgcolor="silver"><form name="form4"><input style="text-transform:uppercase ; text-align: center;" onfocus='this.value = ""' maxlength="3" size="3"; value="..."></form></td>
+	<td bgcolor="silver">)&nbsp;&nbsp;678&nbsp;</td>
+	</tr>
+	</table>
+	</center></br>
+	<center><input value="Correction" onclick="correction6()" type="button">
+	<input value="Aide" onclick="OuvrirFenetre('aide_Dcarreau.html#aideDc_6')" type="button">
+	</center>
+	</div></div>
+	</br></br></br></br></br></br></br></br></br></br>
+	<div id="Ex7">
+	<div id = "raisonnement">
+	<h1><U>Exercice N°7:</U>&nbsp;&nbsp;&nbsp;Tests de raisonnement:</h1>
+	Ce type d'exercice est appelé test de raisonnement. Il fait autant appel à la logique qu'au sens de l'observation.
+	Il convient de trouver une lettre, un chiffre, un mot...
+	<div id ="instruction">
+	<center>
+	(Il suffit de cocher la cases correspondante au mot à écarter.)
+	</center></br>
+	</div>
+	Quelle figure faut-il écarter?</br></br>
+	<form><center><table border="0" cellpadding="0" cellspacing="0" >
+	<tr>
+	<td><img draggable="false" src="images6/Dcar_ex7_1.png" alt="Dcar_ex7_1.png" id="Dcar_ex7_1"></td>
+	<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+	<td><img draggable="false" src="images6/Dcar_ex7_2.png" alt="Dcar_ex7_2.png" id="Dcar_ex7_2"></td>
+	<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+	<td><img draggable="false" src="images6/Dcar_ex7_3.png" alt="Dcar_ex7_3.png" id="Dcar_ex7_3"></td>
+	<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+	<td><img draggable="false" src="images6/Dcar_ex7_4.png" alt="Dcar_ex7_4.png" id="Dcar_ex7_4"></td>
+	<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+	<td><img draggable="false" src="images6/Dcar_ex7_5.png" alt="Dcar_ex7_5.png" id="Dcar_ex7_5"></td>
+	</tr>
+	<tr>
+	<td><input type="checkbox" name="Col6" id="Col6"></td>
+	<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+	<td><input type="checkbox" name="Col7" id="Col7"></td>
+	<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+	<td><input type="checkbox" name="Col8" id="Col8"></td>
+	<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+	<td><input type="checkbox" name="Col9" id="Col9"></td>
+	<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+	<td><input type="checkbox" name="Col10" id="Col10"></td>
+	</tr>
+	</form></center></table></br>
+	</div></div>
+	<center><input value="Correction" onclick="correction7()" type="button">
+	<input value="Aide" onclick="OuvrirFenetre('aide_Dcarreau.html#aideDc_7')" type="button">
+	</center></br>
+	</br></br></br></br></br></br></br></br></br></br>
+	<div id ="Ex8">
+	<div id = "raisonnement">
+	<h1><U>Exercice N°8:</U>&nbsp;&nbsp;&nbsp;Tests de raisonnement:</h1>
+	Ce type d'exercice est appelé test de raisonnement. Il fait autant appel à la logique qu'au sens de l'observation 
+	et aux connaissances.
+	Il convient de trouver une lettre, un chiffre, un mot...
+	<div id ="instruction">
+	<center>
+	(Il suffit d'écrire la réponse dans la case vide.)
+	</center>
+	</div></br>
+	Quels nombres manquent.</br></br>
+	<center><table style=" text-align: center" border="1" cellpadding="3" cellspacing="3" >
+	<tr>
+	<td bgcolor="silver">&nbsp;10&nbsp;</td>
+	<td>&nbsp;&nbsp;</td>
+	<td bgcolor="silver">&nbsp;9&nbsp;</td>
+	<td>&nbsp;&nbsp;</td>
+	<td bgcolor="silver">&nbsp;7&nbsp;</td>
+	<td>&nbsp;&nbsp;</td>
+	<td bgcolor="silver">&nbsp;4&nbsp;</td>
+	<td>&nbsp;&nbsp;</td>
+	<td bgcolor="silver"><form name="form5"><input style="text-transform:uppercase ; text-align: center;" onfocus='this.value = ""' maxlength="1" size="1" ></form></td>
+	</tr>
+	</table>
+	</center></br>
+	<center><input value="Correction" onclick="correction8()" type="button">
+	<input value="Aide" onclick="OuvrirFenetre('aide_Dcarreau.html#aideDc_8')" type="button">
+	</center>
+	</div></div>
+	</br></br></br></br></br></br></br></br></br></br>
+	<div id ="Ex9">
+	<div id = "serie_graphique">
+		<h1><U>Exercice N°9:</U>&nbsp;&nbsp;&nbsp;Test des séries graphiques:</h1>
+	Ce type d'exercice est appelé test des séries graphiques. Il convient de déterminer la loi de progression 
+	des premières figures afin de déterminer celle qui manque parmi plusieurs figures proposées.</br>
+	<div id ="instruction">
+	<center>
+	(Il suffit de faires glisser la figure qui vous semble compléter la série à son emplacement.)
+	</center>
+	</div>
+	<p>
+	<center><table border="0" cellpadding="2" cellspacing="2" >
+	<tr>
+	<td><img draggable="false" src="images6/Dcar_ex9_a.png" alt="Vcar_ex9_a.png" id="Dcar_ex9_a"></td>
+	<td><img draggable="false" src="images6/Dcar_ex9_b.png" alt="Dcar_ex9_b.png" id="Dcar_ex9_b"></td>
+	<td><img draggable="false" src="images6/Dcar_ex9_c.png" alt="Dcar_ex9_c.png" id="Dcar_ex9_c"></td>
+	<td><div id="ReponseB" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	</tr>
+	</table>
+	</center>
+	</br>
+	<center><table border="0" cellpadding="5" cellspacing="5" >
+	<tr>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images6/Dcar_ex9_1.png" alt="Dcar_ex9_1.png" id="Dcar_ex9_1"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images6/Dcar_ex9_2.png" alt="Dcar_ex9_2.png" id="Dcar_ex9_2"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images6/Dcar_ex9_3.png" alt="Dcar_ex9_3.png" id="Dcar_ex9_3"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images6/Dcar_ex9_4.png" alt="Dcar_ex9_4.png" id="Dcar_ex9_4"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images6/Dcar_ex9_5.png" alt="Dcar_ex9_5.png" id="Dcar_ex9_5"></td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images6/Dcar_ex9_6.png" alt="Dcar_ex9_6.png" id="Dcar_ex9_6"></td>
+    </tr>
+	</table>
+	</center>
+	</p>
+	<center><input value="Correction" onclick="correction9()" type="button">
+	<input value="Aide" onclick="OuvrirFenetre('aide_Dcarreau.html#aideDc_9')" type="button">
+	</center>
+	</div></div>
+	</br></br></br></br></br></br></br></br></br></br>
+	<div id ="Ex10">
+	<div id = "serie_graphique">
+		<h1><U>Exercice N°10:</U>&nbsp;&nbsp;&nbsp;Test des séries graphiques:</h1>
+	Ce type d'exercice est appelé test des séries graphiques. Il convient de déterminer la loi de progression 
+	des premières figures afin de déterminer celle qui manque parmi plusieurs figures proposées.</br>
+	<div id ="instruction">
+	<center>
+	(Il suffit de faires glisser la figure qui vous semble compléter la série à son emplacement.)
+	</center>
+	</div>
+	<p>
+	<center><table border="0" cellpadding="2" cellspacing="2" >
+	<tr>
+	<td><img draggable="false" src="images6/Dcar_ex10_a.png" alt="Dcar_ex10_a.png" id="Dcar_ex10_a"></td>
+	<td>est à</td>
+	<td><img draggable="false" src="images6/Dcar_ex10_b.png" alt="Dcar_ex10_b.png" id="Dcar_ex10_b"></td>
+	<td>ce que</td>
+	<td><img draggable="false" src="images6/Dcar_ex10_c.png" alt="Dcar_ex10_c.png" id="Dcar_ex10_c"></td>
+	<td>est à</td>
+	<td><div id="ReponseC" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	</tr>
+	</table>
+	</center>
+	</br>
+	<center><table border="0" cellpadding="5" cellspacing="5" >
+	<tr>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images6/Dcar_ex10_1.png" alt="Dcar_ex10_1.png" id="Dcar_ex10_1"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images6/Dcar_ex10_2.png" alt="Dcar_ex10_2.png" id="Dcar_ex10_2"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images6/Dcar_ex10_3.png" alt="Dcar_ex10_3.png" id="Dcar_ex10_3"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images6/Dcar_ex10_4.png" alt="Dcar_ex10_4.png" id="Dcar_ex10_4"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images6/Dcar_ex10_5.png" alt="Dcar_ex10_5.png" id="Dcar_ex10_5"></td>
+	</tr>
+	</table>
+	</center>
+	</p>
+	<center><input value="Correction" onclick="correction10()" type="button">
+	<input value="Aide" onclick="OuvrirFenetre('aide_Dcarreau.html#aideDc_10')" type="button">
+	</center>
+	</div></div>
+	</br></br></br></br></br></br></br></br></br></br>
+	<div id="Ex11">
+	<div id = "raisonnement">
+	<h1><U>Exercice N°11:</U>&nbsp;&nbsp;&nbsp;Tests de raisonnement:</h1>
+	Ce type d'exercice est appelé test de raisonnement. Il fait autant appel à la logique qu'au sens de l'observation.
+	Il convient de trouver une lettre, un chiffre, un mot...
+	<div id ="instruction">
+	<center>
+	(Il suffit de cocher la cases correspondante au mot à écarter.)
+	</center></br>
+	</div>
+	Quel mot ne va pas avec les autres ?</br></br>
+	<form><center>
+	<input type="checkbox" name="Col11" id="Col11">TACH</br>
+	<input type="checkbox" name="Col12" id="Col12">CHINE</br>
+	<input type="checkbox" name="Col13" id="Col13">VOIRETU</br>
+	<input type="checkbox" name="Col14" id="Col14">CANIAR</br>
+	<input type="checkbox" name="Col15" id="Col15">CHAVE</br>
+	</form></center></br>
+	</div>
+	<center><input value="Correction" onclick="correction11()" type="button">
+	<input value="Aide" onclick="OuvrirFenetre('aide_Dcarreau.html#aideDc_11')" type="button">
+	</center></div></br>
+	</br></br></br></br></br></br></br></br></br></br>
+	<div id ="Ex12">
+	<div id = "raisonnement">
+	<h1><U>Exercice N°12:</U>&nbsp;&nbsp;&nbsp;Tests de raisonnement:</h1>
+	Ce type d'exercice est appelé test de raisonnement. Il fait autant appel à la logique qu'au sens de l'observation 
+	et aux connaissances.
+	Il convient de trouver une lettre, un chiffre, un mot...
+	<div id ="instruction">
+	<center>
+	(Il suffit d'écrire la réponse dans la case vide.)
+	</center>
+	</div></br>
+	Trouver le mot qui peut qualifier chacun des trois noms. Le nombre de points correspond au nombre de lettres. </br></br>
+	<center><div id="table"><table  border="0" cellpadding="2" cellspacing="2" >
+	<tr>
+	<td>RAID</td>
+	<td></td>
+	<td></td>
+	</tr>
+	<tr>
+	<td>FERMETURE</td>
+	<td><form name="form6"><input style="text-transform:uppercase ; text-align: center;" onfocus='this.value = ""' maxlength="6" size="6"; value="......"></form></td>
+	<td></td>
+	<tr>
+	<td>VOYAGE</td>
+	<td></td>
+	<td></td>
+	</tr>
+	</tr>
+	</table></div></center></br>
+	<center><input value="Correction" onclick="correction12()" type="button">
+	<input value="Aide" onclick="OuvrirFenetre('aide_Dcarreau.html#aideDc_12')" type="button">
+	</center>
+	</div></div>
+	</br></br></br></br></br></br></br></br></br></br>
+	<div id ="Ex13">
+	<div id = "matrice">
+	<h1><U>Exercice N°13:</U>&nbsp;&nbsp;&nbsp;Test du progressive matrice:</h1>
+	Les tests du progressive matrice se présentent sous forme de planches. Chaque planche présente dans sa partie supérieure 
+	un rectangle contenant huit figures réparties sur trois lignes. Les deux premières lignes sont complètes, la 
+	troisième ne possède que deux figures. Le candidat doit trouver la figure manquante en déterminant la loi qui régit 
+	les figures connues. La réponse se trouve parmi huit possibilités apparaissant dans la partie inférieure de la planche.
+	<div id ="instruction">
+	<center>
+	(Il suffit de faires glisser la figure qui vous semble compléter la troisième ligne à son emplacement.)
+	</center>
+	</div>
+	<p>
+	<div id =PM>
+	<center><table bgcolor = "silver"  border="0" cellpadding="2" cellspacing="2" >
+	<tr>
+	<td><img draggable="false" src="images6/Dcar_ex13_a.png" alt="Dcar_ex13_a.png" id="Dcar_ex13_a"></td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td><img draggable="false" src="images6/Dcar_ex13_b.png" alt="Dcar_ex13_b.png" id="Dcar_ex13_b"></td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td><img draggable="false" src="images6/Dcar_ex13_c.png" alt="Dcar_ex13_c.png" id="Dcar_ex13_c"></td>
+	</tr>
+	<tr>
+	<td><img draggable="false" src="images6/Dcar_ex13_d.png" alt="Dcar_ex13_d.png" id="Dcar_ex13_d"></td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td><img draggable="false" src="images6/Dcar_ex13_e.png" alt="Dcar_ex13_e.png" id="Dcar_ex13_e"></td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td><img draggable="false" src="images6/Dcar_ex13_f.png" alt="Dcar_ex13_f.png" id="Dcar_ex13_f"></td>
+	</tr>
+	<tr>
+	<td><img draggable="false" src="images6/Dcar_ex13_g.png" alt="Dcar_ex13_g.png" id="Dcar_ex13_g"></td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td><img draggable="false" src="images6/Dcar_ex13_h.png" alt="Dcar_ex13_h.png" id="Dcar_ex13_h"></td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td><div id="ReponseD" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	</tr>
+	</table>
+	</center>
+	</br>
+	<center><table bgcolor = "silver" border="0" cellpadding="2" cellspacing="2" >
+	<tr>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images6/Dcar_ex13_1.png" alt="Dcar_ex13_1.png" id="Dcar_ex13_1"></td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images6/Dcar_ex13_2.png" alt="Dcar_ex13_2.png" id="Dcar_ex13_2"></td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images6/Dcar_ex13_3.png" alt="Dcar_ex13_3.png" id="Dcar_ex13_3"></td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images6/Dcar_ex13_4.png" alt="Dcar_ex13_4.png" id="Dcar_ex13_4"></td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images6/Dcar_ex13_5.png" alt="Dcar_ex13_5.png" id="Dcar_ex13_5"></td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images6/Dcar_ex13_6.png" alt="Dcar_ex13_6.png" id="Dcar_ex13_6"></td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images6/Dcar_ex13_7.png" alt="Dcar_ex13_7.png" id="Dcar_ex13_7"></td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images6/Dcar_ex13_8.png" alt="Dcar_ex13_8.png" id="Dcar_ex13_8"></td>
+	</tr>
+	</table>
+	</center>
+	</div>
+	</br>
+	<center><input value="Correction" onclick="correction13()" type="button">
+	<input value="Aide" onclick="OuvrirFenetre('aide_Dcarreau.html#aideDc_13')" type="button">
+	</center>
+	</p>
+	</div></div>
+	</br></br></br></br></br></br></br></br></br></br>
+	<div id ="Ex14">
+	<div id = "raisonnement">
+	<h1><U>Exercice N°14:</U>&nbsp;&nbsp;&nbsp;Tests de raisonnement:</h1>
+	Ce type d'exercice est appelé test de raisonnement. Il fait autant appel à la logique qu'au sens de l'observation 
+	et aux connaissances.
+	Il convient de trouver une lettre, un chiffre, un mot...
+	<div id ="instruction">
+	<center>
+	(Il suffit d'écrire la réponse dans la case vide.)
+	</center>
+	</div></br>
+	Quels nombres manquent.</br></br>
+	<center><table style=" text-align: center" border="1" cellpadding="3" cellspacing="3" >
+	<tr>
+	<td bgcolor="silver">&nbsp;6&nbsp;</td>
+	<td>&nbsp;&nbsp;</td>
+	<td bgcolor="silver">&nbsp;7&nbsp;</td>
+	<td>&nbsp;&nbsp;</td>
+	<td bgcolor="silver">&nbsp;9&nbsp;</td>
+	<td>&nbsp;&nbsp;</td>
+	<td bgcolor="silver">&nbsp;13&nbsp;</td>
+	<td>&nbsp;&nbsp;</td>
+	<td bgcolor="silver">&nbsp;21&nbsp;</td>
+	<td>&nbsp;&nbsp;</td>
+	<td bgcolor="silver"><form name="form7"><input style="text-transform:uppercase ; text-align: center;" onfocus='this.value = ""' maxlength="2" size="2" ></form></td>
+	</tr>
+	</table>
+	</center></br>
+	<center><input value="Correction" onclick="correction14()" type="button">
+	<input value="Aide" onclick="OuvrirFenetre('aide_Dcarreau.html#aideDc_14')" type="button">
+	</center>
+	</div></div>
+	</br></br></br></br></br></br></br></br></br></br>
+	<div id ="Ex15">
+	<div id = "raisonnement">
+	<h1><U>Exercice N°15:</U>&nbsp;&nbsp;&nbsp;Tests de raisonnement:</h1>
+	Ce type d'exercice est appelé test de raisonnement. Il fait autant appel à la logique qu'au sens de l'observation 
+	et aux connaissances.
+	Il convient de trouver une lettre, un chiffre, un mot...
+	<div id ="instruction">
+	<center>
+	(Il suffit d'écrire la réponse dans la case vide.)
+	</center>
+	</div></br>
+	Trouver un mot qui forme un autre mot avec chacune des lettres. Le nombre de points correspond au nombre de lettres. (Roule.)</br></br>
+	<svg width="500" height="230">
+   	<line x1="160" y1="25" x2="350"  y2="125"
+	style="fill:none;stroke:black;stroke-width:1px;" />
+	<line x1="160" y1="50" x2="350"  y2="125"
+	style="fill:none;stroke:black;stroke-width:1px;" />
+	<line x1="160" y1="75" x2="350"  y2="125"
+	style="fill:none;stroke:black;stroke-width:1px;" />
+	<line x1="160" y1="100" x2="350"  y2="125"
+	style="fill:none;stroke:black;stroke-width:1px;" />
+	<line x1="160" y1="125" x2="350"  y2="125"
+	style="fill:none;stroke:black;stroke-width:1px;" />
+	<line x1="160" y1="150" x2="350"  y2="125"
+	style="fill:none;stroke:black;stroke-width:1px;" />
+	<line x1="160" y1="175" x2="350"  y2="125"
+	style="fill:none;stroke:black;stroke-width:1px;" />
+	<line x1="160" y1="200" x2="350"  y2="125"
+	style="fill:none;stroke:black;stroke-width:1px;" />
+	<line x1="160" y1="225" x2="350"  y2="125"
+	style="fill:none;stroke:black;stroke-width:1px;" />
+	<text x="120" y="25" style="stroke:red" >BAR</text>
+	<text x="120" y="50" style="stroke:red">ESCAR</text>
+	<text x="120" y="75" style="stroke:red">HA</text>
+	<text x="120" y="100" style="stroke:red">GAM</text>
+	<text x="120" y="125" style="stroke:red">BIS</text>
+	<text x="120" y="150" style="stroke:red">GER</text>
+	<text x="120" y="175" style="stroke:red">BUL</text>
+	<text x="120" y="200" style="stroke:red">BA</text>
+	<text x="120" y="225" style="stroke:red">DEGO</text>
+	<text x="355" y="125" style="stroke:red">(&nbsp;.&nbsp;.&nbsp;.&nbsp;.&nbsp;.&nbsp;)</text>
+	</svg>
+	<center><div id="table"><table  border="0" cellpadding="2" cellspacing="2" >
+	<tr>
+	<td>Le mot est :</td>
+	<td><form name="form8"><input style="text-transform:uppercase ; text-align: center;" onfocus='this.value = ""' maxlength="5" size="5"; value="....."></form></td>
+	</tr>
+	</table></div></center></br>
+	<center><input value="Correction" onclick="correction15()" type="button">
+	<input value="Aide" onclick="OuvrirFenetre('aide_Dcarreau.html#aideDc_15')" type="button">
+	</center>
+	</div></div>
+	</br></br></br></br></br></br></br></br></br></br>
+	<div id ="Ex16">
+	<div id = "raisonnement">
+	<h1><U>Exercice N°16:</U>&nbsp;&nbsp;&nbsp;Tests de raisonnement:</h1>
+	Ce type d'exercice est appelé test de raisonnement. Il fait autant appel à la logique qu'au sens de l'observation 
+	et aux connaissances.
+	Il convient de trouver une lettre, un chiffre, un mot...
+	<div id ="instruction">
+	<center>
+	(Il suffit d'écrire la réponse dans la case vide.)
+	</center>
+	</div></br>
+	Quels nombres manquent.</br></br>
+	<center><table style=" text-align: center" border="0" cellpadding="0" cellspacing="0" >
+	<tr>
+	<td>
+	<center><table style=" text-align: center" border="1" cellpadding="3" cellspacing="3" >
+	<tr>
+	<td bgcolor="silver">&nbsp;2&nbsp;&nbsp;</td>
+	<td bgcolor="silver">&nbsp;6&nbsp;&nbsp;</td>
+	</tr>
+	<tr>
+	<td bgcolor="silver">&nbsp;54&nbsp;&nbsp;</td>
+	<td bgcolor="silver">&nbsp;18&nbsp;&nbsp;</td>
+	</tr>
+	</table></center>
+	<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+	<td>
+	<center><table style=" text-align: center" border="1" cellpadding="3" cellspacing="3" >
+	<tr>
+	<td bgcolor="silver"><form name="form9"><input style="text-transform:uppercase ; text-align: center;" onfocus='this.value = ""' maxlength="1" size="1" ></form></td>
+	<td bgcolor="silver">&nbsp;9&nbsp;</td>
+	</tr>
+	<tr>
+	<td bgcolor="silver">&nbsp;81&nbsp;</td>
+	<td bgcolor="silver">&nbsp;27&nbsp;</td>
+	</tr>
+	</table></center>
+	</td>
+	</tr>
+	</table></center>
+	</br>
+	<center><input value="Correction" onclick="correction16()" type="button">
+	<input value="Aide" onclick="OuvrirFenetre('aide_Dcarreau.html#aideDc_16')" type="button">
+	</center>
+	</div></div>
+	</br></br></br></br></br></br></br></br></br></br>
+	<div id="Ex17">
+	<div id = "raisonnement">
+	<h1><U>Exercice N°17:</U>&nbsp;&nbsp;&nbsp;Tests de raisonnement:</h1>
+	Ce type d'exercice est appelé test de raisonnement. Il fait autant appel à la logique qu'au sens de l'observation.
+	Il convient de trouver une lettre, un chiffre, un mot...
+	<div id ="instruction">
+	<center>
+	(Il suffit de cocher la cases correspondante au mot à écarter.)
+	</center></br>
+	</div>
+	Quelle figure faut-il écarter?</br></br>
+	<form><center><table border="0" cellpadding="0" cellspacing="0" >
+	<tr>
+	<td><img draggable="false" src="images6/Dcar_ex17_1.png" alt="Dcar_ex17_1.png" id="Dcar_ex17_1"></td>
+	<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+	<td><img draggable="false" src="images6/Dcar_ex17_2.png" alt="Dcar_ex17_2.png" id="Dcar_ex17_2"></td>
+	<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+	<td><img draggable="false" src="images6/Dcar_ex17_3.png" alt="Dcar_ex17_3.png" id="Dcar_ex17_3"></td>
+	<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+	<td><img draggable="false" src="images6/Dcar_ex17_4.png" alt="Dcar_ex17_4.png" id="Dcar_ex17_4"></td>
+	<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+	<td><img draggable="false" src="images6/Dcar_ex17_5.png" alt="Dcar_ex17_5.png" id="Dcar_ex17_5"></td>
+	</tr>
+	<tr>
+	<td><input type="checkbox" name="Col16" id="Col16"></td>
+	<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+	<td><input type="checkbox" name="Col17" id="Col17"></td>
+	<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+	<td><input type="checkbox" name="Col18" id="Col18"></td>
+	<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+	<td><input type="checkbox" name="Col19" id="Col19"></td>
+	<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+	<td><input type="checkbox" name="Col20" id="Col20"></td>
+	</tr>
+	</form></center></table></br>
+	</div></div>
+	<center><input value="Correction" onclick="correction17()" type="button">
+	<input value="Aide" onclick="OuvrirFenetre('aide_Dcarreau.html#aideDc_17')" type="button">
+	</center></br>
+	</br></br></br></br></br></br></br></br></br></br>
+	<div id ="Ex18">
+	<div id = "raisonnement">
+	<h1><U>Exercice N°18:</U>&nbsp;&nbsp;&nbsp;Tests de raisonnement:</h1>
+	Ce type d'exercice est appelé test de raisonnement. Il fait autant appel à la logique qu'au sens de l'observation 
+	et aux connaissances.
+	Il convient de trouver une lettre, un chiffre, un mot...
+	<div id ="instruction">
+	<center>
+	(Il suffit d'écrire la réponse dans la case vide.)
+	</center>
+	</div></br>
+	Quels nombres manquent.</br></br>
+	<center><table style=" text-align: center" border="1" cellpadding="3" cellspacing="3" >
+	<tr>
+	<td bgcolor="silver">&nbsp;&nbsp;9&nbsp;&nbsp;</td>
+	<td bgcolor="silver">&nbsp;&nbsp;4&nbsp;&nbsp;</td>
+	<td bgcolor="silver">&nbsp;&nbsp;1&nbsp;&nbsp;</td>
+	</tr>
+	<tr>
+	<td bgcolor="silver">&nbsp;&nbsp;6&nbsp;&nbsp;</td>
+	<td bgcolor="silver">&nbsp;&nbsp;6&nbsp;&nbsp;</td>
+	<td bgcolor="silver">&nbsp;&nbsp;2&nbsp;&nbsp;</td>
+	</tr>
+	<tr>
+	<td bgcolor="silver">&nbsp;&nbsp;1&nbsp;&nbsp;</td>
+	<td bgcolor="silver">&nbsp;&nbsp;9&nbsp;&nbsp;</td>
+	<td bgcolor="silver"><form name="form10"><input style="text-transform:uppercase ; text-align: center;" onfocus='this.value = ""' maxlength="1" size="1" ></form></td>
+	</tr>
+	</table></center>
+	
+	</br>
+	<center><input value="Correction" onclick="correction18()" type="button">
+	<input value="Aide" onclick="OuvrirFenetre('aide_Dcarreau.html#aideDc_18')" type="button">
+	</center>
+	</div></div>
+	</br></br></br></br></br></br></br></br></br></br>
+	<div id ="Ex19">
+	<div id = "raisonnement">
+	<h1><U>Exercice N°19:</U>&nbsp;&nbsp;&nbsp;Tests de raisonnement:</h1>
+	Ce type d'exercice est appelé test de raisonnement. Il fait autant appel à la logique qu'au sens de l'observation 
+	et aux connaissances.
+	Il convient de trouver une lettre, un chiffre, un mot...
+	<div id ="instruction">
+	<center>
+	(Il suffit d'écrire la réponse dans la case vide.)
+	</center>
+	</div></br>
+	Trouver un mot qui forme un autre mot avec chacune des lettres. Le nombre de points correspond au nombre de lettres. (Fait mal.)</br></br>
+	<svg width="500" height="230">
+   	<line x1="160" y1="25" x2="350"  y2="125"
+	style="fill:none;stroke:black;stroke-width:1px;" />
+	<line x1="160" y1="50" x2="350"  y2="125"
+	style="fill:none;stroke:black;stroke-width:1px;" />
+	<line x1="160" y1="75" x2="350"  y2="125"
+	style="fill:none;stroke:black;stroke-width:1px;" />
+	<line x1="160" y1="100" x2="350"  y2="125"
+	style="fill:none;stroke:black;stroke-width:1px;" />
+	<line x1="160" y1="125" x2="350"  y2="125"
+	style="fill:none;stroke:black;stroke-width:1px;" />
+	<line x1="160" y1="150" x2="350"  y2="125"
+	style="fill:none;stroke:black;stroke-width:1px;" />
+	<line x1="160" y1="175" x2="350"  y2="125"
+	style="fill:none;stroke:black;stroke-width:1px;" />
+	<line x1="160" y1="200" x2="350"  y2="125"
+	style="fill:none;stroke:black;stroke-width:1px;" />
+	<line x1="160" y1="225" x2="350"  y2="125"
+	style="fill:none;stroke:black;stroke-width:1px;" />
+	<text x="120" y="25" style="stroke:red" >R</text>
+	<text x="120" y="50" style="stroke:red">CR</text>
+	<text x="120" y="75" style="stroke:red">BR</text>
+	<text x="120" y="100" style="stroke:red">B</text>
+	<text x="120" y="125" style="stroke:red">CL</text>
+	<text x="120" y="150" style="stroke:red">H</text>
+	<text x="120" y="175" style="stroke:red">L</text>
+	<text x="120" y="200" style="stroke:red">G</text>
+	<text x="120" y="225" style="stroke:red">PL</text>
+	<text x="355" y="125" style="stroke:red">(&nbsp;.&nbsp;.&nbsp;.)</text>
+	</svg>
+	<center><div id="table"><table  border="0" cellpadding="2" cellspacing="2" >
+	<tr>
+	<td>Le mot est :</td>
+	<td><form name="form11"><input style="text-transform:uppercase ; text-align: center;" onfocus='this.value = ""' maxlength="3" size="3"; value="..."></form></td>
+	</tr>
+	</table></div></center></br>
+	<center><input value="Correction" onclick="correction19()" type="button">
+	<input value="Aide" onclick="OuvrirFenetre('aide_Dcarreau.html#aideDc_19')" type="button">
+	</center>
+	</div></div>
+	</br></br></br></br></br></br></br></br></br></br>
+	<div id ="Ex20">
+	<div id = "raisonnement">
+	<h1><U>Exercice N°20:</U>&nbsp;&nbsp;&nbsp;Tests de raisonnement:</h1>
+	Ce type d'exercice est appelé test de raisonnement. Il fait autant appel à la logique qu'au sens de l'observation 
+	et aux connaissances.
+	Il convient de trouver une lettre, un chiffre, un mot...
+	<div id ="instruction">
+	<center>
+	(Il suffit d'écrire la réponse dans la case vide.)
+	</center>
+	</div></br>
+	Trouver un mot qui en forment deux autres avec les lettres hors parenthèses, le nombre de points correspond au nombre de lettres. 
+	</br></br>
+	<center><table style=" text-align: center" border="0" cellpadding="0" cellspacing="0" >
+	<tr>
+	<td bgcolor="silver">&nbsp;EX(</td>
+	<td bgcolor="silver"><form name="form12"><input style="text-transform:uppercase ; text-align: center;" onfocus='this.value = ""' maxlength="4" size="4"; value="...."></form></td>
+	<td bgcolor="silver">)INENT&nbsp;</td>
+	</tr>
+	</table>
+	</center></br>
+	<center><input value="Correction" onclick="correction20()" type="button">
+	<input value="Aide" onclick="OuvrirFenetre('aide_Dcarreau.html#aideDc_20')" type="button">
+	</center>
+	</div></div>
+	</br></br></br></br></br></br></br></br></br></br>
+	<div id ="Ex21">
+	<div id = "raisonnement">
+	<h1><U>Exercice N°21:</U>&nbsp;&nbsp;&nbsp;Test de raisonnement:</h1>
+	Ce type d'exercice est appelé test de raisonnement. Il fait autant appel à la logique qu'au sens de l'observation.
+	Il convient de trouver une lettre, un chiffre, un mot...
+	<div id ="instruction">
+	<center>
+	(Il suffit d'écrire la réponse dans la case vide.)
+	</center>
+	</div>
+	Quel chiffre manque ?
+	<svg width="500" height="230">
+    <circle cx="250" cy="120" r="100" stroke="black" stroke-width="4" fill="silver" />
+	<line x1="150" y1="120" x2="350"  y2="120"
+	style="fill:none;stroke:black;stroke-width:4px;" />
+	<line x1="200" y1="33" x2="300"  y2="207"
+	style="fill:none;stroke:black;stroke-width:4px;" />
+	<line x1="200" y1="207" x2="300"  y2="33"
+	style="fill:none;stroke:black;stroke-width:4px;" />
+	<text x="170" y="90" style="stroke:red" >5</text>
+	<text x="170" y="160" style="stroke:red">7</text>
+	<text x="240" y="200" style="stroke:red">9</text>
+	<text x="310" y="160" style="stroke:red">10</text>
+	<text x="310" y="90" style="stroke:red">14</text>
+	<text x="250" y="60" style="stroke:red">?</text>
+	</svg>
+	<center><div id="table"><table  border="0" cellpadding="2" cellspacing="2" >
+	<tr>
+	<td>Le chiffre à mettre à la place du ? est le :</td>
+	<td><form name="form13"><input style="text-transform:uppercase ; text-align: center;" onfocus='this.value = ""' maxlength="2" size="2"></form></td>
+	</tr>
+	</table></div></center></br>
+	<center><input value="Correction" onclick="correction21()" type="button">
+	<input value="Aide" onclick="OuvrirFenetre('aide_Dcarreau.html#aideDc_21')" type="button">
+	</center>
+	</div></div>
+	</br></br></br></br></br></br></br></br></br></br>
+	<div id="Ex22">
+	<div id = "raisonnement">
+	<h1><U>Exercice N°22:</U>&nbsp;&nbsp;&nbsp;Tests de raisonnement:</h1>
+	Ce type d'exercice est appelé test de raisonnement. Il fait autant appel à la logique qu'au sens de l'observation.
+	Il convient de trouver une lettre, un chiffre, un mot...
+	<div id ="instruction">
+	<center>
+	(Il suffit de cocher la cases correspondante au mot à écarter.)
+	</center></br>
+	</div>
+	Quel mot ne va pas avec les autres ?</br></br>
+	<form><center>
+	<input type="checkbox" name="Col21" id="Col21">ISIR</br>
+	<input type="checkbox" name="Col22" id="Col22">LASLI</br>
+	<input type="checkbox" name="Col23" id="Col23">SECHAI</br>
+	<input type="checkbox" name="Col24" id="Col24">PELITU</br>
+	<input type="checkbox" name="Col25" id="Col25">GUETMU</br>
+	</form></center></br>
+	</div>
+	<center><input value="Correction" onclick="correction22()" type="button">
+	<input value="Aide" onclick="OuvrirFenetre('aide_Dcarreau.html#aideDc_22')" type="button">
+	</center></div></br>
+	</br></br></br></br></br></br></br></br></br></br>
+	<div id="Ex23">
+	<div id = "raisonnement">
+	<h1><U>Exercice N°23:</U>&nbsp;&nbsp;&nbsp;Tests de raisonnement:</h1>
+	Ce type d'exercice est appelé test de raisonnement. Il fait autant appel à la logique qu'au sens de l'observation.
+	Il convient de trouver une lettre, un chiffre, un mot...
+	<div id ="instruction">
+	<center>
+	(Il suffit de cocher la cases correspondante au mot à écarter.)
+	</center></br>
+	</div>
+	Quelle figure faut-il écarter?</br></br>
+	<form><center><table border="0" cellpadding="0" cellspacing="0" >
+	<tr>
+	<td><img draggable="false" src="images6/Dcar_ex23_1.png" alt="Dcar_ex23_1.png" id="Dcar_ex23_1"></td>
+	<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+	<td><img draggable="false" src="images6/Dcar_ex23_2.png" alt="Dcar_ex23_2.png" id="Dcar_ex23_2"></td>
+	<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+	<td><img draggable="false" src="images6/Dcar_ex23_3.png" alt="Dcar_ex23_3.png" id="Dcar_ex23_3"></td>
+	<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+	<td><img draggable="false" src="images6/Dcar_ex23_4.png" alt="Dcar_ex23_4.png" id="Dcar_ex23_4"></td>
+	<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+	<td><img draggable="false" src="images6/Dcar_ex23_5.png" alt="Dcar_ex23_5.png" id="Dcar_ex23_5"></td>
+	</tr>
+	<tr>
+	<td><input type="checkbox" name="Col26" id="Col26"></td>
+	<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+	<td><input type="checkbox" name="Col27" id="Col27"></td>
+	<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+	<td><input type="checkbox" name="Col28" id="Col28"></td>
+	<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+	<td><input type="checkbox" name="Col29" id="Col29"></td>
+	<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+	<td><input type="checkbox" name="Col30" id="Col30"></td>
+	</tr>
+	</form></center></table></br>
+	</div></div>
+	<center><input value="Correction" onclick="correction23()" type="button">
+	<input value="Aide" onclick="OuvrirFenetre('aide_Dcarreau.html#aideDc_23')" type="button">
+	</center></br>
+	</br></br></br></br></br></br></br></br></br></br>
+	<div id ="Ex24">
+	<div id = "raisonnement">
+	<h1><U>Exercice N°24:</U>&nbsp;&nbsp;&nbsp;Tests de raisonnement:</h1>
+	Ce type d'exercice est appelé test de raisonnement. Il fait autant appel à la logique qu'au sens de l'observation 
+	et aux connaissances.
+	Il convient de trouver une lettre, un chiffre, un mot...
+	<div id ="instruction">
+	<center>
+	(Il suffit d'écrire la réponse dans la case vide.)
+	</center>
+	</div></br>
+	Trouver le nombre manquant.</br></br>
+	<center><table style=" text-align: center" border="0" cellpadding="0" cellspacing="0" >
+	<tr>
+	<td bgcolor="silver">&nbsp;12&nbsp;&nbsp;(</td>
+	<td bgcolor="silver">336</td>
+	<td bgcolor="silver">)&nbsp;&nbsp;14&nbsp;</td>
+	</tr>
+	<tr>
+	<td bgcolor="silver">&nbsp;15&nbsp;&nbsp;(</td>
+	<td bgcolor="silver"><form name="form14"><input style="text-transform:uppercase ; text-align: center;" onfocus='this.value = ""' maxlength="3" size="3"; value="..."></form></td>
+	<td bgcolor="silver">)&nbsp;&nbsp;16&nbsp;</td>
+	</tr>
+	</table>
+	</center></br>
+	<center><input value="Correction" onclick="correction24()" type="button">
+	<input value="Aide" onclick="OuvrirFenetre('aide_Dcarreau.html#aideDc_24')" type="button">
+	</center>
+	</div></div>
+	</br></br></br></br></br></br></br></br></br></br>
+	<div id ="Ex25">
+	<div id = "raisonnement">
+	<h1><U>Exercice N°25:</U>&nbsp;&nbsp;&nbsp;Tests de raisonnement:</h1>
+	Ce type d'exercice est appelé test de raisonnement. Il fait autant appel à la logique qu'au sens de l'observation 
+	et aux connaissances.
+	Il convient de trouver une lettre, un chiffre, un mot...
+	<div id ="instruction">
+	<center>
+	(Il suffit d'écrire la réponse dans la case vide.)
+	</center>
+	</div></br>
+	Trouver un mot qui en forment deux autres avec les lettres hors parenthèses, le nombre de points correspond au nombre de lettres. (Arbre...)
+	</br></br>
+	<center><table style=" text-align: center" border="0" cellpadding="0" cellspacing="0" >
+	<tr>
+	<td bgcolor="silver">&nbsp;CRIS(</td>
+	<td bgcolor="silver"><form name="form15"><input style="text-transform:uppercase ; text-align: center;" onfocus='this.value = ""' maxlength="3" size="3"; value="..."></form></td>
+	<td bgcolor="silver">)TADE&nbsp;</td>
+	</tr>
+	</table>
+	</center></br>
+	<center><input value="Correction" onclick="correction25()" type="button">
+	<input value="Aide" onclick="OuvrirFenetre('aide_Dcarreau.html#aideDc_25')" type="button">
+	</center>
+	</div></div>
+	</br></br></br></br></br></br></br></br></br></br>
+	<div id ="Ex26">
+	<div id = "matrice">
+	<h1><U>Exercice N°26:</U>&nbsp;&nbsp;&nbsp;Test du progressive matrice:</h1>
+	Les tests du progressive matrice se présentent sous forme de planches. Chaque planche présente dans sa partie supérieure 
+	un rectangle contenant huit figures réparties sur trois lignes. Les deux premières lignes sont complètes, la 
+	troisième ne possède que deux figures. Le candidat doit trouver la figure manquante en déterminant la loi qui régit 
+	les figures connues. La réponse se trouve parmi huit possibilités apparaissant dans la partie inférieure de la planche.
+	<div id ="instruction">
+	<center>
+	(Il suffit de faires glisser la figure qui vous semble compléter la troisième ligne à son emplacement.)
+	</center>
+	</div>
+	<p>
+	<div id =PM>
+	<center><table bgcolor = "silver"  border="0" cellpadding="2" cellspacing="2" >
+	<tr>
+	<td><img draggable="false" src="images6/Dcar_ex26_a.png" alt="Dcar_ex26_a.png" id="Dcar_ex26_a"></td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td><img draggable="false" src="images6/Dcar_ex26_b.png" alt="Dcar_ex26_b.png" id="Dcar_ex26_b"></td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td><img draggable="false" src="images6/Dcar_ex26_c.png" alt="Dcar_ex26_c.png" id="Dcar_ex26_c"></td>
+	</tr>
+	<tr>
+	<td><img draggable="false" src="images6/Dcar_ex26_d.png" alt="Dcar_ex26_d.png" id="Dcar_ex26_d"></td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td><img draggable="false" src="images6/Dcar_ex26_e.png" alt="Dcar_ex26_e.png" id="Dcar_ex26_e"></td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td><img draggable="false" src="images6/Dcar_ex26_f.png" alt="Dcar_ex26_f.png" id="Dcar_ex26_f"></td>
+	</tr>
+	<tr>
+	<td><img draggable="false" src="images6/Dcar_ex26_g.png" alt="Dcar_ex26_g.png" id="Dcar_ex26_g"></td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td><img draggable="false" src="images6/Dcar_ex26_h.png" alt="Dcar_ex26_h.png" id="Dcar_ex26_h"></td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td><div id="ReponseE" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	</tr>
+	</table>
+	</center>
+	</br>
+	<center><table bgcolor = "silver" border="0" cellpadding="2" cellspacing="2" >
+	<tr>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images6/Dcar_ex26_1.png" alt="Dcar_ex26_1.png" id="Dcar_ex26_1"></td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images6/Dcar_ex26_2.png" alt="Dcar_ex26_2.png" id="Dcar_ex26_2"></td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images6/Dcar_ex26_3.png" alt="Dcar_ex26_3.png" id="Dcar_ex26_3"></td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images6/Dcar_ex26_4.png" alt="Dcar_ex26_4.png" id="Dcar_ex26_4"></td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images6/Dcar_ex26_5.png" alt="Dcar_ex26_5.png" id="Dcar_ex26_5"></td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images6/Dcar_ex26_6.png" alt="Dcar_ex26_6.png" id="Dcar_ex26_6"></td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images6/Dcar_ex26_7.png" alt="Dcar_ex26_7.png" id="Dcar_ex26_7"></td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images6/Dcar_ex26_8.png" alt="Dcar_ex26_8.png" id="Dcar_ex26_8"></td>
+	</tr>
+	</table>
+	</center>
+	</div>
+	</br>
+	<center><input value="Correction" onclick="correction26()" type="button">
+	<input value="Aide" onclick="OuvrirFenetre('aide_Dcarreau.html#aideDc_26')" type="button">
+	</center>
+	</p>
+	</div></div>
+	</br></br></br></br></br></br></br></br></br></br>
+	<div id ="Ex27">
+	<div id = "raisonnement">
+	<h1><U>Exercice N°27:</U>&nbsp;&nbsp;&nbsp;Test de raisonnement:</h1>
+	Ce type d'exercice est appelé test de raisonnement. Il fait autant appel à la logique qu'au sens de l'observation.
+	Il convient de trouver une lettre, un chiffre, un mot...
+	<div id ="instruction">
+	<center>
+	(Il suffit d'écrire la réponse dans la case vide.)
+	</center>
+	</div>
+	Quel chiffre manque ?
+	</div>
+	<center><div id="tableexo"><table  border="0" cellpadding="2" cellspacing="2" >
+	<tr>
+	<td><img draggable="false" src="images6/Dcar_ex27_1.png" alt="Dcar_ex27_1.png" id="Dcar_ex27_1"></td>
+	<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+	<td><img draggable="false" src="images6/Dcar_ex27_2.png" alt="Dcar_ex27_2.png" id="Dcar_ex27_2"></td>
+	</tr>
+	</table></div></center></br>
+	<center><div id="table"><table  border="0" cellpadding="2" cellspacing="2" >
+	<tr>
+	<td>Le chiffre à mettre à la place du ? est le :</td>
+	<td><form name="form16"><input style="text-transform:uppercase ; text-align: center;" onfocus='this.value = ""' maxlength="1" size="1"></form></td>
+	</tr>
+	</table></div></center></br>
+	<center><input value="Correction" onclick="correction27()" type="button">
+	<input value="Aide" onclick="OuvrirFenetre('aide_Dcarreau.html#aideDc_27')" type="button">
+	</center>
+	</div></div>
+	</br></br></br></br></br></br></br></br></br></br>
+	<div id ="Ex28">
+	<div id = "serie_graphique">
+		<h1><U>Exercice N°28:</U>&nbsp;&nbsp;&nbsp;Test des séries graphiques:</h1>
+	Ce type d'exercice est appelé test des séries graphiques. Il convient de déterminer la loi de progression 
+	des premières figures afin de déterminer celle qui manque parmi plusieurs figures proposées.</br>
+	<div id ="instruction">
+	<center>
+	(Il suffit de faires glisser la figure qui vous semble compléter la série à son emplacement.)
+	</center>
+	</div>
+	<p>
+	<center><table border="0" cellpadding="2" cellspacing="2" >
+	<tr>
+	<td><img draggable="false" src="images6/Dcar_ex28_a.png" alt="Dcar_ex28_a.png" id="Dcar_ex28_a"></td>
+	<td>est à</td>
+	<td><img draggable="false" src="images6/Dcar_ex28_b.png" alt="Dcar_ex28_b.png" id="Dcar_ex28_b"></td>
+	<td>ce que</td>
+	<td><img draggable="false" src="images6/Dcar_ex28_c.png" alt="Dcar_ex28_c.png" id="Dcar_ex28_c"></td>
+	<td>est à</td>
+	<td><div id="ReponseF" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	</tr>
+	</table>
+	</center>
+	</br>
+	<center><table border="0" cellpadding="5" cellspacing="5" >
+	<tr>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images6/Dcar_ex28_1.png" alt="Dcar_ex28_1.png" id="Dcar_ex28_1"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images6/Dcar_ex28_2.png" alt="Dcar_ex28_2.png" id="Dcar_ex28_2"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images6/Dcar_ex28_3.png" alt="Dcar_ex28_3.png" id="Dcar_ex28_3"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images6/Dcar_ex28_4.png" alt="Dcar_ex28_4.png" id="Dcar_ex28_4"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images6/Dcar_ex28_5.png" alt="Dcar_ex28_5.png" id="Dcar_ex28_5"></td>
+	</tr>
+	</table>
+	</center>
+	</p>
+	<center><input value="Correction" onclick="correction28()" type="button">
+	<input value="Aide" onclick="OuvrirFenetre('aide_Dcarreau.html#aideDc_28')" type="button">
+	</center>
+	</div></div>
+	</br></br></br></br></br></br></br></br></br></br>
+	<div id ="Ex29">
+	<div id = "raisonnement">
+	<h1><U>Exercice N°29:</U>&nbsp;&nbsp;&nbsp;Tests de raisonnement:</h1>
+	Ce type d'exercice est appelé test de raisonnement. Il fait autant appel à la logique qu'au sens de l'observation 
+	et aux connaissances.
+	Il convient de trouver une lettre, un chiffre, un mot...
+	<div id ="instruction">
+	<center>
+	(Il suffit d'écrire la réponse dans la case vide.)
+	</center>
+	</div></br>
+	Quels nombres manquent.</br></br>
+	<center><table style=" text-align: center" border="1" cellpadding="3" cellspacing="3" >
+	<tr>
+	<td bgcolor="silver">&nbsp;1&nbsp;</td>
+	<td>&nbsp;&nbsp;</td>
+	<td bgcolor="silver">&nbsp;5&nbsp;</td>
+	<td>&nbsp;&nbsp;</td>
+	<td bgcolor="silver">&nbsp;13&nbsp;</td>
+	<td>&nbsp;&nbsp;</td>
+	<td bgcolor="silver">&nbsp;29&nbsp;</td>
+	<td>&nbsp;&nbsp;</td>
+	<td bgcolor="silver"><form name="form17"><input style="text-transform:uppercase ; text-align: center;" onfocus='this.value = ""' maxlength="2" size="2" ></form></td>
+	</tr>
+	</table>
+	</center></br>
+	<center><input value="Correction" onclick="correction29()" type="button">
+	<input value="Aide" onclick="OuvrirFenetre('aide_Dcarreau.html#aideDc_29')" type="button">
+	</center>
+	</div></div>
+	</br></br></br></br></br></br></br></br></br></br>
+	<div id ="Ex30">
+	<div id = "raisonnement">
+	<h1><U>Exercice N°30:</U>&nbsp;&nbsp;&nbsp;Tests de raisonnement:</h1>
+	Ce type d'exercice est appelé test de raisonnement. Il fait autant appel à la logique qu'au sens de l'observation 
+	et aux connaissances.
+	Il convient de trouver une lettre, un chiffre, un mot...
+	<div id ="instruction">
+	<center>
+	(Il suffit d'écrire la réponse dans la case vide.)
+	</center>
+	</div></br>
+	Trouver un mot qui forme un autre mot avec chacune des lettres. Le nombre de points correspond au nombre de lettres. (Contenant...)</br></br>
+	<svg width="500" height="230">
+   	<line x1="160" y1="25" x2="350"  y2="100"
+	style="fill:none;stroke:black;stroke-width:1px;" />
+	<line x1="160" y1="50" x2="350"  y2="100"
+	style="fill:none;stroke:black;stroke-width:1px;" />
+	<line x1="160" y1="75" x2="350"  y2="100"
+	style="fill:none;stroke:black;stroke-width:1px;" />
+	<line x1="160" y1="100" x2="350"  y2="100"
+	style="fill:none;stroke:black;stroke-width:1px;" />
+	<line x1="160" y1="125" x2="350"  y2="100"
+	style="fill:none;stroke:black;stroke-width:1px;" />
+	<line x1="160" y1="150" x2="350"  y2="100"
+	style="fill:none;stroke:black;stroke-width:1px;" />
+	<text x="120" y="25" style="stroke:red" >A</text>
+	<text x="120" y="50" style="stroke:red">COU</text>
+	<text x="120" y="75" style="stroke:red">ME</text>
+	<text x="120" y="100" style="stroke:red">PEU</text>
+	<text x="120" y="125" style="stroke:red">RE</text>
+	<text x="120" y="150" style="stroke:red">TRI</text>
+	<text x="355" y="100" style="stroke:red">(&nbsp;.&nbsp;.&nbsp;.&nbsp;.&nbsp;)</text>
+	</svg>
+	<center><div id="table"><table  border="0" cellpadding="2" cellspacing="2" >
+	<tr>
+	<td>Le mot est :</td>
+	<td><form name="form18"><input style="text-transform:uppercase ; text-align: center;" onfocus='this.value = ""' maxlength="4" size="4"; value="...."></form></td>
+	</tr>
+	</table></div></center></br>
+	<center><input value="Correction" onclick="correction30()" type="button">
+	<input value="Aide" onclick="OuvrirFenetre('aide_Dcarreau.html#aideDc_30')" type="button">
+	</center>
+	</div></div>
+	</br></br></br></br></br></br></br></br></br></br>
+	<div id ="Ex31">
+	<div id = "raisonnement">
+	<h1><U>Exercice N°31:</U>&nbsp;&nbsp;&nbsp;Tests de raisonnement:</h1>
+	Ce type d'exercice est appelé test de raisonnement. Il fait autant appel à la logique qu'au sens de l'observation 
+	et aux connaissances.
+	Il convient de trouver une lettre, un chiffre, un mot...
+	<div id ="instruction">
+	<center>
+	(Il suffit d'écrire la réponse dans la case vide.)
+	</center>
+	</div></br>
+	Quel mot s'inscrit entre parenthèses. Le nombre de points correspond au nombre de lettres (avec le muguet...).</br></br>
+	<center><table style=" text-align: center" border="0" cellpadding="0" cellspacing="0" >
+	<tr>
+	<td bgcolor="silver">&nbsp;VALISE&nbsp;&nbsp;&nbsp;&nbsp;</td>
+	<td bgcolor="silver">&nbsp;(BAGAGE)&nbsp;&nbsp;&nbsp;&nbsp;</td>
+	<td bgcolor="silver">&nbsp;CONNAISSANCE&nbsp;&nbsp;&nbsp;&nbsp;</td>
+	</tr>
+	<tr>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	</tr>
+	<tr>
+	<td bgcolor="silver">&nbsp;FILAMENT&nbsp;&nbsp;&nbsp;&nbsp;(</td>
+	<td bgcolor="silver"><form name="form19"><input style="text-transform:uppercase ; text-align: center;" onfocus='this.value = ""' maxlength="4" size="4"; value="...."></form></td>
+	<td bgcolor="silver">)&nbsp;&nbsp;&nbsp;TIGE&nbsp;</td>
+	</tr>
+	</table>
+	</center></br>
+	<center><input value="Correction" onclick="correction31()" type="button">
+	<input value="Aide" onclick="OuvrirFenetre('aide_Dcarreau.html#aideDc_31')" type="button">
+	</center>
+	</div></div>
+	</br></br></br></br></br></br></br></br></br></br>
+	<div id ="Ex32">
+	<div id = "raisonnement">
+	<h1><U>Exercice N°32:</U>&nbsp;&nbsp;&nbsp;Tests de raisonnement:</h1>
+	Ce type d'exercice est appelé test de raisonnement. Il fait autant appel à la logique qu'au sens de l'observation 
+	et aux connaissances.
+	Il convient de trouver une lettre, un chiffre, un mot...
+	<div id ="instruction">
+	<center>
+	(Il suffit d'écrire la réponse dans la case vide.)
+	</center>
+	</div></br>
+	Quels nombres manquent.</br></br>
+	<center><table style=" text-align: center" border="1" cellpadding="3" cellspacing="3" >
+	<tr>
+	<td bgcolor="silver">&nbsp;0&nbsp;</td>
+	<td>&nbsp;&nbsp;</td>
+	<td bgcolor="silver">&nbsp;3&nbsp;</td>
+	<td>&nbsp;&nbsp;</td>
+	<td bgcolor="silver">&nbsp;8&nbsp;</td>
+	<td>&nbsp;&nbsp;</td>
+	<td bgcolor="silver">&nbsp;15&nbsp;</td>
+	<td>&nbsp;&nbsp;</td>
+	<td bgcolor="silver"><form name="form20"><input style="text-transform:uppercase ; text-align: center;" onfocus='this.value = ""' maxlength="2" size="2" ></form></td>
+	</tr>
+	</table>
+	</center></br>
+	<center><input value="Correction" onclick="correction32()" type="button">
+	<input value="Aide" onclick="OuvrirFenetre('aide_Dcarreau.html#aideDc_32')" type="button">
+	</center>
+	</div></div>
+	</br></br></br></br></br></br></br></br></br></br>
+	<div id ="Ex33">
+	<div id = "garam">
+	<h1><U>Exercice N°33:</U>&nbsp;&nbsp;&nbsp;GARAM:</h1>
+	Le GARAM est un jeu de logique mathématique à base d'opérations arithmétiques simples contenant uniquement des opérations 
+	à deux chiffres. Le résultat peut être un nombre à 1 ou 2 chiffres.
+	Il convient de remplir les cases avec 1 chiffre de 0 à 9...</br></br>
+	<div id ="instruction">
+	<center>
+	(Il suffit d'écrire la réponse dans la case vide. Attention, on ne met qu'un seul chiffre par case. Lorsqu'un résultat vertical comporte 
+	2 chiffres, seul le deuxième intervient dans l'opération horizontale. Les lettres et nombres sur fond rouge ne servent que pour la correction.)
+	</center>
+	</div></br>
+	<center><table style=" text-align: center" border="0" cellpadding="0" cellspacing="5" >
+	<tr>
+	<td bgcolor="red"></td>
+	<td bgcolor="red">A</td>
+	<td bgcolor="red">B</td>
+	<td bgcolor="red">C</td>
+	<td bgcolor="red">D</td>
+	<td bgcolor="red">E</td>
+	<td bgcolor="red">F</td>
+	<td bgcolor="red">G</td>
+	<td bgcolor="red">H</td>
+	<td bgcolor="red">I</td>
+	<td bgcolor="red">J</td>
+	<td bgcolor="red">K</td>
+	<td bgcolor="red">L</td>
+	<td bgcolor="red">M</td>
+	</tr>
+	<tr>
+	<td bgcolor="red">1</td>
+	<td><form name="formC1"><input style="text-align: center;" onfocus='this.value = ""' maxlength="1" size="1"></form></td>
+	<td bgcolor="silver">&nbsp;&nbsp;&nbsp;-&nbsp;&nbsp;&nbsp;</td>
+	<td bgcolor="silver">&nbsp;&nbsp;&nbsp;6&nbsp;&nbsp;&nbsp;</td>
+	<td bgcolor="silver">&nbsp;&nbsp;&nbsp;=&nbsp;&nbsp;&nbsp;</td>
+	<td><form name="formC2"><input style="text-align: center;" onfocus='this.value = ""' maxlength="1" size="1"></form></td>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td><form name="formC3"><input style="text-align: center;" onfocus='this.value = ""' maxlength="1" size="1"></form></td>
+	<td bgcolor="silver">&nbsp;&nbsp;&nbsp;-&nbsp;&nbsp;&nbsp;</td>
+	<td><form name="formC4"><input style="text-align: center;" onfocus='this.value = ""' maxlength="1" size="1"></form></td>
+	<td bgcolor="silver">&nbsp;&nbsp;&nbsp;=&nbsp;&nbsp;&nbsp;</td>
+	<td><form name="formC5"><input style="text-align: center;" onfocus='this.value = ""' maxlength="1" size="1"></form></td>
+	</tr>
+	<tr>
+	<td bgcolor="red">2</td>
+	<td bgcolor="silver">&nbsp;&nbsp;&nbsp;x&nbsp;&nbsp;&nbsp;</td>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td bgcolor="silver">&nbsp;&nbsp;&nbsp;x&nbsp;&nbsp;&nbsp;</td>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td bgcolor="silver">&nbsp;&nbsp;&nbsp;+&nbsp;&nbsp;&nbsp;</td>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td bgcolor="silver">&nbsp;&nbsp;&nbsp;x&nbsp;&nbsp;&nbsp;</td>
+	</tr>
+	<tr>
+	<td bgcolor="red">3</td>
+	<td><form name="formC6"><input style="text-align: center;" onfocus='this.value = ""' maxlength="1" size="1"></form></td>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td><form name="formC7"><input style="text-align: center;" onfocus='this.value = ""' maxlength="1" size="1"></form></td>
+	<td bgcolor="silver">&nbsp;&nbsp;&nbsp;+&nbsp;&nbsp;&nbsp;</td>
+	<td bgcolor="silver">&nbsp;&nbsp;&nbsp;3&nbsp;&nbsp;&nbsp;</td>
+	<td bgcolor="silver">&nbsp;&nbsp;&nbsp;=&nbsp;&nbsp;&nbsp;</td>
+	<td bgcolor="silver">&nbsp;&nbsp;&nbsp;7&nbsp;&nbsp;&nbsp;</td>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td bgcolor="silver">&nbsp;&nbsp;&nbsp;4&nbsp;&nbsp;&nbsp;</td>
+	</tr>
+	<tr>
+	<td bgcolor="red">4</td>
+	<td bgcolor="silver">&nbsp;&nbsp;&nbsp;=&nbsp;&nbsp;&nbsp;</td>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td bgcolor="silver">&nbsp;&nbsp;&nbsp;=&nbsp;&nbsp;&nbsp;</td>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td bgcolor="silver">&nbsp;&nbsp;&nbsp;=&nbsp;&nbsp;&nbsp;</td>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td bgcolor="silver">&nbsp;&nbsp;&nbsp;=&nbsp;&nbsp;&nbsp;</td>
+	</tr>
+	<tr>
+	<td bgcolor="red">5</td>
+	<td bgcolor="silver">&nbsp;&nbsp;&nbsp;1&nbsp;&nbsp;&nbsp;</td>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td bgcolor="silver">&nbsp;&nbsp;&nbsp;1&nbsp;&nbsp;&nbsp;</td>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td><form name="formC8"><input style="text-align: center;" onfocus='this.value = ""' maxlength="1" size="1"></form></td>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td bgcolor="silver">&nbsp;&nbsp;&nbsp;1&nbsp;&nbsp;&nbsp;</td>
+	</tr>
+	<tr>
+	<td bgcolor="red">6</td>
+	<td><form name="formC9"><input style="text-align: center;" onfocus='this.value = ""' maxlength="1" size="1"></form></td>
+	<td bgcolor="silver">&nbsp;&nbsp;&nbsp;-&nbsp;&nbsp;&nbsp;</td>
+	<td><form name="formC10"><input style="text-align: center;" onfocus='this.value = ""' maxlength="1" size="1"></form></td>
+	<td bgcolor="silver">&nbsp;&nbsp;&nbsp;=&nbsp;&nbsp;&nbsp;</td>
+	<td><form name="formC11"><input style="text-align: center;" onfocus='this.value = ""' maxlength="1" size="1"></form></td>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td><form name="formC12"><input style="text-align: center;" onfocus='this.value = ""' maxlength="1" size="1"></form></td>
+	<td bgcolor="silver">&nbsp;&nbsp;&nbsp;+&nbsp;&nbsp;&nbsp;</td>
+	<td><form name="formC13"><input style="text-align: center;" onfocus='this.value = ""' maxlength="1" size="1"></form></td>
+	<td bgcolor="silver">&nbsp;&nbsp;&nbsp;=&nbsp;&nbsp;&nbsp;</td>
+	<td><form name="formC14"><input style="text-align: center;" onfocus='this.value = ""' maxlength="1" size="1"></form></td>
+	</tr>
+	<tr>
+	<td bgcolor="red">7</td>
+	<td></td>
+	<td></td>
+	<td bgcolor="silver">&nbsp;&nbsp;&nbsp;-&nbsp;&nbsp;&nbsp;</td>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td bgcolor="silver">&nbsp;&nbsp;&nbsp;-&nbsp;&nbsp;&nbsp;</td>
+	<td></td>
+	<td></td>
+	</tr>
+	<tr>
+	<td bgcolor="red">8</td>
+	<td></td>
+	<td></td>
+	<td bgcolor="silver">&nbsp;&nbsp;&nbsp;4&nbsp;&nbsp;&nbsp;</td>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td bgcolor="silver">&nbsp;&nbsp;&nbsp;2&nbsp;&nbsp;&nbsp;</td>
+	<td></td>
+	<td></td>
+	</tr>
+	<tr>
+	<td bgcolor="red">9</td>
+	<td></td>
+	<td></td>
+	<td bgcolor="silver">&nbsp;&nbsp;&nbsp;=&nbsp;&nbsp;&nbsp;</td>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td bgcolor="silver">&nbsp;&nbsp;&nbsp;=&nbsp;&nbsp;&nbsp;</td>
+	<td></td>
+	<td></td>
+	</tr>
+	<tr>
+	<td bgcolor="red">10</td>
+	<td><form name="formC15"><input style="text-align: center;" onfocus='this.value = ""' maxlength="1" size="1"></form></td>
+	<td bgcolor="silver">&nbsp;&nbsp;&nbsp;+&nbsp;&nbsp;&nbsp;</td>
+	<td><form name="formC16"><input style="text-align: center;" onfocus='this.value = ""' maxlength="1" size="1"></form></td>
+	<td bgcolor="silver">&nbsp;&nbsp;&nbsp;=&nbsp;&nbsp;&nbsp;</td>
+	<td bgcolor="silver">&nbsp;&nbsp;&nbsp;6&nbsp;&nbsp;&nbsp;</td>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td><form name="formC17"><input style="text-align: center;" onfocus='this.value = ""' maxlength="1" size="1"></form></td>
+	<td bgcolor="silver">&nbsp;&nbsp;&nbsp;+&nbsp;&nbsp;&nbsp;</td>
+	<td><form name="formC18"><input style="text-align: center;" onfocus='this.value = ""' maxlength="1" size="1"></form></td>
+	<td bgcolor="silver">&nbsp;&nbsp;&nbsp;=&nbsp;&nbsp;&nbsp;</td>
+	<td><form name="formC19"><input style="text-align: center;" onfocus='this.value = ""' maxlength="1" size="1"></form></td>
+	</tr>
+	<tr>
+	<td bgcolor="red">11</td>
+	<td bgcolor="silver">&nbsp;&nbsp;&nbsp;x&nbsp;&nbsp;&nbsp;</td>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td bgcolor="silver">&nbsp;&nbsp;&nbsp;+&nbsp;&nbsp;&nbsp;</td>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td bgcolor="silver">&nbsp;&nbsp;&nbsp;x&nbsp;&nbsp;&nbsp;</td>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td bgcolor="silver">&nbsp;&nbsp;&nbsp;+&nbsp;&nbsp;&nbsp;</td>
+	</tr>
+	<tr>
+	<td bgcolor="red">12</td>
+	<td><form name="formC20"><input style="text-align: center;" onfocus='this.value = ""' maxlength="1" size="1"></form></td>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td><form name="formC21"><input style="text-align: center;" onfocus='this.value = ""' maxlength="1" size="1"></form></td>
+	<td bgcolor="silver">&nbsp;&nbsp;&nbsp;+&nbsp;&nbsp;&nbsp;</td>
+	<td bgcolor="silver">&nbsp;&nbsp;&nbsp;2&nbsp;&nbsp;&nbsp;</td>
+	<td bgcolor="silver">&nbsp;&nbsp;&nbsp;=&nbsp;&nbsp;&nbsp;</td>
+	<td><form name="formC22"><input style="text-align: center;" onfocus='this.value = ""' maxlength="1" size="1"></form></td>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td bgcolor="silver">&nbsp;&nbsp;&nbsp;8&nbsp;&nbsp;&nbsp;</td>
+	</tr>
+	<tr>
+	<td bgcolor="red">13</td>
+	<td bgcolor="silver">&nbsp;&nbsp;&nbsp;=&nbsp;&nbsp;&nbsp;</td>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td bgcolor="silver">&nbsp;&nbsp;&nbsp;=&nbsp;&nbsp;&nbsp;</td>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td bgcolor="silver">&nbsp;&nbsp;&nbsp;=&nbsp;&nbsp;&nbsp;</td>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td bgcolor="silver">&nbsp;&nbsp;&nbsp;=&nbsp;&nbsp;&nbsp;</td>
+	</tr>
+	<tr>
+	<td bgcolor="red">14</td>
+	<td bgcolor="silver">&nbsp;&nbsp;&nbsp;1&nbsp;&nbsp;&nbsp;</td>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td><form name="formC23"><input style="text-align: center;" onfocus='this.value = ""' maxlength="1" size="1"></form></td>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td bgcolor="silver">&nbsp;&nbsp;&nbsp;3&nbsp;&nbsp;&nbsp;</td>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td><form name="formC24"><input style="text-align: center;" onfocus='this.value = ""' maxlength="1" size="1"></form></td>
+	</tr>
+	<tr>
+	<td bgcolor="red">15</td>
+	<td><form name="formC25"><input style="text-align: center;" onfocus='this.value = ""' maxlength="1" size="1"></form></td>
+	<td bgcolor="silver">&nbsp;&nbsp;&nbsp;-&nbsp;&nbsp;&nbsp;</td>
+	<td bgcolor="silver">&nbsp;&nbsp;&nbsp;6&nbsp;&nbsp;&nbsp;</td>
+	<td bgcolor="silver">&nbsp;&nbsp;&nbsp;=&nbsp;&nbsp;&nbsp;</td>
+	<td><form name="formC26"><input style="text-align: center;" onfocus='this.value = ""' maxlength="1" size="1"></form></td>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td><form name="formC27"><input style="text-align: center;" onfocus='this.value = ""' maxlength="1" size="1"></form></td>
+	<td bgcolor="silver">&nbsp;&nbsp;&nbsp;+&nbsp;&nbsp;&nbsp;</td>
+	<td bgcolor="silver">&nbsp;&nbsp;&nbsp;6&nbsp;&nbsp;&nbsp;</td>
+	<td bgcolor="silver">&nbsp;&nbsp;&nbsp;=&nbsp;&nbsp;&nbsp;</td>
+	<td><form name="formC28"><input style="text-align: center;" onfocus='this.value = ""' maxlength="1" size="1"></form></td>
+	</tr>
+	</table>
+	</center></br>
+	<center><input value="Correction" onclick="correction33()" type="button">
+	<input value="Aide" onclick="OuvrirFenetre('aide_Dcarreau.html#aideDc_33')" type="button">
+	</center>
+	</div></div>
+	</br></br></br></br></br></br></br></br></br></br>
+	<div id ="Ex34">
+	<div id = "serie_graphique">
+		<h1><U>Exercice N°34:</U>&nbsp;&nbsp;&nbsp;Test des séries graphiques:</h1>
+	Ce type d'exercice est appelé test des séries graphiques. Il convient de déterminer la loi de progression 
+	des premières figures afin de déterminer celle qui manque parmi plusieurs figures proposées.</br>
+	<div id ="instruction">
+	<center>
+	(Il suffit de faires glisser la figure qui vous semble compléter la série à son emplacement.)
+	</center>
+	</div>
+	<p>
+	<center><table border="0" cellpadding="2" cellspacing="2" >
+	<tr>
+	<td><img draggable="false" src="images6/Dcar_ex34_a.png" alt="Dcar_ex34_a.png" id="Dcar_ex34_a"></td>
+	<td>est à</td>
+	<td><img draggable="false" src="images6/Dcar_ex34_b.png" alt="Dcar_ex34_b.png" id="Dcar_ex34_b"></td>
+	<td>ce que</td>
+	<td><img draggable="false" src="images6/Dcar_ex34_c.png" alt="Dcar_ex34_c.png" id="Dcar_ex34_c"></td>
+	<td>est à</td>
+	<td><div id="ReponseG" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	</tr>
+	</table>
+	</center>
+	</br>
+	<center><table border="0" cellpadding="5" cellspacing="5" >
+	<tr>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images6/Dcar_ex34_1.png" alt="Dcar_ex34_1.png" id="Dcar_ex34_1"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images6/Dcar_ex34_2.png" alt="Dcar_ex34_2.png" id="Dcar_ex34_2"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images6/Dcar_ex34_3.png" alt="Dcar_ex34_3.png" id="Dcar_ex34_3"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images6/Dcar_ex34_4.png" alt="Dcar_ex34_4.png" id="Dcar_ex34_4"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images6/Dcar_ex34_5.png" alt="Dcar_ex34_5.png" id="Dcar_ex34_5"></td>
+	</tr>
+	</table>
+	</center>
+	</p>
+	<center><input value="Correction" onclick="correction34()" type="button">
+	<input value="Aide" onclick="OuvrirFenetre('aide_Dcarreau.html#aideDc_34')" type="button">
+	</center>
+	</div></div>
+	</br></br></br></br></br></br></br></br></br></br>
+	<div id ="Ex35">
+	<div id = "raisonnement">
+	<h1><U>Exercice N°35:</U>&nbsp;&nbsp;&nbsp;Test de raisonnement:</h1>
+	Ce type d'exercice est appelé test de raisonnement. Il fait autant appel à la logique qu'au sens de l'observation.
+	Il convient de trouver une lettre, un chiffre, un mot...
+	<div id ="instruction">
+	<center>
+	(Il suffit d'écrire la réponse dans la case vide.)
+	</center>
+	</div>
+	Quel chiffre manque ?
+	</div>
+	<center><div id="tableexo"><table  border="0" cellpadding="2" cellspacing="2" >
+	<tr>
+	<td><img draggable="false" src="images6/Dcar_ex35_1.png" alt="Dcar_ex35_1.png" id="Dcar_ex35_1"></td>
+	<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+	<td><img draggable="false" src="images6/Dcar_ex35_2.png" alt="Dcar_ex35_2.png" id="Dcar_ex35_2"></td>
+	</tr>
+	</table></div></center></br>
+	<center><div id="table"><table  border="0" cellpadding="2" cellspacing="2" >
+	<tr>
+	<td>Le chiffre à mettre à la place du ? est le :</td>
+	<td><form name="form21"><input style="text-transform:uppercase ; text-align: center;" onfocus='this.value = ""' maxlength="1" size="1"></form></td>
+	</tr>
+	</table></div></center></br>
+	<center><input value="Correction" onclick="correction35()" type="button">
+	<input value="Aide" onclick="OuvrirFenetre('aide_Dcarreau.html#aideDc_35')" type="button">
+	</center>
+	</div></div>
+	</br></br></br></br></br></br></br></br></br></br>
+	<div id ="Ex36">
+	<div id = "raisonnement">
+	<h1><U>Exercice N°36:</U>&nbsp;&nbsp;&nbsp;Tests de raisonnement:</h1>
+	Ce type d'exercice est appelé test de raisonnement. Il fait autant appel à la logique qu'au sens de l'observation 
+	et aux connaissances.
+	Il convient de trouver une lettre, un chiffre, un mot...
+	<div id ="instruction">
+	<center>
+	(Il suffit d'écrire la réponse dans la case vide.)
+	</center>
+	</div></br>
+	Quel mot s'inscrit entre parenthèses. Le nombre de points correspond au nombre de lettres (avec le champagne...).</br></br>
+	<center><table style=" text-align: center" border="0" cellpadding="0" cellspacing="0" >
+	<tr>
+	<td bgcolor="silver">&nbsp;VALISE&nbsp;&nbsp;&nbsp;&nbsp;</td>
+	<td bgcolor="silver">&nbsp;(BAGAGE)&nbsp;&nbsp;&nbsp;&nbsp;</td>
+	<td bgcolor="silver">&nbsp;CONNAISSANCE&nbsp;&nbsp;&nbsp;&nbsp;</td>
+	</tr>
+	<tr>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	</tr>
+	<tr>
+	<td bgcolor="silver">&nbsp;SECTION&nbsp;&nbsp;&nbsp;&nbsp;(</td>
+	<td bgcolor="silver"><form name="form22"><input style="text-transform:uppercase ; text-align: center;" onfocus='this.value = ""' maxlength="5" size="5"; value="....."></form></td>
+	<td bgcolor="silver">)&nbsp;&nbsp;&nbsp;VERRE&nbsp;</td>
+	</tr>
+	</table>
+	</center></br>
+	<center><input value="Correction" onclick="correction36()" type="button">
+	<input value="Aide" onclick="OuvrirFenetre('aide_Dcarreau.html#aideDc_36')" type="button">
+	</center>
+	</div></div>
+	</br></br></br></br></br></br></br></br></br></br>
+	<div id ="Ex37">
+	<div id = "raisonnement">
+	<h1><U>Exercice N°37:</U>&nbsp;&nbsp;&nbsp;Tests de raisonnement:</h1>
+	Ce type d'exercice est appelé test de raisonnement. Il fait autant appel à la logique qu'au sens de l'observation 
+	et aux connaissances.
+	Il convient de trouver une lettre, un chiffre, un mot...
+	<div id ="instruction">
+	<center>
+	(Il suffit d'écrire la réponse dans la case vide.)
+	</center>
+	</div></br>
+	Quel nombre complète le tableau.</br></br>
+	<center><table style=" text-align: center" border="1" cellpadding="3" cellspacing="3" >
+	<tr>
+	<td bgcolor="silver">&nbsp;&nbsp;3&nbsp;&nbsp;</td>
+	<td bgcolor="silver">&nbsp;&nbsp;7&nbsp;&nbsp;</td>
+	<td bgcolor="silver">&nbsp;&nbsp;16&nbsp;&nbsp;</td>
+	</tr>
+	<tr>
+	<td bgcolor="silver">&nbsp;&nbsp;6&nbsp;&nbsp;</td>
+	<td bgcolor="silver">&nbsp;&nbsp;13&nbsp;&nbsp;</td>
+	<td bgcolor="silver">&nbsp;&nbsp;28&nbsp;&nbsp;</td>
+	</tr>
+	<tr>
+	<td bgcolor="silver">&nbsp;&nbsp;9&nbsp;&nbsp;</td>
+	<td bgcolor="silver">&nbsp;&nbsp;19&nbsp;&nbsp;</td>
+	<td bgcolor="silver"><form name="form23"><input style="text-transform:uppercase ; text-align: center;" onfocus='this.value = ""' maxlength="2" size="2" ></form></td>
+	</tr>
+	</table>
+	</center></br>
+	<center><input value="Correction" onclick="correction37()" type="button">
+	<input value="Aide" onclick="OuvrirFenetre('aide_Dcarreau.html#aideDc_37')" type="button">
+	</center>
+	</div></div>
+	</br></br></br></br></br></br></br></br></br></br>
+	<div id ="Ex38">
+	<div id = "raisonnement">
+	<h1><U>Exercice N°38:</U>&nbsp;&nbsp;&nbsp;Tests de raisonnement:</h1>
+	Ce type d'exercice est appelé test de raisonnement. Il fait autant appel à la logique qu'au sens de l'observation 
+	et aux connaissances.
+	Il convient de trouver une lettre, un chiffre, un mot...
+	<div id ="instruction">
+	<center>
+	(Il suffit d'écrire les réponses dans les cases vides.)
+	</center>
+	</div></br>
+	Quel mot et quel chiffre complète le tableau.</br></br>
+	<center><table style=" text-align: center" border="1" cellpadding="3" cellspacing="3" >
+	<tr>
+	<td bgcolor="silver">&nbsp;&nbsp;NAVET&nbsp;&nbsp;</td>
+	<td bgcolor="silver">&nbsp;&nbsp;1&nbsp;&nbsp;</td>
+	<td>&nbsp;&nbsp;&nbsp;&nbsp;</td>
+	<td bgcolor="silver">&nbsp;&nbsp;COMMESTIBLE&nbsp;&nbsp;</td>
+	<td bgcolor="silver">&nbsp;&nbsp;3&nbsp;&nbsp;</td>
+	<td>&nbsp;&nbsp;&nbsp;&nbsp;</td>
+	<td bgcolor="silver">&nbsp;&nbsp;LEGUME&nbsp;&nbsp;</td>
+	<td bgcolor="silver">&nbsp;&nbsp;2&nbsp;&nbsp;</td>
+	</tr>
+	<tr>
+	<td bgcolor="silver">&nbsp;&nbsp;SAUVAGE&nbsp;&nbsp;</td>
+	<td bgcolor="silver">&nbsp;&nbsp;3&nbsp;&nbsp;</td>
+	<td>&nbsp;&nbsp;&nbsp;&nbsp;</td>
+	<td bgcolor="silver">&nbsp;&nbsp;TIGRE&nbsp;&nbsp;</td>
+	<td bgcolor="silver">&nbsp;&nbsp;1&nbsp;&nbsp;</td>
+	<td>&nbsp;&nbsp;&nbsp;&nbsp;</td>
+	<td bgcolor="silver"><form name="form24"><input style="text-transform:uppercase ; text-align: center;" onfocus='this.value = ""' maxlength="6" size="6" ></form></td>
+	<td bgcolor="silver"><form name="form25"><input style="text-transform:uppercase ; text-align: center;" onfocus='this.value = ""' maxlength="1" size="1" ></form></td>
+	</tr>
+	</table>
+	</center></br>
+	<center><input value="Correction" onclick="correction38()" type="button">
+	<input value="Aide" onclick="OuvrirFenetre('aide_Dcarreau.html#aideDc_38')" type="button">
+	</center>
+	</div></div>
+	</br></br></br></br></br></br></br></br></br></br>
+	<div id ="Ex39">
+	<div id = "matrice">
+	<h1><U>Exercice N°39:</U>&nbsp;&nbsp;&nbsp;Test du progressive matrice:</h1>
+	Les tests du progressive matrice se présentent sous forme de planches. Chaque planche présente dans sa partie supérieure 
+	un rectangle contenant huit figures réparties sur trois lignes. Les deux premières lignes sont complètes, la 
+	troisième ne possède que deux figures. Le candidat doit trouver la figure manquante en déterminant la loi qui régit 
+	les figures connues. La réponse se trouve parmi huit possibilités apparaissant dans la partie inférieure de la planche.
+	<div id ="instruction">
+	<center>
+	(Il suffit de faires glisser la figure qui vous semble compléter la troisième ligne à son emplacement.)
+	</center>
+	</div>
+	<p>
+	<div id =PM>
+	<center><table bgcolor = "silver"  border="0" cellpadding="2" cellspacing="2" >
+	<tr>
+	<td><img draggable="false" src="images6/Dcar_ex39_a.png" alt="Dcar_ex39_a.png" id="Dcar_ex39_a"></td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td><img draggable="false" src="images6/Dcar_ex39_b.png" alt="Dcar_ex39_b.png" id="Dcar_ex39_b"></td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td><img draggable="false" src="images6/Dcar_ex39_c.png" alt="Dcar_ex39_c.png" id="Dcar_ex39_c"></td>
+	</tr>
+	<tr>
+	<td><img draggable="false" src="images6/Dcar_ex39_d.png" alt="Dcar_ex39_d.png" id="Dcar_ex39_d"></td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td><img draggable="false" src="images6/Dcar_ex39_e.png" alt="Dcar_ex39_e.png" id="Dcar_ex39_e"></td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td><img draggable="false" src="images6/Dcar_ex39_f.png" alt="Dcar_ex39_f.png" id="Dcar_ex39_f"></td>
+	</tr>
+	<tr>
+	<td><img draggable="false" src="images6/Dcar_ex39_g.png" alt="Dcar_ex39_g.png" id="Dcar_ex39_g"></td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td><img draggable="false" src="images6/Dcar_ex39_h.png" alt="Dcar_ex39_h.png" id="Dcar_ex39_h"></td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td><div id="ReponseH" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	</tr>
+	</table>
+	</center>
+	</br>
+	<center><table bgcolor = "silver" border="0" cellpadding="2" cellspacing="2" >
+	<tr>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images6/Dcar_ex39_1.png" alt="Dcar_ex39_1.png" id="Dcar_ex39_1"></td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images6/Dcar_ex39_2.png" alt="Dcar_ex39_2.png" id="Dcar_ex39_2"></td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images6/Dcar_ex39_3.png" alt="Dcar_ex39_3.png" id="Dcar_ex39_3"></td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images6/Dcar_ex39_4.png" alt="Dcar_ex39_4.png" id="Dcar_ex39_4"></td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images6/Dcar_ex39_5.png" alt="Dcar_ex39_5.png" id="Dcar_ex39_5"></td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images6/Dcar_ex39_6.png" alt="Dcar_ex39_6.png" id="Dcar_ex39_6"></td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images6/Dcar_ex39_7.png" alt="Dcar_ex39_7.png" id="Dcar_ex39_7"></td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images6/Dcar_ex39_8.png" alt="Dcar_ex39_8.png" id="Dcar_ex39_8"></td>
+	</tr>
+	</table>
+	</center>
+	</div>
+	</br>
+	<center><input value="Correction" onclick="correction39()" type="button">
+	<input value="Aide" onclick="OuvrirFenetre('aide_Dcarreau.html#aideDc_39')" type="button">
+	</center>
+	</p>
+	</div></div>
+	</br></br></br></br></br></br></br></br></br></br>
+	<div id ="Ex40">
+	<div id = "garam">
+	<h1><U>Exercice N°40:</U>&nbsp;&nbsp;&nbsp;GARAM:</h1>
+	Le GARAM est un jeu de logique mathématique à base d'opérations arithmétiques simples contenant uniquement des opérations 
+	à deux chiffres. Le résultat peut être un nombre à 1 ou 2 chiffres.
+	Il convient de remplir les cases avec 1 chiffre de 0 à 9...</br></br>
+	<div id ="instruction">
+	<center>
+	(Il suffit d'écrire la réponse dans la case vide. Attention, on ne met qu'un seul chiffre par case. Lorsqu'un résultat vertical comporte 
+	2 chiffres, seul le deuxième intervient dans l'opération horizontale. Les lettres et nombres sur fond rouge ne servent que pour la correction.)
+	</center>
+	</div></br>
+	<center><table style=" text-align: center" border="0" cellpadding="0" cellspacing="5" >
+	<tr>
+	<td bgcolor="red"></td>
+	<td bgcolor="red">A</td>
+	<td bgcolor="red">B</td>
+	<td bgcolor="red">C</td>
+	<td bgcolor="red">D</td>
+	<td bgcolor="red">E</td>
+	<td bgcolor="red">F</td>
+	<td bgcolor="red">G</td>
+	<td bgcolor="red">H</td>
+	<td bgcolor="red">I</td>
+	<td bgcolor="red">J</td>
+	<td bgcolor="red">K</td>
+	<td bgcolor="red">L</td>
+	<td bgcolor="red">M</td>
+	</tr>
+	<tr>
+	<td bgcolor="red">1</td>
+	<td><form name="formD1"><input style="text-align: center;" onfocus='this.value = ""' maxlength="1" size="1"></form></td>
+	<td bgcolor="silver">&nbsp;&nbsp;&nbsp;-&nbsp;&nbsp;&nbsp;</td>
+	<td bgcolor="silver">&nbsp;&nbsp;&nbsp;2&nbsp;&nbsp;&nbsp;</td>
+	<td bgcolor="silver">&nbsp;&nbsp;&nbsp;=&nbsp;&nbsp;&nbsp;</td>
+	<td><form name="formD2"><input style="text-align: center;" onfocus='this.value = ""' maxlength="1" size="1"></form></td>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td><form name="formD3"><input style="text-align: center;" onfocus='this.value = ""' maxlength="1" size="1"></form></td>
+	<td bgcolor="silver">&nbsp;&nbsp;&nbsp;+&nbsp;&nbsp;&nbsp;</td>
+	<td bgcolor="silver">&nbsp;&nbsp;&nbsp;6&nbsp;&nbsp;&nbsp;</td>
+	<td bgcolor="silver">&nbsp;&nbsp;&nbsp;=&nbsp;&nbsp;&nbsp;</td>
+	<td><form name="formD4"><input style="text-align: center;" onfocus='this.value = ""' maxlength="1" size="1"></form></td>
+	</tr>
+	<tr>
+	<td bgcolor="red">2</td>
+	<td bgcolor="silver">&nbsp;&nbsp;&nbsp;x&nbsp;&nbsp;&nbsp;</td>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td bgcolor="silver">&nbsp;&nbsp;&nbsp;+&nbsp;&nbsp;&nbsp;</td>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td bgcolor="silver">&nbsp;&nbsp;&nbsp;x&nbsp;&nbsp;&nbsp;</td>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td bgcolor="silver">&nbsp;&nbsp;&nbsp;x&nbsp;&nbsp;&nbsp;</td>
+	</tr>
+	<tr>
+	<td bgcolor="red">3</td>
+	<td bgcolor="silver">&nbsp;&nbsp;&nbsp;8&nbsp;&nbsp;&nbsp;</td>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td><form name="formD5"><input style="text-align: center;" onfocus='this.value = ""' maxlength="1" size="1"></form></td>
+	<td bgcolor="silver">&nbsp;&nbsp;&nbsp;-&nbsp;&nbsp;&nbsp;</td>
+	<td bgcolor="silver">&nbsp;&nbsp;&nbsp;4&nbsp;&nbsp;&nbsp;</td>
+	<td bgcolor="silver">&nbsp;&nbsp;&nbsp;=&nbsp;&nbsp;&nbsp;</td>
+	<td><form name="formD6"><input style="text-align: center;" onfocus='this.value = ""' maxlength="1" size="1"></form></td>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td><form name="formD7"><input style="text-align: center;" onfocus='this.value = ""' maxlength="1" size="1"></form></td>
+	</tr>
+	<tr>
+	<td bgcolor="red">4</td>
+	<td bgcolor="silver">&nbsp;&nbsp;&nbsp;=&nbsp;&nbsp;&nbsp;</td>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td bgcolor="silver">&nbsp;&nbsp;&nbsp;=&nbsp;&nbsp;&nbsp;</td>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td bgcolor="silver">&nbsp;&nbsp;&nbsp;=&nbsp;&nbsp;&nbsp;</td>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td bgcolor="silver">&nbsp;&nbsp;&nbsp;=&nbsp;&nbsp;&nbsp;</td>
+	</tr>
+	<tr>
+	<td bgcolor="red">5</td>
+	<td bgcolor="silver">&nbsp;&nbsp;&nbsp;4&nbsp;&nbsp;&nbsp;</td>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td><form name="formD8"><input style="text-align: center;" onfocus='this.value = ""' maxlength="1" size="1"></form></td>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td bgcolor="silver">&nbsp;&nbsp;&nbsp;1&nbsp;&nbsp;&nbsp;</td>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td bgcolor="silver">&nbsp;&nbsp;&nbsp;4&nbsp;&nbsp;&nbsp;</td>
+	</tr>
+	<tr>
+	<td bgcolor="red">6</td>
+	<td><form name="formD9"><input style="text-align: center;" onfocus='this.value = ""' maxlength="1" size="1"></form></td>
+	<td bgcolor="silver">&nbsp;&nbsp;&nbsp;-&nbsp;&nbsp;&nbsp;</td>
+	<td><form name="formD10"><input style="text-align: center;" onfocus='this.value = ""' maxlength="1" size="1"></form></td>
+	<td bgcolor="silver">&nbsp;&nbsp;&nbsp;=&nbsp;&nbsp;&nbsp;</td>
+	<td><form name="formD11"><input style="text-align: center;" onfocus='this.value = ""' maxlength="1" size="1"></form></td>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td><form name="formD12"><input style="text-align: center;" onfocus='this.value = ""' maxlength="1" size="1"></form></td>
+	<td bgcolor="silver">&nbsp;&nbsp;&nbsp;+&nbsp;&nbsp;&nbsp;</td>
+	<td><form name="formD13"><input style="text-align: center;" onfocus='this.value = ""' maxlength="1" size="1"></form></td>
+	<td bgcolor="silver">&nbsp;&nbsp;&nbsp;=&nbsp;&nbsp;&nbsp;</td>
+	<td><form name="formD14"><input style="text-align: center;" onfocus='this.value = ""' maxlength="1" size="1"></form></td>
+	</tr>
+	<tr>
+	<td bgcolor="red">7</td>
+	<td></td>
+	<td></td>
+	<td bgcolor="silver">&nbsp;&nbsp;&nbsp;-&nbsp;&nbsp;&nbsp;</td>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td bgcolor="silver">&nbsp;&nbsp;&nbsp;+&nbsp;&nbsp;&nbsp;</td>
+	<td></td>
+	<td></td>
+	</tr>
+	<tr>
+	<td bgcolor="red">8</td>
+	<td></td>
+	<td></td>
+	<td bgcolor="silver">&nbsp;&nbsp;&nbsp;2&nbsp;&nbsp;&nbsp;</td>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td bgcolor="silver">&nbsp;&nbsp;&nbsp;1&nbsp;&nbsp;&nbsp;</td>
+	<td></td>
+	<td></td>
+	</tr>
+	<tr>
+	<td bgcolor="red">9</td>
+	<td></td>
+	<td></td>
+	<td bgcolor="silver">&nbsp;&nbsp;&nbsp;=&nbsp;&nbsp;&nbsp;</td>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td bgcolor="silver">&nbsp;&nbsp;&nbsp;=&nbsp;&nbsp;&nbsp;</td>
+	<td></td>
+	<td></td>
+	</tr>
+	<tr>
+	<td bgcolor="red">10</td>
+	<td><form name="formD15"><input style="text-align: center;" onfocus='this.value = ""' maxlength="1" size="1"></form></td>
+	<td bgcolor="silver">&nbsp;&nbsp;&nbsp;-&nbsp;&nbsp;&nbsp;</td>
+	<td><form name="formD16"><input style="text-align: center;" onfocus='this.value = ""' maxlength="1" size="1"></form></td>
+	<td bgcolor="silver">&nbsp;&nbsp;&nbsp;=&nbsp;&nbsp;&nbsp;</td>
+	<td><form name="formD17"><input style="text-align: center;" onfocus='this.value = ""' maxlength="1" size="1"></form></td>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td><form name="formD18"><input style="text-align: center;" onfocus='this.value = ""' maxlength="1" size="1"></form></td>
+	<td bgcolor="silver">&nbsp;&nbsp;&nbsp;+&nbsp;&nbsp;&nbsp;</td>
+	<td><form name="formD19"><input style="text-align: center;" onfocus='this.value = ""' maxlength="1" size="1"></form></td>
+	<td bgcolor="silver">&nbsp;&nbsp;&nbsp;=&nbsp;&nbsp;&nbsp;</td>
+	<td><form name="formD20"><input style="text-align: center;" onfocus='this.value = ""' maxlength="1" size="1"></form></td>
+	</tr>
+	<tr>
+	<td bgcolor="red">11</td>
+	<td bgcolor="silver">&nbsp;&nbsp;&nbsp;+&nbsp;&nbsp;&nbsp;</td>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td bgcolor="silver">&nbsp;&nbsp;&nbsp;x&nbsp;&nbsp;&nbsp;</td>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td bgcolor="silver">&nbsp;&nbsp;&nbsp;x&nbsp;&nbsp;&nbsp;</td>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td bgcolor="silver">&nbsp;&nbsp;&nbsp;+&nbsp;&nbsp;&nbsp;</td>
+	</tr>
+	<tr>
+	<td bgcolor="red">12</td>
+	<td bgcolor="silver">&nbsp;&nbsp;&nbsp;8&nbsp;&nbsp;&nbsp;</td>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td><form name="formD21"><input style="text-align: center;" onfocus='this.value = ""' maxlength="1" size="1"></form></td>
+	<td bgcolor="silver">&nbsp;&nbsp;&nbsp;+&nbsp;&nbsp;&nbsp;</td>
+	<td bgcolor="silver">&nbsp;&nbsp;&nbsp;1&nbsp;&nbsp;&nbsp;</td>
+	<td bgcolor="silver">&nbsp;&nbsp;&nbsp;=&nbsp;&nbsp;&nbsp;</td>
+	<td bgcolor="silver">&nbsp;&nbsp;&nbsp;8&nbsp;&nbsp;&nbsp;</td>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td><form name="formD22"><input style="text-align: center;" onfocus='this.value = ""' maxlength="1" size="1"></form></td>
+	</tr>
+	<tr>
+	<td bgcolor="red">13</td>
+	<td bgcolor="silver">&nbsp;&nbsp;&nbsp;=&nbsp;&nbsp;&nbsp;</td>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td bgcolor="silver">&nbsp;&nbsp;&nbsp;=&nbsp;&nbsp;&nbsp;</td>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td bgcolor="silver">&nbsp;&nbsp;&nbsp;=&nbsp;&nbsp;&nbsp;</td>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td bgcolor="silver">&nbsp;&nbsp;&nbsp;=&nbsp;&nbsp;&nbsp;</td>
+	</tr>
+	<tr>
+	<td bgcolor="red">14</td>
+	<td><form name="formD23"><input style="text-align: center;" onfocus='this.value = ""' maxlength="1" size="1"></form></td>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td bgcolor="silver">&nbsp;&nbsp;&nbsp;2&nbsp;&nbsp;&nbsp;</td>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td bgcolor="silver">&nbsp;&nbsp;&nbsp;4&nbsp;&nbsp;&nbsp;</td>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td><form name="formD24"><input style="text-align: center;" onfocus='this.value = ""' maxlength="1" size="1"></form></td>
+	</tr>
+	<tr>
+	<td bgcolor="red">15</td>
+	<td><form name="formD25"><input style="text-align: center;" onfocus='this.value = ""' maxlength="1" size="1"></form></td>
+	<td bgcolor="silver">&nbsp;&nbsp;&nbsp;+&nbsp;&nbsp;&nbsp;</td>
+	<td bgcolor="silver">&nbsp;&nbsp;&nbsp;2&nbsp;&nbsp;&nbsp;</td>
+	<td bgcolor="silver">&nbsp;&nbsp;&nbsp;=&nbsp;&nbsp;&nbsp;</td>
+	<td><form name="formD26"><input style="text-align: center;" onfocus='this.value = ""' maxlength="1" size="1"></form></td>
+	<td></td>
+	<td></td>
+	<td></td>
+	<td><form name="formD27"><input style="text-align: center;" onfocus='this.value = ""' maxlength="1" size="1"></form></td>
+	<td bgcolor="silver">&nbsp;&nbsp;&nbsp;+&nbsp;&nbsp;&nbsp;</td>
+	<td bgcolor="silver">&nbsp;&nbsp;&nbsp;2&nbsp;&nbsp;&nbsp;</td>
+	<td bgcolor="silver">&nbsp;&nbsp;&nbsp;=&nbsp;&nbsp;&nbsp;</td>
+	<td><form name="formD28"><input style="text-align: center;" onfocus='this.value = ""' maxlength="1" size="1"></form></td>
+	</tr>
+	</table>
+	</center></br>
+	<center><input value="Correction" onclick="correction40()" type="button">
+	<input value="Aide" onclick="OuvrirFenetre('aide_Dcarreau.html#aideDc_40')" type="button">
+	</center>
+	</div></div>
+	</br></br></br></br></br></br></br></br></br></br>
+	
+	</section>     
+	 	
+	
+	 </body>	 
+</html>

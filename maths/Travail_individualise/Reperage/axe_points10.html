@@ -1,0 +1,278 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+
+
+
+
+
+
+
+  
+
+
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  <title>Fonctions affines avec GEOGEBRA - GeoGebra Feuille de travail dynamique</title>
+  <script type="text/javascript" src="asciimathml.js"></script>
+  
+  
+  
+  
+  
+  
+  
+  <meta name="generator" content="GeoGebra">
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+  <style type="text/css"><!--body { font-family:Helvetica,sans-serif; margin-left:40px }--></style>
+  
+  
+  
+  
+  
+  
+  
+  <script type="text/javascript">
+function mettre_points(){
+var applet=document.ggbApplet;
+applet.setMode(1);
+applet.setRepaintingActive(true);
+}
+function deplace_points(){
+var applet=document.ggbApplet;
+applet.setMode(0);
+applet.setRepaintingActive(true);
+}
+function trace_droite_2_points(){
+var applet=document.ggbApplet;
+applet.setMode(2);
+applet.setRepaintingActive(true);
+}
+function efface_construction(){
+var applet=document.ggbApplet;
+applet.reset();
+}
+function efface_obj(){
+var applet=document.ggbApplet;
+applet.setMode(6);
+}
+function trace_seg(){
+var applet=document.ggbApplet;
+applet.setMode(15);
+}
+function limitercarac()
+{
+if(event.keyCode < 45 || event.keyCode > 57) event.returnValue = false; 
+if(event.which < 45 || event.which > 57) return false;
+}
+function voir_construit(){
+var applet=document.ggbApplet;
+var abs_A = new Number;
+var ord_A = new Number;
+var abs_B = new Number;
+var ord_B = new Number;
+var abs_C = new Number;
+var ord_C = new Number;
+var abs_D = new Number;
+var ord_D = new Number;
+var total1 = 0;
+abs_A = applet.getXcoord("A");
+ord_A = applet.getYcoord("A");
+abs_B = applet.getXcoord("B");
+ord_B = applet.getYcoord("B");
+abs_C = applet.getXcoord("C");
+ord_C = applet.getYcoord("C");
+abs_D = applet.getXcoord("D");
+ord_D = applet.getYcoord("D");
+
+if (document.form1.elements[2].checked){
+{total1 = total1 + 1;}
+if ((applet.exists("a") == true) && (applet.exists("b") == true) && ((document.form1.codir1.value) == "-2"))
+{
+applet.evalCommand("k: 2x + y = 1");
+applet.setVisible("k",false);
+applet.evalCommand("si [a==k,true,false]");
+applet.evalCommand("l: 2x + y = -1");
+applet.setVisible("l",false);
+applet.evalCommand("si [b==l,true,false]");
+	if ((abs_A == document.form1.absA.value)  && (ord_A == document.form1.ordA.value) && (abs_B == document.form1.absB.value) && (ord_B == document.form1.ordB.value) && 
+	(abs_C == document.form1.absC.value)  && (ord_C == document.form1.ordC.value) && (abs_D == document.form1.absD.value) && (ord_D == document.form1.ordD.value)
+	&& ((applet.getValueString("c"))== "c = true") && ((applet.getValueString("d"))== "d = true"))
+	{{alert("Bravo, la représentation graphique est bonne !");}
+		if (window.confirm("Voulez-vous effacer le graphique ?")){
+		efface_construction();}}
+else
+{alert("Il y a erreur, il faut corriger !");}
+}
+else
+{alert("Vous n'avez pas tracé la ou les droites, ou le coefficient directeur n'est pas bon !");}
+}
+
+if (document.form1.elements[3].checked){
+{total1 = total1 + 1;}
+if ((applet.exists("a") == true) && (applet.exists("b") == true) && ((document.form1.codir2.value) == "0.5"))
+{
+applet.evalCommand("k: 2x + y = 1");
+applet.setVisible("k",false);
+applet.evalCommand("si [a==k,true,false]");
+applet.evalCommand("l: -0.5x + y = -1");
+applet.setVisible("l",false);
+applet.evalCommand("si [b==l,true,false]");
+	if ((abs_A == document.form1.absA.value)  && (ord_A == document.form1.ordA.value) && (abs_B == document.form1.absB.value) && (ord_B == document.form1.ordB.value) && 
+	(abs_C == document.form1.absC.value)  && (ord_C == document.form1.ordC.value) && (abs_D == document.form1.absD.value) && (ord_D == document.form1.ordD.value)
+	&& ((applet.getValueString("c"))== "c = true") && ((applet.getValueString("d"))== "d = true"))
+	{{alert("Bravo, la représentation graphique est bonne !");}
+		if (window.confirm("Voulez-vous effacer le graphique ?")){
+		efface_construction();}}
+else
+{alert("Il y a erreur, il faut corriger !");}
+}
+else
+{alert("Vous n'avez pas tracé la ou les droites ou le coefficient directeur n'est pas bon !");}
+}
+
+if (total1 == "0")
+{alert("Quel cas traitez-vous ??");}
+
+
+}
+  </script>
+</head>
+
+
+<body style="color: rgb(0, 0, 0); background-color: rgb(255, 255, 204);" alink="#000099" link="#000099" vlink="#990099">
+
+
+<table style="" border="0" width="900">
+
+
+  <tbody>
+
+
+    <tr>
+
+      <td>
+         
+      <center>
+        
+      <h2>Fonctions affines avec GEOGEBRA</h2>
+
+		<applet name="ggbApplet" code="http://lplagrangemaths.free.fr/maths/Travail_individualise/Reperage/geogebra.GeoGebraApplet" codebase="./" archive="geogebra.jar" height="498" width="514"> <param name="filename" value="axe_points.ggb"> <param name="framePossible" value="false"> <param name="showResetIcon" value="false"> <param name="enableRightClick" value="false"> <param name="showMenuBar" value="false"> <param name="showToolBar" value="false"> <param name="showToolBarHelp" value="false"> <param name="showAlgebraInput" value="false">Sorry, the GeoGebra Applet could not be
+started. Please make sure that Java 1.4.2 (or later) is installed and
+active in your browser (<a href="http://java.sun.com/getjava">Click
+here to install Java now</a>) </applet>
+        
+      <p><span style="font-size: small;">Daniel
+GENELLE, Cr&eacute;&eacute; avec <a href="http://www.geogebra.org" target="_blank">GeoGebra</a></span></p>
+
+   </center>
+
+      </td>
+
+	  <td align="center">
+         <u>Exercice N&deg;14 :&nbsp;</u>
+      
+      
+      <form>
+        
+        <p><input value="Mettre un point" onclick="mettre_points()" type="button"> <input value="D&eacute;place un point" onclick="deplace_points()" type="button"> <input value="Trace une droite entre deux points" onclick="trace_droite_2_points()" type="button"> 
+		<input value="Efface la construction" onclick="efface_construction()" type="button"> <input value="Efface un objet" onclick="efface_obj()" type="button"> </p>
+
+     </form>
+
+     
+      <form name="form1">
+        
+        <div style="text-align: left;">Soient les droites `Delta` et `Delta'`d'&eacute;quations respectives <br>
+
+y = -2x + 1 et y = ax -1.<br>
+<br>
+        <span style="text-decoration: underline;">Cas N&deg;1 :</span> Donner l'&eacute;quation de `Delta'` pour que `Delta //// Delta'`.<br>
+
+&nbsp;`Delta` : y = -2x + 1 &nbsp;et `Delta'` : y = <input style="text-align: center;" onfocus='this.value = ""' size="4" maxlength="4" name="codir1" onkeypress="limitercarac()" type="text">x - 1 . Apr&egrave;s
+avoir donné les coordonn&eacute;es de A et&nbsp;B points de `Delta` et
+de C et D points de `Delta'`. Tracer ces deux droites. <br>
+
+        <br>
+
+        
+
+		<span style="text-decoration: underline;">Cas N&deg;2 :</span> Donner l'&eacute;quation de `Delta'` pour que `Delta _|_ Delta'`.<br>
+
+&nbsp;`Delta` : y = -2x + 1 &nbsp;et `Delta'` : y = <input style="text-align: center;" onfocus='this.value = ""' size="4" maxlength="4" name="codir2" onkeypress="limitercarac()" type="text">x - 1 . Apr&egrave;s
+avoir donné les coordonn&eacute;es de A et&nbsp;B points de `Delta` et
+de C et D points de `Delta'`. Tracer ces deux droites. <br>
+
+        <br>
+</div>
+        
+Cliquer sur le cas &eacute;tudi&eacute; avant de corriger.
+        
+        <div style="text-align: left;">&nbsp;&nbsp;
+Cas N° :
+&nbsp; &nbsp;<input name="quest1" value="1" type="radio">N&deg;1
+&nbsp; &nbsp;<input name="quest1" value="2" type="radio">N&deg;2
+ </div>
+
+A(<input style="text-align: center;" onfocus='this.value = ""' size="4" maxlength="4" name="absA" onkeypress="limitercarac()" type="text"> ; <input style="text-align: center;" onfocus='this.value = ""' size="4" maxlength="4" name="ordA" onkeypress="limitercarac()" type="text">) &nbsp; 
+B(<input style="text-align: center;" onfocus='this.value = ""' size="4" maxlength="4" name="absB" onkeypress="limitercarac()" type="text"> ; <input style="text-align: center;" onfocus='this.value = ""' size="4" maxlength="4" name="ordB" onkeypress="limitercarac()" type="text">) <br>
+
+        <br>
+
+C(<input style="text-align: center;" onfocus='this.value = ""' size="4" maxlength="4" name="absC" onkeypress="limitercarac()" type="text"> ; <input style="text-align: center;" onfocus='this.value = ""' size="4" maxlength="4" name="ordC" onkeypress="limitercarac()" type="text">) &nbsp; 
+D(<input style="text-align: center;" onfocus='this.value = ""' size="4" maxlength="4" name="absD" onkeypress="limitercarac()" type="text"> ; <input style="text-align: center;" onfocus='this.value = ""' size="4" maxlength="4" name="ordD" onkeypress="limitercarac()" type="text">) <br>
+
+        <br>
+
+        <span style="color: rgb(255, 0, 0);">(Attention, seuls certains caract&egrave;res sont accept&eacute;s)</span><br>
+
+        <br>
+
+&nbsp;&nbsp;<input value="Correction" onclick="voir_construit()" type="button"> </form>
+
+      </td>
+
+    </tr>
+
+
+    <tr valign="top">
+
+
+      <td>
+      </td>
+
+      
+    </tr>
+
+  
+  </tbody>
+</table>
+
+
+</body>
+</html>

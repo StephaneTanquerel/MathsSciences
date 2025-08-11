@@ -1,0 +1,1903 @@
+﻿<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html lang="fr">
+<?xml version="1.0" encoding="utf-8"?> 
+<head>
+ <meta charset="utf-8" />
+        <link rel="stylesheet" href="Styleinequation_cont.css" />
+  <title>Contrôle sur les inéquation.</title>
+
+  <script type="text/javascript">
+   
+  function OnDragStart (target, evt)
+    {
+      evt.dataTransfer.effectAllowed = "copy";
+      evt.dataTransfer.setData("IdElement", target.id);
+      return false;
+    } 
+    function OnDropTarget (target, evt) {
+      var id = evt.dataTransfer.getData("IdElement");
+      evt.dataTransfer.dropEffect = "copy";
+      target.replaceChild(document.getElementById(id).cloneNode(true), target.childNodes[0]);
+      evt.preventDefault();
+      return false;  
+    }
+    function OnDropTargetOutils (target, evt){
+    	var image = new Image();
+    	image.src = localStorage.getItem('SrcCarte');
+    	image.id = localStorage.getItem('IdCarte');
+     	target.replaceChild(image, target.childNodes[0]);
+      	evt.preventDefault();
+      	return false;  
+    } 
+  
+function OuvrirFenetre(page) 
+	{
+	window.open(page,"popup","scrollbars=yes,left=50,width=400,height=500,");
+	}
+function fermer() { 
+	opener=self; 
+	self.close(); 
+	} 
+  
+function FuncBtnOver(Btn){
+if (Btn.className != 'FuncButtonDown'){Btn.className = 'FuncButtonUp';}
+}
+function FuncBtnOut(Btn){
+Btn.className = 'FuncButton';
+}
+function FuncBtnDown(Btn){
+Btn.className = 'FuncButtonDown';
+}
+function noVirgule(obj)
+{
+obj.value=obj.value.replace(/,/g,'.');
+obj.value=obj.value.replace(/ /g,'');
+}
+
+
+function correction1(){
+		var ReponseA1 = document.getElementById("ReponseA1").childNodes[0].id;
+		var ReponseA2 = document.getElementById("ReponseA2").childNodes[0].id;
+		var ReponseA3 = document.getElementById("ReponseA3").childNodes[0].id;
+		var ReponseA4 = document.getElementById("ReponseA4").childNodes[0].id;
+		var ReponseA5 = document.getElementById("ReponseA5").childNodes[0].id;
+		var ReponseA6 = document.getElementById("ReponseA6").childNodes[0].id;
+		var ReponseA7 = document.getElementById("ReponseA7").childNodes[0].id;
+		var ReponseA8 = document.getElementById("ReponseA8").childNodes[0].id;
+		var ReponseA9 = document.getElementById("ReponseA9").childNodes[0].id;
+		var ReponseA10 = document.getElementById("ReponseA10").childNodes[0].id;
+		if (document.form1.elements[0].value == "x") {document.form1.elements[0].style.color ="black"}
+		else {document.form1.elements[0].style.color ="red"};
+		if (document.form1.elements[1].value == "ex11") {document.form1.elements[1].style.color ="black"}
+		else {document.form1.elements[1].style.color ="red"};
+		if (document.form1.elements[2].value == 0) {document.form1.elements[2].style.color ="black"}
+		else {document.form1.elements[2].style.color ="red"};
+		if (document.form1.elements[3].value == "-") {document.form1.elements[3].style.color ="black"}
+		else {document.form1.elements[3].style.color ="red"};
+		if (document.form1.elements[4].value == 5) {document.form1.elements[4].style.color ="black"}
+		else {document.form1.elements[4].style.color ="red"};
+		if (document.form1.elements[5].value == "x") {document.form1.elements[5].style.color ="black"}
+		else {document.form1.elements[5].style.color ="red"};
+		if (document.form1.elements[6].value == "ex11") {document.form1.elements[6].style.color ="black"}
+		else {document.form1.elements[6].style.color ="red"};
+		if (document.form1.elements[7].value == -5) {document.form1.elements[7].style.color ="black"}
+		else {document.form1.elements[7].style.color ="red"};
+		if (ReponseA1 == "Minf") {RepA1.style.display = "none";}
+		else {RepA1.style.display = "block";};
+		if (ReponseA2 == "M5") {RepA2.style.display = "none";}
+		else {RepA2.style.display = "block";};
+		if (ReponseA3 == "Pinf") {RepA3.style.display = "none";}
+		else {RepA3.style.display = "block";};
+		if (ReponseA4 == "Sol") {RepA4.style.display = "none";}
+		else {RepA4.style.display = "block";};
+		if (ReponseA5 == "Ed") {RepA5.style.display = "none";}
+		else {RepA5.style.display = "block";};
+		if (ReponseA6 == "Psol") {RepA6.style.display = "none";}
+		else {RepA6.style.display = "block";};
+		if (ReponseA7 == "Eg") {RepA7.style.display = "none";}
+		else {RepA7.style.display = "block";};
+		if (ReponseA8 == "Minf") {RepA8.style.display = "none";}
+		else {RepA8.style.display = "block";};
+		if (ReponseA9 == "M5") {RepA9.style.display = "none";}
+		else {RepA9.style.display = "block";};
+		if (ReponseA10 == "Ed") {RepA10.style.display = "none";}
+		else {RepA10.style.display = "block";};
+		if ((document.form1.elements[0].value == "x") && (document.form1.elements[1].value == "ex11")
+		&& (document.form1.elements[2].value == 0) && (document.form1.elements[3].value == "-")
+		&& (document.form1.elements[4].value == 5) && (document.form1.elements[5].value == "x")
+		&& (document.form1.elements[6].value == "ex11") && (document.form1.elements[7].value == -5)
+		&& (ReponseA1 == "Minf" ) && (ReponseA2 == "M5" ) && (ReponseA3 == "Pinf" )
+		&& (ReponseA4 == "Sol" ) && (ReponseA5 == "Ed" ) && (ReponseA6 == "Psol" )
+		&& (ReponseA7 == "Eg" ) && (ReponseA8 == "Minf" ) && (ReponseA9 == "M5" )
+		&& (ReponseA10 == "Ed" )){
+			alert("Bien, vous pouvez passer à la suite, n'oublier pas de noter l'indice Z.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}	
+function correction2(){
+		var ReponseB1 = document.getElementById("ReponseB1").childNodes[0].id;
+		var ReponseB2 = document.getElementById("ReponseB2").childNodes[0].id;
+		var ReponseB3 = document.getElementById("ReponseB3").childNodes[0].id;
+		var ReponseB4 = document.getElementById("ReponseB4").childNodes[0].id;
+		var ReponseB5 = document.getElementById("ReponseB5").childNodes[0].id;
+		var ReponseB6 = document.getElementById("ReponseB6").childNodes[0].id;
+		var ReponseB7 = document.getElementById("ReponseB7").childNodes[0].id;
+		var ReponseB8 = document.getElementById("ReponseB8").childNodes[0].id;
+		var ReponseB9 = document.getElementById("ReponseB9").childNodes[0].id;
+		var ReponseB10 = document.getElementById("ReponseB10").childNodes[0].id;
+		if (document.form2.elements[0].value == "x") {document.form2.elements[0].style.color ="black"}
+		else {document.form2.elements[0].style.color ="red"};
+		if (document.form2.elements[1].value == "ex12") {document.form2.elements[1].style.color ="black"}
+		else {document.form2.elements[1].style.color ="red"};
+		if (document.form2.elements[2].value == -5) {document.form2.elements[2].style.color ="black"}
+		else {document.form2.elements[2].style.color ="red"};
+		if (document.form2.elements[3].value == "+") {document.form2.elements[3].style.color ="black"}
+		else {document.form2.elements[3].style.color ="red"};
+		if (document.form2.elements[4].value == 3) {document.form2.elements[4].style.color ="black"}
+		else {document.form2.elements[4].style.color ="red"};
+		if (document.form2.elements[5].value == "x") {document.form2.elements[5].style.color ="black"}
+		else {document.form2.elements[5].style.color ="red"};
+		if (document.form2.elements[6].value == "ex12") {document.form2.elements[6].style.color ="black"}
+		else {document.form2.elements[6].style.color ="red"};
+		if (document.form2.elements[7].value == -2) {document.form2.elements[7].style.color ="black"}
+		else {document.form2.elements[7].style.color ="red"};
+		if (ReponseB1 == "Minf") {RepB1.style.display = "none";}
+		else {RepB1.style.display = "block";};
+		if (ReponseB2 == "M2") {RepB2.style.display = "none";}
+		else {RepB2.style.display = "block";};
+		if (ReponseB3 == "Pinf") {RepB3.style.display = "none";}
+		else {RepB3.style.display = "block";};
+		if (ReponseB4 == "Psol") {RepB4.style.display = "none";}
+		else {RepB4.style.display = "block";};
+		if (ReponseB5 == "Eg") {RepB5.style.display = "none";}
+		else {RepB5.style.display = "block";};
+		if (ReponseB6 == "Sol") {RepB6.style.display = "none";}
+		else {RepB6.style.display = "block";};
+		if (ReponseB7 == "Eg") {RepB7.style.display = "none";}
+		else {RepB7.style.display = "block";};
+		if (ReponseB8 == "M2") {RepB8.style.display = "none";}
+		else {RepB8.style.display = "block";};
+		if (ReponseB9 == "Pinf") {RepB9.style.display = "none";}
+		else {RepB9.style.display = "block";};
+		if (ReponseB10 == "Ed") {RepB10.style.display = "none";}
+		else {RepB10.style.display = "block";};
+		if ((document.form2.elements[0].value == "x") && (document.form2.elements[1].value == "ex12")
+		&& (document.form2.elements[2].value == -5) && (document.form2.elements[3].value == "+")
+		&& (document.form2.elements[4].value == 3) && (document.form2.elements[5].value == "x")
+		&& (document.form2.elements[6].value == "ex12") && (document.form2.elements[7].value == -2)
+		&& (ReponseB1 == "Minf" ) && (ReponseB2 == "M2" ) && (ReponseB3 == "Pinf" )
+		&& (ReponseB4 == "Psol" ) && (ReponseB5 == "Eg" ) && (ReponseB6 == "Sol" )
+		&& (ReponseB7 == "Eg" ) && (ReponseB8 == "M2" ) && (ReponseB9 == "Pinf" )
+		&& (ReponseB10 == "Ed" )){
+			alert("Bien, vous pouvez passer à la suite, n'oublier pas de noter l'indice D.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}	
+function correction3(){
+		var ReponseC1 = document.getElementById("ReponseC1").childNodes[0].id;
+		var ReponseC2 = document.getElementById("ReponseC2").childNodes[0].id;
+		var ReponseC3 = document.getElementById("ReponseC3").childNodes[0].id;
+		var ReponseC4 = document.getElementById("ReponseC4").childNodes[0].id;
+		var ReponseC5 = document.getElementById("ReponseC5").childNodes[0].id;
+		var ReponseC6 = document.getElementById("ReponseC6").childNodes[0].id;
+		var ReponseC7 = document.getElementById("ReponseC7").childNodes[0].id;
+		var ReponseC8 = document.getElementById("ReponseC8").childNodes[0].id;
+		var ReponseC9 = document.getElementById("ReponseC9").childNodes[0].id;
+		var ReponseC10 = document.getElementById("ReponseC10").childNodes[0].id;
+		if (document.form3.elements[0].value == "-x") {document.form3.elements[0].style.color ="black"}
+		else {document.form3.elements[0].style.color ="red"};
+		if (document.form3.elements[1].value == "ex13") {document.form3.elements[1].style.color ="black"}
+		else {document.form3.elements[1].style.color ="red"};
+		if (document.form3.elements[2].value == -5) {document.form3.elements[2].style.color ="black"}
+		else {document.form3.elements[2].style.color ="red"};
+		if (document.form3.elements[3].value == "+") {document.form3.elements[3].style.color ="black"}
+		else {document.form3.elements[3].style.color ="red"};
+		if (document.form3.elements[4].value == 2) {document.form3.elements[4].style.color ="black"}
+		else {document.form3.elements[4].style.color ="red"};
+		if (document.form3.elements[5].value == "-x") {document.form3.elements[5].style.color ="black"}
+		else {document.form3.elements[5].style.color ="red"};
+		if (document.form3.elements[6].value == "ex13") {document.form3.elements[6].style.color ="black"}
+		else {document.form3.elements[6].style.color ="red"};
+		if (document.form3.elements[7].value == -3) {document.form3.elements[7].style.color ="black"}
+		else {document.form3.elements[7].style.color ="red"};
+		if (document.form3.elements[8].value == "x") {document.form3.elements[8].style.color ="black"}
+		else {document.form3.elements[8].style.color ="red"};
+		if (document.form3.elements[9].value == "ex14") {document.form3.elements[9].style.color ="black"}
+		else {document.form3.elements[9].style.color ="red"};
+		if (document.form3.elements[10].value == 3) {document.form3.elements[10].style.color ="black"}
+		else {document.form3.elements[10].style.color ="red"};
+		if (ReponseC1 == "Minf") {RepC1.style.display = "none";}
+		else {RepC1.style.display = "block";};
+		if (ReponseC2 == "P3") {RepC2.style.display = "none";}
+		else {RepC2.style.display = "block";};
+		if (ReponseC3 == "Pinf") {RepC3.style.display = "none";}
+		else {RepC3.style.display = "block";};
+		if (ReponseC4 == "Psol") {RepC4.style.display = "none";}
+		else {RepC4.style.display = "block";};
+		if (ReponseC5 == "Ed") {RepC5.style.display = "none";}
+		else {RepC5.style.display = "block";};
+		if (ReponseC6 == "Sol") {RepC6.style.display = "none";}
+		else {RepC6.style.display = "block";};
+		if (ReponseC7 == "Ed") {RepC7.style.display = "none";}
+		else {RepC7.style.display = "block";};
+		if (ReponseC8 == "P3") {RepC8.style.display = "none";}
+		else {RepC8.style.display = "block";};
+		if (ReponseC9 == "Pinf") {RepC9.style.display = "none";}
+		else {RepC9.style.display = "block";};
+		if (ReponseC10 == "Ed") {RepC10.style.display = "none";}
+		else {RepC10.style.display = "block";};
+		if ((document.form3.elements[0].value == "-x") && (document.form3.elements[1].value == "ex13")
+		&& (document.form3.elements[2].value == -5) && (document.form3.elements[3].value == "+")
+		&& (document.form3.elements[4].value == 2) && (document.form3.elements[5].value == "-x")
+		&& (document.form3.elements[6].value == "ex13") && (document.form3.elements[7].value == -3)
+		&& (document.form3.elements[8].value == "x") && (document.form3.elements[9].value == "ex14")
+		&& (document.form3.elements[10].value == 3)
+		&& (ReponseC1 == "Minf" ) && (ReponseC2 == "P3" ) && (ReponseC3 == "Pinf" )
+		&& (ReponseC4 == "Psol" ) && (ReponseC5 == "Ed" ) && (ReponseC6 == "Sol" )
+		&& (ReponseC7 == "Ed" ) && (ReponseC8 == "P3" ) && (ReponseC9 == "Pinf" )
+		&& (ReponseC10 == "Ed" )){
+			alert("Bien, vous pouvez passer à la suite, n'oublier pas de noter l'indice K.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction4(){
+		var ReponseD1 = document.getElementById("ReponseD1").childNodes[0].id;
+		var ReponseD2 = document.getElementById("ReponseD2").childNodes[0].id;
+		var ReponseD3 = document.getElementById("ReponseD3").childNodes[0].id;
+		var ReponseD4 = document.getElementById("ReponseD4").childNodes[0].id;
+		var ReponseD5 = document.getElementById("ReponseD5").childNodes[0].id;
+		var ReponseD6 = document.getElementById("ReponseD6").childNodes[0].id;
+		var ReponseD7 = document.getElementById("ReponseD7").childNodes[0].id;
+		var ReponseD8 = document.getElementById("ReponseD8").childNodes[0].id;
+		var ReponseD9 = document.getElementById("ReponseD9").childNodes[0].id;
+		var ReponseD10 = document.getElementById("ReponseD10").childNodes[0].id;
+		if (document.form4.elements[0].value == "7x") {document.form4.elements[0].style.color ="black"}
+		else {document.form4.elements[0].style.color ="red"};
+		if (document.form4.elements[1].value == "-") {document.form4.elements[1].style.color ="black"}
+		else {document.form4.elements[1].style.color ="red"};
+		if (document.form4.elements[2].value == "2x") {document.form4.elements[2].style.color ="black"}
+		else {document.form4.elements[2].style.color ="red"};
+		if (document.form4.elements[3].value == "ex13") {document.form4.elements[3].style.color ="black"}
+		else {document.form4.elements[3].style.color ="red"};
+		if (document.form4.elements[4].value == -8) {document.form4.elements[4].style.color ="black"}
+		else {document.form4.elements[4].style.color ="red"};
+		if (document.form4.elements[5].value == "-") {document.form4.elements[5].style.color ="black"}
+		else {document.form4.elements[5].style.color ="red"};
+		if (document.form4.elements[6].value == 2) {document.form4.elements[6].style.color ="black"}
+		else {document.form4.elements[6].style.color ="red"};
+		if (document.form4.elements[7].value == "5x") {document.form4.elements[7].style.color ="black"}
+		else {document.form4.elements[7].style.color ="red"};
+		if (document.form4.elements[8].value == "ex13") {document.form4.elements[8].style.color ="black"}
+		else {document.form4.elements[8].style.color ="red"};
+		if (document.form4.elements[9].value == -10) {document.form4.elements[9].style.color ="black"}
+		else {document.form4.elements[9].style.color ="red"};
+		if (document.form4.elements[10].value == "x") {document.form4.elements[10].style.color ="black"}
+		else {document.form4.elements[10].style.color ="red"};
+		if (document.form4.elements[11].value == "ex13") {document.form4.elements[11].style.color ="black"}
+		else {document.form4.elements[11].style.color ="red"};
+		if (document.form4.elements[12].value == -10) {document.form4.elements[12].style.color ="black"}
+		else {document.form4.elements[12].style.color ="red"};
+		if (document.form4.elements[13].value == "/") {document.form4.elements[13].style.color ="black"}
+		else {document.form4.elements[13].style.color ="red"};
+		if (document.form4.elements[14].value == 5) {document.form4.elements[14].style.color ="black"}
+		else {document.form4.elements[14].style.color ="red"};
+		if (document.form4.elements[15].value == "x") {document.form4.elements[15].style.color ="black"}
+		else {document.form4.elements[15].style.color ="red"};
+		if (document.form4.elements[16].value == "ex13") {document.form4.elements[16].style.color ="black"}
+		else {document.form4.elements[16].style.color ="red"};
+		if (document.form4.elements[17].value == -2) {document.form4.elements[17].style.color ="black"}
+		else {document.form4.elements[17].style.color ="red"};
+		if (ReponseD1 == "Minf") {RepD1.style.display = "none";}
+		else {RepD1.style.display = "block";};
+		if (ReponseD2 == "M2") {RepD2.style.display = "none";}
+		else {RepD2.style.display = "block";};
+		if (ReponseD3 == "Pinf") {RepD3.style.display = "none";}
+		else {RepD3.style.display = "block";};
+		if (ReponseD4 == "Sol") {RepD4.style.display = "none";}
+		else {RepD4.style.display = "block";};
+		if (ReponseD5 == "Eg") {RepD5.style.display = "none";}
+		else {RepD5.style.display = "block";};
+		if (ReponseD6 == "Psol") {RepD6.style.display = "none";}
+		else {RepD6.style.display = "block";};
+		if (ReponseD7 == "Eg") {RepD7.style.display = "none";}
+		else {RepD7.style.display = "block";};
+		if (ReponseD8 == "Minf") {RepD8.style.display = "none";}
+		else {RepD8.style.display = "block";};
+		if (ReponseD9 == "M2") {RepD9.style.display = "none";}
+		else {RepD9.style.display = "block";};
+		if (ReponseD10 == "Eg") {RepD10.style.display = "none";}
+		else {RepD10.style.display = "block";};
+		if ((document.form4.elements[0].value == "7x") && (document.form4.elements[1].value == "-")
+		&& (document.form4.elements[2].value == "2x") && (document.form4.elements[3].value == "ex13") 
+		&& (document.form4.elements[4].value == -8) && (document.form4.elements[5].value == "-")
+		&& (document.form4.elements[6].value == 2) && (document.form4.elements[7].value == "5x") 
+		&& (document.form4.elements[8].value == "ex13") && (document.form4.elements[9].value == -10) 
+		&& (document.form4.elements[10].value == "x") && (document.form4.elements[11].value == "ex13")
+		&& (document.form4.elements[12].value == -10) && (document.form4.elements[13].value == "/") 
+		&& (document.form4.elements[14].value == 5) && (document.form4.elements[15].value == "x")
+		&& (document.form4.elements[16].value == "ex13") && (document.form4.elements[17].value == -2)
+		&& (ReponseD1 == "Minf" ) && (ReponseD2 == "M2" ) && (ReponseD3 == "Pinf" )
+		&& (ReponseD4 == "Sol" ) && (ReponseD5 == "Eg" ) && (ReponseD6 == "Psol" )
+		&& (ReponseD7 == "Eg" ) && (ReponseD8 == "Minf" ) && (ReponseD9 == "M2" )
+		&& (ReponseD10 == "Eg" )){
+			alert("Bien, vous pouvez passer à la suite, n'oublier pas de noter l'indice B.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction5(){
+		var ReponseE1 = document.getElementById("ReponseE1").childNodes[0].id;
+		var ReponseE2 = document.getElementById("ReponseE2").childNodes[0].id;
+		var ReponseE3 = document.getElementById("ReponseE3").childNodes[0].id;
+		var ReponseE4 = document.getElementById("ReponseE4").childNodes[0].id;
+		var ReponseE5 = document.getElementById("ReponseE5").childNodes[0].id;
+		var ReponseE6 = document.getElementById("ReponseE6").childNodes[0].id;
+		var ReponseE7 = document.getElementById("ReponseE7").childNodes[0].id;
+		var ReponseE8 = document.getElementById("ReponseE8").childNodes[0].id;
+		var ReponseE9 = document.getElementById("ReponseE9").childNodes[0].id;
+		var ReponseE10 = document.getElementById("ReponseE10").childNodes[0].id;
+		if (document.form5.elements[0].value == "-3x") {document.form5.elements[0].style.color ="black"}
+		else {document.form5.elements[0].style.color ="red"};
+		if (document.form5.elements[1].value == "-") {document.form5.elements[1].style.color ="black"}
+		else {document.form5.elements[1].style.color ="red"};
+		if (document.form5.elements[2].value == "x") {document.form5.elements[2].style.color ="black"}
+		else {document.form5.elements[2].style.color ="red"};
+		if (document.form5.elements[3].value == "ex11") {document.form5.elements[3].style.color ="black"}
+		else {document.form5.elements[3].style.color ="red"};
+		if (document.form5.elements[4].value == 8) {document.form5.elements[4].style.color ="black"}
+		else {document.form5.elements[4].style.color ="red"};
+		if (document.form5.elements[5].value == "+") {document.form5.elements[5].style.color ="black"}
+		else {document.form5.elements[5].style.color ="red"};
+		if (document.form5.elements[6].value == 4) {document.form5.elements[6].style.color ="black"}
+		else {document.form5.elements[6].style.color ="red"};
+		if (document.form5.elements[7].value == "-4x") {document.form5.elements[7].style.color ="black"}
+		else {document.form5.elements[7].style.color ="red"};
+		if (document.form5.elements[8].value == "ex11") {document.form5.elements[8].style.color ="black"}
+		else {document.form5.elements[8].style.color ="red"};
+		if (document.form5.elements[9].value == 12) {document.form5.elements[9].style.color ="black"}
+		else {document.form5.elements[9].style.color ="red"};
+		if (document.form5.elements[10].value == "x") {document.form5.elements[10].style.color ="black"}
+		else {document.form5.elements[10].style.color ="red"};
+		if (document.form5.elements[11].value == "ex11") {document.form5.elements[11].style.color ="black"}
+		else {document.form5.elements[11].style.color ="red"};
+		if (document.form5.elements[12].value == 12) {document.form5.elements[12].style.color ="black"}
+		else {document.form5.elements[12].style.color ="red"};
+		if (document.form5.elements[13].value == "/") {document.form5.elements[13].style.color ="black"}
+		else {document.form5.elements[13].style.color ="red"};
+		if (document.form5.elements[14].value == -4) {document.form5.elements[14].style.color ="black"}
+		else {document.form5.elements[14].style.color ="red"};
+		if (document.form5.elements[15].value == "x") {document.form5.elements[15].style.color ="black"}
+		else {document.form5.elements[15].style.color ="red"};
+		if (document.form5.elements[16].value == "ex11") {document.form5.elements[16].style.color ="black"}
+		else {document.form5.elements[16].style.color ="red"};
+		if (document.form5.elements[17].value == -3) {document.form5.elements[17].style.color ="black"}
+		else {document.form5.elements[17].style.color ="red"};
+		if (ReponseE1 == "Minf") {RepE1.style.display = "none";}
+		else {RepE1.style.display = "block";};
+		if (ReponseE2 == "M3") {RepE2.style.display = "none";}
+		else {RepE2.style.display = "block";};
+		if (ReponseE3 == "Pinf") {RepE3.style.display = "none";}
+		else {RepE3.style.display = "block";};
+		if (ReponseE4 == "Sol") {RepE4.style.display = "none";}
+		else {RepE4.style.display = "block";};
+		if (ReponseE5 == "Ed") {RepE5.style.display = "none";}
+		else {RepE5.style.display = "block";};
+		if (ReponseE6 == "Psol") {RepE6.style.display = "none";}
+		else {RepE6.style.display = "block";};
+		if (ReponseE7 == "Eg") {RepE7.style.display = "none";}
+		else {RepE7.style.display = "block";};
+		if (ReponseE8 == "Minf") {RepE8.style.display = "none";}
+		else {RepE8.style.display = "block";};
+		if (ReponseE9 == "M3") {RepE9.style.display = "none";}
+		else {RepE9.style.display = "block";};
+		if (ReponseE10 == "Ed") {RepE10.style.display = "none";}
+		else {RepE10.style.display = "block";};
+		if ((document.form5.elements[0].value == "-3x") && (document.form5.elements[1].value == "-")
+		&& (document.form5.elements[2].value == "x") && (document.form5.elements[3].value == "ex11") 
+		&& (document.form5.elements[4].value == 8) && (document.form5.elements[5].value == "+")
+		&& (document.form5.elements[6].value == 4) && (document.form5.elements[7].value == "-4x") 
+		&& (document.form5.elements[8].value == "ex11") && (document.form5.elements[9].value == 12) 
+		&& (document.form5.elements[10].value == "x") && (document.form5.elements[11].value == "ex11")
+		&& (document.form5.elements[12].value == 12) && (document.form5.elements[13].value == "/") 
+		&& (document.form5.elements[14].value == -4) && (document.form5.elements[15].value == "x")
+		&& (document.form5.elements[16].value == "ex11") && (document.form5.elements[17].value == -3)
+		&& (ReponseE1 == "Minf" ) && (ReponseE2 == "M3" ) && (ReponseE3 == "Pinf" )
+		&& (ReponseE4 == "Sol" ) && (ReponseE5 == "Ed" ) && (ReponseE6 == "Psol" )
+		&& (ReponseE7 == "Eg" ) && (ReponseE8 == "Minf" ) && (ReponseE9 == "M3" )
+		&& (ReponseE10 == "Ed" )){
+			alert("Bien, vous pouvez passer à la suite, n'oublier pas de noter l'indice Y.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction6(){
+		var ReponseF1 = document.getElementById("ReponseF1").childNodes[0].id;
+		var ReponseF2 = document.getElementById("ReponseF2").childNodes[0].id;
+		var ReponseF3 = document.getElementById("ReponseF3").childNodes[0].id;
+		var ReponseF4 = document.getElementById("ReponseF4").childNodes[0].id;
+		var ReponseF5 = document.getElementById("ReponseF5").childNodes[0].id;
+		var ReponseF6 = document.getElementById("ReponseF6").childNodes[0].id;
+		var ReponseF7 = document.getElementById("ReponseF7").childNodes[0].id;
+		var ReponseF8 = document.getElementById("ReponseF8").childNodes[0].id;
+		var ReponseF9 = document.getElementById("ReponseF9").childNodes[0].id;
+		var ReponseF10 = document.getElementById("ReponseF10").childNodes[0].id;
+		if (document.form6.elements[0].value == "x") {document.form6.elements[0].style.color ="black"}
+		else {document.form6.elements[0].style.color ="red"};
+		if (document.form6.elements[1].value == "-") {document.form6.elements[1].style.color ="black"}
+		else {document.form6.elements[1].style.color ="red"};
+		if (document.form6.elements[2].value == "4x") {document.form6.elements[2].style.color ="black"}
+		else {document.form6.elements[2].style.color ="red"};
+		if (document.form6.elements[3].value == "ex13") {document.form6.elements[3].style.color ="black"}
+		else {document.form6.elements[3].style.color ="red"};
+		if (document.form6.elements[4].value == -10) {document.form6.elements[4].style.color ="black"}
+		else {document.form6.elements[4].style.color ="red"};
+		if (document.form6.elements[5].value == "-") {document.form6.elements[5].style.color ="black"}
+		else {document.form6.elements[5].style.color ="red"};
+		if (document.form6.elements[6].value == 8) {document.form6.elements[6].style.color ="black"}
+		else {document.form6.elements[6].style.color ="red"};
+		if (document.form6.elements[7].value == "-3x") {document.form6.elements[7].style.color ="black"}
+		else {document.form6.elements[7].style.color ="red"};
+		if (document.form6.elements[8].value == "ex13") {document.form6.elements[8].style.color ="black"}
+		else {document.form6.elements[8].style.color ="red"};
+		if (document.form6.elements[9].value == -18) {document.form6.elements[9].style.color ="black"}
+		else {document.form6.elements[9].style.color ="red"};
+		if (document.form6.elements[10].value == "x") {document.form6.elements[10].style.color ="black"}
+		else {document.form6.elements[10].style.color ="red"};
+		if (document.form6.elements[11].value == "ex13") {document.form6.elements[11].style.color ="black"}
+		else {document.form6.elements[11].style.color ="red"};
+		if (document.form6.elements[12].value == -18) {document.form6.elements[12].style.color ="black"}
+		else {document.form6.elements[12].style.color ="red"};
+		if (document.form6.elements[13].value == "/") {document.form6.elements[13].style.color ="black"}
+		else {document.form6.elements[13].style.color ="red"};
+		if (document.form6.elements[14].value == -3) {document.form6.elements[14].style.color ="black"}
+		else {document.form6.elements[14].style.color ="red"};
+		if (document.form6.elements[15].value == "x") {document.form6.elements[15].style.color ="black"}
+		else {document.form6.elements[15].style.color ="red"};
+		if (document.form6.elements[16].value == "ex13") {document.form6.elements[16].style.color ="black"}
+		else {document.form6.elements[16].style.color ="red"};
+		if (document.form6.elements[17].value == 6) {document.form6.elements[17].style.color ="black"}
+		else {document.form6.elements[17].style.color ="red"};
+		if (ReponseF1 == "Minf") {RepF1.style.display = "none";}
+		else {RepF1.style.display = "block";};
+		if (ReponseF2 == "P6") {RepF2.style.display = "none";}
+		else {RepF2.style.display = "block";};
+		if (ReponseF3 == "Pinf") {RepF3.style.display = "none";}
+		else {RepF3.style.display = "block";};
+		if (ReponseF4 == "Sol") {RepF4.style.display = "none";}
+		else {RepF4.style.display = "block";};
+		if (ReponseF5 == "Eg") {RepF5.style.display = "none";}
+		else {RepF5.style.display = "block";};
+		if (ReponseF6 == "Psol") {RepF6.style.display = "none";}
+		else {RepF6.style.display = "block";};
+		if (ReponseF7 == "Eg") {RepF7.style.display = "none";}
+		else {RepF7.style.display = "block";};
+		if (ReponseF8 == "Minf") {RepF8.style.display = "none";}
+		else {RepF8.style.display = "block";};
+		if (ReponseF9 == "P6") {RepF9.style.display = "none";}
+		else {RepF9.style.display = "block";};
+		if (ReponseF10 == "Eg") {RepF10.style.display = "none";}
+		else {RepF10.style.display = "block";};
+		if ((document.form6.elements[0].value == "x") && (document.form6.elements[1].value == "-")
+		&& (document.form6.elements[2].value == "4x") && (document.form6.elements[3].value == "ex13") 
+		&& (document.form6.elements[4].value == -10) && (document.form6.elements[5].value == "-")
+		&& (document.form6.elements[6].value == 8) && (document.form6.elements[7].value == "-3x") 
+		&& (document.form6.elements[8].value == "ex13") && (document.form6.elements[9].value == -18) 
+		&& (document.form6.elements[10].value == "x") && (document.form6.elements[11].value == "ex13")
+		&& (document.form6.elements[12].value == -18) && (document.form6.elements[13].value == "/") 
+		&& (document.form6.elements[14].value == -3) && (document.form6.elements[15].value == "x")
+		&& (document.form6.elements[16].value == "ex13") && (document.form6.elements[17].value == 6)
+		&& (ReponseF1 == "Minf" ) && (ReponseF2 == "P6" ) && (ReponseF3 == "Pinf" )
+		&& (ReponseF4 == "Sol" ) && (ReponseF5 == "Eg" ) && (ReponseF6 == "Psol" )
+		&& (ReponseF7 == "Eg" ) && (ReponseF8 == "Minf" ) && (ReponseF9 == "P6" )
+		&& (ReponseF10 == "Eg" )){
+			alert("Bien, vous pouvez passer à la suite, n'oublier pas de noter l'indice S.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction7(){
+		var ReponseG7 = document.getElementById("ReponseG7").childNodes[0].id;
+		var ReponseG8 = document.getElementById("ReponseG8").childNodes[0].id;
+		var ReponseG9 = document.getElementById("ReponseG9").childNodes[0].id;
+		var ReponseG10 = document.getElementById("ReponseG10").childNodes[0].id;
+		if (document.form7.elements[0].value == "x") {document.form7.elements[0].style.color ="black"}
+		else {document.form7.elements[0].style.color ="red"};
+		if (document.form7.elements[1].value == "+") {document.form7.elements[1].style.color ="black"}
+		else {document.form7.elements[1].style.color ="red"};
+		if (document.form7.elements[2].value == 6) {document.form7.elements[2].style.color ="black"}
+		else {document.form7.elements[2].style.color ="red"};
+		if (document.form7.elements[3].value == "-") {document.form7.elements[3].style.color ="black"}
+		else {document.form7.elements[3].style.color ="red"};
+		if (document.form7.elements[4].value == 10) {document.form7.elements[4].style.color ="black"}
+		else {document.form7.elements[4].style.color ="red"};
+		if (document.form7.elements[5].value == "-") {document.form7.elements[5].style.color ="black"}
+		else {document.form7.elements[5].style.color ="red"};
+		if (document.form7.elements[6].value == "20x") {document.form7.elements[6].style.color ="black"}
+		else {document.form7.elements[6].style.color ="red"};
+		if (document.form7.elements[7].value == "-") {document.form7.elements[7].style.color ="black"}
+		else {document.form7.elements[7].style.color ="red"};
+		if (document.form7.elements[8].value == "x") {document.form7.elements[8].style.color ="black"}
+		else {document.form7.elements[8].style.color ="red"};
+		if (document.form7.elements[9].value == "+") {document.form7.elements[9].style.color ="black"}
+		else {document.form7.elements[9].style.color ="red"};
+		if (document.form7.elements[10].value == 12) {document.form7.elements[10].style.color ="black"}
+		else {document.form7.elements[10].style.color ="red"};
+		if (document.form7.elements[11].value == "-20x") {document.form7.elements[11].style.color ="black"}
+		else {document.form7.elements[11].style.color ="red"};
+		if (document.form7.elements[12].value == "+") {document.form7.elements[12].style.color ="black"}
+		else {document.form7.elements[12].style.color ="red"};
+		if (document.form7.elements[13].value == 8) {document.form7.elements[13].style.color ="black"}
+		else {document.form7.elements[13].style.color ="red"};
+		if (document.form7.elements[14].value == "-20x") {document.form7.elements[14].style.color ="black"}
+		else {document.form7.elements[14].style.color ="red"};
+		if (document.form7.elements[15].value == "+") {document.form7.elements[15].style.color ="black"}
+		else {document.form7.elements[15].style.color ="red"};
+		if (document.form7.elements[16].value == 8) {document.form7.elements[16].style.color ="black"}
+		else {document.form7.elements[16].style.color ="red"};
+		if (document.form7.elements[17].value == "-20x") {document.form7.elements[17].style.color ="black"}
+		else {document.form7.elements[17].style.color ="red"};
+		if (document.form7.elements[18].value == "+") {document.form7.elements[18].style.color ="black"}
+		else {document.form7.elements[18].style.color ="red"};
+		if (document.form7.elements[19].value == "10x") {document.form7.elements[19].style.color ="black"}
+		else {document.form7.elements[19].style.color ="red"};
+		if (document.form7.elements[20].value == "ex14") {document.form7.elements[20].style.color ="black"}
+		else {document.form7.elements[20].style.color ="red"};
+		if (document.form7.elements[21].value == -7) {document.form7.elements[21].style.color ="black"}
+		else {document.form7.elements[21].style.color ="red"};
+		if (document.form7.elements[22].value == "-") {document.form7.elements[22].style.color ="black"}
+		else {document.form7.elements[22].style.color ="red"};
+		if (document.form7.elements[23].value == 8) {document.form7.elements[23].style.color ="black"}
+		else {document.form7.elements[23].style.color ="red"};
+		if (document.form7.elements[24].value == "-10x") {document.form7.elements[24].style.color ="black"}
+		else {document.form7.elements[24].style.color ="red"};
+		if (document.form7.elements[25].value == "ex14") {document.form7.elements[25].style.color ="black"}
+		else {document.form7.elements[25].style.color ="red"};
+		if (document.form7.elements[26].value == -15) {document.form7.elements[26].style.color ="black"}
+		else {document.form7.elements[26].style.color ="red"};
+		if (document.form7.elements[27].value == "x") {document.form7.elements[27].style.color ="black"}
+		else {document.form7.elements[27].style.color ="red"};
+		if (document.form7.elements[28].value == "ex13") {document.form7.elements[28].style.color ="black"}
+		else {document.form7.elements[28].style.color ="red"};
+		if (document.form7.elements[29].value == -15) {document.form7.elements[29].style.color ="black"}
+		else {document.form7.elements[29].style.color ="red"};
+		if (document.form7.elements[30].value == "/") {document.form7.elements[30].style.color ="black"}
+		else {document.form7.elements[30].style.color ="red"};
+		if (document.form7.elements[31].value == -10) {document.form7.elements[31].style.color ="black"}
+		else {document.form7.elements[31].style.color ="red"};
+		if (document.form7.elements[32].value == "x") {document.form7.elements[32].style.color ="black"}
+		else {document.form7.elements[32].style.color ="red"};
+		if (document.form7.elements[33].value == "ex13") {document.form7.elements[33].style.color ="black"}
+		else {document.form7.elements[33].style.color ="red"};
+		if (document.form7.elements[34].value == 1.5) {document.form7.elements[34].style.color ="black"}
+		else {document.form7.elements[34].style.color ="red"};
+		if (ReponseG7 == "Eg") {RepG7.style.display = "none";}
+		else {RepG7.style.display = "block";};
+		if (ReponseG8 == "Minf") {RepG8.style.display = "none";}
+		else {RepG8.style.display = "block";};
+		if (ReponseG9 == "P1-5") {RepG9.style.display = "none";}
+		else {RepG9.style.display = "block";};
+		if (ReponseG10 == "Eg") {RepG10.style.display = "none";}
+		else {RepG10.style.display = "block";};
+		if ((document.form7.elements[0].value == "x") && (document.form7.elements[1].value == "+")
+		&& (document.form7.elements[2].value == 6) && (document.form7.elements[3].value == "-")
+		&& (document.form7.elements[4].value == 10) && (document.form7.elements[5].value == "-")
+		&& (document.form7.elements[6].value == "20x") && (document.form7.elements[7].value == "-")
+		&& (document.form7.elements[8].value == "x") && (document.form7.elements[9].value == "+")
+		&& (document.form7.elements[10].value == 12)  && (document.form7.elements[11].value == "-20x")
+		&& (document.form7.elements[12].value == "+") && (document.form7.elements[13].value == 8)
+		&& (document.form7.elements[14].value == "-20x") && (document.form7.elements[15].value == "+")
+		&& (document.form7.elements[16].value == 8) && (document.form7.elements[17].value == "-20x")
+		&& (document.form7.elements[18].value == "+") && (document.form7.elements[19].value == "10x")
+		&& (document.form7.elements[20].value == "ex14") && (document.form7.elements[21].value == -7)
+		&& (document.form7.elements[22].value == "-") && (document.form7.elements[23].value == 8)
+		&& (document.form7.elements[24].value == "-10x") && (document.form7.elements[25].value == "ex14")
+		&& (document.form7.elements[26].value == -15)  && (document.form7.elements[27].value == "x")
+		&& (document.form7.elements[28].value == "ex13") && (document.form7.elements[29].value == -15)
+		&& (document.form7.elements[30].value == "/") && (document.form7.elements[31].value == -10)
+		&& (document.form7.elements[32].value == "x") && (document.form7.elements[33].value == "ex13")
+		&& (document.form7.elements[34].value == 1.5)
+		&& (ReponseG7 == "Eg" ) && (ReponseG8 == "Minf" ) && (ReponseG9 == "P1-5" )
+		&& (ReponseG10 == "Eg" )){
+			alert("Bien, vous pouvez passer à la suite, n'oublier pas de noter l'indice M.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction8(){
+		if (document.form8.elements[0].value == "450x") {document.form8.elements[0].style.color ="black"}
+		else {document.form8.elements[0].style.color ="red"};
+		if (document.form8.elements[1].value == "+") {document.form8.elements[1].style.color ="black"}
+		else {document.form8.elements[1].style.color ="red"};
+		if (document.form8.elements[2].value == 13000) {document.form8.elements[2].style.color ="black"}
+		else {document.form8.elements[2].style.color ="red"};
+		if (document.form8.elements[3].value == "1600x") {document.form8.elements[3].style.color ="black"}
+		else {document.form8.elements[3].style.color ="red"};
+		if (document.form8.elements[4].value == "+") {document.form8.elements[4].style.color ="black"}
+		else {document.form8.elements[4].style.color ="red"};
+		if (document.form8.elements[5].value == 5000) {document.form8.elements[5].style.color ="black"}
+		else {document.form8.elements[5].style.color ="red"};
+		if (document.form8.elements[6].value == "ex11") {document.form8.elements[6].style.color ="black"}
+		else {document.form8.elements[6].style.color ="red"};
+		if (document.form8.elements[7].value == "450x") {document.form8.elements[7].style.color ="black"}
+		else {document.form8.elements[7].style.color ="red"};
+		if (document.form8.elements[8].value == "+") {document.form8.elements[8].style.color ="black"}
+		else {document.form8.elements[8].style.color ="red"};
+		if (document.form8.elements[9].value == "13000") {document.form8.elements[9].style.color ="black"}
+		else {document.form8.elements[9].style.color ="red"};
+		if (document.form8.elements[10].value == "ex11") {document.form8.elements[10].style.color ="black"}
+		else {document.form8.elements[10].style.color ="red"};
+		if (document.form8.elements[11].value == "1600x") {document.form8.elements[11].style.color ="black"}
+		else {document.form8.elements[11].style.color ="red"};
+		if (document.form8.elements[12].value == "+") {document.form8.elements[12].style.color ="black"}
+		else {document.form8.elements[12].style.color ="red"};
+		if (document.form8.elements[13].value == 5000) {document.form8.elements[13].style.color ="black"}
+		else {document.form8.elements[13].style.color ="red"};
+		if ((document.form8.elements[0].value == "450x") && (document.form8.elements[1].value == "+")
+		&& (document.form8.elements[2].value == 13000) && (document.form8.elements[3].value == "1600x")
+		&& (document.form8.elements[4].value == "+") && (document.form8.elements[5].value == 5000)
+		&& (document.form8.elements[6].value == "ex11") && (document.form8.elements[7].value == "450x")
+		&& (document.form8.elements[8].value == "+") && (document.form8.elements[9].value == 13000)
+		&& (document.form8.elements[10].value == "ex11") && (document.form8.elements[11].value == "1600x")
+		&& (document.form8.elements[12].value == "+") && (document.form8.elements[13].value == "5000")){
+			alert("Bien, vous pouvez passer à la suite, n'oublier pas de noter l'indice C.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction9(){
+		if (document.form9.elements[0].value == "450x") {document.form9.elements[0].style.color ="black"}
+		else {document.form9.elements[0].style.color ="red"};
+		if (document.form9.elements[1].value == "-") {document.form9.elements[1].style.color ="black"}
+		else {document.form9.elements[1].style.color ="red"};
+		if (document.form9.elements[2].value == "1600x") {document.form9.elements[2].style.color ="black"}
+		else {document.form9.elements[2].style.color ="red"};
+		if (document.form9.elements[3].value == "ex11") {document.form9.elements[3].style.color ="black"}
+		else {document.form9.elements[3].style.color ="red"};
+		if (document.form9.elements[4].value == 5000) {document.form9.elements[4].style.color ="black"}
+		else {document.form9.elements[4].style.color ="red"};
+		if (document.form9.elements[5].value == "-") {document.form9.elements[5].style.color ="black"}
+		else {document.form9.elements[5].style.color ="red"};
+		if (document.form9.elements[6].value == 13000) {document.form9.elements[6].style.color ="black"}
+		else {document.form9.elements[6].style.color ="red"};
+		if (document.form9.elements[7].value == "-1150x") {document.form9.elements[7].style.color ="black"}
+		else {document.form9.elements[7].style.color ="red"};
+		if (document.form9.elements[8].value == "ex11") {document.form9.elements[8].style.color ="black"}
+		else {document.form9.elements[8].style.color ="red"};
+		if (document.form9.elements[9].value == -8000) {document.form9.elements[9].style.color ="black"}
+		else {document.form9.elements[9].style.color ="red"};
+		if (document.form9.elements[10].value == "x") {document.form9.elements[10].style.color ="black"}
+		else {document.form9.elements[10].style.color ="red"};
+		if (document.form9.elements[11].value == "ex12") {document.form9.elements[11].style.color ="black"}
+		else {document.form9.elements[11].style.color ="red"};
+		if (document.form9.elements[12].value == -8000) {document.form9.elements[12].style.color ="black"}
+		else {document.form9.elements[12].style.color ="red"};
+		if (document.form9.elements[13].value == "/") {document.form9.elements[13].style.color ="black"}
+		else {document.form9.elements[13].style.color ="red"};
+		if (document.form9.elements[14].value == -1150) {document.form9.elements[14].style.color ="black"}
+		else {document.form9.elements[14].style.color ="red"};
+		if (document.form9.elements[15].value == "x") {document.form9.elements[15].style.color ="black"}
+		else {document.form9.elements[15].style.color ="red"};
+		if (document.form9.elements[16].value == "ex12") {document.form9.elements[16].style.color ="black"}
+		else {document.form9.elements[16].style.color ="red"};
+		if (document.form9.elements[17].value == 6.96) {document.form9.elements[17].style.color ="black"}
+		else {document.form9.elements[17].style.color ="red"};
+		if (document.form9.elements[18].value == 7) {document.form9.elements[18].style.color ="black"}
+		else {document.form9.elements[18].style.color ="red"};
+		if ((document.form9.elements[0].value == "450x") && (document.form9.elements[1].value == "-")
+		&& (document.form9.elements[2].value == "1600x") && (document.form9.elements[3].value == "ex11")
+		&& (document.form9.elements[4].value == 5000) && (document.form9.elements[5].value == "-")
+		&& (document.form9.elements[6].value == 13000) && (document.form9.elements[7].value == "-1150x")
+		&& (document.form9.elements[8].value == "ex11") && (document.form9.elements[9].value == -8000)
+		&& (document.form9.elements[10].value == "x") && (document.form9.elements[11].value == "ex12")
+		&& (document.form9.elements[12].value == -8000) && (document.form9.elements[13].value == "/")
+		&& (document.form9.elements[14].value == -1150) && (document.form9.elements[15].value == "x")
+		&& (document.form9.elements[16].value == "ex12") && (document.form9.elements[17].value == 6.96)
+		&& (document.form9.elements[18].value == 7)){
+			alert("Bien, vous pouvez passer à la suite, n'oublier pas de noter l'indice Q.");}
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction10(){		
+		if (document.form10.elements[0].value == "Z") {document.form10.elements[0].style.color ="black"}
+		else {document.form10.elements[0].style.color ="red"};
+		if (document.form10.elements[1].value == "D") {document.form10.elements[1].style.color ="black"}
+		else {document.form10.elements[1].style.color ="red"};
+		if (document.form10.elements[2].value == "K") {document.form10.elements[2].style.color ="black"}
+		else {document.form10.elements[2].style.color ="red"};
+		if (document.form10.elements[3].value == "B") {document.form10.elements[3].style.color ="black"}
+		else {document.form10.elements[3].style.color ="red"};
+		if (document.form10.elements[4].value == "Y") {document.form10.elements[4].style.color ="black"}
+		else {document.form10.elements[4].style.color ="red"};
+		if (document.form10.elements[5].value == "S") {document.form10.elements[5].style.color ="black"}
+		else {document.form10.elements[5].style.color ="red"};
+		if (document.form10.elements[6].value == "M") {document.form10.elements[6].style.color ="black"}
+		else {document.form10.elements[6].style.color ="red"};
+		if (document.form10.elements[7].value == "C") {document.form10.elements[7].style.color ="black"}
+		else {document.form10.elements[7].style.color ="red"};
+		if (document.form10.elements[8].value == "Q") {document.form10.elements[8].style.color ="black"}
+		else {document.form10.elements[8].style.color ="red"};
+		if ((document.form10.elements[0].value == "Z") && (document.form10.elements[1].value == "D")
+		&& (document.form10.elements[2].value == "K") && (document.form10.elements[3].value == "B") 
+		&& (document.form10.elements[4].value == "Y") && (document.form10.elements[5].value == "S")
+		&& (document.form10.elements[6].value == "M") && (document.form10.elements[7].value == "C") 
+		&& (document.form10.elements[8].value == "Q")){
+			alert("Bien, voici la phrase à envoyer:  « Quoique plus délicat que les équations, ce n’est pas si difficile… »");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+
+function cache()
+	{
+	RepA1.style.display = "none";
+	RepA2.style.display = "none";
+	RepA3.style.display = "none";
+	RepA4.style.display = "none";
+	RepA5.style.display = "none";
+	RepA6.style.display = "none";
+	RepA7.style.display = "none";
+	RepA8.style.display = "none";
+	RepA9.style.display = "none";
+	RepA10.style.display = "none";
+	RepB1.style.display = "none";
+	RepB2.style.display = "none";
+	RepB3.style.display = "none";
+	RepB4.style.display = "none";
+	RepB5.style.display = "none";
+	RepB6.style.display = "none";
+	RepB7.style.display = "none";
+	RepB8.style.display = "none";
+	RepB9.style.display = "none";
+	RepB10.style.display = "none";
+	RepC1.style.display = "none";
+	RepC2.style.display = "none";
+	RepC3.style.display = "none";
+	RepC4.style.display = "none";
+	RepC5.style.display = "none";
+	RepC6.style.display = "none";
+	RepC7.style.display = "none";
+	RepC8.style.display = "none";
+	RepC9.style.display = "none";
+	RepC10.style.display = "none";
+	RepD1.style.display = "none";
+	RepD2.style.display = "none";
+	RepD3.style.display = "none";
+	RepD4.style.display = "none";
+	RepD5.style.display = "none";
+	RepD6.style.display = "none";
+	RepD7.style.display = "none";
+	RepD8.style.display = "none";
+	RepD9.style.display = "none";
+	RepD10.style.display = "none";
+	RepE1.style.display = "none";
+	RepE2.style.display = "none";
+	RepE3.style.display = "none";
+	RepE4.style.display = "none";
+	RepE5.style.display = "none";
+	RepE6.style.display = "none";
+	RepE7.style.display = "none";
+	RepE8.style.display = "none";
+	RepE9.style.display = "none";
+	RepE10.style.display = "none";
+	RepF1.style.display = "none";
+	RepF2.style.display = "none";
+	RepF3.style.display = "none";
+	RepF4.style.display = "none";
+	RepF5.style.display = "none";
+	RepF6.style.display = "none";
+	RepF7.style.display = "none";
+	RepF8.style.display = "none";
+	RepF9.style.display = "none";
+	RepF10.style.display = "none";
+	RepG7.style.display = "none";
+	RepG8.style.display = "none";
+	RepG9.style.display = "none";
+	RepG10.style.display = "none";
+	}
+		
+  </script>
+  
+</head>
+<body onload="cache();">
+<header>Contrôle sur les inéquations .
+<h1>Auteur: Daniel GENELLE &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(Optimisé pour Mozilla Firefox.)&nbsp;&nbsp;
+	<div id="fermer"><input value="Fermer cette feuille de cours en action." onclick="window.close()"  type="button"></div>
+	</h1 >
+</header>
+
+<center><p class="consigne">Pour pouvoir lire les mots de vocabulaire cachés (fond jaune), il suffit de passer la souris sur le mot.<br>
+</center></p>
+<h3>
+<sommaire><a href= "Inequation_cont_action.html#Part1">Exercice N°1 a) b) c):</a></sommaire><br>
+<sommaire><a href= "Inequation_cont_action.html#Part2">Exercice N°2 a) b) c):</a></sommaire><br>
+<sommaire><a href= "Inequation_cont_action.html#Part3">Exercice N°3:</a></sommaire><br>
+<sommaire><a href= "Inequation_cont_action.html#Part4">Problème:</a></sommaire><br>
+<sommaire><a href= "Inequation_cont_action.html#Part5">Report des indices:</a></sommaire><br>
+<br><br>
+<rouge>Ce contrôle en autonomie permet de savoir si tu es capable de travailler seul(e). Chaque exercice te fournit un 
+indice qu'il te faut noter. Le report de tous les indices te donnera une phrase qu'il faudra envoyer à ton professeur.<br>
+Si ils te manquent des indices, envoie le code formé par ceux-ci en mettant des "-" à la place des manquants. 
+Le contrôle peut se faire en plusieurs fois...</rouge><br><br>
+<u>Préambule:</u> <rouge>(A lire avant toute chose.)</rouge><br>
+Avant tout, vous devez respecter les consignes et les règles de résolution suivantes. En effet, il est possible de résoudre une inéquation 
+d'une multitude de façons, ce qui entraine le même nombre de corrections possibles.<br>
+Pour éviter cette multitude de corrections, des règles ont été imposées. Dans la colonne de gauche, vous trouverez ce qu'il faut faire et dans la 
+colonne de droite, ce qu'il ne faut pas faire.<br>
+Vous trouverez à gauche la solution sur un axe et sur la droite l'intervalle des solutions. /////// signifie n'est pas solution...
+<center><table border="1" cellpadding="5" cellspacing="5" >
+<tr>
+<td align ="center"><bleu>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Ce qu'il faut faire.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</rouge></td>
+<td align ="center"><rouge>Ce qu'il ne faut pas faire.</rouge></td>
+</tr>
+<tr>
+<td align ="center">5x - 6 <= 3 - 4x<br>
+<bleu>5x + 4x <= 3 + 6</bleu><br>
+9x <= 9<br>
+x <= 9/9<br>
+x <= 1</td>
+<td align ="center">5x - 6 <= 3 - 4x<br>
+<rouge>4x + 5x <= 6 + 3</rouge><br>
+9x <= 9<br>
+x <= 9/9<br>
+x <= 1</td>
+</tr>
+<tr>
+<td colspan ="2" align ="center">Les deux résultats <u>sont bons</u>, or pour simplifier le nombre <u>de cas possibles</u>, j'ai 
+décidé qu'il fallait recopier en premier les valeurs qui <u>ne changeaient pas de place</u>, dans <u>l'ordre d'apparition</u>. Nous 
+ne retiendrons donc que <u>la version de gauche</u>... Il faut donc respecter <u>obligatoirement</u> cette consigne afin que l'ordinateur n'indique pas «faux».</td>
+</tr>
+<tr>
+<td align ="center">Solution sur un axe.</td>
+<td align ="center">Intervalle des solutions.</td>
+</tr>
+<tr>
+<td align ="center"><center><table bgcolor = "lime"  border="0" cellpadding="1" cellspacing="1" >
+<tr>
+	<td align="center"><img draggable="false"  src="images/Minf.png" alt="Minf.png" id="Minf"></td>
+	<td align="center"><img draggable="false"  src="images/P1.png" alt="P1.png" id="P1"></td>
+	<td align="center"><tdroit><img draggable="true"  src="images/Pinf.png" alt="Pinf.png" id="Pinf"></tdroit></div></td>
+</tr>
+<tr>
+	<td align="center"><img draggable="false"  src="images/Sol.png" alt="Sol.png" id="Sol"></td>
+	<td align="center"><img draggable="false"  src="images/Eg.png" alt="Eg.png" id="Eg"></td>
+	<td align="center"><img draggable="false"  src="images/Psol.png" alt="Psol.png" id="Psol"></td>
+</tr>
+</table></center></td>
+<td align ="center"><center><table bgcolor = "aqua"  border="0" cellpadding="0" cellspacing="0" >
+<tr>
+	<td align="center">S = </td>
+	<td align="center"><img draggable="false" d src="images/Eg.png" alt="Eg.png" id="Eg"></td>
+	<td align="center"><img draggable="false" d src="images/Minf.png" alt="Minf.png" id="Minf"></td>
+	<td>&nbsp;&nbsp;&nbsp;;&nbsp;&nbsp;&nbsp;</td>
+	<td align="center"><img draggable="false" d src="images/P1.png" alt="P1.png" id="P1f"></td>
+	<td align="center"><img draggable="false" d src="images/Eg.png" alt="Eg.png" id="Eg"></td>
+</tr>
+</table></center></td>
+</tr>
+
+</table></center>
+</h3>
+<div id = "Part1">
+<h2><souligne>Exercice N°1 a) b) c):</souligne></h2>
+<h3>
+<center><p class="consigne">Résoudre les inéquations, donner l’écriture des solutions sur un axe (fond vert), puis 
+l’intervalle des solutions (fond bleu).<rouge>On écrit jamais le terme "multiplier" pour ne pas le confondre avec x, 
+parfois on met un point, ici on écrit rien. Si je veux écrire 5 fois x, j'écris 5x. On utilisera / pour l'opérateur diviser. 
+Les symboles d'inéquations seront mis dans les cases vertes et les opérateurs dans les cases rouges.
+Il suffit de glisser les objets sur fond gris dans les cases en pointillé... ////// signifie n'est pas solution.</rouge>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<input value="Aide" onclick="OuvrirFenetre('aide_inequation_cont.html#aide_inequation_cont_1')" type="button"> 
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci. 
+Un point rouge apparait sous les réponses fausses...</rouge>
+</p></center>
+<center><table border="1" cellpadding="1" cellspacing="1" >
+<tr>
+<td>
+<center>1a)&nbsp;&nbsp;&nbsp;<input value="Correction" onclick="correction1()" type="button"><br><br>
+ x + 5 < 0 <br>
+ <rouge>On met les inconnues à gauche.</rouge><br><br><!--Exercice 1a -->
+ <form name="form1">
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> 
+<select name = 'ex1' style="background-color:rgb(100, 255, 0);"> <option value = 'ex10'></option> <option value = 'ex11'><</option>
+<option value = 'ex12'>></option><option value = 'ex13'><=</option><option value = 'ex14'>>=</option></select>
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> <input style = "text-align: center; background-color:rgb(255, 127, 80)" onfocus='this.value = ""' maxlength="1" size="1"onkeyup="noVirgule(this);"> 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"><br><br>
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> 
+<select name = 'ex1' style="background-color:rgb(100, 255, 0);"> <option value = 'ex10'></option> <option value = 'ex11'><</option>
+<option value = 'ex12'>></option><option value = 'ex13'><=</option><option value = 'ex14'>>=</option></select>
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"><br><br><br><br>
+</center>
+<center><table bgcolor = "lime"  border="0" cellpadding="1" cellspacing="1" >
+<tr>
+	<td><div id="ReponseA1" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	<td><div id="ReponseA2" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	<td><tdroit><div id="ReponseA3" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></tdroit></div></td>
+</tr>
+<tr>
+<td><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="6" height ="6" style ="border :0px solid black"> 
+<g id="RepA1" >
+<circle cx="3" cy="3" r="2" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></td>
+<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="6" height ="6" style ="border :0px solid black"> 
+<g id="RepA2" >
+<circle cx="3" cy="3" r="2" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+<td><tdroit><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="6" height ="6" style ="border :0px solid black"> 
+<g id="RepA3" >
+<circle cx="3" cy="3" r="2" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></tdroit></td>
+</tr>
+<tr>
+	<td><div id="ReponseA4" class="caseReponse1" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	<td><div id="ReponseA5" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	<td><div id="ReponseA6" class="caseReponse1" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+</tr>
+<tr>
+<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="6" height ="6" style ="border :0px solid black"> 
+<g id="RepA4" >
+<circle cx="3" cy="3" r="2" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="6" height ="6" style ="border :0px solid black"> 
+<g id="RepA5" >
+<circle cx="3" cy="3" r="2" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="6" height ="6" style ="border :0px solid black"> 
+<g id="RepA6" >
+<circle cx="3" cy="3" r="2" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+</tr>
+</table></center><br>
+<center><table bgcolor = "aqua"  border="0" cellpadding="0" cellspacing="0" >
+<tr>
+	<td>S = </td>
+	<td><div id="ReponseA7" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	<td><div id="ReponseA8" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	<td>&nbsp;&nbsp;&nbsp;;&nbsp;&nbsp;&nbsp;</td>
+	<td><div id="ReponseA9" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	<td><div id="ReponseA10" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+</tr>
+<tr>
+<td></td>
+<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="6" height ="6" style ="border :0px solid black"> 
+<g id="RepA7" >
+<circle cx="3" cy="3" r="2" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="6" height ="6" style ="border :0px solid black"> 
+<g id="RepA8" >
+<circle cx="3" cy="3" r="2" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+<td></td>
+<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="6" height ="6" style ="border :0px solid black"> 
+<g id="RepA9" >
+<circle cx="3" cy="3" r="2" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="6" height ="6" style ="border :0px solid black"> 
+<g id="RepA10" >
+<circle cx="3" cy="3" r="2" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+</tr>
+</table></center></form>
+</td>
+<td>&nbsp;&nbsp;&nbsp;</td>
+<td>
+<center>1b)&nbsp;&nbsp;&nbsp; <input value="Correction" onclick="correction2()" type="button"><br><br>
+x - 3 > -5 <br>
+ <rouge>On met les inconnues à gauche.</rouge><br><br><!--Exercice 1b -->
+<form name="form2">
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> 
+<select name = 'ex1' style="background-color:rgb(100, 255, 0);"> <option value = 'ex10'></option> <option value = 'ex11'><</option>
+<option value = 'ex12'>></option><option value = 'ex13'><=</option><option value = 'ex14'>>=</option></select>
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> <input style = "text-align: center; background-color:rgb(255, 127, 80)" onfocus='this.value = ""' maxlength="1" size="1"onkeyup="noVirgule(this);"> 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"><br><br>
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> 
+<select name = 'ex1' style="background-color:rgb(100, 255, 0);"> <option value = 'ex10'></option> <option value = 'ex11'><</option>
+<option value = 'ex12'>></option><option value = 'ex13'><=</option><option value = 'ex14'>>=</option></select>
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"><br><br><br><br>
+</center>
+<center><table bgcolor = "lime"  border="0" cellpadding="1" cellspacing="1" >
+<tr>
+	<td><div id="ReponseB1" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	<td><div id="ReponseB2" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	<td><tdroit><div id="ReponseB3" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></tdroit></div></td>
+</tr>
+<tr>
+<td><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="6" height ="6" style ="border :0px solid black"> 
+<g id="RepB1" >
+<circle cx="3" cy="3" r="2" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></td>
+<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="6" height ="6" style ="border :0px solid black"> 
+<g id="RepB2" >
+<circle cx="3" cy="3" r="2" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+<td><tdroit><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="6" height ="6" style ="border :0px solid black"> 
+<g id="RepB3" >
+<circle cx="3" cy="3" r="2" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></tdroit></td>
+</tr>
+<tr>
+	<td><div id="ReponseB4" class="caseReponse1" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	<td><div id="ReponseB5" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	<td><div id="ReponseB6" class="caseReponse1" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+</tr>
+<tr>
+<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="6" height ="6" style ="border :0px solid black"> 
+<g id="RepB4" >
+<circle cx="3" cy="3" r="2" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="6" height ="6" style ="border :0px solid black"> 
+<g id="RepB5" >
+<circle cx="3" cy="3" r="2" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="6" height ="6" style ="border :0px solid black"> 
+<g id="RepB6" >
+<circle cx="3" cy="3" r="2" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+</tr>
+</table></center><br>
+<center><table bgcolor = "aqua"  border="0" cellpadding="0" cellspacing="0" >
+<tr>
+	<td>S = </td>
+	<td><div id="ReponseB7" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	<td><div id="ReponseB8" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	<td>&nbsp;&nbsp;&nbsp;;&nbsp;&nbsp;&nbsp;</td>
+	<td><div id="ReponseB9" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	<td><div id="ReponseB10" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+</tr>
+<tr>
+<td></td>
+<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="6" height ="6" style ="border :0px solid black"> 
+<g id="RepB7" >
+<circle cx="3" cy="3" r="2" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="6" height ="6" style ="border :0px solid black"> 
+<g id="RepB8" >
+<circle cx="3" cy="3" r="2" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+<td></td>
+<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="6" height ="6" style ="border :0px solid black"> 
+<g id="RepB9" >
+<circle cx="3" cy="3" r="2" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="6" height ="6" style ="border :0px solid black"> 
+<g id="RepB10" >
+<circle cx="3" cy="3" r="2" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+</tr>
+</table></center></form>
+</td>
+<td>&nbsp;&nbsp;&nbsp;</td>
+<td>
+<center>1c)&nbsp;&nbsp;&nbsp;<input value="Correction" onclick="correction3()" type="button"><br><br>
+ -x - 2 <= -5 <br>
+ <rouge>On met les inconnues à gauche.</rouge><br><br><!--Exercice 1c -->
+ <form name="form3">
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> 
+<select name = 'ex1' style="background-color:rgb(100, 255, 0);"> <option value = 'ex10'></option> <option value = 'ex11'><</option>
+<option value = 'ex12'>></option><option value = 'ex13'><=</option><option value = 'ex14'>>=</option></select>
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> <input style = "text-align: center; background-color:rgb(255, 127, 80)" onfocus='this.value = ""' maxlength="1" size="1"onkeyup="noVirgule(this);"> 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"><br><br>
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> 
+<select name = 'ex1' style="background-color:rgb(100, 255, 0);"> <option value = 'ex10'></option> <option value = 'ex11'><</option>
+<option value = 'ex12'>></option><option value = 'ex13'><=</option><option value = 'ex14'>>=</option></select>
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"><br><br>
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> 
+<select name = 'ex1' style="background-color:rgb(100, 255, 0);"> <option value = 'ex10'></option> <option value = 'ex11'><</option>
+<option value = 'ex12'>></option><option value = 'ex13'><=</option><option value = 'ex14'>>=</option></select>
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"><br><br>
+</center>
+<center><table bgcolor = "lime"  border="0" cellpadding="1" cellspacing="1" >
+<tr>
+	<td><div id="ReponseC1" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	<td><div id="ReponseC2" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	<td><tdroit><div id="ReponseC3" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></tdroit></div></td>
+</tr>
+<tr>
+<td><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="6" height ="6" style ="border :0px solid black"> 
+<g id="RepC1" >
+<circle cx="3" cy="3" r="2" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></td>
+<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="6" height ="6" style ="border :0px solid black"> 
+<g id="RepC2" >
+<circle cx="3" cy="3" r="2" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+<td><tdroit><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="6" height ="6" style ="border :0px solid black"> 
+<g id="RepC3" >
+<circle cx="3" cy="3" r="2" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></tdroit></td>
+</tr>
+<tr>
+	<td><div id="ReponseC4" class="caseReponse1" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	<td><div id="ReponseC5" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	<td><div id="ReponseC6" class="caseReponse1" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+</tr>
+<tr>
+<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="6" height ="6" style ="border :0px solid black"> 
+<g id="RepC4" >
+<circle cx="3" cy="3" r="2" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="6" height ="6" style ="border :0px solid black"> 
+<g id="RepC5" >
+<circle cx="3" cy="3" r="2" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="6" height ="6" style ="border :0px solid black"> 
+<g id="RepC6" >
+<circle cx="3" cy="3" r="2" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+</tr>
+</table></center><br>
+<center><table bgcolor = "aqua"  border="0" cellpadding="0" cellspacing="0" >
+<tr>
+	<td>S = </td>
+	<td><div id="ReponseC7" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	<td><div id="ReponseC8" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	<td>&nbsp;&nbsp;&nbsp;;&nbsp;&nbsp;&nbsp;</td>
+	<td><div id="ReponseC9" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	<td><div id="ReponseC10" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+</tr>
+<tr>
+<td></td>
+<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="6" height ="6" style ="border :0px solid black"> 
+<g id="RepC7" >
+<circle cx="3" cy="3" r="2" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="6" height ="6" style ="border :0px solid black"> 
+<g id="RepC8" >
+<circle cx="3" cy="3" r="2" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+<td></td>
+<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="6" height ="6" style ="border :0px solid black"> 
+<g id="RepC9" >
+<circle cx="3" cy="3" r="2" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="6" height ="6" style ="border :0px solid black"> 
+<g id="RepC10" >
+<circle cx="3" cy="3" r="2" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+</tr>
+</table></center></form>
+</td>
+</tr>
+</table></center><br>
+<center><table bgcolor = "silver"  border="0" cellpadding="5" cellspacing="5" >
+	<tr>
+	<td align="center"><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/Minf.png" alt="Minf.png" id="Minf"></td>
+    <td align="center"><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/Pinf.png" alt="Pinf.png" id="Pinf"></td>
+    <td align="center"><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/Ed.png" alt="Ed.png" id="Ed"></td>
+    <td align="center"><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/Eg.png" alt="Eg.png" id="Eg"></td>
+    <td align="center"><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/Sol.png" alt="Sol.png" id="Sol"></td>
+    <td align="center"><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/Psol.png" alt="Psol.png" id="Psol"></td>
+	</tr>
+	<tr>
+	<td align="center"><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/P8.png" alt="P8.png" id="P8"></td>
+    <td align="center"><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/P3.png" alt="P3.png" id="P3"></td>
+    <td align="center"><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/M2.png" alt="M2.png" id="M2"></td>
+    <td align="center"><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/P6.png" alt="P6.png" id="P6"></td>
+	<td align="center"><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/P1-5.png" alt="P1-5.png" id="P1-5"></td>
+    <td align="center"><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/M5.png" alt="M5.png" id="M5"></td>
+    <td align="center"><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/M3.png" alt="M3.png" id="M3"></td>
+	</tr>
+</table></center><br>
+</form>
+</h3>
+<div id = "Part2">
+<h2><souligne>Exercice N°2 a) b) c):</souligne></h2>
+<h3>
+<center><p class="consigne">Résoudre les inéquations, donner l’écriture des solutions sur un axe (fond vert), puis 
+l’intervalle des solutions (fond bleu).<rouge>On écrit jamais le terme "multiplier" pour ne pas le confondre avec x, 
+parfois on met un point, ici on écrit rien. Si je veux écrire 5 fois x, j'écris 5x. On utilisera / pour l'opérateur diviser. 
+Les symboles d'inéquations seront mis dans les cases vertes et les opérateurs dans les cases rouges.
+Il suffit de glisser les objets sur fond gris dans les cases en pointillé... ////// signifie n'est pas solution.</rouge>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_inequation_cont.html#aide_inequation_cont_2')" type="button"> 
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci. 
+Un point rouge apparait sous les réponses fausses...</rouge>
+</p></center>
+<center><table border="1" cellpadding="1" cellspacing="1" >
+<tr>
+<td>
+<center>2a)&nbsp;&nbsp;&nbsp;<input value="Correction" onclick="correction4()" type="button"><br><br>
+7x + 2 <= 2x - 8 <br>
+ <rouge>On met les inconnues à gauche.</rouge><br><br><!--Exercice 2a -->
+<form name="form4">
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> <input style = "text-align: center; background-color:rgb(255, 127, 80)" onfocus='this.value = ""' maxlength="1" size="1"onkeyup="noVirgule(this);"> 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"> 
+<select name = 'ex1' style="background-color:rgb(100, 255, 0);"> <option value = 'ex10'></option> <option value = 'ex11'><</option>
+<option value = 'ex12'>></option><option value = 'ex13'><=</option><option value = 'ex14'>>=</option></select>
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> <input style = "text-align: center; background-color:rgb(255, 127, 80)" onfocus='this.value = ""' maxlength="1" size="1"onkeyup="noVirgule(this);"> 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"><br><br>
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">  
+<select name = 'ex1' style="background-color:rgb(100, 255, 0);"> <option value = 'ex10'></option> <option value = 'ex11'><</option>
+<option value = 'ex12'>></option><option value = 'ex13'><=</option><option value = 'ex14'>>=</option></select>
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> <br><br>
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> 
+<select name = 'ex1' style="background-color:rgb(100, 255, 0);"> <option value = 'ex10'></option> <option value = 'ex11'><</option>
+<option value = 'ex12'>></option><option value = 'ex13'><=</option><option value = 'ex14'>>=</option></select>
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> <input style = "text-align: center; background-color:rgb(255, 127, 80)" onfocus='this.value = ""' maxlength="1" size="1"onkeyup="noVirgule(this);"> 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"><br><br>
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> 
+<select name = 'ex1' style="background-color:rgb(100, 255, 0);"> <option value = 'ex10'></option> <option value = 'ex11'><</option>
+<option value = 'ex12'>></option><option value = 'ex13'><=</option><option value = 'ex14'>>=</option></select>
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"><br><br>
+</center>
+<center><table bgcolor = "lime"  border="0" cellpadding="1" cellspacing="1" >
+<tr>
+	<td><div id="ReponseD1" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	<td><div id="ReponseD2" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	<td><tdroit><div id="ReponseD3" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></tdroit></div></td>
+</tr>
+<tr>
+<td><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="6" height ="6" style ="border :0px solid black"> 
+<g id="RepD1" >
+<circle cx="3" cy="3" r="2" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></td>
+<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="6" height ="6" style ="border :0px solid black"> 
+<g id="RepD2" >
+<circle cx="3" cy="3" r="2" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+<td><tdroit><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="6" height ="6" style ="border :0px solid black"> 
+<g id="RepD3" >
+<circle cx="3" cy="3" r="2" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></tdroit></td>
+</tr>
+<tr>
+	<td><div id="ReponseD4" class="caseReponse1" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	<td><div id="ReponseD5" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	<td><div id="ReponseD6" class="caseReponse1" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+</tr>
+<tr>
+<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="6" height ="6" style ="border :0px solid black"> 
+<g id="RepD4" >
+<circle cx="3" cy="3" r="2" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="6" height ="6" style ="border :0px solid black"> 
+<g id="RepD5" >
+<circle cx="3" cy="3" r="2" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="6" height ="6" style ="border :0px solid black"> 
+<g id="RepD6" >
+<circle cx="3" cy="3" r="2" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+</tr>
+</table></center><br>
+<center><table bgcolor = "aqua"  border="0" cellpadding="0" cellspacing="0" >
+<tr>
+	<td>S = </td>
+	<td><div id="ReponseD7" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	<td><div id="ReponseD8" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	<td>&nbsp;&nbsp;&nbsp;;&nbsp;&nbsp;&nbsp;</td>
+	<td><div id="ReponseD9" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	<td><div id="ReponseD10" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+</tr>
+<tr>
+<td></td>
+<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="6" height ="6" style ="border :0px solid black"> 
+<g id="RepD7" >
+<circle cx="3" cy="3" r="2" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="6" height ="6" style ="border :0px solid black"> 
+<g id="RepD8" >
+<circle cx="3" cy="3" r="2" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+<td></td>
+<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="6" height ="6" style ="border :0px solid black"> 
+<g id="RepD9" >
+<circle cx="3" cy="3" r="2" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="6" height ="6" style ="border :0px solid black"> 
+<g id="RepD10" >
+<circle cx="3" cy="3" r="2" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+</tr>
+</table></center></form>
+</td>
+<td>&nbsp;&nbsp;&nbsp;</td>
+<td>
+<center>2b)&nbsp;&nbsp;&nbsp;<input value="Correction" onclick="correction5()" type="button"><br><br>
+-3x - 4 < x + 8<br>
+ <rouge>On met les inconnues à gauche.</rouge><br><br><!--Exercice 2b -->
+<form name="form5">
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> <input style = "text-align: center; background-color:rgb(255, 127, 80)" onfocus='this.value = ""' maxlength="1" size="1"onkeyup="noVirgule(this);"> 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);">
+<select name = 'ex1' style="background-color:rgb(100, 255, 0);"> <option value = 'ex10'></option> <option value = 'ex11'><</option>
+<option value = 'ex12'>></option><option value = 'ex13'><=</option><option value = 'ex14'>>=</option></select>
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> <input style = "text-align: center; background-color:rgb(255, 127, 80)" onfocus='this.value = ""' maxlength="1" size="1"onkeyup="noVirgule(this);"> 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"><br><br>
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">  
+<select name = 'ex1' style="background-color:rgb(100, 255, 0);"> <option value = 'ex10'></option> <option value = 'ex11'><</option>
+<option value = 'ex12'>></option><option value = 'ex13'><=</option><option value = 'ex14'>>=</option></select>
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> <br><br>
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> 
+<select name = 'ex1' style="background-color:rgb(100, 255, 0);"> <option value = 'ex10'></option> <option value = 'ex11'><</option>
+<option value = 'ex12'>></option><option value = 'ex13'><=</option><option value = 'ex14'>>=</option></select>
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> <input style = "text-align: center; background-color:rgb(255, 127, 80)" onfocus='this.value = ""' maxlength="1" size="1"onkeyup="noVirgule(this);"> 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"><br><br>
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> 
+<select name = 'ex1' style="background-color:rgb(100, 255, 0);"> <option value = 'ex10'></option> <option value = 'ex11'><</option>
+<option value = 'ex12'>></option><option value = 'ex13'><=</option><option value = 'ex14'>>=</option></select>
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"><br><br>
+</center>
+<center><table bgcolor = "lime"  border="0" cellpadding="1" cellspacing="1" >
+<tr>
+	<td><div id="ReponseE1" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	<td><div id="ReponseE2" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	<td><tdroit><div id="ReponseE3" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></tdroit></div></td>
+</tr>
+<tr>
+<td><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="6" height ="6" style ="border :0px solid black"> 
+<g id="RepE1" >
+<circle cx="3" cy="3" r="2" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></td>
+<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="6" height ="6" style ="border :0px solid black"> 
+<g id="RepE2" >
+<circle cx="3" cy="3" r="2" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+<td><tdroit><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="6" height ="6" style ="border :0px solid black"> 
+<g id="RepE3" >
+<circle cx="3" cy="3" r="2" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></tdroit></td>
+</tr>
+<tr>
+	<td><div id="ReponseE4" class="caseReponse1" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	<td><div id="ReponseE5" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	<td><div id="ReponseE6" class="caseReponse1" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+</tr>
+<tr>
+<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="6" height ="6" style ="border :0px solid black"> 
+<g id="RepE4" >
+<circle cx="3" cy="3" r="2" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="6" height ="6" style ="border :0px solid black"> 
+<g id="RepE5" >
+<circle cx="3" cy="3" r="2" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="6" height ="6" style ="border :0px solid black"> 
+<g id="RepE6" >
+<circle cx="3" cy="3" r="2" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+</tr>
+</table></center><br>
+<center><table bgcolor = "aqua"  border="0" cellpadding="0" cellspacing="0" >
+<tr>
+	<td>S = </td>
+	<td><div id="ReponseE7" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	<td><div id="ReponseE8" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	<td>&nbsp;&nbsp;&nbsp;;&nbsp;&nbsp;&nbsp;</td>
+	<td><div id="ReponseE9" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	<td><div id="ReponseE10" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+</tr>
+<tr>
+<td></td>
+<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="6" height ="6" style ="border :0px solid black"> 
+<g id="RepE7" >
+<circle cx="3" cy="3" r="2" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="6" height ="6" style ="border :0px solid black"> 
+<g id="RepE8" >
+<circle cx="3" cy="3" r="2" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+<td></td>
+<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="6" height ="6" style ="border :0px solid black"> 
+<g id="RepE9" >
+<circle cx="3" cy="3" r="2" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="6" height ="6" style ="border :0px solid black"> 
+<g id="RepE10" >
+<circle cx="3" cy="3" r="2" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+</tr>
+</table></center></form>
+</td>
+<td>&nbsp;&nbsp;&nbsp;</td>
+<td>
+<center>2c)&nbsp;&nbsp;&nbsp; <input value="Correction" onclick="correction6()" type="button"><br><br>
+x + 8 <= 4x - 10<br>
+ <rouge>On met les inconnues à gauche.</rouge><br><br><!--Exercice 2c -->
+<form name="form6">
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> <input style = "text-align: center; background-color:rgb(255, 127, 80)" onfocus='this.value = ""' maxlength="1" size="1"onkeyup="noVirgule(this);"> 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);">
+<select name = 'ex1' style="background-color:rgb(100, 255, 0);"> <option value = 'ex10'></option> <option value = 'ex11'><</option>
+<option value = 'ex12'>></option><option value = 'ex13'><=</option><option value = 'ex14'>>=</option></select>
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> <input style = "text-align: center; background-color:rgb(255, 127, 80)" onfocus='this.value = ""' maxlength="1" size="1"onkeyup="noVirgule(this);"> 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"><br><br>
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">  
+<select name = 'ex1' style="background-color:rgb(100, 255, 0);"> <option value = 'ex10'></option> <option value = 'ex11'><</option>
+<option value = 'ex12'>></option><option value = 'ex13'><=</option><option value = 'ex14'>>=</option></select>
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> <br><br>
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> 
+<select name = 'ex1' style="background-color:rgb(100, 255, 0);"> <option value = 'ex10'></option> <option value = 'ex11'><</option>
+<option value = 'ex12'>></option><option value = 'ex13'><=</option><option value = 'ex14'>>=</option></select>
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> <input style = "text-align: center; background-color:rgb(255, 127, 80)" onfocus='this.value = ""' maxlength="1" size="1"onkeyup="noVirgule(this);"> 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"><br><br>
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> 
+<select name = 'ex1' style="background-color:rgb(100, 255, 0);"> <option value = 'ex10'></option> <option value = 'ex11'><</option>
+<option value = 'ex12'>></option><option value = 'ex13'><=</option><option value = 'ex14'>>=</option></select>
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"><br><br>
+</center>
+<center><table bgcolor = "lime"  border="0" cellpadding="1" cellspacing="1" >
+<tr>
+	<td><div id="ReponseF1" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	<td><div id="ReponseF2" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	<td><tdroit><div id="ReponseF3" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></tdroit></div></td>
+</tr>
+<tr>
+<td><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="6" height ="6" style ="border :0px solid black"> 
+<g id="RepF1" >
+<circle cx="3" cy="3" r="2" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></td>
+<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="6" height ="6" style ="border :0px solid black"> 
+<g id="RepF2" >
+<circle cx="3" cy="3" r="2" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+<td><tdroit><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="6" height ="6" style ="border :0px solid black"> 
+<g id="RepF3" >
+<circle cx="3" cy="3" r="2" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></tdroit></td>
+</tr>
+<tr>
+	<td><div id="ReponseF4" class="caseReponse1" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	<td><div id="ReponseF5" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	<td><div id="ReponseF6" class="caseReponse1" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+</tr>
+<tr>
+<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="6" height ="6" style ="border :0px solid black"> 
+<g id="RepF4" >
+<circle cx="3" cy="3" r="2" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="6" height ="6" style ="border :0px solid black"> 
+<g id="RepF5" >
+<circle cx="3" cy="3" r="2" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="6" height ="6" style ="border :0px solid black"> 
+<g id="RepF6" >
+<circle cx="3" cy="3" r="2" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+</tr>
+</table></center><br>
+<center><table bgcolor = "aqua"  border="0" cellpadding="0" cellspacing="0" >
+<tr>
+	<td>S = </td>
+	<td><div id="ReponseF7" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	<td><div id="ReponseF8" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	<td>&nbsp;&nbsp;&nbsp;;&nbsp;&nbsp;&nbsp;</td>
+	<td><div id="ReponseF9" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	<td><div id="ReponseF10" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+</tr>
+<tr>
+<td></td>
+<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="6" height ="6" style ="border :0px solid black"> 
+<g id="RepF7" >
+<circle cx="3" cy="3" r="2" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="6" height ="6" style ="border :0px solid black"> 
+<g id="RepF8" >
+<circle cx="3" cy="3" r="2" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+<td></td>
+<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="6" height ="6" style ="border :0px solid black"> 
+<g id="RepF9" >
+<circle cx="3" cy="3" r="2" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="6" height ="6" style ="border :0px solid black"> 
+<g id="RepF10" >
+<circle cx="3" cy="3" r="2" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+</tr>
+</table></center></form>
+</td>
+</tr>
+</table></center><br>
+<center><table bgcolor = "silver"  border="0" cellpadding="5" cellspacing="5" >
+	<tr>
+	<td align="center"><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/Minf.png" alt="Minf.png" id="Minf"></td>
+    <td align="center"><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/Pinf.png" alt="Pinf.png" id="Pinf"></td>
+    <td align="center"><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/Ed.png" alt="Ed.png" id="Ed"></td>
+    <td align="center"><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/Eg.png" alt="Eg.png" id="Eg"></td>
+    <td align="center"><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/Sol.png" alt="Sol.png" id="Sol"></td>
+    <td align="center"><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/Psol.png" alt="Psol.png" id="Psol"></td>
+	</tr>
+	<tr>
+	<td align="center"><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/P8.png" alt="P8.png" id="P8"></td>
+    <td align="center"><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/P3.png" alt="P3.png" id="P3"></td>
+    <td align="center"><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/M2.png" alt="M2.png" id="M2"></td>
+    <td align="center"><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/P6.png" alt="P6.png" id="P6"></td>
+	<td align="center"><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/P1-5.png" alt="P1-5.png" id="P1-5"></td>
+    <td align="center"><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/M5.png" alt="M5.png" id="M5"></td>
+    <td align="center"><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/M3.png" alt="M3.png" id="M3"></td>
+	</tr>
+</table></center><br>
+</form>
+</h3>
+<div id = "Part3">
+<h2><souligne>Exercice N°3:</souligne></h2>
+<h3>
+<center><p class="consigne">Soit A(x) = x + 6 - 10(1 + 2x) - (x - 12). Répondre aux questions.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction7()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_inequation_cont.html#aide_inequation_cont_7')" type="button"> 
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci. Un point rouge apparait sous les réponses fausses...</rouge>
+</p></center>
+<center><form name="form7">
+1) Développer, réduire et ordonner A(x)<br><br>
+x + 6 - 10(1 + 2x) - (x - 12) = <br><br>
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> <input style = "text-align: center; background-color:rgb(255, 127, 80)" onfocus='this.value = ""' maxlength="1" size="1"onkeyup="noVirgule(this);"> 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> <input style = "text-align: center; background-color:rgb(255, 127, 80)" onfocus='this.value = ""' maxlength="1" size="1"onkeyup="noVirgule(this);"> 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> <input style = "text-align: center; background-color:rgb(255, 127, 80)" onfocus='this.value = ""' maxlength="1" size="1"onkeyup="noVirgule(this);"> 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> <input style = "text-align: center; background-color:rgb(255, 127, 80)" onfocus='this.value = ""' maxlength="1" size="1"onkeyup="noVirgule(this);"> 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> <input style = "text-align: center; background-color:rgb(255, 127, 80)" onfocus='this.value = ""' maxlength="1" size="1"onkeyup="noVirgule(this);"> 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> = <br><br>
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> <input style = "text-align: center; background-color:rgb(255, 127, 80)" onfocus='this.value = ""' maxlength="1" size="1"onkeyup="noVirgule(this);"> 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> <br>
+<rouge>Ecrire les inconnues en premier (ordonner).</rouge><br><br>
+2) Résoudre l'inéquation A(x) >= -10x - 7.<br>
+<rouge>On laissera les inconnues à gauche.</rouge><br><br>
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> <input style = "text-align: center; background-color:rgb(255, 127, 80)" onfocus='this.value = ""' maxlength="1" size="1"onkeyup="noVirgule(this);"> 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> >= -10x - 7<br><br>
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> <input style = "text-align: center; background-color:rgb(255, 127, 80)" onfocus='this.value = ""' maxlength="1" size="1"onkeyup="noVirgule(this);"> 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"> 
+<select name = 'ex1' style="background-color:rgb(100, 255, 0);"> <option value = 'ex10'></option> <option value = 'ex11'><</option>
+<option value = 'ex12'>></option><option value = 'ex13'><=</option><option value = 'ex14'>>=</option></select>
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> <input style = "text-align: center; background-color:rgb(255, 127, 80)" onfocus='this.value = ""' maxlength="1" size="1"onkeyup="noVirgule(this);"> 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"><br><br>
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> 
+<select name = 'ex1' style="background-color:rgb(100, 255, 0);"> <option value = 'ex10'></option> <option value = 'ex11'><</option>
+<option value = 'ex12'>></option><option value = 'ex13'><=</option><option value = 'ex14'>>=</option></select>
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"><br><br>
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> 
+<select name = 'ex1' style="background-color:rgb(100, 255, 0);"> <option value = 'ex10'></option> <option value = 'ex11'><</option>
+<option value = 'ex12'>></option><option value = 'ex13'><=</option><option value = 'ex14'>>=</option></select>
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> <input style = "text-align: center; background-color:rgb(255, 127, 80)" onfocus='this.value = ""' maxlength="1" size="1"onkeyup="noVirgule(this);"> 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"><br><br>
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> 
+<select name = 'ex1' style="background-color:rgb(100, 255, 0);"> <option value = 'ex10'></option> <option value = 'ex11'><</option>
+<option value = 'ex12'>></option><option value = 'ex13'><=</option><option value = 'ex14'>>=</option></select>
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"><br><br>
+3) Ecrire l'ensemble solution sous la forme d'un intervalle.<br><br>
+<table bgcolor = "aqua"  border="0" cellpadding="0" cellspacing="0" >
+<tr>
+	<td>S = </td>
+	<td><div id="ReponseG7" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	<td><div id="ReponseG8" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	<td>&nbsp;&nbsp;&nbsp;;&nbsp;&nbsp;&nbsp;</td>
+	<td><div id="ReponseG9" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	<td><div id="ReponseG10" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+</tr>
+<tr>
+<td></td>
+<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="6" height ="6" style ="border :0px solid black"> 
+<g id="RepG7" >
+<circle cx="3" cy="3" r="2" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="6" height ="6" style ="border :0px solid black"> 
+<g id="RepG8" >
+<circle cx="3" cy="3" r="2" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+<td></td>
+<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="6" height ="6" style ="border :0px solid black"> 
+<g id="RepG9" >
+<circle cx="3" cy="3" r="2" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="6" height ="6" style ="border :0px solid black"> 
+<g id="RepG10" >
+<circle cx="3" cy="3" r="2" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+</tr>
+</table></form></center>
+<center><table bgcolor = "silver"  border="0" cellpadding="5" cellspacing="5" >
+	<tr>
+	<td align="center"><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/Minf.png" alt="Minf.png" id="Minf"></td>
+    <td align="center"><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/Pinf.png" alt="Pinf.png" id="Pinf"></td>
+    <td align="center"><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/Ed.png" alt="Ed.png" id="Ed"></td>
+    <td align="center"><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/Eg.png" alt="Eg.png" id="Eg"></td>
+    <td align="center"><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/Sol.png" alt="Sol.png" id="Sol"></td>
+    <td align="center"><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/Psol.png" alt="Psol.png" id="Psol"></td>
+	</tr>
+	<tr>
+	<td align="center"><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/P8.png" alt="P8.png" id="P8"></td>
+    <td align="center"><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/P3.png" alt="P3.png" id="P3"></td>
+    <td align="center"><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/M2.png" alt="M2.png" id="M2"></td>
+    <td align="center"><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/P6.png" alt="P6.png" id="P6"></td>
+	<td align="center"><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/P1-5.png" alt="P1-5.png" id="P1-5"></td>
+    <td align="center"><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/M5.png" alt="M5.png" id="M5"></td>
+    <td align="center"><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/M3.png" alt="M3.png" id="M3"></td>
+	</tr>
+</table></center><br>
+</h3>
+<div id = "Part4">
+<h2><souligne>Problème:</souligne></h2>
+<h3>
+<center><p class="consigne">Pour chauffer son pavillon, Monsieur Valentin veut utiliser une pompe à chaleur. Le coût 
+d’installation est de 13 000 € et le coût de fonctionnement est de 450 € par ans.<br>
+Avec un chauffage traditionnel au gaz, l’installation lui revient à 5 000 € pour un coût de fonctionnement de 1 600 € 
+par an.<br>
+Comment Mr Valentin peut-il déterminer le nombre d’années nécessaire pour rentabiliser l’installation de la pompe à 
+chaleur ?
+</p></center>
+<center><p class="consigne"><U>1<sup>ère</sup> partie:</U> Répondre aux questions<br>
+<rouge>Rappels: On écrit jamais le terme "multiplier" pour ne pas le confondre avec x, parfois on met un point, ici on écrit rien. Si je veux écrire 
+5 fois x, j'écris 5x. On utilisera / pour l'opérateur diviser. Les symboles d'inéquations seront mis dans les cases vertes et les opérateurs dans les cases rouges.</rouge>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction8()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_inequation_cont.html#aide_inequation_cont_8')" type="button"> 
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<h3><center><form name="form8">
+1)	Exprimer, en fonction du nombre d’années x d’utilisation, la somme totale dépensée pour le chauffage à l’aide d’une pompe à chaleur. (<rouge>On donnera le résultat sous la forme ax + b</rouge>).<br><br>
+Pour la pompe à chaleur le coût sera de : 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);">&nbsp;
+<input style = "text-align: center; background-color:rgb(255, 127, 80)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);"><br><br>
+2)	Exprimer, en fonction du nombre d’années x d’utilisation, la somme totale dépensée pour le chauffage au gaz. (<rouge>On donnera le résultat sous la forme ax + b</rouge>).<br><br>
+Pour le chauffage au gaz le coût sera de : 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);">&nbsp;
+<input style = "text-align: center; background-color:rgb(255, 127, 80)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);"><br><br>
+3)	Modéliser le problème par une équation.<br>
+<rouge>On respectera l'ordre d'écriture initial.</rouge><br><br>
+Coût du chauffage à l'aide d'une pompe à chaleur <select name = 'ex1' style="background-color:rgb(100, 255, 0);"> <option value = 'ex10'></option> <option value = 'ex11'><</option>
+<option value = 'ex12'>></option><option value = 'ex13'><=</option><option value = 'ex14'>>=</option></select> Coût du chauffage au gaz<br><br>
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);">&nbsp;
+<input style = "text-align: center; background-color:rgb(255, 127, 80)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);">&nbsp;<select name = 'ex1' style="background-color:rgb(100, 255, 0);"> <option value = 'ex10'></option> <option value = 'ex11'><</option>
+<option value = 'ex12'>></option><option value = 'ex13'><=</option><option value = 'ex14'>>=</option></select>&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);">&nbsp;
+<input style = "text-align: center; background-color:rgb(255, 127, 80)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength=8" size="8"onkeyup="noVirgule(this);">&nbsp;<br><br>
+</form></center>
+<center><p class="consigne"><U>2<sup>ème</sup> partie:</U> Répondre aux questions<br>
+<rouge>Rappels: On écrit jamais le terme "multiplier" pour ne pas le confondre avec x, parfois on met un point, ici on écrit rien. Si je veux écrire 
+5 fois x, j'écris 5x. On utilisera / pour l'opérateur diviser. Les symboles d'inéquations seront mis dans les cases vertes et les opérateurs dans les cases rouges.</rouge>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction9()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_inequation_cont.html#aide_inequation_cont_9')" type="button"> 
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<h3><center><form name="form9">
+1)	Résoudre l’inéquation précédente. (Arrondir le résultat au centième)<br><br>
+<rouge> A l'étape suivante, on mettra les x à gauche. </rouge><br><br>
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);">&nbsp;
+<input style = "text-align: center; background-color:rgb(255, 127, 80)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);">&nbsp;<select name = 'ex1' style="background-color:rgb(100, 255, 0);"> <option value = 'ex10'></option> <option value = 'ex11'><</option>
+<option value = 'ex12'>></option><option value = 'ex13'><=</option><option value = 'ex14'>>=</option></select>&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);">&nbsp;
+<input style = "text-align: center; background-color:rgb(255, 127, 80)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);">&nbsp;<br><br>
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);">&nbsp;<select name = 'ex1' style="background-color:rgb(100, 255, 0);"> <option value = 'ex10'></option> <option value = 'ex11'><</option>
+<option value = 'ex12'>></option><option value = 'ex13'><=</option><option value = 'ex14'>>=</option></select>&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);">&nbsp;<br><br>
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);">&nbsp;<select name = 'ex1' style="background-color:rgb(100, 255, 0);"> <option value = 'ex10'></option> <option value = 'ex11'><</option>
+<option value = 'ex12'>></option><option value = 'ex13'><=</option><option value = 'ex14'>>=</option></select>&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);">&nbsp;
+<input style = "text-align: center; background-color:rgb(255, 127, 80)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);">&nbsp;<br><br>
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);">&nbsp;<select name = 'ex1' style="background-color:rgb(100, 255, 0);"> <option value = 'ex10'></option> <option value = 'ex11'><</option>
+<option value = 'ex12'>></option><option value = 'ex13'><=</option><option value = 'ex14'>>=</option></select>&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);">&nbsp;<br>
+<rouge>(Arrondir le résultat au centième.)</rouge><br><br>
+2)	En déduire à partir de combien d’années le chauffage à l’aide de la pompe à chaleur est rentable.<br><br>
+Le chauffage est rentable à partir de la <input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"><sup>ième</sup> année.
+</center></form><br><br>
+</h3>
+<div id = "Part5">
+<h2><souligne>Report des indices:</souligne></h2>
+</div>
+<h3>
+<center><p class="consigne"> Ecrire les indices correspondant à chaque exercice pour obtenir la phrase à envoyer...<br><br> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction10()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_inequation_cont.html#aide_inequation_cont_10')" type="button"> <rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form10">
+<center><table border="2" cellpadding="2" cellspacing="2" >
+<tr>
+<th>&nbsp;&nbsp;Exercices ou problème&nbsp;&nbsp;</th>
+<th>Ex1 a)</th>
+<th>Ex1 b)</th>
+<th>Ex1 c)</th>
+<th>Ex2 a)</th>
+<th>Ex2 b)</th>
+<th>Ex2 c)</th>
+<th>Ex3</th>
+<th>PB <br>1<sup>ère</sup><br> partie</th>
+<th>PB <br>2<sup>ème</sup><br> partie</th>
+</tr>
+<tr>
+<th>&nbsp;&nbsp;Indices&nbsp;&nbsp;</th>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);this.value=this.value.toUpperCase()"></td>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);this.value=this.value.toUpperCase()"></td>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);this.value=this.value.toUpperCase()"></td>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);this.value=this.value.toUpperCase()"></td>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);this.value=this.value.toUpperCase()"></td>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);this.value=this.value.toUpperCase()"></td>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);this.value=this.value.toUpperCase()"></td>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);this.value=this.value.toUpperCase()"></td>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);this.value=this.value.toUpperCase()"></td>
+</tr>
+</table></center></form></h3>
+
+
+
+
+<br><br><br><br><br><br><br>
+
+
+
+
+
+</body>
+</html>

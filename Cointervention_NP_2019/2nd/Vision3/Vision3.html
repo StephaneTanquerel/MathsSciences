@@ -1,0 +1,661 @@
+﻿<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html lang="fr">
+<?xml version="1.0" encoding="utf-8"?> 
+<head>
+ <meta charset="utf-8" />
+        <link rel="stylesheet" href="Style_Vision3.css" />
+  <title>L'analyse des images.</title>
+
+  <script type="text/javascript">
+   
+  function OnDragStart (target, evt)
+    {
+      evt.dataTransfer.effectAllowed = "copy";
+      evt.dataTransfer.setData("IdElement", target.id);
+      return false;
+    } 
+    function OnDropTarget (target, evt) {
+      var id = evt.dataTransfer.getData("IdElement");
+	  evt.dataTransfer.dropEffect = "copy";
+	  target.replaceChild(document.getElementById(id).cloneNode(true), target.childNodes[0]);
+	  evt.preventDefault();
+      return false;  
+    }
+	function OnBadDropTarget(target, evt) {
+      var id = evt.dataTransfer.getData("IdElement");
+      evt.dataTransfer.dropEffect = "copy";
+      //alert("vous ne pouvez pas le déposer ici");
+      evt.preventDefault();
+      return false;  
+    }
+	function OnDropTargetOutils (target, evt){
+    	var image = new Image();
+    	image.src = localStorage.getItem('SrcCarte');
+    	image.id = localStorage.getItem('IdCarte');
+     	target.replaceChild(image, target.childNodes[0]);
+      	evt.preventDefault();
+      	return false;  
+    }
+  
+function OuvrirFenetre(page) 
+	{
+	window.open(page,"popup","scrollbars=yes,left=300,width=400,height=500,");
+	}
+function fermer() { 
+	opener=self; 
+	self.close(); 
+	} 
+  
+function FuncBtnOver(Btn){
+if (Btn.className != 'FuncButtonDown'){Btn.className = 'FuncButtonUp';}
+}
+function FuncBtnOut(Btn){
+Btn.className = 'FuncButton';
+}
+function FuncBtnDown(Btn){
+Btn.className = 'FuncButtonDown';
+}
+function noVirgule(obj)
+{
+obj.value=obj.value.replace(/,/g,'.');
+obj.value=obj.value.replace(/ /g,'');
+}
+
+function correction1(){
+		if (document.form1.elements[0].value == "ex11") {document.form1.elements[0].style.color ="black"}
+		else {document.form1.elements[0].style.color ="red"};
+		if (document.form1.elements[1].value == "ex13") {document.form1.elements[1].style.color ="black"}
+		else {document.form1.elements[1].style.color ="red"};
+		if (document.form1.elements[2].value == "ex12") {document.form1.elements[2].style.color ="black"}
+		else {document.form1.elements[2].style.color ="red"};
+		if (document.form1.elements[3].value == "ex14") {document.form1.elements[3].style.color ="black"}
+		else {document.form1.elements[3].style.color ="red"};
+		if ((document.form1.elements[0].value == "ex11") && (document.form1.elements[1].value == "ex13")
+		&& (document.form1.elements[2].value == "ex12") && (document.form1.elements[3].value == "ex14")){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction2(){
+		if (document.form2.elements[0].value == 2) {document.form2.elements[0].style.color ="black"}
+		else {document.form2.elements[0].style.color ="red"};
+		if (document.form2.elements[1].value == 0) {document.form2.elements[1].style.color ="black"}
+		else {document.form2.elements[1].style.color ="red"};
+		if (document.form2.elements[2].value == 0) {document.form2.elements[2].style.color ="black"}
+		else {document.form2.elements[2].style.color ="red"};
+		if (document.form2.elements[3].value == 0) {document.form2.elements[3].style.color ="black"}
+		else {document.form2.elements[3].style.color ="red"};
+		if (document.form2.elements[4].value == 0) {document.form2.elements[4].style.color ="black"}
+		else {document.form2.elements[4].style.color ="red"};
+		if (document.form2.elements[5].value == 0) {document.form2.elements[5].style.color ="black"}
+		else {document.form2.elements[5].style.color ="red"};
+		if (document.form2.elements[6].value == 0) {document.form2.elements[6].style.color ="black"}
+		else {document.form2.elements[6].style.color ="red"};
+		if (document.form2.elements[7].value == 0) {document.form2.elements[7].style.color ="black"}
+		else {document.form2.elements[7].style.color ="red"};
+		if (document.form2.elements[8].value == 0) {document.form2.elements[8].style.color ="black"}
+		else {document.form2.elements[8].style.color ="red"};
+		if (document.form2.elements[9].value == 0) {document.form2.elements[9].style.color ="black"}
+		else {document.form2.elements[9].style.color ="red"};
+		if (document.form2.elements[10].value == 0) {document.form2.elements[10].style.color ="black"}
+		else {document.form2.elements[10].style.color ="red"};
+		if (document.form2.elements[11].value == 0) {document.form2.elements[11].style.color ="black"}
+		else {document.form2.elements[11].style.color ="red"};
+		if (document.form2.elements[12].value == 0) {document.form2.elements[12].style.color ="black"}
+		else {document.form2.elements[12].style.color ="red"};
+		if (document.form2.elements[13].value == 2000000000000) {document.form2.elements[13].style.color ="black"}
+		else {document.form2.elements[13].style.color ="red"};
+		if (document.form2.elements[14].value == 2) {document.form2.elements[14].style.color ="black"}
+		else {document.form2.elements[14].style.color ="red"};
+		if (document.form2.elements[15].value == 12) {document.form2.elements[15].style.color ="black"}
+		else {document.form2.elements[15].style.color ="red"};
+		if ((document.form2.elements[0].value == 2) && (document.form2.elements[1].value == 0)
+		&& (document.form2.elements[2].value == 0) && (document.form2.elements[3].value == 0) 
+		&& (document.form2.elements[4].value == 0) && (document.form2.elements[5].value == 0)
+		&& (document.form2.elements[6].value == 0) && (document.form2.elements[7].value == 0) 
+		&& (document.form2.elements[8].value == 0) && (document.form2.elements[9].value == 0) 
+		&& (document.form2.elements[10].value == 0) && (document.form2.elements[11].value == 0)
+		&& (document.form2.elements[12].value == 0) && (document.form2.elements[13].value == 2000000000000)
+		&& (document.form2.elements[14].value == 2) && (document.form2.elements[15].value == 12)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction3(){
+		if (document.form3.elements[0].value == 6.62) {document.form3.elements[0].style.color ="black"}
+		else {document.form3.elements[0].style.color ="red"};
+		if (document.form3.elements[1].value == -34) {document.form3.elements[1].style.color ="black"}
+		else {document.form3.elements[1].style.color ="red"};
+		if (document.form3.elements[2].value == 2) {document.form3.elements[2].style.color ="black"}
+		else {document.form3.elements[2].style.color ="red"};
+		if (document.form3.elements[3].value == 12) {document.form3.elements[3].style.color ="black"}
+		else {document.form3.elements[3].style.color ="red"};
+		if (document.form3.elements[4].value == 1.324) {document.form3.elements[4].style.color ="black"}
+		else {document.form3.elements[4].style.color ="red"};
+		if (document.form3.elements[5].value == -21) {document.form3.elements[5].style.color ="black"}
+		else {document.form3.elements[5].style.color ="red"};
+		if ((document.form3.elements[0].value == 6.62) && (document.form3.elements[1].value == -34)
+		&& (document.form3.elements[2].value == 2) && (document.form3.elements[3].value == 12) 
+		&& (document.form3.elements[4].value == 1.324) && (document.form3.elements[5].value == -21)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}		
+function correction4(){
+		if (document.form4.elements[0].value == 0) {document.form4.elements[0].style.color ="black"}
+		else {document.form4.elements[0].style.color ="red"};
+		if (document.form4.elements[1].value == 0) {document.form4.elements[1].style.color ="black"}
+		else {document.form4.elements[1].style.color ="red"};
+		if (document.form4.elements[2].value == 0) {document.form4.elements[2].style.color ="black"}
+		else {document.form4.elements[2].style.color ="red"};
+		if (document.form4.elements[3].value == 0) {document.form4.elements[3].style.color ="black"}
+		else {document.form4.elements[3].style.color ="red"};
+		if (document.form4.elements[4].value == 0) {document.form4.elements[4].style.color ="black"}
+		else {document.form4.elements[4].style.color ="red"};
+		if (document.form4.elements[5].value == 0) {document.form4.elements[5].style.color ="black"}
+		else {document.form4.elements[5].style.color ="red"};
+		if (document.form4.elements[6].value == 0) {document.form4.elements[6].style.color ="black"}
+		else {document.form4.elements[6].style.color ="red"};
+		if (document.form4.elements[7].value == 4) {document.form4.elements[7].style.color ="black"}
+		else {document.form4.elements[7].style.color ="red"};
+		if (document.form4.elements[8].value == 5) {document.form4.elements[8].style.color ="black"}
+		else {document.form4.elements[8].style.color ="red"};
+		if (document.form4.elements[9].value == 0) {document.form4.elements[9].style.color ="black"}
+		else {document.form4.elements[9].style.color ="red"};
+		if (document.form4.elements[10].value == "") {document.form4.elements[10].style.color ="black"}
+		else {document.form4.elements[10].style.color ="red"};
+		if (document.form4.elements[11].value == "") {document.form4.elements[11].style.color ="black"}
+		else {document.form4.elements[11].style.color ="red"};
+		if (document.form4.elements[12].value == "") {document.form4.elements[12].style.color ="black"}
+		else {document.form4.elements[12].style.color ="red"};
+		if (document.form4.elements[13].value == 0.00000045) {document.form4.elements[13].style.color ="black"}
+		else {document.form4.elements[13].style.color ="red"};
+		if (document.form4.elements[14].value == 4.5) {document.form4.elements[14].style.color ="black"}
+		else {document.form4.elements[14].style.color ="red"};
+		if (document.form4.elements[15].value == -7) {document.form4.elements[15].style.color ="black"}
+		else {document.form4.elements[15].style.color ="red"};
+		if (document.form4.elements[16].value == 3) {document.form4.elements[16].style.color ="black"}
+		else {document.form4.elements[16].style.color ="red"};
+		if (document.form4.elements[17].value == 8) {document.form4.elements[17].style.color ="black"}
+		else {document.form4.elements[17].style.color ="red"};
+		if ((document.form4.elements[0].value == 0) && (document.form4.elements[1].value == 0)
+		&& (document.form4.elements[2].value == 0) && (document.form4.elements[3].value == 0)
+		&& (document.form4.elements[4].value == 0) && (document.form4.elements[5].value == 0)
+		&& (document.form4.elements[6].value == 0) && (document.form4.elements[7].value == 4)
+		&& (document.form4.elements[8].value == 5) && (document.form4.elements[9].value == 0)
+		&& (document.form4.elements[10].value == "") && (document.form4.elements[11].value == "")
+		&& (document.form4.elements[12].value == "") && (document.form4.elements[13].value == 0.00000045)
+		&& (document.form4.elements[14].value == 4.5) && (document.form4.elements[15].value == -7)
+		&& (document.form4.elements[16].value == 3) && (document.form4.elements[17].value == 8)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}		
+function correction5(){
+		if (document.form5.elements[0].value == 6.62) {document.form5.elements[0].style.color ="black"}
+		else {document.form5.elements[0].style.color ="red"};
+		if (document.form5.elements[1].value == -34) {document.form5.elements[1].style.color ="black"}
+		else {document.form5.elements[1].style.color ="red"};
+		if (document.form5.elements[2].value == 3) {document.form5.elements[2].style.color ="black"}
+		else {document.form5.elements[2].style.color ="red"};
+		if (document.form5.elements[3].value == 8) {document.form5.elements[3].style.color ="black"}
+		else {document.form5.elements[3].style.color ="red"};
+		if (document.form5.elements[4].value == 4.5) {document.form5.elements[4].style.color ="black"}
+		else {document.form5.elements[4].style.color ="red"};
+		if (document.form5.elements[5].value == -7) {document.form5.elements[5].style.color ="black"}
+		else {document.form5.elements[5].style.color ="red"};
+		if (document.form5.elements[6].value == 4.41) {document.form5.elements[6].style.color ="black"}
+		else {document.form5.elements[6].style.color ="red"};
+		if (document.form5.elements[7].value == -19) {document.form5.elements[7].style.color ="black"}
+		else {document.form5.elements[7].style.color ="red"};
+		if ((document.form5.elements[0].value == 6.62) && (document.form5.elements[1].value == -34)
+		&& (document.form5.elements[2].value == 3) && (document.form5.elements[3].value == 8)
+		&& (document.form5.elements[4].value == 4.5) && (document.form5.elements[5].value == -7)
+		&& (document.form5.elements[6].value == 4.41) && (document.form5.elements[7].value == -19)){
+			alert("Bien, vous venez de terminer la leçon.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}	
+		
+
+function voir1() //Faire tourner le disque
+{
+Newton.style.display = "block";
+Disque.style.display = "none";
+tourne = "debut";
+}
+function change() // Accélerer le disque
+{
+Newton.style.display = "none";
+Disque.style.display = "block";
+}
+function cache1() //Arrêter le disque
+{
+Newton.style.display = "block";
+Disque.style.display = "none";
+}
+
+function cache()
+{
+Disque.style.display = "none";
+affichage_couleur();
+}	
+  </script>
+  
+</head>
+<body onload="cache()" ondragover="return false" ondrop="OnBadDropTarget(this, event);" >
+<header>L'analyse des images.
+<h1>Auteurs: Rita SOUDANT (STMS) et Daniel GENELLE (Maths-Sciences) &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(Optimisé pour Mozilla Firefox.)&nbsp;&nbsp;
+	<div id="fermer"><input value="Fermer cette feuille de cours en action." onclick="window.close()"  type="button"></div>
+	</h1 >
+</header>
+
+<center><p class="consigne">Pour pouvoir lire les mots de vocabulaire cachés (fond coloré), il suffit de passer la souris sur le mot.<br>
+</center></p>
+<br>
+<center><div id = "Part0">
+<h2><souligne>Sommaire</souligne></h2>
+</div></center>
+<h3>
+<sommaire><a href= "Vision3.html#Part1">Les objectifs.</a></sommaire><br>
+<sommaire><a href= "Vision3.html#Part2">Activité 1: Recomposition de la lumière .</a></sommaire><br>
+<sommaire1><a href= "Vision3.html#Part3">La synthèse des couleurs : synthèse additive.</a></sommaire1><br>
+<sommaire1><a href= "Vision3.html#Part4">La synthèse des couleurs : synthèse soustractive.</a></sommaire1><br>
+<sommaire><a href= "Vision3.html#Part5">Activité 2: Le mécanisme de la vision.</a></sommaire><br>
+<sommaire><a href= "Vision3.html#Part6">Activité 3: L’œil et la lumière.</a></sommaire><br>
+<sommaire><a href= "Vision3.html#Part7">Activité 4: Les maladies de la vision.</a></sommaire><br>
+</h3><br>
+<div id = "Part1">
+<h2><souligne>Les objectifs.</souligne></h2>
+</div>
+<h3>
+<vert>Vous devez être capable de:<br><br>
+-	Annoter un schéma de la rétine.<ve>
+-	Expliquer l’origine de l’influx nerveux visuel (rôle des cellules rétiniennes) et sa transmission au cerveau.<br>
+-	Présenter la cataracte et la DMLA.<br>
+-	Savoir que trois lumières monochromatiques suffisent pour créer toutes les couleurs.<br>
+-	Savoir que l’œil réalise une synthèse additive.<br>
+-	Savoir que la couleur d’un objet dépend de la composition spectrale de l’éclairage.</vert><br><br>
+<u>Situation professionnelle :</u><br>
+Vous travaillez comme auxiliaire de soins. Vous vous occupez des usagers admis récemment. L’infirmière vous demande 
+de porter une attention toute particulière à Manon qui souffre d’un trouble visuel. Elle a du mal à se repérer dans 
+l’établissement. Vous vous interrogez sur le rôle de notre cerveau concernant la perception des images.
+</h3>
+<center><sommaire><a href= "Vision3.html#Part0">Retour au sommaire</a></sommaire><br></center>
+<div id = "Part2">
+<h2><souligne>Activité 1 : Recomposition de la lumière :</souligne></h2>
+</div>
+<h3>
+La recomposition de la lumière peut se faire grâce au phénomène de la persistance rétinienne.<br>
+Un disque de Newton formé de secteurs colorés (rouge, orange, …, violet) est entrainé par un moteur. Lorsque la 
+vitesse est importante, notre œil ne distingue plus les couleurs. Les couleurs se superposent en raison de l’effet de 
+la persistance rétinienne. Le disque apparait <span class="rouge">blanc</span>.<br>
+La superposition de radiations colorées permet de recomposer la lumière blanche.<br><br>
+<center><rouge>Commence par faire tourner le disque, puis accélère le et enfin tu pourras l'arrêter.</rouge></center><br>
+<center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="500" height ="500" style ="border :1px solid black"> 
+<g id="Newton" class ="FuncButton">
+<path d="M 250,250 L 80,80 M 80,80 A 250 250 0 0 1 300,15 L 250,250 Z" stroke ="black" ;  stroke-width = "0" ;  fill = "red"/>
+<path d="M 250,250 L 80,80 M 80,80 A 250 250 0 0 1 300,15 L 250,250 Z"  transform ="rotate(51.5,250,250)" stroke ="black" ;  stroke-width = "0" ;  fill = "darkviolet"/>
+<path d="M 250,250 L 80,80 M 80,80 A 250 250 0 0 1 300,15 L 250,250 Z"  transform ="rotate(103,250,250)" stroke ="black" ;  stroke-width = "0" ;  fill = "mediumblue"/>
+<path d="M 250,250 L 80,80 M 80,80 A 250 250 0 0 1 300,15 L 250,250 Z"  transform ="rotate(154.5,250,250)" stroke ="black" ;  stroke-width = "0" ;  fill = "deepskyblue"/>
+<path d="M 250,250 L 80,80 M 80,80 A 250 250 0 0 1 300,15 L 250,250 Z"  transform ="rotate(206,250,250)" stroke ="black" ;  stroke-width = "0" ;  fill = "lime"/>
+<path d="M 250,250 L 80,80 M 80,80 A 250 250 0 0 1 300,15 L 250,250 Z"  transform ="rotate(257.5,250,250)" stroke ="black" ;  stroke-width = "0" ;  fill = "yellow"/>
+<path d="M 250,250 L 80,80 M 80,80 A 250 250 0 0 1 300,15 L 250,250 Z"  transform ="rotate(309,250,250)" stroke ="black" ;  stroke-width = "0" ;  fill = "darkgoldenrod"/>
+<animateTransform attributeName="transform"  type="rotate" from="0,250,250" to = "360,250,250" begin="Debut.click" end="Accelerer.click ; Arreter.click" repeatCount="indefinite" dur="0.01s"   />
+</g>
+<g id="Disque" class ="FuncButton">
+<path d="M 250,250 L 80,80 M 80,80 A 250 250 0 0 1 300,15 L 250,250 Z" 	stroke ="black" ;  stroke-width = "0" ;  fill = "white"/>
+<path d="M 250,250 L 80,80 M 80,80 A 250 250 0 0 1 300,15 L 250,250 Z"  transform ="rotate(51.5,250,250)" stroke ="black" ;  stroke-width = "0" ;  fill = "ghostwhite"/>
+<path d="M 250,250 L 80,80 M 80,80 A 250 250 0 0 1 300,15 L 250,250 Z"  transform ="rotate(103,250,250)" stroke ="black" ;  stroke-width = "0" ;  fill = "white"/>
+<path d="M 250,250 L 80,80 M 80,80 A 250 250 0 0 1 300,15 L 250,250 Z"  transform ="rotate(154.5,250,250)" stroke ="black" ;  stroke-width = "0" ;  fill = "ghostwhite"/>
+<path d="M 250,250 L 80,80 M 80,80 A 250 250 0 0 1 300,15 L 250,250 Z"  transform ="rotate(206,250,250)" stroke ="black" ;  stroke-width = "0" ;  fill = "white"/>
+<path d="M 250,250 L 80,80 M 80,80 A 250 250 0 0 1 300,15 L 250,250 Z"  transform ="rotate(257.5,250,250)" stroke ="black" ;  stroke-width = "0" ;  fill = "ghostwhite"/>
+<path d="M 250,250 L 80,80 M 80,80 A 250 250 0 0 1 300,15 L 250,250 Z"  transform ="rotate(309,250,250)" stroke ="black" ;  stroke-width = "0" ;  fill = "white"/>
+<animateTransform attributeName="transform"  type="rotate" from="0,250,250" to = "360,250,250" begin="Accelerer.click" end="Arreter.click" repeatCount="indefinite" dur="0.01s"   />
+</g>
+
+</svg><br>
+<input value="Faire touner le disque" onclick="voir 1()" type="button" id="Debut">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Accélérer le disque" onclick="change()" type="button" id="Accelerer">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Arrêter le disque" onclick="cache1()" type="button" id="Arreter">
+</center><br><br>
+</h3>
+<center><sommaire><a href= "Vision3.html#Part0">Retour au sommaire</a></sommaire><br></br></center>
+<div id = "Part3">
+<h2><souligne2>La synthèse des couleurs : synthèse additive.</souligne2></h2>
+</div>
+<h3>
+Il s’agit d’un mélange de couleurs par addition de lumière. Le principe de la synthèse additive des couleurs consiste 
+à reconstituer l'apparence de toute couleur visible pour un œil humain, par l'addition de lumières provenant de trois 
+sources monochromatiques selon des proportions bien choisies. Ce principe de composition des couleurs est utilisé dans 
+le traitement électronique de l’image pour les écrans de télévision, les écrans d’ordinateur et les vidéoprojecteurs.<br>
+Le physicien britannique Thomas YOUNG (1773-1829) <img draggable="false" ; src="images/Young.JPG" alt="Young.JPG" id="Young"> a fait le contraire de Newton. Il a recomposé la lumière en faisant 
+converger les six couleurs du spectre et a obtenu la lumière blanche. Il a également démontré que les six couleurs du 
+spectre pouvaient être réduites à trois. Avec ces trois couleurs il a pu recomposer la lumière blanche et en les 
+mélangeant deux par deux, il a obtenu les trois autres. C'est ainsi qu'on a différencié les couleurs <span class="rouge">primaires</span> des 
+couleurs <span class="rouge">secondaires</span>.<br>
+Pour réaliser cette expérience, il faut projeter dans l’obscurité sur un écran trois faisceaux de lumière colorée, 
+rouge, vert et bleu, à l’aide de trois spots colorés. Ainsi, l’expérience ci-dessous montre que: La superposition du 
+rouge, du vert et du bleu permet la recomposition de la lumière blanche. Les trois couleurs primaires sont: <span class="rouge">rouge, 
+vert, bleu</span>. Les trois couleurs secondaires sont <span class="rouge">jaune, magenta et cyan</span>, elles sont obtenues par synthèse additive de 
+deux couleurs primaires.<br><br>
+<center><table border="1" cellpadding="5" cellspacing="5" >
+<tr>
+<td align="center"><img draggable="false" ; src="images/Couleurs1.JPG" alt="Couleurs1.JPG" id="Couleurs1"></td>
+<td align="center"><grand>Rouge + vert = <span class="rouge">jaune</span><br>
+Rouge + bleu = <span class="rouge">magenta</span><br>
+Vert + bleu = <span class="rouge">cyan</span><br>
+Rouge + vert + bleu = <span class="rouge">blanc</span></grand></td>
+</tr>
+</table></center><br><br>
+<rouge>Il est possible d'observer ce phénomène en utilisant les projecteurs ci-dessous. Il sont éteints, on peut les allumer 
+en déplaçant les curseurs vers la droite. Pour observer la synthèse additive des couleurs, il faut les mettre un par un 
+en pleine puissance , puis deux par deux et enfin les trois en même temps. Les couleurs RGB affichent 0 lorsqu'ils 
+sont éteints et 255 lorsqu'ils sont en pleine puissance. On peut obtenir toutes les couleurs en prenant des valeurs intermédiaires.<br>
+Le code RGB qui signifie Red Green Blue (Rouge Vert Bleu) est affiché en dessous.</rouge><br><br>
+
+<center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="500" height ="500" style ="border :1px solid black"> 
+<rect x="0" y="0" width="500" height="500"   stroke ="black" ;  stroke-width = "1" ;  fill = "black"/>
+<g id="VisionR" class ="FuncButton">
+<rect x="30" y="30" width="100" height="100"  rx = '20' ry = '10' stroke ="gray" ;  stroke-width = "5" ;  fill = "red" id="ProjoR"/>
+<path d="M 10,50 L 30,35 L 30,125 L 10,105 L 10,50 Z" 	stroke ="gray" ;  stroke-width = "0" ;  fill = "gray"/>
+</g>
+<g id="VisionB" class ="FuncButton">
+<rect x="370" y="30" width="100" height="100"  rx = '20' ry = '10' stroke ="gray" ;  stroke-width = "5" ;  fill = "blue" id="ProjoB"/>
+<path d="M 490,50 L 470,35 L 470,125 L 490,105 L 490,50 Z" 	stroke ="gray" ;  stroke-width = "0" ;  fill = "gray"/>
+</g>
+<g id = "VisionV" >
+<rect x="200" y="370" width="100" height="100"  rx = '20' ry = '10' stroke ="gray" ;  stroke-width = "5" ;  fill = "green" id="ProjoV" />
+<path d="M 210,470 L 220,490 L 280,490 L 290,470 L 210,470  Z" 	stroke ="gray" ;  stroke-width = "0" ;  fill = "gray"/>
+</g>
+<circle cx="250" cy="220" r="100"  stroke ="gray" ;  stroke-width = "5" ;  fill = " rgb(255,255,255)" id = "roue"/>
+</svg></center><br><br>
+<form>
+<center><table border="0" cellpadding="5" cellspacing="5" >
+<tr>
+<td align="center"><label>Projecteur <rouge1>rouge</rouge1> éteint --> 0</label></td>
+<td align="center"><input type = 'range' min = '0' max = '255' step = '1' value='0' id="Rge"></td>
+<td align="center">255 <-- Projecteur <rouge1>rouge</rouge1> pleine puissance</td>
+</tr>
+<tr>
+<td align="center"><label>Projecteur <vert>vert</vert> éteint --> 0</label></td>
+<td align="center"><input type = 'range' min = '0' max = '255' step = '1' value='0' id="Vrt" ></td>
+<td align="center">255 <-- Projecteur <vert>vert</vert> pleine puissance</td>
+</tr>
+<tr>
+<td align="center"><label>Projecteur <bleu>bleu</bleu> éteint --> 0</label></td>
+<td align="center"><input type = 'range' min = '0' max = '255' step = '1' value='0' id="Blu" ></td>
+<td align="center">255 <-- Projecteur <bleu>bleu</bleu> pleine puissance</td>
+</tr>
+</table>
+<rouge>(Après avoir cliqué sur le curseur, on peut le déplacer à l'aides des flèches du clavier.)</rouge><br><br>
+	<label>Le code RGB de cette couleur est:</label><input type ="text" id = "rvb" readonly />
+</form></center><br><br>
+<script>
+// appel de la fonction JS  affichage_couleur lors du changement sur l'un des trois curseurs
+document.querySelector('#Rge').onchange = affichage_couleur ; 
+document.querySelector('#Vrt').onchange = affichage_couleur ; 
+document.querySelector('#Blu').onchange = affichage_couleur ;
+
+function affichage_couleur() 
+{
+	var vrouge = document.querySelector('#Rge').value ; 
+	var vvert = document.querySelector('#Vrt').value ; 
+	var vbleu =  document.querySelector('#Blu').value ; 
+	var vprojov = 'rgb(' + '0,' + vvert + ',0'  +')'; 
+	var vprojor = 'rgb(' + vrouge + ',' + '0' + ',' + '0'  +')'; 
+	var vprojob = 'rgb(' + '0' + ',' + '0' + ',' + vbleu  +')';
+	var vcouleur = 'rgb(' + vrouge + ',' + vvert + ',' + vbleu +')'; 
+	 
+	roue.setAttribute("fill", vcouleur);
+	ProjoV.setAttribute("fill", vprojov);
+	ProjoR.setAttribute("fill", vprojor);
+	ProjoB.setAttribute("fill", vprojob);
+	document.querySelector('#rvb').value = vcouleur ; 
+	
+} // fin fonction 
+</script>
+On parle de <span class="rouge">synthèse additive</span> lorsque l’on superpose des couleurs primaires.<br>
+Les trois lumières monochromatiques <span class="rouge">rouges</span>, <span class="rouge">bleues</span> et <span class="rouge">vertes</span> 
+appelées <span class="rouge">couleurs primaires</span> suffisent pour créer toutes les couleurs.<br>
+Les trois couleurs <span class="rouge">jaune</span>, <span class="rouge">magenta</span> et <span class="rouge">cyan</span> 
+sont appelées <span class="rouge">couleurs secondaires</span>.<br>
+Des couples de couleurs sont complémentaires lorsqu’ils donnent du blanc (bleu + jaune, rouge + cyan, vert + magenta).<br>
+Cette technique de restitution des couleurs est utilisée sur les écrans qui entourent nos vies.<br><br>
+<center><table border="0" cellpadding="5" cellspacing="5" >
+<tr>
+<td align="center"><img draggable="false" ; src="images/Pixel1.JPG" alt="Pixel1.JPG" id="Pixel1"></td>
+<td align="center">A partir des couleurs primaires, on peut obtenir <br>une image grâce à la modulation en intensité <br>
+lumineuse des émetteurs de lumières <br>colorées  rouges, vertes et bleus.<br><br>
+<img draggable="false" ; src="images/Fleche.JPG" alt="Fleche.JPG" id="Fleche"></td>
+<td align="center"><img draggable="false" ; src="images/Pixel2.JPG" alt="Pixel2.JPG" id="Pixel2"></td>
+</tr>
+</table><br><br>
+L'image ci-dessous montre l'état des trois lampes des pixels en fonction de la couleur affichée:<br><br>
+<center><img draggable="false" ; src="images/Pixel3.JPG" alt="Pixel3.JPG" id="Pixel3"></center>
+</h3>
+<center><sommaire><a href= "Vision3.html#Part0">Retour au sommaire</a></sommaire><br></br></center>
+<div id = "Part4">
+<h2><souligne2>La synthèse des couleurs : synthèse soustractive.</souligne2></h2>
+</div>
+<h3>
+Il s’agit d’un mélange de couleurs par soustraction de lumière. Ce principe est utilisé en imprimerie, en peinture, 
+en photographie et dans l'art du vitrail où l’on utilise que des pigments comme matière première.<br>
+La lumière blanche qui traverse le filtre coloré prend la couleur de ce filtre. Le filtre a absorbé les autres 
+lumières colorées qui forment la lumière blanche. Un filtre coloré permet d’obtenir une lumière colorée à partir de 
+la lumière blanche. En effet, un filtre laisse passer certaines lumières colorées et absorbe les autres.<br>
+<u>Attention :</u> En synthèse soustractive, les couleurs primaires sont le cyan, le magenta et le jaune.  C’est le 
+contraire de la synthèse additive. Rouge, bleu et vert sont alors secondaires.<br><br>
+<center><table border="1" cellpadding="5" cellspacing="5" >
+<tr>
+<td align="center"><img draggable="false" ; src="images/Couleurs2.JPG" alt="Couleurs2.JPG" id="Couleurs2"></td>
+<td align="center"><grand>Jaune + cyan = <span class="rouge">vert</span><br>
+Cyan + magenta = <span class="rouge">bleu</span><br>
+Magenta + jaune = <span class="rouge">rouge</span><br>
+Jaune + cyan + magenta = <span class="rouge">noir</span></grand></td>
+</tr>
+</table></center><br><br>
+Les images ci-dessous sont des captures d’écran faites à partir du logiciel de Serge LAGIER Optikos ver 1.1.0 
+(couleurs des objets, filtres colorés).<br>
+<a href="http://www.sciences-edu.net/default.htm" title="www.sciences-edu-net" target="_blank">www.sciences-edu-net/default.htm</a><br><br>
+<center><img draggable="false" ; src="images/Image2.JPG" alt="Image2.JPG" id="Image2"></center>
+On observe sur l’écran une lumière blanche par superposition des trois couleurs primaires (additives) qui 
+correspondent aux trois flèches. La figure de droite représente le spectre correspondant.<br><br>
+<center><img draggable="false" ; src="images/Image2.JPG" alt="Image2.JPG" id="Image2"></center>
+Si on ajoute un filtre de couleur blanche, il ne se passe rien.<br><br>
+Observons ce qui se passe avec des filtres de couleurs secondaires (soustractives).<br><br>
+Avec le filtre bleu on ne voit que la radiation bleue, avec le rouge on ne voit que la radiation rouge et ainsi de 
+suite. <br><br>
+<center><img draggable="false" ; src="images/Image3.JPG" alt="Image3.JPG" id="Image3"></center><br>
+<center><img draggable="false" ; src="images/Image4.JPG" alt="Image4.JPG" id="Image4"></center><br>
+<center><img draggable="false" ; src="images/Image5.JPG" alt="Image5.JPG" id="Image5"></center><br><br>
+Si on utilise des filtres de couleurs primaires (soustractives), avec un filtre magenta, on voit du magenta car il 
+laisse passer le rouge et le bleu qui le composent, etc…<br><br>
+<center><img draggable="false" ; src="images/Image6.JPG" alt="Image6.JPG" id="Image6"></center><br>
+<center><img draggable="false" ; src="images/Image7.JPG" alt="Image7.JPG" id="Image7"></center><br>
+<center><img draggable="false" ; src="images/Image8.JPG" alt="Image8.JPG" id="Image8"></center><br><br>
+Combinons maintenant deux filtres de couleurs primaires.<br><br>
+<center><img draggable="false" ; src="images/Image9.JPG" alt="Image9.JPG" id="Image9"></center><br>
+Lorsqu’ils sont combinés, le magenta absorbe le vert et le jaune absorbe le bleu.<br><br>
+<center><img draggable="false" ; src="images/Image10.JPG" alt="Image10.JPG" id="Image10"></center><br>
+<center><img draggable="false" ; src="images/Image11.JPG" alt="Image11.JPG" id="Image11"></center><br>
+<center><img draggable="false" ; src="images/Image12.JPG" alt="Image12.JPG" id="Image12"></center><br><br>
+Si on dispose trois filtres primaires (synthèse soustractive), les trois filtres suppriment chacun une couleur 
+secondaire (synthèse soustractive). L’écran devient noir.<br><br>
+Des couleurs sont complémentaires lorsque leur combinaison donne du noir. Par exemple :
+le magenta et le vert, le jaune et le bleu, le cyan et rouge  donnent du noir. Un filtre absorbe sa couleur 
+<span class="rouge">complémentaire</span>.<br><br>
+L’impression couleur sur papier utilise la synthèse <span class="rouge">soustractive</span> des couleurs.<br>
+Le terme <span class="rouge">soustractif</span> vient du fait qu’un objet coloré absorbe une partie de la lumière incidente. 
+Il <span class="rouge">soustrait</span> donc une partie du spectre lumineux de celle-ci.<br>
+Un objet coloré diffuse le rayonnement correspondant à sa propre <span class="rouge">couleur</span> à condition qu’il soit éclairé par de la 
+lumière contenant cette <span class="rouge">couleur</span>. La couleur d’un objet dépend donc de la <span class="rouge">composition</span> 
+spectrale de l’éclairage.<br><br>
+De l’ordinateur (RVB rouge, vert et bleu) à l’imprimante (CMJN cyan, magenta, jaune et noir).<br><br>
+<center><img draggable="false" ; src="images/Imprime.JPG" alt="Imprime.JPG" id="Imprime"></center><br><br>
+<center><table border="0" cellpadding="5" cellspacing="5" >
+<tr>
+<td align="center"><img draggable="false" ; src="images/Couleurs1.JPG" alt="Couleurs1.JPG" id="Couleurs1"></td>
+<td align="center">Le mode RVB décompose la couleur selon 3 <br>couleurs primaires (synthèse additive) : le rouge, <br>
+le vert et le bleu. C’est le cas des capteurs d’appareils <br>photos et des écrans d’ordinateurs.<br><br>
+Pour imprimer, nous avons besoin de 4 couleurs : <br>on parle de quadrichromie. Il s’agit du mode CMJN <br>
+qui utilise le Cyan, le Magenta et le jaune, teintes <br>auxquelles se rajoute le noir (synthèse <br>soustractive). 
+Tous les périphériques d’impression <br>utilisent le mode colorimétrique CMJN. Il est <br>exprimé en 4 pourcentages.
+</td>
+<td align="center"><img draggable="false" ; src="images/Couleurs2.JPG" alt="Couleurs2.JPG" id="Couleurs2"></td>
+</tr>
+</table><br><br>
+<center><img draggable="false" ; src="images/Image13.JPG" alt="Image13.JPG" id="Image13"></center><br>
+</h3>
+<center><sommaire><a href= "Vision3.html#Part0">Retour au sommaire</a></sommaire><br></br></center>
+<div id = "Part5">
+<h2><souligne>Activité 2 : Le mécanisme de la vision.</souligne></h2>
+</div>
+<h3>
+<center><p class="consigne"><u>Travail à faire:</u> 1)	Annoter le schéma de la rétine avec les mots en gras.<rouge> Il suffit de sélectionner 
+la lettre correspondante.</rouge><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction1()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_Vision3.html#aide_Vision3_1')" type="button"> 
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<center><form name="form1">
+<table border="1" cellpadding="5" cellspacing="5" >
+<tr>
+<th><rouge1><u>Document 1: La structure de la rétine.</u></rouge1></th>
+</tr>
+<tr>
+<td>La rétine est une fine membrane constituée par trois couches de cellules nerveuses. La plus profonde est la couche 
+de neurones en forme de <b>cônes</b> <select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex11'>&nbsp;A&nbsp;</option>
+<option value = 'ex12'>&nbsp;B&nbsp;</option><option value = 'ex13'>&nbsp;C&nbsp;</option><option value = 'ex14'>&nbsp;D&nbsp;</option>
+</select> et <b>bâtonnets</b> <select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex11'>&nbsp;A&nbsp;</option>
+<option value = 'ex12'>&nbsp;B&nbsp;</option><option value = 'ex13'>&nbsp;C&nbsp;</option><option value = 'ex14'>&nbsp;D&nbsp;</option>
+</select>. Ces neurones sont sensibles à la lumière (photorécepteurs). 
+La couche intermédiaire contient des <b>neurones bipolaires</b> <select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex11'>&nbsp;A&nbsp;</option>
+<option value = 'ex12'>&nbsp;B&nbsp;</option><option value = 'ex13'>&nbsp;C&nbsp;</option><option value = 'ex14'>&nbsp;D&nbsp;</option>
+</select>. Les <b>neurones multipolaires</b> <select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex11'>&nbsp;A&nbsp;</option>
+<option value = 'ex12'>&nbsp;B&nbsp;</option><option value = 'ex13'>&nbsp;C&nbsp;</option><option value = 'ex14'>&nbsp;D&nbsp;</option>
+</select> se trouvent dans la couche la plus superficielle et c’est l’axone de ces neurones qui forme le nerf optique.<br><br>
+<center><img draggable="false" ; src="images/Retine.JPG" alt="Retine.JPG" id="Retine"></center>
+<tdroit>Source: Delagrave</tdroit>
+</td>
+</tr>
+</table></form></center><br>
+<table border="1" cellpadding="5" cellspacing="5" >
+<tr>
+<th><rouge1><u>Document 2 : De l’influx nerveux à la formation de l’image.</u></rouge1></th>
+</tr>
+<tr>
+<td>Les photorécepteurs de la rétine reçoivent la lumière. Chacune de ces cellules contient des millions de pigments 
+photosensibles, les opsines pour les cônes, la rhodopsine pour les bâtonnets. Les cônes sont sensibles aux détails et 
+aux couleurs, les bâtonnets sont sensibles aux contrastes et aux mouvements en lumière crépusculaire. Lorsqu’ils sont 
+frappés par un rayon lumineux, ces pigments produisent un signal électrique ; ce message est alors transmis au nerf 
+optique, qui l’achemine vers le cerveau. <br>
+Le cerveau (aire occipitale) va interpréter le message à partir des acquis du vécu passé ou récent.
+<br><br>
+<center><img draggable="false" ; src="images/Cerveau.JPG" alt="Cerveau.JPG" id="Cerveau"></center>
+</td>
+</tr>
+</table></center><br>
+<center><p class="consigne"><u>Travail à faire:</u> Répondre aux questions<br>
+</p></center>
+2)	Expliquer pourquoi les cellules nerveuses de la rétine sont appelées photorécepteurs.<br>
+<span class="rouge">Ce sont des cellules qui captent la lumière.</span><br><br>
+3)	Citer les deux photorécepteurs et préciser leurs rôles.<br>
+<span class="rouge">Bâtonnets : permettent la vision crépusculaire<br>
+Cônes : permettent la vision des détails et des couleurs.</span><br><br>
+4)	Expliquer le mécanisme de création de l’influx nerveux.<br>
+<span class="rouge">Les photorécepteurs contiennent des pigments qui se décomposent sous l’effet de la lumière et créent un influx 
+nerveux.</span><br><br>
+</h3>
+<center><sommaire><a href= "Vision3.html#Part0">Retour au sommaire</a></sommaire><br></br></center>
+<div id = "Part6">
+<h2><souligne>Activité 3 : L’œil et la lumière :</souligne></h2>
+</div>
+<h3>
+La lumière qui nous est renvoyée par un objet qu’on observe va pénétrer dans notre œil par la pupille et exciter les 
+cellules nerveuses qui tapissent la rétine au fond de l’œil. La rétine d'un œil humain est couverte d'environ 130 
+millions de photorécepteurs : 125 millions de bâtonnets et 5 millions de cônes, appelés ainsi d'après leur forme.<br> 
+Aussi :<br>
+•	Les bâtonnets sont responsables de la vision en niveaux de gris (ils ne sont sensibles qu'à l'intensité lumineuse).<br>
+•	Les cônes permettent la vision des couleurs.<br>
+Les cônes sont des cellules qui réagissent aux ondes lumineuses.  Il y a 3 types de cônes : chacun sensible à une 
+certaine plage de longueurs d’onde.  Les cônes « S » qui sont plutôt sensibles aux bleus (440 nm), les « M » 
+sensibles plutôt aux verts (540 nm), et les « L » aux rouges (560 nm), d’où les 3 couleurs primaires (synthèse 
+additive).<br><br>
+<center><img draggable="false" ; src="images/Onde.JPG" alt="Onde.JPG" id="Onde"></center><br><br>
+2 lampes émettant des rayonnements différents peuvent très bien être perçues de la même couleur  par notre œil. 
+Par exemple, une lampe émettant une lumière jaune : cela va exciter un peu les cônes M et L. Si l’on prend une lampe 
+émettant un rayonnement vert et rouge choisis, notre cerveau va percevoir la même couleur car ce sont les mêmes types 
+de cônes qui seront excités de la même manière qu’avec une lampe émettant une lumière jaune.<br><br>
+<center><img draggable="false" ; src="images/Cone.JPG" alt="Cone.JPG" id="Cone"></center><br><br>
+Pour obtenir une animation, il suffit de faire varier dans le temps l'intensité des lampes de chaque pixel. La façon 
+dont la dépendance temporelle est gérée dépend du type d'écran et du modèle. Mais une caractéristique commune de ces 
+systèmes est que les données qu'ils affichent sont en fait une série d'images statiques. En passant d'une image à 
+l'autre très rapidement, l'appareil visuel (œil + cerveau) interprète un mouvement saccadé des objets d'une image par 
+un mouvement continu, on considère qu’il faut 24 images par seconde pour un film,  à partir de 12 images par seconde, 
+on obtient déjà une animation fluide. Les images sont alors décomposées en petits carrés appelés pixels de 3 couleurs.<br><br>
+<center><img draggable="false" ; src="images/Pixel4.JPG" alt="Pixel4.JPG" id="Pixel4"></center><br><br>
+Une nouvelle technologie est en cour de développement en rajoutant une quatrième couleur, le jaune…<br><br>
+<center><img draggable="false" ; src="images/Pixel5.JPG" alt="Pixel5.JPG" id="Pixel5"></center><br>
+</h3>
+<center><sommaire><a href= "Vision3.html#Part0">Retour au sommaire</a></sommaire><br></br></center>
+<div id = "Part7">
+<h2><souligne>Activité 4 : Les maladies de la vision:</souligne></h2>
+</div>
+<h3>
+<table border="1" cellpadding="5" cellspacing="5" >
+<tr>
+<th><rouge1><u>Document 1 : Qu’est-ce qu’une DMLA ?</u></rouge1></th>
+</tr>
+<tr>
+<td><span id="noire">La dégénérescence maculaire liée à l’âge (DMLA) est une détérioration de la macula qui entraîne une perte 
+progressive de la vision jusqu’à la cécité</span>. La DMLA se caractérise par l’accumulation de dépôts qui endommagent 
+les photorécepteurs ou la formation de nouveaux vaisseaux sanguins (néovaisseaux) sous la rétine, gênant ainsi la 
+vision. Le malade a une baisse de l’acuité visuelle et de la vision des couleurs, une sensation d’ondulation des 
+lignes droites et l’apparition de taches sombres dans le champ de vision. La DMLA ne se guérit pas mais pour ralentir 
+son évolution, l’ophtalmologiste peut soit administrer dans l’œil un médicament anti-angiogène (évite la prolifération 
+de néovaisseaux), soit faire du laser ou de la photothérapie dynamique pour coaguler les néovaisseaux.<td>
+</td>
+</tr>
+</table></center><br>
+<table border="1" cellpadding="5" cellspacing="5" >
+<tr>
+<th><rouge1><u>Document 2 : La cataracte, une maladie liée à l’âge</u></rouge1></th>
+</tr>
+<tr>
+<td><span id="noire">La cataracte est un trouble dû à une opacification du cristallin : les rayons lumineux passent 
+mal et les images ne se forment plus correctement sur la rétine.</span>.<br>
+La personne atteinte a une baisse de la vision de loin et une photophobie (gêne de la lumière). Puis une vision floue 
+permanente s’installe. La cataracte est le plus souvent liée à l’âge mais il existe aussi des cataractes secondaires 
+dues à un traumatisme oculaire ou une pathologie, ainsi que des cataractes congénitales (génétique ou liée à une 
+rubéole pendant la grossesse de la mère). Une opération consistant à remplacer le cristallin par un implant permet de 
+retrouver la vue.<td>
+</td>
+</tr>
+</table></center><br>
+<center><p class="consigne"><u>Travail à faire:</u> Répondre aux questions<br>
+</p></center>
+1)	Souligner la définition de la  cataracte et de la DMLA.<br>
+<rouge>Rechercher les réponses dans le texte. Si votre réponse est bonne, elle changera de couleur en passant la 
+souris devant...</rouge><br><br>
+2)	Citer les signes de chaque pathologie.<br><br>
+Cataracte : <span class="rouge">baisse de la vision de loin, photophobie (gène de la lumière), vision floue permanente.</span><br>
+DMLA : <span class="rouge">baisse de l’acuité visuelle et de la vision des couleurs, sensation d’ondulation des lignes droites, 
+apparition de taches sombres dans le champ de vision.</span><br><br>
+3)	Surligner dans la situation, les conséquences de la pathologie pour Mme Etienne.<br><br>
+<u>Situation :</u> Mme Etienne, 86 ans, souffre d’une dégénérescence maculaire liée à l’âge (DMLA). 
+Malgré les traitements, elle <span class="rouge">perd progressivement la vue</span> et il <span class="rouge">est de 
+plus en plus difficile pour elle de réaliser les actes de la vie quotidienne</span>. Ce matin, vous intervenez pour 
+son aide à la toilette quotidienne.<br><br>
+</h3>
+<center><sommaire><a href= "Vision3.html#Part0">Retour au sommaire</a></sommaire><br></br></center>
+
+
+<br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
+
+
+
+
+</body>
+</html>

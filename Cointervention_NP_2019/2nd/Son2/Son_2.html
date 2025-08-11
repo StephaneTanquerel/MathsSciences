@@ -1,0 +1,586 @@
+﻿<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html lang="fr">
+<?xml version="1.0" encoding="utf-8"?> 
+<head>
+ <meta charset="utf-8" />
+        <link rel="stylesheet" href="Style_son_2.css" />
+  <title>La transmission des sons.</title>
+
+  <script type="text/javascript">
+   
+  function OnDragStart (target, evt)
+    {
+      evt.dataTransfer.effectAllowed = "copy";
+      evt.dataTransfer.setData("IdElement", target.id);
+      return false;
+    } 
+    function OnDropTarget (target, evt) {
+      var id = evt.dataTransfer.getData("IdElement");
+	  evt.dataTransfer.dropEffect = "copy";
+	  target.replaceChild(document.getElementById(id).cloneNode(true), target.childNodes[0]);
+	  evt.preventDefault();
+      return false;  
+    }
+	function OnBadDropTarget(target, evt) {
+      var id = evt.dataTransfer.getData("IdElement");
+      evt.dataTransfer.dropEffect = "copy";
+      //alert("vous ne pouvez pas le déposer ici");
+      evt.preventDefault();
+      return false;  
+    }
+	function OnDropTargetOutils (target, evt){
+    	var image = new Image();
+    	image.src = localStorage.getItem('SrcCarte');
+    	image.id = localStorage.getItem('IdCarte');
+     	target.replaceChild(image, target.childNodes[0]);
+      	evt.preventDefault();
+      	return false;  
+    }
+  
+function OuvrirFenetre(page) 
+	{
+	window.open(page,"popup","scrollbars=yes,left=300,width=400,height=500,");
+	}
+function fermer() { 
+	opener=self; 
+	self.close(); 
+	} 
+  
+function FuncBtnOver(Btn){
+if (Btn.className != 'FuncButtonDown'){Btn.className = 'FuncButtonUp';}
+}
+function FuncBtnOut(Btn){
+Btn.className = 'FuncButton';
+}
+function FuncBtnDown(Btn){
+Btn.className = 'FuncButtonDown';
+}
+function noVirgule(obj)
+{
+obj.value=obj.value.replace(/,/g,'.');
+obj.value=obj.value.replace(/ /g,'');
+}
+
+function correction1(){
+		if (document.form1.elements[0].value == 4.5) {document.form1.elements[0].style.color ="black"}
+		else {document.form1.elements[0].style.color ="red"};
+		if (document.form1.elements[1].value == 0.0005) {document.form1.elements[1].style.color ="black"}
+		else {document.form1.elements[1].style.color ="red"};
+		if (document.form1.elements[2].value == 4.5) {document.form1.elements[2].style.color ="black"}
+		else {document.form1.elements[2].style.color ="red"};
+		if (document.form1.elements[3].value == 0.0005) {document.form1.elements[3].style.color ="black"}
+		else {document.form1.elements[3].style.color ="red"};
+		if (document.form1.elements[4].value == 0.00225) {document.form1.elements[4].style.color ="black"}
+		else {document.form1.elements[4].style.color ="red"};
+		if (document.form1.elements[5].value == 1) {document.form1.elements[5].style.color ="black"}
+		else {document.form1.elements[5].style.color ="red"};
+		if (document.form1.elements[6].value == 0.00225) {document.form1.elements[6].style.color ="black"}
+		else {document.form1.elements[6].style.color ="red"};
+		if (document.form1.elements[7].value == 444.44) {document.form1.elements[7].style.color ="black"}
+		else {document.form1.elements[7].style.color ="red"};
+		if ((document.form1.elements[0].value == 4.5) && (document.form1.elements[1].value == 0.0005)
+		&& (document.form1.elements[2].value == 4.5) && (document.form1.elements[3].value == 0.0005)
+		&& (document.form1.elements[4].value == 0.00225) && (document.form1.elements[5].value == 1)
+		&& (document.form1.elements[6].value == 0.00225) && (document.form1.elements[7].value == 444.44)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction2(){
+		if (document.form2.elements[0].value == 1.5) {document.form2.elements[0].style.color ="black"}
+		else {document.form2.elements[0].style.color ="red"};
+		if (document.form2.elements[1].value == 0.0005) {document.form2.elements[1].style.color ="black"}
+		else {document.form2.elements[1].style.color ="red"};
+		if (document.form2.elements[2].value == 1.5) {document.form2.elements[2].style.color ="black"}
+		else {document.form2.elements[2].style.color ="red"};
+		if (document.form2.elements[3].value == 0.0005) {document.form2.elements[3].style.color ="black"}
+		else {document.form2.elements[3].style.color ="red"};
+		if (document.form2.elements[4].value == 0.00075) {document.form2.elements[4].style.color ="black"}
+		else {document.form2.elements[4].style.color ="red"};
+		if (document.form2.elements[5].value == 1) {document.form2.elements[5].style.color ="black"}
+		else {document.form2.elements[5].style.color ="red"};
+		if (document.form2.elements[6].value == 0.00075) {document.form2.elements[6].style.color ="black"}
+		else {document.form2.elements[6].style.color ="red"};
+		if (document.form2.elements[7].value == 1333.33) {document.form2.elements[7].style.color ="black"}
+		else {document.form2.elements[7].style.color ="red"};
+		if (document.form2.elements[8].value == "ex22") {document.form2.elements[8].style.color ="black"}
+		else {document.form2.elements[8].style.color ="red"};
+		if (document.form2.elements[9].value == "ex21") {document.form2.elements[9].style.color ="black"}
+		else {document.form2.elements[9].style.color ="red"};
+		if (document.form2.elements[10].value == "ex24") {document.form2.elements[10].style.color ="black"}
+		else {document.form2.elements[10].style.color ="red"};
+		if (document.form2.elements[11].value == "ex25") {document.form2.elements[11].style.color ="black"}
+		else {document.form2.elements[11].style.color ="red"};
+		if (document.form2.elements[12].value == "ex28") {document.form2.elements[12].style.color ="black"}
+		else {document.form2.elements[12].style.color ="red"};
+		if ((document.form2.elements[0].value == 1.5) && (document.form2.elements[1].value == 0.0005)
+		&& (document.form2.elements[2].value == 1.5) && (document.form2.elements[3].value == 0.0005)
+		&& (document.form2.elements[4].value == 0.00075) && (document.form2.elements[5].value == 1)
+		&& (document.form2.elements[6].value == 0.00075) && (document.form2.elements[7].value == 1333.33)
+		&& (document.form2.elements[8].value == "ex22") && (document.form2.elements[9].value == "ex21")
+		&& (document.form2.elements[10].value == "ex24") && (document.form2.elements[11].value == "ex25")
+		&& (document.form2.elements[12].value == "ex28")){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction3(){
+		if (document.form3.elements[0].value == "ex34") {document.form3.elements[0].style.color ="black"}
+		else {document.form3.elements[0].style.color ="red"};
+		if (document.form3.elements[1].value == "ex33") {document.form3.elements[1].style.color ="black"}
+		else {document.form3.elements[1].style.color ="red"};
+		if (document.form3.elements[2].value == "ex34") {document.form3.elements[2].style.color ="black"}
+		else {document.form3.elements[2].style.color ="red"};
+		if (document.form3.elements[3].value == "ex35") {document.form3.elements[3].style.color ="black"}
+		else {document.form3.elements[3].style.color ="red"};
+		if (document.form3.elements[4].value == "ex32") {document.form3.elements[4].style.color ="black"}
+		else {document.form3.elements[4].style.color ="red"};
+		if (document.form3.elements[5].value == "ex36") {document.form3.elements[5].style.color ="black"}
+		else {document.form3.elements[5].style.color ="red"};
+		if (document.form3.elements[6].value == "ex31") {document.form3.elements[6].style.color ="black"}
+		else {document.form3.elements[6].style.color ="red"};
+		if (document.form3.elements[7].value == "ex33") {document.form3.elements[7].style.color ="black"}
+		else {document.form3.elements[7].style.color ="red"};
+		if ((document.form3.elements[0].value == "ex34") && (document.form3.elements[1].value == "ex33")
+		&& (document.form3.elements[2].value == "ex34") && (document.form3.elements[3].value == "ex35")
+		&& (document.form3.elements[4].value == "ex32") && (document.form3.elements[5].value == "ex36")
+		&& (document.form3.elements[6].value == "ex31") && (document.form3.elements[7].value == "ex33")){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction4(){
+		var ReponseA = document.getElementById("ReponseA").childNodes[0].id;
+		var ReponseB = document.getElementById("ReponseB").childNodes[0].id;
+		var ReponseC = document.getElementById("ReponseC").childNodes[0].id;
+		if (ReponseA == "Act2_b") {Rep1.style.display = "none";}
+		else {Rep1.style.display = "block";};
+		if (ReponseB == "Act2_a") {Rep2.style.display = "none";}
+		else {Rep2.style.display = "block";};
+		if (ReponseC == "Act2_c") {Rep3.style.display = "none";}
+		else {Rep3.style.display = "block";};
+		if ((ReponseA == "Act2_b") && (ReponseB == "Act2_a")
+		&& (ReponseC == "Act2_c")) {
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction5(){
+		if (document.form5.elements[0].value == "ex43") {document.form5.elements[0].style.color ="black"}
+		else {document.form5.elements[0].style.color ="red"};
+		if (document.form5.elements[1].value == "ex41") {document.form5.elements[1].style.color ="black"}
+		else {document.form5.elements[1].style.color ="red"};
+		if (document.form5.elements[2].value == "ex46") {document.form5.elements[2].style.color ="black"}
+		else {document.form5.elements[2].style.color ="red"};
+		if ((document.form5.elements[0].value == "ex43") && (document.form5.elements[1].value == "ex41")
+		&& (document.form5.elements[2].value == "ex46")) {
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+		
+function cache()
+	{
+	Rep1.style.display = "none";
+	Rep2.style.display = "none";
+	Rep3.style.display = "none";
+	trajet_onde.style.display = "none";
+	}
+function voir1()
+	{trajet_onde.style.display = "block"}
+function cache1()
+	{trajet_onde.style.display = "none"}
+
+
+	
+  </script>
+  
+</head>
+<body onload="cache()" ondragover="return false" ondrop="OnBadDropTarget(this, event);" >
+<header>La transmission des sons.
+<h1>Auteurs: Rita SOUDANT (STMS) et Daniel GENELLE (Maths-Sciences) &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(Optimisé pour Mozilla Firefox.)&nbsp;&nbsp;
+	<div id="fermer"><input value="Fermer cette feuille de cours en action." onclick="window.close()"  type="button"></div>
+	</h1 >
+</header>
+
+<center><p class="consigne">Pour pouvoir lire les mots de vocabulaire cachés (fond jaune), il suffit de passer la souris sur le mot.<br>
+</center></p>
+<h3>
+<sommaire><a href= "Son_2.html#Part1">Les objectifs:</a></sommaire><br>
+<sommaire><a href= "Son_2.html#Part2">Activité 1 : La période et la fréquence d’un son</a></sommaire><br>
+<sommaire1><a href= "Son_2.html#Part2">I)	Déterminer la période et la fréquence d’un son :</a></sommaire1><br>
+<sommaire2><a href= "Son_2.html#Part3">1)	La période et la fréquence d’un son :</a></sommaire2><br>
+<sommaire2><a href= "Son_2.html#Part4">2)	Différence entre son et bruit :</a></sommaire2><br>
+<sommaire2><a href= "Son_2.html#Part5">3)	Qu’est-ce que la hauteur d’un son ?</a></sommaire2><br>
+<sommaire2><a href= "Son_2.html#Part6">4)	Note de musique et fréquence :</a></sommaire2><br>
+<sommaire><a href= "Son_2.html#Part7">Activité 2 : La perception du son</a></sommaire><br>
+</h3><br>
+<div id = "Part1">
+<h2><souligne>Les objectifs:</souligne></h2>
+</div>
+<h3>
+<vert>Vous devez être capable de:<br><br>
+-	Indiquer le rôle des différentes parties de l’oreille<br>
+-	Expliquer la transmission des sons dans l’oreille, l’origine de l’influx nerveux auditif et la transmission au 
+cerveau<br>
+-	Déterminer la période ou la fréquence d’un son pur.<br>
+</vert><br><br>
+<u>Situation professionnelle :</u><br>
+Vous évoluez au sein de la Pouponnière de Dainville comme auxiliaire de soins. Vous vous occupez des nouveaux nés 
+admis récemment. L’infirmière vous demande de porter une attention toute particulière à Manon qui souffre de son 
+oreille droite. Elle a du mal à dormir.
+</h3>
+<div id = "Part2">
+<h2><souligne>Activité 1 : La période et la fréquence d’un son </souligne></h2>
+<h2><souligne2>I)	Déterminer la période et la fréquence d’un son :</souligne2></h2>
+</div>
+<h3>
+<rouge>Conseil: regarde la vidéo ci-dessous.</rouge><br>
+<a href="https://www.youtube.com/watch?v=Q58ns2rLXx8" title="Qu'est-ce qu'un son ?" target="_blank">Vidéo : Qu'est-ce qu'un son ?  C'est pas sorcier (2 min 11)</a><br>
+</h3>
+<div id = "Part3">
+<h2><souligne3>1)	La période et la fréquence d’un son :</souligne3></h2>
+</div>
+<h3>
+On réalise un montage composé d’un oscilloscope relié à un micro. On règle la base de temps de l’oscilloscope sur 
+0,5 ms/div. Après avoir allumé l’oscilloscope, on frappe légèrement une des branches du diapason avec le marteau. On 
+règle la verticalité du signal de sorte que celui-ci occupe environ les trois quarts de l’écran.<br><br>
+<center><img  src="images/Diapason.JPG" alt="Diapason.JPG" id="Diapason"></center><br><br>
+Une courbe apparaît sur l’écran de l’oscilloscope, celle-ci est <span id="rouge">périodique</span>. On frappe à nouveau sur une des branches 
+du diapason de façon à pouvoir déterminer la distance entre deux crêtes successives.<br>
+On obtient la courbe suivante.<br><br>
+<center><img  src="images/Oscillo1.JPG" alt="Oscillo1.JPG" id="Oscillo1"></center><br><br>
+<center><p class="consigne">Calculer la période du signal en s afin de déterminer la fréquence du son, pour ce faire 
+répondre aux questions.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction1()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_son_2.html#aide_son_1')" type="button"> 
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form1">
+a) Compter le nombre de divisions représentant la période.<br><br>
+<center>D = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> div.</center><br><br>
+b) Chaque division correspond à une base de temps de 0,5 millisecondes qu'il faut convertir en secondes.<br><br>
+<center>0,5 ms = <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);"> s.</center><br><br>
+c) La période T correspond au nombre de divisions multiplié par la base de temps en secondes. (Respecter l'ordre des valeurs)<br><br>
+<center>T = Div x Base de temps = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> x 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);"> = 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);"> s.</center><br><br>
+d) Calculer la fréquence qui est l'inverse de la période. (Arrondir au centième)<br><br>
+<center>f = 
+<table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">&nbsp;1&nbsp;<br>&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; ">&nbsp;T&nbsp;</td>
+		</tr>
+</table> = 
+<table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">&nbsp;<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">&nbsp;<br>&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; ">&nbsp;<input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);">&nbsp;</td>
+		</tr>
+</table> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);"> Hz.
+</center><br><br>
+</form>
+Tant que le son persiste, la distance entre deux crêtes successives du signal reste <span id="rouge">constante</span>. Le type de courbe 
+obtenu est <span id="rouge">une sinusoïde</span>. Le fait d’obtenir <span id="rouge">une sinusoïde</span> indique que le son est <span id="rouge">pur</span>.<br><br>
+Voici la courbe d’un son complexe.<br><br>
+<center><img  src="images/Complexe.JPG" alt="Complexe.JPG" id="Complexe"></center><br><br>
+</h3>
+<div id = "Part4">
+<h2><souligne3>2)	Différence entre son et bruit :</souligne3></h2>
+</div>
+<h3>
+Un son présente un signal périodique (« composé de motifs qui se répètent régulièrement ») que l’on appelle 
+son « timbre ». Si le signal n’est pas périodique, il s’agit d’un bruit.<br><br>
+<center><img  src="images/Son_bruit.JPG" alt="Son_bruit.JPG" id="Son_bruit"></center><br><br>
+</h3>
+<div id = "Part5">
+<h2><souligne3>3)	Qu’est-ce que la hauteur d’un son ?</souligne3></h2>
+</div>
+<h3>
+La hauteur d’un son est liée à sa fréquence. Elle indique si un son est grave ou aigu.<br><br>
+<center><img  src="images/Grave_aigu.JPG" alt="Grave_aigu.JPG" id="Grave_aigu"></center><br><br>
+Observons les deux courbes précédentes. Un son aigu a une fréquence <span id="rouge">élevée</span> et un son grave une fréquence <span id="rouge">basse</span>. 
+Laquelle des deux courbes  correspond à une fréquence plus haute que l’autre ? (Pour vous aider, la première courbe a 
+la même fréquence que précédemment, calculer la fréquence de la deuxième. La base de temps de l’oscilloscope est 
+0,5 ms/div.)<br>
+<center><p class="consigne">Calculer la fréquence du deuxième signal, pour ce faire 
+répondre aux questions.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction2()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_son_2.html#aide_son_2')" type="button"> 
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form2">
+a) Compter le nombre de divisions représentant la période.<br><br>
+<center>D = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> div.</center><br><br>
+b) Chaque division correspond à une base de temps de 0,5 millisecondes qu'il faut convertir en secondes.<br><br>
+<center>0,5 ms = <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);"> s.</center><br><br>
+c) La période T correspond au nombre de divisions multiplié par la base de temps en secondes. (Respecter l'ordre des valeurs)<br><br>
+<center>T = Div x Base de temps = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> x 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);"> = 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);"> s.</center><br><br>
+d) Calculer la fréquence qui est l'inverse de la période. (Arrondir au centième)<br><br>
+<center>f = 
+<table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">&nbsp;1&nbsp;<br>&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; ">&nbsp;T&nbsp;</td>
+		</tr>
+</table> = 
+<table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">&nbsp;<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">&nbsp;<br>&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; ">&nbsp;<input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);">&nbsp;</td>
+		</tr>
+</table> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);"> Hz.
+</center><br><br>
+e) Compléter le texte suivant:<br><br>
+La <select name = 'ex2'> <option value = 'ex20'></option> <option value = 'ex21'>première</option>
+<option value = 'ex22'>deuxième</option><option value = 'ex23'>grave</option><option value = 'ex24'>aigu</option>
+<option value = 'ex25'>courte</option><option value = 'ex26'>longue</option><option value = 'ex27'>faible</option>
+<option value = 'ex28'>élevée</option></select> courbe a une fréquence plus élevée que la <select name = 'ex2'> <option value = 'ex20'></option> <option value = 'ex21'>première</option>
+<option value = 'ex22'>deuxième</option><option value = 'ex23'>grave</option><option value = 'ex24'>aigu</option>
+<option value = 'ex25'>courte</option><option value = 'ex26'>longue</option><option value = 'ex27'>faible</option>
+<option value = 'ex28'>élevée</option></select>, le son de cette courbe est donc plus <select name = 'ex2'> <option value = 'ex20'></option> <option value = 'ex21'>première</option>
+<option value = 'ex22'>deuxième</option><option value = 'ex23'>grave</option><option value = 'ex24'>aigu</option>
+<option value = 'ex25'>courte</option><option value = 'ex26'>longue</option><option value = 'ex27'>faible</option>
+<option value = 'ex28'>élevée</option></select> que l’autre. 
+On associe un son aigu à une période <select name = 'ex2'> <option value = 'ex20'></option> <option value = 'ex21'>première</option>
+<option value = 'ex22'>deuxième</option><option value = 'ex23'>grave</option><option value = 'ex24'>aigu</option>
+<option value = 'ex25'>courte</option><option value = 'ex26'>longue</option><option value = 'ex27'>faible</option>
+<option value = 'ex28'>élevée</option></select> et à une fréquence <select name = 'ex2'> <option value = 'ex20'></option> <option value = 'ex21'>première</option>
+<option value = 'ex22'>deuxième</option><option value = 'ex23'>grave</option><option value = 'ex24'>aigu</option>
+<option value = 'ex25'>courte</option><option value = 'ex26'>longue</option><option value = 'ex27'>faible</option>
+<option value = 'ex28'>élevée</option></select>.
+</form>
+</h3>
+<div id = "Part6">
+<h2><souligne3>4)	Note de musique et fréquence :</souligne3></h2>
+</div>
+<h3>
+Chaque note de musique a une fréquence particulière et correspond à un son pur. La fréquence du diapason correspond à 
+une note particulière. Quelle est-elle ?<br><br>
+<center><img  src="images/Note.JPG" alt="Note.JPG" id="Note"></center><br><br>
+La note jouée par le diapason correspond au <span id="rouge">La<sub>3</sub></span>.  Observer la fréquence de cette même note dans l’octave 
+suivante. Que pouvez-vous dire de celle-ci ?<br><br>
+<span id="rouge">Lorsque l’on monte d’une octave, la fréquence double</span>.<br><br>
+<center><p class="consigne"><u>Exercice :</u> Les voix humaines s'échelonnent entre 30 et 2000 Hz environ du grave à l'aigu. 
+Basse, ténor, alto, soprano...On qualifie la voix d'un chanteur, ou d'une chanteuse, par sa tessiture, c'est à dire 
+les notes chantées avec aisance à l'intérieur de son étendue vocale, de la note la plus basse à la plus aigue. Le 
+tableau ci-dessous donne différentes tessitures. Répondre aux questions.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction3()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_son_2.html#aide_son_3')" type="button"> 
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<table border="1" cellpadding="5" cellspacing="5" >
+	<tr>
+	<th>Sexe (en majorité)</th>
+	<th>Registre musical</th>
+	<th>Tessiture en Hz</th>
+	</tr>
+	<tr>
+	<td align="center">Femme</td>
+	<td align="center">Mezzo-soprano</td>
+	<td align="center">220 Hz à 950 Hz</td>
+	</tr>
+	<tr>
+	<td align="center">Homme</td>
+	<td align="center">Ténor</td>
+	<td align="center">130 Hz à 500 Hz</td>
+	</tr>
+	<tr>
+	<td align="center">Femme</td>
+	<td align="center">Soprano</td>
+	<td align="center">250 Hz à 1 100 Hz</td>
+	</tr>
+	<tr>
+	<td align="center">Homme</td>
+	<td align="center">Basse</td>
+	<td align="center">70 Hz à 350 Hz</td>
+	</tr>
+	<tr>
+	<td align="center">Homme</td>
+	<td align="center">Baryton</td>
+	<td align="center">100 Hz à 420 Hz</td>
+	</tr>
+	<tr>
+	<td align="center">Femme</td>
+	<td align="center">Alto</td>
+	<td align="center">160 Hz à 900 Hz</td>
+	</tr>
+</table><br>
+<form name="form3"><center>
+a)	Quel registre musical est le plus grave ?		<select name = 'ex3'> <option value = 'ex30'></option> <option value = 'ex31'>Mezzo-soprano</option>
+<option value = 'ex32'>Ténor</option><option value = 'ex33'>Soprano</option><option value = 'ex34'>Basse</option>
+<option value = 'ex35'>Baryton</option><option value = 'ex36'>Alto</option></select> <br><br>
+b)	Quel registre musical est le plus aigu ?		<select name = 'ex3'> <option value = 'ex30'></option> <option value = 'ex31'>Mezzo-soprano</option>
+<option value = 'ex32'>Ténor</option><option value = 'ex33'>Soprano</option><option value = 'ex34'>Basse</option>
+<option value = 'ex35'>Baryton</option><option value = 'ex36'>Alto</option></select>   <br><br>
+c)	Classer les registres musicaux du plus grave au plus aigu. <br><br>
+<select name = 'ex3'> <option value = 'ex30'></option> <option value = 'ex31'>Mezzo-soprano</option>
+<option value = 'ex32'>Ténor</option><option value = 'ex33'>Soprano</option><option value = 'ex34'>Basse</option>
+<option value = 'ex35'>Baryton</option><option value = 'ex36'>Alto</option></select> – <select name = 'ex3'> <option value = 'ex30'></option> <option value = 'ex31'>Mezzo-soprano</option>
+<option value = 'ex32'>Ténor</option><option value = 'ex33'>Soprano</option><option value = 'ex34'>Basse</option>
+<option value = 'ex35'>Baryton</option><option value = 'ex36'>Alto</option></select> – <select name = 'ex3'> <option value = 'ex30'></option> <option value = 'ex31'>Mezzo-soprano</option>
+<option value = 'ex32'>Ténor</option><option value = 'ex33'>Soprano</option><option value = 'ex34'>Basse</option>
+<option value = 'ex35'>Baryton</option><option value = 'ex36'>Alto</option></select> – <select name = 'ex3'> <option value = 'ex30'></option> <option value = 'ex31'>Mezzo-soprano</option>
+<option value = 'ex32'>Ténor</option><option value = 'ex33'>Soprano</option><option value = 'ex34'>Basse</option>
+<option value = 'ex35'>Baryton</option><option value = 'ex36'>Alto</option></select> – <select name = 'ex3'> <option value = 'ex30'></option> <option value = 'ex31'>Mezzo-soprano</option>
+<option value = 'ex32'>Ténor</option><option value = 'ex33'>Soprano</option><option value = 'ex34'>Basse</option>
+<option value = 'ex35'>Baryton</option><option value = 'ex36'>Alto</option></select> – <select name = 'ex3'> <option value = 'ex30'></option> <option value = 'ex31'>Mezzo-soprano</option>
+<option value = 'ex32'>Ténor</option><option value = 'ex33'>Soprano</option><option value = 'ex34'>Basse</option>
+<option value = 'ex35'>Baryton</option><option value = 'ex36'>Alto</option></select> <br><br>
+</center></form>
+</h3>
+<div id = "Part7">
+<h2><souligne>Activité 2 : La perception du son</souligne></h2>
+</div>
+<h3>
+<rouge>Conseil: regarde la vidéo ci-dessous.</rouge><br>
+<a href="https://youtu.be/PNjOKVaIJLw" title="Fonctionnement de l'oreil humaine" target="_blank">Vidéo : Fonctionnement de l'oreil humaine (6 min 54)</a><br><br>
+<center><table border="1" cellpadding="5" cellspacing="5" >
+<tr>
+<td>&#9679; <u>L'oreille externe</u> capte les ondes sonores. Le<br>
+pavillon dirige les sons vers le conduit auditif <br>
+externe, tel un entonnoir. Les sons pénétrent dans <br>
+le conduit auditif et frappent la membrane du <br>
+tympan, qui vibre.<br>
+&#9679; <u>Dans l'oreille moyenne</u>, le tympan transmet les <br>
+vibrations aux osselets. La chaîne des osselets ampli-<br>
+fie les vibrations et les transmet à la fenêtre ovale.<br>
+&#9679; <u>Dans l'oreille interne</u>, les vibrations transmises </td>
+<td>par la fenêtre ovale modifient la pression des <br>
+liquides contenus dans la cochlée et se propagent<br>
+dans les membranes jusqu'à l'organe de Corti.<br>
+Celui-ci porte les cellules cilièes réceptrices de l'au-<br>
+dition. Les vibrations des membranes entraînent<br>
+le fléchissement des cils portés par les cellules<br>
+réceptrices auditives (mouvement mécanique). Le<br>
+fléchissement des cils déclenche la production<br>
+d'un message nerveux (impulsion électrique).</td>
+</tr>
+<tr>
+<td colspan ="2"><b>Document 1: Le trajet du son dans l'oreille <tdroit>Nathan technique</tdroit></b></td>
+</tr>
+<tr>
+<td colspan ="2"><b>2a <tdroit>2b</tdroit></b><br>
+<img  src="images/Trajet_son.JPG" alt="Trajet_son.JPG.JPG" id="Trajet_son.JPG"><br></td>
+</tr>
+<tr>
+<td colspan ="2"><b>Document 2: Schéma de transmission des sons dans l'oreille</b></td>
+</tr>
+</table></center><br>
+<center><p class="consigne">1)	Lire le document 1, puis relier les différentes parties de l’oreille à leurs rôles respectifs.<br>
+<rouge>Faire glisser la bonne réponse dans la case correspondante.</rouge>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction4()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_son_2.html#aide_son_4')" type="button"> 
+<rouge>Un bouton rouge apparait lorsqu'il y a une erreur...</rouge>
+</p></center>
+<table border="1" cellpadding="5" cellspacing="5" >
+<tr>
+<td align="center">Oreille externe</td>
+<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="20" height ="20" style ="border :0px solid black"> 
+<g id="Rep1" >
+<circle cx="10" cy="10" r="3" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+<td align="center"><div id="ReponseA" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+</tr>
+<tr>
+<td align="center">Oreille moyenne</td>
+<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="20" height ="20" style ="border :0px solid black"> 
+<g id="Rep2" >
+<circle cx="10" cy="10" r="3" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+<td align="center"><div id="ReponseB" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+</tr>
+<tr>
+<td align="center">Oreille interne</td>
+<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="20" height ="20" style ="border :0px solid black"> 
+<g id="Rep3" >
+<circle cx="10" cy="10" r="3" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+<td align="center"><div id="ReponseC" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+</tr>
+</table></center><br><br>
+<table border="1" cellpadding="5" cellspacing="5" >
+<tr>
+<td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/Act2_a.JPG" alt="Act2_a.JPG" id="Act2_a"></td>
+</tr>
+<tr>
+<td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/Act2_b.JPG" alt="Act2_b.JPG" id="Act2_b"></td>
+</tr>
+<tr>
+<td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/Act2_c.JPG" alt="Act2_c.JPG.JPG" id="Act2_c"></td>
+</tr>
+</table></center><br><br>
+<center><p class="consigne">2)	Tracer, en rouge sur le document 2a, le trajet suivi par les ondes sonores, 
+du conduit auditif externe jusqu’à la fenêtre ovale.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Faire apparaitre la solution" onclick="voir1()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Cache la solution" onclick="cache1()" type="button"></center>
+</p></center>
+<center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="600" height ="300" style ="border :1px solid black">
+<g id = "trajet_onde"> 
+<image xlink:href="images/Trajet_onde.JPG"  id ="Trajet_onde" width="600" height="300"/> 
+</g>
+</svg></center><br><br>
+<center><p class="consigne">3)	Observer le document 2b, reporter le nom des trois conduits constitutifs de la cochlée.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<rouge>(Afin de faciliter la correction, les reporter dans l'ordre alphabétique.)</rouge><br>
+<input value="Correction" onclick="correction5()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_son_2.html#aide_son_5')" type="button"> 
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form5">
+Les trois conduits constitutifs de la cochlée sont: <select name = 'ex4'> <option value = 'ex40'></option> <option value = 'ex41'>Rampe tympanique</option>
+<option value = 'ex42'>Base de la cochlée</option><option value = 'ex43'>Canal cochléaire</option><option value = 'ex44'>Fenêtre cochléaire</option>
+<option value = 'ex45'>Fenêtre vestibulaire</option><option value = 'ex46'>Rampe vestibulaire</option></select>, 
+<select name = 'ex4'> <option value = 'ex40'></option> <option value = 'ex41'>Rampe tympanique</option>
+<option value = 'ex42'>Base de la cochlée</option><option value = 'ex43'>Canal cochléaire</option><option value = 'ex44'>Fenêtre cochléaire</option>
+<option value = 'ex45'>Fenêtre vestibulaire</option><option value = 'ex46'>Rampe vestibulaire</option></select> et<select name = 'ex4'> <option value = 'ex40'></option> <option value = 'ex41'>Rampe tympanique</option>
+<option value = 'ex42'>Base de la cochlée</option><option value = 'ex43'>Canal cochléaire</option><option value = 'ex44'>Fenêtre cochléaire</option>
+<option value = 'ex45'>Fenêtre vestibulaire</option><option value = 'ex46'>Rampe vestibulaire</option></select>.
+</form>
+<center><p class="consigne">4)	Donne le rôle de l’organe de Corti.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</p></center>
+<span id="rouge">L’organe de Corti transforme l’onde sonore en influx nerveux grâce au fléchissement des cils des cellules ciliées.</span><br><br>
+<center><table border="1" cellpadding="5" cellspacing="5" >
+<tr>
+<th><rouge1><u>A retenir</u></rouge1></th>
+</tr>
+<tr>
+<td><span id="rouge">L’audition est la perception des sons et leur interprétation.<br>
+Elle est assurée par les 3 parties de l’oreille, les voies nerveuses et le cerveau.<br>
+L’oreille externe : capte les sons.<br>
+L’oreille moyenne : transmet les vibrations.<br>
+L’oreille interne : transforme les vibrations en influx nerveux.<br></span>
+</td>
+</tr>
+</table></center><br>
+</h3>
+
+
+
+<br><br><br><br><br><br>
+
+</body>
+</html>

@@ -1,0 +1,358 @@
+﻿<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html lang="fr">
+<?xml version="1.0" encoding="utf-8"?> 
+<head>
+ <meta charset="utf-8" />
+        <link rel="stylesheet" href="Style_temperature_1.css" />
+  <title>Les unités de mesure de la température et le fonctionnement humain.</title>
+
+  <script type="text/javascript">
+   
+  function OnDragStart (target, evt)
+    {
+      evt.dataTransfer.effectAllowed = "copy";
+      evt.dataTransfer.setData("IdElement", target.id);
+      return false;
+    } 
+    function OnDropTarget (target, evt) {
+      var id = evt.dataTransfer.getData("IdElement");
+	  evt.dataTransfer.dropEffect = "copy";
+	  target.replaceChild(document.getElementById(id).cloneNode(true), target.childNodes[0]);
+	  evt.preventDefault();
+      return false;  
+    }
+	function OnBadDropTarget(target, evt) {
+      var id = evt.dataTransfer.getData("IdElement");
+      evt.dataTransfer.dropEffect = "copy";
+      //alert("vous ne pouvez pas le déposer ici");
+      evt.preventDefault();
+      return false;  
+    }
+	function OnDropTargetOutils (target, evt){
+    	var image = new Image();
+    	image.src = localStorage.getItem('SrcCarte');
+    	image.id = localStorage.getItem('IdCarte');
+     	target.replaceChild(image, target.childNodes[0]);
+      	evt.preventDefault();
+      	return false;  
+    }
+  
+function OuvrirFenetre(page) 
+	{
+	window.open(page,"popup","scrollbars=yes,left=300,width=400,height=500,");
+	}
+function fermer() { 
+	opener=self; 
+	self.close(); 
+	} 
+  
+function FuncBtnOver(Btn){
+if (Btn.className != 'FuncButtonDown'){Btn.className = 'FuncButtonUp';}
+}
+function FuncBtnOut(Btn){
+Btn.className = 'FuncButton';
+}
+function FuncBtnDown(Btn){
+Btn.className = 'FuncButtonDown';
+}
+function noVirgule(obj)
+{
+obj.value=obj.value.replace(/,/g,'.');
+obj.value=obj.value.replace(/ /g,'');
+}
+
+function correction1(){
+		if (document.form1.elements[0].value == "ex12") {document.form1.elements[0].style.color ="black"}
+		else {document.form1.elements[0].style.color ="red"};
+		if (document.form1.elements[1].value == "ex13") {document.form1.elements[1].style.color ="black"}
+		else {document.form1.elements[1].style.color ="red"};
+		if (document.form1.elements[2].value == "ex15") {document.form1.elements[2].style.color ="black"}
+		else {document.form1.elements[2].style.color ="red"};
+		if (document.form1.elements[3].value == "ex17") {document.form1.elements[3].style.color ="black"}
+		else {document.form1.elements[3].style.color ="red"};
+		if (document.form1.elements[4].value == "ex18") {document.form1.elements[4].style.color ="black"}
+		else {document.form1.elements[4].style.color ="red"};
+		if (document.form1.elements[5].value == "ex120") {document.form1.elements[5].style.color ="black"}
+		else {document.form1.elements[5].style.color ="red"};
+		if (document.form1.elements[6].value == "ex122") {document.form1.elements[6].style.color ="black"}
+		else {document.form1.elements[6].style.color ="red"};
+		if ((document.form1.elements[0].value == "ex12") && (document.form1.elements[1].value == "ex13")
+		&& (document.form1.elements[2].value == "ex15") && (document.form1.elements[3].value == "ex17") 
+		&& (document.form1.elements[4].value == "ex18") && (document.form1.elements[5].value == "ex120")
+		&& (document.form1.elements[6].value == "ex122") ){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction2(){
+		if (document.form2.elements[0].value == 36.5) {document.form2.elements[0].style.color ="black"}
+		else {document.form2.elements[0].style.color ="red"};
+		if (document.form2.elements[1].value == 37.5) {document.form2.elements[1].style.color ="black"}
+		else {document.form2.elements[1].style.color ="red"};
+		if ((document.form2.elements[0].value == 36.5) && (document.form2.elements[1].value == 37.5)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+
+
+		
+function cache()
+	{diagrammeC.style.display = "none";
+	diagrammeB.style.display = "none";
+	diagrammeLB.style.display = "none";}
+	
+function voir1()
+	{diagrammeC.style.display = "block"}
+function cache1()
+	{diagrammeC.style.display = "none"}
+function voir2()
+	{diagrammeB.style.display = "block"}
+function cache2()
+	{diagrammeB.style.display = "none"}
+function voir3()
+	{diagrammeLB.style.display = "block"}
+function cache3()
+	{diagrammeLB.style.display = "none"}
+
+
+		
+  </script>
+  
+</head>
+<body onload="cache()" ondragover="return false" ondrop="OnBadDropTarget(this, event);" >
+<header>Les unités de mesure de la température et le fonctionnement humain..
+<h1>Auteurs: Rita SOUDANT (STMS) et Daniel GENELLE (Maths-Sciences) &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(Optimisé pour Mozilla Firefox.)&nbsp;&nbsp;
+	<div id="fermer"><input value="Fermer cette feuille de cours en action." onclick="window.close()"  type="button"></div>
+	</h1 >
+</header>
+
+<center><p class="consigne">Pour pouvoir lire les mots de vocabulaire cachés (fond jaune), il suffit de passer la souris sur le mot.<br>
+</center></p>
+<h3>
+<sommaire><a href= "Temperature_1.html#Part1">Les objectifs:</a></sommaire><br>
+<sommaire><a href= "Temperature_1.html#Part2">Activité 1: L'évaluation de la température.</a></sommaire><br>
+<sommaire><a href= "Temperature_1.html#Part3">Activité 2 : Comment mesurer une température ?</a></sommaire><br>
+<sommaire1><a href= "Temperature_1.html#Part4">I)	Les degrés Fahrenheit </a></sommaire1><br>
+<sommaire1><a href= "Temperature_1.html#Part5">II) Les degrés Celsius </a></sommaire1><br>
+<sommaire1><a href= "Temperature_1.html#Part6">III) Les degrés Kelvin</a></sommaire1><br>
+<sommaire><a href= "Temperature_1.html#Part7">Activité 3 : La température corporelle</a></sommaire><br>
+</h3><br>
+<div id = "Part1">
+<h2><souligne>Les objectifs:</souligne></h2>
+</div>
+<h3>
+<vert>Vous devez être capable de:<br><br>
+- Indiquer les valeurs normales de la température corporelle.<br>
+- Connaitre les échelles de température: Celsius et Kelvin.</vert><br><br>
+<u>Situation professionnelle :</u><br>
+Vous évoluez au sein de la Pouponnière de Dainville comme auxiliaire de soins. Vous vous occupez des nouveaux nés admis récemment. 
+L’infirmière attache beaucoup d’importance à la surveillance de la température des nouveau-nés ainsi que de l’environnement dans 
+lequel ils se situent. Elle vous informe sur les mesures à prendre en conséquence. Vous vous interrogez sur la façon de faire ce 
+travail au Royaume-Uni où vous devez prochainement faire votre PFMP dans le cadre d’ERASMUS +.
+</h3>
+<div id = "Part2">
+<h2><souligne>Activité 1: L'évaluation de la température.</souligne></h2>
+</div>
+<h3>
+<rouge>Conseil: regarde la vidéo ci-dessous.</rouge><br>
+<a href="https://www.youtube.com/watch?v=bqMXlgUZCVw" title="Température et chaleur" target="_blank">Vidéo : Température et chaleur ScienceClic : (5 min 27)</a><br><br>
+<center><table border="1" cellpadding="5" cellspacing="5" >
+<tr>
+<th><rouge1><u>Document 1: Les différentes unités de mesure de la température.</u></rouge1></th>
+</tr>
+<tr>
+<td>Celsius, Fahrenheit et kelvin sont trois termes qui se rapportent à la température.
+Quelles sont exactement les différences entre ces trois échelles ? <br>Les valeurs Celsius, Fahrenheit et kelvin 
+sont les trois échelles de température les plus utilisées dans le monde.</td>
+</tr>
+</table></center><br><br>
+<u>Situation 1 :</u> Par une matinée d’automne alors que le chauffage n’est pas encore mis en route, Paul arrive à 
+pied dans le bureau des infirmiers et dit « Il fait chaud dans ce bureau ». Sortant de son véhicule, Marie entre dans 
+le même bureau et garde son gilet car d’après elle, « il fait froid dans ce bureau ».<br><br>
+<u>Situation 2 :</u> Christine, responsable d’intendance de la pouponnière, range les aliments stockés dans le congélateur; 
+ayant fini, elle se rince les mains au robinet et trouve que l’eau est « chaude ». Au même moment Jacques vient de 
+faire chauffer les biberons, va se laver lui aussi les mains et trouve que l’eau est « froide ».<br><br>
+<center><p class="consigne">Compléter les phrases à l’aide du document 1 et en tenant compte de chaque situation.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction1()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_temperature_1.html#aide_temperature_1')" type="button"> 
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<h3>
+<form name="form1">
+1)	Nos sensations nous permettent-elles de distinguer clairement le chaud et le froid ?<br><br>
+Nos sensations <select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex11'>permettent</option>
+<option value = 'ex12'>ne permettent pas</option></select> de distinguer clairement le Chaud et le froid. Une même température <select name = 'ex1'> <option value = 'ex10'></option>
+<option value = 'ex13'> peut être</option><option value = 'ex14'>ne peut être</option></select>  ressentie différemment.<br> 
+<u>Exemple situation 1 :</u> Paul trouve <select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex15'>qu'il fait</option>
+<option value = 'ex16'>qu'il ne fait pas</option></select> chaud dans le bureau au contraire de Marie. <br>
+<u>Exemple situation 2 :</u> L’eau ayant la même température est ressentie <select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex17'>chaude</option>
+<option value = 'ex18'>froide</option></select> par Christine et <select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex17'>chaude</option>
+<option value = 'ex18'>froide</option></select> par Jacques.<br><br>
+2)	Indiquer l’élément qui nous permettrait de distinguer le chaud et le froid.<br><br>
+Il est indispensable de disposer d’une grandeur de mesure, objective, utilisé par tous :<br>
+- <select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex19'>la chaleur</option>
+<option value = 'ex120'>la température</option></select>. 
+Cette grandeur est mesurée à l’aide d’un <select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex121'>joulemètre</option>
+<option value = 'ex122'>thermomètre</option></select>.
+</form><br>
+<center><table border="1" cellpadding="5" cellspacing="5" >
+<th><rouge1>A retenir</rouge1></th>
+<tr>
+<td><u>Chaud et froid : Peut-on se fier à ses sensations ?</u><br><span id="rouge">Nos sensations peuvent nous induire en erreur. 
+En raison de notre physiologie, de nos activités récentes, de notre état de santé, …, nous pouvons ressentir une même température comme plus ou moins chaude ou froide.<br> 
+Seules les unités de mesure (Celsius, Fahrenheit et kelvin), nous permettent d’évaluer correctement la température.
+</span></td>
+</tr>
+</table></center>
+</h3>
+<div id = "Part3">
+<h2><souligne>Activité 2 : Comment mesurer une température ?</souligne></h2>
+</div>
+<h3>
+La matière est composée de particules élémentaires (atomes, molécules et ions) qui sont en perpétuelle agitation. 
+La température est liée <span id="rouge">à l’agitation de ces particules</span>. Plus la température est élevée, plus <span id="rouge">le degré d’agitation 
+thermique est grand</span>, c’est l’énergie thermique. (Exemple : le four à micro-onde). La température d’un corps se mesure 
+avec <span id="rouge">un thermomètre</span>.  Celui-ci utilise une unité de mesure de la température, en voici quelques-unes.  <br><br>
+</h3>
+<div id = "Part4">
+<h2><souligne2>I) Les degrés Fahrenheit </souligne2></h2>
+</div>
+<h3>
+<center><table border="1" cellpadding="5" cellspacing="5" >
+<tr>
+<td align="center"><img draggable="false" ; src="images/Fahrenheit.JPG" alt="Fahrenheit.JPG" id="Fahrenheit"></td>
+<td>Fahrenheit est le nom d’un physicien allemand qui vécu au 18ème siècle. Monsieur Fahrenheit a défini deux 
+<rouge>températures</rouge> qu’il a appelé <rouge>températures</rouge> de référence. N’ayant pas à sa disposition les moyens techniques actuels, 
+il prit comme <rouge>température</rouge> basse, la <rouge>température</rouge> extérieure lors d’hivers très rigoureux et pour <rouge>température</rouge> haute, 
+la <rouge>température</rouge> du sang du cheval. Son « <rouge>thermomètre</rouge> » étant à présent gradué, il constate que l’eau gèle à 32 degrés 
+et bout à 212 degrés. Le degré Fahrenheit est né. Plus tard, cette échelle de mesure de la <rouge>température</rouge> fut un peu 
+modifiée et re-calibrée. Le degré Fahrenheit est l'unité <rouge>anglo-saxonne</rouge> de mesure de la <rouge>température</rouge>.</td>
+</tr>
+</table></center>
+</h3>
+<div id = "Part5">
+<h2><souligne2>II)	Les degrés Celsius </souligne2></h2>
+</div>
+<h3>
+<center><table border="1" cellpadding="5" cellspacing="5" >
+<tr>
+<td align="center"><img draggable="false" ; src="images/Celsius.JPG" alt="Celsius.JPG" id="Celsius"></td>
+<td>Au même moment que M. Fahrenheit réalise ses expériences en Allemagne, Anders Celsius défini une autre échelle 
+de <rouge>température</rouge> dans son pays la Suède. Ce dernier considère également deux <rouge>températures</rouge> de référence : la première 
+correspond à l’eau qui gèle et lui donnera la valeur 100. La seconde <rouge>température</rouge> étant celle de l’eau qui bout, 
+<rouge>température</rouge> à qui il donnera la valeur 0. C’est exactement l’échelle inverse que celle que nous connaissons 
+aujourd’hui. C’est suite à des travaux d’un physicien lyonnais sur les <rouge>thermomètres</rouge> que l’échelle de Celsius fut 
+« renversée ». On attribue ainsi à l’eau qui gèle la valeur de 0 degré et à l’eau qui bout la valeur de 100 degrés.</td>
+</tr>
+</table></center>
+</h3>
+<div id = "Part6">
+<h2><souligne2>III)	Les degrés Kelvin </souligne2></h2>
+</div>
+<h3>
+<center><table border="1" cellpadding="5" cellspacing="5" >
+<tr>
+<td align="center"><img draggable="false" ; src="images/Kelvin.JPG" alt="Kelvin.JPG" id="Kelvin"></td>
+<td>Le degré Kelvin est l'unité de <rouge>température</rouge> du système international. Le degré Kelvin est l'une des sept unités 
+de <rouge>température</rouge> de base. Son symbole dans le système international d'unités est K. Avec le <rouge>degré Celsius</rouge>, le degré 
+Kelvin est l'une des deux unités de <rouge>température</rouge> les plus utilisées dans le monde. L'échelle Kelvin est <rouge>une échelle 
+de température thermodynamique</rouge> (absolue) où le zéro absolu, l'absence théorique d'énergie, est égal à zéro (0 K). 
+Cette unité porte le nom du physicien, mathématicien et ingénieur britannique William Thomson (1824 - 1907), qui 
+s'appellera plus tard Lord Kelvin. Lord Kelvin a écrit sur la nécessité d'une " <rouge>échelle de température thermodynamique</rouge>".  
+Zéro Kelvin correspond au zéro absolu, qui correspond à la température minimale pouvant être atteinte et correspond à 
+l'absence de mouvement au niveau moléculaire. Cette température est équivalente à -273,15 <rouge>degrés Celsius</rouge> et -459,67 <rouge>degrés 
+Fahrenheit</rouge>.</td>
+</tr>
+</table></center><br>
+<center><img draggable="false" ; src="images/Echelle_temp.JPG" alt="Echelle_temp.JPG" id="Echelle_temp"></center><br><br>
+<center><table border="1" cellpadding="5" cellspacing="5" >
+<th><rouge1>A retenir</rouge1></th>
+<tr>
+<td><u>Les types de température</u><br><span id="rouge">Échelles.   L'unité légale de température dans le Système international est 
+le kelvin de symbole K (noter l'absence du symbole ° car ce n'est pas une échelle de mesure). Ils existent d'autres 
+systèmes de mesures antérieurs et toujours utilisés : les échelles Celsius et Fahrenheit.
+</span></td>
+</tr>
+</table></center><br><br>
+</h3>
+<div id = "Part7">
+<h2><souligne>Activité 3 : La température corporelle</souligne></h2>
+</div>
+<h3>
+<rouge>Conseil: regarde la vidéo ci-dessous.</rouge><br>
+<a href="https://education.francetv.fr/matiere/sciences-de-la-vie-et-de-la-terre/quatrieme/video/regulation-thermique-c-est-pas-sorcier" title="La régulation thermique" target="_blank">Vidéo : « C’est pas sorcier : la régulation thermique » 3 min 17</a><br><br>
+<u>Compléter le questionnaire suivant, à l’aide de la vidéo :</u> <br><br>
+1)	Quelle est la température de notre corps ? <span id="rouge">37°C.</span><br><br>
+2)	Quelle glande intervient lorsque nous avons trop chaud ? <span id="rouge">Les glandes sudoripares.</span><br><br>
+3)	Quel type de phénomène permet de refroidir le corps ? <span id="rouge">C’est un phénomène physique.</span><br><br>
+4)	Quelle substance produisent les glandes sudoripares ? <span id="rouge">De la sueur.</span><br><br>
+5)	Dans quel état est la sueur ? <span id="rouge">Etat liquide</span><br><br>
+6)	Que fait la sueur à la surface de la peau ? <span id="rouge">Elle se répand sur la surface. Puis elle va s’évaporer grâce à l’énergie du corps. 
+Ce phénomène permet donc une diminution de la température.</span><br><br> 
+7)	Pourquoi sommes-nous rouges lorsque nous avons trop chaud ? <span id="rouge">En raison de la dilatation des 
+vaisseaux sanguins.</span><br><br>
+8)	Pourquoi avons-nous une apparence bleutée lorsque nous avons froid ? <span id="rouge">En raison de la rétractation des 
+vaisseaux sanguins chargés en dioxygène. Les vaisseaux sanguins chargés en dioxyde de carbone apparaissent donc davantage.</span><br><br>
+9)	Quels sont les autres moyens du corps pour réguler la température ? <span id="rouge">Les frissons, le redressement des poils.</span><br><br>
+<u>Répondre aux questions suivantes à l’aide du document 2.</u><br><br>
+<center><table border="1" cellpadding="5" cellspacing="5" >
+<tr>
+<th><rouge1><u>Document 2: Les valeurs de la température corporelle.</u></rouge1></th>
+</tr>
+<tr>
+<td>La mesure de la température corporelle permet de surveiller l’état de santé d’une personne, elle s’exprime en degrés Celsius. 
+L’être humain est homéotherme : sa température corporelle centrale est maintenue stable en permanence, quelle que soit la température extérieure, 
+grâce à l’hypothalamus.<br>
+La température centrale normale se situe autour de 37 °C +/– 0,5 °C. Cette température corporelle centrale varie légèrement <span id="noire">selon le sexe</span> 
+(chez la femme, cette température est plus élevée de 0,2 °C et change selon les périodes du cycle menstruel), <span id="noire">en fonction du rythme circadien </span>
+(la température augmente d’environ 0,5 °C entre 6 h et 15 h), <span id="noire">de l’exercice</span>, <span id="noire">du stress</span> (augmentation de la température corporelle).<br>
+La fièvre est l’élévation de la température centrale au-dessus de 38 °C en l’absence d’une activité physique intense. La fièvre est un 
+symptôme, une réaction du système immunitaire en réponse à une pathologie (infection, inflammation). Elle n’est pas 
+dangereuse en soi, ce sont ses complications qui sont à redouter (déshydratation, convulsion) surtout chez les enfants de moins de 5 ans.<br>
+<tdroit>Foucher</tdroit>
+</td>
+</tr>
+</table></center><br><br>
+<center><p class="consigne">1)	Énoncer les valeurs normales de la température corporelle.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction2()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_temperature_1.html#aide_temperature_2')" type="button"> 
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<h3>
+<form name="form2">
+Les valeurs normales de la température corporelle sont comprises entre <input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);"> °C
+et <input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);"> °C.
+</form><br>
+</h3>
+<center><p class="consigne">2)	Souligner les facteurs qui font varier la température corporelle.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<rouge>Rechercher les réponses dans le texte. Si votre réponse est bonne, elle changera de couleur en passant la souris devant...</rouge>
+</p></center><br>
+<center><p class="consigne">3)	Définir la fièvre et pourquoi elle peut être dangereuse.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</p></center>
+<h3>
+<span id="rouge">La fièvre est un symptôme. Elle se traduit par l’augmentation de la température corporelle	au-delà de 38 °C en dehors de toute activité physique intense. <br>
+Ce sont ses complications (déshydratation, convulsions) qui peuvent la rendre dangereuse.</span><br><br>
+<center><table border="1" cellpadding="5" cellspacing="5" >
+<th><rouge1>A retenir</rouge1></th>
+<tr>
+<td><span id="rouge">La température du corps varie entre 36.5 et 37.5°C.<br>
+Notre corps est capable de se thermoréguler (permettre la stabilité de notre température).<br>
+Le phénomène de vasoconstriction (rétrécissement des vaisseaux sanguins) nous permet de garder la chaleur.<br>
+Le phénomène de vasodilatation (élargissement des vaisseaux sanguins) nous permet d’éliminer la chaleur.
+Différents facteurs influencent notre température comme :<br>
+- notre état de santé.<br>
+- le stress.<br>
+- l’activité physique…<br>
+</span></td>
+</tr>
+</table></center><br><br>
+
+</h3>
+
+
+
+</body>
+</html>

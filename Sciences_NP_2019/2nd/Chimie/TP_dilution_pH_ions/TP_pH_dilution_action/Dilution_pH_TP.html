@@ -1,0 +1,663 @@
+﻿<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html lang="fr">
+<?xml version="1.0" encoding="utf-8"?> 
+<head>
+ <meta charset="utf-8" />
+        <link rel="stylesheet" href="StyledilutionTP.css" />
+  <title>Les effets de la dilution sur le pH des solutions.</title>
+
+  <script type="text/javascript">
+  
+  
+  function OnDragStart (target, evt)
+    {
+      evt.dataTransfer.effectAllowed = "copy";
+      evt.dataTransfer.setData("IdElement", target.id);
+      return false;
+    } 
+    function OnDropTarget (target, evt) {
+      var id = evt.dataTransfer.getData("IdElement");
+      evt.dataTransfer.dropEffect = "copy";
+      target.replaceChild(document.getElementById(id).cloneNode(true), target.childNodes[0]);
+      evt.preventDefault();
+      return false;  
+    }
+    function OnDropTargetOutils (target, evt){
+    	var image = new Image();
+    	image.src = localStorage.getItem('SrcCarte');
+    	image.id = localStorage.getItem('IdCarte');
+     	target.replaceChild(image, target.childNodes[0]);
+      	evt.preventDefault();
+      	return false;  
+    } 
+  
+function OuvrirFenetre(page) 
+	{
+	window.open(page,"popup","scrollbars=yes,left=50,width=400,height=500,");
+	}
+function fermer() { 
+	opener=self; 
+	self.close(); 
+	} 
+  
+function FuncBtnOver(Btn){
+if (Btn.className != 'FuncButtonDown'){Btn.className = 'FuncButtonUp';}
+}
+function FuncBtnOut(Btn){
+Btn.className = 'FuncButton';
+}
+function FuncBtnDown(Btn){
+Btn.className = 'FuncButtonDown';
+}
+
+function noVirgule(obj)
+{
+obj.value=obj.value.replace(/,/g,'.');
+obj.value=obj.value.replace(/ /g,'');
+}
+
+function correction1(){
+		if (document.form1.elements[0].value == 4.63) {document.form1.elements[0].style.color ="black"}
+		else {document.form1.elements[0].style.color ="red"};
+		if (document.form1.elements[1].value == 9.48) {document.form1.elements[1].style.color ="black"}
+		else {document.form1.elements[1].style.color ="red"};
+		if (document.form1.elements[2].value == "ex11") {document.form1.elements[2].style.color ="black"}
+		else {document.form1.elements[2].style.color ="red"};
+		if (document.form1.elements[3].value == 5.63) {document.form1.elements[3].style.color ="black"}
+		else {document.form1.elements[3].style.color ="red"};
+		if (document.form1.elements[4].value == "ex11") {document.form1.elements[4].style.color ="black"}
+		else {document.form1.elements[4].style.color ="red"};
+		if (document.form1.elements[5].value == 8.48) {document.form1.elements[5].style.color ="black"}
+		else {document.form1.elements[5].style.color ="red"};
+		if (document.form1.elements[6].value == "ex12") {document.form1.elements[6].style.color ="black"}
+		else {document.form1.elements[6].style.color ="red"};
+		if (document.form1.elements[7].value == 6.63) {document.form1.elements[7].style.color ="black"}
+		else {document.form1.elements[7].style.color ="red"};
+		if (document.form1.elements[8].value == "ex12") {document.form1.elements[8].style.color ="black"}
+		else {document.form1.elements[8].style.color ="red"};
+		if (document.form1.elements[9].value == 7.48) {document.form1.elements[9].style.color ="black"}
+		else {document.form1.elements[9].style.color ="red"};
+		if (document.form1.elements[10].value == "ex13") {document.form1.elements[10].style.color ="black"}
+		else {document.form1.elements[10].style.color ="red"};
+		if (document.form1.elements[11].value == 7) {document.form1.elements[11].style.color ="black"}
+		else {document.form1.elements[11].style.color ="red"};
+		if (document.form1.elements[12].value == "ex13") {document.form1.elements[12].style.color ="black"}
+		else {document.form1.elements[12].style.color ="red"};
+		if (document.form1.elements[13].value == 7) {document.form1.elements[13].style.color ="black"}
+		else {document.form1.elements[13].style.color ="red"};
+		if (document.form1.elements[14].value == "ex14") {document.form1.elements[14].style.color ="black"}
+		else {document.form1.elements[14].style.color ="red"};
+		if (document.form1.elements[15].value == 7) {document.form1.elements[15].style.color ="black"}
+		else {document.form1.elements[15].style.color ="red"};
+		if (document.form1.elements[16].value == "ex14") {document.form1.elements[16].style.color ="black"}
+		else {document.form1.elements[16].style.color ="red"};
+		if (document.form1.elements[17].value == 7) {document.form1.elements[17].style.color ="black"}
+		else {document.form1.elements[17].style.color ="red"};
+		if ((document.form1.elements[0].value == 4.63) && (document.form1.elements[1].value == 9.48)
+		&& (document.form1.elements[2].value == "ex11") && (document.form1.elements[3].value == 5.63)
+		&& (document.form1.elements[4].value == "ex11") && (document.form1.elements[5].value == 8.48)
+		&& (document.form1.elements[6].value == "ex12") && (document.form1.elements[7].value == 6.63)
+		&& (document.form1.elements[8].value == "ex12") && (document.form1.elements[9].value == 7.48)
+		&& (document.form1.elements[10].value == "ex13") && (document.form1.elements[11].value == 7)
+		&& (document.form1.elements[12].value == "ex13") && (document.form1.elements[13].value == 7)
+		&& (document.form1.elements[14].value == "ex14") && (document.form1.elements[15].value == 7)
+		&& (document.form1.elements[16].value == "ex14") && (document.form1.elements[17].value == 7)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}	
+
+
+function correction2(){
+		if (document.form2.elements[0].value == "ex26") {document.form2.elements[0].style.color ="black"}
+		else {document.form2.elements[0].style.color ="red"};
+		if (document.form2.elements[1].value == "ex24") {document.form2.elements[1].style.color ="black"}
+		else {document.form2.elements[1].style.color ="red"};
+		if (document.form2.elements[2].value == "ex23") {document.form2.elements[2].style.color ="black"}
+		else {document.form2.elements[2].style.color ="red"};
+		if (document.form2.elements[3].value == "ex22") {document.form2.elements[3].style.color ="black"}
+		else {document.form2.elements[3].style.color ="red"};
+		if (document.form2.elements[4].value == "ex25") {document.form2.elements[4].style.color ="black"}
+		else {document.form2.elements[4].style.color ="red"};
+		if (document.form2.elements[5].value == "ex28") {document.form2.elements[5].style.color ="black"}
+		else {document.form2.elements[5].style.color ="red"};
+		if ((document.form2.elements[0].value == "ex26") && (document.form2.elements[1].value == "ex24")
+		&& (document.form2.elements[2].value == "ex23") && (document.form2.elements[3].value == "ex22")
+		&& (document.form2.elements[4].value == "ex25") && (document.form2.elements[5].value == "ex28")){
+			alert("Bien, vous venez de terminer le T.P.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}	
+
+
+function cache()
+{
+	sol = "vide";
+	dilution = 0;
+	eprouvette = 0;
+	fiole = "vide";
+	liqtube1a.style.display = "none";
+	liqtube1b.style.display = "none";
+	fiole10mLcitron.style.display = "none";
+	fiole100mLcitron.style.display = "none";
+	fiole10mLjavel.style.display = "none";
+	fiole100mLjavel.style.display = "none";
+	fiole100mLeau.style.display = "none";
+	pHmetrefiole.style.display = "none";
+	
+}
+
+
+  </script>
+  
+</head>
+<body onload="cache();">
+
+<header>Les effets de la dilution sur le pH des solutions.
+<h1>Auteur: Daniel GENELLE &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(Optimisé pour Mozilla Firefox.)&nbsp;&nbsp;
+	<div id="fermer"><input value="Fermer cette feuille de T.P." onclick="window.close()"  type="button"></div>
+	</div></h1 >
+</header>
+
+<center><p class="consigne">Pour pouvoir lire les mots de vocabulaire cachés (fond jaune), il suffit de passer la souris sur le mot.<br>
+</center></p>
+<h2> <souligne> I) Objectif:</souligne> </h2>
+<h3> L’objectif de ce T.P. est d’observer l’évolution du pH d’une solution lors de la dilution.
+</h3>
+<h2><souligne>II) Matériel:</souligne></h2>
+<center><table >
+	<caption>Matériel</caption>
+	<tr>
+	<td>Une éprouvette graduée de 10 mL.<br>
+Une fiole jaugée de 100 mL.<br>
+Un bécher<br>
+<souligne>Solutions :</souligne>- Jus de citron dilué<br>
+                  - Eau de javel diluée<br>
+                  
+</td>
+	<td>1 pissette contenant de l’eau distillée<br>
+                                1 chiffon<br>
+								pH-mètre + papier pour essuyer<br>
+                                 2 micropipettes plastiques<br>
+                                 
+</td>
+	</tr>
+	</table>
+	</center>
+
+<h2><souligne>III) Données:</souligne></h2>
+<h3>
+Quand on dilue une solution en ajoutant de l’eau, on se rapproche de la <u>neutralité</u>. Cette action permet de diminuer l’acidité ou la basicité d’une solution.
+
+<h2><souligne>IV) Protocole expérimental:</souligne></h2>
+<h3>
+<u>Phase 1:</u> On rince le pH-mètre à l’eau distillée. On l’essuie à l’aide du papier essuie-tout. On mesure le pH de la solution mère que l’on souhaite diluer.  
+On reporte le résultat dans le tableau prévu à cet effet.<br>
+<u>Phase 2:</u> On verse 10 mL de solution à diluer dans une éprouvette graduée de 10 mL. <br>
+<u>Phase 3:</u> Ces 10 mL de solution diluée seront alors reversés dans une fiole jaugée de 100 mL. <br>
+<u>Phase 4:</u> On complète avec de l’eau distillée.  La solution sera alors diluée au 10/100 ce qui correspond à une dilution au dixième. <br>
+<u>Phase 5:</u> On mesure le pH de cette nouvelle solution diluée. On reporte le résultat dans le tableau. <br>
+
+</h3>
+<h2><souligne>V) Expérience et résultats:</souligne></h2>
+<h3>
+On effectue la même démarche plusieurs fois en reprenant la solution diluée précédemment obtenue.<br><br>
+</h3>
+
+<center><p class="consigne"> Pour réaliser l'expérience, il suffit de cliquer sur le flacon contenant la solution mère, celui-ci remplit l'éprouvette graduée à 10 mL.<br>
+En cliquant sur l'éprouvette graduée, on verse les 10 mL dans la fiole jaugée. On mesure le pH en cliquant sur le pHmètre.<br>
+En cliquant sur la pissette d'eau distillée, on dilue la solution 10 fois. On reprend le pH.<br>
+En cliquant sur la fiole jaugée remplie, on vide celle-ci en mettant 10 mL dans l'éprouvette graduée et en jettant le reste.<br>
+On peut continuer cette manipulation indéfiniment.<br>
+Le résultat de l'expérience est visuel, il sera reporté dans le tableau suivant.
+</p></center>
+<center>
+<svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="1100" height ="550" style ="border :1px solid black" > 
+<!-- Support en bois -->
+<path d="M30,160 h340 l-20,70 h-340 l20,-70 M10,230 v20 h340 v-20 M350,250 l20,-70 v-20 l-20,70 v20" class="support" />
+<!-- Premier flacon jus de citron -->
+<g id="flaconT0" class ="FuncButton">
+<path d="M80,70 Q80,85 50,100 v100 h100 v-100 Q120,85 120,70 v-20 h-40 v20 z" class ="flacon3"/>
+<path d="M80,70 h40 v-20 h-40 z" class ="bouchon" />
+<path d="M50,120 h100 v50 h-100 z" class ="etiquette" />
+<text class = "ligne1 debut" x="60" y="140">Jus de</text> 
+<text class = "ligne1 debut" x="75" y="160">citron</text>
+<path d="M50,120 h100 v50 h-100 z" class ="etiquettesup" />
+<animateMotion begin="flaconT0.click" repeatCount="1" dur="1s"  path = "M330,200 v40 " rotate="auto" />
+</g>
+<!-- Deuxième flacon eau de javel -->
+<g id="flaconT1" class ="FuncButton">
+<path d="M230,70 Q230,85 200,100 v100 h100 v-100 Q270,85 270,70 v-20 h-40 v20 h40" class ="flacon5"/>
+<path d="M230,70 h40 v-20 h-40 v20 " class ="bouchon" />
+<path d="M200,120 h100 v50 h-100 v-50" class ="etiquette" />
+<text class = "ligne2 debut" x="210" y="140">Eau de</text> 
+<text class = "ligne2 debut" x="225" y="160">Javel</text>
+<path d="M200,120 h100 v50 h-100 v-50" class ="etiquettesup" />
+<animateMotion begin="flaconT1.click" repeatCount="1" dur="1s"  path = "M330,50 v40 " rotate="auto" />
+</g>
+
+<!-- Eprouvette graduée de 10 mL -->
+<g id="tube1">
+<g><ellipse cx ="310" cy ="350" rx ="40" ry="10"  fill ="none" stroke ="black" stroke-width="5px" />
+<ellipse cx ="300" cy ="515" rx ="50" ry="15"  fill ="none" stroke ="black" stroke-width="5px" />
+<path d="M270,350 v150 A 50 100 0 0 0 330 500 v-125 L350,350 " fill ="none" stroke ="black" stroke-width="5px" /></g>
+<animateMotion begin="liqtube1a.click" repeatCount="1" dur="1s"  path = " M 200,0 v-300 h200 " rotate="30" />
+<animateMotion begin="liqtube1b.click" repeatCount="1" dur="1s"  path  = " M 200,0 v-300 h200 " rotate="30" />
+</g>
+
+<!-- Liquide de remplissage jus de citron -->
+<g id="liqtube1a" class ="FuncButton">
+<g><ellipse cx ="300" cy ="400" rx ="30" ry="15" class ="liquide3" />
+<path d="M270,400 v100 A 50 100 0 0 0 330 500 v-100 A 50 80 0 0 1 270 400 Z" class ="liquide3" /></g>
+<animateMotion begin="liqtube1a.click" repeatCount="1" dur="1s"  path  = " M 200,0 v-300 h200 " rotate="30" />
+</g>
+
+<!-- Liquide de remplissage eau de javel -->
+<g id="liqtube1b" class ="FuncButton">
+<g><ellipse cx ="300" cy ="400" rx ="30" ry="15" class ="liquide5" />
+<path d="M270,400 v100 A 50 100 0 0 0 330 500 v-100 A 50 80 0 0 1 270 400" class ="liquide5" /></g>
+<animateMotion begin="liqtube1b.click" repeatCount="1" dur="1s"  path  = " M 200,0 v-300 h200 " rotate="30" />
+</g>
+
+<!-- Fiole jaugée de 100 mL -->
+<g id="fiole">
+<ellipse cx ="510" cy ="200" rx ="30" ry="15" fill ="none" stroke ="black" stroke-width="5px" />
+<path d="M480,200 v150 L 440,410 L 440,510 L 580,510 L 580,410 L 540,350 v-150" fill ="none" stroke ="black" stroke-width="5px" />
+<animateMotion begin="fiole100mLcitron.click" repeatCount="1" dur="1s"  path  = " M 0,300 h-200 " rotate="-30" />
+<animateMotion begin="fiole100mLjavel.click" repeatCount="1" dur="1s"  path  = " M 0,300 h-200 " rotate="-30" />
+</g>
+
+<!-- Liquide 10 mL Fiole jaugée citron  -->
+<g id="fiole10mLcitron">
+<path d="M440,460 L 440,510 L 580,510 L580,460 Z" class ="liquide3" />
+</g>
+
+<!-- Liquide 100 mL Fiole jaugée citron  -->
+<g id="fiole100mLcitron" class ="FuncButton">
+<g><g><ellipse cx ="510" cy ="250" rx ="30" ry="15" class ="liquide3" />
+<path d="M480,250 v100 L 440,410 L 440,510 L 580,510 L 580,410 L 540,350 v-100 " class ="liquide3" /></g>
+<ellipse cx ="510" cy ="250" rx ="30" ry="15" fill ="none" stroke ="black" stroke-width="5px" /></g>
+<animateMotion begin="fiole100mLcitron.click" repeatCount="1" dur="1s"  path  = " M 0,300 h-200 " rotate="-30" />
+</g>
+
+<!-- Liquide 10 mL Fiole jaugée javel  -->
+<g id="fiole10mLjavel">
+<path d="M440,460 L 440,510 L 580,510 L580,460 Z" class ="liquide5" />
+</g>
+
+<!-- Liquide 100 mL Fiole jaugée javel  -->
+<g id="fiole100mLjavel" class ="FuncButton">
+<g><g><ellipse cx ="510" cy ="250" rx ="30" ry="15" class ="liquide5" />
+<path d="M480,250 v100 L 440,410 L 440,510 L 580,510 L 580,410 L 540,350 v-100 " class ="liquide5"/></g>
+<ellipse cx ="510" cy ="250" rx ="30" ry="15" fill ="none" stroke ="black" stroke-width="5px" /></g>
+<animateMotion begin="fiole100mLjavel.click" repeatCount="1" dur="1s"  path  = " M 0,300 h-200 " rotate="-30" />
+</g>
+<!-- Liquide 100 mL Fiole jaugée eau  -->
+<g id="fiole100mLeau" class ="FuncButton">
+<g><g><ellipse cx ="510" cy ="250" rx ="30" ry="15" class ="liquide6" />
+<path d="M480,250 v100 L 440,410 L 440,510 L 580,510 L 580,410 L 540,350 v-100 " class ="liquide5"/></g>
+<ellipse cx ="510" cy ="250" rx ="30" ry="15" fill ="none" stroke ="black" stroke-width="5px" /></g>
+<animateMotion begin="fiole100mLjavel.click" repeatCount="1" dur="1s"  path  = " M 0,300 h-200 " rotate="-30" />
+</g>
+<!-- Pissette d'eau distillée -->
+<g id="pissette" class ="FuncButton"> 
+<g><path d="M770,200 v 40 h 100 v-40 h-103 M790,240 v40 h-60 v230 h180 v-230 h-60 v-40 Z" fill ="white" stroke ="black" stroke-width="5px" />
+<path d="M770,200 v 40 h 100 v-40 h-103 Z" fill ="red" stroke ="black" stroke-width="5px" />
+<path d="M815,200 V 100 Q 790 060 670 165" fill ="none" stroke ="black" stroke-width="5px" />
+<path d="M825,200 V 100 Q 800 040 665 155" fill ="none" stroke ="black" stroke-width="5px" /></g>
+<animateMotion begin="pissette.click" repeatCount="1" dur="1s"  path  = " M 0,400  h -150 " rotate="-30" />
+</g>
+<!-- pHmetre initial -->
+<g id="pHmetre" class ="FuncButton"> 
+<path d="M950,50 V 130 L 990,180 H 1030 L 1070 130 1070,50 Z " fill ="burlywood" stroke ="black" stroke-width="5px" />
+<path d="M1000,180 v 300 h 20 v -300 h -20 Z " fill ="black" stroke ="black" stroke-width="5px" />
+<text id="affinitial" class = "ligne3" x="985" y="110">00.00</text> 
+<text class = "ligne2" x="975" y="150">Stylo pH</text> 
+</g>
+<!-- pHmetre dans la fiole -->
+<g id="pHmetrefiole"> 
+<path d="M450,50 V 130 L 490,180 H 530 L 570 130 570,50 Z " fill ="burlywood" stroke ="black" stroke-width="5px" />
+<path d="M500,180 v 300 h 20 v -300 h -20 Z " fill ="black" stroke ="black" stroke-width="5px" />
+<text id="afffiole" class = "ligne3" x="485" y="110">00.00</text> 
+<text class = "ligne2" x="475" y="150">Stylo pH</text>
+</g>
+<!-- Bouton pour vider éprouvette graduée -->
+<g id="vider" class ="FuncButton">
+<path d="M30,500 h220 v -30 h-220 v 30z " class ="lameAg"/>
+<text class = "ligne1 debut" x="40" y="490">Vider l'éprouvette graduée</text> 
+<path d="M30,500 h220 v -30 h-220 v 30z " class ="Butvider"/>
+</g>
+<!-- Bouton pour vider fiole jaugée -->
+<g id="viderf" class ="FuncButton">
+<path d="M400,545 h220 v -30 h-220 v 30z " class ="lameAg"/>
+<text class = "ligne1 debut" x="440" y="535">Vider la fiole jaugée</text> 
+<path d="M400,545 h220 v -30 h-220 v 30z " class ="Butvider"/>
+</g>
+
+
+</svg><br>
+
+</center>
+
+<center><p class="consigne">Effectuez les mêmes tests à partir des solutions indiquées dans le tableau.<br>
+Complétez le tableau. &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction du tableau" onclick="correction1()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_dilution_pH_TP.html#aide_dilution_pH_1')" type="button"> 
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+
+<form name="form1">
+<center><table>
+	<caption>&nbsp;&nbsp;&nbsp;Résultats&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </caption>
+	<tbody>
+	<tr>
+	<th colspan ="2">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Jus de citron pur&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</th>
+	<th colspan ="2">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Eau de javel&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</th>
+	</tr>
+	<tr>
+	<th>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Solution&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</th>
+	<th>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;pH&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</th> 
+	<th>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Solution&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</th>
+	<th>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;pH&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</th>
+	</tr>
+	<tr>
+	<th>Solution mère</th>
+	<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this)";  ></td>
+	<th>Solution mère</th>
+	<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this)";  ></td>
+	</tr>
+	<tr>
+	<th><select name = 'ex1'><option value = 'ex10'></option><option value = 'ex11'>Solution au 1/10</option>
+	<option value = 'ex12'>Solution au 1/100</option><option value = 'ex13'>Solution au 1/1000</option>
+	<option value = 'ex14'>Solution au 1/10 000</option></select></th>
+	<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this)";  ></td>
+	<th><select name = 'ex1'><option value = 'ex10'></option><option value = 'ex11'>Solution au 1/10</option>
+	<option value = 'ex12'>Solution au 1/100</option><option value = 'ex13'>Solution au 1/1000</option>
+	<option value = 'ex14'>Solution au 1/10 000</option></select></th>
+	<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this)";  ></td>
+	</tr>
+	<tr>
+	<th><select name = 'ex1'><option value = 'ex10'></option><option value = 'ex11'>Solution au 1/10</option>
+	<option value = 'ex12'>Solution au 1/100</option><option value = 'ex13'>Solution au 1/1000</option>
+	<option value = 'ex14'>Solution au 1/10 000</option></select></th>
+	<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this)";  ></td>
+	<th><select name = 'ex1'><option value = 'ex10'></option><option value = 'ex11'>Solution au 1/10</option>
+	<option value = 'ex12'>Solution au 1/100</option><option value = 'ex13'>Solution au 1/1000</option>
+	<option value = 'ex14'>Solution au 1/10 000</option></select></th>
+	<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this)";  ></td>
+	</tr>
+	<tr>
+	<th><select name = 'ex1'><option value = 'ex10'></option><option value = 'ex11'>Solution au 1/10</option>
+	<option value = 'ex12'>Solution au 1/100</option><option value = 'ex13'>Solution au 1/1000</option>
+	<option value = 'ex14'>Solution au 1/10 000</option></select></th>
+	<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this)";  ></td>
+	<th><select name = 'ex1'><option value = 'ex10'></option><option value = 'ex11'>Solution au 1/10</option>
+	<option value = 'ex12'>Solution au 1/100</option><option value = 'ex13'>Solution au 1/1000</option>
+	<option value = 'ex14'>Solution au 1/10 000</option></select></th>
+	<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this)";  ></td>
+	</tr>
+	<tr>
+	<th><select name = 'ex1'><option value = 'ex10'></option><option value = 'ex11'>Solution au 1/10</option>
+	<option value = 'ex12'>Solution au 1/100</option><option value = 'ex13'>Solution au 1/1000</option>
+	<option value = 'ex14'>Solution au 1/10 000</option></select></th>
+	<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this)";  ></td>
+	<th><select name = 'ex1'><option value = 'ex10'></option><option value = 'ex11'>Solution au 1/10</option>
+	<option value = 'ex12'>Solution au 1/100</option><option value = 'ex13'>Solution au 1/1000</option>
+	<option value = 'ex14'>Solution au 1/10 000</option></select></th>
+	<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this)";  ></td>
+	</tr>
+	</tbody>
+</table></center>
+</form><br>
+<h2><souligne>VI) Conclusion:</souligne></h2>
+<center><p class="consigne">Complétez les affirmations suivantes:.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction2()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_dilution_pH_TP.html#aide_dilution_pH_2')" type="button"> 
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form2">
+Lorsque l’on dilue du jus de citron, c'est-à-dire une solution <select name = 'ex2'><option value = 'ex20'></option><option value = 'ex21'>neutre</option>
+	<option value = 'ex22'>diminue</option><option value = 'ex23'>basique</option>
+	<option value = 'ex24'>augmente</option><option value = 'ex25'>neutralité</option>
+	<option value = 'ex26'>acide</option><option value = 'ex27'>supérieur à 7</option>
+	<option value = 'ex28'>égale à 7</option><option value = 'ex29'>inférieur à 7</option></select>, le pH 
+	<select name = 'ex2'><option value = 'ex20'></option><option value = 'ex21'>neutre</option>
+	<option value = 'ex22'>diminue</option><option value = 'ex23'>basique</option>
+	<option value = 'ex24'>augmente</option><option value = 'ex25'>neutralité</option>
+	<option value = 'ex26'>acide</option><option value = 'ex27'>supérieur à 7</option>
+	<option value = 'ex28'>égale à 7</option><option value = 'ex29'>inférieur à 7</option></select>.<br><br>
+Lorsque l’on dilue de l’eau de javel, c'est-à-dire une solution <select name = 'ex2'><option value = 'ex20'></option><option value = 'ex21'>neutre</option>
+	<option value = 'ex22'>diminue</option><option value = 'ex23'>basique</option>
+	<option value = 'ex24'>augmente</option><option value = 'ex25'>neutralité</option>
+	<option value = 'ex26'>acide</option><option value = 'ex27'>supérieur à 7</option>
+	<option value = 'ex28'>égale à 7</option><option value = 'ex29'>inférieur à 7</option></select>, le pH 
+<select name = 'ex2'><option value = 'ex20'></option><option value = 'ex21'>neutre</option>
+	<option value = 'ex22'>diminue</option><option value = 'ex23'>basique</option>
+	<option value = 'ex24'>augmente</option><option value = 'ex25'>neutralité</option>
+	<option value = 'ex26'>acide</option><option value = 'ex27'>supérieur à 7</option>
+	<option value = 'ex28'>égale à 7</option><option value = 'ex29'>inférieur à 7</option></select>. <br><br>
+La dilution d’une solution qu’elle soit acide ou basique fait se rapprocher le pH de celle-ci de la <select name = 'ex2'><option value = 'ex20'></option><option value = 'ex21'>neutre</option>
+	<option value = 'ex22'>diminue</option><option value = 'ex23'>basique</option>
+	<option value = 'ex24'>augmente</option><option value = 'ex25'>neutralité</option>
+	<option value = 'ex26'>acide</option><option value = 'ex27'>supérieur à 7</option>
+	<option value = 'ex28'>égale à 7</option><option value = 'ex29'>inférieur à 7</option></select>, 
+c'est-à-dire d’un pH <select name = 'ex2'><option value = 'ex20'></option><option value = 'ex21'>neutre</option>
+	<option value = 'ex22'>diminue</option><option value = 'ex23'>basique</option>
+	<option value = 'ex24'>augmente</option><option value = 'ex25'>neutralité</option>
+	<option value = 'ex26'>acide</option><option value = 'ex27'>supérieur à 7</option>
+	<option value = 'ex28'>égale à 7</option><option value = 'ex29'>inférieur à 7</option></select>.
+</form><br><br><br>
+
+<script>
+var lesflacons= {
+	Jusdecitron:	document.querySelector("#flaconT0"),
+	Eaudejavel:	document.querySelector("#flaconT1"),
+	Vider:				document.querySelector("#vider"),
+	Viderfiole:				document.querySelector("#viderf"),
+	Liqtube1a:		document.querySelector("#liqtube1a"),
+	Liqtube1b:		document.querySelector("#liqtube1b"),
+	Pissette:		document.querySelector("#pissette"),
+	Fiole100mLcitron:		document.querySelector("#fiole100mLcitron"),
+	Fiole100mLjavel:		document.querySelector("#fiole100mLjavel"),
+	Fiole100mLeau:		document.querySelector("#fiole100mLeau"),
+	PHmetre:		document.querySelector("#pHmetre"),
+	PHinitial:		document.querySelector("#affinitial"),
+	PHfiole:		document.querySelector("#afffiole"),	
+	}
+
+lesflacons.Jusdecitron.addEventListener("click", function () {
+	liqtube1a.style.display = "Block";
+	liqtube1b.style.display = "none";
+	fiole10mLjavel.style.display = "none";
+	fiole10mLcitron.style.display = "none";
+	fiole100mLcitron.style.display = "none";
+	fiole100mLjavel.style.display = "none";
+	fiole100mLeau.style.display = "none";
+	fiole = "vide";
+	dilution = 1;
+})
+lesflacons.Eaudejavel.addEventListener("click", function () {
+	liqtube1a.style.display = "none";
+	liqtube1b.style.display = "Block";
+	fiole10mLjavel.style.display = "none";
+	fiole10mLcitron.style.display = "none";
+	fiole100mLcitron.style.display = "none";
+	fiole100mLjavel.style.display = "none";
+	fiole100mLeau.style.display = "none";
+	fiole = "vide";
+	dilution = 1;
+})
+
+lesflacons.Vider.addEventListener("click", function () {
+   	liqtube1a.style.display = "none";
+	liqtube1b.style.display = "none";
+	sol ="vide";
+	dilution = 0;
+	eprouvette ="vide";
+})
+lesflacons.Viderfiole.addEventListener("click", function () {
+	if (fiole =! "eau") 
+   	fiole10mLjavel.style.display = "none";
+	fiole100mLjavel.style.display = "none";
+	fiole10mLcitron.style.display = "none";
+	fiole100mLcitron.style.display = "none";
+	fiole100mLeau.style.display = "none";
+	sol ="vide";
+	fiole = "vide";
+	if (fiole = "eau") 
+   	fiole10mLjavel.style.display = "none";
+	fiole100mLjavel.style.display = "none";
+	fiole10mLcitron.style.display = "none";
+	fiole100mLcitron.style.display = "none";
+	fiole100mLeau.style.display = "none";
+	fiole = "vide";
+})
+lesflacons.Liqtube1a.addEventListener("click", function () {
+	if (fiole = "vide") 
+	{setTimeout(function()
+	{fiole10mLjavel.style.display = "none";
+	liqtube1a.style.display = "none";
+	fiole100mLeau.style.display = "none";
+	fiole10mLcitron.style.display = "block";
+	sol= "citron";
+	fiole = "citron";}, 1000);}
+})
+lesflacons.Liqtube1b.addEventListener("click", function () {
+	if (fiole = "vide") 
+	{setTimeout(function()
+	{fiole10mLcitron.style.display = "none";
+	liqtube1b.style.display = "none";
+	fiole100mLeau.style.display = "none";
+	fiole10mLjavel.style.display = "block";
+	sol= "javel";
+	fiole = "javel"}, 1000);}
+})
+lesflacons.Fiole100mLcitron.addEventListener("click", function () {
+	{setTimeout(function()
+	{liqtube1a.style.display = "Block";
+	fiole100mLcitron.style.display = "none";
+	fiole = "vide";}, 1000);}
+})
+lesflacons.Fiole100mLjavel.addEventListener("click", function () {
+	{setTimeout(function()
+	{liqtube1b.style.display = "Block";
+	fiole100mLjavel.style.display = "none";
+	fiole = "vide";}, 1000);}
+})
+lesflacons.Pissette.addEventListener("click", function () {
+	if ((sol == "citron") && (fiole == "citron") &&  (fiole10mLcitron.style.display == "block")&& (fiole100mLcitron.style.display == "none"))
+	{setTimeout(function()
+	{ fiole10mLcitron.style.display = "none";
+	fiole100mLcitron.style.display = "block";
+	fiole = "citron";
+	concentrationvarie();}, 1000);}
+	if ((sol == "javel") && (fiole == "javel") && (fiole10mLjavel.style.display == "block") && (fiole100mLjavel.style.display == "none"))
+	{setTimeout(function()
+	{ fiole10mLjavel.style.display = "none";
+	fiole100mLjavel.style.display = "block"; 
+	fiole = "javel";
+	concentrationvarie()}, 1000);}
+	if ((fiole == "vide") && (fiole10mLcitron.style.display == "none") && (fiole10mLjavel.style.display == "none")
+	&& (fiole100mLcitron.style.display == "none") && (fiole100mLjavel.style.display == "none"))
+	{setTimeout(function()
+	{ fiole100mLeau.style.display = "block"; 
+	fiole = "eau"}, 1000);}
+})
+lesflacons.PHmetre.addEventListener("click", function () {
+	pHmetrefiole.style.display = "block";
+	pHmetre.style.display = "none";
+	{setTimeout(function()
+	{pHmetre.style.display = "block";
+	pHmetrefiole.style.display = "none";
+	affichepH();}, 3000);}
+	
+})
+function concentrationvarie()
+{
+if ((sol == "citron") && (dilution != 0))
+{dilution = dilution + 1;
+}
+if ((sol == "javel") && (dilution != 0))
+{dilution = dilution + 1;
+}
+}
+
+function affichepH()
+{
+	if ((sol == "vide") && (dilution == 0) && (fiole == "vide"))
+		{lesflacons.PHinitial.removeChild(lesflacons.PHinitial.firstChild);
+		lesflacons.PHfiole.removeChild(lesflacons.PHfiole.firstChild);		
+		lesflacons.PHinitial.appendChild(document.createTextNode("00.00"));
+		lesflacons.PHfiole.appendChild(document.createTextNode("00.00"));
+		}
+	if ((sol == "citron") && (dilution == 1) && (fiole == "citron"))
+		{lesflacons.PHinitial.removeChild(lesflacons.PHinitial.firstChild); 
+		lesflacons.PHfiole.removeChild(lesflacons.PHfiole.firstChild);	
+		lesflacons.PHinitial.appendChild(document.createTextNode("04.63"));
+		lesflacons.PHfiole.appendChild(document.createTextNode("04.63"));
+		}
+	if ((sol == "citron") && (dilution == 2) && (fiole == "citron"))
+		{lesflacons.PHinitial.removeChild(lesflacons.PHinitial.firstChild); 
+		lesflacons.PHfiole.removeChild(lesflacons.PHfiole.firstChild);	
+		lesflacons.PHinitial.appendChild(document.createTextNode("05.63"));
+		lesflacons.PHfiole.appendChild(document.createTextNode("05.63"));
+		}
+	if ((sol == "citron") && (dilution == 3) && (fiole == "citron"))
+		{lesflacons.PHinitial.removeChild(lesflacons.PHinitial.firstChild); 
+		lesflacons.PHfiole.removeChild(lesflacons.PHfiole.firstChild);	
+		lesflacons.PHinitial.appendChild(document.createTextNode("06.63"));
+		lesflacons.PHfiole.appendChild(document.createTextNode("06.63"));
+		}
+	if ((sol == "citron") && (dilution > 3) && (fiole == "citron"))
+		{lesflacons.PHinitial.removeChild(lesflacons.PHinitial.firstChild); 
+		lesflacons.PHfiole.removeChild(lesflacons.PHfiole.firstChild);	
+		lesflacons.PHinitial.appendChild(document.createTextNode("07.00"));
+		lesflacons.PHfiole.appendChild(document.createTextNode("07.00"));
+		//alert(dilution && "07.00");
+		
+		}
+	if ((sol == "javel") && (dilution == 1) && (fiole == "javel"))
+		{lesflacons.PHinitial.removeChild(lesflacons.PHinitial.firstChild); 
+		lesflacons.PHfiole.removeChild(lesflacons.PHfiole.firstChild);	
+		lesflacons.PHinitial.appendChild(document.createTextNode("09.48"));
+		lesflacons.PHfiole.appendChild(document.createTextNode("09.48"));
+		}
+	if ((sol == "javel") && (dilution == 2) && (fiole == "javel"))
+		{lesflacons.PHinitial.removeChild(lesflacons.PHinitial.firstChild); 
+		lesflacons.PHfiole.removeChild(lesflacons.PHfiole.firstChild);	
+		lesflacons.PHinitial.appendChild(document.createTextNode("08.48"));
+		lesflacons.PHfiole.appendChild(document.createTextNode("08.48"));
+		}
+	if ((sol == "javel") && (dilution == 3) && (fiole == "javel"))
+		{lesflacons.PHinitial.removeChild(lesflacons.PHinitial.firstChild); 
+		lesflacons.PHfiole.removeChild(lesflacons.PHfiole.firstChild);	
+		lesflacons.PHinitial.appendChild(document.createTextNode("07.48"));
+		lesflacons.PHfiole.appendChild(document.createTextNode("07.48"));
+		}
+	if ((sol == "javel") && (dilution > 3) && (fiole == "javel"))
+		{lesflacons.PHinitial.removeChild(lesflacons.PHinitial.firstChild); 
+		lesflacons.PHfiole.removeChild(lesflacons.PHfiole.firstChild);	
+		lesflacons.PHinitial.appendChild(document.createTextNode("07.00"));
+		lesflacons.PHfiole.appendChild(document.createTextNode("07.00"));
+		}
+	if (fiole == "vide")
+		{lesflacons.PHinitial.removeChild(lesflacons.PHinitial.firstChild);
+		lesflacons.PHfiole.removeChild(lesflacons.PHfiole.firstChild);		
+		lesflacons.PHinitial.appendChild(document.createTextNode("00.00"));
+		lesflacons.PHfiole.appendChild(document.createTextNode("00.00"));
+		}
+	if (fiole == "eau")
+		{lesflacons.PHinitial.removeChild(lesflacons.PHinitial.firstChild);
+		lesflacons.PHfiole.removeChild(lesflacons.PHfiole.firstChild);		
+		lesflacons.PHinitial.appendChild(document.createTextNode("07.00"));
+		lesflacons.PHfiole.appendChild(document.createTextNode("07.00"));
+		}
+}
+
+
+ 
+</script>
+
+</body>
+</html>

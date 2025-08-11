@@ -1,0 +1,936 @@
+﻿<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html lang="fr">
+<?xml version="1.0" encoding="utf-8"?> 
+<head>
+ <meta charset="utf-8" />
+        <link rel="stylesheet" href="Stylefonction_expo_exos.css" />
+		<!--<link rel="stylesheet" type="text/css" href="http://jsxgraph.uni-bayreuth.de/distrib/jsxgraph.css" />
+		<script type="text/javascript" src="http://jsxgraph.uni-bayreuth.de/distrib/jsxgraphcore.js"></script>-->
+  <title> Fonctions exponentielle de base q et logarithme décimal: exercices complémentaires</title>
+  <script type="text/javascript">
+   
+  function OnDragStart (target, evt)
+    {
+      evt.dataTransfer.effectAllowed = "copy";
+      evt.dataTransfer.setData("IdElement", target.id);
+      return false;
+    } 
+    function OnDropTarget (target, evt) {
+      var id = evt.dataTransfer.getData("IdElement");
+      evt.dataTransfer.dropEffect = "copy";
+      target.replaceChild(document.getElementById(id).cloneNode(true), target.childNodes[0]);
+      evt.preventDefault();
+      return false;  
+    }
+    function OnDropTargetOutils (target, evt){
+    	var image = new Image();
+    	image.src = localStorage.getItem('SrcCarte');
+    	image.id = localStorage.getItem('IdCarte');
+     	target.replaceChild(image, target.childNodes[0]);
+      	evt.preventDefault();
+      	return false;  
+    } 
+  
+function OuvrirFenetre(page) 
+	{
+	window.open(page,"popup","scrollbars=yes,left=50,width=400,height=500,");
+	}
+function fermer() { 
+	opener=self; 
+	self.close(); 
+	} 
+  
+function FuncBtnOver(Btn){
+if (Btn.className != 'FuncButtonDown'){Btn.className = 'FuncButtonUp';}
+}
+function FuncBtnOut(Btn){
+Btn.className = 'FuncButton';
+}
+function FuncBtnDown(Btn){
+Btn.className = 'FuncButtonDown';
+}
+function noVirgule(obj)
+{
+obj.value=obj.value.replace(/,/g,'.');
+obj.value=obj.value.replace(/ /g,'');
+}
+
+
+function correction1(){
+		if (document.form1.elements[0].value == 1.32) {document.form1.elements[0].style.color ="black"}
+		else {document.form1.elements[0].style.color ="red"};
+		if (document.form1.elements[1].value == 0.64) {document.form1.elements[1].style.color ="black"}
+		else {document.form1.elements[1].style.color ="red"};
+		if (document.form1.elements[2].value == 0.16) {document.form1.elements[2].style.color ="black"}
+		else {document.form1.elements[2].style.color ="red"};
+		if (document.form1.elements[3].value == 0.05) {document.form1.elements[3].style.color ="black"}
+		else {document.form1.elements[3].style.color ="red"};
+		if (document.form1.elements[4].value == 0.13) {document.form1.elements[4].style.color ="black"}
+		else {document.form1.elements[4].style.color ="red"};
+		if (document.form1.elements[5].value == 0.43) {document.form1.elements[5].style.color ="black"}
+		else {document.form1.elements[5].style.color ="red"};
+		if (document.form1.elements[6].value == 1.21) {document.form1.elements[6].style.color ="black"}
+		else {document.form1.elements[6].style.color ="red"};
+		if (document.form1.elements[7].value == 184.03) {document.form1.elements[7].style.color ="black"}
+		else {document.form1.elements[7].style.color ="red"};
+		if ((document.form1.elements[0].value == 1.32) && (document.form1.elements[1].value == 0.64)
+		&& (document.form1.elements[2].value == 0.16) && (document.form1.elements[3].value == 0.05)
+		&& (document.form1.elements[4].value == 0.13) && (document.form1.elements[5].value == 0.43)
+		&& (document.form1.elements[6].value == 1.21) && (document.form1.elements[7].value == 184.03)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction2(){
+		if (document.form2.elements[0].value == 10) {document.form2.elements[0].style.color ="black"}
+		else {document.form2.elements[0].style.color ="red"};
+		if (document.form2.elements[1].value == 9) {document.form2.elements[1].style.color ="black"}
+		else {document.form2.elements[1].style.color ="red"};
+		if (document.form2.elements[2].value == 1000000000) {document.form2.elements[2].style.color ="black"}
+		else {document.form2.elements[2].style.color ="red"};
+		if (document.form2.elements[3].value == -10) {document.form2.elements[3].style.color ="black"}
+		else {document.form2.elements[3].style.color ="red"};
+		if (document.form2.elements[4].value == -2) {document.form2.elements[4].style.color ="black"}
+		else {document.form2.elements[4].style.color ="red"};
+		if (document.form2.elements[5].value == -0.01) {document.form2.elements[5].style.color ="black"}
+		else {document.form2.elements[5].style.color ="red"};
+		if (document.form2.elements[6].value == 10) {document.form2.elements[6].style.color ="black"}
+		else {document.form2.elements[6].style.color ="red"};
+		if (document.form2.elements[7].value == 6) {document.form2.elements[7].style.color ="black"}
+		else {document.form2.elements[7].style.color ="red"};
+		if (document.form2.elements[8].value == 1000000) {document.form2.elements[8].style.color ="black"}
+		else {document.form2.elements[8].style.color ="red"};
+		if (document.form2.elements[9].value == 10) {document.form2.elements[9].style.color ="black"}
+		else {document.form2.elements[9].style.color ="red"};
+		if (document.form2.elements[10].value == -5) {document.form2.elements[10].style.color ="black"}
+		else {document.form2.elements[10].style.color ="red"};
+		if (document.form2.elements[11].value == 0.00001) {document.form2.elements[11].style.color ="black"}
+		else {document.form2.elements[11].style.color ="red"};
+		if (document.form2.elements[12].value == 10) {document.form2.elements[12].style.color ="black"}
+		else {document.form2.elements[12].style.color ="red"};
+		if (document.form2.elements[13].value == 2) {document.form2.elements[13].style.color ="black"}
+		else {document.form2.elements[13].style.color ="red"};
+		if (document.form2.elements[14].value == 100) {document.form2.elements[14].style.color ="black"}
+		else {document.form2.elements[14].style.color ="red"};
+		if (document.form2.elements[15].value == 10) {document.form2.elements[15].style.color ="black"}
+		else {document.form2.elements[15].style.color ="red"};
+		if (document.form2.elements[16].value == -8) {document.form2.elements[16].style.color ="black"}
+		else {document.form2.elements[16].style.color ="red"};
+		if (document.form2.elements[17].value == 0.00000001) {document.form2.elements[17].style.color ="black"}
+		else {document.form2.elements[17].style.color ="red"};
+		if ((document.form2.elements[0].value == 10) && (document.form2.elements[1].value == 9)
+		&& (document.form2.elements[2].value == 1000000000) && (document.form2.elements[3].value == -10)
+		&& (document.form2.elements[4].value == -2) && (document.form2.elements[5].value == -0.01)
+		&& (document.form2.elements[6].value == 10) && (document.form2.elements[7].value == 6)
+		&& (document.form2.elements[8].value == 1000000) && (document.form2.elements[9].value == 10)
+		&& (document.form2.elements[10].value == -5)  && (document.form2.elements[11].value == 0.00001)
+		&& (document.form2.elements[12].value == 10) && (document.form2.elements[13].value == 2)
+		&& (document.form2.elements[14].value == 100) && (document.form2.elements[15].value == 10)
+		&& (document.form2.elements[16].value == -8) && (document.form2.elements[17].value == 0.00000001)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}	
+function correction3(){
+		if (document.form3.elements[0].value == -4) {document.form3.elements[0].style.color ="black"}
+		else {document.form3.elements[0].style.color ="red"};
+		if (document.form3.elements[1].value == 5) {document.form3.elements[1].style.color ="black"}
+		else {document.form3.elements[1].style.color ="red"};
+		if (document.form3.elements[2].value == "6x") {document.form3.elements[2].style.color ="black"}
+		else {document.form3.elements[2].style.color ="red"};
+		if (document.form3.elements[3].value == 6) {document.form3.elements[3].style.color ="black"}
+		else {document.form3.elements[3].style.color ="red"};
+		if (document.form3.elements[4].value == 5) {document.form3.elements[4].style.color ="black"}
+		else {document.form3.elements[4].style.color ="red"};
+		if (document.form3.elements[5].value == "-3x") {document.form3.elements[5].style.color ="black"}
+		else {document.form3.elements[5].style.color ="red"};
+		if (document.form3.elements[6].value == -3) {document.form3.elements[6].style.color ="black"}
+		else {document.form3.elements[6].style.color ="red"};
+		if ((document.form3.elements[0].value == -4) && (document.form3.elements[1].value == 5)
+		&& (document.form3.elements[2].value == "6x") && (document.form3.elements[3].value == 6)
+		&& (document.form3.elements[4].value == 5) && (document.form3.elements[5].value == "-3x")
+		&& (document.form3.elements[6].value == -3)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction4(){
+		if (document.form4.elements[0].value == 123.457) {document.form4.elements[0].style.color ="black"}
+		else {document.form4.elements[0].style.color ="red"};
+		if (document.form4.elements[1].value == 37.037) {document.form4.elements[1].style.color ="black"}
+		else {document.form4.elements[1].style.color ="red"};
+		if (document.form4.elements[2].value == 11.111) {document.form4.elements[2].style.color ="black"}
+		else {document.form4.elements[2].style.color ="red"};
+		if (document.form4.elements[3].value == 3.333) {document.form4.elements[3].style.color ="black"}
+		else {document.form4.elements[3].style.color ="red"};
+		if (document.form4.elements[4].value == 1) {document.form4.elements[4].style.color ="black"}
+		else {document.form4.elements[4].style.color ="red"};
+		if (document.form4.elements[5].value == 0.3) {document.form4.elements[5].style.color ="black"}
+		else {document.form4.elements[5].style.color ="red"};
+		if (document.form4.elements[6].value == 0.09) {document.form4.elements[6].style.color ="black"}
+		else {document.form4.elements[6].style.color ="red"};
+		if (document.form4.elements[7].value == 0.027) {document.form4.elements[7].style.color ="black"}
+		else {document.form4.elements[7].style.color ="red"};
+		if (document.form4.elements[8].value == 0.008) {document.form4.elements[8].style.color ="black"}
+		else {document.form4.elements[8].style.color ="red"};
+		if ((document.form4.elements[0].value == 123.457) && (document.form4.elements[1].value == 37.037)
+		&& (document.form4.elements[2].value == 11.111) && (document.form4.elements[3].value == 3.333)
+		&& (document.form4.elements[4].value == 1) && (document.form4.elements[5].value == 0.3)
+		&& (document.form4.elements[6].value == 0.09) && (document.form4.elements[7].value == 0.027)
+		&& (document.form4.elements[8].value == 0.008)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}				
+function correction5(){
+		var Reponse1 = document.getElementById("Reponse1").childNodes[0].id;
+		if (document.form5.elements[0].value == -4) {document.form5.elements[0].style.color ="black"}
+		else {document.form5.elements[0].style.color ="red"};
+		if (document.form5.elements[1].value == 4) {document.form5.elements[1].style.color ="black"}
+		else {document.form5.elements[1].style.color ="red"};
+		if (document.form5.elements[2].value == 123.457) {document.form5.elements[2].style.color ="black"}
+		else {document.form5.elements[2].style.color ="red"};
+		if (document.form5.elements[3].value == "") {document.form5.elements[3].style.color ="black"}
+		else {document.form5.elements[3].style.color ="red"};
+		if (document.form5.elements[4].value == "") {document.form5.elements[4].style.color ="black"}
+		else {document.form5.elements[4].style.color ="red"};
+		if (document.form5.elements[5].value == 0.008) {document.form5.elements[5].style.color ="black"}
+		else {document.form5.elements[5].style.color ="red"};
+		if (Reponse1 == "fd") {Rep1.style.display = "none";}
+		else {Rep1.style.display = "block";};
+		if ((document.form5.elements[0].value == -4 ) && (document.form5.elements[1].value  == 4)
+		&& (document.form5.elements[2].value  == 123.457)&& (document.form5.elements[3].value  == "")
+		&& (document.form5.elements[4].value  == "")&& (document.form5.elements[5].value  == 0.008)
+		&& (Reponse1 == "fd")){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}		
+
+function correction6(){
+		if (document.form6.elements[0].value == 2) {document.form6.elements[0].style.color ="black"}
+		else {document.form6.elements[0].style.color ="red"};
+		if (document.form6.elements[1].value == 5) {document.form6.elements[1].style.color ="black"}
+		else {document.form6.elements[1].style.color ="red"};
+		if (document.form6.elements[2].value == 2) {document.form6.elements[2].style.color ="black"}
+		else {document.form6.elements[2].style.color ="red"};
+		if (document.form6.elements[3].value == 5) {document.form6.elements[3].style.color ="black"}
+		else {document.form6.elements[3].style.color ="red"};
+		if (document.form6.elements[4].value == 2) {document.form6.elements[4].style.color ="black"}
+		else {document.form6.elements[4].style.color ="red"};
+		if (document.form6.elements[5].value == 2) {document.form6.elements[5].style.color ="black"}
+		else {document.form6.elements[5].style.color ="red"};
+		if (document.form6.elements[6].value == 5) {document.form6.elements[6].style.color ="black"}
+		else {document.form6.elements[6].style.color ="red"};
+		if (document.form6.elements[7].value == 8) {document.form6.elements[7].style.color ="black"}
+		else {document.form6.elements[7].style.color ="red"};
+		if (document.form6.elements[8].value == 125) {document.form6.elements[8].style.color ="black"}
+		else {document.form6.elements[8].style.color ="red"};
+		if (document.form6.elements[9].value == 2) {document.form6.elements[9].style.color ="black"}
+		else {document.form6.elements[9].style.color ="red"};
+		if (document.form6.elements[10].value == 3) {document.form6.elements[10].style.color ="black"}
+		else {document.form6.elements[10].style.color ="red"};
+		if (document.form6.elements[11].value == 5) {document.form6.elements[11].style.color ="black"}
+		else {document.form6.elements[11].style.color ="red"};
+		if (document.form6.elements[12].value == 3) {document.form6.elements[12].style.color ="black"}
+		else {document.form6.elements[12].style.color ="red"};
+		if (document.form6.elements[13].value == 3) {document.form6.elements[13].style.color ="black"}
+		else {document.form6.elements[13].style.color ="red"};
+		if (document.form6.elements[14].value == 2) {document.form6.elements[14].style.color ="black"}
+		else {document.form6.elements[14].style.color ="red"};
+		if (document.form6.elements[15].value == 3) {document.form6.elements[15].style.color ="black"}
+		else {document.form6.elements[15].style.color ="red"};
+		if (document.form6.elements[16].value == 5) {document.form6.elements[16].style.color ="black"}
+		else {document.form6.elements[16].style.color ="red"};
+		if (document.form6.elements[17].value == 125) {document.form6.elements[17].style.color ="black"}
+		else {document.form6.elements[17].style.color ="red"};
+		if (document.form6.elements[18].value == 125) {document.form6.elements[18].style.color ="black"}
+		else {document.form6.elements[18].style.color ="red"};
+		if (document.form6.elements[19].value == 2) {document.form6.elements[19].style.color ="black"}
+		else {document.form6.elements[19].style.color ="red"};
+		if (document.form6.elements[20].value == 2) {document.form6.elements[20].style.color ="black"}
+		else {document.form6.elements[20].style.color ="red"};
+		if (document.form6.elements[21].value == 5) {document.form6.elements[21].style.color ="black"}
+		else {document.form6.elements[21].style.color ="red"};
+		if (document.form6.elements[22].value == 3) {document.form6.elements[22].style.color ="black"}
+		else {document.form6.elements[22].style.color ="red"};
+		if (document.form6.elements[23].value == 2) {document.form6.elements[23].style.color ="black"}
+		else {document.form6.elements[23].style.color ="red"};
+		if (document.form6.elements[24].value == 2) {document.form6.elements[24].style.color ="black"}
+		else {document.form6.elements[24].style.color ="red"};
+		if (document.form6.elements[25].value == 3) {document.form6.elements[25].style.color ="black"}
+		else {document.form6.elements[25].style.color ="red"};
+		if (document.form6.elements[26].value == 5) {document.form6.elements[26].style.color ="black"}
+		else {document.form6.elements[26].style.color ="red"};
+		if ((document.form6.elements[0].value == 2) && (document.form6.elements[1].value == 5)
+		&& (document.form6.elements[2].value == 2) && (document.form6.elements[3].value == 5)
+		&& (document.form6.elements[4].value == 2) && (document.form6.elements[5].value == 2)
+		&& (document.form6.elements[6].value == 5) && (document.form6.elements[7].value == 8)
+		&& (document.form6.elements[8].value == 125) && (document.form6.elements[9].value == 2)
+		&& (document.form6.elements[10].value == 3)  && (document.form6.elements[11].value == 5)
+		&& (document.form6.elements[12].value == 3) && (document.form6.elements[13].value == 3)
+		&& (document.form6.elements[14].value == 2) && (document.form6.elements[15].value == 3)
+		&& (document.form6.elements[16].value == 5) && (document.form6.elements[17].value == 125)
+		&& (document.form6.elements[18].value == 125) && (document.form6.elements[19].value == 2)
+		&& (document.form6.elements[20].value == 2) && (document.form6.elements[21].value == 5)
+		&& (document.form6.elements[22].value == 3) && (document.form6.elements[23].value == 2)
+		&& (document.form6.elements[24].value == 2) && (document.form6.elements[25].value == 3)
+		&& (document.form6.elements[26].value == 5)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}	
+function correction7(){
+		if (document.form7.elements[0].value == 0) {document.form7.elements[0].style.color ="black"}
+		else {document.form7.elements[0].style.color ="red"};
+		if (document.form7.elements[1].value == 0) {document.form7.elements[1].style.color ="black"}
+		else {document.form7.elements[1].style.color ="red"};
+		if (document.form7.elements[2].value == 65) {document.form7.elements[2].style.color ="black"}
+		else {document.form7.elements[2].style.color ="red"};
+		if (document.form7.elements[3].value == 50.7) {document.form7.elements[3].style.color ="black"}
+		else {document.form7.elements[3].style.color ="red"};
+		if (document.form7.elements[4].value == 1) {document.form7.elements[4].style.color ="black"}
+		else {document.form7.elements[4].style.color ="red"};
+		if (document.form7.elements[5].value == 65) {document.form7.elements[5].style.color ="black"}
+		else {document.form7.elements[5].style.color ="red"};
+		if (document.form7.elements[6].value == 200) {document.form7.elements[6].style.color ="black"}
+		else {document.form7.elements[6].style.color ="red"};
+		if (document.form7.elements[7].value == 200) {document.form7.elements[7].style.color ="black"}
+		else {document.form7.elements[7].style.color ="red"};
+		if (document.form7.elements[8].value == 65) {document.form7.elements[8].style.color ="black"}
+		else {document.form7.elements[8].style.color ="red"};
+		if (document.form7.elements[9].value == 50.7) {document.form7.elements[9].style.color ="black"}
+		else {document.form7.elements[9].style.color ="red"};
+		if (document.form7.elements[10].value == 201) {document.form7.elements[10].style.color ="black"}
+		else {document.form7.elements[10].style.color ="red"};
+		if (document.form7.elements[11].value == 182) {document.form7.elements[11].style.color ="black"}
+		else {document.form7.elements[11].style.color ="red"};
+		if (document.form7.elements[12].value == 400) {document.form7.elements[12].style.color ="black"}
+		else {document.form7.elements[12].style.color ="red"};
+		if (document.form7.elements[13].value == 400) {document.form7.elements[13].style.color ="black"}
+		else {document.form7.elements[13].style.color ="red"};
+		if (document.form7.elements[14].value == 65) {document.form7.elements[14].style.color ="black"}
+		else {document.form7.elements[14].style.color ="red"};
+		if (document.form7.elements[15].value == 50.7) {document.form7.elements[15].style.color ="black"}
+		else {document.form7.elements[15].style.color ="red"};
+		if (document.form7.elements[16].value == 401) {document.form7.elements[16].style.color ="black"}
+		else {document.form7.elements[16].style.color ="red"};
+		if (document.form7.elements[17].value == 197) {document.form7.elements[17].style.color ="black"}
+		else {document.form7.elements[17].style.color ="red"};
+		if (document.form7.elements[18].value == 93) {document.form7.elements[18].style.color ="black"}
+		else {document.form7.elements[18].style.color ="red"};
+		if ((document.form7.elements[0].value == 0) && (document.form7.elements[1].value == 0)
+		&& (document.form7.elements[2].value == 65) && (document.form7.elements[3].value == 50.7)
+		&& (document.form7.elements[4].value == 1) && (document.form7.elements[5].value == 65)
+		&& (document.form7.elements[6].value == 200) && (document.form7.elements[7].value == 200)
+		&& (document.form7.elements[8].value == 65) && (document.form7.elements[9].value == 50.7)
+		&& (document.form7.elements[10].value == 201)  && (document.form7.elements[11].value == 182)
+		&& (document.form7.elements[12].value == 400) && (document.form7.elements[13].value == 400)
+		&& (document.form7.elements[14].value == 65) && (document.form7.elements[15].value == 50.7)
+		&& (document.form7.elements[16].value == 401) && (document.form7.elements[17].value == 197)
+		&& (document.form7.elements[18].value == 93)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction8(){
+		if (document.form8.elements[0].value == 22) {document.form8.elements[0].style.color ="black"}
+		else {document.form8.elements[0].style.color ="red"};
+		if (document.form8.elements[1].value == 35) {document.form8.elements[1].style.color ="black"}
+		else {document.form8.elements[1].style.color ="red"};
+		if (document.form8.elements[2].value == 50) {document.form8.elements[2].style.color ="black"}
+		else {document.form8.elements[2].style.color ="red"};
+		if (document.form8.elements[3].value == 59) {document.form8.elements[3].style.color ="black"}
+		else {document.form8.elements[3].style.color ="red"};
+		if (document.form8.elements[4].value == 70) {document.form8.elements[4].style.color ="black"}
+		else {document.form8.elements[4].style.color ="red"};
+		if (document.form8.elements[5].value == 80) {document.form8.elements[5].style.color ="black"}
+		else {document.form8.elements[5].style.color ="red"};
+		if (document.form8.elements[6].value == 86) {document.form8.elements[6].style.color ="black"}
+		else {document.form8.elements[6].style.color ="red"};
+		if (document.form8.elements[7].value == 92) {document.form8.elements[7].style.color ="black"}
+		else {document.form8.elements[7].style.color ="red"};
+		if (document.form8.elements[8].value == 96) {document.form8.elements[8].style.color ="black"}
+		else {document.form8.elements[8].style.color ="red"};
+		if (document.form8.elements[9].value == 100) {document.form8.elements[9].style.color ="black"}
+		else {document.form8.elements[9].style.color ="red"};
+		if (document.form8.elements[10].value == 90) {document.form8.elements[10].style.color ="black"}
+		else {document.form8.elements[10].style.color ="red"};
+		if (document.form8.elements[11].value == 23.5) {document.form8.elements[11].style.color ="black"}
+		else {document.form8.elements[11].style.color ="red"};
+		if (document.form8.elements[12].value == 23) {document.form8.elements[12].style.color ="black"}
+		else {document.form8.elements[12].style.color ="red"};
+		if (document.form8.elements[13].value == 30) {document.form8.elements[13].style.color ="black"}
+		else {document.form8.elements[13].style.color ="red"};
+		if ((document.form8.elements[0].value == 22) && (document.form8.elements[1].value == 35)
+		&& (document.form8.elements[2].value == 50) && (document.form8.elements[3].value == 59)
+		&& (document.form8.elements[4].value == 70) && (document.form8.elements[5].value == 80)
+		&& (document.form8.elements[6].value == 86) && (document.form8.elements[7].value == 92)
+		&& (document.form8.elements[8].value == 96) && (document.form8.elements[9].value == 100)
+		&& (document.form8.elements[10].value == 90)  && (document.form8.elements[11].value == 23.5)
+		&& (document.form8.elements[12].value == 23) && (document.form8.elements[13].value == 30)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}	
+
+function correction9(){
+		if (document.form9.elements[0].value == 5.8) {document.form9.elements[0].style.color ="black"}
+		else {document.form9.elements[0].style.color ="red"};
+		if (document.form9.elements[1].value == 15000000000) {document.form9.elements[1].style.color ="black"}
+		else {document.form9.elements[1].style.color ="red"};
+		if (document.form9.elements[2].value == 1.5) {document.form9.elements[2].style.color ="black"}
+		else {document.form9.elements[2].style.color ="red"};
+		if (document.form9.elements[3].value == 10) {document.form9.elements[3].style.color ="black"}
+		else {document.form9.elements[3].style.color ="red"};
+		if (document.form9.elements[4].value == 6.276) {document.form9.elements[4].style.color ="black"}
+		else {document.form9.elements[4].style.color ="red"};
+		if (document.form9.elements[5].value == 16) {document.form9.elements[5].style.color ="black"}
+		else {document.form9.elements[5].style.color ="red"};
+		if (document.form9.elements[6].value == 3.138) {document.form9.elements[6].style.color ="black"}
+		else {document.form9.elements[6].style.color ="red"};
+		if (document.form9.elements[7].value == 14) {document.form9.elements[7].style.color ="black"}
+		else {document.form9.elements[7].style.color ="red"};
+		if (document.form9.elements[8].value == 6.8) {document.form9.elements[8].style.color ="black"}
+		else {document.form9.elements[8].style.color ="red"};
+		if (document.form9.elements[9].value == 7.1) {document.form9.elements[9].style.color ="black"}
+		else {document.form9.elements[9].style.color ="red"};
+		if (document.form9.elements[10].value == 2) {document.form9.elements[10].style.color ="black"}
+		else {document.form9.elements[10].style.color ="red"};
+		if (document.form9.elements[11].value == 3) {document.form9.elements[11].style.color ="black"}
+		else {document.form9.elements[11].style.color ="red"};
+		if (document.form9.elements[12].value == "log(E)") {document.form9.elements[12].style.color ="black"}
+		else {document.form9.elements[12].style.color ="red"};
+		if (document.form9.elements[13].value == "-") {document.form9.elements[13].style.color ="black"}
+		else {document.form9.elements[13].style.color ="red"};
+		if (document.form9.elements[14].value == 2.9) {document.form9.elements[14].style.color ="black"}
+		else {document.form9.elements[14].style.color ="red"};
+		if (document.form9.elements[15].value == 7.1) {document.form9.elements[15].style.color ="black"}
+		else {document.form9.elements[15].style.color ="red"};
+		if (document.form9.elements[16].value == "+") {document.form9.elements[16].style.color ="black"}
+		else {document.form9.elements[16].style.color ="red"};
+		if (document.form9.elements[17].value == 2.9) {document.form9.elements[17].style.color ="black"}
+		else {document.form9.elements[17].style.color ="red"};
+		if (document.form9.elements[18].value == 2) {document.form9.elements[18].style.color ="black"}
+		else {document.form9.elements[18].style.color ="red"};
+		if (document.form9.elements[19].value == 3) {document.form9.elements[19].style.color ="black"}
+		else {document.form9.elements[19].style.color ="red"};
+		if (document.form9.elements[20].value == "log(E)") {document.form9.elements[20].style.color ="black"}
+		else {document.form9.elements[20].style.color ="red"};
+		if (document.form9.elements[21].value == 10) {document.form9.elements[21].style.color ="black"}
+		else {document.form9.elements[21].style.color ="red"};
+		if (document.form9.elements[22].value == 2) {document.form9.elements[22].style.color ="black"}
+		else {document.form9.elements[22].style.color ="red"};
+		if (document.form9.elements[23].value == 3) {document.form9.elements[23].style.color ="black"}
+		else {document.form9.elements[23].style.color ="red"};
+		if (document.form9.elements[24].value == "log(E)") {document.form9.elements[24].style.color ="black"}
+		else {document.form9.elements[24].style.color ="red"};
+		if (document.form9.elements[25].value == 15) {document.form9.elements[25].style.color ="black"}
+		else {document.form9.elements[25].style.color ="red"};
+		if (document.form9.elements[26].value == "log(E)") {document.form9.elements[26].style.color ="black"}
+		else {document.form9.elements[26].style.color ="red"};
+		if (document.form9.elements[27].value == 10) {document.form9.elements[27].style.color ="black"}
+		else {document.form9.elements[27].style.color ="red"};
+		if (document.form9.elements[28].value == 15) {document.form9.elements[28].style.color ="black"}
+		else {document.form9.elements[28].style.color ="red"};
+		if (document.form9.elements[29].value == "E") {document.form9.elements[29].style.color ="black"}
+		else {document.form9.elements[29].style.color ="red"};
+		if (document.form9.elements[30].value == 10) {document.form9.elements[30].style.color ="black"}
+		else {document.form9.elements[30].style.color ="red"};
+		if (document.form9.elements[31].value == 15) {document.form9.elements[31].style.color ="black"}
+		else {document.form9.elements[31].style.color ="red"};
+		if ((document.form9.elements[0].value == 5.8) && (document.form9.elements[1].value == 15000000000)
+		&& (document.form9.elements[2].value == 1.5) && (document.form9.elements[3].value == 10)
+		&& (document.form9.elements[4].value == 6.276) && (document.form9.elements[5].value == 16)
+		&& (document.form9.elements[6].value == 3.138) && (document.form9.elements[7].value == 14)
+		&& (document.form9.elements[8].value == 6.8) && (document.form9.elements[9].value == 7.1)
+		&& (document.form9.elements[10].value == 2)  && (document.form9.elements[11].value == 3)
+		&& (document.form9.elements[12].value == "log(E)") && (document.form9.elements[13].value == "-")
+		&& (document.form9.elements[14].value == 2.9) && (document.form9.elements[15].value == 7.1)
+		&& (document.form9.elements[16].value == "+") && (document.form9.elements[17].value == 2.9)
+		&& (document.form9.elements[18].value == 2) && (document.form9.elements[19].value == 3)
+		&& (document.form9.elements[20].value == "log(E)") && (document.form9.elements[21].value == 10)
+		&& (document.form9.elements[22].value == 2) && (document.form9.elements[23].value == 3)
+		&& (document.form9.elements[24].value == "log(E)") && (document.form9.elements[25].value == 15)
+		&& (document.form9.elements[26].value == "log(E)")  && (document.form9.elements[27].value == 10)
+		&& (document.form9.elements[28].value == 15) && (document.form9.elements[29].value == "E")
+		&& (document.form9.elements[30].value == 10)  && (document.form9.elements[31].value == 15)){
+			alert("Bien, vous venez de terminer la leçon..");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}		
+
+		
+
+function cache()
+	{
+	Rep1.style.display = "none";
+	Rep2.style.display = "none";
+	Rep3.style.display = "none";
+	}
+		
+  </script>
+  
+</head>
+<body onload="cache();">
+<header>Fonction exponentielle de base q et logarithme décimal: Exercices complémentaires.
+<h1>Auteur: Daniel GENELLE &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(Optimisé pour Mozilla Firefox.)&nbsp;&nbsp;
+	<div id="fermer"><input value="Fermer cette feuille de contrôle en action." onclick="window.close()"  type="button"></div>
+	</h1 >
+</header>
+
+<center><p class="consigne">Pour pouvoir lire les mots de vocabulaire cachés (fond jaune), il suffit de passer la souris sur le mot.<br>
+</center></p>
+<center><div id = "Part0">
+<h2><souligne>Sommaire</souligne></h2>
+</div></center>
+<h3>
+<sommaire><a href= "Fonction_expo_exos_action.html#Part1">Exercice N°1 :</a></sommaire><br>
+<sommaire><a href= "Fonction_expo_exos_action.html#Part2">Exercice N°2 :</a></sommaire><br>
+<sommaire><a href= "Fonction_expo_exos_action.html#Part3">Exercice N°3 :</a></sommaire><br>
+<sommaire><a href= "Fonction_expo_exos_action.html#Part4">Exercice N°4 :</a></sommaire><br>
+<sommaire><a href= "Fonction_expo_exos_action.html#Part5">Exercice N°5 :</a></sommaire><br>
+<sommaire><a href= "Fonction_expo_exos_action.html#Part6">Exercice N°6 :</a></sommaire><br>
+<sommaire><a href= "Fonction_expo_exos_action.html#Part7">Exercice N°7 :</a></sommaire><br>
+<sommaire><a href= "Fonction_expo_exos_action.html#Part8">Exercice N°8 :</a></sommaire><br>
+</h3><br><br>
+
+<div id = "Part1">
+<h2><souligne>Exercice N°1 :</souligne></h2>
+</div>
+<h3>
+<center><p class="consigne">Calculer et donner le résultat arrondi au centième.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction1()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_fonction_expo_exos.html#aide_fonction_expo_exos_1')" type="button"> <rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<center><form name="form1">
+<center><table border="0" cellpadding="2" cellspacing="2" >
+<tr>
+<td align="center">(2,5)<sup>0,3</sup> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"></td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td align="center">(9,6)<sup>-0,2</sup> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"></td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td align="center">(0,3)<sup>1,5</sup> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"></td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td align="center">(0,2)<sup>1,9</sup> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"></td>
+</tr>
+<tr>
+<td align="center">(0,5)<sup>3</sup> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"></td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td align="center">(1,4)<sup>-2,5</sup> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"></td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td align="center">(2,6)<sup>0,2</sup> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"></td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td align="center">(6,9)<sup>2,7</sup> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"></td>
+</tr>
+</table></center>
+</form>
+</h3>
+<center><sommaire><a href= "Fonction_expo_exos_action.html#Part0">Retour au sommaire</a></sommaire><br></center>
+<div id = "Part2">
+<h2><souligne>Exercice N°2 :</souligne></h2>
+</div>
+<h3>
+<center><p class="consigne">Pour chaque valeur, l’écrire sous forme 10<sup>n</sup> puis, sans calculatrice, donner la valeur décimale. <rouge>On mettra les exposants dans les cases rouges.</rouge>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction2()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_fonction_expo_exos.html#aide_fonction_expo_exos_2')" type="button"> <rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<center><form name="form2">
+<center><table border="0" cellpadding="2" cellspacing="2" >
+<tr>
+<td align="center">10<sup>4</sup> x 10<sup>5</sup> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);">
+<sup><input style = "text-align: center; background-color:rgb(255, 127, 80)" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);"></sup> =
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="12" size="12"onkeyup="noVirgule(this);"></td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td align="center">-<table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px;">10<sup>3</sup><br>&#9473;&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; ">10<sup>5</sup></td>
+        </tr>
+</table> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);">
+<sup><input style = "text-align: center; background-color:rgb(255, 127, 80)" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);"></sup> =
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="10" size="10"onkeyup="noVirgule(this);"></td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td align="center">(10<sup>-3</sup>)<sup>-2</sup> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);">
+<sup><input style = "text-align: center; background-color:rgb(255, 127, 80)" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);"></sup> =
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="12" size="12"onkeyup="noVirgule(this);"></td>
+</tr>
+<tr>
+<td align="center">10<sup>-3</sup> x 10<sup>-2</sup> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);">
+<sup><input style = "text-align: center; background-color:rgb(255, 127, 80)" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);"></sup> =
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="12" size="12"onkeyup="noVirgule(this);"></td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td align="center"><table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px;">10<sup>-5</sup><br>&#9473;&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; ">10<sup>-7</sup></td>
+        </tr>
+</table> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);">
+<sup><input style = "text-align: center; background-color:rgb(255, 127, 80)" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);"></sup> =
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="10" size="10"onkeyup="noVirgule(this);"></td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td align="center">(10<sup>4</sup>)<sup>-2</sup> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);">
+<sup><input style = "text-align: center; background-color:rgb(255, 127, 80)" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);"></sup> =
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="12" size="12"onkeyup="noVirgule(this);"></td>
+</tr>
+</table></center>
+</form>
+</h3>
+<center><sommaire><a href= "Fonction_expo_exos_action.html#Part0">Retour au sommaire</a></sommaire><br></center>
+<div id = "Part3">
+<h2><souligne>Exercice N°3 :</souligne></h2>
+</div>
+<h3>
+<center><p class="consigne">Exprimer en fonction de 5<sup>x</sup> les nombres suivants. 
+<rouge>On mettra les puissances dans les cases rouges...</rouge><br> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction3()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_fonction_expo_exos.html#aide_fonction_expo_exos_3')" type="button"> <rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci.</rouge>
+</p></center>
+<form name="form3">
+<center>5<sup>-4x</sup> = (5<sup>x</sup>)<sup><input style = "text-align: center; background-color:rgb(255, 127, 80)" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);"></sup>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px;">5<sup>3x</sup><br>&#9473;&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; ">5<sup>-3x</sup></td>
+        </tr>
+</table> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);">
+<sup><input style = "text-align: center; background-color:rgb(255, 127, 80)" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);"></sup> =
+(5<sup>x</sup>)<sup><input style = "text-align: center; background-color:rgb(255, 127, 80)" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);"></sup>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+5<sup>4x</sup> x 5<sup>-7x</sup> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);">
+<sup><input style = "text-align: center; background-color:rgb(255, 127, 80)" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);"></sup> =
+(5<sup>x</sup>)<sup><input style = "text-align: center; background-color:rgb(255, 127, 80)" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);"></sup>
+</center></form>
+</h3>
+<center><sommaire><a href= "Fonction_expo_exos_action.html#Part0">Retour au sommaire</a></sommaire><br></center>
+<div id = "Part4">
+<h2><souligne>Exercice N°4 :</souligne></h2>
+</div>
+<h3>
+<center><p class="consigne">Soit la fonction f(x) = 0,3<sup>x</sup> définie sur [-4 ; 4], répondre aux questions.</p></center>
+<center><p class="consigne">a)	Compléter le tableau de valeurs (arrondir au millième si nécessaire).<br> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction4()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_fonction_expo_exos.html#aide_fonction_expo_exos_4')" type="button"> <rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci.</rouge>
+</p></center>
+<form name="form4">
+<center><table border="2" cellpadding="2" cellspacing="2" >
+<tr>
+<th>x</th>
+<th>-4</th>
+<th>-3</th>
+<th>-2</th>
+<th>-1</th>
+<th>0</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<tr>
+<th>0,3<sup>x</sup></th>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);"></td>
+</tr>
+</table></form></center><br>
+<center><p class="consigne">b) Après avoir affiché la courbe à l’aide de la calculatrice, compléter le tableau de variation de f(x) = 0,3<sup>x</sup> sur [-4 ; 4]. (Arrondir au millième si nécessaire.)
+<rouge>On dispose les flèches par glisser, déposer. Ne rien mettre dans les cases sensées être vides...</rouge><br> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction5()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_fonction_expo_exos.html#aide_fonction_expo_exos_5')" type="button"> <rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci. 
+Un bouton rouge apparait sous les cases contenant des symboles faux...</rouge>
+</p></center>
+<form name="form5">
+<center><table border="2" cellpadding="2" cellspacing="2" >
+<tr>
+<th>&nbsp;&nbsp;x&nbsp;&nbsp;</th>
+<th><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></th>
+<th>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</th>
+<th><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></th>
+</tr>
+<tr>
+<th>&nbsp;&nbsp;&nbsp;</th>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="10" size="10"onkeyup="noVirgule(this);"></td>
+<td>&nbsp;</td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="10" size="10"onkeyup="noVirgule(this);"></td>
+</tr>
+<tr>
+<th>&nbsp;&nbsp;0,3<sup>x</sup>&nbsp;&nbsp;</th>
+<td>&nbsp;</td>
+<td align="center"><div id="Reponse1" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+<td>&nbsp;</td>
+</tr>
+<tr>
+<th>&nbsp;&nbsp;&nbsp;</th>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="10" size="10"onkeyup="noVirgule(this);"></td>
+<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="20" height ="20" style ="border :0px solid black"> 
+<g id="Rep1" >
+<circle cx="10" cy="10" r="3" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="10" size="10"onkeyup="noVirgule(this);"></td>
+</tr>
+</table></center></form><br>
+<center><table>
+<tr>
+<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images/fc.JPG" alt="fc.JPG" id="fc"></td>
+<td>&nbsp;&nbsp;&nbsp;</td>
+<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images/fd.JPG" alt="fd.JPG" id="fd"></td>
+</tr>
+</table></center><br><br>
+</h3>
+<center><sommaire><a href= "Fonction_expo_exos_action.html#Part0">Retour au sommaire</a></sommaire><br></center>
+<div id = "Part5">
+<h2><souligne>Exercice N°5 :</souligne></h2>
+</div>
+<h3>
+<center><p class="consigne">Exprimer en fonction de log(2) et de log(5) les nombres suivants : 
+<rouge>On mettra les exposants dans les cases rouges. On traitera les nombres dans l'ordre d'apparition.</rouge>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction6()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_fonction_expo_exos.html#aide_fonction_expo_exos_6')" type="button"> 
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form6">
+<center>log(20) = log(2<sup><input style = "text-align: center; background-color:rgb(255, 127, 80)" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);"></sup> 
+x <input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);">) 
+= log(2<sup><input style = "text-align: center; background-color:rgb(255, 127, 80)" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);"></sup>) 
++ log(<input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);">) = 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);">log(<input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);">) 
++ log(<input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);">).</center><br><br>
+<center>log(<table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px;">8<br>&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; ">125</td>
+        </tr>
+</table>) = log(<input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);">) 
+– log(<input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);">) 
+= log(<input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);">
+<sup><input style = "text-align: center; background-color:rgb(255, 127, 80)" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);"></sup>) 
+– log(<input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);">
+<sup><input style = "text-align: center; background-color:rgb(255, 127, 80)" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);"></sup>) 
+= <input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);">
+log(<input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);">) 
+– <input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);">
+log(<input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);">).</center><br><br>
+<center>log(500) = log(4 x <input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);">) 
+= log(4) + log(<input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);">) = 
+log(<input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);">
+<sup><input style = "text-align: center; background-color:rgb(255, 127, 80)" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);"></sup>) 
++ log(<input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);">
+<sup><input style = "text-align: center; background-color:rgb(255, 127, 80)" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);"></sup>) = 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);">log(<input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);">) 
++ <input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);">log(<input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);">).</center><br><br>
+</form>
+</h3>
+<center><sommaire><a href= "Fonction_expo_exos_action.html#Part0">Retour au sommaire</a></sommaire><br></center>
+<div id = "Part6">
+<h2><souligne>Exercice N°6 :</souligne></h2>
+</div>
+<h3>
+Fréquence cardiaque:<br>
+Lors d’un entrainement, on a mesuré la fréquence cardiaque, en battements par minute, d’un coureur de 400 m. Cette 
+fréquence cardiaque est modélisée comme suit : <br>
+f(x) = 65 + 50,7log(x + 1) ou x représente la distance parcourue depuis le début de la course (0 &#8804; x &#8804; 400).<br><br>
+<center><p class="consigne">Répondre aux questions:
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction7()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_fonction_expo_exos.html#aide_fonction_expo_exos_7')" type="button"> 
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form7">
+1)	Quelle est la fréquence cardiaque du coureur ? (Arrondir au battement par seconde.)<br><br>
+a)	Au départ de la course ?		<center>x = <input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);">
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;f(<input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);">) 
+= <input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"> + 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);">log(
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);">) = 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"></center><br><br>
+b)	A la mi-course ?	<center>x = <input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);">
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;f(<input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);">) 
+= <input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"> + 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);">log(
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);">) = 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"></center><br><br>
+c)	A la fin de la course ?	<center>x = <input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);">
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;f(<input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);">) 
+= <input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"> + 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);">log(
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);">) = 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"></center><br><br>
+2)	A partir de quelle distance, la fréquence cardiaque du coureur est supérieure ou égale à 165 ? 
+(Résoudre graphiquement à l’aide de la calculatrice. Arrondir le résultat à l’unité)<br><br>
+<center>Elle est supérieure ou égale à 165 à partir de <input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"> m.</center><br><br>
+</form>
+</h3>
+<center><sommaire><a href= "Fonction_expo_exos_action.html#Part0">Retour au sommaire</a></sommaire><br></center>
+<div id = "Part7">
+<h2><souligne>Exercice N°7 :</souligne></h2>
+</div>
+<h3>
+Pollution, les composés organiques volatiles (C.O.V.)<br><br>
+Compte tenu de leur rôle dans la formation de certains polluants, la réduction des émissions atmosphériques de 
+composé organiques volatiles (C.O.V.) est une des priorités de l’action engagée par l’état pour rétablir la qualité 
+de l’air.<br>
+Une société a mis au point un procédé efficace de traitement biologique des (C.O.V.) pour les cabines de peinture 
+dans les unités de production automobile.<br>
+On veut étudier l’efficacité E de ce procédé de dépollution, E étant exprimé en pourcentage. Pour un nombre h 
+d’heures de traitement biologique, cette efficacité, exprimée en pourcentage, est donnée par l’expression suivante : 
+E = 55log(h + 0,345) + 14,5.<br><br>
+On considère la fonction f définie sur l’intervalle [1 ; 35] par f(x) = 55log(x + 0.345) + 14,5.<br><br>
+<center><p class="consigne">Répondre aux questions:
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction8()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_fonction_expo_exos.html#aide_fonction_expo_exos_8')" type="button"> 
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form8">
+1)	Compléter le tableau de valeurs suivant (arrondir à l’unité):<br><br>
+<center><table border="2" cellpadding="2" cellspacing="2" >
+<tr>
+<th>x</th>
+<th>1</th>
+<th>2</th>
+<th>4</th>
+<th>6</th>
+<th>10</th>
+<th>15</th>
+<th>20</th>
+<th>25</th>
+<th>30</th>
+<th>35</th>
+<tr>
+<th>f(x)</th>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);"></td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);"></td>
+</tr>
+</table></center><br><br>
+2)	L’arrêté du 29 mai 2000 fixe à 10% le seuil des rejets des installations.<br><br>
+<decale>a)	A quelle valeur de E cela correspond-t-il ?</decale><br><br>
+<center>Un seuil de rejet de 10% correspond à une efficacité E = <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);">%.</center><br><br>
+<decale>b)	Déterminer graphiquement le temps de traitement au bout duquel ce seuil de rejet est atteint. (Arrondir à la demi-heure près)</decale><br><br>
+<center>Le seuil de rejet est atteint au bout de <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);"> h 
+soit <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);"> h 
+et <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);"> min.</center>
+</form>
+</h3>
+<center><sommaire><a href= "Fonction_expo_exos_action.html#Part0">Retour au sommaire</a></sommaire><br></center>
+<div id = "Part8">
+<h2><souligne>Exercice N°8 :</souligne></h2>
+</div>
+<h3>
+Echelle de RICHTER:<br><br>
+En 1935, Charles RICHTER crée une échelle pour comparer les séismes. Il établit la relation suivante entre la 
+magnitude M et l’énergie sismique E dispersée sous forme d’ondes :<br><br>
+<center>M = <table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px;">2<br>&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; ">3</td>
+        </tr>
+</table>log(E) - 2,9</center><br><br>
+<center><p class="consigne">Répondre aux questions:
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction9()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_fonction_expo_exos.html#aide_fonction_expo_exos_9')" type="button"> 
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form9">
+a)	Calculer la magnitude du séisme qui a touché la Californie le 24 juin 2020, sachant qu’on a mesuré E = 1,12.10<sup>13</sup> J. Arrondir à 10<sup>-1</sup> près.<br><br>
+<center>La magnitude correspondante est <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);">.</center><br><br>
+b)	Il existe une comparaison entre séisme et bombe telle qu’une bombe atomique. On sait que 1 g de TNT (composant de 
+bombe) équivaut à une énergie de 4,184.10<sup>6</sup> J. La bombe Little Boy, ayant explosée au dessus d’Hiroshima le 
+6 août 1945, avait une puissance de 15 kilotonnes.<br><br>
+<decale>- Transformer 15 kilotonnes en g. Ecrire le résultat sous forme scientifique.<rouge>On mettra les exposants dans les cases rouges.</rouge></decale><br><br>
+<center>15 kilotonnes = <input style = "text-align: center" onfocus='this.value = ""' maxlength="15" size="15"onkeyup="noVirgule(this);"> g 
+soit <input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);">.10
+<sup><input style = "text-align: center; background-color:rgb(255, 127, 80)" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);"></sup> g</center><br><br>
+<decale>-	Calculer l’énergie correspondant à cette bombe sachant qu’1 g de TNT libère 4,184.106 J.</decale><br><br>
+<center>L’énergie correspondant à cette bombe est <input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);">.10
+<sup><input style = "text-align: center; background-color:rgb(255, 127, 80)" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);"></sup> J.</center><br><br>
+<decale>-	Calculer l’énergie sismique correspondant si l’on considère que seule 0,5% de l’énergie se propage sous 
+forme sismique.</decale><br><br>
+<center>L’énergie sismique correspondant à cette bombe est <input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);">.10
+<sup><input style = "text-align: center; background-color:rgb(255, 127, 80)" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);"></sup> J.</center><br><br>
+<decale>-	Calculer la magnitude du séisme qu’a engendré  cette bombe si on considère que la formule de RICHTER 
+s’applique ici. Arrondir à 10<sup>-1</sup> près.</decale><br><br>
+<center>La magnitude correspondante est <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);">.</center><br><br>
+<decale>c)	En juillet 2019, un séisme d’une magnitude M = 7,1 a été ressenti à Los Angeles. Déterminer l’énergie 
+sismique propagée par ce tremblement de terre en résolvant l’équation 7,1 = = <table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px;">2<br>&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; ">3</td>
+        </tr>
+</table>log(E) - 2,9. <rouge>On écrira les opérateurs dans les cases vertes et les exposants dans les cases rouges.</rouge></decale><br><br>
+<center><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);">&nbsp;=&nbsp;
+<table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px;"><input style = "text-align: center" onfocus='this.value = ""' maxlength="1" size="1"onkeyup="noVirgule(this);"><br>&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; "><input style = "text-align: center" onfocus='this.value = ""' maxlength="1" size="1"onkeyup="noVirgule(this);"></td>
+        </tr>
+</table><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);">&nbsp;
+<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);">&nbsp;<br><br>
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);">&nbsp;
+<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);">&nbsp;=&nbsp;
+<table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px;"><input style = "text-align: center" onfocus='this.value = ""' maxlength="1" size="1"onkeyup="noVirgule(this);"><br>&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; "><input style = "text-align: center" onfocus='this.value = ""' maxlength="1" size="1"onkeyup="noVirgule(this);"></td>
+        </tr>
+</table><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"><br><br>
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);">&nbsp;=&nbsp;
+<table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px;"><input style = "text-align: center" onfocus='this.value = ""' maxlength="1" size="1"onkeyup="noVirgule(this);"><br>&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; "><input style = "text-align: center" onfocus='this.value = ""' maxlength="1" size="1"onkeyup="noVirgule(this);"></td>
+        </tr>
+</table><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"><br><br>
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);">&nbsp;=&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"><br><br>
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);">
+<sup><input style = "text-align: center; background-color:rgb(255, 127, 80)" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);"></sup>&nbsp;=&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"><br><br>
+L’énergie sismique correspondant à une magnitude M = 7,1 est de <input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);">
+<sup><input style = "text-align: center; background-color:rgb(255, 127, 80)" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);"></sup> J.<br><br>
+</center>
+</form>
+</h3>
+<center><sommaire><a href= "Fonction_expo_exos_action.html#Part0">Retour au sommaire</a></sommaire><br></center>
+
+
+
+
+ 
+
+
+<br><br><br><br><br><br><br><br><br><br><br><br>
+
+</body>
+</html>

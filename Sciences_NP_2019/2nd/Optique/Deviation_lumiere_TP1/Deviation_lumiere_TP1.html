@@ -1,0 +1,216 @@
+﻿<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html lang="fr">
+<?xml version="1.0" encoding="utf-8"?> 
+<head>
+ <meta charset="utf-8" />
+        <link rel="stylesheet" href="Style_Deviation_lumiere_TP1.css" />
+  <title>La déviation de la lumière: T.P. N°1.</title>
+
+  <script type="text/javascript">
+   
+  function OnDragStart (target, evt)
+    {
+      evt.dataTransfer.effectAllowed = "copy";
+      evt.dataTransfer.setData("IdElement", target.id);
+      return false;
+    } 
+    function OnDropTarget (target, evt) {
+      var id = evt.dataTransfer.getData("IdElement");
+	  evt.dataTransfer.dropEffect = "copy";
+	  target.replaceChild(document.getElementById(id).cloneNode(true), target.childNodes[0]);
+	  evt.preventDefault();
+      return false;  
+    }
+	function OnBadDropTarget(target, evt) {
+      var id = evt.dataTransfer.getData("IdElement");
+      evt.dataTransfer.dropEffect = "copy";
+      //alert("vous ne pouvez pas le déposer ici");
+      evt.preventDefault();
+      return false;  
+    }
+	function OnDropTargetOutils (target, evt){
+    	var image = new Image();
+    	image.src = localStorage.getItem('SrcCarte');
+    	image.id = localStorage.getItem('IdCarte');
+     	target.replaceChild(image, target.childNodes[0]);
+      	evt.preventDefault();
+      	return false;  
+    }
+  
+function OuvrirFenetre(page) 
+	{
+	window.open(page,"popup","scrollbars=yes,left=300,width=400,height=500,");
+	}
+function fermer() { 
+	opener=self; 
+	self.close(); 
+	} 
+  
+function FuncBtnOver(Btn){
+if (Btn.className != 'FuncButtonDown'){Btn.className = 'FuncButtonUp';}
+}
+function FuncBtnOut(Btn){
+Btn.className = 'FuncButton';
+}
+function FuncBtnDown(Btn){
+Btn.className = 'FuncButtonDown';
+}
+function noVirgule(obj)
+{
+obj.value=obj.value.replace(/,/g,'.');
+obj.value=obj.value.replace(/ /g,'');
+}
+
+function correction1(){
+		if (document.form1.elements[0].value == 10) {document.form1.elements[0].style.color ="black"}
+		else {document.form1.elements[0].style.color ="red"};
+		if (document.form1.elements[1].value == 20) {document.form1.elements[1].style.color ="black"}
+		else {document.form1.elements[1].style.color ="red"};
+		if (document.form1.elements[2].value == 30) {document.form1.elements[2].style.color ="black"}
+		else {document.form1.elements[2].style.color ="red"};
+		if (document.form1.elements[3].value == 40) {document.form1.elements[3].style.color ="black"}
+		else {document.form1.elements[3].style.color ="red"};
+		if (document.form1.elements[4].value == 50) {document.form1.elements[4].style.color ="black"}
+		else {document.form1.elements[4].style.color ="red"};
+		if (document.form1.elements[5].value == 60) {document.form1.elements[5].style.color ="black"}
+		else {document.form1.elements[5].style.color ="red"};
+		if (document.form1.elements[6].value == 70) {document.form1.elements[6].style.color ="black"}
+		else {document.form1.elements[6].style.color ="red"};
+		if (document.form1.elements[7].value == 80) {document.form1.elements[7].style.color ="black"}
+		else {document.form1.elements[7].style.color ="red"};
+		if (document.form1.elements[8].value == "ex11") {document.form1.elements[8].style.color ="black"}
+		else {document.form1.elements[8].style.color ="red"};
+		if ((document.form1.elements[0].value == 10) && (document.form1.elements[1].value == 20)
+		&& (document.form1.elements[2].value == 30) && (document.form1.elements[3].value == 40)
+		&& (document.form1.elements[4].value == 50) && (document.form1.elements[5].value == 60)
+		&& (document.form1.elements[6].value == 70) && (document.form1.elements[7].value == 80)
+		&& (document.form1.elements[8].value == "ex11")){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+
+
+		
+  </script>
+  
+</head>
+<body onload="cache()" ondragover="return false" ondrop="OnBadDropTarget(this, event);" >
+<header>Déviation de la lumière: T.P. N°1: Vérifier les lois de la réflexion..
+<h1>Auteurs: Daniel GENELLE (Maths-Sciences) &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(Optimisé pour Mozilla Firefox.)&nbsp;&nbsp;
+	<div id="fermer"><input value="Fermer cette feuille de cours en action." onclick="window.close()"  type="button"></div>
+	</h1 >
+</header>
+
+<center><p class="consigne">Pour pouvoir lire les mots de vocabulaire cachés (fond jaune), il suffit de passer la souris sur le mot.<br>
+</center></p>
+<h3>
+<sommaire><a href= "Deviation_lumiere_TP1.html#Part1">I)	Ojectif:</a></sommaire><br>
+<sommaire><a href= "Deviation_lumiere_TP1.html#Part2">II)	Matériel:</a></sommaire><br>
+<sommaire><a href= "Deviation_lumiere_TP1.html#Part3">III) Données :</a></sommaire><br>
+<sommaire><a href= "Deviation_lumiere_TP1.html#Part4">IV)	Protocole expérimental :</a></sommaire><br>
+<sommaire><a href= "Deviation_lumiere_TP1.html#Part5">V) Observations :</a></sommaire><br>
+<sommaire><a href= "Deviation_lumiere_TP1.html#Part6">VI)	Explications :</a></sommaire><br>
+<br>
+Site d'entrainement <a href="http://phet.colorado.edu/sims/html/bending-light/latest/bending-light_fr.html" title="La déviation de la lumière" target="_blank">La déviation de la lumière</a><br>
+Il faut utiliser ce site de l'Université du Colorado qui fournit des simulations interractives pour les sciences et pour les maths. Ce site nous permettra de faire l'expérimentation.<br><br>
+</h3>
+<div id = "Part1">
+<h2><souligne>I)	Objectif :</souligne></h2>
+</div>
+<h3>
+L’objectif de ce T.P. est de vérifier les lois de la réflexion. On vérifiera dans ce T.P. la seconde loi de la réflexion.<br><br>
+</h3>
+<div id = "Part2">
+<h2><souligne>II)	Matériel :</souligne></h2>
+</div>
+<h3>
+Une source lumineuse<br>
+Un disque gradué<br>
+Un miroir plan<br><br>
+Pour le travail en ligne: <a href="http://phet.colorado.edu/sims/html/bending-light/latest/bending-light_fr.html" title="La déviation de la lumière" target="_blank">La déviation de la lumière</a><br><br>
+</h3>
+<div id = "Part3">
+<h2><souligne>III) Données :</souligne></h2>
+</div>
+<h3>
+<decale2><u>a)	Première loi de la réflexion : </u></decale2><br><br>
+Le rayon incident, le rayon réfléchi et la normale à la surface réfléchissante au point d’incidence I sont dans un 
+même plan.<br><br>
+<decale2><u>b)	Seconde loi de la réflexion : </u></decale2><br><br>
+L’angle de réflexion est égal à l’angle d’incidence.<br><br>
+</h3>
+<div id = "Part4">
+<h2><souligne>IV)	Protocole expérimental :</souligne></h2>
+</div>
+<h3>
+Il faut lancer l'application :<a href="http://phet.colorado.edu/sims/html/bending-light/latest/bending-light_fr.html" title="La déviation de la lumière" target="_blank">La déviation de la lumière</a> et choisir Intro.<br><br>
+<center><img  src="images/Intro.JPG" alt="Intro.JPG" id="Intro"></center><br><br>
+Le premier milieu est l'air, on voudrait que le deuxième milieu soit le verre (non indispensable dans ce T.P.).<rouge>Pour les étapes 1 à 4 on se réfère au schéma ci-dessous.)</rouge><br>
+<u>Etape 1:</u> On sélectionne le matériau du second milieu pour que celui-ci soit du verre. <br>
+<u>Etape 2:</u> On déplace le raporteur pour que la base (ligne des 90°) soit sur le dioptre. La ligne passant par les 0° doit se située sur la normale au dioptre.<br>
+<u>Etape 3:</u> On allume la source lumineuse.<br>
+On obtient trois rayons, un rayon incident i, un rayon réfléchi i' et un rayon réfracté r.<br>
+<u>Etape 4:</u> On déplace le lazer de façon à obtenir un angle incident i = 10°.(Ceci permet de controler le bon placement du rapporteur en regardant l'angle du rayon réfléchi.)<br><br>
+<center><img  src="images/Etape1.JPG" alt="Etape1.JPG" id="Etape1"></center><br><br>
+</h3>
+<div id = "Part5">
+<h2><souligne>V)	Observation :</souligne></h2>
+</div>
+<h3>
+<center><p class="consigne">Remplir le tableau suivant donnant l'angle réfléchi i' à partir de l'angle incident i.&nbsp;&nbsp;<rouge>(Attention à la précision, ne mettre que des nombres dans le tableau.)</rouge>
+&nbsp;&nbsp;&nbsp;&nbsp;<br>
+<input value="Correction" onclick="correction1()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_Deviation_lumiere_TP1.html#aide_Deviation_lumière_TP1_1')" type="button">
+ <rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form1">
+<center><table border="1" cellpadding="2" cellspacing="2" >
+<tr>
+<th>&nbsp;&nbsp;&nbsp;i (en degré)&nbsp;&nbsp;&nbsp;</th>
+<td align="center">&nbsp;&nbsp;&nbsp;10&nbsp;&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;&nbsp;20&nbsp;&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;&nbsp;30&nbsp;&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;&nbsp;40&nbsp;&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;&nbsp;50&nbsp;&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;&nbsp;60&nbsp;&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;&nbsp;70&nbsp;&nbsp;&nbsp;</td>
+<td align="center">&nbsp;&nbsp;&nbsp;80&nbsp;&nbsp;&nbsp;</td>
+</tr>
+<tr>
+<th>&nbsp;&nbsp;&nbsp;i' (en degré)&nbsp;&nbsp;&nbsp;</th>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+</tr>
+</table><br><br>
+Pour toutes les valeurs de i, i' = <select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex11'>&nbsp;&nbsp;i&nbsp;&nbsp;</option>
+<option value = 'ex12'>&nbsp;&nbsp;i'&nbsp;&nbsp;</option><option value = 'ex13'>&nbsp;&nbsp;r&nbsp;&nbsp;</option></select>.<br><br>
+</center></form>
+</h3>
+<div id = "Part6">
+<h2><souligne>VI)	Explications :</souligne></h2>
+</div>
+<h3>
+Le rayon incident et le rayon réfléchi sont dans le <span class="rouge">plan d’incidence</span> défini par le rayon incident et la normale à la surface réfléchissante.<br>
+L’angle de réflexion est égal à l’angle <span class="rouge">d’incidence</span>.<br><br>
+Lorsqu’un point A émet un faisceau de rayons lumineux qui se réfléchissent sur un miroir, un observateur placé en O 
+semble voir les rayons réfléchis provenir de A’ symétrique de A par rapport au plan du miroir. A’ est <span class="rouge">l’image 
+virtuelle</span> de A.<br><br>
+<center><img  src="images/Miroir.JPG" alt="Miroir.JPG" id="Miroir"></center><br><br>
+
+
+</h3>
+
+
+
+
+
+<br><br><br><br><br><br><br><br><br>
+</body>
+</html>

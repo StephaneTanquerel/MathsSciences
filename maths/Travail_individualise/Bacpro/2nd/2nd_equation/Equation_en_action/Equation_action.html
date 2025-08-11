@@ -1,0 +1,1621 @@
+﻿<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html lang="fr">
+<?xml version="1.0" encoding="utf-8"?> 
+<head>
+ <meta charset="utf-8" />
+        <link rel="stylesheet" href="Styleequation.css" />
+  <title>Equations - Inéquation.</title>
+
+  <script type="text/javascript">
+   
+  function OnDragStart (target, evt)
+    {
+      evt.dataTransfer.effectAllowed = "copy";
+      evt.dataTransfer.setData("IdElement", target.id);
+      return false;
+    } 
+    function OnDropTarget (target, evt) {
+      var id = evt.dataTransfer.getData("IdElement");
+      evt.dataTransfer.dropEffect = "copy";
+      target.replaceChild(document.getElementById(id).cloneNode(true), target.childNodes[0]);
+      evt.preventDefault();
+      return false;  
+    }
+    function OnDropTargetOutils (target, evt){
+    	var image = new Image();
+    	image.src = localStorage.getItem('SrcCarte');
+    	image.id = localStorage.getItem('IdCarte');
+     	target.replaceChild(image, target.childNodes[0]);
+      	evt.preventDefault();
+      	return false;  
+    } 
+  
+function OuvrirFenetre(page) 
+	{
+	window.open(page,"popup","scrollbars=yes,left=50,width=400,height=500,");
+	}
+function fermer() { 
+	opener=self; 
+	self.close(); 
+	} 
+  
+function FuncBtnOver(Btn){
+if (Btn.className != 'FuncButtonDown'){Btn.className = 'FuncButtonUp';}
+}
+function FuncBtnOut(Btn){
+Btn.className = 'FuncButton';
+}
+function FuncBtnDown(Btn){
+Btn.className = 'FuncButtonDown';
+}
+function noVirgule(obj)
+{
+obj.value=obj.value.replace(/,/g,'.');
+obj.value=obj.value.replace(/ /g,'');
+}
+
+
+function correction1(){
+		if ((document.form1.elements[0].value == 3.5) && (document.form1.elements[1].value == 7)
+		&& ((document.form1.elements[2].value == "3.50x") ||  (document.form1.elements[2].value == "3.5x"))
+		&& (document.form1.elements[3].value == 217)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}	
+function correction2(){
+		if ((document.form2.elements[0].value == "=") && ((document.form2.elements[1].value == "3.5x") 
+		|| (document.form2.elements[1].value == "3.50x"))  && (document.form2.elements[2].value == "=") 
+		&& (document.form2.elements[3].value == 217)) {
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}	
+function correction3(){
+		if ((document.form3.elements[0].value == "x") && (document.form3.elements[1].value == 0) 
+		&& (document.form3.elements[2].value == "-")  && (document.form3.elements[3].value == 5) 
+		&& (document.form3.elements[4].value == "x") && (document.form3.elements[5].value == -5)) {
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}	
+function correction4(){
+		if ((document.form4.elements[0].value == "x") && (document.form4.elements[1].value == 7.5) 
+		&& (document.form4.elements[2].value == "/")  && (document.form4.elements[3].value == 2.5) 
+		&& (document.form4.elements[4].value == "x") && (document.form4.elements[5].value == 3)) {
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction5(){
+		if ((document.form5.elements[0].value == "3x") && (document.form5.elements[1].value == 25)
+		&& (document.form5.elements[2].value == "-") && (document.form5.elements[3].value == 4)
+		&& (document.form5.elements[4].value == "3x") && (document.form5.elements[5].value == 21)
+		&& (document.form5.elements[6].value == "x") && (document.form5.elements[7].value == 21)
+		&& (document.form5.elements[8].value == "/") && (document.form5.elements[9].value == 3)
+		&& (document.form5.elements[10].value == "x") && (document.form5.elements[11].value == 7)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction6(){
+		if ((document.form6.elements[0].value == "4x") && (document.form6.elements[1].value == "-")
+		&& (document.form6.elements[2].value == "3x") && (document.form6.elements[3].value == 4)
+		&& (document.form6.elements[4].value == "-") && (document.form6.elements[5].value == 2)
+		&& (document.form6.elements[6].value == "x") && (document.form6.elements[7].value == 2)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction7(){
+		if ((document.form7.elements[0].value == "6x") && (document.form7.elements[1].value == "-")
+		&& (document.form7.elements[2].value == 2) && (document.form7.elements[3].value == "3x")
+		&& (document.form7.elements[4].value == "+") && (document.form7.elements[5].value == 7)
+		&& (document.form7.elements[6].value == "6x") && (document.form7.elements[7].value == "-")
+		&& (document.form7.elements[8].value == "3x") && (document.form7.elements[9].value == 7)
+		&& (document.form7.elements[10].value == "+") && (document.form7.elements[11].value == 2)
+		&& (document.form7.elements[12].value == "3x") && (document.form7.elements[13].value == 9)
+		&& (document.form7.elements[14].value == "x") && (document.form7.elements[15].value == 9)
+		&& (document.form7.elements[16].value == "/") && (document.form7.elements[17].value == 3)
+		&& (document.form7.elements[18].value == "x") && (document.form7.elements[19].value == 3)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction8(){
+		if ((document.form8.elements[0].value == "4x") && (document.form8.elements[1].value == "-")
+		&& (document.form8.elements[2].value == 1) && (document.form8.elements[3].value == "-")
+		&& (document.form8.elements[4].value == 3) && (document.form8.elements[5].value == "+")
+		&& (document.form8.elements[6].value == "3x") && (document.form8.elements[7].value == 10)
+		&& (document.form8.elements[8].value == "4x") && (document.form8.elements[9].value == "+")
+		&& (document.form8.elements[10].value == "3x") && (document.form8.elements[11].value == 10)
+		&& (document.form8.elements[12].value == "+") && (document.form8.elements[13].value == 1)
+		&& (document.form8.elements[14].value == "+") && (document.form8.elements[15].value == 3)
+		&& (document.form8.elements[16].value == "7x") && (document.form8.elements[17].value == 14)
+		&& (document.form8.elements[18].value == "x") && (document.form8.elements[19].value == 14)
+		&& (document.form8.elements[20].value == "/") && (document.form8.elements[21].value == 7)
+		&& (document.form8.elements[22].value == "x") && (document.form8.elements[23].value == 2)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction9(){
+		if ((document.form9.elements[0].value == "3x") && (document.form9.elements[1].value == "+")
+		&& (document.form9.elements[2].value == 7) && (document.form9.elements[3].value == "-")
+		&& (document.form9.elements[4].value == 16) && (document.form9.elements[5].value == "-")
+		&& (document.form9.elements[6].value == "4x") && (document.form9.elements[7].value == -13)
+		&& (document.form9.elements[8].value == "3x") && (document.form9.elements[9].value == "-")
+		&& (document.form9.elements[10].value == "4x") && (document.form9.elements[11].value == -13)
+		&& (document.form9.elements[12].value == "-") && (document.form9.elements[13].value == 7)
+		&& (document.form9.elements[14].value == "+") && (document.form9.elements[15].value == 16)
+		&& (document.form9.elements[16].value == "-x") && (document.form9.elements[17].value == -4)
+		&& (document.form9.elements[18].value == "x") && (document.form9.elements[19].value == 4)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction10(){
+		if ((document.form10.elements[0].value == "5x") && (document.form10.elements[1].value == "+")
+		&& (document.form10.elements[2].value == 7) && (document.form10.elements[3].value == "-")
+		&& (document.form10.elements[4].value == "2x") && (document.form10.elements[5].value == "-")
+		&& (document.form10.elements[6].value == 6) && (document.form10.elements[7].value == 16)
+		&& (document.form10.elements[8].value == "5x") && (document.form10.elements[9].value == "-")
+		&& (document.form10.elements[10].value == "2x") && (document.form10.elements[11].value == 16)
+		&& (document.form10.elements[12].value == "-") && (document.form10.elements[13].value == 7)
+		&& (document.form10.elements[14].value == "+") && (document.form10.elements[15].value == 6)
+		&& (document.form10.elements[16].value == "3x") && (document.form10.elements[17].value == 15)
+		&& (document.form10.elements[18].value == "x") && (document.form10.elements[19].value == 15)
+		&& (document.form10.elements[20].value == "/") && (document.form10.elements[21].value == 3)
+		&& (document.form10.elements[22].value == "x") && (document.form10.elements[23].value == 5)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction11(){
+		if ((document.form11.elements[0].value == "x") && (document.form11.elements[1].value == "+")
+		&& (document.form11.elements[2].value == 2) && (document.form11.elements[3].value == "x")
+		&& (document.form11.elements[4].value == "-") && (document.form11.elements[5].value == 1)
+		&& (document.form11.elements[6].value == "2x") && (document.form11.elements[7].value == "+")
+		&& (document.form11.elements[8].value == 4) && (document.form11.elements[9].value == "3x")
+		&& (document.form11.elements[10].value == "-") && (document.form11.elements[11].value == 3)
+		&& (document.form11.elements[12].value == "2x") && (document.form11.elements[13].value == "-")
+		&& (document.form11.elements[14].value == "3x") && (document.form11.elements[15].value == -3)
+		&& (document.form11.elements[16].value == "-") && (document.form11.elements[17].value == 4)
+		&& (document.form11.elements[18].value == "-x") && (document.form11.elements[19].value == -7)
+		&& (document.form11.elements[20].value == "x") && (document.form11.elements[21].value == 7)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction12(){
+		if ((document.form12.elements[0].value == "x") && (document.form12.elements[1].value == "-")
+		&& (document.form12.elements[2].value == 1) && (document.form12.elements[3].value == "3x")
+		&& (document.form12.elements[4].value == "+") && (document.form12.elements[5].value == 1)
+		&& (document.form12.elements[6].value == "4x") && (document.form12.elements[7].value == "-")
+		&& (document.form12.elements[8].value == 4) && (document.form12.elements[9].value == "6x")
+		&& (document.form12.elements[10].value == "+")  && (document.form12.elements[11].value == 2)
+		&& (document.form12.elements[12].value == "4x") && (document.form12.elements[13].value == "-")
+		&& (document.form12.elements[14].value == "6x") && (document.form12.elements[15].value == 2)
+		&& (document.form12.elements[16].value == "+") && (document.form12.elements[17].value == 4)
+		&& (document.form12.elements[18].value == "-2x") && (document.form12.elements[19].value == 6)
+		&& (document.form12.elements[20].value == "x") && (document.form12.elements[21].value == 6)
+		&& (document.form12.elements[22].value == "/") && (document.form12.elements[23].value == -2)
+		&& (document.form12.elements[24].value == "x") && (document.form12.elements[25].value == -3)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction13(){
+		if ((document.form13.elements[0].value == 2) && (document.form13.elements[1].value == 4)
+		&& (document.form13.elements[2].value == 2) && (document.form13.elements[3].value == 2)
+		&& (document.form13.elements[4].value == "x") && (document.form13.elements[5].value == "+")
+		&& (document.form13.elements[6].value == 2) && (document.form13.elements[7].value == "3x")
+		&& (document.form13.elements[8].value == "-") && (document.form13.elements[9].value == 4)
+		&& (document.form13.elements[10].value == "x")  && (document.form13.elements[11].value == "-")
+		&& (document.form13.elements[12].value == "3x") && (document.form13.elements[13].value == -4)
+		&& (document.form13.elements[14].value == "-") && (document.form13.elements[15].value == 2)
+		&& (document.form13.elements[16].value == "-2x") && (document.form13.elements[17].value == -6)
+		&& (document.form13.elements[18].value == "x") && (document.form13.elements[19].value == -6)
+		&& (document.form13.elements[20].value == "/") && (document.form13.elements[21].value == -2)
+		&& (document.form13.elements[22].value == "x") && (document.form13.elements[23].value == 3)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction14(){
+		if ((document.form14.elements[0].value == 5) && (document.form14.elements[1].value == 3)
+		&& (document.form14.elements[2].value == 15) && (document.form14.elements[3].value == 5)
+		&& (document.form14.elements[4].value == 3) && (document.form14.elements[5].value == 15)
+		&& (document.form14.elements[6].value == 5) && (document.form14.elements[7].value == "-")
+		&& (document.form14.elements[8].value == "5x") && (document.form14.elements[9].value == "3x")
+		&& (document.form14.elements[10].value == "-")  && (document.form14.elements[11].value == 6)
+		&& (document.form14.elements[12].value == 15) && (document.form14.elements[13].value == 15)
+		&& (document.form14.elements[14].value == 15) && (document.form14.elements[15].value == 15)
+		&& (document.form14.elements[16].value == 5) && (document.form14.elements[17].value == "-")
+		&& (document.form14.elements[18].value == "5x") && (document.form14.elements[19].value == "+")
+		&& (document.form14.elements[20].value == "3x") && (document.form14.elements[21].value == "-")
+		&& (document.form14.elements[22].value == 6) && (document.form14.elements[23].value == 15)
+		&& (document.form14.elements[24].value == "-5x") && (document.form14.elements[25].value == "+")
+		&& (document.form14.elements[26].value == "3x")  && (document.form14.elements[27].value == 15)
+		&& (document.form14.elements[28].value == "-") && (document.form14.elements[29].value == 5)
+		&& (document.form14.elements[30].value == "+") && (document.form14.elements[31].value == 6)
+		&& (document.form14.elements[32].value == "-2x") && (document.form14.elements[33].value == 16)
+		&& (document.form14.elements[34].value == "x") && (document.form14.elements[35].value == 16)
+		&& (document.form14.elements[36].value == "/") && (document.form14.elements[37].value == -2)
+		&& (document.form14.elements[38].value == "x") && (document.form14.elements[39].value == -8)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction15(){
+		if ((document.form15.elements[0].value == "3x") && (document.form15.elements[1].value == 0)
+		&& (document.form15.elements[2].value == "-") && (document.form15.elements[3].value == 2)
+		&& (document.form15.elements[4].value == "x") && (document.form15.elements[5].value == 0)
+		&& (document.form15.elements[6].value == "+") && (document.form15.elements[7].value == 1)
+		&& (document.form15.elements[8].value == "3x") && (document.form15.elements[9].value == -2)
+		&& (document.form15.elements[10].value == "x")  && (document.form15.elements[11].value == 1)
+		&& (document.form15.elements[12].value == "x") && (document.form15.elements[13].value == "-2/3")){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction16(){
+		if ((document.form16.elements[0].value == "x") && (document.form16.elements[1].value == "-")
+		&& (document.form16.elements[2].value == 1) && (document.form16.elements[3].value == 0)
+		&& (document.form16.elements[4].value == "x") && (document.form16.elements[5].value == "+")
+		&& (document.form16.elements[6].value == 2) && (document.form16.elements[7].value == 0)
+		&& (document.form16.elements[8].value == "x") && (document.form16.elements[9].value == 0)
+		&& (document.form16.elements[10].value == "+")  && (document.form16.elements[11].value == 1)
+		&& (document.form16.elements[12].value == "x") && (document.form16.elements[13].value == 0)
+		&& (document.form16.elements[14].value == "-") && (document.form16.elements[15].value == 2)
+		&& (document.form16.elements[16].value == "x") && (document.form16.elements[17].value == 1)
+		&& (document.form16.elements[18].value == "x") && (document.form16.elements[19].value == -2)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}	
+function correction17(){
+		if ((document.form17.elements[0].value == "2x") && (document.form17.elements[1].value == "+")
+		&& (document.form17.elements[2].value == 1) && (document.form17.elements[3].value == 0)
+		&& (document.form17.elements[4].value == "3x") && (document.form17.elements[5].value == "-")
+		&& (document.form17.elements[6].value == 5) && (document.form17.elements[7].value == 0)
+		&& (document.form17.elements[8].value == "2x") && (document.form17.elements[9].value == 0)
+		&& (document.form17.elements[10].value == "-")  && (document.form17.elements[11].value == 1)
+		&& (document.form17.elements[12].value == "3x") && (document.form17.elements[13].value == 0)
+		&& (document.form17.elements[14].value == "+") && (document.form17.elements[15].value == 5)
+		&& (document.form17.elements[16].value == "2x") && (document.form17.elements[17].value == -1)
+		&& (document.form17.elements[18].value == "3x") && (document.form17.elements[19].value == 5)
+		&& (document.form17.elements[20].value == "x") && (document.form17.elements[21].value == -1)
+		&& (document.form17.elements[22].value == "/") && (document.form17.elements[23].value == 2)
+		&& (document.form17.elements[24].value == "x") && (document.form17.elements[25].value == 5)
+		&& (document.form17.elements[26].value == "/")  && (document.form17.elements[27].value == 3)
+		&& (document.form17.elements[28].value == "x") && ((document.form17.elements[29].value == "-1/2") || (document.form17.elements[29].value == -0.5))
+		&& (document.form17.elements[30].value == "x") && (document.form17.elements[31].value == "5/3")){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}	
+function correction18(){
+		if ((document.form18.elements[0].value == "x") && (document.form18.elements[1].value == "-")
+		&& (document.form18.elements[2].value == 1) && (document.form18.elements[3].value == "x")
+		&& (document.form18.elements[4].value == "+") && (document.form18.elements[5].value == 1)
+		&& (document.form18.elements[6].value == "x") && (document.form18.elements[7].value == "-")
+		&& (document.form18.elements[8].value == 1) && (document.form18.elements[9].value == "3x")
+		&& (document.form18.elements[10].value == "+")  && (document.form18.elements[11].value == 3)
+		&& (document.form18.elements[12].value == "x") && (document.form18.elements[13].value == "-")
+		&& (document.form18.elements[14].value == "3x") && (document.form18.elements[15].value == 3)
+		&& (document.form18.elements[16].value == "+") && (document.form18.elements[17].value == 1)
+		&& (document.form18.elements[18].value == "-2x") && (document.form18.elements[19].value == 4)
+		&& (document.form18.elements[20].value == "x") && (document.form18.elements[21].value == 4)
+		&& (document.form18.elements[22].value == "/") && (document.form18.elements[23].value == -2)
+		&& (document.form18.elements[24].value == "x") && (document.form18.elements[25].value == -2)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}	
+function correction19(){
+		if ((document.form19.elements[0].value == "x") && (document.form19.elements[1].value == "-")
+		&& (document.form19.elements[2].value == 1) && (document.form19.elements[3].value == 0)
+		&& (document.form19.elements[4].value == "x") && (document.form19.elements[5].value == 0)
+		&& (document.form19.elements[6].value == "+") && (document.form19.elements[7].value == 1)
+		&& (document.form19.elements[8].value == "x") && (document.form19.elements[9].value == 1)
+		&& (document.form19.elements[10].value == 1)  && (document.form19.elements[11].value == "x")
+		&& (document.form19.elements[12].value == "-") && (document.form19.elements[13].value == 1)
+		&& (document.form19.elements[14].value == 1) && (document.form19.elements[15].value == "x")
+		&& (document.form19.elements[16].value == "-") && (document.form19.elements[17].value == 1)
+		&& (document.form19.elements[18].value == 1)&& (document.form19.elements[19].value == "+")
+		&& (document.form19.elements[20].value == 1) && (document.form19.elements[21].value == "x")
+		&& (document.form19.elements[22].value == 2)){
+			alert("Bien, vous pouvez passer à la suite..");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}	
+function correction20(){
+		if ((document.form20.elements[0].value == "x") && (document.form20.elements[1].value == "-")
+		&& (document.form20.elements[2].value == 1) && (document.form20.elements[3].value == 0)
+		&& (document.form20.elements[4].value == "x") && (document.form20.elements[5].value == 0)
+		&& (document.form20.elements[6].value == "+") && (document.form20.elements[7].value == 1)
+		&& (document.form20.elements[8].value == "x") && (document.form20.elements[9].value == 1)
+		&& (document.form20.elements[10].value == "x")  && (document.form20.elements[11].value == "+")
+		&& (document.form20.elements[12].value == 1) && (document.form20.elements[13].value == "x")
+		&& (document.form20.elements[14].value == "-") && (document.form20.elements[15].value == 1)
+		&& (document.form20.elements[16].value == "x") && (document.form20.elements[17].value == "+")
+		&& (document.form20.elements[18].value == 1) && (document.form20.elements[19].value == "x")
+		&& (document.form20.elements[20].value == "-") && (document.form20.elements[21].value == 1)
+		&& (document.form20.elements[22].value == "x") && (document.form20.elements[23].value == "-")
+		&& (document.form20.elements[24].value == "x") && (document.form20.elements[25].value == -1)
+		&& (document.form20.elements[26].value == "-")  && (document.form20.elements[27].value == 1)
+		&& (document.form20.elements[28].value == 0) && (document.form20.elements[29].value == -2)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction21(){
+		if ((document.form21.elements[0].value == "x") && (document.form21.elements[1].value == "-")
+		&& (document.form21.elements[2].value == 1) && (document.form21.elements[3].value == 0)
+		&& (document.form21.elements[4].value == "x") && (document.form21.elements[5].value == 0)
+		&& (document.form21.elements[6].value == "+") && (document.form21.elements[7].value == 1)
+		&& (document.form21.elements[8].value == "x") && (document.form21.elements[9].value == 1)
+		&& (document.form21.elements[10].value == "x")  && (document.form21.elements[11].value == "+")
+		&& (document.form21.elements[12].value == 1) && (document.form21.elements[13].value == 2)
+		&& (document.form21.elements[14].value == "x") && (document.form21.elements[15].value == 2)
+		&& (document.form21.elements[16].value == "-") && (document.form21.elements[17].value == 1)
+		&& (document.form21.elements[18].value == "x") && (document.form21.elements[19].value == 1)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction22(){
+		if ((document.form22.elements[0].value == "x") && (document.form22.elements[1].value == "+")
+		&& (document.form22.elements[2].value == 2) && (document.form22.elements[3].value == 0)
+		&& (document.form22.elements[4].value == "x") && (document.form22.elements[5].value == 0)
+		&& (document.form22.elements[6].value == "-") && (document.form22.elements[7].value == 2)
+		&& (document.form22.elements[8].value == "x") && (document.form22.elements[9].value == -2)
+		&& (document.form22.elements[10].value == "x")  && (document.form22.elements[11].value == "x")
+		&& (document.form22.elements[12].value == "+") && (document.form22.elements[13].value == 2)
+		&& (document.form22.elements[14].value == "2x") && (document.form22.elements[15].value == "x")
+		&& (document.form22.elements[16].value == "+") && (document.form22.elements[17].value == 2)
+		&& (document.form22.elements[18].value == "2x") && (document.form22.elements[19].value == "-")
+		&& (document.form22.elements[20].value == "x") && (document.form22.elements[21].value == 2)
+		&& (document.form22.elements[22].value == "x") && (document.form22.elements[23].value == 2)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction23(){
+		if ((document.form23.elements[0].value == "x") && (document.form23.elements[1].value == "+")
+		&& (document.form23.elements[2].value == 1) && (document.form23.elements[3].value == "x")
+		&& (document.form23.elements[4].value == "+") && (document.form23.elements[5].value == "x")
+		&& (document.form23.elements[6].value == "+") && (document.form23.elements[7].value == 1)
+		&& (document.form23.elements[8].value == 69) && (document.form23.elements[9].value == "2x")
+		&& (document.form23.elements[10].value == "+")  && (document.form23.elements[11].value == 1)
+		&& (document.form23.elements[12].value == 69) && (document.form23.elements[13].value == "2x")
+		&& (document.form23.elements[14].value == 69) && (document.form23.elements[15].value == "-")
+		&& (document.form23.elements[16].value == 1) && (document.form23.elements[17].value == "2x")
+		&& (document.form23.elements[18].value == 68) && (document.form23.elements[19].value == "x")
+		&& (document.form23.elements[20].value == 68) && (document.form23.elements[21].value == "/")
+		&& (document.form23.elements[22].value == 2) && (document.form23.elements[23].value == "x")
+		&& (document.form23.elements[24].value == 34) && (document.form23.elements[25].value == 34)
+		&& (document.form23.elements[26].value == 34)  && (document.form23.elements[27].value == "+")
+		&& (document.form23.elements[28].value == 1) && (document.form23.elements[29].value == 35)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction24(){
+		if ((document.form24.elements[0].value == "x") && (document.form24.elements[1].value == "+")
+		&& (document.form24.elements[2].value == 16) && (document.form24.elements[3].value == "x")
+		&& (document.form24.elements[4].value == "+") && (document.form24.elements[5].value == 38)
+		&& (document.form24.elements[6].value == "x") && (document.form24.elements[7].value == "+")
+		&& (document.form24.elements[8].value == 38) && (document.form24.elements[9].value == "x")
+		&& (document.form24.elements[10].value == "+")  && (document.form24.elements[11].value == 16)
+		&& (document.form24.elements[12].value == "x") && (document.form24.elements[13].value == "+")
+		&& (document.form24.elements[14].value == 38) && (document.form24.elements[15].value == "2x")
+		&& (document.form24.elements[16].value == "+") && (document.form24.elements[17].value == 32)
+		&& (document.form24.elements[18].value == 38) && (document.form24.elements[19].value == "-")
+		&& (document.form24.elements[20].value == 32) && (document.form24.elements[21].value == "2x")
+		&& (document.form24.elements[22].value == "-") && (document.form24.elements[23].value == "x")
+		&& (document.form24.elements[24].value == 6) && (document.form24.elements[25].value == "x")
+		&& ((document.form24.elements[26].value == "six") || (document.form24.elements[26].value == 6))){
+			alert("Bien, vous venez de terminer la leçon...");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}		
+function cache()
+	{
+	plus1.style.display = "none";
+	moins1.style.display = "none";
+	multiplier1.style.display = "none";
+	diviser1.style.display = "none";
+	}
+		
+  </script>
+  
+</head>
+<body onload="cache();">
+<header>CH V Première partie : Equations .
+<h1>Auteur: Daniel GENELLE &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(Optimisé pour Mozilla Firefox.)&nbsp;&nbsp;
+	<div id="fermer"><input value="Fermer cette feuille de cours en action." onclick="window.close()"  type="button"></div>
+	</h1 >
+</header>
+
+<center><p class="consigne">Pour pouvoir lire les mots de vocabulaire cachés (fond jaune), il suffit de passer la souris sur le mot.<br>
+</center></p>
+<h3>
+<sommaire><a href= "Equation_action.html#Part1">I) Equation du 1<sup>er</sup> degré à une inconnue.</a></sommaire><br>
+<sommaire1><a href= "Equation_action.html#Part1">1) Activité.</a></sommaire1><br>
+<sommaire1><a href= "Equation_action.html#Part2">2) Définition.</a></sommaire1><br>
+<sommaire1><a href= "Equation_action.html#Part3">3) Résoudre une équation du 1<sup>er</sup> degré.</a></sommaire1><br>
+<sommaire2><a href= "Equation_action.html#Part4">a) Equations simples.</a></sommaire2><br>
+<sommaire2><a href= "Equation_action.html#Part5">b) Equations avec des fractions.</a></sommaire2><br>
+<sommaire2><a href= "Equation_action.html#Part6">c) Equations produits.</a></sommaire2><br>
+<sommaire2><a href= "Equation_action.html#Part7">d) Equations ou figure une inconnue au dénominateur.</a></sommaire2><br>
+<sommaire1><a href= "Equation_action.html#Part8">4) Exercices.</a></sommaire1><br>
+</h3>
+<div id = "Part1">
+<h2><souligne>I) Equation du 1<sup>er</sup> degré à une inconnue.</souligne></h2>
+<h2><souligne2>1) Activité.</souligne2></h2>
+</div>
+<h3>
+Pour l’organisation d’une fête, la location de la salle s'élève à 122,00 €, les frais d’animations, de consommation s’élèvent 
+à 95,00 €. Le prix d’entrée sera de 3,50 €. Combien doit-il y avoir de participants pour combler la totalité des frais.<br><br>
+<center><p class="consigne">Répondre au questions. <rouge>On écrit jamais le terme "multiplier" pour ne pas le confondre avec x, parfois on met un point, ici on écrit rien. Si je veux écrire 
+5 fois x, j'écris 5x.</rouge>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction1()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_equation.html#aide_equation_1')" type="button">
+</p></center>
+<form name="form1">
+Quelle sera la recette si l'on invite 1 personne, la recette sera de <input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4" onkeyup="noVirgule(this);"> €. <br><br>
+Quelle sera la recette si l'on invite 2 personnes, la recette sera de <input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);"> €. <br><br>
+<span class="rouge">On cherche le nombre de participants, ne connaissant pas ce nombre, on suppose que x personnes viendront à la fête.</span><br><br>
+Quelle sera la recette si l'on invite x personnes, la recette sera de <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> €. <br><br>
+A combien se monte le total des dépenses, le total des dépenses est de <input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"> €. <br><br>
+</form></h3>
+<center><p class="consigne">Compléter. <rouge>On écrit jamais le terme "multiplier" pour ne pas le confondre avec x, parfois on met un point, ici on écrit rien. Si je veux écrire 
+5 fois x, j'écris 5x. On mettra les symboles d'égalité et d'inégalité dans les case vertes.</rouge>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+<input value="Correction" onclick="correction2()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_equation.html#aide_equation_2')" type="button">
+</p></center>
+<form name="form2">
+<center>Pour combler la totalité des frais, il faut que la recette <input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1"onkeyup="noVirgule(this);"> aux dépenses.<br>
+C'est à dire <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> <input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1"onkeyup="noVirgule(this);"> 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);">.</center>
+</form>
+<rouge>Cette égalité s'appelle une équation du 1<sup>er</sup> degré dont l'inconnue est x. On peut mettre n'importe quelle lettre à la place de x.</rouge>
+<div id = "Part2">
+<h2><souligne2>2) Définition.</souligne2></h2>
+</div>
+<h3>
+Une équation du premier degré peut se mettre sous la forme <span class="rouge">ax = b</span>. La lettre x représente l’inconnue. 
+La solution de cette équation est  <span class="rouge">&nbsp;&nbsp;x = b/a&nbsp;&nbsp;</span>.<br>
+</h3>
+<div id = "Part3">
+<h2><souligne2>3) Résoudre une équation du 1<sup>er</sup> degré à une inconnue.</souligne2></h2>
+</div>
+<h3>
+Pour résoudre une équation à une inconnue, il faut distinguer les <rouge>termes en x</rouge> des <rouge>nombres</rouge>.<br>
+La résolution s'effectuera en déplaçant ces termes de part et d'autre du signe "=" de façon à obtenir <rouge>ax = b</rouge>.<br>
+Lorsque l'on déplace un terme de part et d'autre du signe "&nbsp;=&nbsp;", on respecte les règles suivante: <br>
+<center><rouge>&nbsp;+&nbsp;</rouge> devient  <span class="rouge">&nbsp;-&nbsp;</span><br>
+ <rouge>&nbsp;-&nbsp;</rouge> devient  <span class="rouge">&nbsp;+&nbsp;</span><br>
+ <rouge>"multiplier"</rouge> devient  <span class="rouge">"diviser"</span><br>
+ <rouge>"diviser"</rouge> devient  <span class="rouge">"multiplier"</span><br><br></center>
+ Une équation se résoud toujours <rouge>verticalement</rouge>, on ne retrouve qu'<rouge>un seul signe = sur une ligne</rouge>.<br>
+</h3>
+<center><p class="consigne">Cliquer sur les cercles de couleur pour voir leur devenir dans une équation. On utilise * pour indiquer multiplier.</center>
+</p>
+<center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="300" height ="260" style ="border :1px solid black"> 
+<g id="plus1" class ="FuncButton"  >
+<circle cx="220" cy="25" r="20" style = "stroke : black ; stroke-width : 2px ; fill : rgb(254, 27, 0) " />
+<text class = "ligne1" x="205" y="30">-</text>
+<text class = "ligne1" x="225" y="30">5</text>
+</g>
+<g id="plus" class ="FuncButton" >
+<circle cx="135" cy="25" r="20" style = "stroke : black ; stroke-width : 2px ; fill : rgb(0, 255, 0) " />
+<text class = "ligne1" x="120" y="30">+</text>
+<text class = "ligne1" x="140" y="30">5</text>
+</g>
+<text class = "ligne1" x="100" y="30">x</text>
+<text class = "ligne1" x="160" y="30">=  10</text>
+<g id="moins1" class ="FuncButton"  >
+<circle cx="220" cy="75" r="20" style = "stroke : black ; stroke-width : 2px ; fill : rgb(254, 27, 0) " />
+<text class = "ligne1" x="205" y="80">+</text>
+<text class = "ligne1" x="225" y="80">3</text>
+</g>
+<g id="moins" class ="FuncButton" >
+<circle cx="135" cy="75" r="20" style = "stroke : black ; stroke-width : 2px ; fill : rgb(0, 255, 0) " />
+<text class = "ligne1" x="120" y="80">-</text>
+<text class = "ligne1" x="140" y="80">3</text>
+</g>
+<text class = "ligne1" x="100" y="80">x</text>
+<text class = "ligne1" x="160" y="80">=  7</text>
+<g id="multiplier1" class ="FuncButton"  >
+<circle cx="185" cy="165" r="20" style = "stroke : black ; stroke-width : 2px ; fill : rgb(254, 27, 0) " />
+<path d="M165 140 L 200 140 " style = "stroke : black ; stroke-width : 2px"/>
+<text class = "ligne1" x="175" y="170">-4</text>
+</g>
+<g id="multiplier" class ="FuncButton" >
+<circle cx="110" cy="125" r="20" style = "stroke : black ; stroke-width : 2px ; fill : rgb(0, 255, 0) " />
+<text class = "ligne1" x="110" y="130">-4</text>
+</g>
+<text class = "ligne1" x="135" y="130">x</text>
+<text class = "ligne1" x="160" y="130">=  20</text>
+<g id="diviser1" class ="FuncButton"  >
+<circle cx="205" cy="205" r="20" style = "stroke : black ; stroke-width : 2px ; fill : rgb(254, 27, 0) " />
+<text class = "ligne1" x="195" y="210">* 7</text>
+</g>
+<g id="diviser" class ="FuncButton" >
+<circle cx="140" cy="235" r="20" style = "stroke : black ; stroke-width : 2px ; fill : rgb(0, 255, 0) " />
+<path d="M130 220 L 150 220 " style = "stroke : black ; stroke-width : 2px"/>
+<text class = "ligne1" x="135" y="245">7</text>
+</g>
+<text class = "ligne1" x="135" y="210">x</text>
+<text class = "ligne1" x="160" y="210">=  2</text>
+</svg></center>
+<div id = "Part4">
+<h2><souligne3>a) Equations simples.</souligne3></h2>
+</div>
+<h3>
+<center><p class="consigne">Pour résoudre les équations suivantes, il faudra essayer de comprendre comment le correcteur souhaite que vous les résolviez.<br>
+En effet, pour simplifer la vérification, le nombre de possibilités a été réduit. Il faut donc s'orienter à partir des cases vertes qui contiennent 
+les opérateurs.</center></p>
+</h3>
+<center><p class="consigne">Résoudre l'équation suivante: <rouge>On utilisera le / pour l'opérateur diviser. Les opérateurs seront écrits dans les cases vertes.
+Il faut respecter majuscules et minuscules pour les inconnues...</rouge>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction3()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_equation.html#aide_equation_3')" type="button">
+</p>
+<form name="form3">
+<h3>
+x + 5 = 0<br><br>
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="1" size="1"onkeyup="noVirgule(this);">&nbsp;=&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="1" size="1"onkeyup="noVirgule(this);">&nbsp;
+<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="1" size="1"onkeyup="noVirgule(this);">&nbsp;<br><br>
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="1" size="1"onkeyup="noVirgule(this);">&nbsp;=&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);">&nbsp;
+</center></form></h3>
+<center><p class="consigne">Résoudre l'équation suivante: <rouge>On utilisera le / pour l'opérateur diviser. Les opérateurs seront écrits dans les cases vertes.
+Il faut respecter majuscules et minuscules pour les inconnues...</rouge>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction4()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_equation.html#aide_equation_4')" type="button">
+</p>
+<form name="form4">
+<h3>
+2,5x = 7,5<br><br>
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="1" size="1"onkeyup="noVirgule(this);">&nbsp;=&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;
+<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;<br><br>
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="1" size="1"onkeyup="noVirgule(this);">&nbsp;=&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="1" size="1"onkeyup="noVirgule(this);">&nbsp;<br>
+</center></form></h3>
+<center><p class="consigne">Résoudre l'équation suivante: <rouge>On utilisera le / pour l'opérateur diviser. Les opérateurs seront écrits dans les cases vertes.
+Il faut respecter majuscules et minuscules pour les inconnues...On écrira en premier les termes qui ne changent pas de place...On reporte les termes dans l'ordre...</rouge>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction5()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_equation.html#aide_equation_5')" type="button">
+</p>
+<form name="form5">
+3x + 4 = 25&nbsp;&nbsp;&nbsp;<span class="rouge">On met les x à gauche et les nombres à droite...</span><br><br>
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;=&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;
+<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;<br><br>
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;=&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;<br><br>
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;=&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;
+<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;<br><br>
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;=&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;<br><br>
+</center></form></h3>
+<center><p class="consigne">Résoudre l'équation suivante: <rouge>On utilisera le / pour l'opérateur diviser. Les opérateurs seront écrits dans les cases vertes.
+Il faut respecter majuscules et minuscules pour les inconnues...On écrira en premier les termes qui ne changent pas de place...On reporte les termes dans l'ordre...</rouge>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction6()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_equation.html#aide_equation_6')" type="button">
+</p>
+<form name="form6">
+4x + 2 = 3x + 4&nbsp;&nbsp;&nbsp;<span class="rouge">On met les x à gauche et les nombres à droite...</span><br><br>
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;
+<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;=&nbsp
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;
+<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;<br><br>
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;=&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;
+</center></form></h3>
+<center><p class="consigne">Résoudre l'équation suivante: <rouge>On utilisera le / pour l'opérateur diviser. Les opérateurs seront écrits dans les cases vertes.
+Il faut respecter majuscules et minuscules pour les inconnues...On écrira en premier les termes qui ne changent pas de place...On reporte les termes dans l'ordre...</rouge>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction7()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_equation.html#aide_equation_7')" type="button">
+</p>
+<form name="form7">
+2(3x – 1) = 3x + 7&nbsp;&nbsp;&nbsp;<span class="rouge">On développe avant de mettre les x à gauche et les nombres à droite...</span><br><br>
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;
+<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;=&nbsp
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;
+<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;<br><br>
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;
+<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;=&nbsp
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;
+<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;<br><br>
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;=&nbsp
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;<br><br>
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;=&nbsp
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;
+<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;<br><br>
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;=&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;
+</center></form></h3>
+<center><p class="consigne">Résoudre l'équation suivante: <rouge>On utilisera le / pour l'opérateur diviser. Les opérateurs seront écrits dans les cases vertes.
+Il faut respecter majuscules et minuscules pour les inconnues...On écrira en premier les termes qui ne changent pas de place...On reporte les termes dans l'ordre...</rouge>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction8()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_equation.html#aide_equation_8')" type="button">
+</p>
+<form name="form8">
+4x - 1 - 3(1 - x) = 10&nbsp;&nbsp;&nbsp;<span class="rouge">On développe avant de mettre les x à gauche et les nombres à droite...</span><br><br>
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;
+<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp
+<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp
+<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp=&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;<br><br>
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;
+<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;=&nbsp
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;
+<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;
+<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;<br><br>
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;=&nbsp
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;<br><br>
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;=&nbsp
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;
+<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;<br><br>
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;=&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;
+</center></form></h3>
+<center><p class="consigne">Résoudre l'équation suivante: <rouge>On utilisera le / pour l'opérateur diviser. Les opérateurs seront écrits dans les cases vertes.
+Il faut respecter majuscules et minuscules pour les inconnues...On écrira en premier les termes qui ne changent pas de place...On reporte les termes dans l'ordre...</rouge>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction9()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_equation.html#aide_equation_9')" type="button">
+</p>
+<form name="form9">
+3x + 7 - 4(4 + x) = -13&nbsp;&nbsp;&nbsp;<span class="rouge">On développe avant de mettre les x à gauche et les nombres à droite...</span><br><br>
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;
+<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;
+<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;
+<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;=&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;<br><br>
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;
+<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;=&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;
+<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;
+<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;<br><br>
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;=&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;<br><br>
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;=&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;
+</center></form></h3>
+<center><p class="consigne">Résoudre l'équation suivante: <rouge>On utilisera le / pour l'opérateur diviser. Les opérateurs seront écrits dans les cases vertes.
+Il faut respecter majuscules et minuscules pour les inconnues...On écrira en premier les termes qui ne changent pas de place...On reporte les termes dans l'ordre...</rouge>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction10()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_equation.html#aide_equation_10')" type="button">
+</p>
+<form name="form10">
+5x + 7 - 2(x + 3) = 16&nbsp;&nbsp;&nbsp;<span class="rouge">On développe avant de mettre les x à gauche et les nombres à droite...</span><br><br>
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;
+<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;
+<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;
+<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;=&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;<br><br>
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;
+<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;=&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;
+<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;
+<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;<br><br>
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;=&nbsp
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;<br><br>
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;=&nbsp
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;
+<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;<br><br>
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;=&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;
+</center></form></h3>
+<div id = "Part5">
+<h2><souligne3>b) Equations avec des fractions.</souligne3></h2>
+</div>
+<center><p class="consigne">Résoudre l'équation suivante: <rouge>On utilisera le / pour l'opérateur diviser. Les opérateurs seront écrits dans les cases vertes.
+Il faut respecter majuscules et minuscules pour les inconnues...On écrira en premier les termes qui ne changent pas de place...On reporte les termes dans l'ordre...</rouge>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction11()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_equation.html#aide_equation_11')" type="button">
+</p></center>
+<h3>
+<center><math xmlns="http://www.w3.org/1998/Math/MathML">
+<mfrac>
+<mi fontsize = "1">x + 2</mi>
+<mi fontsize = "1">3</mi>
+</mfrac>&nbsp;=&nbsp;<mfrac>
+<mi fontsize = "1">x - 1</mi>
+<mi fontsize = "1">2</mi>
+</mfrac>&nbsp;&nbsp;&nbsp;
+<span class="rouge">Il faut effectuer un produit en croix...</span><br><br>
+<form name="form11">
+2(<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;
+<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">)&nbsp;=&nbsp;
+3(<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;
+<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">)<br><br>
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;
+<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;=&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;
+<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;<br><br>
+<rouge> A l'étape suivante, on mettra les x à gauche. </rouge><br><br>
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;
+<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;=&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;
+<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;<br><br>
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;=&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;<br><br>
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;=&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;
+</form></center></h3>
+<center><p class="consigne">Résoudre l'équation suivante: <rouge>On utilisera le / pour l'opérateur diviser. Les opérateurs seront écrits dans les cases vertes.
+Il faut respecter majuscules et minuscules pour les inconnues...On écrira en premier les termes qui ne changent pas de place...On reporte les termes dans l'ordre...</rouge>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction12()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_equation.html#aide_equation_12')" type="button">
+</p></center>
+<h3>
+<center><math xmlns="http://www.w3.org/1998/Math/MathML">
+<mfrac>
+<mi fontsize = "1">x - 1</mi>
+<mi fontsize = "1">2</mi>
+</mfrac>&nbsp;=&nbsp;<mfrac>
+<mi fontsize = "1">3x + 1</mi>
+<mi fontsize = "1">4</mi>
+</mfrac>&nbsp;&nbsp;&nbsp;
+<span class="rouge">Il faut effectuer un produit en croix...</span></center><br><br>
+<center><form name="form12">
+4(<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;
+<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">)&nbsp;=&nbsp;
+2(<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;
+<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">)<br><br>
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;
+<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;=&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;
+<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;<br><br>
+<rouge> A l'étape suivante, on mettra les x à gauche. </rouge><br><br>
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;
+<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;=&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;
+<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;<br><br>
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;=&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;<br><br>
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;=&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;
+<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;<br><br>
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;=&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;
+</form></center></h3>
+<center><p class="consigne">Résoudre l'équation suivante: <rouge>On utilisera le / pour l'opérateur diviser. Les opérateurs seront écrits dans les cases vertes.
+Il faut respecter majuscules et minuscules pour les inconnues...On écrira en premier les termes qui ne changent pas de place...On reporte les termes dans l'ordre...</rouge>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction13()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_equation.html#aide_equation_13')" type="button">
+</p></center>
+<h3>
+<center><table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">&nbsp;x<br>&#9473;&#9473;&#9473;</td>
+				<td rowspan="2" style="border:0px; ">&nbsp;&nbsp;+ 1 =&nbsp;&nbsp;</td>
+				<td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">&nbsp;3x<br>&#9473;&#9473;&#9473;</td>
+				<td rowspan="2" style="border:0px; ">&nbsp;- 2.</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; ">2</td>
+				<td style="border: 0px ; ">2</td>
+        </tr>
+</table></center>
+<span class="rouge">On ne peut pas effectuer un produit en croix, il faut mettre tous les termes sous le même dénominateur, ici 2...</span><br><br>
+<center><form name="form13">
+<table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">&nbsp;x<br>&#9473;&#9473;&#9473;</td>
+				<td rowspan="2" style="border:0px; ">&nbsp;&nbsp;+&nbsp;&nbsp;</td>
+				<td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">&nbsp;<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);"><br>&#9473;&#9473;&#9473;</td>
+				<td rowspan="2" style="border:0px; ">&nbsp;&nbsp;=&nbsp;&nbsp;</td>
+				<td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">&nbsp;3x<br>&#9473;&#9473;&#9473;</td>
+				<td rowspan="2" style="border:0px; ">&nbsp;-</td>
+				<td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">&nbsp;<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);"><br>&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; ">2</td>
+				<td style="border: 0px ; "><input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);"></td>
+				<td style="border: 0px ; ">2</td>
+				<td style="border: 0px ; "><input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);"></td>
+        </tr>
+</table></center>
+<span class="rouge">On enlève ce dénominateur, car cela revient à tout multiplier par 2.</span><br><br>
+<center><input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;
+<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;=&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;
+<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;<br><br>
+<rouge> A l'étape suivante, on mettra les x à gauche. </rouge><br><br>
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;
+<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;=&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;
+<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;<br><br>
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;=&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;<br><br>
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;=&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;
+<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;<br><br>
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;=&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;
+</form></center></h3>
+<center><p class="consigne">Résoudre l'équation suivante: <rouge>On utilisera le / pour l'opérateur diviser. Les opérateurs seront écrits dans les cases vertes.
+Il faut respecter majuscules et minuscules pour les inconnues...On écrira en premier les termes qui ne changent pas de place...On reporte les termes dans l'ordre...</rouge>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction14()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_equation.html#aide_equation_14')" type="button">
+</p></center>
+<h3>
+<center><table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">&nbsp;1 - x<br>&#9473;&#9473;&#9473;</td>
+				<td rowspan="2" style="border:0px; ">&nbsp;&nbsp;+&nbsp;&nbsp;</td>
+				<td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">&nbsp;x - 2<br>&#9473;&#9473;&#9473;</td>
+				<td rowspan="2" style="border:0px; ">&nbsp;= 1.</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; ">3</td>
+				<td style="border: 0px ; ">5</td>
+        </tr>
+</table></center><br>
+<span class="rouge">On met tous les termes sous le même dénominateur. Pour trouver sa valeur, le plus simple est de multiplier tous les dénominateurs entre eux...</span><br><br>
+<form name="form14">
+<h3>
+<center><table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">&nbsp;<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">(1 - x)<br>&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;</td>
+				<td rowspan="2" style="border:0px; ">&nbsp;&nbsp;+&nbsp;&nbsp;</td>
+				<td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">&nbsp;<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">(x - 2)<br>&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;</td>
+				<td rowspan="2" style="border:0px; ">&nbsp;= </td>
+				<td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">&nbsp;<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">(1)<br>&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; "><input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">(3)</td>
+				<td style="border: 0px ; "><input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">(5)</td>
+				<td style="border: 0px ; "><input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);"></td>
+        </tr>
+</table></center><br>
+<center><table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">&nbsp;<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;<br>&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;</td>
+				<td rowspan="2" style="border:0px; ">&nbsp;&nbsp;+&nbsp;&nbsp;</td>
+				<td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">&nbsp;<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;<br>&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;</td>
+				<td rowspan="2" style="border:0px; ">&nbsp;= </td>
+				<td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">&nbsp;<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);"><br>&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; "><input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);"></td>
+				<td style="border: 0px ; "><input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);"></td>
+				<td style="border: 0px ; "><input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);"></td>
+        </tr>
+</table><br>
+<span class="rouge">On enlève ce dénominateur, ce qui revient à multiplier tous les termes par celui-ci...</span><br><br>
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;
+<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;
+<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;
+<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;=&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;<br><br>
+<rouge> A l'étape suivante, on mettra les x à gauche. </rouge><br><br>
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;
+<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;=&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;
+<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;
+<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;<br><br>
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;=&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;<br><br>
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;=&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;
+<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;<br><br>
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;=&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;
+</form></center></h3>
+<div id = "Part6">
+<h2><souligne3>c) Equation produit.</souligne3></h2>
+</div>
+<h3>
+<center> (3x + 2)(x – 1) = 0</center>
+Pour qu’un produit de deux facteurs soit nul, il faut et il suffit que l’un au moins des deux facteurs soit nul. L’équation admet donc deux solutions.<br>
+<center>3x  + 2 = 0&nbsp;&nbsp;&nbsp;&nbsp;et&nbsp;&nbsp;&nbsp;&nbsp;x - 1 = 0</center><br>
+<center><p class="consigne">Résoudre l'équation précédente: <rouge>On utilisera le / pour l'opérateur diviser. Les opérateurs seront écrits dans les cases vertes.
+Il faut respecter majuscules et minuscules pour les inconnues...On écrira en premier les termes qui ne changent pas de place...On reporte les termes dans l'ordre...
+Lorsque le résultat ne tombe pas juste, on le laisse sous forme de fraction...</rouge>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction15()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_equation.html#aide_equation_15')" type="button">
+</p></center>
+<h3><center><rouge> On mettra les x à gauche. </rouge></center><br>
+<center><form name="form15">
+<table>
+        <tr>
+		<td>3x  + 2 = 0</td>
+		<td>&nbsp;&nbsp;&nbsp;&nbsp;et&nbsp;&nbsp;&nbsp;&nbsp;</td>
+		<td>x  -  1 = 0</td>
+		</tr>
+		<tr>
+		<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;=&nbsp;
+		<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;
+		<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+		<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;</td>
+		<td>&nbsp;&nbsp;&nbsp;&nbsp;</td>
+		<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;=&nbsp;
+		<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;
+		<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+		<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;</td>
+		</tr>
+		<tr>
+		<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;=&nbsp;
+		<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;</td>
+		<td>&nbsp;&nbsp;&nbsp;&nbsp;</td>
+		<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;=&nbsp;
+		<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;</td>
+		</tr>
+		<tr>
+		<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;=&nbsp;
+		<input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);">&nbsp;</td>
+		<td>&nbsp;&nbsp;&nbsp;&nbsp;</td>
+		<td></td>
+		</tr>
+</table></form></center><br>
+</h3>
+<center><p class="consigne">Résoudre l'équation suivante: <rouge>On utilisera le / pour l'opérateur diviser. Les opérateurs seront écrits dans les cases vertes.
+Il faut respecter majuscules et minuscules pour les inconnues...On écrira en premier les termes qui ne changent pas de place...On reporte les termes dans l'ordre...
+Lorsque le résultat ne tombe pas juste, on le laisse sous forme de fraction...</rouge>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction16()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_equation.html#aide_equation_16')" type="button">
+</p></center>
+<h3>
+<center>(x - 1)(x + 2 ) = 0</center>
+<center><form name="form16">
+<table>
+		<tr>
+		<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;
+		<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+		<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;&nbsp;=&nbsp;
+		<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);"></td>
+		<td>&nbsp;&nbsp;&nbsp;&nbsp;et&nbsp;&nbsp;&nbsp;&nbsp;</td>
+		<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;
+		<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+		<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;&nbsp;=&nbsp;
+		<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);"></td>
+		</tr>
+		</tr>
+		<tr>
+        <td><input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;=&nbsp;
+		<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;
+		<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+		<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;</td>
+		<td>&nbsp;&nbsp;&nbsp;&nbsp;</td>
+		<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;=&nbsp;
+		<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;
+		<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+		<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;</td>
+		</tr>
+		<tr>
+		<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;=&nbsp;
+		<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;</td>
+		<td>&nbsp;&nbsp;&nbsp;&nbsp;</td>
+		<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;=&nbsp;
+		<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;</td>
+		</tr>		
+</table></form></center><br>
+<center><p class="consigne">Résoudre l'équation suivante: <rouge>On utilisera le / pour l'opérateur diviser. Les opérateurs seront écrits dans les cases vertes.
+Il faut respecter majuscules et minuscules pour les inconnues...On écrira en premier les termes qui ne changent pas de place...On reporte les termes dans l'ordre...
+Lorsque le résultat ne tombe pas juste, on le laisse sous forme de fraction...</rouge>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction17()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_equation.html#aide_equation_17')" type="button">
+</p></center>
+<h3>
+<center>(2x + 1)(3x - 5) = 0</center>
+<center><form name="form17">
+<table>
+		<tr>
+		<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;
+		<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+		<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;&nbsp;=&nbsp;
+		<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);"></td>
+		<td>&nbsp;&nbsp;&nbsp;&nbsp;et&nbsp;&nbsp;&nbsp;&nbsp;</td>
+		<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;
+		<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+		<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;&nbsp;=&nbsp;
+		<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);"></td>
+		</tr>
+		</tr>
+		<tr>
+        <td><input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;=&nbsp;
+		<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;
+		<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+		<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;</td>
+		<td>&nbsp;&nbsp;&nbsp;&nbsp;</td>
+		<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;=&nbsp;
+		<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;
+		<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+		<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;</td>
+		</tr>
+		<tr>
+		<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;=&nbsp;
+		<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;</td>
+		<td>&nbsp;&nbsp;&nbsp;&nbsp;</td>
+		<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;=&nbsp;
+		<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;</td>
+		</tr>	
+		 <td><input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;=&nbsp;
+		<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;
+		<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+		<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;</td>
+		<td>&nbsp;&nbsp;&nbsp;&nbsp;</td>
+		<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;=&nbsp;
+		<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;
+		<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+		<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;</td>
+		</tr>
+		<tr>
+		<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;=&nbsp;
+		<input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);">&nbsp;</td>
+		<td>&nbsp;&nbsp;&nbsp;&nbsp;</td>
+		<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;=&nbsp;
+		<input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);">&nbsp;</td>
+		</tr>	
+</table></form></center><br>
+<div id = "Part7">
+<h2><souligne3>d) Equation où figure une inconnue au dénominateur.</souligne3></h2>
+</div>
+Résoudre : 
+<table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">&nbsp;x - 1<br>&#9473;&#9473;&#9473;</td>
+				<td rowspan="2" style="border:0px; ">&nbsp;= 3</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; ">x + 1</td>
+				
+        </tr>
+</table>.  Pour que cette équation ait un sens, il faut que x + 1 	<rouge>&ne;</rouge> 0. <rouge>En effet, le dénominateur ne peut être nul...</rouge><br><br>
+<center><rouge>On résoud cette inéquation de la même manière qu'une équation.</rouge><br>
+x + 1 	&ne; 0 <br>
+x &ne; 0 - 1<br>
+x &ne; - 1<br>
+</center>
+<center><p class="consigne">Résoudre l'équation précédente: <rouge>On utilisera le / pour l'opérateur diviser. Les opérateurs seront écrits dans les cases vertes.
+Il faut respecter majuscules et minuscules pour les inconnues...On écrira en premier les termes qui ne changent pas de place...On reporte les termes dans l'ordre...
+Lorsque le résultat ne tombe pas juste, on le laisse sous forme de fraction...</rouge>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction18()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_equation.html#aide_equation_18')" type="button">
+</p></center>
+<h3>
+<center><form name="form18">
+<rouge>On effectue un produit en croix, puis on mettra les x à gauche.</rouge><br>
+<table>
+		<tr>
+		<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;
+		<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+		<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;&nbsp;=&nbsp;3(
+		<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;
+		<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+		<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">)</td>
+		</tr>
+		<tr>
+		<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;
+		<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+		<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;&nbsp;=&nbsp;
+		<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;
+		<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+		<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);"></td>
+		</tr>
+		<tr>
+		<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;
+		<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+		<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;&nbsp;=&nbsp;
+		<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;
+		<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+		<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);"></td>
+		</tr>
+		<tr>
+		<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;=&nbsp;
+		<input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);">&nbsp;</td>
+		</tr>
+		<tr>
+		<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;=&nbsp;
+		<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;
+		<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+		<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;</td>
+		</tr>
+		<tr>
+		<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;=&nbsp;
+		<input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);">&nbsp;</td>
+		</tr>
+		<tr>
+</table></form>
+<rouge>On pourra garder cette solution puisqu'elle est différente de -1.</rouge><br>
+</center></h3><br>
+<center><p class="consigne">Résoudre l'équation suivante: <rouge>On utilisera le / pour l'opérateur diviser. Les opérateurs seront écrits dans les cases vertes.
+Il faut respecter majuscules et minuscules pour les inconnues...On écrira en premier les termes qui ne changent pas de place...On reporte les termes dans l'ordre...
+Lorsque le résultat ne tombe pas juste, on le laisse sous forme de fraction...</rouge>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction19()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_equation.html#aide_equation_19')" type="button">
+</p></center>
+<h3>
+<center><form name="form19">
+<table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">&nbsp;1<br>&#9473;&#9473;&#9473;</td>
+				<td rowspan="2" style="border:0px; ">&nbsp;= 1</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; ">x - 1</td>
+				
+        </tr>
+</table>.<br><br>
+Il faut que <br><br>
+<table>
+		<tr>
+		<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;
+		<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+		<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;&ne;&nbsp;
+		<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;</td>
+		</tr>
+		<tr>
+		<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;&ne;&nbsp;
+		<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;
+		<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+		<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;</td>
+		</tr>
+		<tr>
+		<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;&ne;&nbsp;
+		<input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);">&nbsp;</td>
+		</tr>
+		<tr>
+</table>
+<rouge>On effectue un produit en croix, puis on laissera les x à droite.</rouge><br>
+<table>
+		<tr>
+		<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;&nbsp;&nbsp;=&nbsp;1(
+		<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;
+		<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+		<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">)</td>
+		</tr>
+		<tr>
+		<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;&nbsp;&nbsp;=&nbsp;
+		<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;
+		<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+		<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);"></td>
+		</tr>
+		<tr>
+		<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;
+		<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+		<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;=&nbsp;
+		<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;</td>
+		</tr>
+		<td>x&nbsp;=&nbsp;
+		<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;</td>
+		</tr>
+</table>
+<rouge>On pourra garder cette solution puisqu'elle est différente de 1.</rouge><br>
+</form></center></h3><br>
+<center><p class="consigne">Résoudre l'équation suivante: <rouge>On utilisera le / pour l'opérateur diviser. Les opérateurs seront écrits dans les cases vertes.
+Il faut respecter majuscules et minuscules pour les inconnues...On écrira en premier les termes qui ne changent pas de place...On reporte les termes dans l'ordre...
+Lorsque le résultat ne tombe pas juste, on le laisse sous forme de fraction...</rouge>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction20()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_equation.html#aide_equation_20')" type="button">
+</p></center>
+<h3>
+<center><form name="form20">
+<table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">&nbsp;x + 1<br>&#9473;&#9473;&#9473;</td>
+				<td rowspan="2" style="border:0px; ">&nbsp;= 1</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; ">x - 1</td>
+				
+        </tr>
+</table>.<br><br>
+Il faut que <br><br>
+<table>
+<tr>
+		<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;
+		<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+		<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;&ne;&nbsp;
+		<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;</td>
+		</tr>
+		<tr>
+		<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;&ne;&nbsp;
+		<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;
+		<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+		<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;</td>
+		</tr>
+		<tr>
+		<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;&ne;&nbsp;
+		<input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);">&nbsp;</td>
+		</tr>
+		<tr>
+</table>
+<rouge>On effectue un produit en croix, puis on mettra les x à gauche.</rouge><br>
+<table>
+<tr>
+		<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;
+		<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+		<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;&nbsp;=&nbsp;1(
+		<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;
+		<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+		<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">)</td>
+		</tr>
+		<tr>
+		<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;
+		<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+		<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;&nbsp;=&nbsp;
+		<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;
+		<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+		<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);"></td>
+		</tr>
+		<tr>
+		<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;
+		<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+		<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;&nbsp;=&nbsp;
+		<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;
+		<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+		<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);"></td>
+		</tr>
+		<tr>
+		<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;=&nbsp;
+		<input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);">&nbsp;</td>
+		</tr>
+</table>
+<rouge>Ce qui est impossible, il n'y a donc pas de solution.</rouge><br>
+</form></center></h3><br>
+<center><p class="consigne">Résoudre l'équation suivante: <rouge>On utilisera le / pour l'opérateur diviser. Les opérateurs seront écrits dans les cases vertes.
+Il faut respecter majuscules et minuscules pour les inconnues...On écrira en premier les termes qui ne changent pas de place...On reporte les termes dans l'ordre...
+Lorsque le résultat ne tombe pas juste, on le laisse sous forme de fraction...</rouge>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction21()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_equation.html#aide_equation_21')" type="button">
+</p></center>
+<h3>
+<center><form name="form21">
+<table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">&nbsp;x + 1<br>&#9473;&#9473;&#9473;</td>
+				<td rowspan="2" style="border:0px; ">&nbsp;=&nbsp;</td>
+				<td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">&nbsp;2<br>&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; ">x - 1</td>
+				<td style="border: 0px ; ">x - 1</td>
+				
+        </tr>
+</table>.<br><br>
+Il faut que <br><br>
+<table>
+<table>
+<tr>
+		<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;
+		<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+		<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;&ne;&nbsp;
+		<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;</td>
+		</tr>
+		<tr>
+		<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;&ne;&nbsp;
+		<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;
+		<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+		<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;</td>
+		</tr>
+		<tr>
+		<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;&ne;&nbsp;
+		<input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);">&nbsp;</td>
+		</tr>
+		<tr>
+</table>
+<rouge>On ne peut pas effectuer un produit en croix, ce ne serait plus une équation du 1<sup>er</sup> degré. On peut cependant supprimer le même dénominateur...</rouge><br>
+<table>
+<tr>
+		<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;
+		<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+		<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;=&nbsp;
+		<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;</td>
+		</tr>
+		<tr>
+		<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;=&nbsp;
+		<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;
+		<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+		<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;</td>
+		</tr>
+		<tr>
+		<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;=&nbsp;
+		<input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);">&nbsp;</td>
+		</tr>
+		<tr>
+</table>
+<rouge>Or x doit être &ne; de 1, il n'y a donc pas de solution.</rouge><br>
+</form></center></h3><br>
+<center><p class="consigne">Résoudre l'équation suivante: <rouge>On utilisera le / pour l'opérateur diviser. Les opérateurs seront écrits dans les cases vertes.
+Il faut respecter majuscules et minuscules pour les inconnues...On écrira en premier les termes qui ne changent pas de place...On reporte les termes dans l'ordre...
+Lorsque le résultat ne tombe pas juste, on le laisse sous forme de fraction...</rouge>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction22()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_equation.html#aide_equation_22')" type="button">
+</p></center>
+<h3>
+<center><form name="form22">
+<table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">&nbsp;x<br>&#9473;&#9473;&#9473;</td>
+				<td rowspan="2" style="border:0px; ">&nbsp;=&nbsp;</td>
+				<td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">&nbsp;1<br>&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; ">x + 2</td>
+				<td style="border: 0px ; ">2</td>
+				
+        </tr>
+</table>.<br><br>
+Il faut que <br><br>
+<table>
+<tr>
+		<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;
+		<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+		<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;&ne;&nbsp;
+		<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;</td>
+		</tr>
+		<tr>
+		<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;&ne;&nbsp;
+		<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;
+		<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+		<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;</td>
+		</tr>
+		<tr>
+		<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;&ne;&nbsp;
+		<input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);">&nbsp;</td>
+		</tr>
+		<tr>
+</table>
+<rouge>On effectue un produit en croix, puis on mettra les x à gauche.</rouge><br>
+<table>
+		<tr>
+		<td>2(<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">)&nbsp;&nbsp;&nbsp;=&nbsp;1(
+		<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;
+		<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+		<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">)</td>
+		</tr>
+		<tr>
+		<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;&nbsp;&nbsp;=&nbsp;
+		<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;
+		<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+		<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);"></td>
+		</tr>
+		<tr>
+		<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;
+		<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+		<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;=&nbsp;
+		<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;</td>
+		</tr>
+		<tr>
+		<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;=&nbsp;
+		<input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);">&nbsp;</td>
+		</tr>
+</table>
+<rouge>On pourra garder cette solution puisqu'elle est différente de -2.</rouge><br>
+</form></center></h3><br>
+<div id = "Part8">
+<h2><souligne2>4) Exercices.</souligne3></h2>
+</div>
+<center><p class="consigne"><u>Exercice 1:</u> Trouver deux nombres entiers consécutifs dont la somme est 69. <rouge>On utilisera le / pour l'opérateur diviser. Les opérateurs seront écrits dans les cases vertes.
+Il faut respecter majuscules et minuscules pour les inconnues...On écrira en premier les termes qui ne changent pas de place...On reporte les termes dans l'ordre...</rouge>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction23()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_equation.html#aide_equation_23')" type="button">
+</p></center>
+<h3>
+<form name="form23">
+Lorsque l'on veut résoudre une équation, on part du principe que l'on connait la réponse ou une partie de celle-ci. 
+En fait nous appellerons x le premier nombre entier.<br><br>
+De ce fait le suivant s'appellera 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;
+		<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+		<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">.<br><br>
+		Sachant que la somme de ces deux nombres est égale à 69, on pourra écrire <rouge>en prenant les deux nombres dans l'ordre.</rouge><br><br>
+<center>
+<table>
+		<tr>
+		<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;
+		<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+		<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;
+		<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+		<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;&nbsp;=&nbsp;
+		<input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);">&nbsp;</td>
+		</tr>
+		<tr>
+		<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;
+		<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+		<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;=&nbsp;
+		<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;</td>
+		</tr>
+		<tr>
+		<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;&nbsp;&nbsp;=&nbsp;
+		<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;
+		<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+		<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);"></td>
+		</tr>
+		<tr>
+		<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;=&nbsp;
+		<input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);">&nbsp;</td>
+		</tr>
+		<tr>
+		<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;&nbsp;&nbsp;=&nbsp;
+		<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;
+		<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+		<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);"></td>
+		</tr>
+		<tr>
+		<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;=&nbsp;
+		<input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);">&nbsp;</td>
+		</tr>
+</table></center>
+Le premier de ces deux nombres sera <input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">, le second sera 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;
+		<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+		<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);"> soit 
+		<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">, la somme 
+		des deux fait bien 69.
+</form></h3><br>
+<center><p class="consigne"><u>Exercice 2:</u> Nicolas a 16 ans et son père 38 ans, dans combien d’années l’âge du père sera-t-il le double de l’âge du fils ?
+ <rouge>On utilisera le / pour l'opérateur diviser. Les opérateurs seront écrits dans les cases vertes.
+Il faut respecter majuscules et minuscules pour les inconnues...On écrira en premier les termes qui ne changent pas de place...On reporte les termes dans l'ordre...</rouge>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction24()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_equation.html#aide_equation_24')" type="button">
+</p></center>
+<h3>
+<form name="form24">
+Pour résoudre ce problème, on part du principe que l'on connait la réponse... Soit x le nombre d'années écoulées. Il faut ensuite 
+réaliser <rouge>une mise en équation</rouge> du problème.<br><br>
+<rouge> Ecrire l'inconnue x en premier...</rouge><br><br>
+Nicolas a 16 ans, quel âge aura-t-il dans x années ? Il aura <input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);"> 
+<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp; 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);"> ans.<br><br>
+<rouge> Ecrire l'inconnue x en premier...</rouge><br><br>
+Son père a 38 ans, quel âge aura-t-il dans x années ? Il aura <input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);"> 
+<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp; 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);"> ans.<br><br>
+Si l'on suppose que le père aura deux fois l'âge du fils dans x années, on peut écrire (âge du père) = 2(âge du fils) que l'on remplace avec les données précédentes.<br><br>
+<center><table>
+		<tr>
+		<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;
+		<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+		<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;&nbsp;=&nbsp;2(
+		<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;
+		<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+		<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">)</td>
+		</tr>
+		<tr>
+		<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;
+		<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+		<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;&nbsp;=&nbsp;
+		<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;
+		<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+		<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);"></td>
+		</tr>
+		<tr>
+		<td><rouge>On laisse les x à droite.</rouge></td>
+		</tr>
+		<tr>
+		<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;
+		<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+		<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;&nbsp;=&nbsp;
+		<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;
+		<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+		<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);"></td>
+		</tr>
+		<td><input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);"> &nbsp;=&nbsp;
+		<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);"> </td>
+		<tr>
+		</tr>
+</table></center><br>
+On peut donc dire que dans <input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);"> ans, le père 
+aura 2 fois l'âge de son fils...
+</form><br><br><br><br><br>
+<script>
+var signes= {
+	Signeplus:	document.querySelector("#plus"),
+	Signeplus1:	document.querySelector("#plus1"),
+	Signemoins:	document.querySelector("#moins"),
+	Signemoins1:document.querySelector("#moins1"),
+	Signemultiplier:	document.querySelector("#multiplier"),
+	Signemultiplier1:document.querySelector("#multiplier1"),
+	Signediviser:	document.querySelector("#diviser"),
+	Signediviser1:document.querySelector("#diviser1"),
+	}
+	
+signes.Signeplus.addEventListener("click", function () {
+	plus1.style.display = "block"; 
+	plus.style.display = "none";
+})
+signes.Signeplus1.addEventListener("click", function () {
+	plus.style.display = "block"; 
+	plus1.style.display = "none";
+})
+signes.Signemoins.addEventListener("click", function () {
+	moins1.style.display = "block"; 
+	moins.style.display = "none";
+})
+signes.Signemoins1.addEventListener("click", function () {
+	moins.style.display = "block"; 
+	moins1.style.display = "none";
+})
+signes.Signemultiplier.addEventListener("click", function () {
+	multiplier1.style.display = "block"; 
+	multiplier.style.display = "none";
+})
+signes.Signemultiplier1.addEventListener("click", function () {
+	multiplier.style.display = "block"; 
+	multiplier1.style.display = "none";
+})
+signes.Signediviser.addEventListener("click", function () {
+	diviser1.style.display = "block"; 
+	diviser.style.display = "none";
+})
+signes.Signediviser1.addEventListener("click", function () {
+	diviser.style.display = "block"; 
+	diviser1.style.display = "none";
+})
+</script>
+</body>
+</html>

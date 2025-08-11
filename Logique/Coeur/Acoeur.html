@@ -1,0 +1,1932 @@
+﻿<!DOCTYPE html>
+
+<html>    
+<head>
+        <meta charset="utf-8" />
+        <link rel="stylesheet" href="stylecoeur.css" />
+        <title>As de coeur</title>
+	
+	<script type="text/javascript">
+    function OnDragStart (target, evt)
+    {
+      evt.dataTransfer.effectAllowed = "copy";
+      evt.dataTransfer.setData("IdElement", target.id);
+      return false;
+    } 
+    function OnDropTarget (target, evt) {
+      var id = evt.dataTransfer.getData("IdElement");
+      evt.dataTransfer.dropEffect = "copy";
+      target.replaceChild(document.getElementById(id).cloneNode(true), target.childNodes[0]);
+      evt.preventDefault();
+      return false;  
+    }
+    function OnDropTargetOutils (target, evt){
+    	var image = new Image();
+    	image.src = localStorage.getItem('SrcCarte');
+    	image.id = localStorage.getItem('IdCarte');
+     	target.replaceChild(image, target.childNodes[0]);
+      	evt.preventDefault();
+      	return false;  
+    }
+
+	function FuncBtnOver(Btn){
+	if (Btn.className != 'FuncButtonDown'){Btn.className = 'FuncButtonUp';}
+	}
+	function FuncBtnOut(Btn){
+	Btn.className = 'FuncButton';
+	}
+	function FuncBtnDown(Btn){
+	Btn.className = 'FuncButtonDown';
+	}
+	
+	function fermer() { 
+	opener=self; 
+	self.close(); 
+	} 
+	
+		
+	function OuvrirFenetre(page) 
+	{
+	window.open(page,"popup","scrollbars=yes,left=100,width=400,height=350,");
+	}
+	function correction1(){
+		if ((document.form1.elements[0].value == "g") || (document.form1.elements[0].value == "G")){
+			alert("Bien, faites l'exercice suivant.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+	function correction2(){
+		if ((Col1.checked==true) && (Col2.checked==false) && (Col3.checked==false) && 
+		(Col4.checked==false) && (Col5.checked==false)){
+			alert("Bien, faites l'exercice suivant.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}	
+	function correction3(){
+		if (document.form2.elements[0].value == "21"){
+			alert("Bien, faites l'exercice suivant.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+	function correction4(){
+		if ((Col6.checked==false) && (Col7.checked==false) && (Col8.checked==false) && (Col9.checked==true)
+		&& (Col10.checked==false) && (Col11.checked==false)){
+			alert("Bien, faites l'exercice suivant.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+	function correction5(){
+		if ((Col12.checked==false) && (Col13.checked==false) && (Col14.checked==false)
+		&& (Col15.checked==true)){
+			alert("Bien, faites l'exercice suivant.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+	function correction6(){
+		if ((document.form3.elements[0].value == "coq") || (document.form3.elements[0].value == "Coq") 
+		|| (document.form3.elements[0].value == "COQ")){
+			alert("Bien, faites l'exercice suivant.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+	function correction7(){
+		if ((document.form4.elements[0].value == "aine") || (document.form4.elements[0].value == "Aine") 
+		|| (document.form4.elements[0].value == "AINE")){
+			alert("Bien, faites l'exercice suivant.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+	function correction8(){
+		var ReponseA = document.getElementById("ReponseA").childNodes[0].id;
+		if(ReponseA == "Acoe_ex8_2"){
+			alert("Bien, faites l'exercice suivant.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+	function correction9(){
+		if (document.form5.elements[0].value == "35"){
+			alert("Bien, faites l'exercice suivant.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+	function correction10(){
+		if ((Col16.checked==false) && (Col17.checked==false) && (Col18.checked==false) && (Col19.checked==true)
+		&& (Col20.checked==false)){
+			alert("Bien, faites l'exercice suivant.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+	function correction11(){
+		if ((document.form6.elements[0].value == "v") || (document.form7.elements[0].value == "V")){
+			alert("Bien, faites l'exercice suivant.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+	function correction12(){
+		var ReponseB = document.getElementById("ReponseB").childNodes[0].id;
+		if(ReponseB == "Acoe_ex12_6"){
+			alert("Bien, faites l'exercice suivant.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+	function correction13(){
+		if (document.form7.elements[0].value == "47"){
+			alert("Bien, faites l'exercice suivant.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}	
+	function correction14(){
+		if ((document.form8.elements[0].value == "ion") || (document.form8.elements[0].value == "Ion") 
+		|| (document.form8.elements[0].value == "ION") ){
+			alert("Bien, faites l'exercice suivant.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+	function correction15(){
+		if (((document.form9.elements[0].value == "table") || (document.form9.elements[0].value == "Table") 
+		|| (document.form9.elements[0].value == "TABLE")) && ((document.form10.elements[0].value == "stable") 
+		|| (document.form10.elements[0].value == "Stable") || (document.form10.elements[0].value == "STABLE"))){
+			alert("Bien, faites l'exercice suivant.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+	function correction16(){
+		if (document.form11.elements[0].value == "25"){
+			alert("Bien, faites l'exercice suivant.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}	
+	function correction17(){
+		var ReponseC = document.getElementById("ReponseC").childNodes[0].id;
+		if(ReponseC == "Acoe_ex17_1"){
+			alert("Bien, faites l'exercice suivant.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+	function correction18(){
+		if ((Col21.checked==false) && (Col22.checked==false) && (Col23.checked==false) && (Col24.checked==true) 
+		&& (Col25.checked==false) && (Col26.checked==false)){
+			alert("Bien, faites l'exercice suivant.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}	
+	function correction19(){
+		if ((document.form12.elements[0].value == "leur") || (document.form12.elements[0].value == "Leur") 
+		|| (document.form12.elements[0].value == "LEUR") ){
+			alert("Bien, faites l'exercice suivant.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}		
+	function correction20(){
+		if ((Col27.checked==false) && (Col28.checked==true) && 
+		(Col29.checked==false) && (Col30.checked==false)){
+			alert("Bien, faites l'exercice suivant.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}	
+	function correction21(){
+		if (document.form13.elements[0].value == "35"){
+			alert("Bien, faites l'exercice suivant.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+	function correction22(){
+		if ((Col31.checked==false) && (Col32.checked==false) && 
+		(Col33.checked==true) && (Col34.checked==false) && (Col35.checked==false)){
+			alert("Bien, faites l'exercice suivant.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}	
+	function correction23(){
+		if (document.form14.elements[0].value == "219"){
+			alert("Bien, faites l'exercice suivant.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+	function correction24(){
+		if ((document.form15.elements[0].value == "melon") || (document.form15.elements[0].value == "Melon") 
+		|| (document.form15.elements[0].value == "MELON") ){
+			alert("Bien, faites l'exercice suivant.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+	function correction25(){
+		var ReponseD = document.getElementById("ReponseD").childNodes[0].id;
+		if(ReponseD == "Acoe_ex25_1"){
+			alert("Bien, faites l'exercice suivant.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+	function correction26(){
+		if ((document.form16.elements[0].value == "e") || (document.form16.elements[0].value == "E")){
+			alert("Bien, faites l'exercice suivant.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+	function correction27(){
+		if (((document.form17.elements[0].value == "p") || (document.form17.elements[0].value == "P")) 
+		&& ((document.form18.elements[0].value == "k") || (document.form18.elements[0].value == "K"))){
+			alert("Bien, faites l'exercice suivant.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+	function correction28(){
+		if ((document.form19.elements[0].value == "tort") || (document.form19.elements[0].value == "Tort") 
+		|| (document.form19.elements[0].value == "TORT")){
+			alert("Bien, faites l'exercice suivant.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+	function correction29(){
+		if ((document.form20.elements[0].value == "gent") || (document.form20.elements[0].value == "Gent") 
+		|| (document.form20.elements[0].value == "GENT")){
+			alert("Bien, faites l'exercice suivant.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+	function correction30(){
+		if ((Col36.checked==false) && (Col37.checked==false) && (Col38.checked==false) && 
+		(Col39.checked==true) && (Col40.checked==false)){
+			alert("Bien, faites l'exercice suivant.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+	function correction31(){
+		if (document.form21.elements[0].value == "27"){
+			alert("Bien, faites l'exercice suivant.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+	function correction32(){
+		if (document.form22.elements[0].value == "15"){
+			alert("Bien, faites l'exercice suivant.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+	function correction33(){
+		var ReponseE = document.getElementById("ReponseE").childNodes[0].id;
+		if(ReponseE == "Acoe_ex33_2"){
+			alert("Bien, faites l'exercice suivant.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+	function correction34(){
+		if ((Col41.checked==false) && (Col42.checked==false) && (Col43.checked==true) && 
+		(Col44.checked==false) && (Col45.checked==false)){
+			alert("Bien, faites l'exercice suivant.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+	function correction35(){
+		if (document.form23.elements[0].value == "408") {
+			alert("Bien, faites l'exercice suivant.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+	function correction36(){
+		if ((Col46.checked==false) && (Col47.checked==false) && (Col48.checked==true) && 
+		(Col49.checked==false) && (Col50.checked==false) && (Col51.checked==false)){
+			alert("Bien, faites l'exercice suivant.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+	function correction37(){
+		if ((document.form24.elements[0].value == "mer") || (document.form24.elements[0].value == "Mer") 
+		|| (document.form24.elements[0].value == "MER") ){
+			alert("Bien, faites l'exercice suivant.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+	function correction38(){
+		if (document.form25.elements[0].value == "36") {
+			alert("Bien, faites l'exercice suivant.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+	function correction39(){
+		if ((Col52.checked==true) && (Col53.checked==false) && 
+		(Col54.checked==false) && (Col55.checked==false)){
+			alert("Bien, faites l'exercice suivant.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}	
+	function correction40(){
+		if (document.form26.elements[0].value == "238") {
+			alert("Bien, vous venez de terminer la série.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+  </script>
+</head>
+		
+<body>
+    
+	<header>
+	As de coeur
+	<div id ="instruction" align="right">
+	Auteur: Daniel GENELLE avec l'aide ponctuelle de Benjamen LELONG&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(Optimisé pour Mozilla Firefox.)&nbsp;&nbsp;
+	<div id="fermer"><input value="Fermer cette feuille d'exercices" onclick="window.close()"  type="button"></div>
+	</div>
+	</header>
+	
+	<nav>
+		<ul>
+			<li><a href= "Acoeur.html#introduction">Présentation</a></li></br>
+			<li><a href= "Acoeur.html#Ex1">Exercice N°1</a></li>
+			<li><a href= "Acoeur.html#Ex2">Exercice N°2</a></li>
+			<li><a href= "Acoeur.html#Ex3">Exercice N°3</a></li>
+			<li><a href= "Acoeur.html#Ex4">Exercice N°4</a></li>
+			<li><a href= "Acoeur.html#Ex5">Exercice N°5</a></li>
+			<li><a href= "Acoeur.html#Ex6">Exercice N°6</a></li>
+			<li><a href= "Acoeur.html#Ex7">Exercice N°7</a></li>
+			<li><a href= "Acoeur.html#Ex8">Exercice N°8</a></li>
+			<li><a href= "Acoeur.html#Ex9">Exercice N°9</a></li>
+			<li><a href= "Acoeur.html#Ex10">Exercice N°10</a></li>
+			<li><a href= "Acoeur.html#Ex11">Exercice N°11</a></li>
+			<li><a href= "Acoeur.html#Ex12">Exercice N°12</a></li>
+			<li><a href= "Acoeur.html#Ex13">Exercice N°13</a></li>
+			<li><a href= "Acoeur.html#Ex14">Exercice N°14</a></li>
+			<li><a href= "Acoeur.html#Ex15">Exercice N°15</a></li>
+			<li><a href= "Acoeur.html#Ex16">Exercice N°16</a></li>
+			<li><a href= "Acoeur.html#Ex17">Exercice N°17</a></li>
+			<li><a href= "Acoeur.html#Ex18">Exercice N°18</a></li>
+			<li><a href= "Acoeur.html#Ex19">Exercice N°19</a></li>
+			<li><a href= "Acoeur.html#Ex20">Exercice N°20</a></li>
+			<li><a href= "Acoeur.html#Ex21">Exercice N°21</a></li>
+			<li><a href= "Acoeur.html#Ex22">Exercice N°22</a></li>
+			<li><a href= "Acoeur.html#Ex23">Exercice N°23</a></li>
+			<li><a href= "Acoeur.html#Ex24">Exercice N°24</a></li>
+			<li><a href= "Acoeur.html#Ex25">Exercice N°25</a></li>
+			<li><a href= "Acoeur.html#Ex26">Exercice N°26</a></li>
+			<li><a href= "Acoeur.html#Ex27">Exercice N°27</a></li>
+			<li><a href= "Acoeur.html#Ex28">Exercice N°28</a></li>
+			<li><a href= "Acoeur.html#Ex29">Exercice N°29</a></li>
+			<li><a href= "Acoeur.html#Ex30">Exercice N°30</a></li>
+			<li><a href= "Acoeur.html#Ex31">Exercice N°31</a></li>
+			<li><a href= "Acoeur.html#Ex32">Exercice N°32</a></li>
+			<li><a href= "Acoeur.html#Ex33">Exercice N°33</a></li>
+			<li><a href= "Acoeur.html#Ex34">Exercice N°34</a></li>
+			<li><a href= "Acoeur.html#Ex35">Exercice N°35</a></li>
+			<li><a href= "Acoeur.html#Ex36">Exercice N°36</a></li>
+			<li><a href= "Acoeur.html#Ex37">Exercice N°37</a></li>
+			<li><a href= "Acoeur.html#Ex38">Exercice N°38</a></li>
+			<li><a href= "Acoeur.html#Ex39">Exercice N°39</a></li>
+			<li><a href= "Acoeur.html#Ex40">Exercice N°40</a></li>
+		</ul>
+	</nav>
+	
+		<section>
+	
+		<div id = "introduction">
+			<h1>Présentation:</h1>
+			L'utilisation des tests psychotechniques destinés à la sélection du personnel existe depuis de nombreuses années.
+			De nombreux concours y font appel, certains tests peuvent même compléter le portrait psychologique du candidat.
+			Les exercices présentés ici s'inspirent de tests originaux que nous n'avons pas le droit de reproduire 
+			car ils sont déposés et restent la propriété de leurs auteurs.
+			La découverte de ces exercices permettra au candidat d'être plus réactif lorsqu'il sera confronté à ces tests.
+			En effet, trop souvent, leur première utilisation est chronophage. Sans entrainement au préalable, les résultats seront 
+			rarement probants...</br>
+			A l'aide des tests psychotechniques, la sélection peut paraitre arbitraire. Elle est cependant un des moyens de
+			diminuer le nombre de candidats initial.
+			</br></br></br></br></br></br></br></br></br></br>
+		</div>
+	<div id ="Ex1">
+	<div id = "raisonnement">
+	<h1><U>Exercice N°1:</U>&nbsp;&nbsp;&nbsp;Tests de raisonnement:</h1>
+	Ce type d'exercice est appelé test de raisonnement. Il fait autant appel à la logique qu'au sens de l'observation 
+	et aux connaissances.
+	Il convient de trouver une lettre, un chiffre, un mot...
+	<div id ="instruction">
+	<center>
+	(Il suffit d'écrire la réponse dans la case vide.)
+	</center>
+	</div></br>
+	Chaque point représente une lettre ou un chiffre que vous devez trouver pour compléter la série.</br></br>
+	<center><table style=" text-align: center" border="0" cellpadding="0" cellspacing="0" >
+	<tr>
+	<td bgcolor="silver">&nbsp;W&nbsp;</td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td bgcolor="silver">&nbsp;S&nbsp;</td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td bgcolor="silver">&nbsp;O&nbsp;</td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td bgcolor="silver">&nbsp;K&nbsp;</td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td bgcolor="silver"><form name="form1"><input style="text-transform:uppercase ; text-align: center; font-size: 18px;" onfocus='this.value = ""' maxlength="1" size="1"; value="."></form></td>
+	</tr>
+	</table>
+	</center></br>
+	<center><input value="Correction" onclick="correction1()" type="button">
+	<input value="Aide" onclick="OuvrirFenetre('aide_Acoeur.html#aideAco_1')" type="button">
+	</center>
+	</div></div>
+	</br></br></br></br></br></br></br></br></br></br>		
+	<div id="Ex2">
+	<div id = "raisonnement">
+	<h1><U>Exercice N°2:</U>&nbsp;&nbsp;&nbsp;Tests de raisonnement:</h1>
+	Ce type d'exercice est appelé test de raisonnement. Il fait autant appel à la logique qu'au sens de l'observation.
+	Il convient de trouver une lettre, un chiffre, un mot...
+	<div id ="instruction">
+	<center>
+	(Il suffit de cocher la case correspondante au mot à écarter.)
+	</center></br>
+	</div>
+	Quel mois faut-il écarter ?</br></br>
+	<div id = "raisonnement_grand">
+	<form><center><table border="0" cellpadding="0" cellspacing="0" >
+	<tr>
+	<td>Août</td>
+	<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+	<td>Septembre</td>
+	<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+	<td>Octobre</td>
+	<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+	<td>Novembre</td>
+	<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+	<td>Décembre</td>
+	</tr>
+	<tr>
+	<td><input type="checkbox" name="Col1" id="Col1"></td>
+	<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+	<td><input type="checkbox" name="Col2" id="Col2"></td>
+	<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+	<td><input type="checkbox" name="Col3" id="Col3"></td>
+	<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+	<td><input type="checkbox" name="Col4" id="Col4"></td>
+	<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+	<td><input type="checkbox" name="Col5" id="Col5"></td>
+	</tr>
+	</form></center></table></br>
+	</div></div></div>
+	<center><input value="Correction" onclick="correction2()" type="button">
+	<input value="Aide" onclick="OuvrirFenetre('aide_Acoeur.html#aideAco_2')" type="button">
+	</center></br>
+	</br></br></br></br></br></br></br></br></br></br>
+	<div id ="Ex3">
+	<div id = "raisonnement">
+	<h1><U>Exercice N°3:</U>&nbsp;&nbsp;&nbsp;Tests de raisonnement:</h1>
+	Ce type d'exercice est appelé test de raisonnement. Il fait autant appel à la logique qu'au sens de l'observation 
+	et aux connaissances.
+	Il convient de trouver une lettre, un chiffre, un mot...
+	<div id ="instruction">
+	<center>
+	(Il suffit d'écrire la réponse dans la case vide.)
+	</center>
+	</div></br>
+	Chaque point représente une lettre ou un chiffre que vous devez trouver pour compléter la série.</br></br>
+	<center><table style=" text-align: center" border="0" cellpadding="0" cellspacing="0" >
+	<tr>
+	<td bgcolor="silver">&nbsp;36&nbsp;</td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td bgcolor="silver">&nbsp;28&nbsp;</td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td bgcolor="silver">&nbsp;24&nbsp;</td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td bgcolor="silver">&nbsp;22&nbsp;</td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td bgcolor="silver"><td bgcolor="silver"><form name="form2"><input style="text-transform:uppercase ; text-align: center; font-size: 18px;" onfocus='this.value = ""' maxlength="2" size="2"; value=".."></form></td></td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	</tr>
+	</table>
+	</center></br>
+	<center><input value="Correction" onclick="correction3()" type="button">
+	<input value="Aide" onclick="OuvrirFenetre('aide_Acoeur.html#aideAco_3')" type="button">
+	</center>
+	</div></div>
+	</br></br></br></br></br></br></br></br></br></br>	
+	<div id="Ex4">
+	<div id = "raisonnement">
+	<h1><U>Exercice N°4:</U>&nbsp;&nbsp;&nbsp;Tests de raisonnement:</h1>
+	Ce type d'exercice est appelé test de raisonnement. Il fait autant appel à la logique qu'au sens de l'observation.
+	Il convient de trouver une lettre, un chiffre, un mot...
+	<div id ="instruction">
+	<center>
+	(Il suffit de cocher la case correspondante au mot à écarter.)
+	</center></br>
+	</div>
+	Lequel de ces pays faut-il écarter ?</br></br>
+	<div id = "raisonnement_grand">
+	<center><table border="0" cellpadding="0" cellspacing="0" >
+	<tr>
+	<td>Espagne</td>
+	<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+	<td>Danemark</td>
+	<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+	<td>Pays Bas</td>
+	</tr>
+	<tr>
+	<td><input type="checkbox" name="Col6" id="Col6"></td>
+	<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+	<td><input type="checkbox" name="Col7" id="Col7"></td>
+	<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+	<td><input type="checkbox" name="Col8" id="Col8"></td>
+	</tr>
+	<td>France</td>
+	<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+	<td>Suède</td>
+	<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+	<td>Norvège</td>
+	</tr>
+	<tr>
+	<td><input type="checkbox" name="Col9" id="Col9"></td>
+	<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+	<td><input type="checkbox" name="Col10" id="Col10"></td>
+	<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+	<td><input type="checkbox" name="Col11" id="Col11"></td>
+	</tr>
+	</center></table></br>
+	</div></div></div>
+	<center><input value="Correction" onclick="correction4()" type="button">
+	<input value="Aide" onclick="OuvrirFenetre('aide_Acoeur.html#aideAco_4')" type="button">
+	</center></br>
+	</br></br></br></br></br></br></br></br></br></br>	
+	<div id="Ex5">
+	<div id = "raisonnement">
+	<h1><U>Exercice N°5:</U>&nbsp;&nbsp;&nbsp;Tests de raisonnement:</h1>
+	Ce type d'exercice est appelé test de raisonnement. Il fait autant appel à la logique qu'au sens de l'observation.
+	Il convient de trouver une lettre, un chiffre, un mot...
+	<div id ="instruction">
+	<center>
+	(Il suffit de cocher la case correspondante au mot à écarter.)
+	</center></br>
+	</div>
+	Lequel de ces véhicules faut-il écarter ?</br></br>
+	<center>
+	<input type="checkbox" name="Col12" id="Col12">CRORAILE</br>
+	<input type="checkbox" name="Col13" id="Col13">MANICO</br>
+	<input type="checkbox" name="Col14" id="Col14">CEBETIVLYT</br>
+	<input type="checkbox" name="Col15" id="Col15">GLEU</br>
+	</center></br>
+	</div>
+	<center><input value="Correction" onclick="correction5()" type="button">
+	<input value="Aide" onclick="OuvrirFenetre('aide_Acoeur.html#aideAco_5')" type="button">
+	</center></br></div>
+	</br></br></br></br></br></br></br></br></br></br>	
+	<div id ="Ex6">
+	<div id = "raisonnement">
+	<h1><U>Exercice N°6:</U>&nbsp;&nbsp;&nbsp;Tests de raisonnement:</h1>
+	Ce type d'exercice est appelé test de raisonnement. Il fait autant appel à la logique qu'au sens de l'observation 
+	et aux connaissances.
+	Il convient de trouver une lettre, un chiffre, un mot...
+	<div id ="instruction">
+	<center>
+	(Il suffit d'écrire la réponse dans la case vide.)
+	</center>
+	</div></br>
+	Quel mot s'inscrit entre parenthèses ? Le nombre de points correspond au nombre de lettres.</br></br>
+	<center><table style=" text-align: center" border="0" cellpadding="0" cellspacing="0" >
+	<tr>
+	<td bgcolor="silver">&nbsp;Solide&nbsp;&nbsp;&nbsp;&nbsp;</td>
+	<td bgcolor="silver">&nbsp;(Ferme)&nbsp;&nbsp;&nbsp;&nbsp;</td>
+	<td bgcolor="silver">&nbsp;Exploitation&nbsp;&nbsp;&nbsp;&nbsp;</td>
+	</tr>
+	<tr>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	</tr>
+	<tr>
+	<td bgcolor="silver">&nbsp;Cuisinier&nbsp;&nbsp;&nbsp;&nbsp;(</td>
+	<td bgcolor="silver"><form name="form3"><input style="text-transform:uppercase ; text-align: center; font-size: 18px;" onfocus='this.value = ""' maxlength="3" size="3"; value="..."></form></td>
+	<td bgcolor="silver">)&nbsp;&nbsp;&nbsp;Gallinacé&nbsp;</td>
+	</tr>
+	</table>
+	</center></br>
+	<center><input value="Correction" onclick="correction6()" type="button">
+	<input value="Aide" onclick="OuvrirFenetre('aide_Acoeur.html#aideAco_6')" type="button">
+	</center>
+	</div></div>
+	</br></br></br></br></br></br></br></br></br></br>	
+	<div id ="Ex7">
+	<div id = "raisonnement">
+	<h1><U>Exercice N°7:</U>&nbsp;&nbsp;&nbsp;Tests de raisonnement:</h1>
+	Ce type d'exercice est appelé test de raisonnement. Il fait autant appel à la logique qu'au sens de l'observation 
+	et aux connaissances.
+	Il convient de trouver une lettre, un chiffre, un mot...
+	<div id ="instruction">
+	<center>
+	(Il suffit d'écrire la réponse dans la case vide.)
+	</center>
+	</div></br>
+	Trouver un mot qui en forment deux autres avec les lettres hors parenthèses, le nombre de points correspond au nombre de lettres. 
+	(Indice: partie du corps.)</br></br>
+	<center><table style=" text-align: center" border="0" cellpadding="0" cellspacing="0" >
+	<tr>
+	<td bgcolor="silver">&nbsp;L(</td>
+	<td bgcolor="silver"><form name="form4"><input style="text-transform:uppercase ; text-align: center; font-size: 18px;" onfocus='this.value = ""' maxlength="4" size="4"; value="...."></form></td>
+	<td bgcolor="silver">)SSE&nbsp;</td>
+	</tr>
+	</table>
+	</center></br>
+	<center><input value="Correction" onclick="correction7()" type="button">
+	<input value="Aide" onclick="OuvrirFenetre('aide_Acoeur.html#aideAco_7')" type="button">
+	</center>
+	</div></div>
+	</br></br></br></br></br></br></br></br></br></br>
+	<div id ="Ex8">
+	<div id = "matrice">
+	<h1><U>Exercice N°8:</U>&nbsp;&nbsp;&nbsp;Test du progressive matrice:</h1>
+	Les tests du progressive matrice se présentent sous forme de planches. Chaque planche présente dans sa partie supérieure 
+	un rectangle contenant huit figures réparties sur trois lignes. Les deux premières lignes sont complètes, la 
+	troisième ne possède que deux figures. Le candidat doit trouver la figure manquante en déterminant la loi qui régit 
+	les figures connues. La réponse se trouve parmi six possibilités apparaissant dans la partie inférieure de la planche.
+	<div id ="instruction">
+	<center>
+	(Il suffit de faires glisser la figure qui vous semble compléter la troisième ligne à son emplacement.)
+	</center>
+	</div>
+	<p>
+	<div id =PM>
+	<center><table bgcolor = "silver"  border="0" cellpadding="2" cellspacing="2" >
+	<tr>
+	<td><img draggable="false" src="images7/Acoe_ex8_a.png" alt="Acoe_ex8_a.png" id="Acoe_ex8_a"></td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td><img draggable="false" src="images7/Acoe_ex8_b.png" alt="Acoe_ex8_b.png" id="Acoe_ex8_b"></td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td><img draggable="false" src="images7/Acoe_ex8_c.png" alt="Acoe_ex8_c.png" id="Acoe_ex8_c"></td>
+	</tr>
+	<tr>
+	<td><img draggable="false" src="images7/Acoe_ex8_d.png" alt="Acoe_ex8_d.png" id="Acoe_ex8_d"></td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td><img draggable="false" src="images7/Acoe_ex8_e.png" alt="Acoe_ex8_e.png" id="Acoe_ex8_e"></td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td><img draggable="false" src="images7/Acoe_ex8_f.png" alt="Acoe_ex8_f.png" id="Acoe_ex8_f"></td>
+	</tr>
+	<tr>
+	<td><img draggable="false" src="images7/Acoe_ex8_g.png" alt="Acoe_ex8_g.png" id="Acoe_ex8_g"></td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td><img draggable="false" src="images7/Acoe_ex8_h.png" alt="Acoe_ex8_h.png" id="Acoe_ex8_h"></td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td><div id="ReponseA" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	</tr>
+	</table>
+	</center>
+	</br>
+	<center><table bgcolor = "silver" border="0" cellpadding="2" cellspacing="2" >
+	<tr>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images7/Acoe_ex8_1.png" alt="Acoe_ex8_1.png" id="Acoe_ex8_1"></td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images7/Acoe_ex8_2.png" alt="Acoe_ex8_2.png" id="Acoe_ex8_2"></td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images7/Acoe_ex8_3.png" alt="Acoe_ex8_3.png" id="Acoe_ex8_3"></td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images7/Acoe_ex8_4.png" alt="Acoe_ex8_4.png" id="Acoe_ex8_4"></td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images7/Acoe_ex8_5.png" alt="Acoe_ex8_5.png" id="Acoe_ex8_5"></td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images7/Acoe_ex8_6.png" alt="Acoe_ex8_6.png" id="Acoe_ex8_6"></td>
+	</tr>
+	</table>
+	</center>
+	</div>
+	</br>
+	<center><input value="Correction" onclick="correction8()" type="button">
+	<input value="Aide" onclick="OuvrirFenetre('aide_Acoeur.html#aideAco_8')" type="button">
+	</center>
+	</p>
+	</div></div>
+	</br></br></br></br></br></br></br></br></br></br>
+	<div id ="Ex9">
+	<div id = "raisonnement">
+	<h1><U>Exercice N°9:</U>&nbsp;&nbsp;&nbsp;Test de raisonnement:</h1>
+	Ce type d'exercice est appelé test de raisonnement. Il fait autant appel à la logique qu'au sens de l'observation.
+	Il convient de trouver une lettre, un chiffre, un mot...
+	<div id ="instruction">
+	<center>
+	(Il suffit d'écrire la réponse dans la case vide.)
+	</center>
+	</div>
+	Quel nombre manque ?
+	<svg width="500" height="230">
+    <circle cx="250" cy="120" r="100" stroke="black" stroke-width="4" fill="silver" />
+	<line x1="150" y1="120" x2="350"  y2="120"
+	style="fill:none;stroke:black;stroke-width:4px;" />
+	<line x1="200" y1="33" x2="300"  y2="207"
+	style="fill:none;stroke:black;stroke-width:4px;" />
+	<line x1="200" y1="207" x2="300"  y2="33"
+	style="fill:none;stroke:black;stroke-width:4px;" />
+	<text x="170" y="90" style="stroke:red" >?</text>
+	<text x="170" y="160" style="stroke:red">19</text>
+	<text x="240" y="200" style="stroke:red">11</text>
+	<text x="310" y="160" style="stroke:red">7</text>
+	<text x="310" y="90" style="stroke:red">5</text>
+	<text x="250" y="60" style="stroke:red">4</text>
+	</svg>
+	<center><div id="table"><table  border="0" cellpadding="2" cellspacing="2" >
+	<tr>
+	<td>Le nombre à mettre à la place du ? est le :</td>
+	<td><form name="form5"><input style="text-align: center; font-size: 18px;" onfocus='this.value = ""' maxlength="2" size="2"></form></td>
+	</tr>
+	</table></div></center></br>
+	<center><input value="Correction" onclick="correction9()" type="button">
+	<input value="Aide" onclick="OuvrirFenetre('aide_Acoeur.html#aideAco_9')" type="button">
+	</center>
+	</div></div>
+	</br></br></br></br></br></br></br></br></br></br>
+	<div id="Ex10">
+	<div id = "raisonnement">
+	<h1><U>Exercice N°10:</U>&nbsp;&nbsp;&nbsp;Tests de raisonnement:</h1>
+	Ce type d'exercice est appelé test de raisonnement. Il fait autant appel à la logique qu'au sens de l'observation.
+	Il convient de trouver une lettre, un chiffre, un mot...
+	<div id ="instruction">
+	<center>
+	(Il suffit de cocher la case correspondante au mot ou au dessin à écarter.)
+	</center></br>
+	</div>
+	Quelle figure faut-il écarter ?</br></br>
+	<center><table border="0" cellpadding="0" cellspacing="0" >
+	<tr>
+	<td><img draggable="false" src="images7/Acoe_ex10_1.png" alt="Acoe_ex10_1.png" id="Acoe_ex10_1"></td>
+	<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+	<td><img draggable="false" src="images7/Acoe_ex10_2.png" alt="Acoe_ex10_2.png" id="Acoe_ex10_2"></td>
+	<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+	<td><img draggable="false" src="images7/Acoe_ex10_3.png" alt="Acoe_ex10_3.png" id="Acoe_ex10_3"></td>
+	<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+	<td><img draggable="false" src="images7/Acoe_ex10_4.png" alt="Acoe_ex10_4.png" id="Acoe_ex10_4"></td>
+	<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+	<td><img draggable="false" src="images7/Acoe_ex10_5.png" alt="Acoe_ex10_5.png" id="Acoe_ex10_5"></td>
+	</tr>
+	<tr>
+	<td><input type="checkbox" name="Col16" id="Col16"></td>
+	<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+	<td><input type="checkbox" name="Col17" id="Col17"></td>
+	<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+	<td><input type="checkbox" name="Col18" id="Col18"></td>
+	<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+	<td><input type="checkbox" name="Col19" id="Col19"></td>
+	<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+	<td><input type="checkbox" name="Col20" id="Col20"></td>
+	</tr>
+	</center></table></br>
+	</div>
+	<center><input value="Correction" onclick="correction10()" type="button">
+	<input value="Aide" onclick="OuvrirFenetre('aide_Acoeur.html#aideAco_10')" type="button">
+	</center></br></div>
+	</br></br></br></br></br></br></br></br></br></br>	
+	<div id ="Ex11">
+	<div id = "raisonnement">
+	<h1><U>Exercice N°11:</U>&nbsp;&nbsp;&nbsp;Tests de raisonnement:</h1>
+	Ce type d'exercice est appelé test de raisonnement. Il fait autant appel à la logique qu'au sens de l'observation 
+	et aux connaissances.
+	Il convient de trouver une lettre, un chiffre, un mot...
+	<div id ="instruction">
+	<center>
+	(Il suffit d'écrire la réponse dans la case vide.)
+	</center>
+	</div></br>
+	Quelle lettre complète le tableau ?</br></br>
+	<center><table style=" text-align: center" border="1" cellpadding="3" cellspacing="3" >
+	<tr>
+	<td bgcolor="silver">&nbsp;&nbsp;&nbsp;K&nbsp;&nbsp;&nbsp;</td>
+	<td bgcolor="silver">&nbsp;&nbsp;&nbsp;M&nbsp;&nbsp;&nbsp;</td>
+	<td bgcolor="silver">&nbsp;&nbsp;&nbsp;L&nbsp;&nbsp;&nbsp;</td>
+	</tr>
+	<tr>
+	<td bgcolor="silver">&nbsp;&nbsp;&nbsp;M&nbsp;&nbsp;&nbsp;</td>
+	<td bgcolor="silver">&nbsp;&nbsp;&nbsp;O&nbsp;&nbsp;&nbsp;</td>
+	<td bgcolor="silver">&nbsp;&nbsp;&nbsp;N&nbsp;&nbsp;&nbsp;</td>
+	</tr>
+	<tr>
+	<td bgcolor="silver">&nbsp;&nbsp;&nbsp;T&nbsp;&nbsp;&nbsp;</td>
+	<td bgcolor="silver">&nbsp;&nbsp;&nbsp;X&nbsp;&nbsp;&nbsp;</td>
+	<td bgcolor="silver"><form name="form6"><input style="text-transform:uppercase ; text-align: center; font-size: 18px;" onfocus='this.value = ""' maxlength="1" size="1" ></form></td>
+	</tr>
+	</table>
+	</center></br>
+	<center><input value="Correction" onclick="correction11()" type="button">
+	<input value="Aide" onclick="OuvrirFenetre('aide_Acoeur.html#aideAco_11')" type="button">
+	</center>
+	</div></div>
+	</br></br></br></br></br></br></br></br></br></br>	
+	<div id ="Ex12">
+	<div id = "matrice">
+	<h1><U>Exercice N°12:</U>&nbsp;&nbsp;&nbsp;Test du progressive matrice:</h1>
+	Les tests du progressive matrice se présentent sous forme de planches. Chaque planche présente dans sa partie supérieure 
+	un rectangle contenant huit figures réparties sur trois lignes. Les deux premières lignes sont complètes, la 
+	troisième ne possède que deux figures. Le candidat doit trouver la figure manquante en déterminant la loi qui régit 
+	les figures connues. La réponse se trouve parmi six possibilités apparaissant dans la partie inférieure de la planche.
+	<div id ="instruction">
+	<center>
+	(Il suffit de faires glisser la figure qui vous semble compléter la troisième ligne à son emplacement.)
+	</center>
+	</div>
+	<p>
+	<div id =PM>
+	<center><table bgcolor = "silver"  border="0" cellpadding="2" cellspacing="2" >
+	<tr>
+	<td><img draggable="false" src="images7/Acoe_ex12_a.png" alt="Acoe_ex12_a.png" id="Acoe_ex12_a"></td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td><img draggable="false" src="images7/Acoe_ex12_b.png" alt="Acoe_ex12_b.png" id="Acoe_ex12_b"></td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td><img draggable="false" src="images7/Acoe_ex12_c.png" alt="Acoe_ex12_c.png" id="Acoe_ex12_c"></td>
+	</tr>
+	<tr>
+	<td><img draggable="false" src="images7/Acoe_ex12_d.png" alt="Acoe_ex12_d.png" id="Acoe_ex12_d"></td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td><img draggable="false" src="images7/Acoe_ex12_e.png" alt="Acoe_ex12_e.png" id="Acoe_ex12_e"></td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td><img draggable="false" src="images7/Acoe_ex12_f.png" alt="Acoe_ex12_f.png" id="Acoe_ex12_f"></td>
+	</tr>
+	<tr>
+	<td><img draggable="false" src="images7/Acoe_ex12_g.png" alt="Acoe_ex12_g.png" id="Acoe_ex12_g"></td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td><img draggable="false" src="images7/Acoe_ex12_h.png" alt="Acoe_ex12_h.png" id="Acoe_ex12_h"></td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td><div id="ReponseB" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	</tr>
+	</table>
+	</center>
+	</br>
+	<center><table bgcolor = "silver" border="0" cellpadding="2" cellspacing="2" >
+	<tr>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images7/Acoe_ex12_1.png" alt="Acoe_ex12_1.png" id="Acoe_ex12_1"></td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images7/Acoe_ex12_2.png" alt="Acoe_ex12_2.png" id="Acoe_ex12_2"></td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images7/Acoe_ex12_3.png" alt="Acoe_ex12_3.png" id="Acoe_ex12_3"></td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images7/Acoe_ex12_4.png" alt="Acoe_ex12_4.png" id="Acoe_ex12_4"></td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images7/Acoe_ex12_5.png" alt="Acoe_ex12_5.png" id="Acoe_ex12_5"></td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images7/Acoe_ex12_6.png" alt="Acoe_ex12_6.png" id="Acoe_ex12_6"></td>
+	</tr>
+	</table>
+	</center>
+	</div>
+	</br>
+	<center><input value="Correction" onclick="correction12()" type="button">
+	<input value="Aide" onclick="OuvrirFenetre('aide_Acoeur.html#aideAco_12')" type="button">
+	</center>
+	</p>
+	</div></div>
+	</br></br></br></br></br></br></br></br></br></br>
+	<div id ="Ex13">
+	<div id = "raisonnement">
+	<h1><U>Exercice N°13:</U>&nbsp;&nbsp;&nbsp;Test de raisonnement:</h1>
+	Ce type d'exercice est appelé test de raisonnement. Il fait autant appel à la logique qu'au sens de l'observation.
+	Il convient de trouver une lettre, un chiffre, un mot...
+	<div id ="instruction">
+	<center>
+	(Il suffit d'écrire la réponse dans la case vide.)
+	</center>
+	</div>
+	Quel nombre complète la série ? </br>
+	</div>
+	<center><div id="tableexo"><table  border="0" cellpadding="2" cellspacing="2" >
+	<tr>
+	<td><img draggable="false" src="images7/Acoe_ex13_1.png" alt="Acoe_ex13_1.png" id="Acoe_ex13_1"></td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td><img draggable="false" src="images7/Acoe_ex13_2.png" alt="Acoe_ex13_2.png" id="Acoe_ex13_2"></td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td><img draggable="false" src="images7/Acoe_ex13_3.png" alt="Acoe_ex13_3.png" id="Acoe_ex13_3"></td>
+	</tr>
+	</table></div></center></br>
+	<center><div id="table"><table  border="0" cellpadding="2" cellspacing="2" >
+	<tr>
+	<td>Le nombre à mettre à la place du ? est le :</td>
+	<td><form name="form7"><input style="text-transform:uppercase ; text-align: center; font-size: 18px;" onfocus='this.value = ""' maxlength="2" size="2"></form></td>
+	</tr>
+	</table></div></center></br>
+	<center><input value="Correction" onclick="correction13()" type="button">
+	<input value="Aide" onclick="OuvrirFenetre('aide_Acoeur.html#aideAco_13')" type="button">
+	</center>
+	</div></div>
+	</br></br></br></br></br></br></br></br></br></br>
+	<div id ="Ex14">
+	<div id = "raisonnement">
+	<h1><U>Exercice N°14:</U>&nbsp;&nbsp;&nbsp;Tests de raisonnement:</h1>
+	Ce type d'exercice est appelé test de raisonnement. Il fait autant appel à la logique qu'au sens de l'observation 
+	et aux connaissances.
+	Il convient de trouver une lettre, un chiffre, un mot...
+	<div id ="instruction">
+	<center>
+	(Il suffit d'écrire la réponse dans la case vide.)
+	</center>
+	</div></br>
+	Trouver un mot qui forme un autre mot avec chacune des lettres. Le nombre de points correspond au nombre de lettres. (Elément chargé...)</br></br>
+	<svg width="500" height="230">
+   	<line x1="160" y1="25" x2="350"  y2="125"
+	style="fill:none;stroke:black;stroke-width:1px;" />
+	<line x1="160" y1="50" x2="350"  y2="125"
+	style="fill:none;stroke:black;stroke-width:1px;" />
+	<line x1="160" y1="75" x2="350"  y2="125"
+	style="fill:none;stroke:black;stroke-width:1px;" />
+	<line x1="160" y1="100" x2="350"  y2="125"
+	style="fill:none;stroke:black;stroke-width:1px;" />
+	<line x1="160" y1="125" x2="350"  y2="125"
+	style="fill:none;stroke:black;stroke-width:1px;" />
+	<line x1="160" y1="150" x2="350"  y2="125"
+	style="fill:none;stroke:black;stroke-width:1px;" />
+	<line x1="160" y1="175" x2="350"  y2="125"
+	style="fill:none;stroke:black;stroke-width:1px;" />
+	<line x1="160" y1="200" x2="350"  y2="125"
+	style="fill:none;stroke:black;stroke-width:1px;" />
+	<text x="120" y="25" style="stroke:red" >P</text>
+	<text x="120" y="50" style="stroke:red">L</text>
+	<text x="120" y="75" style="stroke:red">F</text>
+	<text x="120" y="100" style="stroke:red">AN</text>
+	<text x="120" y="125" style="stroke:red">AV</text>
+	<text x="120" y="150" style="stroke:red">IL</text>
+	<text x="120" y="175" style="stroke:red">ACT</text>
+	<text x="120" y="200" style="stroke:red">CAM</text>
+	<text x="355" y="125" style="stroke:red">(&nbsp;.&nbsp;.&nbsp;.&nbsp;)</text>
+	</svg>
+	<center><div id="table"><table  border="0" cellpadding="2" cellspacing="2" >
+	<tr>
+	<td>Le mot est :</td>
+	<td><form name="form8"><input style="text-transform:uppercase ; text-align: center; font-size: 18px;" onfocus='this.value = ""' maxlength="3" size="3"; value="..."></form></td>
+	</tr>
+	</table></div></center></br>
+	<center><input value="Correction" onclick="correction14()" type="button">
+	<input value="Aide" onclick="OuvrirFenetre('aide_Acoeur.html#aideAco_14')" type="button">
+	</center>
+	</div></div>
+	</br></br></br></br></br></br></br></br></br></br>
+	<div id ="Ex15">
+	<div id = "raisonnement">
+	<h1><U>Exercice N°15:</U>&nbsp;&nbsp;&nbsp;Tests de raisonnement:</h1>
+	Ce type d'exercice est appelé test de raisonnement. Il fait autant appel à la logique qu'au sens de l'observation 
+	et aux connaissances.
+	Il convient de trouver une lettre, un chiffre, un mot...
+	<div id ="instruction">
+	<center>
+	(Il suffit d'écrire la réponse dans la case vide.)
+	</center>
+	</div></br>
+	Quels mot s'inscrivent entre parenthèses. Le nombre de points correspond au nombre de lettres.</br></br>
+	<center><table style=" text-align: center" border="0" cellpadding="0" cellspacing="0" >
+	<tr>
+	<td bgcolor="silver">&nbsp;S&nbsp;&nbsp;&nbsp;&nbsp;</td>
+	<td bgcolor="silver">&nbsp;&nbsp;+&nbsp;&nbsp;</td>
+	<td bgcolor="silver">&nbsp;(meuble)&nbsp;&nbsp;&nbsp;&nbsp;</td>
+	<td bgcolor="silver">&nbsp;&nbsp;=&nbsp;&nbsp;</td>
+	<td bgcolor="silver">&nbsp;(Permanent)&nbsp;&nbsp;&nbsp;&nbsp;</td>
+	<td bgcolor="silver">&nbsp;&nbsp;&nbsp;&nbsp;</td>
+	</tr>
+	<tr>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	</tr>
+	<tr>
+	<td bgcolor="silver">&nbsp;S&nbsp;&nbsp;&nbsp;&nbsp;</td>
+	<td bgcolor="silver">&nbsp;&nbsp;+&nbsp;&nbsp;(</td>
+	<td bgcolor="silver"><form name="form9"><input style="text-transform:uppercase ; text-align: center;" onfocus='this.value = ""' maxlength="5" size="5"; value="....."></form></td>
+	<td bgcolor="silver">)&nbsp;&nbsp;=&nbsp;&nbsp;(</td>
+	<td bgcolor="silver"><form name="form10"><input style="text-transform:uppercase ; text-align: center;" onfocus='this.value = ""' maxlength="6" size="6"; value="......"></form></td>
+	<td bgcolor="silver">)&nbsp;&nbsp;&nbsp;&nbsp;</td>
+	</tr>
+	</table>
+	</center></br>
+	<center><input value="Correction" onclick="correction15()" type="button">
+	<input value="Aide" onclick="OuvrirFenetre('aide_Acoeur.html#aideAco_15')" type="button">
+	</center>
+	</div></div>
+	</br></br></br></br></br></br></br></br></br></br>
+	<div id ="Ex16">
+	<div id = "raisonnement">
+	<h1><U>Exercice N°16:</U>&nbsp;&nbsp;&nbsp;Tests de raisonnement:</h1>
+	Ce type d'exercice est appelé test de raisonnement. Il fait autant appel à la logique qu'au sens de l'observation 
+	et aux connaissances.
+	Il convient de trouver une lettre, un chiffre, un mot...
+	<div id ="instruction">
+	<center>
+	(Il suffit d'écrire la réponse dans la case vide.)
+	</center>
+	</div></br>
+	Quel nombre complète le tableau ?</br></br>
+	<center><table style=" text-align: center" border="1" cellpadding="3" cellspacing="3" >
+	<tr>
+	<td bgcolor="silver">&nbsp;&nbsp;&nbsp;10&nbsp;&nbsp;&nbsp;</td>
+	<td bgcolor="silver">&nbsp;&nbsp;&nbsp;6&nbsp;&nbsp;&nbsp;</td>
+	<td bgcolor="silver">&nbsp;&nbsp;&nbsp;16&nbsp;&nbsp;&nbsp;</td>
+	</tr>
+	<tr>
+	<td bgcolor="silver">&nbsp;&nbsp;&nbsp;4&nbsp;&nbsp;&nbsp;</td>
+	<td bgcolor="silver">&nbsp;&nbsp;&nbsp;1&nbsp;&nbsp;&nbsp;</td>
+	<td bgcolor="silver">&nbsp;&nbsp;&nbsp;9&nbsp;&nbsp;&nbsp;</td>
+	</tr>
+	<tr>
+	<td bgcolor="silver">&nbsp;&nbsp;&nbsp;9&nbsp;&nbsp;&nbsp;</td>
+	<td bgcolor="silver">&nbsp;&nbsp;&nbsp;4&nbsp;&nbsp;&nbsp;</td>
+	<td bgcolor="silver"><form name="form11"><input style="text-transform:uppercase ; text-align: center; font-size: 18px;" onfocus='this.value = ""' maxlength="2" size="2" ></form></td>
+	</tr>
+	</table>
+	</center></br>
+	<center><input value="Correction" onclick="correction16()" type="button">
+	<input value="Aide" onclick="OuvrirFenetre('aide_Acoeur.html#aideAco_16')" type="button">
+	</center>
+	</div></div>
+	</br></br></br></br></br></br></br></br></br></br>	
+	<div id ="Ex17">
+	<div id = "matrice">
+	<h1><U>Exercice N°17:</U>&nbsp;&nbsp;&nbsp;Test du progressive matrice:</h1>
+	Les tests du progressive matrice se présentent sous forme de planches. Chaque planche présente dans sa partie supérieure 
+	un rectangle contenant huit figures réparties sur trois lignes. Les deux premières lignes sont complètes, la 
+	troisième ne possède que deux figures. Le candidat doit trouver la figure manquante en déterminant la loi qui régit 
+	les figures connues. La réponse se trouve parmi six possibilités apparaissant dans la partie inférieure de la planche.
+	<div id ="instruction">
+	<center>
+	(Il suffit de faires glisser la figure qui vous semble compléter la troisième ligne à son emplacement.)
+	</center>
+	</div>
+	<p>
+	<div id =PM>
+	<center><table bgcolor = "silver"  border="0" cellpadding="2" cellspacing="2" >
+	<tr>
+	<td><img draggable="false" src="images7/Acoe_ex17_a.png" alt="Acoe_ex17_a.png" id="Acoe_ex17_a"></td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td><img draggable="false" src="images7/Acoe_ex17_b.png" alt="Acoe_ex17_b.png" id="Acoe_ex17_b"></td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td><img draggable="false" src="images7/Acoe_ex17_c.png" alt="Acoe_ex17_c.png" id="Acoe_ex17_c"></td>
+	</tr>
+	<tr>
+	<td><img draggable="false" src="images7/Acoe_ex17_d.png" alt="Acoe_ex17_d.png" id="Acoe_ex17_d"></td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td><img draggable="false" src="images7/Acoe_ex17_e.png" alt="Acoe_ex17_e.png" id="Acoe_ex17_e"></td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td><img draggable="false" src="images7/Acoe_ex17_f.png" alt="Acoe_ex17_f.png" id="Acoe_ex17_f"></td>
+	</tr>
+	<tr>
+	<td><img draggable="false" src="images7/Acoe_ex17_g.png" alt="Acoe_ex17_g.png" id="Acoe_ex17_g"></td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td><img draggable="false" src="images7/Acoe_ex17_h.png" alt="Acoe_ex17_h.png" id="Acoe_ex17_h"></td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td><div id="ReponseC" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	</tr>
+	</table>
+	</center>
+	</br>
+	<center><table bgcolor = "silver" border="0" cellpadding="2" cellspacing="2" >
+	<tr>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images7/Acoe_ex17_1.png" alt="Acoe_ex17_1.png" id="Acoe_ex17_1"></td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images7/Acoe_ex17_2.png" alt="Acoe_ex17_2.png" id="Acoe_ex17_2"></td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images7/Acoe_ex17_3.png" alt="Acoe_ex17_3.png" id="Acoe_ex17_3"></td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images7/Acoe_ex17_4.png" alt="Acoe_ex17_4.png" id="Acoe_ex17_4"></td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images7/Acoe_ex17_5.png" alt="Acoe_ex17_5.png" id="Acoe_ex17_5"></td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images7/Acoe_ex17_6.png" alt="Acoe_ex17_6.png" id="Acoe_ex17_6"></td>
+	</tr>
+	</table>
+	</center>
+	</div>
+	</br>
+	<center><input value="Correction" onclick="correction17()" type="button">
+	<input value="Aide" onclick="OuvrirFenetre('aide_Acoeur.html#aideAco_17')" type="button">
+	</center>
+	</p>
+	</div></div>
+	</br></br></br></br></br></br></br></br></br></br>
+	<div id="Ex18">
+	<div id = "raisonnement">
+	<h1><U>Exercice N°18:</U>&nbsp;&nbsp;&nbsp;Tests de raisonnement:</h1>
+	Ce type d'exercice est appelé test de raisonnement. Il fait autant appel à la logique qu'au sens de l'observation.
+	Il convient de trouver une lettre, un chiffre, un mot...
+	<div id ="instruction">
+	<center>
+	(Il suffit de cocher la case correspondante au mot à écarter.)
+	</center></br>
+	</div>
+	Lequel des ces mots peut aller avec les mots suivants ?</br></br>
+	<div id = "raisonnement_grand">
+	<center>CHOC&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;BRISE&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;FEU&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;BOUE</center></br></br>
+	<center><table border="0" cellpadding="0" cellspacing="0" >
+	<tr>
+	<td>pluie</td>
+	<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+	<td>lys</td>
+	<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+	<td>animal</td>
+	</tr>
+	<tr>
+	<td><input type="checkbox" name="Col21" id="Col21"></td>
+	<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+	<td><input type="checkbox" name="Col22" id="Col22"></td>
+	<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+	<td><input type="checkbox" name="Col23" id="Col23"></td>
+	</tr>
+	<td>soleil</td>
+	<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+	<td>papier</td>
+	<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+	<td>voiture</td>
+	</tr>
+	<tr>
+	<td><input type="checkbox" name="Col24" id="Col24"></td>
+	<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+	<td><input type="checkbox" name="Col25" id="Col25"></td>
+	<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+	<td><input type="checkbox" name="Col26" id="Col26"></td>
+	</tr>
+	</center></table></br>
+	</div></div></div>
+	<center><input value="Correction" onclick="correction18()" type="button">
+	<input value="Aide" onclick="OuvrirFenetre('aide_Acoeur.html#aideAco_18')" type="button">
+	</center></br>
+	</br></br></br></br></br></br></br></br></br></br>	
+	<div id ="Ex19">
+	<div id = "raisonnement">
+	<h1><U>Exercice N°19:</U>&nbsp;&nbsp;&nbsp;Tests de raisonnement:</h1>
+	Ce type d'exercice est appelé test de raisonnement. Il fait autant appel à la logique qu'au sens de l'observation 
+	et aux connaissances.
+	Il convient de trouver une lettre, un chiffre, un mot...
+	<div id ="instruction">
+	<center>
+	(Il suffit d'écrire la réponse dans la case vide.)
+	</center>
+	</div></br>
+	Trouver un mot qui en forment deux autres avec les lettres hors parenthèses, le nombre de points correspond au nombre de lettres. 
+	(Indice: possessif.)</br></br>
+	<center><table style=" text-align: center" border="0" cellpadding="0" cellspacing="0" >
+	<tr>
+	<td bgcolor="silver">&nbsp;VA(</td>
+	<td bgcolor="silver"><form name="form12"><input style="text-transform:uppercase ; text-align: center; font-size: 18px;" onfocus='this.value = ""' maxlength="4" size="4"; value="...."></form></td>
+	<td bgcolor="silver">)RE&nbsp;</td>
+	</tr>
+	</table>
+	</center></br>
+	<center><input value="Correction" onclick="correction19()" type="button">
+	<input value="Aide" onclick="OuvrirFenetre('aide_Acoeur.html#aideAco_19')" type="button">
+	</center>
+	</div></div>
+	</br></br></br></br></br></br></br></br></br></br>
+	<div id="Ex20">
+	<div id = "raisonnement">
+	<h1><U>Exercice N°20:</U>&nbsp;&nbsp;&nbsp;Tests de raisonnement:</h1>
+	Ce type d'exercice est appelé test de raisonnement. Il fait autant appel à la logique qu'au sens de l'observation.
+	Il convient de trouver une lettre, un chiffre, un mot...
+	<div id ="instruction">
+	<center>
+	(Il suffit de cocher la case correspondante au mot à écarter.)
+	</center></br>
+	</div>
+	Laquelle de ces villes ne se trouve pas en italie ?</br></br>
+	<center>
+	<input type="checkbox" name="Col27" id="Col27">NORLEFEC</br>
+	<input type="checkbox" name="Col28" id="Col28">DARDIM</br>
+	<input type="checkbox" name="Col29" id="Col29">SEIP</br>
+	<input type="checkbox" name="Col30" id="Col30">MANIL</br>
+	</center></br>
+	</div>
+	<center><input value="Correction" onclick="correction20()" type="button">
+	<input value="Aide" onclick="OuvrirFenetre('aide_Acoeur.html#aideAco_20')" type="button">
+	</center></br></div>
+	</br></br></br></br></br></br></br></br></br></br>	
+	<div id ="Ex21">
+	<div id = "raisonnement">
+	<h1><U>Exercice N°21:</U>&nbsp;&nbsp;&nbsp;Test de raisonnement:</h1>
+	Ce type d'exercice est appelé test de raisonnement. Il fait autant appel à la logique qu'au sens de l'observation.
+	Il convient de trouver une lettre, un chiffre, un mot...
+	<div id ="instruction">
+	<center>
+	(Il suffit d'écrire la réponse dans la case vide.)
+	</center>
+	</div>
+	Quel nombre complète la série ? </br>
+	</div>
+	<center><div id="tableexo"><table  border="0" cellpadding="2" cellspacing="2" >
+	<tr>
+	<td><img draggable="false" src="images7/Acoe_ex21_1.png" alt="Acoe_ex21_1.png" id="Acoe_ex21_1"></td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td><img draggable="false" src="images7/Acoe_ex21_2.png" alt="Acoe_ex13_2.png" id="Acoe_ex21_2"></td>
+	
+	</tr>
+	</table></div></center></br>
+	<center><div id="table"><table  border="0" cellpadding="2" cellspacing="2" >
+	<tr>
+	<td>Le nombre à mettre à la place du ? est le :</td>
+	<td><form name="form13"><input style="text-transform:uppercase ; text-align: center; font-size: 18px;" onfocus='this.value = ""' maxlength="2" size="2"></form></td>
+	</tr>
+	</table></div></center></br>
+	<center><input value="Correction" onclick="correction21()" type="button">
+	<input value="Aide" onclick="OuvrirFenetre('aide_Acoeur.html#aideAco_21')" type="button">
+	</center>
+	</div></div>
+	</br></br></br></br></br></br></br></br></br></br>
+	<div id="Ex22">
+	<div id = "raisonnement">
+	<h1><U>Exercice N°22:</U>&nbsp;&nbsp;&nbsp;Tests de raisonnement:</h1>
+	Ce type d'exercice est appelé test de raisonnement. Il fait autant appel à la logique qu'au sens de l'observation.
+	Il convient de trouver une lettre, un chiffre, un mot...
+	<div id ="instruction">
+	<center>
+	(Il suffit de cocher la case correspondante au mot ou au dessin à écarter.)
+	</center></br>
+	</div>
+	Quelle figure faut-il écarter ?</br></br>
+	<center><table border="0" cellpadding="0" cellspacing="0" >
+	<tr>
+	<td><img draggable="false" src="images7/Acoe_ex22_1.png" alt="Acoe_ex22_1.png" id="Acoe_ex22_1"></td>
+	<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+	<td><img draggable="false" src="images7/Acoe_ex22_2.png" alt="Acoe_ex22_2.png" id="Acoe_ex22_2"></td>
+	<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+	<td><img draggable="false" src="images7/Acoe_ex22_3.png" alt="Acoe_ex22_3.png" id="Acoe_ex22_3"></td>
+	<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+	<td><img draggable="false" src="images7/Acoe_ex22_4.png" alt="Acoe_ex22_4.png" id="Acoe_ex22_4"></td>
+	<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+	<td><img draggable="false" src="images7/Acoe_ex22_5.png" alt="Acoe_ex22_5.png" id="Acoe_ex22_5"></td>
+	</tr>
+	<tr>
+	<td><input type="checkbox" name="Col31" id="Col31"></td>
+	<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+	<td><input type="checkbox" name="Col32" id="Col32"></td>
+	<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+	<td><input type="checkbox" name="Col33" id="Col33"></td>
+	<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+	<td><input type="checkbox" name="Col34" id="Col34"></td>
+	<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+	<td><input type="checkbox" name="Col35" id="Col35"></td>
+	</tr>
+	</center></table></br>
+	</div>
+	<center><input value="Correction" onclick="correction22()" type="button">
+	<input value="Aide" onclick="OuvrirFenetre('aide_Acoeur.html#aideAco_22')" type="button">
+	</center></br></div>
+	</br></br></br></br></br></br></br></br></br></br>	
+	<div id ="Ex23">
+	<div id = "raisonnement">
+	<h1><U>Exercice N°23:</U>&nbsp;&nbsp;&nbsp;Tests de raisonnement:</h1>
+	Ce type d'exercice est appelé test de raisonnement. Il fait autant appel à la logique qu'au sens de l'observation 
+	et aux connaissances.
+	Il convient de trouver une lettre, un chiffre, un mot...
+	<div id ="instruction">
+	<center>
+	(Il suffit d'écrire la réponse dans la case vide.)
+	</center>
+	</div></br>
+	Quel nombre s'inscrit entre parenthèses ? Le nombre de points correspond au nombre de chiffres.</br></br>
+	<center><table style=" text-align: center" border="0" cellpadding="0" cellspacing="0" >
+	<tr>
+	<td bgcolor="silver">&nbsp;243&nbsp;&nbsp;&nbsp;&nbsp;</td>
+	<td bgcolor="silver">&nbsp;(222)&nbsp;&nbsp;&nbsp;&nbsp;</td>
+	<td bgcolor="silver">&nbsp;317&nbsp;&nbsp;&nbsp;&nbsp;</td>
+	</tr>
+	<tr>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	</tr>
+	<tr>
+	<td bgcolor="silver">&nbsp;548&nbsp;&nbsp;&nbsp;&nbsp;(</td>
+	<td bgcolor="silver"><form name="form14"><input style="text-transform:uppercase ; text-align: center; font-size: 18px;" onfocus='this.value = ""' maxlength="3" size="3"; value="..."></form></td>
+	<td bgcolor="silver">)&nbsp;&nbsp;&nbsp;621&nbsp;</td>
+	</tr>
+	</table>
+	</center></br>
+	<center><input value="Correction" onclick="correction23()" type="button">
+	<input value="Aide" onclick="OuvrirFenetre('aide_Acoeur.html#aideAco_23')" type="button">
+	</center>
+	</div></div>
+	</br></br></br></br></br></br></br></br></br></br>
+	<div id ="Ex24">
+	<div id = "raisonnement">
+	<h1><U>Exercice N°24:</U>&nbsp;&nbsp;&nbsp;Tests de raisonnement:</h1>
+	Ce type d'exercice est appelé test de raisonnement. Il fait autant appel à la logique qu'au sens de l'observation 
+	et aux connaissances.
+	Il convient de trouver une lettre, un chiffre, un mot...
+	<div id ="instruction">
+	<center>
+	(Il suffit d'écrire la réponse dans la case vide.)
+	</center>
+	</div></br>
+	Quel mot s'inscrit entre parenthèses ? Le nombre de points correspond au nombre de lettres.</br></br>
+	<center><table style=" text-align: center" border="0" cellpadding="0" cellspacing="0" >
+	<tr>
+	<td bgcolor="silver">&nbsp;SOLIDE&nbsp;&nbsp;&nbsp;&nbsp;</td>
+	<td bgcolor="silver">&nbsp;(FERME)&nbsp;&nbsp;&nbsp;&nbsp;</td>
+	<td bgcolor="silver">&nbsp;EXPLOITATION&nbsp;&nbsp;&nbsp;&nbsp;</td>
+	</tr>
+	<tr>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	</tr>
+	<tr>
+	<td bgcolor="silver">&nbsp;PLANTE&nbsp;&nbsp;&nbsp;&nbsp;(</td>
+	<td bgcolor="silver"><form name="form15"><input style="text-transform:uppercase ; text-align: center; font-size: 18px;" onfocus='this.value = ""' maxlength="5" size="5"; value="....."></form></td>
+	<td bgcolor="silver">)&nbsp;&nbsp;&nbsp;COIFFURE&nbsp;</td>
+	</tr>
+	</table>
+	</center></br>
+	<center><input value="Correction" onclick="correction24()" type="button">
+	<input value="Aide" onclick="OuvrirFenetre('aide_Acoeur.html#aideAco_24')" type="button">
+	</center>
+	</div></div>
+	</br></br></br></br></br></br></br></br></br></br>	
+	<div id ="Ex25">
+	<div id = "serie_graphique">
+	<h1><U>Exercice N°25:</U>&nbsp;&nbsp;&nbsp;Test des séries graphiques:</h1>
+	Ce type d'exercice est appelé test des séries graphiques. Il convient de déterminer la loi de progression 
+	des premières figures afin de déterminer celle qui manque parmi plusieurs figures proposées.</br>
+	<div id ="instruction">
+	<center>
+	(Il suffit de faires glisser la figure qui vous semble compléter la série à son emplacement.)
+	</center>
+	</div></br></br>
+	Quelle figure complète la série ?
+	<p>
+	<center><table border="0" cellpadding="2" cellspacing="2" >
+	<tr>
+	<td><img draggable="false" src="images7/Acoe_ex25_a.png" alt="Acoe_ex25_a.png" id="Acoe_ex25_a"></td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td><img draggable="false" src="images7/Acoe_ex25_b.png" alt="Acoe_ex25_b.png" id="Acoe_ex25_b"></td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td><img draggable="false" src="images7/Acoe_ex25_c.png" alt="Acoe_ex25_c.png" id="Acoe_ex25_c"></td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td><img draggable="false" src="images7/Acoe_ex25_d.png" alt="Acoe_ex25_d.png" id="Acoe_ex25_d"></td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td><div id="ReponseD" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	</tr>
+	</table>
+	</center>
+	</br>
+	<center><table border="0" cellpadding="5" cellspacing="5" >
+	<tr>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images7/Acoe_ex25_1.png" alt="Acoe_ex25_1.png" id="Acoe_ex25_1"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images7/Acoe_ex25_2.png" alt="Acoe_ex25_2.png" id="Acoe_ex25_2"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images7/Acoe_ex25_3.png" alt="Acoe_ex25_3.png" id="Acoe_ex25_3"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images7/Acoe_ex25_4.png" alt="Acoe_ex25_4.png" id="Acoe_ex25_4"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images7/Acoe_ex25_5.png" alt="Acoe_ex25_5.png" id="Acoe_ex25_5"></td>
+	</tr>
+	</table>
+	</center>
+	</p>
+	<center><input value="Correction" onclick="correction25()" type="button">
+	<input value="Aide" onclick="OuvrirFenetre('aide_Acoeur.html#aideAco_25')" type="button">
+	</center>
+	</div></div>
+	</br></br></br></br></br></br></br></br></br></br>
+	<div id ="Ex26">
+	<div id = "raisonnement">
+	<h1><U>Exercice N°26:</U>&nbsp;&nbsp;&nbsp;Tests de raisonnement:</h1>
+	Ce type d'exercice est appelé test de raisonnement. Il fait autant appel à la logique qu'au sens de l'observation 
+	et aux connaissances.
+	Il convient de trouver une lettre, un chiffre, un mot...
+	<div id ="instruction">
+	<center>
+	(Il suffit d'écrire la réponse dans la case vide.)
+	</center>
+	</div></br>
+	Quelle lettre complète le tableau ?</br></br>
+	<center><table style=" text-align: center" border="1" cellpadding="3" cellspacing="3" >
+	<tr>
+	<td bgcolor="silver">&nbsp;&nbsp;&nbsp;G&nbsp;&nbsp;&nbsp;</td>
+	<td bgcolor="silver">&nbsp;&nbsp;&nbsp;N&nbsp;&nbsp;&nbsp;</td>
+	<td bgcolor="silver">&nbsp;&nbsp;&nbsp;A&nbsp;&nbsp;&nbsp;</td>
+	<td bgcolor="silver">&nbsp;&nbsp;&nbsp;H&nbsp;&nbsp;&nbsp;</td>
+	</tr>
+	<tr>
+	<td bgcolor="silver">&nbsp;&nbsp;&nbsp;D&nbsp;&nbsp;&nbsp;</td>
+	<td bgcolor="silver">&nbsp;&nbsp;&nbsp;N&nbsp;&nbsp;&nbsp;</td>
+	<td bgcolor="silver">&nbsp;&nbsp;&nbsp;A&nbsp;&nbsp;&nbsp;</td>
+	<td bgcolor="silver">&nbsp;&nbsp;&nbsp;K&nbsp;&nbsp;&nbsp;</td>
+	</tr>
+	<tr>
+	<td bgcolor="silver">&nbsp;&nbsp;&nbsp;J&nbsp;&nbsp;&nbsp;</td>
+	<td bgcolor="silver">&nbsp;&nbsp;&nbsp;N&nbsp;&nbsp;&nbsp;</td>
+	<td bgcolor="silver">&nbsp;&nbsp;&nbsp;A&nbsp;&nbsp;&nbsp;</td>
+	<td bgcolor="silver"><form name="form16"><input style="text-transform:uppercase ; text-align: center; font-size: 18px;" onfocus='this.value = ""' maxlength="1" size="1" ></form></td>
+	</tr>
+	</table>
+	</center></br>
+	<center><input value="Correction" onclick="correction26()" type="button">
+	<input value="Aide" onclick="OuvrirFenetre('aide_Acoeur.html#aideAco_26')" type="button">
+	</center>
+	</div></div>
+	</br></br></br></br></br></br></br></br></br></br>	
+	<div id="Ex27">
+	<div id = "raisonnement">
+	<h1><U>Exercice N°27:</U>&nbsp;&nbsp;&nbsp;Tests de raisonnement:</h1>
+	Ce type d'exercice est appelé test de raisonnement. Il fait autant appel à la logique qu'au sens de l'observation.
+	Il convient de trouver une lettre, un chiffre, un mot...
+	<div id ="instruction">
+	<center>
+	(Il suffit d'écrire la réponse dans la case vide.)
+	</center></br>
+	</div>
+	Trouver les lettres manquantes.</br></br>
+	<div id = "raisonnement_grand">
+	<center><table border="0" cellpadding="0" cellspacing="0" >
+	<tr>
+	<td><table border="4" cellpadding="4" cellspacing="4" >
+	<tr>
+	<td>&nbsp;&nbsp;&nbsp;D&nbsp;&nbsp;&nbsp;</td>
+	</tr>
+	<tr>
+	<td>&nbsp;&nbsp;&nbsp;W&nbsp;&nbsp;&nbsp;</td>
+	</tr></table></td>
+	<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+	<td><table border="4" cellpadding="4" cellspacing="4" >
+	<tr>
+	<td>&nbsp;&nbsp;&nbsp;H&nbsp;&nbsp;&nbsp;</td>
+	</tr>
+	<tr>
+	<td>&nbsp;&nbsp;&nbsp;S&nbsp;&nbsp;&nbsp;</td>
+	</tr></table></td>
+	<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+	<td><table border="4" cellpadding="4" cellspacing="4" >
+	<tr>
+	<td>&nbsp;&nbsp;&nbsp;L&nbsp;&nbsp;&nbsp;</td>
+	</tr>
+	<tr>
+	<td>&nbsp;&nbsp;&nbsp;O&nbsp;&nbsp;&nbsp;</td>
+	</tr></table></td>
+	<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+	<td><table border="4" cellpadding="4" cellspacing="4" >
+	<tr>
+	<td><form name="form17"><input style="text-transform:uppercase ; text-align: center; font-size: 18px;" onfocus='this.value = ""' maxlength="1" size="1" ></form></td>
+	</tr>
+	<tr>
+	<td><form name="form18"><input style="text-transform:uppercase ; text-align: center; font-size: 18px;" onfocus='this.value = ""' maxlength="1" size="1" ></form></td>
+	</tr></table></td>
+	</center></table></br></br>
+	</div></div></div>
+	<center><input value="Correction" onclick="correction27()" type="button">
+	<input value="Aide" onclick="OuvrirFenetre('aide_Acoeur.html#aideAco_27')" type="button">
+	</center></br>
+	</br></br></br></br></br></br></br></br></br></br>	
+	<div id ="Ex28">
+	<div id = "raisonnement">
+	<h1><U>Exercice N°28:</U>&nbsp;&nbsp;&nbsp;Tests de raisonnement:</h1>
+	Ce type d'exercice est appelé test de raisonnement. Il fait autant appel à la logique qu'au sens de l'observation 
+	et aux connaissances.
+	Il convient de trouver une lettre, un chiffre, un mot...
+	<div id ="instruction">
+	<center>
+	(Il suffit d'écrire la réponse dans la case vide.)
+	</center>
+	</div></br>
+	Quel mot s'inscrit entre parenthèses ? Le nombre de points correspond au nombre de lettres.</br></br>
+	<center><table style=" text-align: center" border="0" cellpadding="0" cellspacing="0" >
+	<tr>
+	<td bgcolor="silver">&nbsp;FRIMAS&nbsp;&nbsp;&nbsp;&nbsp;</td>
+	<td bgcolor="silver">&nbsp;(MARS)&nbsp;&nbsp;&nbsp;&nbsp;</td>
+	<td bgcolor="silver">&nbsp;COURSE&nbsp;&nbsp;&nbsp;&nbsp;</td>
+	</tr>
+	<tr>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	</tr>
+	<tr>
+	<td bgcolor="silver">&nbsp;BÂTON&nbsp;&nbsp;&nbsp;&nbsp;(</td>
+	<td bgcolor="silver"><form name="form19"><input style="text-transform:uppercase ; text-align: center; font-size: 18px;" onfocus='this.value = ""' maxlength="4" size="4"; value="...."></form></td>
+	<td bgcolor="silver">)&nbsp;&nbsp;&nbsp;CARTE&nbsp;</td>
+	</tr>
+	</table>
+	</center></br>
+	<center><input value="Correction" onclick="correction28()" type="button">
+	<input value="Aide" onclick="OuvrirFenetre('aide_Acoeur.html#aideAco_28')" type="button">
+	</center>
+	</div></div>
+	</br></br></br></br></br></br></br></br></br></br>
+	<div id ="Ex29">
+	<div id = "raisonnement">
+	<h1><U>Exercice N°29:</U>&nbsp;&nbsp;&nbsp;Tests de raisonnement:</h1>
+	Ce type d'exercice est appelé test de raisonnement. Il fait autant appel à la logique qu'au sens de l'observation 
+	et aux connaissances.
+	Il convient de trouver une lettre, un chiffre, un mot...
+	<div id ="instruction">
+	<center>
+	(Il suffit d'écrire la réponse dans la case vide.)
+	</center>
+	</div></br>
+	Trouver un mot qui en forment deux autres avec les lettres hors parenthèses, le nombre de points correspond au nombre de lettres. 
+	(Indice: s'associe avec dame.)</br></br>
+	<center><table style=" text-align: center" border="0" cellpadding="0" cellspacing="0" >
+	<tr>
+	<td bgcolor="silver">&nbsp;UR(</td>
+	<td bgcolor="silver"><form name="form20"><input style="text-transform:uppercase ; text-align: center; font-size: 18px;" onfocus='this.value = ""' maxlength="4" size="4"; value="...."></form></td>
+	<td bgcolor="silver">)IL&nbsp;</td>
+	</tr>
+	</table>
+	</center></br>
+	<center><input value="Correction" onclick="correction29()" type="button">
+	<input value="Aide" onclick="OuvrirFenetre('aide_Acoeur.html#aideAco_29')" type="button">
+	</center>
+	</div></div>
+	</br></br></br></br></br></br></br></br></br></br>
+	<div id="Ex30">
+	<div id = "raisonnement">
+	<h1><U>Exercice N°30:</U>&nbsp;&nbsp;&nbsp;Tests de raisonnement:</h1>
+	Ce type d'exercice est appelé test de raisonnement. Il fait autant appel à la logique qu'au sens de l'observation.
+	Il convient de trouver une lettre, un chiffre, un mot...
+	<div id ="instruction">
+	<center>
+	(Il suffit de cocher la case correspondante au nombre à écarter.)
+	</center></br>
+	</div>
+	Quel nombre peut s'associer avec ceux de la première ligne ?</br></br>
+	<div id = "raisonnement_grand">
+	<form><center><table border="0" cellpadding="0" cellspacing="0" >
+	<tr>
+	<td>372</td>
+	<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+	<td>258</td>
+	<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+	<td>441</td>
+	</tr>
+	</form></center></table></br>
+	<form><center><table border="0" cellpadding="0" cellspacing="0" >
+	<tr>
+	<td>283</td>
+	<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+	<td>488</td>
+	<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+	<td>137</td>
+	<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+	<td>381</td>
+	<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+	<td>242</td>
+	</tr>
+	<tr>
+	<td><input type="checkbox" name="Col36" id="Col36"></td>
+	<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+	<td><input type="checkbox" name="Col37" id="Col37"></td>
+	<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+	<td><input type="checkbox" name="Col38" id="Col38"></td>
+	<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+	<td><input type="checkbox" name="Col39" id="Col39"></td>
+	<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+	<td><input type="checkbox" name="Col40" id="Col40"></td>
+	</tr>
+	</form></center></table></br>
+	</div></div></div>
+	<center><input value="Correction" onclick="correction30()" type="button">
+	<input value="Aide" onclick="OuvrirFenetre('aide_Acoeur.html#aideAco_30')" type="button">
+	</center></br>
+	</br></br></br></br></br></br></br></br></br></br>	
+	<div id="Ex31">
+	<div id = "raisonnement">
+	<h1><U>Exercice N°31:</U>&nbsp;&nbsp;&nbsp;Tests de raisonnement:</h1>
+	Ce type d'exercice est appelé test de raisonnement. Il fait autant appel à la logique qu'au sens de l'observation.
+	Il convient de trouver une lettre, un chiffre, un mot...
+	<div id ="instruction">
+	<center>
+	(Il suffit d'écrire la réponse dans la case vide.)
+	</center></br>
+	</div>
+	Trouver le nombre manquante.</br></br>
+	<div id = "raisonnement_grand">
+	<center><table border="0" cellpadding="0" cellspacing="0" >
+	<tr>
+	<td><table border="4" cellpadding="4" cellspacing="4" >
+	<tr>
+	<td>&nbsp;&nbsp;&nbsp;8&nbsp;&nbsp;&nbsp;</td>
+	</tr>
+	<tr>
+	<td>&nbsp;&nbsp;&nbsp;26&nbsp;&nbsp;&nbsp;</td>
+	</tr>
+	<tr>
+	<td>&nbsp;&nbsp;&nbsp;13&nbsp;&nbsp;&nbsp;</td>
+	</tr></table></td>
+	<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+	<td><table border="4" cellpadding="4" cellspacing="4" >
+	<tr>
+	<td>&nbsp;&nbsp;&nbsp;5&nbsp;&nbsp;&nbsp;</td>
+	</tr>
+	<tr>
+	<td>&nbsp;&nbsp;&nbsp;20&nbsp;&nbsp;&nbsp;</td>
+	</tr>
+	<tr>
+	<td>&nbsp;&nbsp;&nbsp;16&nbsp;&nbsp;&nbsp;</td>
+	</tr></table></td>
+	<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+	<td><table border="4" cellpadding="4" cellspacing="4" >
+	<tr>
+	<td>&nbsp;&nbsp;&nbsp;9&nbsp;&nbsp;&nbsp;</td>
+	</tr>
+	<tr>
+	<td><form name="form21"><input style="text-transform:uppercase ; text-align: center; font-size: 18px;" onfocus='this.value = ""' maxlength="2" size="2" ></form></td>
+	</tr>
+	<tr>
+	<td>&nbsp;&nbsp;&nbsp;12&nbsp;&nbsp;&nbsp;</td>
+	</tr></table></td>
+	</center></table></br></br>
+	</div></div></div>
+	<center><input value="Correction" onclick="correction31()" type="button">
+	<input value="Aide" onclick="OuvrirFenetre('aide_Acoeur.html#aideAco_31')" type="button">
+	</center></br>
+	</br></br></br></br></br></br></br></br></br></br>	
+	<div id ="Ex32">
+	<div id = "raisonnement">
+	<h1><U>Exercice N°32:</U>&nbsp;&nbsp;&nbsp;Tests de raisonnement:</h1>
+	Ce type d'exercice est appelé test de raisonnement. Il fait autant appel à la logique qu'au sens de l'observation 
+	et aux connaissances.
+	Il convient de trouver une lettre, un chiffre, un mot...
+	<div id ="instruction">
+	<center>
+	(Il suffit d'écrire la réponse dans la case vide.)
+	</center>
+	</div></br>
+	Chaque point représente une lettre ou un chiffre que vous devez trouver pour compléter la série.</br></br>
+	<center><table style=" text-align: center" border="0" cellpadding="0" cellspacing="0" >
+	<tr>
+	<td bgcolor="silver">&nbsp;5&nbsp;</td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td bgcolor="silver">&nbsp;6&nbsp;</td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td bgcolor="silver">&nbsp;7&nbsp;</td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td bgcolor="silver">&nbsp;8&nbsp;</td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td bgcolor="silver">&nbsp;10&nbsp;</td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td bgcolor="silver">&nbsp;11&nbsp;</td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td bgcolor="silver">&nbsp;14&nbsp;</td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td bgcolor="silver"><td bgcolor="silver"><form name="form22"><input style="text-transform:uppercase ; text-align: center; font-size: 18px;" onfocus='this.value = ""' maxlength="2" size="2"; value=".."></form></td></td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	</tr>
+	</table>
+	</center></br>
+	<center><input value="Correction" onclick="correction32()" type="button">
+	<input value="Aide" onclick="OuvrirFenetre('aide_Acoeur.html#aideAco_32')" type="button">
+	</center>
+	</div></div>
+	</br></br></br></br></br></br></br></br></br></br>	
+	<div id ="Ex33">
+	<div id = "matrice">
+	<h1><U>Exercice N°33:</U>&nbsp;&nbsp;&nbsp;Test du progressive matrice:</h1>
+	Les tests du progressive matrice se présentent sous forme de planches. Chaque planche présente dans sa partie supérieure 
+	un rectangle contenant huit figures réparties sur trois lignes. Les deux premières lignes sont complètes, la 
+	troisième ne possède que deux figures. Le candidat doit trouver la figure manquante en déterminant la loi qui régit 
+	les figures connues. La réponse se trouve parmi six possibilités apparaissant dans la partie inférieure de la planche.
+	<div id ="instruction">
+	<center>
+	(Il suffit de faires glisser la figure qui vous semble compléter la troisième ligne à son emplacement.)
+	</center>
+	</div>
+	<p>
+	<div id =PM>
+	<center><table bgcolor = "silver"  border="0" cellpadding="2" cellspacing="2" >
+	<tr>
+	<td><img draggable="false" src="images7/Acoe_ex33_a.png" alt="Acoe_ex33_a.png" id="Acoe_ex33_a"></td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td><img draggable="false" src="images7/Acoe_ex33_b.png" alt="Acoe_ex33_b.png" id="Acoe_ex33_b"></td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td><img draggable="false" src="images7/Acoe_ex33_c.png" alt="Acoe_ex33_c.png" id="Acoe_ex33_c"></td>
+	</tr>
+	<tr>
+	<td><img draggable="false" src="images7/Acoe_ex33_d.png" alt="Acoe_ex33_d.png" id="Acoe_ex33_d"></td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td><img draggable="false" src="images7/Acoe_ex33_e.png" alt="Acoe_ex33_e.png" id="Acoe_ex33_e"></td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td><img draggable="false" src="images7/Acoe_ex33_f.png" alt="Acoe_ex33_f.png" id="Acoe_ex33_f"></td>
+	</tr>
+	<tr>
+	<td><img draggable="false" src="images7/Acoe_ex33_g.png" alt="Acoe_ex33_g.png" id="Acoe_ex33_g"></td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td><img draggable="false" src="images7/Acoe_ex33_h.png" alt="Acoe_ex33_h.png" id="Acoe_ex33_h"></td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td><div id="ReponseE" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	</tr>
+	</table>
+	</center>
+	</br>
+	<center><table bgcolor = "silver" border="0" cellpadding="2" cellspacing="2" >
+	<tr>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images7/Acoe_ex33_1.png" alt="Acoe_ex33_1.png" id="Acoe_ex33_1"></td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images7/Acoe_ex33_2.png" alt="Acoe_ex33_2.png" id="Acoe_ex33_2"></td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images7/Acoe_ex33_3.png" alt="Acoe_ex33_3.png" id="Acoe_ex33_3"></td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images7/Acoe_ex33_4.png" alt="Acoe_ex33_4.png" id="Acoe_ex33_4"></td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images7/Acoe_ex33_5.png" alt="Acoe_ex33_5.png" id="Acoe_ex33_5"></td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images7/Acoe_ex33_6.png" alt="Acoe_ex33_6.png" id="Rcoe_ex17_6"></td>
+	</tr>
+	</table>
+	</center>
+	</div>
+	</br>
+	<center><input value="Correction" onclick="correction33()" type="button">
+	<input value="Aide" onclick="OuvrirFenetre('aide_Acoeur.html#aideAco_33')" type="button">
+	</center>
+	</p>
+	</div></div>
+	</br></br></br></br></br></br></br></br></br></br>
+	<div id="Ex34">
+	<div id = "raisonnement">
+	<h1><U>Exercice N°34:</U>&nbsp;&nbsp;&nbsp;Tests de raisonnement:</h1>
+	Ce type d'exercice est appelé test de raisonnement. Il fait autant appel à la logique qu'au sens de l'observation.
+	Il convient de trouver une lettre, un chiffre, un mot...
+	<div id ="instruction">
+	<center>
+	(Il suffit de cocher la case correspondante au mot à écarter.)
+	</center></br>
+	</div>
+	Quel mot de la seconde ligne va avec les mots de la première ligne ?</br></br>
+	<div id = "raisonnement_grand">
+	<form><center><table border="0" cellpadding="0" cellspacing="0" >
+	<tr>
+	<td>MOINE</td>
+	<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+	<td>CHAMBRE</td>
+	<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+	<td>DATER</td>
+	</tr>
+	</form></center></table></br>
+	<form><center><table border="0" cellpadding="0" cellspacing="0" >
+	<tr>
+	<td>FERME</td>
+	<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+	<td>LAMPE</td>
+	<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+	<td>THESE</td>
+	<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+	<td>VENIR</td>
+	<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+	<td>SERPENT</td>
+	</tr>
+	<tr>
+	<td><input type="checkbox" name="Col41" id="Col41"></td>
+	<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+	<td><input type="checkbox" name="Col42" id="Col42"></td>
+	<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+	<td><input type="checkbox" name="Col43" id="Col43"></td>
+	<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+	<td><input type="checkbox" name="Col44" id="Col44"></td>
+	<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+	<td><input type="checkbox" name="Col45" id="Col45"></td>
+	</tr>
+	</form></center></table></br>
+	</div></div></div>
+	<center><input value="Correction" onclick="correction34()" type="button">
+	<input value="Aide" onclick="OuvrirFenetre('aide_Acoeur.html#aideAco_34')" type="button">
+	</center></br>
+	</br></br></br></br></br></br></br></br></br></br>	
+	<div id ="Ex35">
+	<div id = "raisonnement">
+	<h1><U>Exercice N°35:</U>&nbsp;&nbsp;&nbsp;Tests de raisonnement:</h1>
+	Ce type d'exercice est appelé test de raisonnement. Il fait autant appel à la logique qu'au sens de l'observation 
+	et aux connaissances.
+	Il convient de trouver une lettre, un chiffre, un mot...
+	<div id ="instruction">
+	<center>
+	(Il suffit d'écrire la réponse dans la case vide.)
+	</center>
+	</div></br>
+	Quel nombre s'inscrit entre parenthèses ? Le nombre de points correspond au nombre de chiffres.</br></br>
+	<center><table style=" text-align: center" border="0" cellpadding="0" cellspacing="0" >
+	<tr>
+	<td bgcolor="silver">&nbsp;532&nbsp;&nbsp;&nbsp;&nbsp;</td>
+	<td bgcolor="silver">&nbsp;(630)&nbsp;&nbsp;&nbsp;&nbsp;</td>
+	<td bgcolor="silver">&nbsp;217&nbsp;&nbsp;&nbsp;&nbsp;</td>
+	</tr>
+	<tr>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	</tr>
+	<tr>
+	<td bgcolor="silver">&nbsp;648&nbsp;&nbsp;&nbsp;&nbsp;(</td>
+	<td bgcolor="silver"><form name="form23"><input style="text-transform:uppercase ; text-align: center; font-size: 18px;" onfocus='this.value = ""' maxlength="4" size="4"; value="...."></form></td>
+	<td bgcolor="silver">)&nbsp;&nbsp;&nbsp;444&nbsp;</td>
+	</tr>
+	</table>
+	</center></br>
+	<center><input value="Correction" onclick="correction35()" type="button">
+	<input value="Aide" onclick="OuvrirFenetre('aide_Acoeur.html#aideAco_35')" type="button">
+	</center>
+	</div></div>
+	</br></br></br></br></br></br></br></br></br></br>
+	<div id="Ex36">
+	<div id = "raisonnement">
+	<h1><U>Exercice N°36:</U>&nbsp;&nbsp;&nbsp;Tests de raisonnement:</h1>
+	Ce type d'exercice est appelé test de raisonnement. Il fait autant appel à la logique qu'au sens de l'observation.
+	Il convient de trouver une lettre, un chiffre, un mot...
+	<div id ="instruction">
+	<center>
+	(Il suffit de cocher la case correspondante au mot à écarter.)
+	</center></br>
+	</div>
+	Quel nombre faut-il écarter ?</br></br>
+	<div id = "raisonnement_grand">
+	<form><center><table border="0" cellpadding="0" cellspacing="0" >
+	<tr>
+	<td>5</td>
+	<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+	<td>7</td>
+	<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+	<td>9</td>
+	<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+	<td>17</td>
+	<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+	<td>23</td>
+	<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+	<td>37</td>
+	</tr>
+	<tr>
+	<td><input type="checkbox" name="Col46" id="Col46"></td>
+	<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+	<td><input type="checkbox" name="Col47" id="Col47"></td>
+	<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+	<td><input type="checkbox" name="Col48" id="Col48"></td>
+	<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+	<td><input type="checkbox" name="Col49" id="Col49"></td>
+	<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+	<td><input type="checkbox" name="Col50" id="Col50"></td>
+	<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+	<td><input type="checkbox" name="Col51" id="Col51"></td>
+	</tr>
+	</form></center></table></br>
+	</div></div></div>
+	<center><input value="Correction" onclick="correction36()" type="button">
+	<input value="Aide" onclick="OuvrirFenetre('aide_Acoeur.html#aideAco_36')" type="button">
+	</center></br>
+	</br></br></br></br></br></br></br></br></br></br>	
+	<div id ="Ex37">
+	<div id = "raisonnement">
+	<h1><U>Exercice N°37:</U>&nbsp;&nbsp;&nbsp;Tests de raisonnement:</h1>
+	Ce type d'exercice est appelé test de raisonnement. Il fait autant appel à la logique qu'au sens de l'observation 
+	et aux connaissances.
+	Il convient de trouver une lettre, un chiffre, un mot...
+	<div id ="instruction">
+	<center>
+	(Il suffit d'écrire la réponse dans la case vide.)
+	</center>
+	</div></br>
+	Trouver un mot qui en forment deux autres avec les lettres hors parenthèses, le nombre de points correspond au nombre de lettres. 
+	(Indice: salée.)</br></br>
+	<center><table style=" text-align: center" border="0" cellpadding="0" cellspacing="0" >
+	<tr>
+	<td bgcolor="silver">&nbsp;A(</td>
+	<td bgcolor="silver"><form name="form24"><input style="text-transform:uppercase ; text-align: center; font-size: 18px;" onfocus='this.value = ""' maxlength="3" size="3"; value="..."></form></td>
+	<td bgcolor="silver">)LE&nbsp;</td>
+	</tr>
+	</table>
+	</center></br>
+	<center><input value="Correction" onclick="correction37()" type="button">
+	<input value="Aide" onclick="OuvrirFenetre('aide_Acoeur.html#aideAco_37')" type="button">
+	</center>
+	</div></div>
+	</br></br></br></br></br></br></br></br></br></br>
+	<div id ="Ex38">
+	<div id = "raisonnement">
+	<h1><U>Exercice N°38:</U>&nbsp;&nbsp;&nbsp;Tests de raisonnement:</h1>
+	Ce type d'exercice est appelé test de raisonnement. Il fait autant appel à la logique qu'au sens de l'observation 
+	et aux connaissances.
+	Il convient de trouver une lettre, un chiffre, un mot...
+	<div id ="instruction">
+	<center>
+	(Il suffit d'écrire la réponse dans la case vide.)
+	</center>
+	</div></br>
+	Chaque point représente une lettre ou un chiffre que vous devez trouver pour compléter la série.</br></br>
+	<center><table style=" text-align: center" border="0" cellpadding="0" cellspacing="0" >
+	<tr>
+	<td bgcolor="silver">&nbsp;8&nbsp;</td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td bgcolor="silver">&nbsp;24&nbsp;</td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td bgcolor="silver">&nbsp;12&nbsp;</td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td bgcolor="silver"><td bgcolor="silver"><form name="form25"><input style="text-transform:uppercase ; text-align: center; font-size: 18px;" onfocus='this.value = ""' maxlength="2" size="2"; value=".."></form></td></td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td bgcolor="silver">&nbsp;18&nbsp;</td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td bgcolor="silver">&nbsp;54&nbsp;</td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td bgcolor="silver">&nbsp;27&nbsp;</td>
+	</tr>
+	</table>
+	</center></br>
+	<center><input value="Correction" onclick="correction38()" type="button">
+	<input value="Aide" onclick="OuvrirFenetre('aide_Acoeur.html#aideAco_38')" type="button">
+	</center>
+	</div></div>
+	</br></br></br></br></br></br></br></br></br></br>	
+	<div id="Ex39">
+	<div id = "raisonnement">
+	<h1><U>Exercice N°39:</U>&nbsp;&nbsp;&nbsp;Tests de raisonnement:</h1>
+	Ce type d'exercice est appelé test de raisonnement. Il fait autant appel à la logique qu'au sens de l'observation.
+	Il convient de trouver une lettre, un chiffre, un mot...
+	<div id ="instruction">
+	<center>
+	(Il suffit de cocher la case correspondante au mot à écarter.)
+	</center></br>
+	</div>
+	Quel mot complète la phrase ?</br></br>
+	8/1/21/20 est à 2/1/19 ce que 20/15/20 est à ...</br></br>
+	<center>
+	<input type="checkbox" name="Col52" id="Col52">20/1/18/4</br>
+	<input type="checkbox" name="Col53" id="Col53">12/1/9/4</br>
+	<input type="checkbox" name="Col54" id="Col54">2/5/1/21</br>
+	<input type="checkbox" name="Col55" id="Col55">18/15/21/24</br>
+	</center></br>
+	</div>
+	<center><input value="Correction" onclick="correction39()" type="button">
+	<input value="Aide" onclick="OuvrirFenetre('aide_Acoeur.html#aideAco_39')" type="button">
+	</center></br></div>
+	</br></br></br></br></br></br></br></br></br></br>
+	<div id ="Ex40">
+	<div id = "raisonnement">
+	<h1><U>Exercice N°40:</U>&nbsp;&nbsp;&nbsp;Tests de raisonnement:</h1>
+	Ce type d'exercice est appelé test de raisonnement. Il fait autant appel à la logique qu'au sens de l'observation 
+	et aux connaissances.
+	Il convient de trouver une lettre, un chiffre, un mot...
+	<div id ="instruction">
+	<center>
+	(Il suffit d'écrire la réponse dans la case vide.)
+	</center>
+	</div></br>
+	Chaque point représente une lettre ou un chiffre que vous devez trouver pour compléter la série.</br></br>
+	<center><table style=" text-align: center" border="0" cellpadding="0" cellspacing="0" >
+	<tr>
+	<td bgcolor="silver">&nbsp;260&nbsp;</td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td bgcolor="silver">&nbsp;258&nbsp;</td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td bgcolor="silver">&nbsp;262&nbsp;</td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td bgcolor="silver">&nbsp;254&nbsp;</td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td bgcolor="silver">&nbsp;270&nbsp;</td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td bgcolor="silver"><td bgcolor="silver"><form name="form26"><input style="text-transform:uppercase ; text-align: center; font-size: 18px;" onfocus='this.value = ""' maxlength="3" size="3"; value="..."></form></td></td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td bgcolor="silver">&nbsp;302&nbsp;</td>
+	</tr>
+	</table>
+	</center></br>
+	<center><input value="Correction" onclick="correction40()" type="button">
+	<input value="Aide" onclick="OuvrirFenetre('aide_Acoeur.html#aideAco_40')" type="button">
+	</center>
+	</div></div>
+	</br></br></br></br></br></br></br></br></br></br>	
+				</section>     
+	</body>	 
+</html>

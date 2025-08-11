@@ -1,0 +1,473 @@
+﻿<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html lang="fr">
+<?xml version="1.0" encoding="utf-8"?> 
+<head>
+ <meta charset="utf-8" />
+        <link rel="stylesheet" href="Style_Deviation_lumiere.css" />
+  <title>La déviation de la lumière: réflexion, réfraction.</title>
+
+  <script type="text/javascript">
+   
+  function OnDragStart (target, evt)
+    {
+      evt.dataTransfer.effectAllowed = "copy";
+      evt.dataTransfer.setData("IdElement", target.id);
+      return false;
+    } 
+    function OnDropTarget (target, evt) {
+      var id = evt.dataTransfer.getData("IdElement");
+	  evt.dataTransfer.dropEffect = "copy";
+	  target.replaceChild(document.getElementById(id).cloneNode(true), target.childNodes[0]);
+	  evt.preventDefault();
+      return false;  
+    }
+	function OnBadDropTarget(target, evt) {
+      var id = evt.dataTransfer.getData("IdElement");
+      evt.dataTransfer.dropEffect = "copy";
+      //alert("vous ne pouvez pas le déposer ici");
+      evt.preventDefault();
+      return false;  
+    }
+	function OnDropTargetOutils (target, evt){
+    	var image = new Image();
+    	image.src = localStorage.getItem('SrcCarte');
+    	image.id = localStorage.getItem('IdCarte');
+     	target.replaceChild(image, target.childNodes[0]);
+      	evt.preventDefault();
+      	return false;  
+    }
+  
+function OuvrirFenetre(page) 
+	{
+	window.open(page,"popup","scrollbars=yes,left=300,width=400,height=500,");
+	}
+function fermer() { 
+	opener=self; 
+	self.close(); 
+	} 
+  
+function FuncBtnOver(Btn){
+if (Btn.className != 'FuncButtonDown'){Btn.className = 'FuncButtonUp';}
+}
+function FuncBtnOut(Btn){
+Btn.className = 'FuncButton';
+}
+function FuncBtnDown(Btn){
+Btn.className = 'FuncButtonDown';
+}
+function noVirgule(obj)
+{
+obj.value=obj.value.replace(/,/g,'.');
+obj.value=obj.value.replace(/ /g,'');
+}
+
+function correction1(){
+		if (document.form1.elements[0].value == 3) {document.form1.elements[0].style.color ="black"}
+		else {document.form1.elements[0].style.color ="red"};
+		if (document.form1.elements[1].value == 8) {document.form1.elements[1].style.color ="black"}
+		else {document.form1.elements[1].style.color ="red"};
+		if (document.form1.elements[2].value == 1.33) {document.form1.elements[2].style.color ="black"}
+		else {document.form1.elements[2].style.color ="red"};
+		if (document.form1.elements[3].value == 2.25) {document.form1.elements[3].style.color ="black"}
+		else {document.form1.elements[3].style.color ="red"};
+		if (document.form1.elements[4].value == 8) {document.form1.elements[4].style.color ="black"}
+		else {document.form1.elements[4].style.color ="red"};
+		if ((document.form1.elements[0].value == 3) && (document.form1.elements[1].value == 8)
+		&& (document.form1.elements[2].value == 1.33) && (document.form1.elements[3].value == 2.25)
+		&& (document.form1.elements[4].value == 8)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction2(){
+		if (document.form2.elements[0].value == "c") {document.form2.elements[0].style.color ="black"}
+		else {document.form2.elements[0].style.color ="red"};
+		if (document.form2.elements[1].value == "v") {document.form2.elements[1].style.color ="black"}
+		else {document.form2.elements[1].style.color ="red"};
+		if (document.form2.elements[2].value == "c") {document.form2.elements[2].style.color ="black"}
+		else {document.form2.elements[2].style.color ="red"};
+		if (document.form2.elements[3].value == "n") {document.form2.elements[3].style.color ="black"}
+		else {document.form2.elements[3].style.color ="red"};
+		if (document.form2.elements[4].value == 3) {document.form2.elements[4].style.color ="black"}
+		else {document.form2.elements[4].style.color ="red"};
+		if (document.form2.elements[5].value == 8) {document.form2.elements[5].style.color ="black"}
+		else {document.form2.elements[5].style.color ="red"};
+		if (document.form2.elements[6].value == 2) {document.form2.elements[6].style.color ="black"}
+		else {document.form2.elements[6].style.color ="red"};
+		if (document.form2.elements[7].value == 8) {document.form2.elements[7].style.color ="black"}
+		else {document.form2.elements[7].style.color ="red"};
+		if (document.form2.elements[8].value == 1.5) {document.form2.elements[8].style.color ="black"}
+		else {document.form2.elements[8].style.color ="red"};
+		if ((document.form2.elements[0].value == "c") && (document.form2.elements[1].value == "v")
+		&& (document.form2.elements[2].value == "c") && (document.form2.elements[3].value == "n")
+		&& (document.form2.elements[4].value == 3) && (document.form2.elements[5].value == 8)
+		&& (document.form2.elements[6].value == 2) && (document.form2.elements[7].value == 8)
+		&& (document.form2.elements[8].value == 1.5)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction3(){
+		if (document.form3.elements[0].value == "ex34") {document.form3.elements[0].style.color ="black"}
+		else {document.form3.elements[0].style.color ="red"};
+		if (document.form3.elements[1].value == "ex33") {document.form3.elements[1].style.color ="black"}
+		else {document.form3.elements[1].style.color ="red"};
+		if (document.form3.elements[2].value == "ex35") {document.form3.elements[2].style.color ="black"}
+		else {document.form3.elements[2].style.color ="red"};
+		if (document.form3.elements[3].value == "ex32") {document.form3.elements[3].style.color ="black"}
+		else {document.form3.elements[3].style.color ="red"};
+		if (document.form3.elements[4].value == "ex31") {document.form3.elements[4].style.color ="black"}
+		else {document.form3.elements[4].style.color ="red"};
+		if ((document.form3.elements[0].value == "ex34") && (document.form3.elements[1].value == "ex33")
+		&& (document.form3.elements[2].value == "ex35") && (document.form3.elements[3].value == "ex32")
+		&& (document.form3.elements[4].value == "ex31")){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction4(){
+		if (document.form4.elements[0].value == 1) {document.form4.elements[0].style.color ="black"}
+		else {document.form4.elements[0].style.color ="red"};
+		if (document.form4.elements[1].value == 60) {document.form4.elements[1].style.color ="black"}
+		else {document.form4.elements[1].style.color ="red"};
+		if (document.form4.elements[2].value == 1.33) {document.form4.elements[2].style.color ="black"}
+		else {document.form4.elements[2].style.color ="red"};
+		if (document.form4.elements[3].value == 60) {document.form4.elements[3].style.color ="black"}
+		else {document.form4.elements[3].style.color ="red"};
+		if (document.form4.elements[4].value == 1.33) {document.form4.elements[4].style.color ="black"}
+		else {document.form4.elements[4].style.color ="red"};
+		if (document.form4.elements[5].value == "0.651") {document.form4.elements[5].style.color ="black"}
+		else {document.form4.elements[5].style.color ="red"};
+		if (document.form4.elements[6].value == "41") {document.form4.elements[6].style.color ="black"}
+		else {document.form4.elements[6].style.color ="red"};
+		if ((document.form4.elements[0].value == 1) && (document.form4.elements[1].value == 60)
+		&& (document.form4.elements[2].value == 1.33) && (document.form4.elements[3].value == 60)
+		&& (document.form4.elements[4].value == 1.33) && (document.form4.elements[5].value == "0.651")
+		&& (document.form4.elements[6].value == "41") ){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}		
+function correction5(){
+		if (document.form5.elements[0].value == 1) {document.form5.elements[0].style.color ="black"}
+		else {document.form5.elements[0].style.color ="red"};
+		if (document.form5.elements[1].value == 1.33) {document.form5.elements[1].style.color ="black"}
+		else {document.form5.elements[1].style.color ="red"};
+		if (document.form5.elements[2].value == "0.752") {document.form5.elements[2].style.color ="black"}
+		else {document.form5.elements[2].style.color ="red"};
+		if (document.form5.elements[3].value == "49") {document.form5.elements[3].style.color ="black"}
+		else {document.form5.elements[3].style.color ="red"};
+		if (document.form5.elements[4].value == "ex42") {document.form5.elements[4].style.color ="black"}
+		else {document.form5.elements[4].style.color ="red"};
+		if ((document.form5.elements[0].value == 1) && (document.form5.elements[1].value == 1.33)
+		&& (document.form5.elements[2].value == "0.752") && (document.form5.elements[3].value == "49")
+		&& (document.form5.elements[4].value == "ex42")){
+			alert("Bien, vous pouvez venez de terminer la leçon.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}		
+function cache()
+	{Courbe.style.display = "none";	}
+	
+function voircourbe()
+	{Points.style.display = "none";
+	Courbe.style.display = "block"}
+
+		
+  </script>
+  
+</head>
+<body onload="cache()" ondragover="return false" ondrop="OnBadDropTarget(this, event);" >
+<header>Déviation de la lumière: réflexion, réfraction.
+<h1>Auteurs: Daniel GENELLE (Maths-Sciences) &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(Optimisé pour Mozilla Firefox.)&nbsp;&nbsp;
+	<div id="fermer"><input value="Fermer cette feuille de cours en action." onclick="window.close()"  type="button"></div>
+	</h1 >
+</header>
+
+<center><p class="consigne">Pour pouvoir lire les mots de vocabulaire cachés (fond jaune), il suffit de passer la souris sur le mot.<br>
+</center></p>
+<h3>
+<sommaire><a href= "Deviation_lumiere.html#Part1">I)	La propagation de la lumière :</a></sommaire><br>
+<sommaire><a href= "Deviation_lumiere.html#Part2">II)	Réflexion et réfraction :</a></sommaire><br>
+<sommaire><a href= "Deviation_lumiere.html#Part3">III) Les lois de la réflexion et de la réfraction :</a></sommaire><br>
+<sommaire><a href= "Deviation_lumiere.html#Part4">IV)	Exercices :</a></sommaire><br>
+<br>
+Site d'entrainement <a href="http://phet.colorado.edu/sims/html/bending-light/latest/bending-light_fr.html" title="La déviation de la lumière" target="_blank">La déviation de la lumière</a><br>
+Il vous est recommandé d'utiliser ce site de l'Université du Colorado qui fournit des simulations interractives pour les sciences et pour les maths.<br><br>
+</h3>
+<div id = "Part1">
+<h2><souligne>I)	La propagation de la lumière :</souligne></h2>
+</div>
+<h3>
+Contrairement aux ondes sonores, la lumière n’a pas besoin d’un milieu matériel pour se propager : elle se propage 
+dans le vide à une vitesse voisine de <span id="rouge">300 000</span> km/s. (3.10<sup>8</sup> m/s)<br>
+Dans les milieux homogènes et transparents, la lumière se propage en ligne droite.<br>
+La vitesse de propagation de la lumière dépend de la nature du milieu traversé. Dans l’eau, la vitesse de propagation 
+de la lumière est 2,25.10<sup>8</sup> m/s. <br>
+Lorsqu'on observe un bâton dans une bassine d'eau on constate que ce bâton semble "cassé" au niveau de l'entrée dans 
+l'eau.<br><br>
+<center><img  src="images/Paille.JPG" alt="Paille.JPG" id="Paille"></center><br>
+La lumière se propage en ligne droite dans les deux milieux (ici l'air et l'eau); au passage du dioptre (surface, que 
+l'on admettra "parfaite", qui sépare deux milieux transparents et homogènes), elle change de direction. Ce phénomène 
+s'appelle <span id="rouge">la réfraction</span>.<br><br>
+On peut calculer le rapport entre la vitesse de la lumière c (c est la célérité de la lumière dans le vide) et la 
+vitesse de la lumière v (v est la célérité de la lumière dans le milieu étudié).<br>
+<center><table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">&nbsp;c<br>&#9473;&#9473;&#9473;</td>
+				<td rowspan="2" style="border:0px; ">&nbsp;&nbsp; =&nbsp;&nbsp;n</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; ">v</td>
+		</tr>
+</table>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+La valeur n obtenue s’appelle l’indice de <span id="rouge">réfraction</span>.</center><br><br>
+</h3>
+<center><p class="consigne"><u>Exercice N°1 :</u> Calculer l’indice de réfraction de la lumière dans l’eau.&nbsp;&nbsp;<rouge>(On donnera le résultat arrondi au centième.)</rouge>
+&nbsp;&nbsp;&nbsp;&nbsp;<br>
+<input value="Correction" onclick="correction1()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_Deviation_lumiere.html#aide_Deviation_lumière_1')" type="button"> 
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form1">
+<center>n =  
+<table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px"><input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);"> x 10 <sup><input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);"></sup><br>&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;</td>
+				<td rowspan="2" style="border:0px; ">&nbsp;&nbsp; =&nbsp;&nbsp;<input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"></td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; "><input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);"> x 10<sup><input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);"></sup></td>
+		</tr>
+</table></center></form><br><br>
+<center><p class="consigne"><u>Exercice N°2 :</u> Calculer la vitesse de propagation de la lumière dans le verre sachant que son indice de réfraction est 1,5.
+&nbsp;&nbsp;&nbsp;&nbsp;<rouge>On respectera majuscules et minuscules.</rouge><br>
+<input value="Correction" onclick="correction2()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_Deviation_lumiere.html#aide_Deviation_lumière_2')" type="button"> 
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form2">
+<center>n =  
+<table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px"><input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);"> <br>&#9473;&#9473;&#9473;</td>
+				
+		</tr>
+		<tr>
+                <td style="border: 0px ; "><input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);"></td>
+		</tr>
+</table>
+&nbsp;&nbsp; et donc v =  
+<table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px"><input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);"> <br>&#9473;&#9473;&#9473;</td>
+				<td rowspan="2" style="border:0px; ">&nbsp;&nbsp; =&nbsp;&nbsp;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; "><input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);"></td>
+		</tr>
+</table>
+<table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px"><input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);"> x 10 <sup><input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);"></sup><br>&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;</td>
+				<td rowspan="2" style="border:0px; ">&nbsp;&nbsp; =&nbsp;&nbsp;<input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);">x 10<sup><input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);"></sup> m/s.</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; "><input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);"> </td>
+		</tr>
+</table></center></form><br><br>
+<div id = "Part2">
+<h2><souligne>II)	Réflexion et réfraction :</souligne></h2>
+</div>
+<h3>
+Lorsqu’un pinceau lumineux (ensemble de rayons) rencontre une surface de séparation entre deux milieux de propagation 
+transparents, deux pinceaux se forment :<br>
+- Un pinceau <span id="rouge">réfléchi</span> qui se propage dans le même milieu que le pinceau <span id="rouge">incident</span> (phénomène de <span id="rouge">réflexion</span>).<br>
+- Un pinceau <span id="rouge">réfracté</span> qui se propage dans le second milieu (phénomène de <span id="rouge">réfraction</span>).<br><br>
+<center><img  src="images/Rayon_lum.JPG" alt="Rayon_lum.JPG" id="Rayon_lum"></center><br>
+</h3>
+<center><p class="consigne"><u>Exercice N°3 :</u> A partir du document précédent, compléter les phrases suivantes :
+&nbsp;&nbsp;&nbsp;&nbsp;<br>
+<input value="Correction" onclick="correction3()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_Deviation_lumiere.html#aide_Deviation_lumière_3')" type="button"> 
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form3">
+IN est <select name = 'ex3'> <option value = 'ex30'></option> <option value = 'ex31'>réfraction</option>
+<option value = 'ex32'>réfléchi</option><option value = 'ex33'>d'incidence</option>
+<option value = 'ex34'>la normale (perpendiculaire)</option><option value = 'ex35'>réfracté</option></select>
+à la surface de séparation.<br>
+L’angle S&#206;N est l’angle <select name = 'ex3'> <option value = 'ex30'></option> <option value = 'ex31'>réfraction</option>
+<option value = 'ex32'>réfléchi</option><option value = 'ex33'>d'incidence</option>
+<option value = 'ex34'>la normale (perpendiculaire)</option><option value = 'ex35'>réfracté</option></select>. <br>
+Le pinceau IR est le pinceau <select name = 'ex3'> <option value = 'ex30'></option> <option value = 'ex31'>réfraction</option>
+<option value = 'ex32'>réfléchi</option><option value = 'ex33'>d'incidence</option>
+<option value = 'ex34'>la normale (perpendiculaire)</option><option value = 'ex35'>réfracté</option></select>.<br>
+Le pinceau IS’ est le pinceau <select name = 'ex3'> <option value = 'ex30'></option> <option value = 'ex31'>réfraction</option>
+<option value = 'ex32'>réfléchi</option><option value = 'ex33'>d'incidence</option>
+<option value = 'ex34'>la normale (perpendiculaire)</option><option value = 'ex35'>réfracté</option></select>.<br>
+L’angle entre la normale et le rayon réfracté est l’angle de <select name = 'ex3'> <option value = 'ex30'></option> <option value = 'ex31'>réfraction</option>
+<option value = 'ex32'>réfléchi</option><option value = 'ex33'>d'incidence</option>
+<option value = 'ex34'>la normale (perpendiculaire)</option><option value = 'ex35'>réfracté</option></select>.
+</form><br>
+</h3>
+<div id = "Part3">
+<h2><souligne>III)	Les lois de la réflexion et de la réfraction :</souligne></h2>
+<h2><souligne2>1)	Les lois de la réflexion :</souligne2></h2>
+<h2><souligne3>a)	Première loi de la réflexion :</souligne3></h2>
+</div>
+<h3>
+<center><img  src="images/Loi_1.JPG" alt="Loi_1.JPG" id="Loi_1"></center><br>
+D’après le document « Réflexion d’un rayon lumineux » de la page précédente, compléter les phrases :<br>
+<u>Première loi de la réflexion :</u> le rayon incident, le rayon <span id="rouge">réfléchi</span> et <span id="rouge">la normale à la surface réfléchissante</span> sont 
+dans un même plan. Ce plan est appelé <span id="rouge">plan d’incidence</span>.<br>
+Il en sera de même pour le rayon réfracté.<br><br>
+<h2><souligne3>b)  Deuxième loi de la réflexion :</souligne3></h2>
+<a href="../TP_N_1_Verifier_les_lois_de_la_reflexion.pdf" title="T.P. N 1 Vérifier les lois de la réflexion:" target="_blank">Voir le T.P. N°1 Vérifier les lois de la réflexion.</a><br><br>
+<h2><souligne2>2)	Les lois de la réfraction :</souligne2></h2>
+<a href="../TP_N_2_Verifier_les_lois_de_la_refraction.pdf" title="T.P. N 2 Vérifier les lois de la réfraction:" target="_blank">Voir le T.P. N°2 Vérifier les lois de la réfraction.</a><br><br>
+<rouge>Conseil: regarde la vidéo ci-dessous par Paul Olivier.</rouge><br>
+<a href="https://www.youtube.com/watch?v=zAIYfuz3GkY" title="Les lois de Snell Descartes  " target="_blank">Vidéo : Les lois de Snell Descartes   : ( 4 min 48 )</a><br><br>
+<h2><souligne2>3)	Réfraction limite :</souligne2></h2>
+Quand un rayon lumineux se propage d’un milieu 1 dans un milieu 2 d’indice plus petit, le rayon lumineux ne subit 
+plus de réfraction dès que l’angle d’incidence <span id="rouge">dépasse</span> une valeur limite i<sub>L</sub> telle que 
+sin i<sub>L</sub>  = <table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">&nbsp;n<sub>2</sub><br>&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; ">n<sub>1</sub></td>
+		</tr>
+</table>. Dans ce cas, le rayon incident est totalement <span id="rouge">réfléchi</span> : c’est le phénomène de <span id="rouge">réflexion totale</span>.<br><br>
+<center><table border="0" cellpadding="5" cellspacing="5" >
+<tr>
+<td align="center"><img  src="images/Ref_tot_1.JPG" alt="Ref_tot_1.JPG" id="Ref_tot_1"></td>
+<td align="center"><img  src="images/Ref_tot_2.JPG" alt="Ref_tot_2.JPG" id="Ref_tot_2"></td>
+</tr>
+<tr>
+<td align="center">L’angle incident i est <span id="rouge">inférieur</span> à l’angle<br>
+d’incidence limite i<sub>L</sub>, on obtient un rayon<br>
+<span id="rouge">réfracté</span>.
+</td>
+<td align="center">L’angle incident i est <span id="rouge">supérieur</span> à l’angle<br>
+d’incidence limite i<sub>L</sub>, on obtient un rayon<br>
+<span id="rouge">réfléchi</span>.
+</td>
+</tr>
+</table></center><br>
+<a href="../TP_N_3_Angle_limite_de_refraction.pdf" title="T.P. N 3 Angle limite de réfraction:" target="_blank">Voir le T.P. N°3 Angle limite de réfraction.</a><br><br>
+Ces lois ont été mises en évidence par Descartes <img  src="images/Descartes.JPG" alt="Descartes.JPG" id="Descartes"><br><br>
+<rouge>Conseil: regarde la vidéo ci-dessous par Gérard MOREAU.</rouge><br>
+<a href="https://www.youtube.com/watch?v=npg_sXUCJWc" title="Réflexion et réfraction  " target="_blank">Vidéo : Réflexion et réfraction  : ( 7 min 35 )</a><br><br>
+<u>Application :</u> la fibre optique.<br><br>
+La fibre optique est un guide d’ondes qui exploite les propriétés de réfraction de la lumière. Elle est habituellement 
+constituée d'un cœur entouré d'une gaine. Le cœur de la fibre a un indice de réfraction légèrement plus élevé 
+(différence de quelques millièmes) que la gaine et peut donc confiner la lumière qui se trouve entièrement réfléchie 
+de multiples fois à l'interface entre les deux matériaux (en raison du phénomène de réflexion totale interne). 
+L’ensemble est généralement recouvert d’une gaine plastique de protection.<br><br>
+<center><img  src="images/Fibre.JPG" alt="Fibre.JPG" id="Fibre"></center><br>
+Lorsqu'un rayon lumineux entre dans une fibre optique à l'une de ses extrémités avec un angle adéquat, il subit de 
+multiples réflexions totales internes. Ce rayon se propage alors jusqu'à l'autre extrémité de la fibre optique sans 
+perte, en empruntant un parcours en zigzag. La propagation de la lumière dans la fibre peut se faire avec très peu de 
+pertes même lorsque la fibre est courbée.<br><br>
+<center><img  src="images/Fibre2.JPG" alt="Fibre2.JPG" id="Fibre2"></center><br>
+Dans la fibre optique, des signaux électriques sont convertis en signaux optiques. On peut convertir des signaux 
+électriques en signaux optiques au moyen d'un transceiver Ethernet. <br>
+Le transceiver optique a pour fonction de convertir des impulsions électriques en signaux optiques véhiculés au cœur 
+de la fibre. A l'intérieur des deux transceivers partenaires, les signaux électriques seront traduits en impulsions 
+optiques par une LED et lus par un phototransistor ou une photodiode.<br><br> 
+<center><img  src="images/Transceivers.JPG" alt="Transceivers.JPG" id="Transceivers"></center><br>
+Ils existent plusieurs types de fibres optiques<br>
+-	Les fibres à saut d’indice sont constituées d’un cœur entouré d’une gaine ; l’indice de réfraction du cœur de 
+la fibre est plus élevé que celui de la gaine.<br><br>
+<center><img  src="images/Saut_indice.JPG" alt="Saut_indice.JPG" id="Saut_indice"><br>
+Propagation d'un rayon lumineux dans une fibre à saut d'indice.</center><br>
+-	Les fibres à gradient d’indice sont constituées d’un cœur dont l’indice de réfraction diminue si l’on s’éloigne 
+de son axe. Le rayon lumineux suit une trajectoire courbe.<br><br>
+<center><img  src="images/Gradient_indice.JPG" alt="Gradient_indice.JPG" id="Gradient_indice"><br>
+Propagation d'un rayon lumineux dans une fibre à gradient d'indice.</center><br><br>
+<rouge>Conseil: regarde la vidéo ci-dessous par Rosace Fibre.</rouge><br>
+<a href="https://www.youtube.com/watch?v=niZqxwDgz_Y" title="Qu'est-ce que la fibre optique ? " target="_blank">Vidéo : Qu'est-ce que la fibre optique ? ( 2 min 08 )</a><br><br>
+</h3>
+<div id = "Part4">
+<h2><souligne>IV)	Exercices :</souligne></h2>
+</div>
+<h3>
+<h2><souligne3>Exercice N°1 : </souligne3></h2>
+Un rayon lumineux passe de l’air dans l’eau, il arrive avec un rayon incident de 60°.<br>
+Calculer la valeur de l’angle de réfraction arrondi à l’unité (utiliser : n<sub>1</sub>.sin i<sub>1</sub> = n<sub>2</sub>.sin i<sub>2</sub>).<br>
+On donne n<sub>air</sub> = 1 et n<sub>eau</sub> = 1,33.
+<center><p class="consigne">Pour faire l'exercice, compléter les cases suivantes:
+&nbsp;&nbsp;&nbsp;&nbsp;<br>
+<input value="Correction" onclick="correction4()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_Deviation_lumiere.html#aide_Deviation_lumière_4')" type="button"> 
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form4">
+<center>
+n<sub>1</sub>.sin i<sub>1</sub> = n<sub>2</sub>.sin i<sub>2</sub>.<br><br>
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);"> x sin(<input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);">) =
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);"> x sin i<sub>2</sub><br><br>
+<table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">&nbsp;sin(<input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);">)<br>&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; "><input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);"></td>
+		</tr>
+</table> = sin i<sub>2</sub><br><br>
+sin i<sub>2</sub> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);">
+&nbsp;&nbsp;&nbsp;&nbsp;<rouge>(Arrondir cette valeur au millième)</rouge><br><br>
+i<sub>2</sub> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);">° 
+<rouge>(Arrondir cette valeur à l'unité)</rouge>
+</center></form><br><br>
+<h2><souligne3>Exercice N°2 : </souligne3></h2>
+Un rayon lumineux passe de l’eau dans l’air, il arrive avec un rayon incident de 43°.<br>
+Calculer l’angle limite de réfraction arrondi à l’unité.  (Utiliser sin i<sub>L</sub> = 
+<table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">&nbsp;n<sub>2</sub><br>&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; ">n<sub>1</sub></td>
+		</tr>
+</table>.)<br>
+On donne n<sub>air</sub> = 1 et n<sub>eau</sub> = 1,33.
+<center><p class="consigne">Pour faire l'exercice, compléter les cases suivantes:
+&nbsp;&nbsp;&nbsp;&nbsp;<br>
+<input value="Correction" onclick="correction5()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_Deviation_lumiere.html#aide_Deviation_lumière_5')" type="button"> 
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form5">
+<center>
+sin i<sub>L</sub> = 
+<table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">&nbsp;n<sub>2</sub><br>&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; ">n<sub>1</sub></td>
+		</tr>
+</table>.<br><br>
+sin i<sub>L</sub> = <table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px"><td style="border: 0px ; "><input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);"><br>&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; "><td style="border: 0px ; "><input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);"></td>
+		</tr>
+</table><br><br>
+sin i<sub>L</sub> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"> 
+<rouge>(Arrondir cette valeur au millième)</rouge><br><br>
+i<sub>L</sub> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="4" size="4"onkeyup="noVirgule(this);">° 
+<rouge>(Arrondir cette valeur à l'unité)</rouge><br><br>
+Ce rayon est-il réfracté ? Pourquoi ?  <select name = 'ex4'> <option value = 'ex40'></option> <option value = 'ex41'>On ne peut pas répondre à cette quetion.</option>
+<option value = 'ex42'>Oui puisque le rayon incident  i < i<sub>L</sub></option><option value = 'ex43'>Non puisque le rayon incident  i > i<sub>L</sub></option></select>
+</center></form><br><br>
+<rouge>Conseil: regarde la vidéo ci-dessous par Paul Olivier.</rouge><br>
+<a href="https://www.youtube.com/watch?v=-NpImg4Xv_E" title="Résoudre un exercice sur la réfraction de la lumière " target="_blank">Vidéo : Résoudre un exercice sur la réfraction de la lumière:( 6 min 26 )</a><br><br>
+
+
+
+
+
+<br><br><br><br><br>
+</body>
+</html>

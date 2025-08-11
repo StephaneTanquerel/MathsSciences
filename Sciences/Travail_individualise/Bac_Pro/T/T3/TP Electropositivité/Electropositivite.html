@@ -1,0 +1,867 @@
+﻿<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html lang="fr">
+<?xml version="1.0" encoding="utf-8"?> 
+<head>
+ <meta charset="utf-8" />
+        <link rel="stylesheet" href="http://lplagrangemaths.free.fr/Sciences/Travail_individualise/Bac_Pro/T/T3/TP%20Electropositivit%E9/Styleelectro.css" />
+  <title>Classement électrochimique des métaux</title>
+
+  <script type="text/javascript">
+  
+  
+  function OnDragStart (target, evt)
+    {
+      evt.dataTransfer.effectAllowed = "copy";
+      evt.dataTransfer.setData("IdElement", target.id);
+      return false;
+    } 
+    function OnDropTarget (target, evt) {
+      var id = evt.dataTransfer.getData("IdElement");
+      evt.dataTransfer.dropEffect = "copy";
+      target.replaceChild(document.getElementById(id).cloneNode(true), target.childNodes[0]);
+      evt.preventDefault();
+      return false;  
+    }
+    function OnDropTargetOutils (target, evt){
+    	var image = new Image();
+    	image.src = localStorage.getItem('SrcCarte');
+    	image.id = localStorage.getItem('IdCarte');
+     	target.replaceChild(image, target.childNodes[0]);
+      	evt.preventDefault();
+      	return false;  
+    } 
+  
+function OuvrirFenetre(page) 
+	{
+	window.open(page,"popup","scrollbars=yes,left=50,width=400,height=500,");
+	}
+function fermer() { 
+	opener=self; 
+	self.close(); 
+	} 
+  
+function FuncBtnOver(Btn){
+if (Btn.className != 'FuncButtonDown'){Btn.className = 'FuncButtonUp';}
+}
+function FuncBtnOut(Btn){
+Btn.className = 'FuncButton';
+}
+function FuncBtnDown(Btn){
+Btn.className = 'FuncButtonDown';
+}
+
+function correction_clas(){
+		var ReponseA = document.getElementById("ReponseA").childNodes[0].id;
+		var ReponseB = document.getElementById("ReponseB").childNodes[0].id;
+		var ReponseC = document.getElementById("ReponseC").childNodes[0].id;
+		var ReponseD = document.getElementById("ReponseD").childNodes[0].id;
+		var ReponseE = document.getElementById("ReponseE").childNodes[0].id;
+		var ReponseF = document.getElementById("ReponseF").childNodes[0].id;
+		var ReponseG = document.getElementById("ReponseG").childNodes[0].id;
+		if((ReponseA == "Hg") && (ReponseB == "Ag") && (ReponseC == "Cu") && (ReponseD == "H") && (ReponseE == "Fe")
+		 && (ReponseF == "Zn") && (ReponseG == "Al")){
+			alert("Bien, votre classement est correct.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+
+function correction_tableau(){
+		if ((FeFe.checked==false) && (FeCu.checked==false) && (FeZn.checked==true) && 
+		(FeAg.checked==false) && (FeAl.checked==true) &&
+		(CuFe.checked==true) && (CuCu.checked==false) && (CuZn.checked==true) && 
+		(CuAg.checked==false) && (CuAl.checked==true) &&
+		(ZnFe.checked==false) && (ZnCu.checked==false) && (ZnZn.checked==false) && 
+		(ZnAg.checked==false) && (ZnAl.checked==true) &&
+		(AgFe.checked==true) && (AgCu.checked==true) && (AgZn.checked==true) && 
+		(AgAg.checked==false) && (AgAl.checked==true) &&
+		(HgFe.checked==true) && (HgCu.checked==true) && (HgZn.checked==true) && 
+		(HgAg.checked==true) && (HgAl.checked==true) &&
+		(HFe.checked==true) && (HCu.checked==false) && (HZn.checked==true) && 
+		(HAg.checked==false) && (HAl.checked==true)){
+			alert("Bien, l'expérience est réussie.");}	
+		else{alert("Faux, un ou plusieurs résultats paraissent faux...")}
+		}			
+function cache_mot()
+{
+for (i=0;i<11;i++)
+{
+var elmt = document.querySelectorAll("#rouge")[i];
+elmt.style.backgroundColor = "yellow";
+elmt.style.color = "yellow";
+}
+} 
+	
+function affiche_mot()
+{
+for (i=0;i<11;i++)
+{
+var elmt = document.querySelectorAll("#rouge")[i];
+elmt.style.backgroundColor = "yellow";
+elmt.style.color = "red";
+}
+} 
+
+function cache()
+{
+	lame = "vide";
+	sol = "vide";
+	LiquideT0.style.display = "none";
+	LiquideT1.style.display = "none";
+	LiquideT2.style.display = "none";
+	LiquideT3.style.display = "none";
+	LiquideT4.style.display = "none";
+	LiquideT5.style.display = "none";
+	LameAl.style.display = "none";
+	LameFe.style.display = "none";
+	LameCu.style.display = "none";
+	LameZn.style.display = "none";
+	LameAg.style.display = "none";
+	reactAl.style.display = "none";
+	reactFe.style.display = "none";
+	reactAg.style.display = "none";
+	reactCu.style.display = "none";
+	reactZn.style.display = "none";
+	reactAlHCl.style.display = "none";
+	reactFeHCl.style.display = "none";
+	reactZnHCl.style.display = "none";
+}
+
+
+  </script>
+  
+</head>
+<body onload="cache();">
+
+<header>Oxydoréduction - Classement électrochimique des métaux
+<h1>Auteur: Daniel GENELLE &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(Optimisé pour Mozilla Firefox.)&nbsp;&nbsp;
+	<div id="fermer"><input value="Fermer cette feuille de T.P." onclick="window.close()"  type="button"></div>
+	</div></h1 >
+</header>
+
+<center><p class="consigne">Pour pouvoir lire les mots de vocabulaire cachés (fond jaune), il suffit de passer la souris sur le mot.<br>
+</center></p>
+<h2> <souligne> I) Objectif:</souligne> </h2>
+<h3> L'objectif de ce T.P. est de classer les métaux en fonction de leur <span id="rouge">électropositivité croissante</span>. On introduira 
+l'élément hydrogène dans ce classement.
+
+</h3>
+<h2><souligne>II) Matériel:</souligne></h2>
+<center><table >
+	<caption>Matériel</caption>
+	<tr>
+	<td>1 bécher <br>
+1 pissette contenant de l’eau distillée<br>
+1 chiffon<br>
+<souligne>Solutions :</souligne> Sulfate de cuivre II<br>
+                  Sulfate de fer II<br>
+                  Sulfate de zinc<br>
+                  Nitrate d’argent<br>
+</td>
+	<td>						 Nitrate de mercure II<br>
+                                Acide chlorhydrique<br>
+<souligne>Différentes lames :</souligne>  Lame de fer<br>
+                                 Lame de cuivre<br>
+                                 Lame de zinc<br>
+                                 Lame d’argent<br>
+                                 Lame d’aluminium<br>
+</td>
+	</tr>
+	</table>
+	</center>
+
+<h2><souligne>III) Données:</souligne></h2>
+<h3>
+Une oxydoréduction se traduit par un transfert <span id="rouge">d'électrons</span>. Dans ce transfert, un atome cède un ou plusieurs <span id="rouge">électrons</span>, 
+il devient un <span id="rouge">ion positif</span>, on dit qu'il a été <span id="rouge">oxydé</span>. Ces électrons sont captés par un ion en solution, cet ion redevient 
+atome et se dépose sur l’élément dont sont issus les électrons. On dit  qu'il a été <span id="rouge">réduit</span>.  
+Cette réaction ne peut avoir lieu que si <span id="rouge">l'électropositivité</span> de l'élément qui perd ses électrons est 
+<span id="rouge">plus grande</span>  que celle de l'élément qui les gagne.
+
+<h2><souligne>IV) Protocole expérimental:</souligne></h2>
+<h3>
+L'expérience consiste à mettre dans un bécher une solution ionique et à y introduire une lame de métal. 
+Lorsque ce métal est plus <span id="rouge">électropositif</span> que l'élément correspondant à l'ion en solution, celui-ci capte les  
+électrons arrachés à ce métal. Cette réaction est visible puisque celui-ci redevient <span id="rouge">solide, ou gazeux</span> 
+dans le cas de l'hydrogène.
+</h3>
+<h2><souligne>V) Observation:</souligne></h2>
+<h3>
+On effectue plusieurs fois l’expérience en introduisant chaque lame dans toutes les solutions. 
+(Attention : la simulation informatique donne des résultats presque instantanément, une durée de réaction plus 
+ou moins longue est parfois nécessaire pour l’observation d’un résultat.) <br> 
+Lorsqu’il y a réaction, on coche la case correspondante à la lame et à la solution. 
+Lorsque toutes les manipulations sont terminées, on procédera au classement des éléments métalliques par 
+électropositivité croissante. Pour cela on tiendra compte du phénomène suivant :<br>
+<rouge>Lorsqu’un élément A se dépose sur un élément B ou qu’il réagit avec cet élément B, c’est que 
+l’électropositivité de cet élément B est plus grande. En effet, l’élément B cède plus facilement ses électrons que 
+l’élément A.</rouge>
+</h3>
+<h2><souligne>VI) Expérience et résultats:</souligne></h2>
+<center><p class="consigne"> Pour réaliser l'expérience, il suffit de cliquer sur la bouteille contenant la solution ionique, puis de sélectionner le type de lame
+que l'on souhaite y ajouter et de cliquer sur la lame. Le résultat de l'expérience est visuel.
+</p></center>
+<center>
+<svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="990" height ="550" style ="border :1px solid black" > 
+
+<path d="M30,160 h960 l-20,70 h-960 l20,-70 M10,230 v20 h960 v-20 M970,250 l20,-70 v-20 l-20,70 v20" class="support" />
+<g id="flaconT0" class ="FuncButton">
+<path d="M80,70 Q80,85 50,100 v100 h100 v-100 Q120,85 120,70 v-20 h-40 v20 z" class ="flacon"/>
+<path d="M80,70 h40 v-20 h-40 z" class ="bouchon" />
+<path d="M50,120 h100 v50 h-100 z" class ="etiquette" />
+<text class = "ligne1 debut" x="60" y="140">Sulfate de</text> 
+<text class = "ligne1 debut" x="75" y="160">Fe II</text>
+<path d="M50,120 h100 v50 h-100 z" class ="etiquettesup" />
+<animateMotion begin="flaconT0.click" repeatCount="1" dur="1s"  path = "M300,200 v40 " rotate="auto" />
+</g>
+<g id="flaconT1" class ="FuncButton">
+<path d="M230,70 Q230,85 200,100 v100 h100 v-100 Q270,85 270,70 v-20 h-40 v20 h40" class ="flacon1"/>
+<path d="M230,70 h40 v-20 h-40 v20 " class ="bouchon" />
+<path d="M200,120 h100 v50 h-100 v-50" class ="etiquette" />
+<text class = "ligne2 debut" x="210" y="140">Sulfate de</text> 
+<text class = "ligne2 debut" x="225" y="160">Cu II</text>
+<path d="M200,120 h100 v50 h-100 v-50" class ="etiquettesup" />
+<animateMotion begin="flaconT1.click" repeatCount="1" dur="1s"  path = "M300,50 v40 " rotate="auto" />
+</g>
+<g id="flaconT2" class ="FuncButton">
+<path d="M380,70 Q380,85 350,100 v100 h100 v-100 Q420,85 420,70 v-20 h-40 v20 h40" class ="flacon2"/>
+<path d="M380,70 h40 v-20 h-40 v20" class ="bouchon" />
+<path d="M350,120 h100 v50 h-100 v-50" class ="etiquette" />
+<text class = "ligne1 debut" x="360" y="140">Sulfate de</text> 
+<text class = "ligne2 debut" x="385" y="160">Zn</text>
+<path d="M350,120 h100 v50 h-100 v-50" class ="etiquettesup" />
+<animateMotion begin="flaconT2.click" repeatCount="1" dur="1s"  path = "M330,-120 v40 " rotate="auto" />
+</g>
+
+<g id="flaconT3" class ="FuncButton">
+<path d="M530,70 Q530,85 500,100 v100 h100 v-100 Q570,85 570,70 v-20 h-40 v20 h40" class ="flacon3"/>
+<path d="M530,70 h40 v-20 h-40 v20" class ="bouchon" />
+<path d="M500,120 h100 v50 h-100 v-50" class ="etiquette" />
+<text class = "ligne1 debut" x="520" y="140">Nitrate</text> 
+<text class = "ligne2 debut" x="535" y="160">d'Ag</text>
+<path d="M500,120 h100 v50 h-100 v-50" class ="etiquettesup" />
+<animateMotion begin="flaconT3.click" repeatCount="1" dur="1s"  path = "M330,-270 v40 " rotate="auto" />
+</g>
+<g id="flaconT4" class ="FuncButton">
+<path d="M680,70 Q680,85 650,100 v100 h100 v-100 Q720,85 720,70 v-20 h-40 v20 h40" class ="flacon4"/>
+<path d="M680,70 h40 v-20 h-40 v20" class ="bouchon" />
+<path d="M650,120 h100 v50 h-100 v-50" class ="etiquette" />
+<text class = "ligne1 debut" x="660" y="140">Nitrate de</text> 
+<text class = "ligne2 debut" x="660" y="160">Mercure II</text>
+<path d="M650,120 h100 v50 h-100 v-50" class ="etiquettesup" />
+<animateMotion begin="flaconT4.click" repeatCount="1" dur="1s"  path = "M330,-420 v40 " rotate="auto" /></g>
+<g id="flaconT5" class ="FuncButton">
+<path d="M830,70 Q830,85 800,100 v100 h100 v-100 Q870,85 870,70 v-20 h-40 v20 h40" class ="flacon5"/>
+<path d="M830,70 h40 v-20 h-40 v20" class ="bouchon" />
+<path d="M800,120 h100 v50 h-100 v-50" class ="etiquette" />
+<text class = "ligne1 debut" x="820" y="140">Acide</text> 
+<text class = "ligne2 debut" x="803" y="160">Chlohydrique</text>
+<path d="M800,120 h100 v50 h-100 v-50" class ="etiquettesup" />
+<animateMotion begin="flaconT5.click" repeatCount="1" dur="1s"  path = "M330,-570 v40 " rotate="auto" /></g>
+</g>
+<g id="becherT">
+<path d="M230,500 v-100 l-20,-20 h120 v120 h-100" class ="becher"/>
+<path d="M210,380 Q280,360 330,380 Q280,400 210,380" class ="fondhaut"/>
+<path d="M230,500 Q280,480 330,500 Q280,520 230,500" class ="fondbas"/>
+</g>
+<g id="LiquideT0">
+<path d="M230,500 v-50 h100 v50 " class ="liquide"/>
+<path d="M230,450 Q280,430 330,450 Q280,470 230,450" class ="liquide"/>
+<path d="M230,500 Q280,480 330,500 Q280,520 230,500" class ="liquide"/>
+</g>
+<g id="LiquideT1">
+<path d="M230,500 v-50 h100 v50 " class ="liquide1"/>
+<path d="M230,450 Q280,430 330,450 Q280,470 230,450" class ="liquide1"/>
+<path d="M230,500 Q280,480 330,500 Q280,520 230,500" class ="liquide1"/>
+</g>
+<g id="LiquideT2">
+<path d="M230,500 v-50 h100 v50 " class ="liquide2"/>
+<path d="M230,450 Q280,430 330,450 Q280,470 230,450" class ="liquide2"/>
+<path d="M230,500 Q280,480 330,500 Q280,520 230,500" class ="liquide2"/>
+</g>
+<g id="LiquideT3">
+<path d="M230,500 v-50 h100 v50 " class ="liquide3"/>
+<path d="M230,450 Q280,430 330,450 Q280,470 230,450" class ="liquide3"/>
+<path d="M230,500 Q280,480 330,500 Q280,520 230,500" class ="liquide3"/>
+</g>
+<g id="LiquideT4">
+<path d="M230,500 v-50 h100 v50 " class ="liquide4"/>
+<path d="M230,450 Q280,430 330,450 Q280,470 230,450" class ="liquide4"/>
+<path d="M230,500 Q280,480 330,500 Q280,520 230,500" class ="liquide4"/>
+</g>
+<g id="LiquideT5">
+<path d="M230,500 v-50 h100 v50 " class ="liquide5"/>
+<path d="M230,450 Q280,430 330,450 Q280,470 230,450" class ="liquide5"/>
+<path d="M230,500 Q280,480 330,500 Q280,520 230,500" class ="liquide5"/>
+</g>
+<g id="sup_lames">
+<path d="M360,500 Q460,480 560,500 v -100 Q460,380 360,400 v 100 z" class ="sup_lames"/>
+</g>
+
+<g id="LameAl" class ="FuncButton">
+<path d="M430,450 h40 l 20,-150 h-40 z " class ="lameAl"/>
+<text class = "ligne1 debut" x="460" y="330">Al</text> 
+<animateTransform attributeName="transform" type="translate" attributeType="auto" from="0,0" to="-170,-100" begin="LameAlorigine.click" dur="1s" repeatCount="1" fill="freeze"  id="mvtlameAl"/>
+<animateTransform attributeName="transform" type="translate" attributeType="auto" from="-170,-100" to="-170,50" begin="mvtlameAl.end" dur="1s" repeatCount="1" fill="freeze"  />
+</g>
+<g = id="reactAl">
+<path d="M260,500 h40 l 6,-40 h-40 z " class ="reacAl"/>
+</g>
+<g id="LameAlorigine" class ="FuncButton">
+<path d="M430,450 h40 l 20,-150 h-40 z " class ="lameAl"/>
+<text class = "ligne1 debut" x="460" y="330">Al</text> 
+</g>
+<g id="LameFe" class ="FuncButton">
+<path d="M400,500 h40 l 20,-150 h-40 z " class ="lameFe"/>
+<text class = "ligne1 debut" x="430" y="380">Fe</text> 
+<animateTransform attributeName="transform" type="translate" attributeType="auto" from="0,0" to="-150,-140" begin="LameFeorigine.click" dur="1s" repeatCount="1" fill="freeze"  id="mvtlameFe"/>
+<animateTransform attributeName="transform" type="translate" attributeType="auto" from="-150,-140" to="-150,0" begin="mvtlameFe.end" dur="1s" repeatCount="1" fill="freeze"  />
+</g>
+<g = id="reactFe">
+<path d="M250,500 h40 l 6,-40 h-40 z " class ="reacAl"/>
+</g>
+
+<g id="LameFeorigine" class ="FuncButton">
+<path d="M400,500 h40 l 20,-150 h-40 z " class ="lameFe"/>
+<text class = "ligne1 debut" x="430" y="380">Fe</text> 
+</g>
+<g id="LameCu" class ="FuncButton">
+<path d="M390,500 h40 l -20,-150 h-40 z " class ="lameCu"/>
+<text class = "ligne1 debut" x="385" y="380">Cu</text> 
+<animateTransform attributeName="transform" type="translate" attributeType="auto" from="0,0" to="-120,-140" begin="LameCuorigine.click" dur="1s" repeatCount="1" fill="freeze"  id="mvtlameCu"/>
+<animateTransform attributeName="transform" type="translate" attributeType="auto" from="-120,-140" to="-120,0" begin="mvtlameCu.end" dur="1s" repeatCount="1" fill="freeze"  />
+</g>
+<g = id="reactCu">
+<path d="M270,500 h40 l -6,-40 h-40 z " class ="reacAl"/>
+</g>
+<g id="LameCuorigine" class ="FuncButton">
+<path d="M390,500 h40 l -20,-150 h-40 z " class ="lameCu"/>
+<text class = "ligne1 debut" x="385" y="380">Cu</text> 
+</g>
+<g id="LameZn" class ="FuncButton">
+<path d="M480,500 h40 l -20,-150 h-40 z " class ="lameZn"/>
+<text class = "ligne1 debut" x="475" y="380">Zn</text> 
+<animateTransform attributeName="transform" type="translate" attributeType="auto" from="0,0" to="-210,-140" begin="LameZnorigine.click" dur="1s" repeatCount="1" fill="freeze"  id="mvtlameZn"/>
+<animateTransform attributeName="transform" type="translate" attributeType="auto" from="-210,-140" to="-210,0" begin="mvtlameZn.end" dur="1s" repeatCount="1" fill="freeze"  />
+</g>
+<g = id="reactZn">
+<path d="M270,500 h40 l -6,-40 h-40 z " class ="reacAl"/>
+</g>
+<g id="LameZnorigine" class ="FuncButton">
+<path d="M480,500 h40 l -20,-150 h-40 z " class ="lameZn"/>
+<text class = "ligne1 debut" x="475" y="380">Zn</text> 
+</g>
+<g id="LameAg" class ="FuncButton">
+<path d="M490,500 h40 l 20,-150 h-40 z " class ="lameAg"/>
+<text class = "ligne1 debut" x="515" y="380">Ag</text> 
+<animateTransform attributeName="transform" type="translate" attributeType="auto" from="0,0" to="-220,-140" begin="LameAgorigine.click" dur="1s" repeatCount="1" fill="freeze"  id="mvtlameAg"/>
+<animateTransform attributeName="transform" type="translate" attributeType="auto" from="-220,-140" to="-220,0" begin="mvtlameAg.end" dur="1s" repeatCount="1" fill="freeze"  />
+</g>
+<g = id="reactAg">
+<path d="M270,500 h40 l 6,-40 h-40 z " class ="reacAl"/>
+</g>
+<g id="LameAgorigine" class ="FuncButton">
+<path d="M490,500 h40 l 20,-150 h-40 z " class ="lameAg"/>
+<text class = "ligne1 debut" x="515" y="380">Ag</text> 
+</g>
+<g = id="reactAlHCl">
+<path d="M265,460 h40 " class ="reacAl"/>
+<circle cx="270" cy="470" r="5" style = "stroke : navy ; stroke-width : 1px ; fill : aqua ;filter : blur(2px); " class = "reacHCla"  />
+<circle cx="280" cy="470" r="5" style = "stroke : navy ; stroke-width : 1px ; fill : aqua ;filter : blur(2px);" class = "reacHClb"  />
+<circle cx="290" cy="470" r="5" style = "stroke : navy ; stroke-width : 1px ; fill : aqua ; filter : blur(2px); " class = "reacHClc" />
+<circle cx="300" cy="470" r="5" style = "stroke : navy ; stroke-width : 1px ; fill : aqua ;filter : blur(2px); " class = "reacHCla" />
+<circle cx="270" cy="480" r="5" style = "stroke : navy ; stroke-width : 1px ; fill : aqua ;filter : blur(2px); " class = "reacHClb" />
+<circle cx="280" cy="480" r="5" style = "stroke : navy ; stroke-width : 1px ; fill : aqua ;filter : blur(2px); " class = "reacHClc" />
+<circle cx="290" cy="480" r="5" style = "stroke : navy ; stroke-width : 1px ; fill : aqua ;filter : blur(2px); " class = "reacHCla"/>
+<circle cx="300" cy="480" r="5" style = "stroke : navy ; stroke-width : 1px ; fill : aqua ;filter : blur(2px); " class = "reacHClb" />
+<circle cx="270" cy="490" r="5" style = "stroke : navy ; stroke-width : 1px ; fill : aqua ;filter : blur(2px); " class = "reacHClc" />
+<circle cx="280" cy="490" r="5" style = "stroke : navy ; stroke-width : 1px ; fill : aqua ;filter : blur(2px); " class = "reacHCla" />
+<circle cx="290" cy="490" r="5" style = "stroke : navy ; stroke-width : 1px ; fill : aqua ;filter : blur(2px); " class = "reacHClb"/>
+<circle cx="300" cy="490" r="5" style = "stroke : navy ; stroke-width : 1px ; fill : aqua ;filter : blur(2px); " class = "reacHClc" />
+</g>
+<g = id="reactFeHCl">
+<path d="M255,460 h40 " class ="reacAl"/>
+<circle cx="260" cy="470" r="5" style = "stroke : navy ; stroke-width : 1px ; fill : aqua ;filter : blur(2px); " class = "reacHCla"  />
+<circle cx="270" cy="470" r="5" style = "stroke : navy ; stroke-width : 1px ; fill : aqua ;filter : blur(2px);" class = "reacHClb"  />
+<circle cx="280" cy="470" r="5" style = "stroke : navy ; stroke-width : 1px ; fill : aqua ; filter : blur(2px); " class = "reacHClc" />
+<circle cx="290" cy="470" r="5" style = "stroke : navy ; stroke-width : 1px ; fill : aqua ;filter : blur(2px); " class = "reacHCla" />
+<circle cx="260" cy="480" r="5" style = "stroke : navy ; stroke-width : 1px ; fill : aqua ;filter : blur(2px); " class = "reacHClb" />
+<circle cx="270" cy="480" r="5" style = "stroke : navy ; stroke-width : 1px ; fill : aqua ;filter : blur(2px); " class = "reacHClc" />
+<circle cx="280" cy="480" r="5" style = "stroke : navy ; stroke-width : 1px ; fill : aqua ;filter : blur(2px); " class = "reacHCla"/>
+<circle cx="290" cy="480" r="5" style = "stroke : navy ; stroke-width : 1px ; fill : aqua ;filter : blur(2px); " class = "reacHClb" />
+<circle cx="260" cy="490" r="5" style = "stroke : navy ; stroke-width : 1px ; fill : aqua ;filter : blur(2px); " class = "reacHClc" />
+<circle cx="270" cy="490" r="5" style = "stroke : navy ; stroke-width : 1px ; fill : aqua ;filter : blur(2px); " class = "reacHCla" />
+<circle cx="280" cy="490" r="5" style = "stroke : navy ; stroke-width : 1px ; fill : aqua ;filter : blur(2px); " class = "reacHClb"/>
+<circle cx="290" cy="490" r="5" style = "stroke : navy ; stroke-width : 1px ; fill : aqua ;filter : blur(2px); " class = "reacHClc" />
+</g>
+<g = id="reactZnHCl">
+<path d="M265,460 h40 " class ="reacAl"/>
+<circle cx="270" cy="470" r="5" style = "stroke : navy ; stroke-width : 1px ; fill : aqua ;filter : blur(2px); " class = "reacHCla"  />
+<circle cx="280" cy="470" r="5" style = "stroke : navy ; stroke-width : 1px ; fill : aqua ;filter : blur(2px);" class = "reacHClb"  />
+<circle cx="290" cy="470" r="5" style = "stroke : navy ; stroke-width : 1px ; fill : aqua ; filter : blur(2px); " class = "reacHClc" />
+<circle cx="300" cy="470" r="5" style = "stroke : navy ; stroke-width : 1px ; fill : aqua ;filter : blur(2px); " class = "reacHCla" />
+<circle cx="270" cy="480" r="5" style = "stroke : navy ; stroke-width : 1px ; fill : aqua ;filter : blur(2px); " class = "reacHClb" />
+<circle cx="280" cy="480" r="5" style = "stroke : navy ; stroke-width : 1px ; fill : aqua ;filter : blur(2px); " class = "reacHClc" />
+<circle cx="290" cy="480" r="5" style = "stroke : navy ; stroke-width : 1px ; fill : aqua ;filter : blur(2px); " class = "reacHCla"/>
+<circle cx="300" cy="480" r="5" style = "stroke : navy ; stroke-width : 1px ; fill : aqua ;filter : blur(2px); " class = "reacHClb" />
+<circle cx="270" cy="490" r="5" style = "stroke : navy ; stroke-width : 1px ; fill : aqua ;filter : blur(2px); " class = "reacHClc" />
+<circle cx="280" cy="490" r="5" style = "stroke : navy ; stroke-width : 1px ; fill : aqua ;filter : blur(2px); " class = "reacHCla" />
+<circle cx="290" cy="490" r="5" style = "stroke : navy ; stroke-width : 1px ; fill : aqua ;filter : blur(2px); " class = "reacHClb"/>
+<circle cx="300" cy="490" r="5" style = "stroke : navy ; stroke-width : 1px ; fill : aqua ;filter : blur(2px); " class = "reacHClc" />
+</g>
+<g id="sup_lames">
+<path d="M360,500 Q460,520 560,500 v -100 Q460,420 360,400 v 100 z" class ="sup_lames"/>
+</g>
+<g id="vider" class ="FuncButton">
+
+<path d="M30,500 h150 v -30 h-150 v 30z " class ="lameAg"/>
+<text class = "ligne1 debut" x="40" y="490">Vider le bécher</text> 
+<path d="M30,500 h150 v -30 h-150 v 30z " class ="Butvider"/>
+</g>
+
+</svg><br>
+
+</center>
+
+<h3><u>Résultats: </u>Lorsqu'il y a réaction et que des atomes se déposent sur la lame ou qu'un dégagement gazeux se 
+produit dans le cas de l'oxygène, il convient de cocher la case correspondante à la réaction.
+</h3>
+
+<form name="form1">
+<center><table>
+	<caption>&nbsp;&nbsp;&nbsp;Résultats&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <input value="Correction du tableau" onclick="correction_tableau()" type="button"></caption>
+	<tbody>
+	<tr>
+	<th><tdroit>Lames</tdroit><br><br><tgauche>Solutions</tgauche></th>
+	<th>Lame de fer</th> 
+	<th>Lame de cuivre</th>
+	<th>Lame de zinc</th>
+	<th>Lame d'argent</th>
+	<th>Lame d'aluminium</th>
+	</tr>
+	<tr>
+	<th>Sulfate de fer II<br>Fe<sup>++</sup></th>
+	<td><input name="FeFe" type="checkbox" id="FeFe"></td>
+	<td><input name="FeCu" type="checkbox" id="FeCu"></td>
+	<td><input name="FeZn" type="checkbox" id="FeZn"></td>
+	<td><input name="FeAg" type="checkbox" id="FeAg"></td>
+	<td><input name="FeAl" type="checkbox" id="FeAl"></td>
+	</tr>
+	<tr>
+	<th>Sulfate de cuivre II<br>Cu<sup>++</sup></th>
+	<td><input name="CuFe" type="checkbox" id="CuFe"></td>
+	<td><input name="CuCu" type="checkbox" id="CuCu"></td>
+	<td><input name="CuZn" type="checkbox" id="CuZn"></td>
+	<td><input name="CuAg" type="checkbox" id="CuAg"></td>
+	<td><input name="CuAl" type="checkbox" id="CuAl"></td>
+	</tr>
+	<tr>
+	<th>Sulfate de zinc<br>Zn<sup>++</sup></th>
+	<td><input name="ZnFe" type="checkbox" id="ZnFe"></td>
+	<td><input name="ZnCu" type="checkbox" id="ZnCu"></td>
+	<td><input name="ZnZn" type="checkbox" id="ZnZn"></td>
+	<td><input name="ZnAg" type="checkbox" id="ZnAg"></td>
+	<td><input name="ZnAl" type="checkbox" id="ZnAl"></td>
+	</tr>
+	<tr>
+	<th>Nitrate d'argent<br>Ag<sup>++</sup></th>
+	<td><input name="AgFe" type="checkbox" id="AgFe"></td>
+	<td><input name="AgCu" type="checkbox" id="AgCu"></td>
+	<td><input name="AgZn" type="checkbox" id="AgZn"></td>
+	<td><input name="AgAg" type="checkbox" id="AgAg"></td>
+	<td><input name="AgAl" type="checkbox" id="AgAl"></td>
+	</tr>
+	<tr>
+	<th>Nitrate de mercure II<br>Hg<sup>++</sup></th>
+	<td><input name="HgFe" type="checkbox" id="HgFe"></td>
+	<td><input name="HgCu" type="checkbox" id="HgCu"></td>
+	<td><input name="HgZn" type="checkbox" id="HgZn"></td>
+	<td><input name="HgAg" type="checkbox" id="HgAg"></td>
+	<td><input name="HgAl" type="checkbox" id="HgAl"></td>
+	</tr>
+	<tr>
+	<th>Acide chlorhydrique<br>H<sup>+</sup></th>
+	<td><input name="HFe" type="checkbox" id="HFe"></td>
+	<td><input name="HeCu" type="checkbox" id="HCu"></td>
+	<td><input name="HeZn" type="checkbox" id="HZn"></td>
+	<td><input name="HeAg" type="checkbox" id="HAg"></td>
+	<td><input name="HeAl" type="checkbox" id="HAl"></td>
+	</tr>
+	</tbody>
+</table></center><br>
+</form>
+<center><p class="consigne"><u>Classement :</u>  Pour classer les éléments par électropositivité croissante, il suffit de faire glisser ces éléments vers leur emplacement.
+</p></center>
+<p>
+	<div id =PM>
+	<center><table >
+	<tr>
+	<td><div id="ReponseA" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	<td>&nbsp;&#139;&nbsp;</td>
+	<td><div id="ReponseB" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	<td>&nbsp;&#139;&nbsp;</td>
+	<td><div id="ReponseC" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	<td>&nbsp;&#139;&nbsp;</td>
+	<td><div id="ReponseD" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	<td>&nbsp;&#139;&nbsp;</td>
+	<td><div id="ReponseE" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	<td>&nbsp;&#139;&nbsp;</td>
+	<td><div id="ReponseF" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	<td>&nbsp;&#139;&nbsp;</td>
+	<td><div id="ReponseG" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	</tr>
+	</table>
+	</center>
+<center>
+<svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="990" height ="25" style ="border :0px solid black" > 
+<path d="M30,15 h650 v2 h-650 z "   class="ligne" />
+<path d="M680,15 v10 l10,-10 l-10,-10 v10 z "  class="ligne" />
+<text class = "ligne3 debut" x="720" y="15">Electropositivité croissante</text> 
+</svg></center>
+	<center><table >
+	<tr>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="http://lplagrangemaths.free.fr/Sciences/Travail_individualise/Bac_Pro/T/T3/TP%20Electropositivit%E9/images/Al.png" alt="Al.png" id="Al"></td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="http://lplagrangemaths.free.fr/Sciences/Travail_individualise/Bac_Pro/T/T3/TP%20Electropositivit%E9/images/Ag.png" alt="Ag.png" id="Ag"></td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="http://lplagrangemaths.free.fr/Sciences/Travail_individualise/Bac_Pro/T/T3/TP%20Electropositivit%E9/images/Cu.png" alt="Cu.png" id="Cu"></td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="http://lplagrangemaths.free.fr/Sciences/Travail_individualise/Bac_Pro/T/T3/TP%20Electropositivit%E9/images/Fe.png" alt="Fe.png" id="Fe"></td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="http://lplagrangemaths.free.fr/Sciences/Travail_individualise/Bac_Pro/T/T3/TP%20Electropositivit%E9/images/H.png" alt="H.png" id="H"></td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="http://lplagrangemaths.free.fr/Sciences/Travail_individualise/Bac_Pro/T/T3/TP%20Electropositivit%E9/images/Hg.png" alt="Hg.png" id="Hg"></td>
+	<td>&nbsp;&nbsp;&nbsp;</td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="http://lplagrangemaths.free.fr/Sciences/Travail_individualise/Bac_Pro/T/T3/TP%20Electropositivit%E9/images/Zn.png" alt="Zn.png" id="Zn"></td>
+	</tr>
+	</table>
+	</center>
+	</div>
+	</br>
+	<center><input value="Correction" onclick="correction_clas()" type="button">
+	<input value="Aide" onclick="OuvrirFenetre('aide_electropositivite.html')" type="button">
+	</center>
+	</p>
+	</div>
+
+<script>
+var lesflacons= {
+	SulfateFeII:	document.querySelector("#flaconT0"),
+	SulfateCuII:	document.querySelector("#flaconT1"),
+	SulfateZn:		document.querySelector("#flaconT2"),
+	NitrateAg:		document.querySelector("#flaconT3"),
+	NitrateHg: 		document.querySelector("#flaconT4"),
+	AcideChlo:		document.querySelector("#flaconT5"),
+	Vider:			document.querySelector("#vider"),
+	LameAlor:		document.querySelector("#LameAlorigine"),
+	LameAl:			document.querySelector("#LameAl"),
+	LameFeor:		document.querySelector("#LameFeorigine"),
+	LameFe:			document.querySelector("#LameFe"),
+	LameCuor:		document.querySelector("#LameCuorigine"),
+	LameCu:			document.querySelector("#LameCu"),
+	LameZnor:		document.querySelector("#LameZnorigine"),
+	LameZn:			document.querySelector("#LameZn"),
+	LameAgor:		document.querySelector("#LameAgorigine"),
+	LameAg:			document.querySelector("#LameAg"),
+	}
+lesflacons.SulfateFeII.addEventListener("click", function () {
+	LiquideT0.style.display = "block";
+	LiquideT1.style.display = "none";
+	LiquideT2.style.display = "none";
+	LiquideT3.style.display = "none";
+	LiquideT4.style.display = "none";
+	LiquideT5.style.display = "none";
+	reactAl.style.display = "none";
+	reactFe.style.display = "none";
+	reactAg.style.display = "none";
+	reactCu.style.display = "none";
+	reactZn.style.display = "none";
+	reactAlHCl.style.display = "none";
+	reactFeHCl.style.display = "none";
+	reactZnHCl.style.display = "none";
+	sol= "FeSO4";
+	remplibecher();
+	
+})
+lesflacons.SulfateCuII.addEventListener("click", function () {
+	LiquideT0.style.display = "none";
+	LiquideT1.style.display = "block";
+	LiquideT2.style.display = "none";
+	LiquideT3.style.display = "none";
+	LiquideT4.style.display = "none";
+	LiquideT5.style.display = "none";
+	reactAl.style.display = "none";
+	reactFe.style.display = "none";
+	reactAg.style.display = "none";
+	reactCu.style.display = "none";
+	reactZn.style.display = "none";
+	reactAlHCl.style.display = "none";
+	reactFeHCl.style.display = "none";
+	reactZnHCl.style.display = "none";
+	sol= "CuSO4";
+	remplibecher();
+	
+})
+lesflacons.SulfateZn.addEventListener("click", function () {
+    LiquideT0.style.display = "none";
+	LiquideT1.style.display = "none";
+	LiquideT2.style.display = "block";
+	LiquideT3.style.display = "none";
+	LiquideT4.style.display = "none";
+	LiquideT5.style.display = "none";
+	reactAl.style.display = "none";
+	reactFe.style.display = "none";
+	reactAg.style.display = "none";
+	reactCu.style.display = "none";
+	reactZn.style.display = "none";
+	reactAlHCl.style.display = "none";
+	reactFeHCl.style.display = "none";
+	reactZnHCl.style.display = "none";
+	sol= "ZnSO4";
+	remplibecher();
+})
+lesflacons.NitrateAg.addEventListener("click", function () {
+	LiquideT0.style.display = "none";
+	LiquideT1.style.display = "none";
+	LiquideT2.style.display = "none";
+	LiquideT3.style.display = "block";
+	LiquideT4.style.display = "none";
+	LiquideT5.style.display = "none";
+	reactAl.style.display = "none";
+	reactFe.style.display = "none";
+	reactAg.style.display = "none";
+	reactCu.style.display = "none";
+	reactZn.style.display = "none";
+	reactAlHCl.style.display = "none";
+	reactFeHCl.style.display = "none";
+	reactZnHCl.style.display = "none";
+	sol= "AgNO3";
+	remplibecher();
+})
+lesflacons.NitrateHg.addEventListener("click", function () {
+	LiquideT0.style.display = "none";
+	LiquideT1.style.display = "none";
+	LiquideT2.style.display = "none";
+	LiquideT3.style.display = "none";
+	LiquideT4.style.display = "block";
+	LiquideT5.style.display = "none";
+	reactAl.style.display = "none";
+	reactFe.style.display = "none";
+	reactAg.style.display = "none";
+	reactCu.style.display = "none";
+	reactZn.style.display = "none";
+	reactAlHCl.style.display = "none";
+	reactFeHCl.style.display = "none";
+	reactZnHCl.style.display = "none";
+	sol= "HgNO3";
+	remplibecher();
+})
+lesflacons.AcideChlo.addEventListener("click", function () {
+	LiquideT0.style.display = "none";
+	LiquideT1.style.display = "none";
+	LiquideT2.style.display = "none";
+	LiquideT3.style.display = "none";
+	LiquideT4.style.display = "none";
+	LiquideT5.style.display = "block";
+	reactAl.style.display = "none";
+	reactFe.style.display = "none";
+	reactAg.style.display = "none";
+	reactCu.style.display = "none";
+	reactZn.style.display = "none";
+	reactAlHCl.style.display = "none";
+	reactFeHCl.style.display = "none";
+	reactZnHCl.style.display = "none";
+	sol= "HCl";
+	remplibecher();
+})
+lesflacons.Vider.addEventListener("click", function () {
+   	LiquideT0.style.display = "none";
+	LiquideT1.style.display = "none";
+	LiquideT2.style.display = "none";
+	LiquideT3.style.display = "none";
+	LiquideT4.style.display = "none";
+	LiquideT5.style.display = "none";
+	LameAl.style.display = "none";
+	LameFe.style.display = "none";
+	LameCu.style.display = "none";
+	LameZn.style.display = "none";
+	LameAg.style.display = "none";
+	reactAl.style.display = "none";
+	reactFe.style.display = "none";
+	reactAg.style.display = "none";
+	reactCu.style.display = "none";
+	reactZn.style.display = "none";
+	reactAlHCl.style.display = "none";
+	reactFeHCl.style.display = "none";
+	reactZnHCl.style.display = "none";
+	sol ="";
+	lame = "";
+	
+})
+lesflacons.LameAlor.addEventListener("click", function () {
+	
+	LameAl.style.display = "block";
+	LameFe.style.display = "none";
+	LameCu.style.display = "none";
+	LameZn.style.display = "none";
+	LameAg.style.display = "none";
+	reactAl.style.display = "none";
+	reactFe.style.display = "none";
+	reactAg.style.display = "none";
+	reactCu.style.display = "none";
+	reactZn.style.display = "none";
+	reactAlHCl.style.display = "none";
+	reactFeHCl.style.display = "none";
+	reactZnHCl.style.display = "none";
+	lame = "Al";
+	remplibecher();
+})
+lesflacons.LameFeor.addEventListener("click", function () {
+	
+    LameFe.style.display = "block";
+	LameAl.style.display = "none";
+	LameCu.style.display = "none";
+	LameZn.style.display = "none";
+	LameAg.style.display = "none";
+	reactAl.style.display = "none";
+	reactFe.style.display = "none";
+	reactAg.style.display = "none";
+	reactCu.style.display = "none";
+	reactZn.style.display = "none";
+	reactAlHCl.style.display = "none";
+	reactFeHCl.style.display = "none";
+	reactZnHCl.style.display = "none";
+	lame = "Fe";
+	remplibecher();
+})
+lesflacons.LameCuor.addEventListener("click", function () {
+	
+	LameFe.style.display = "none";
+	LameAl.style.display = "none";
+    LameCu.style.display = "block";
+	LameZn.style.display = "none";
+	LameAg.style.display = "none";
+	reactAl.style.display = "none";
+	reactFe.style.display = "none";
+	reactAg.style.display = "none";
+	reactCu.style.display = "none";
+	reactZn.style.display = "none";
+	reactAlHCl.style.display = "none";
+	reactFeHCl.style.display = "none";
+	reactZnHCl.style.display = "none";
+	lame = "Cu";
+	remplibecher();
+	
+})
+lesflacons.LameZnor.addEventListener("click", function () {
+
+    LameFe.style.display = "none";
+	LameAl.style.display = "none";
+    LameCu.style.display = "none";
+	LameZn.style.display = "block";
+	LameAg.style.display = "none";
+	reactAl.style.display = "none";
+	reactFe.style.display = "none";
+	reactAg.style.display = "none";
+	reactCu.style.display = "none";
+	reactZn.style.display = "none";
+	reactAlHCl.style.display = "none";
+	reactFeHCl.style.display = "none";
+	reactZnHCl.style.display = "none";
+	lame = "Zn";
+	remplibecher();
+})
+lesflacons.LameAgor.addEventListener("click", function () {
+
+    LameFe.style.display = "none";
+	LameAl.style.display = "none";
+    LameCu.style.display = "none";
+	LameZn.style.display = "none";
+	LameAg.style.display = "block";
+	reactAl.style.display = "none";
+	reactFe.style.display = "none";
+	reactAg.style.display = "none";
+	reactCu.style.display = "none";
+	reactZn.style.display = "none";
+	reactAlHCl.style.display = "none";
+	reactFeHCl.style.display = "none";
+	reactZnHCl.style.display = "none";
+	lame = "Ag";
+	remplibecher();
+})
+
+function remplibecher()
+{
+	reactAl.style.display = "none";
+	reactFe.style.display = "none";
+	reactAg.style.display = "none";
+	reactCu.style.display = "none";
+	reactZn.style.display = "none";
+	reactAlHCl.style.display = "none";
+	reactFeHCl.style.display = "none";
+	reactZnHCl.style.display = "none";
+	
+	if ((sol == "FeSO4") && (lame == "Zn") ) 
+	{setTimeout(function()
+	{ reactZn.style.display = "block"; }, 3000);}
+	if ((sol == "FeSO4") && (lame == "Al"))
+	{setTimeout(function()
+	{ reactAl.style.display = "block"; }, 3000);}
+	if ((sol == "CuSO4") && (lame == "Fe"))
+	{setTimeout(function()
+	{ reactFe.style.display = "block"; }, 3000);}
+	if ((sol == "CuSO4") && (lame == "Zn"))
+	{setTimeout(function()
+	{ reactZn.style.display = "block"; }, 3000);}
+	if ((sol == "CuSO4") && (lame == "Al"))
+	{setTimeout(function()
+	{ reactAl.style.display = "block"; }, 3000);}
+	if ((sol == "ZnSO4") && (lame == "Al"))
+	{setTimeout(function()
+	{ reactAl.style.display = "block"; }, 3000);}
+	if ((sol == "AgNO3") && (lame == "Fe"))
+	{setTimeout(function()
+	{ reactFe.style.display = "block"; }, 3000);}
+	if ((sol == "AgNO3") && (lame == "Cu"))
+	{setTimeout(function()
+	{ reactCu.style.display = "block"; }, 3000);}
+	if ((sol == "AgNO3") && (lame == "Zn"))
+	{setTimeout(function()
+	{ reactZn.style.display = "block"; }, 3000);}
+	if ((sol == "AgNO3") && (lame == "Al"))
+	{setTimeout(function()
+	{ reactAl.style.display = "block"; }, 3000);}
+	if ((sol == "HgNO3") && (lame == "Fe"))
+	{setTimeout(function()
+	{ reactFe.style.display = "block"; }, 3000);}
+	if ((sol == "HgNO3") && (lame == "Cu"))
+	{setTimeout(function()
+	{ reactCu.style.display = "block"; }, 3000);}
+	if ((sol == "HgNO3") && (lame == "Zn"))
+	{setTimeout(function()
+	{ reactZn.style.display = "block"; }, 3000);}
+	if ((sol == "HgNO3") && (lame == "Ag"))
+	{setTimeout(function()
+	{ reactAg.style.display = "block"; }, 3000);}
+	if ((sol == "HgNO3") && (lame == "Al"))
+	{setTimeout(function()
+	{ reactAl.style.display = "block"; }, 3000);}
+	if ((sol == "HCl") && (lame == "Fe"))
+	{setTimeout(function()
+	{ reactFeHCl.style.display = "block"; }, 3000);}
+	if ((sol == "HCl") && (lame == "Zn"))
+	{setTimeout(function()
+	{ reactZnHCl.style.display = "block"; }, 3000);}
+	if ((sol == "HCl") && (lame == "Al"))
+	{setTimeout(function()
+	{ reactAlHCl.style.display = "block"; }, 3000);}
+	
+}
+ 
+</script>
+
+</body>
+</html>

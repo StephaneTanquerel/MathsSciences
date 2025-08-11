@@ -1,0 +1,1350 @@
+﻿<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html lang="fr">
+<?xml version="1.0" encoding="utf-8"?> 
+<head>
+ <meta charset="utf-8" />
+        <link rel="stylesheet" href="Style_Equilibre_Forces.css" />
+		
+  <title>Conditions d'équilibre d'un solide soumis à deux ou trois forces.</title>
+
+  <script type="text/javascript">
+     
+  function OnDragStart (target, evt)
+    {
+      evt.dataTransfer.effectAllowed = "copy";
+      evt.dataTransfer.setData("IdElement", target.id);
+      return false;
+    } 
+    function OnDropTarget (target, evt) {
+      var id = evt.dataTransfer.getData("IdElement");
+	  evt.dataTransfer.dropEffect = "copy";
+	  target.replaceChild(document.getElementById(id).cloneNode(true), target.childNodes[0]);
+	  evt.preventDefault();
+      return false;  
+    }
+	function OnBadDropTarget(target, evt) {
+      var id = evt.dataTransfer.getData("IdElement");
+      evt.dataTransfer.dropEffect = "copy";
+      //alert("vous ne pouvez pas le déposer ici");
+      evt.preventDefault();
+      return false;  
+    }
+	function OnDropTargetOutils (target, evt){
+    	var image = new Image();
+    	image.src = localStorage.getItem('SrcCarte');
+    	image.id = localStorage.getItem('IdCarte');
+     	target.replaceChild(image, target.childNodes[0]);
+      	evt.preventDefault();
+      	return false;  
+    }
+  
+function OuvrirFenetre(page) 
+	{
+	window.open(page,"popup","scrollbars=yes,left=300,width=400,height=500,");
+	}
+function fermer() { 
+	opener=self; 
+	self.close(); 
+	} 
+  
+function FuncBtnOver(Btn){
+if (Btn.className != 'FuncButtonDown'){Btn.className = 'FuncButtonUp';}
+}
+function FuncBtnOut(Btn){
+Btn.className = 'FuncButton';
+}
+function FuncBtnDown(Btn){
+Btn.className = 'FuncButtonDown';
+}
+function noVirgule(obj)
+{
+obj.value=obj.value.replace(/,/g,'.');
+obj.value=obj.value.replace(/ /g,'');
+}
+
+function correction1(){
+		var Reponse1 = document.getElementById("Reponse1").childNodes[0].id;
+		var Reponse2 = document.getElementById("Reponse2").childNodes[0].id;
+		var Reponse3 = document.getElementById("Reponse3").childNodes[0].id;
+		var Reponse4 = document.getElementById("Reponse4").childNodes[0].id;
+		var Reponse5 = document.getElementById("Reponse5").childNodes[0].id;
+		var Reponse6 = document.getElementById("Reponse6").childNodes[0].id;
+		var Reponse7 = document.getElementById("Reponse7").childNodes[0].id;
+		var Reponse8 = document.getElementById("Reponse8").childNodes[0].id;
+		if (Reponse1 == "B") {Rep1.style.display = "none";}
+		else {Rep1.style.display = "block";};
+		if (Reponse2 == "Oblique") {Rep2.style.display = "none";}
+		else {Rep2.style.display = "block";};
+		if (Reponse3 == "Diag_bas") {Rep3.style.display = "none";}
+		else {Rep3.style.display = "block";};
+		if (Reponse4 == "Interro") {Rep4.style.display = "none";}
+		else {Rep4.style.display = "block";};
+		if (Reponse5 == "C") {Rep5.style.display = "none";}
+		else {Rep5.style.display = "block";};
+		if (Reponse6 == "Oblique") {Rep6.style.display = "none";}
+		else {Rep6.style.display = "block";};
+		if (Reponse7 == "Diag_haut") {Rep7.style.display = "none";}
+		else {Rep7.style.display = "block";};
+		if (Reponse8 == "Interro") {Rep8.style.display = "none";}
+		else {Rep8.style.display = "block";};
+		if((Reponse1 == "B") && (Reponse2 == "Oblique") && (Reponse3 == "Diag_bas") && (Reponse4 == "Interro")
+		&& (Reponse5 == "C") && (Reponse6 == "Oblique") && (Reponse7 == "Diag_haut") && (Reponse8 == "Interro")){
+			alert("Bien, votre tableau des caractéristiques est correct.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction2(){
+		if (document.form2.elements[0].value == 0.27) {document.form2.elements[0].style.color ="black"}
+		else {document.form2.elements[0].style.color ="red"};
+		if (document.form2.elements[1].value == "ex12") {document.form2.elements[1].style.color ="black"}
+		else {document.form2.elements[1].style.color ="red"};
+		if ((document.form2.elements[0].value == 0.27) && (document.form2.elements[1].value == "ex12")){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction3(){
+		var Reponse9 = document.getElementById("Reponse9").childNodes[0].id;
+		var Reponse10 = document.getElementById("Reponse10").childNodes[0].id;
+		var Reponse11 = document.getElementById("Reponse11").childNodes[0].id;
+		var Reponse12 = document.getElementById("Reponse12").childNodes[0].id;
+		var Reponse13 = document.getElementById("Reponse13").childNodes[0].id;
+		var Reponse14 = document.getElementById("Reponse14").childNodes[0].id;
+		if (Reponse9 == "C") {Rep9.style.display = "none";}
+		else {Rep9.style.display = "block";};
+		if (Reponse10 == "Vertical") {Rep10.style.display = "none";}
+		else {Rep10.style.display = "block";};
+		if (Reponse11 == "Vert_haut") {Rep11.style.display = "none";}
+		else {Rep11.style.display = "block";};
+		if (document.form3.elements[0].value == 2) {document.form3.elements[0].style.color ="black"}
+		else {document.form3.elements[0].style.color ="red"};
+		if (document.form3.elements[1].value == "ex12") {document.form3.elements[1].style.color ="black"}
+		else {document.form3.elements[1].style.color ="red"};
+		if (Reponse12 == "C") {Rep12.style.display = "none";}
+		else {Rep12.style.display = "block";};
+		if (Reponse13 == "Vertical") {Rep13.style.display = "none";}
+		else {Rep13.style.display = "block";};
+		if (Reponse14 == "Vert_bas") {Rep14.style.display = "none";}
+		else {Rep14.style.display = "block";};
+		if (document.form3.elements[2].value == 2) {document.form3.elements[2].style.color ="black"}
+		else {document.form3.elements[2].style.color ="red"};
+		if (document.form3.elements[3].value == "ex12") {document.form3.elements[3].style.color ="black"}
+		else {document.form3.elements[3].style.color ="red"};
+		if ((Reponse9 == "C") && (Reponse10 == "Vertical") && (Reponse11 == "Vert_haut") && (document.form3.elements[0].value == 2) && (document.form3.elements[1].value == "ex12")
+		&& (Reponse12 == "C") && (Reponse13 == "Vertical") && (Reponse14 == "Vert_bas") && (document.form3.elements[2].value == 2) && (document.form3.elements[3].value == "ex12")){
+			alert("Bien, votre tableau des caractéristiques est correct.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction4(){
+		var Reponse15 = document.getElementById("Reponse15").childNodes[0].id;
+		var Reponse16 = document.getElementById("Reponse16").childNodes[0].id;
+		var Reponse17 = document.getElementById("Reponse17").childNodes[0].id;
+		var Reponse18 = document.getElementById("Reponse18").childNodes[0].id;
+		var Reponse19 = document.getElementById("Reponse19").childNodes[0].id;
+		var Reponse20 = document.getElementById("Reponse20").childNodes[0].id;
+		if (Reponse15 == "A") {Rep15.style.display = "none";}
+		else {Rep15.style.display = "block";};
+		if (Reponse16 == "Oblique") {Rep16.style.display = "none";}
+		else {Rep16.style.display = "block";};
+		if (Reponse17 == "Diag_haut") {Rep17.style.display = "none";}
+		else {Rep17.style.display = "block";};
+		if (document.form4.elements[0].value == 3) {document.form4.elements[0].style.color ="black"}
+		else {document.form4.elements[0].style.color ="red"};
+		if (document.form4.elements[1].value == "ex12") {document.form4.elements[1].style.color ="black"}
+		else {document.form4.elements[1].style.color ="red"};
+		if (Reponse18 == "A") {Rep18.style.display = "none";}
+		else {Rep18.style.display = "block";};
+		if (Reponse19 == "ObliqueD") {Rep19.style.display = "none";}
+		else {Rep19.style.display = "block";};
+		if (Reponse20 == "Diag_bas_D") {Rep20.style.display = "none";}
+		else {Rep20.style.display = "block";};
+		if (document.form4.elements[2].value == 6) {document.form4.elements[2].style.color ="black"}
+		else {document.form4.elements[2].style.color ="red"};
+		if (document.form4.elements[3].value == "ex12") {document.form4.elements[3].style.color ="black"}
+		else {document.form4.elements[3].style.color ="red"};
+		if ((Reponse15 == "A") && (Reponse16 == "Oblique") && (Reponse17 == "Diag_haut") && (document.form4.elements[0].value == 3) && (document.form4.elements[1].value == "ex12")
+		&& (Reponse18 == "A") && (Reponse19 == "ObliqueD") && (Reponse20 == "Diag_bas_D") && (document.form4.elements[2].value == 6) && (document.form4.elements[3].value == "ex12")){
+			alert("Bien, votre tableau des caractéristiques est correct.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}	
+function correction5(){
+		var Reponse21 = document.getElementById("Reponse21").childNodes[0].id;
+		var Reponse22 = document.getElementById("Reponse22").childNodes[0].id;
+		var Reponse23 = document.getElementById("Reponse23").childNodes[0].id;
+		if (Reponse21 == "A") {Rep21.style.display = "none";}
+		else {Rep21.style.display = "block";};
+		if (Reponse22 == "Horizontal") {Rep22.style.display = "none";}
+		else {Rep22.style.display = "block";};
+		if (Reponse23 == "HorizontalD") {Rep23.style.display = "none";}
+		else {Rep23.style.display = "block";};
+		if (document.form5.elements[0].value == 8) {document.form5.elements[0].style.color ="black"}
+		else {document.form5.elements[0].style.color ="red"};
+		if (document.form5.elements[1].value == "ex12") {document.form5.elements[1].style.color ="black"}
+		else {document.form5.elements[1].style.color ="red"};
+		if ((Reponse21 == "A") && (Reponse22 == "Horizontal") && (Reponse23 == "HorizontalD") && (document.form5.elements[0].value == 8) && (document.form5.elements[1].value == "ex12")){
+			alert("Bien, votre tableau des caractéristiques est correct.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}	
+
+function correction6(){
+		if (document.form6.elements[0].value == 8) {document.form6.elements[0].style.color ="black"}
+		else {document.form6.elements[0].style.color ="red"};
+		if (document.form6.elements[1].value == "ex13") {document.form6.elements[1].style.color ="black"}
+		else {document.form6.elements[1].style.color ="red"};
+		if ((document.form6.elements[0].value == 8) && (document.form6.elements[1].value == "ex13")){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction7(){
+		var Reponse24 = document.getElementById("Reponse24").childNodes[0].id;
+		var Reponse25 = document.getElementById("Reponse25").childNodes[0].id;
+		var Reponse26 = document.getElementById("Reponse26").childNodes[0].id;
+		var Reponse27 = document.getElementById("Reponse27").childNodes[0].id;
+		var Reponse28 = document.getElementById("Reponse28").childNodes[0].id;
+		var Reponse29 = document.getElementById("Reponse29").childNodes[0].id;
+		if (Reponse24 == "A") {Rep24.style.display = "none";}
+		else {Rep24.style.display = "block";};
+		if (Reponse25 == "Oblique") {Rep25.style.display = "none";}
+		else {Rep25.style.display = "block";};
+		if (Reponse26 == "Diag_haut") {Rep26.style.display = "none";}
+		else {Rep26.style.display = "block";};
+		if (document.form7.elements[0].value == 60) {document.form7.elements[0].style.color ="black"}
+		else {document.form7.elements[0].style.color ="red"};
+		if (Reponse27 == "A") {Rep27.style.display = "none";}
+		else {Rep27.style.display = "block";};
+		if (Reponse28 == "Vertical") {Rep28.style.display = "none";}
+		else {Rep28.style.display = "block";};
+		if (Reponse29 == "Vert_bas") {Rep29.style.display = "none";}
+		else {Rep29.style.display = "block";};
+		if (document.form7.elements[1].value == 4) {document.form7.elements[1].style.color ="black"}
+		else {document.form7.elements[1].style.color ="red"};
+		if (document.form7.elements[2].value == "ex12") {document.form7.elements[2].style.color ="black"}
+		else {document.form7.elements[2].style.color ="red"};
+		if ((Reponse24 == "A") && (Reponse25 == "Oblique") && (Reponse26 == "Diag_haut") && (document.form7.elements[0].value == 60) 
+		&& (Reponse27 == "A") && (Reponse28 == "Vertical") && (Reponse29 == "Vert_bas") && (document.form7.elements[1].value == 4) && (document.form7.elements[2].value == "ex12")){
+			alert("Bien, votre tableau des caractéristiques est correct.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}	
+function correction8(){
+		if (document.form8.elements[0].value == 4) {document.form8.elements[0].style.color ="black"}
+		else {document.form8.elements[0].style.color ="red"};
+		if (document.form8.elements[1].value == "ex12") {document.form8.elements[1].style.color ="black"}
+		else {document.form8.elements[1].style.color ="red"};
+		if (document.form8.elements[2].value == 4) {document.form8.elements[2].style.color ="black"}
+		else {document.form8.elements[2].style.color ="red"};
+		if (document.form8.elements[3].value == "ex12") {document.form8.elements[3].style.color ="black"}
+		else {document.form8.elements[3].style.color ="red"};
+		if ((document.form8.elements[0].value == 4) && (document.form8.elements[1].value == "ex12")
+		&& (document.form8.elements[2].value == 4) && (document.form8.elements[3].value == "ex12")){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction9(){
+		if (document.form9.elements[0].value == 300) {document.form9.elements[0].style.color ="black"}
+		else {document.form9.elements[0].style.color ="red"};
+		if (document.form9.elements[1].value == "ex12") {document.form9.elements[1].style.color ="black"}
+		else {document.form9.elements[1].style.color ="red"};
+		if ((document.form9.elements[0].value == 300) && (document.form9.elements[1].value == "ex12")){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction10(){
+		var Reponse30 = document.getElementById("Reponse30").childNodes[0].id;
+		var Reponse31 = document.getElementById("Reponse31").childNodes[0].id;
+		var Reponse32 = document.getElementById("Reponse32").childNodes[0].id;
+		var Reponse33 = document.getElementById("Reponse33").childNodes[0].id;
+		var Reponse34 = document.getElementById("Reponse34").childNodes[0].id;
+		var Reponse35 = document.getElementById("Reponse35").childNodes[0].id;
+		var Reponse36 = document.getElementById("Reponse36").childNodes[0].id;
+		var Reponse37 = document.getElementById("Reponse37").childNodes[0].id;
+		var Reponse38 = document.getElementById("Reponse38").childNodes[0].id;
+		if (Reponse30 == "C") {Rep30.style.display = "none";}
+		else {Rep30.style.display = "block";};
+		if (Reponse31 == "Vertical") {Rep31.style.display = "none";}
+		else {Rep31.style.display = "block";};
+		if (Reponse32 == "Vert_bas") {Rep32.style.display = "none";}
+		else {Rep32.style.display = "block";};
+		if (document.form10.elements[0].value == 300) {document.form10.elements[0].style.color ="black"}
+		else {document.form10.elements[0].style.color ="red"};
+		if (document.form10.elements[1].value == "ex12") {document.form10.elements[1].style.color ="black"}
+		else {document.form10.elements[1].style.color ="red"};
+		if (Reponse33 == "A") {Rep33.style.display = "none";}
+		else {Rep33.style.display = "block";};
+		if (Reponse34 == "Oblique") {Rep34.style.display = "none";}
+		else {Rep34.style.display = "block";};
+		if (Reponse35 == "Diag_haut") {Rep35.style.display = "none";}
+		else {Rep35.style.display = "block";};
+		if (document.form10.elements[2].value == 70) {document.form10.elements[2].style.color ="black"}
+		else {document.form10.elements[2].style.color ="red"};
+		if (Reponse36 == "B") {Rep36.style.display = "none";}
+		else {Rep36.style.display = "block";};
+		if (Reponse37 == "ObliqueD") {Rep37.style.display = "none";}
+		else {Rep37.style.display = "block";};
+		if (Reponse38 == "Diag_haut_G") {Rep38.style.display = "none";}
+		else {Rep38.style.display = "block";}
+		if (document.form10.elements[3].value == 20) {document.form10.elements[3].style.color ="black"}
+		else {document.form10.elements[3].style.color ="red"};
+		if ((Reponse30 == "C") && (Reponse31 == "Vertical") && (Reponse32 == "Vert_bas") && (document.form10.elements[0].value == 300) && (document.form10.elements[1].value == "ex12") 
+		&& (Reponse33 == "A") && (Reponse34 == "Oblique") && (Reponse35 == "Diag_haut") && (document.form10.elements[2].value == 70) 
+		&& (Reponse36 == "B") && (Reponse37 == "ObliqueD") && (Reponse38 == "Diag_haut_G") && (document.form10.elements[3].value == 20)){
+			alert("Bien, votre tableau des caractéristiques est correct.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}			
+function correction11(){
+		if ((document.form11.elements[0].value <= 290) && (document.form11.elements[0].value >= 270)) {document.form11.elements[0].style.color ="black"}
+		else {document.form11.elements[0].style.color ="red"};
+		if (document.form11.elements[1].value == "ex12") {document.form11.elements[1].style.color ="black"}
+		else {document.form11.elements[1].style.color ="red"};
+		if ((document.form11.elements[2].value <= 110) && (document.form11.elements[2].value >= 90)) {document.form11.elements[2].style.color ="black"}
+		else {document.form11.elements[2].style.color ="red"};
+		if (document.form11.elements[3].value == "ex12") {document.form11.elements[3].style.color ="black"}
+		else {document.form11.elements[3].style.color ="red"};
+		if ((document.form11.elements[0].value <= 290) && (document.form11.elements[0].value >= 270) && (document.form11.elements[1].value == "ex12")
+		&& (document.form11.elements[2].value <= 110) && (document.form11.elements[2].value >= 90) && (document.form11.elements[3].value == "ex12")){
+			alert("Bien, vous venez de terminer la leçon.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}		
+		
+		
+function cache()
+	{
+	Rep1.style.display = "none";
+	Rep2.style.display = "none";
+	Rep3.style.display = "none";
+	Rep4.style.display = "none";
+	Rep5.style.display = "none";
+	Rep6.style.display = "none";
+	Rep7.style.display = "none";
+	Rep8.style.display = "none";
+	Rep9.style.display = "none";
+	Rep10.style.display = "none";
+	Rep11.style.display = "none";
+	Rep12.style.display = "none";
+	Rep13.style.display = "none";
+	Rep14.style.display = "none";
+	Rep15.style.display = "none";
+	Rep16.style.display = "none";
+	Rep17.style.display = "none";
+	Rep18.style.display = "none";
+	Rep19.style.display = "none";
+	Rep20.style.display = "none";
+	Rep21.style.display = "none";
+	Rep22.style.display = "none";
+	Rep23.style.display = "none";
+	Rep24.style.display = "none";
+	Rep25.style.display = "none";
+	Rep26.style.display = "none";
+	Rep27.style.display = "none";
+	Rep28.style.display = "none";
+	Rep29.style.display = "none";
+	Rep30.style.display = "none";
+	Rep31.style.display = "none";
+	Rep32.style.display = "none";
+	Rep33.style.display = "none";
+	Rep34.style.display = "none";
+	Rep35.style.display = "none";
+	Rep36.style.display = "none";
+	Rep37.style.display = "none";
+	Rep38.style.display = "none";
+	
+	Graphe1.style.display = "none";	
+	Graphe2.style.display = "none";	
+	Graphe4.style.display = "none";	
+	Graphe6.style.display = "none";		
+	}	
+
+function cache1()
+	{Graphe1.style.display = "none";
+	Graphe.style.display = "block";}
+	
+function voir1()
+	{Graphe1.style.display = "block";
+	Graphe.style.display = "none"}
+
+function cache2()
+	{Graphe2.style.display = "none";}
+	
+function voir2()
+	{Graphe2.style.display = "block";}
+	
+function cache3()
+	{Graphe4.style.display = "none";
+	Graphe3.style.display = "block";}
+	
+function voir3()
+	{Graphe4.style.display = "block";
+	Graphe3.style.display = "none"}
+
+function cache4()
+	{Graphe6.style.display = "none";
+	Graphe5.style.display = "block";}
+	
+function voir4()
+	{Graphe6.style.display = "block";
+	Graphe5.style.display = "none";}
+			
+  </script>
+  
+</head>
+<body onload="cache()" ondragover="return false" ondrop="OnBadDropTarget(this, event);" >
+<header>Conditions d'équilibre d'un solide soumis à deux ou trois forces.
+<h1>Auteurs: Daniel GENELLE (Maths-Sciences) &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(Optimisé pour Mozilla Firefox.)&nbsp;&nbsp;
+	<div id="fermer"><input value="Fermer cette feuille de cours en action." onclick="window.close()"  type="button"></div>
+	</h1 >
+</header>
+
+<center><p class="consigne">Pour pouvoir lire les mots de vocabulaire cachés (fond jaune), il suffit de passer la souris sur le mot.<br>
+</center></p>
+<center><div id = "Part0">
+<h2><souligne>Sommaire</souligne></h2>
+</div></center>
+<h3>
+<sommaire><a href= "Equilibre_Forces.html#Part1">I)	Équilibre d’un objet soumis à deux forces :</a></sommaire><br>
+<sommaire1><a href= "Equilibre_Forces.html#Part1">1)	Les forces sont sur une même droite d’action :</a></sommaire1><br>
+<sommaire1><a href= "Equilibre_Forces.html#Part2">2)	Principe des actions mutuelles :</a></sommaire1><br>
+<sommaire1><a href= "Equilibre_Forces.html#Part3">3)	Dynamique :</a></sommaire1><br>
+<sommaire1><a href= "Equilibre_Forces.html#Part4">4)	Les forces sont sur des droites d’action différentes :</a></sommaire1><br>
+<sommaire><a href= "Equilibre_Forces.html#Part5">II)	Équilibre d’un solide soumis à 3 forces non parallèles.</a></sommaire><br>
+<sommaire><a href= "Equilibre_Forces.html#Part6">III) Exercices</a></sommaire><br>
+<sommaire1><a href= "Equilibre_Forces.html#Part6">Exercice  N°1: </a></sommaire1><br>
+<sommaire1><a href= "Equilibre_Forces.html#Part7">Exercice  N°2: </a></sommaire1><br>
+<br>
+</h3>
+<div id = "Part1">
+<h2><souligne>I)	Équilibre d’un objet soumis à deux forces :</souligne></h2>
+<h3>
+<rouge>Conseil: regarde la vidéo ci-dessous de Legta Murat.</rouge><br>
+<a href="https://www.youtube.com/watch?v=GLMEO0Il8mU" title="Bilan des forces  " target="_blank">Vidéo : Bilan des forces : ( 3 min 00 )</a><br><br>
+</h3>
+<h2><souligne2>1)	Les forces sont sur une même droite d’action :</souligne2></h2>
+</div>
+<h3>
+On donne le montage mécanique défini par le schéma suivant :<br><br>
+<center><img  src="images/Montage1.JPG" alt="Montage1.JPG" id="Montage1"></center><br>
+<decale>a)	Faire l’inventaire du montage. (C’est décrire tous les éléments du montage.)</decale><br><br>
+<ul>
+<li><span id="rouge">Un support</span></li>
+<li><span id="rouge">Un ressort</span></li>
+<li><span id="rouge">Un solide</span></li>
+<li><span id="rouge">Un dynamomètre</span></li>
+</ul>
+<center><p class="consigne">b)	Faire le tableau des caractéristiques des forces agissant sur le solide (on suppose que le solide a une masse négligeable). <rouge>Faire glisser les expressions dans les différentes cases.</rouge>
+&nbsp;&nbsp;&nbsp;&nbsp;<br>
+<input value="Correction" onclick="correction1()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_Equilibre_Forces.html#aide_Equilibre_1')" type="button"> 
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci. Un bouton rouge 
+apparait sous les cases contenant des signes faux...</rouge>
+</p></center>
+<center><table border="1" cellpadding="3" cellspacing="1" >
+	<tbody>
+	<tr>
+	<th><grand>Forces</grand></th>
+	<th><grand>Point <br>d'application</grand></th>
+	<th><grand>Droite <br>d'action</grand></th>
+	<th><grand>Sens</grand></th>
+	<th><grand>Intensité</grand></th>
+	</tbody>
+	</tr>
+	<tr>
+	<td align="center"><grand><span class="vecteur">F<sub>ressort/solide</sub></span></grand></td>
+	<td align="center"><div id="Reponse1" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	<td align="center"><div id="Reponse2" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	<td align="center"><div id="Reponse3" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	<td align="center"><div id="Reponse4" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	</tr>
+	<tr>
+	<td></td>
+	<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="20" height ="20" style ="border :0px solid black"> 
+<g id="Rep1" >
+<circle cx="10" cy="10" r="3" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+	<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="20" height ="20" style ="border :0px solid black"> 
+<g id="Rep2" >
+<circle cx="10" cy="10" r="3" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+	<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="20" height ="20" style ="border :0px solid black"> 
+<g id="Rep3" >
+<circle cx="10" cy="10" r="3" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+	<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="20" height ="20" style ="border :0px solid black"> 
+<g id="Rep4" >
+<circle cx="10" cy="10" r="3" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+	</tr>
+	<tr>
+	<td align="center"><grand><span class="vecteur">F<sub>dynamomètre/solide</sub></span></grand></td>
+	<td align="center"><div id="Reponse5" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	<td align="center"><div id="Reponse6" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	<td align="center"><div id="Reponse7" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	<td align="center"><div id="Reponse8" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	</tr>
+	<tr>
+	<td></td>
+	<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="20" height ="20" style ="border :0px solid black"> 
+<g id="Rep5" >
+<circle cx="10" cy="10" r="3" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+	<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="20" height ="20" style ="border :0px solid black"> 
+<g id="Rep6" >
+<circle cx="10" cy="10" r="3" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+	<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="20" height ="20" style ="border :0px solid black"> 
+<g id="Rep7" >
+<circle cx="10" cy="10" r="3" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+	<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="20" height ="20" style ="border :0px solid black"> 
+<g id="Rep8" >
+<circle cx="10" cy="10" r="3" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+	</tr>
+</table><br>
+<table border="1" cellpadding="5" cellspacing="5" >
+	<tr>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images/A.JPG" alt="A.JPG" id="A"></td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images/B.JPG" alt="B.JPG" id="B"></td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images/C.JPG" alt="C.JPG" id="C"></td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images/Interro.JPG" alt="Interro.JPG" id="Interro"></td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images/Vert_bas.JPG" alt="Vert_bas.JPG" id="Vert_bas"></td>
+	</tr>
+	<tr>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images/Vert_haut.JPG" alt="Vert_haut.JPG" id="Vert_haut"></td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images/Diag_bas.JPG" alt="Diag_bas.JPG" id="Diag_bas"></td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images/Diag_haut.JPG" alt="Diag_haut.JPG" id="Diag_haut"></td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images/Oblique.JPG" alt="Oblique.JPG" id="Oblique"></td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images/Vertical.JPG" alt="Vertical.JPG" id="Vertical"></td>
+	</tr>
+</table></center>
+<center><p class="consigne">c)	Calculer l’intensité de la force <span class="vecteur">F<sub>D/S</sub></span> exercée par le dynamomètre sachant que l’index 
+de celui-ci se trouve sur la division 2,7. (Ne pas oublier les caractéristiques lues sur le schéma.)
+&nbsp;&nbsp;&nbsp;&nbsp;<br>
+<input value="Correction" onclick="correction2()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_Equilibre_Forces.html#aide_Equilibre_2')" type="button"> 
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<rouge>Lorsque l'on écrit un vecteur, celui-ci sécrit <span class="vecteur">F<sub>D/S</sub></span>, mais lorsque l'on écrit la valeur du vecteur (ici son intensité), on écrit F<sub>D/S</sub>.</rouge><br><br>
+<center><form name="form2">
+F<sub>D/S</sub> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> 
+<select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex11'>kg</option>
+<option value = 'ex12'>N</option><option value = 'ex13'>cm</option></select></form></center>
+<center><p class="consigne">d)	Dessiner les actions en complétant la figure : (Échelle 1 cm pour 0,1 N)
+&nbsp;&nbsp;&nbsp;&nbsp;<br>
+</p></center>
+<rouge>Conseil: regarde la vidéo ci-dessous de Legta Murat.</rouge><br>
+<a href="https://www.youtube.com/watch?v=66x1aTZlEtk" title="Les forces: tracer un vecteur  " target="_blank">Vidéo : Les forces: tracer un vecteur : ( 1 min 49 )</a><br><br>
+<center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="500" height ="400" style ="border :1px solid black">
+<g id = "Graphe"> 
+<image xlink:href="images/Montage1a.JPG"  id ="Montage1a" width="500" height="400"/> 
+</g>
+<g id = "Graphe1"> 
+<image xlink:href="images/Montage1b.JPG"  id ="Montage1b" width="500" height="400"/> 
+</g>
+</svg><br><br>
+<input value="Faire apparaitre la solution" onclick="voir1()" type="button"><br>
+<input value="Cache la solution" onclick="cache1()" type="button"></center><br><br>
+<center><p class="consigne">e)	Conclusion :
+&nbsp;&nbsp;&nbsp;&nbsp;<br>
+</p></center>
+Un solide est en équilibre sous l’action de deux forces directement opposées. Ces forces sont :
+<ul>
+<li><span id="rouge">Sur une même droite d'action.</span></li>
+<li><span id="rouge">De sens opposés.</span></li>
+<li><span id="rouge">De même intensité.</span></li>
+</ul>
+</h3>
+<center><sommaire><a href= "Equilibre_Forces.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<div id = "Part2">
+<h2><souligne2>2)	Principe des actions mutuelles:</souligne2></h2>
+</div>
+<h3>
+Lorsque l’on suspend un objet à un ressort, le ressort s’allonge, l’objet agit sur le ressort. Cependant l’objet ne 
+tombe pas bien qu’il soit soumis à l’action de pesanteur, le ressort agit donc sur l’objet.<br><br>
+<u>Principe de l’action et de la réaction :</u> <span id="rouge">Si un corps A exerce sur un corps B une action mécanique représentée 
+par une force <span class="vecteur">F<sub>A/B</sub></span>  alors le corps B exerce simultanément sur le corps A une action mécanique représentée 
+par une force <span class="vecteur">F<sub>B/A</sub></span>, ces deux forces sont directement opposées.</span><br><br>
+<center><table border="1" cellpadding="5" cellspacing="5" >
+	<tr>
+	<td><u>Exemple :</u><br><br>
+Une boule B est accrochée à un ressort R au <br>point de contact C, l’ensemble étant <br>accroché à une potence. On admet que <br>l’action de pesanteur exercée sur la boule a <br>une intensité de 2 N et que le ressort a une <br>masse négligeable.
+</td>
+	<td align="center"><img  src="images/Action_reaction.JPG" alt="Action_reaction.JPG" id="Action_reaction"></td>
+	</tr>
+</table></center>
+<center><p class="consigne">Dans le tableau, reporter les caractéristiques des forces en présence.<rouge>Faire glisser les expressions dans les différentes cases.</rouge>
+&nbsp;&nbsp;&nbsp;&nbsp;<br>
+<input value="Correction" onclick="correction3()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_Equilibre_Forces.html#aide_Equilibre_3')" type="button"> 
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci. Un bouton rouge 
+apparait sous les cases contenant des signes faux...</rouge>
+</p></center>
+<center><form name="form3"><table border="1" cellpadding="3" cellspacing="1" >
+	<tbody>
+	<tr>
+	<th><grand>Forces</grand></th>
+	<th><grand>Point <br>d'application</grand></th>
+	<th><grand>Droite <br>d'action</grand></th>
+	<th><grand>Sens</grand></th>
+	<th><grand>Intensité</grand></th>
+	</tbody>
+	</tr>
+	<tr>
+	<td align="center"><grand><span class="vecteur">F<sub>R/B</sub></span></grand></td>
+	<td align="center"><div id="Reponse9" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	<td align="center"><div id="Reponse10" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	<td align="center"><div id="Reponse11" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> 
+<select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex11'>kg</option>
+<option value = 'ex12'>N</option><option value = 'ex13'>cm</option></select></td>
+	</tr>
+	<tr>
+	<td></td>
+	<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="15" height ="15" style ="border :0px solid black"> 
+<g id="Rep9" >
+<circle cx="10" cy="10" r="3" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+	<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="15" height ="15" style ="border :0px solid black"> 
+<g id="Rep10" >
+<circle cx="10" cy="10" r="3" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+	<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="15" height ="15" style ="border :0px solid black"> 
+<g id="Rep11" >
+<circle cx="10" cy="10" r="3" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+	<td></td>
+	</tr>
+	<tr>
+	<td align="center"><grand><span class="vecteur">F<sub>B/R</sub></span></grand></td>
+	<td align="center"><div id="Reponse12" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	<td align="center"><div id="Reponse13" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	<td align="center"><div id="Reponse14" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> 
+<select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex11'>kg</option>
+<option value = 'ex12'>N</option><option value = 'ex13'>cm</option></select></td>
+	</tr>
+	<tr>
+	<td></td>
+	<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="15" height ="15" style ="border :0px solid black"> 
+<g id="Rep12" >
+<circle cx="10" cy="10" r="3" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+	<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="15" height ="15" style ="border :0px solid black"> 
+<g id="Rep13" >
+<circle cx="10" cy="10" r="3" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+	<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="15" height ="15" style ="border :0px solid black"> 
+<g id="Rep14" >
+<circle cx="10" cy="10" r="3" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+	<td></td>
+	</tr>
+</table><br>
+<table border="1" cellpadding="5" cellspacing="5" >
+	<tr>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images/A.JPG" alt="A.JPG" id="A"></td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images/B.JPG" alt="B.JPG" id="B"></td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images/C.JPG" alt="C.JPG" id="C"></td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images/Interro.JPG" alt="Interro.JPG" id="Interro"></td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images/Vert_bas.JPG" alt="Vert_bas.JPG" id="Vert_bas"></td>
+	</tr>
+	<tr>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images/Vert_haut.JPG" alt="Vert_haut.JPG" id="Vert_haut"></td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images/Diag_bas.JPG" alt="Diag_bas.JPG" id="Diag_bas"></td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images/Diag_haut.JPG" alt="Diag_haut.JPG" id="Diag_haut"></td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images/Oblique.JPG" alt="Oblique.JPG" id="Oblique"></td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images/Vertical.JPG" alt="Vertical.JPG" id="Vertical"></td>
+	</tr>
+</table></form></center>
+</h3>
+<div id = "Part3">
+<h2><souligne2>3)	Dynamique :</souligne2></h2>
+</div>
+<h3>
+<u>Exemple:</u><br>
+<center><img  src="images/Dynamique.JPG" alt="Dynamique.JPG" id="Dynamique"></center><br><br>
+Le solide est en équilibre, les forces ont une même droite d’action, des sens contraires et des intensités égales.<br>
+On peut réaliser à partir d’une construction la somme des forces <span class="vecteur">F<sub>1</sub></span> et <span class="vecteur">F<sub>2</sub></span>.<br>
+On dit que l’on construit <span id="rouge">le dynamique</span>. Pour cela, on reporte bout à bout les vecteurs sur un schéma.<br><br>
+<center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="300" height ="150" style ="border :1px solid black">
+<g id = "Graphe2"> 
+<image xlink:href="images/Dynamique1.JPG"  id ="Dynamique1" width="300" height="150"/> 
+</g>
+</svg><br>
+<h1><center>Nota : Afin de pouvoir distinguer les 2 vecteurs, on les a volontairement légèrement décalés.</center></h1>
+<input value="Faire apparaitre la solution" onclick="voir2()" type="button"><br>
+<input value="Cache la solution" onclick="cache2()" type="button"></center><br><br>
+On constate qu’en partant d’un point et en associant les deux vecteurs, on retourne à ce point initial.<br>
+On peut donc affirmer que le dynamique est fermé et que par conséquent :<br><br>
+<center><span class="vecteur">F<sub>1</sub></span>  +    <span class="vecteur">F<sub>2</sub></span>    =   <span class="vecteur">F<sub>0</sub></span><br><br>
+donc <span class="vecteur">F<sub>1</sub></span>    =    -  <span class="vecteur">F<sub>2</sub></span></center><br><br>
+<span id="rouge">Si un solide soumis à deux actions est en équilibre, la somme des vecteurs qui représentent ces deux actions est égale au vecteur nul. 
+Le dynamique construit à partir de ces vecteurs est fermé.<br><br>
+<center><span class="vecteur">F<sub>1</sub></span>  +    <span class="vecteur">F<sub>2</sub></span>    =   <span class="vecteur">F<sub>0</sub></span></span><br><br>
+</h3>
+<center><sommaire><a href= "Equilibre_Forces.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<div id = "Part4">
+<h2><souligne2>4)	Les forces sont sur des droites d’action différentes :</souligne2></h2>
+</div>
+<h3>
+Un ressort est fixé en O à un support, de l’autre côté on accroche un anneau qui est lui même relié à deux dynamomètres.<br>
+Soient <span class="vecteur">F<sub>1</sub></span> et <span class="vecteur">F<sub>2</sub></span> les forces exercées par les dynamomètres 1 et 2.<br><br>
+<center><img  src="images/Montage2.JPG" alt="Montage2.JPG" id="Montage2"></center><br><br>
+<center><p class="consigne">Compléter le tableau des caractéristiques des forces <span class="vecteur">F<sub>1</sub></span> et <span class="vecteur">F<sub>2</sub></span>. <rouge>Faire glisser les expressions dans les différentes cases.</rouge>
+&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction4()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_Equilibre_Forces.html#aide_Equilibre_4')" type="button"> 
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci. Un bouton rouge 
+apparait sous les cases contenant des signes faux...</rouge>
+</p></center>
+<center><form name="form4"><table border="1" cellpadding="3" cellspacing="1" >
+	<tbody>
+	<tr>
+	<th><grand>Forces</grand></th>
+	<th><grand>Point <br>d'application</grand></th>
+	<th><grand>Droite <br>d'action</grand></th>
+	<th><grand>Sens</grand></th>
+	<th><grand>Intensité</grand></th>
+	</tbody>
+	</tr>
+	<tr>
+	<td align="center"><grand><span class="vecteur">F<sub>1</sub></span></grand></td>
+	<td align="center"><div id="Reponse15" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	<td align="center"><div id="Reponse16" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	<td align="center"><div id="Reponse17" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> 
+<select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex11'>kg</option>
+<option value = 'ex12'>N</option><option value = 'ex13'>cm</option></select></td>
+	</tr>
+	<tr>
+	<td></td>
+	<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="15" height ="15" style ="border :0px solid black"> 
+<g id="Rep15" >
+<circle cx="10" cy="10" r="3" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+	<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="15" height ="15" style ="border :0px solid black"> 
+<g id="Rep16" >
+<circle cx="10" cy="10" r="3" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+	<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="15" height ="15" style ="border :0px solid black"> 
+<g id="Rep17" >
+<circle cx="10" cy="10" r="3" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+	<td></td>
+	</tr>
+	<tr>
+	<td align="center"><grand><span class="vecteur">F<sub>2</sub></span></grand></td>
+	<td align="center"><div id="Reponse18" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	<td align="center"><div id="Reponse19" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	<td align="center"><div id="Reponse20" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> 
+<select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex11'>kg</option>
+<option value = 'ex12'>N</option><option value = 'ex13'>cm</option></select></td>
+	</tr>
+	<tr>
+	<td></td>
+	<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="15" height ="15" style ="border :0px solid black"> 
+<g id="Rep18" >
+<circle cx="10" cy="10" r="3" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+	<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="15" height ="15" style ="border :0px solid black"> 
+<g id="Rep19" >
+<circle cx="10" cy="10" r="3" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+	<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="15" height ="15" style ="border :0px solid black"> 
+<g id="Rep20" >
+<circle cx="10" cy="10" r="3" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+	<td></td>
+	</tr>
+</table><br>
+<table border="1" cellpadding="5" cellspacing="5" >
+	<tr>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images/A.JPG" alt="A.JPG" id="A"></td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images/B.JPG" alt="B.JPG" id="B"></td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images/C.JPG" alt="C.JPG" id="C"></td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images/ObliqueD.JPG" alt="ObliqueD.JPG" id="ObliqueD"></td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images/Diag_bas_D.JPG" alt="Diag_bas_D.JPG" id="Diag_bas_D"></td>
+	</tr>
+	<tr>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images/HorizontalD.JPG" alt="HorizontalD.JPG" id="HorizontalD"></td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images/Diag_bas.JPG" alt="Diag_bas.JPG" id="Diag_bas"></td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images/Diag_haut.JPG" alt="Diag_haut.JPG" id="Diag_haut"></td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images/Oblique.JPG" alt="Oblique.JPG" id="Oblique"></td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images/Horizontal.JPG" alt="Horizontal.JPG" id="Horizontal"></td>
+	</tr>
+</table></form></center><br><br>
+On bloque l’anneau dans sa position actuelle, on remplace les deux dynamomètres par un seul. On tend le dynamomètre 
+de sorte qu’en libérant l’anneau, celui-ci garde sa position initiale.<br><br>
+<center><img  src="images/Montage2a.JPG" alt="Montage2a.JPG" id="Montage2a"></center><br><br>
+<center><p class="consigne">Quelles sont les caractéristiques de la force <span class="vecteur">F<sub>3</sub></span>. <rouge>Faire glisser les expressions dans les différentes cases.</rouge>
+&nbsp;&nbsp;&nbsp;&nbsp;<br>
+<input value="Correction" onclick="correction5()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_Equilibre_Forces.html#aide_Equilibre_5')" type="button"> 
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci. Un bouton rouge 
+apparait sous les cases contenant des signes faux...</rouge>
+</p></center>
+<center><form name="form5"><table border="1" cellpadding="3" cellspacing="1" >
+	<tbody>
+	<tr>
+	<th><grand>Forces</grand></th>
+	<th><grand>Point <br>d'application</grand></th>
+	<th><grand>Droite <br>d'action</grand></th>
+	<th><grand>Sens</grand></th>
+	<th><grand>Intensité</grand></th>
+	</tbody>
+	</tr>
+	<tr>
+	<td align="center"><grand><span class="vecteur">F<sub>3</sub></span></grand></td>
+	<td align="center"><div id="Reponse21" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	<td align="center"><div id="Reponse22" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	<td align="center"><div id="Reponse23" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> 
+<select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex11'>kg</option>
+<option value = 'ex12'>N</option><option value = 'ex13'>cm</option></select></td>
+	</tr>
+	<tr>
+	<td></td>
+	<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="15" height ="15" style ="border :0px solid black"> 
+<g id="Rep21" >
+<circle cx="10" cy="10" r="3" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+	<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="15" height ="15" style ="border :0px solid black"> 
+<g id="Rep22" >
+<circle cx="10" cy="10" r="3" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+	<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="15" height ="15" style ="border :0px solid black"> 
+<g id="Rep23" >
+<circle cx="10" cy="10" r="3" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+	<td></td>
+</tr>
+</table><br>
+<table border="1" cellpadding="5" cellspacing="5" >
+	<tr>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images/A.JPG" alt="A.JPG" id="A"></td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images/B.JPG" alt="B.JPG" id="B"></td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images/C.JPG" alt="C.JPG" id="C"></td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images/ObliqueD.JPG" alt="ObliqueD.JPG" id="ObliqueD"></td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images/Diag_bas_D.JPG" alt="Diag_bas_D.JPG" id="Diag_bas_D"></td>
+	</tr>
+	<tr>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images/HorizontalD.JPG" alt="HorizontalD.JPG" id="HorizontalD"></td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images/Diag_bas.JPG" alt="Diag_bas.JPG" id="Diag_bas"></td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images/Diag_haut.JPG" alt="Diag_haut.JPG" id="Diag_haut"></td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images/Oblique.JPG" alt="Oblique.JPG" id="Oblique"></td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images/Horizontal.JPG" alt="Horizontal.JPG" id="Horizontal"></td>
+	</tr>
+</table></form></center><br><br>
+On peut malgré tout affirmer que <span class="vecteur">F<sub>3</sub></span> = <span class="vecteur">F<sub>1</sub></span> + <span class="vecteur">F<sub>2</sub></span><br><br>
+<decale><u>a)	Construction du vecteur <span class="vecteur">F<sub>3</sub></span>.</u></decale>
+<center><p class="consigne">A partir des 2 vecteurs suivants <span class="vecteur">F<sub>1</sub></span> et <span class="vecteur">F<sub>2</sub></span> 
+construire un parallélogramme. Tracer ensuite la diagonale de ce parallélogramme issue de l’origine des deux vecteurs.
+&nbsp;&nbsp;&nbsp;&nbsp;<br>
+</p></center>
+<center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="300" height ="180" style ="border :1px solid black">
+<g id = "Graphe3"> 
+<image xlink:href="images/Vecteur_1.JPG"  id ="Vecteur_1" width="300" height="180"/> 
+</g>
+<g id = "Graphe4"> 
+<image xlink:href="images/Vecteur_2.JPG"  id ="Vecteur_2" width="300" height="180"/> 
+</g>
+</svg><br><br>
+<input value="Faire apparaitre la solution" onclick="voir3()" type="button"><br>
+<input value="Cache la solution" onclick="cache3()" type="button"></center><br><br>
+<center><p class="consigne">Mesurer la longueur de <span class="vecteur">F<sub>3</sub></span>.  Qu’en déduisez-vous ?. <rouge>On ne peut se fier à l'écran de l'ordinateur, il faut utiliser le cours papier.</rouge>
+&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction6()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_Equilibre_Forces.html#aide_Equilibre_6')" type="button"> 
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<center><form name="form6">
+Le vecteur mesure <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> 
+<select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex11'>kg</option>
+<option value = 'ex12'>N</option><option value = 'ex13'>cm</option></select>.
+</form></center><br><br>
+<decale><u>b) Conclusion :</u></decale><br><br>
+Connaissant les caractéristiques de deux forces <span class="vecteur">F<sub>1</sub></span> et <span class="vecteur">F<sub>2</sub></span>, 
+une simple construction géométrique nous permet de déterminer les caractéristiques de la force <span class="vecteur">F<sub>3</sub></span> 
+unique ayant les mêmes caractéristiques que <span class="vecteur">F<sub>1</sub></span> et <span class="vecteur">F<sub>2</sub></span> en même temps.<br><br>
+</h3>
+<center><sommaire><a href= "Equilibre_Forces.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<div id = "Part5">
+<h2><souligne>II)	Équilibre d’un solide soumis à 3 forces non parallèles.</souligne></h2>
+</div>
+<h3>
+Un solide de masse négligeable est en équilibre sous l’action de 3 forces produites par 3 dynamomètres. On souhaite 
+déterminer les conditions d’équilibre d’un solide soumis à l’action de trois forces. Pour se faire on trace le 
+dynamique des forces en positionnant les vecteurs les uns derrière les autres. On effectue une translation de ces 
+vecteurs.<br>
+<u>Méthode :</u> On utilise une règle, une équerre, un compas et un crayon papier. On souhaite déplacer le vecteur <span class="vecteur">F</span> de sorte que son origine soit sur le point A.<br><br>
+<table border="1" cellpadding="5" cellspacing="5" >
+<tr>
+<td align="center"><img  src="images/Schema_1.JPG" alt="Schema_1.JPG" id="Schema_1"></td>
+<td align="center"><img  src="images/Schema_2.JPG" alt="Schema_2.JPG" id="Schema_2"></td>
+</tr>
+<tr>
+<td align="center"><img  src="images/Schema_3.JPG" alt="Schema_3.JPG" id="Schema_3"></td>
+<td align="center"><img  src="images/Schema_4.JPG" alt="Schema_4.JPG" id="Schema_4"></td>
+</tr>
+<tr>
+<td align="center"><img  src="images/Schema_5.JPG" alt="Schema_5.JPG" id="Schema_5"></td>
+<td align="center"><img  src="images/Schema_6.JPG" alt="Schema_6.JPG" id="Schema_6"></td>
+</tr>
+<tr>
+<td align="center"><img  src="images/Schema_7.JPG" alt="Schema_7.JPG" id="Schema_7"></td>
+<td align="center"><img  src="images/Schema_8.JPG" alt="Schema_8.JPG" id="Schema_8"></td>
+</tr>
+</table></center><br><br>
+<center><p class="consigne">Tracer le dynamique de ces forces à partir du point A.
+&nbsp;&nbsp;&nbsp;&nbsp;
+</p></center>
+<center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="800" height ="800" style ="border :1px solid black">
+<g id = "Graphe5"> 
+<image xlink:href="images/Montage3.JPG"  id ="Montage3" width="800" height="800"/> 
+</g>
+<g id = "Graphe6"> 
+<image xlink:href="images/Montage3a.JPG"  id ="Montage3a" width="800" height="800"/> 
+</g>
+</svg><br><br>
+<input value="Faire apparaitre la solution" onclick="voir4()" type="button"><br>
+<input value="Cache la solution" onclick="cache4()" type="button"></center><br><br>
+<u>Conclusion:</u><br><br>
+<span id="rouge">Lorsqu’un solide, soumis à 3 forces non parallèles, est en équilibre.</span><br>
+<ul>
+<li><span id="rouge"> Les droites d’action des forces sont concourantes.</span></li>
+<li><span id="rouge"> La somme vectorielle des 3 forces est nulle. Le dynamique est fermé.</span></li><br><br>
+</ul>
+</h3>
+<center><sommaire><a href= "Equilibre_Forces.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<div id = "Part6">
+<h2><souligne>III) Exercices.</souligne></h2>
+<h2><souligne2>Exercice  N°1: </souligne2></h2>
+</div>
+<h3>
+<center><p class="consigne">Un solide S est suspendu à 2 crochés à l’aide de 2 câbles faisant entre eux un angle de 
+120° et de 60° avec les murs verticaux.<br>
+Sachant que le poids du solide P<sub>S</sub> = 4 N, déterminer la force exercée par chaque câble. &nbsp;&nbsp;&nbsp;&nbsp;
+</p></center>
+<center><img  src="images/Exercice1.JPG" alt="Exercice1.JPG" id="Exercice1.JPG"></center><br><br>
+<center><p class="consigne">Compléter les caractéristiques des 3 forces appliquées à ce solide. <rouge>Faire glisser les expressions dans les différentes cases.</rouge>
+&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction7()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_Equilibre_Forces.html#aide_Equilibre_7')" type="button"> 
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci. Un bouton rouge 
+apparait sous les cases contenant des signes faux...</rouge>
+</p></center>
+<center><form name="form7"><table border="1" cellpadding="3" cellspacing="1" >
+	<tbody>
+	<tr>
+	<th><grand>Forces</grand></th>
+	<th><grand>Point <br>d'application</grand></th>
+	<th><grand>Droite <br>d'action</grand></th>
+	<th><grand>Sens</grand></th>
+	<th><grand>Intensité</grand></th>
+	</tbody>
+	</tr>
+	<td align="center"><grand><span class="vecteur">F<sub>1</sub></span></grand></td>
+	<td align="center">A</td>
+	<td align="center"><img  src="images/ObliqueD.JPG" alt="ObliqueD.JPG" id="ObliqueD"><br>
+	60° avec la verticale.</td>
+	<td align="center"><img  src="images/Diag_haut_G.JPG" alt="Diag_haut_G.JPG" id="Diag_haut_G"></td>
+	<td align="center">?</td>
+	</tr>
+	<tr>
+	<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+	<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+	<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+	<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+	<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+	</tr>
+	<tr>
+	<td align="center"><grand><span class="vecteur">F<sub>2</sub></span></grand></td>
+	<td align="center"><div id="Reponse24" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div><br>&nbsp;</td>
+	<td align="center"><div id="Reponse25" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div><br>
+	<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">° avec la verticale</td>
+	<td align="center"><div id="Reponse26" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div><br>&nbsp;</td>
+	<td align="center">?<br>&nbsp;</td>
+	</tr>
+	<tr>
+	<td></td>
+	<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="15" height ="15" style ="border :0px solid black"> 
+<g id="Rep24" >
+<circle cx="10" cy="10" r="3" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+	<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="15" height ="15" style ="border :0px solid black"> 
+<g id="Rep25" >
+<circle cx="10" cy="10" r="3" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+	<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="15" height ="15" style ="border :0px solid black"> 
+<g id="Rep26" >
+<circle cx="10" cy="10" r="3" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+	<td></td>
+	</tr>
+	<tr>
+	<td align="center"><grand><span class="vecteur">P<sub>S</sub></span></grand></td>
+	<td align="center"><div id="Reponse27" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	<td align="center"><div id="Reponse28" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	<td align="center"><div id="Reponse29" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> 
+<select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex11'>kg</option>
+<option value = 'ex12'>N</option><option value = 'ex13'>cm</option></select></td>
+	</tr>
+	<tr>
+	<td></td>
+	<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="15" height ="15" style ="border :0px solid black"> 
+<g id="Rep27" >
+<circle cx="10" cy="10" r="3" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+	<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="15" height ="15" style ="border :0px solid black"> 
+<g id="Rep28" >
+<circle cx="10" cy="10" r="3" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+	<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="15" height ="15" style ="border :0px solid black"> 
+<g id="Rep29" >
+<circle cx="10" cy="10" r="3" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+	<td></td>
+	</tr>
+</table><br>
+<table border="1" cellpadding="5" cellspacing="5" >
+	<tr>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images/A.JPG" alt="A.JPG" id="A"></td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images/B.JPG" alt="B.JPG" id="B"></td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images/C.JPG" alt="C.JPG" id="C"></td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images/Vertical.JPG" alt="Vertical.JPG" id="Vertical"></td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images/Diag_bas_D.JPG" alt="Diag_bas_D.JPG" id="Diag_bas_D"></td>
+	</tr>
+	<tr>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images/HorizontalD.JPG" alt="HorizontalD.JPG" id="HorizontalD"></td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images/Diag_bas.JPG" alt="Diag_bas.JPG" id="Diag_bas"></td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images/Diag_haut.JPG" alt="Diag_haut.JPG" id="Diag_haut"></td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images/Oblique.JPG" alt="Oblique.JPG" id="Oblique"></td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images/Horizontal.JPG" alt="Horizontal.JPG" id="Horizontal"></td>
+	</tr>
+	<tr>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images/Diag_haut_G.JPG" alt="Diag_haut_G" id="Diag_haut_G"></td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images/ObliqueD.JPG" alt="ObliqueD.JPG" id="ObliqueD"></td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images/Vert_bas.JPG" alt="Vert_bas.JPG" id="Vert_bas"></td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images/Vert_haut.JPG" alt="Vert_haut.JPG" id="Vert_haut"></td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images/HorizontalG.JPG" alt="HorizontalG.JPG" id="HorizontalG"></td>
+	</tr>
+</table></form></center><br><br>
+<center><p class="consigne">A l’échelle 1 cm --> 1 N. Tracer le dynamique des forces qui permettra de calculer les 
+valeurs des forces <span class="vecteur">F<sub>1</sub></span> et <span class="vecteur">F<sub>2</sub></span>. &nbsp;&nbsp;&nbsp;&nbsp;<rouge>Pour 
+résoudre ce problème, vous pouvez utiliser l'outils fonctionnant sous geogebra. Déplacer les points tout en observant les angles.</rouge>
+</p></center>
+Pour la suite de cet exercice, il faut que geogebra soit installé sur votre ordinateur. On prendra GeoGebra Classique 5 qui me parait plus simple dans sa présentation. 
+<a href="https://www.geogebra.org/download" title="Téléchargement de GeoGebra Classique 5." target="_blank">Téléchargement de GeoGebra Classique 5.</a><br>
+<rouge>Si la configuration a l'installation est correcte, lorsque vous cliquez sur le lien suivant, l'ordinateur doit vous 
+proposer d'ouvrir le fichier avec GeoGebra.exe. Si ce n'est pas le cas, enregistrer ce fichier sur votre disque dur 
+et cliquer deux fois dessus pour le lancer.</rouge><br><br>
+On ouvre le fichier suivant:
+<a href="Poids_F1_F2.ggb" title="Calculs avec 3 forces." target="_blank">Calculs avec 3 forces.</a> 
+<rouge>Attention: la définition de certains écrans donne une vision trompeuse de la figure. Un triangle équilatéral ne le parait pas...</rouge><br><br>
+<center><p class="consigne">Donner les intensités des forces <span class="vecteur">F<sub>1</sub></span> et <span class="vecteur">F<sub>2</sub></span>.
+&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction8()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_Equilibre_Forces.html#aide_Equilibre_8')" type="button"> 
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<center><form name="form8">
+F<sub>1</sub> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> 
+<select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex11'>kg</option>
+<option value = 'ex12'>N</option><option value = 'ex13'>cm</option></select>.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+F<sub>2</sub> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> 
+<select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex11'>kg</option>
+<option value = 'ex12'>N</option><option value = 'ex13'>cm</option></select>.
+</form></center>
+</h3>
+<center><sommaire><a href= "Equilibre_Forces.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<div id = "Part7">
+<h2><souligne2>Exercice  N°2: </souligne2></h2>
+</div>
+<h3>
+<center><p class="consigne">Un objet placé sur un plan incliné est maintenu en équilibre à l’aide d’un câble relié à 
+un mur. La masse de l’objet est de 30 kg. &nbsp;&nbsp;&nbsp;&nbsp;
+</p></center>
+<center><img  src="images/Exercice2.JPG" alt="Exercice2.JPG" id="Exercice2.JPG"></center><br><br>
+<center><p class="consigne">Calculer le poids de cet objet (prendre g = 10 N.kg<sup>-1</sup>).
+&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction9()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_Equilibre_Forces.html#aide_Equilibre_9')" type="button"> 
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<center><form name="form9">
+P = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> 
+<select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex11'>kg</option>
+<option value = 'ex12'>N</option><option value = 'ex13'>cm</option></select>.
+</form></center>
+<center><p class="consigne">b)	Sachant que l’objet est soumis à 3 forces :<br>
+-	Son poids <span class="vecteur">P</span>.<br>
+-	L’action <span class="vecteur">F<sub>2</sub></span> du câble sur l’objet.<br>
+-	La réaction <span class="vecteur">F<sub>1</sub></span> du plan sur l’objet (elle est perpendiculaire au plan et passe par C).<br>
+Compléter les caractéristiques des 3 forces appliquées à ce solide. <rouge>Faire glisser les expressions dans les différentes cases.</rouge>
+&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction10()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_Equilibre_Forces.html#aide_Equilibre_10')" type="button"> 
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci. Un bouton rouge 
+apparait sous les cases contenant des signes faux...</rouge>
+</p></center>
+<center><form name="form10"><table border="1" cellpadding="3" cellspacing="1" >
+	<tbody>
+	<tr>
+	<th><grand>Forces</grand></th>
+	<th><grand>Point <br>d'application</grand></th>
+	<th><grand>Droite <br>d'action</grand></th>
+	<th><grand>Sens</grand></th>
+	<th><grand>Intensité</grand></th>
+	</tbody>
+	</tr>
+	<td align="center"><grand>Le poids <span class="vecteur">P</span></grand></td>
+	<td align="center"><div id="Reponse30" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	<td align="center"><div id="Reponse31" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	<td align="center"><div id="Reponse32" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> 
+<select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex11'>kg</option>
+<option value = 'ex12'>N</option><option value = 'ex13'>cm</option></select></td>
+	</tr>
+	<tr>
+	<td></td>
+	<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="15" height ="15" style ="border :0px solid black"> 
+<g id="Rep30" >
+<circle cx="10" cy="10" r="3" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+	<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="15" height ="15" style ="border :0px solid black"> 
+<g id="Rep31" >
+<circle cx="10" cy="10" r="3" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+	<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="15" height ="15" style ="border :0px solid black"> 
+<g id="Rep32" >
+<circle cx="10" cy="10" r="3" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+	<td></td>
+	</tr>
+	<tr>
+	<td align="center"><grand>Câble/objet <span class="vecteur">F<sub>2</sub></span></grand></td>
+	<td align="center"><div id="Reponse33" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div><br>&nbsp;</td>
+	<td align="center"><div id="Reponse34" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div><br>
+	<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">° avec la verticale</td>
+	<td align="center"><div id="Reponse35" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div><br>&nbsp;</td>
+	<td align="center">?<br>&nbsp;</td>
+	</tr>
+	<tr>
+	<td></td>
+	<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="15" height ="15" style ="border :0px solid black"> 
+<g id="Rep33" >
+<circle cx="10" cy="10" r="3" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+	<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="15" height ="15" style ="border :0px solid black"> 
+<g id="Rep34" >
+<circle cx="10" cy="10" r="3" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+	<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="15" height ="15" style ="border :0px solid black"> 
+<g id="Rep35" >
+<circle cx="10" cy="10" r="3" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+	<td></td>
+	</tr>
+	<tr>
+	<td align="center"><grand>Plan/objet <span class="vecteur">F<sub>1</sub></span></grand></td>
+	<td align="center"><div id="Reponse36" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div><br>&nbsp;</td>
+	<td align="center"><div id="Reponse37" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div><br>
+	<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">° avec la verticale</td>
+	<td align="center"><div id="Reponse38" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div><br>&nbsp;</td>
+	<td align="center">?<br>&nbsp;</td>
+	</tr>
+	<tr>
+	<td></td>
+	<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="15" height ="15" style ="border :0px solid black"> 
+<g id="Rep36" >
+<circle cx="10" cy="10" r="3" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+	<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="15" height ="15" style ="border :0px solid black"> 
+<g id="Rep37" >
+<circle cx="10" cy="10" r="3" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+	<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="15" height ="15" style ="border :0px solid black"> 
+<g id="Rep38" >
+<circle cx="10" cy="10" r="3" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+	<td></td>
+	</tr>
+</table><br>
+<table border="1" cellpadding="5" cellspacing="5" >
+	<tr>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images/A.JPG" alt="A.JPG" id="A"></td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images/B.JPG" alt="B.JPG" id="B"></td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images/C.JPG" alt="C.JPG" id="C"></td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images/Vertical.JPG" alt="Vertical.JPG" id="Vertical"></td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images/Diag_bas_D.JPG" alt="Diag_bas_D.JPG" id="Diag_bas_D"></td>
+	</tr>
+	<tr>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images/HorizontalD.JPG" alt="HorizontalD.JPG" id="HorizontalD"></td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images/Diag_bas.JPG" alt="Diag_bas.JPG" id="Diag_bas"></td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images/Diag_haut.JPG" alt="Diag_haut.JPG" id="Diag_haut"></td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images/Oblique.JPG" alt="Oblique.JPG" id="Oblique"></td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images/Horizontal.JPG" alt="Horizontal.JPG" id="Horizontal"></td>
+	</tr>
+	<tr>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images/Diag_haut_G.JPG" alt="Diag_haut_G" id="Diag_haut_G"></td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images/ObliqueD.JPG" alt="ObliqueD.JPG" id="ObliqueD"></td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images/Vert_bas.JPG" alt="Vert_bas.JPG" id="Vert_bas"></td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images/Vert_haut.JPG" alt="Vert_haut.JPG" id="Vert_haut"></td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images/HorizontalG.JPG" alt="HorizontalG.JPG" id="HorizontalG"></td>
+	</tr>
+</table></form></center><br><br>
+<center><p class="consigne">c)	Construire à partir d'un point S le dynamique des forces 
+( prendre 1 cm --> 25 N)  &nbsp;&nbsp;&nbsp;&nbsp;<rouge>Pour résoudre ce problème, vous pouvez utiliser l'outils fonctionnant sous geogebra. Déplacer les points tout en observant les angles.</rouge>
+</p></center>
+Pour la suite de cet exercice, il faut que geogebra soit installé sur votre ordinateur. On prendra GeoGebra Classique 5 qui me parait plus simple dans sa présentation. 
+<a href="https://www.geogebra.org/download" title="Téléchargement de GeoGebra Classique 5." target="_blank">Téléchargement de GeoGebra Classique 5.</a><br>
+<rouge>Si la configuration a l'installation est correcte, lorsque vous cliquez sur le lien suivant, l'ordinateur doit vous 
+proposer d'ouvrir le fichier avec GeoGebra.exe. Si ce n'est pas le cas, enregistrer ce fichier sur votre disque dur 
+et cliquer deux fois dessus pour le lancer.</rouge><br><br>
+On ouvre le fichier suivant:
+<a href="Poids_F1_F2.ggb" title="Calculs avec 3 forces." target="_blank">Calculs avec 3 forces.</a><br><br>
+<center><p class="consigne">Donner les intensités des forces <span class="vecteur">F<sub>1</sub></span> et <span class="vecteur">F<sub>2</sub></span>. 
+<rouge>Attention le schéma ne permet pas d'afficher de telles valeurs. (Conseil: Diviser la valeur du poids par 100.)</rouge>
+&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction11()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_Equilibre_Forces.html#aide_Equilibre_11')" type="button"> 
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<center><form name="form11">
+F<sub>1</sub> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> 
+<select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex11'>kg</option>
+<option value = 'ex12'>N</option><option value = 'ex13'>cm</option></select>.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+F<sub>2</sub> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> 
+<select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex11'>kg</option>
+<option value = 'ex12'>N</option><option value = 'ex13'>cm</option></select>.
+</form></center>
+</h3>
+
+</h3>
+<center><sommaire><a href= "Equilibre_Forces.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+
+<br><br><br><br><br><br><br><br><br><br><br><br>
+
+
+</body>
+</html>

@@ -1,0 +1,1052 @@
+﻿<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html lang="fr">
+<?xml version="1.0" encoding="utf-8"?> 
+<head>
+ <meta charset="utf-8" />
+        <link rel="stylesheet" href="Style_Forces.css" />
+		<script src="snap.svg-min.js"></script>
+  <title>Les forces.</title>
+
+  <script type="text/javascript">
+     
+  function OnDragStart (target, evt)
+    {
+      evt.dataTransfer.effectAllowed = "copy";
+      evt.dataTransfer.setData("IdElement", target.id);
+      return false;
+    } 
+    function OnDropTarget (target, evt) {
+      var id = evt.dataTransfer.getData("IdElement");
+	  evt.dataTransfer.dropEffect = "copy";
+	  target.replaceChild(document.getElementById(id).cloneNode(true), target.childNodes[0]);
+	  evt.preventDefault();
+      return false;  
+    }
+	function OnBadDropTarget(target, evt) {
+      var id = evt.dataTransfer.getData("IdElement");
+      evt.dataTransfer.dropEffect = "copy";
+      //alert("vous ne pouvez pas le déposer ici");
+      evt.preventDefault();
+      return false;  
+    }
+	function OnDropTargetOutils (target, evt){
+    	var image = new Image();
+    	image.src = localStorage.getItem('SrcCarte');
+    	image.id = localStorage.getItem('IdCarte');
+     	target.replaceChild(image, target.childNodes[0]);
+      	evt.preventDefault();
+      	return false;  
+    }
+  
+function OuvrirFenetre(page) 
+	{
+	window.open(page,"popup","scrollbars=yes,left=300,width=400,height=500,");
+	}
+function fermer() { 
+	opener=self; 
+	self.close(); 
+	} 
+  
+function FuncBtnOver(Btn){
+if (Btn.className != 'FuncButtonDown'){Btn.className = 'FuncButtonUp';}
+}
+function FuncBtnOut(Btn){
+Btn.className = 'FuncButton';
+}
+function FuncBtnDown(Btn){
+Btn.className = 'FuncButtonDown';
+}
+function noVirgule(obj)
+{
+obj.value=obj.value.replace(/,/g,'.');
+obj.value=obj.value.replace(/ /g,'');
+}
+
+function correction1(){
+		if (document.form1.elements[0].value == "ex11") {document.form1.elements[0].style.color ="black"}
+		else {document.form1.elements[0].style.color ="red"};
+		if (document.form1.elements[1].value == "ex11") {document.form1.elements[1].style.color ="black"}
+		else {document.form1.elements[1].style.color ="red"};
+		if (document.form1.elements[2].value == "ex12") {document.form1.elements[2].style.color ="black"}
+		else {document.form1.elements[2].style.color ="red"};
+		if (document.form1.elements[3].value == "ex11") {document.form1.elements[3].style.color ="black"}
+		else {document.form1.elements[3].style.color ="red"};
+		if (document.form1.elements[4].value == "ex12") {document.form1.elements[4].style.color ="black"}
+		else {document.form1.elements[4].style.color ="red"};
+		if (document.form1.elements[5].value == "ex11") {document.form1.elements[5].style.color ="black"}
+		else {document.form1.elements[5].style.color ="red"};
+		if (document.form1.elements[6].value == "ex11") {document.form1.elements[6].style.color ="black"}
+		else {document.form1.elements[6].style.color ="red"};
+		if (document.form1.elements[7].value == "ex12") {document.form1.elements[7].style.color ="black"}
+		else {document.form1.elements[7].style.color ="red"};
+		if ((document.form1.elements[0].value == "ex11") && (document.form1.elements[1].value == "ex11")
+		&& (document.form1.elements[2].value == "ex12") && (document.form1.elements[3].value == "ex11")
+		&& (document.form1.elements[4].value == "ex12") && (document.form1.elements[5].value == "ex11")
+		&& (document.form1.elements[6].value == "ex11") && (document.form1.elements[7].value == "ex12")){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}		
+function correction2(){
+		if (document.form2.elements[0].value == "ex22") {document.form2.elements[0].style.color ="black"}
+		else {document.form2.elements[0].style.color ="red"};
+		if (document.form2.elements[1].value == "ex21") {document.form2.elements[1].style.color ="black"}
+		else {document.form2.elements[1].style.color ="red"};
+		if ((document.form2.elements[0].value == "ex22") && (document.form2.elements[1].value == "ex21")){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction3(){
+		if (document.form3.elements[0].value == "ex31") {document.form3.elements[0].style.color ="black"}
+		else {document.form3.elements[0].style.color ="red"};
+		if (document.form3.elements[1].value == "ex32") {document.form3.elements[1].style.color ="black"}
+		else {document.form3.elements[1].style.color ="red"};
+		if ((document.form3.elements[0].value == "ex31") && (document.form3.elements[1].value == "ex32")){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction4(){
+		if (document.form4.elements[0].value == "ex42") {document.form4.elements[0].style.color ="black"}
+		else {document.form4.elements[0].style.color ="red"};
+		if (document.form4.elements[1].value == "ex41") {document.form4.elements[1].style.color ="black"}
+		else {document.form4.elements[1].style.color ="red"};
+		if (document.form4.elements[2].value == "ex41") {document.form4.elements[2].style.color ="black"}
+		else {document.form4.elements[2].style.color ="red"};
+		if (document.form4.elements[3].value == "ex42") {document.form4.elements[3].style.color ="black"}
+		else {document.form4.elements[3].style.color ="red"};
+		if ((document.form4.elements[0].value == "ex42") && (document.form4.elements[1].value == "ex41")
+		&& (document.form4.elements[2].value == "ex41") && (document.form4.elements[3].value == "ex42")){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}		
+function correction5(){
+		if (document.form5.elements[0].value == "ex53") {document.form5.elements[0].style.color ="black"}
+		else {document.form5.elements[0].style.color ="red"};
+		if (document.form5.elements[1].value == "ex51") {document.form5.elements[1].style.color ="black"}
+		else {document.form5.elements[1].style.color ="red"};
+		if (document.form5.elements[2].value == "ex52") {document.form5.elements[2].style.color ="black"}
+		else {document.form5.elements[2].style.color ="red"};
+		if (document.form5.elements[3].value == "ex51") {document.form5.elements[3].style.color ="black"}
+		else {document.form5.elements[3].style.color ="red"};
+		if ((document.form5.elements[0].value == "ex53") && (document.form5.elements[1].value == "ex51")
+		&& (document.form5.elements[2].value == "ex52") && (document.form5.elements[3].value == "ex51")){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}	
+function correction6(){
+		var Reponse1 = document.getElementById("Reponse1").childNodes[0].id;
+		var Reponse2 = document.getElementById("Reponse2").childNodes[0].id;
+		var Reponse3 = document.getElementById("Reponse3").childNodes[0].id;
+		var Reponse4 = document.getElementById("Reponse4").childNodes[0].id;
+		var Reponse5 = document.getElementById("Reponse5").childNodes[0].id;
+		var Reponse6 = document.getElementById("Reponse6").childNodes[0].id;
+		var Reponse7 = document.getElementById("Reponse7").childNodes[0].id;
+		var Reponse8 = document.getElementById("Reponse8").childNodes[0].id;
+		if (Reponse1 == "A") {Rep1.style.display = "none";}
+		else {Rep1.style.display = "block";};
+		if (Reponse2 == "Oblique") {Rep2.style.display = "none";}
+		else {Rep2.style.display = "block";};
+		if (Reponse3 == "Diag_bas") {Rep3.style.display = "none";}
+		else {Rep3.style.display = "block";};
+		if (Reponse4 == "Interro") {Rep4.style.display = "none";}
+		else {Rep4.style.display = "block";};
+		if (Reponse5 == "B") {Rep5.style.display = "none";}
+		else {Rep5.style.display = "block";};
+		if (Reponse6 == "Oblique") {Rep6.style.display = "none";}
+		else {Rep6.style.display = "block";};
+		if (Reponse7 == "Diag_haut") {Rep7.style.display = "none";}
+		else {Rep7.style.display = "block";};
+		if (Reponse8 == "Interro") {Rep8.style.display = "none";}
+		else {Rep8.style.display = "block";};
+		if((Reponse1 == "A") && (Reponse2 == "Oblique") && (Reponse3 == "Diag_bas") && (Reponse4 == "Interro")
+		&& (Reponse5 == "B") && (Reponse6 == "Oblique") && (Reponse7 == "Diag_haut") && (Reponse8 == "Interro")){
+			alert("Bien, votre tableau des caractéristiques est correct.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction7(){
+		var Reponse9 = document.getElementById("Reponse9").childNodes[0].id;
+		var Reponse10 = document.getElementById("Reponse10").childNodes[0].id;
+		var Reponse11 = document.getElementById("Reponse11").childNodes[0].id;
+		if (Reponse9 == "G") {Rep9.style.display = "none";}
+		else {Rep9.style.display = "block";};
+		if (Reponse10 == "Vertical") {Rep10.style.display = "none";}
+		else {Rep10.style.display = "block";};
+		if (Reponse11 == "Vert_bas") {Rep11.style.display = "none";}
+		else {Rep11.style.display = "block";};
+		if (document.form7.elements[0].value == 9) {document.form7.elements[0].style.color ="black"}
+		else {document.form7.elements[0].style.color ="red"};
+		if ((Reponse9 == "G") && (Reponse10 == "Vertical") && (Reponse11 == "Vert_bas") 
+		&& (document.form7.elements[0].value == 9)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction8(){
+		if (document.form8.elements[3].value == "P") {document.form8.elements[3].style.color ="black"}
+		else {document.form8.elements[3].style.color ="red"};
+		if (document.form8.elements[4].value == "m") {document.form8.elements[4].style.color ="black"}
+		else {document.form8.elements[4].style.color ="red"};
+		if (document.form8.elements[5].value == "g") {document.form8.elements[5].style.color ="black"}
+		else {document.form8.elements[5].style.color ="red"};
+		if (document.form8.elements[6].value == 1350) {document.form8.elements[6].style.color ="black"}
+		else {document.form8.elements[6].style.color ="red"};
+		if (document.form8.elements[7].value == 9.81) {document.form8.elements[7].style.color ="black"}
+		else {document.form8.elements[7].style.color ="red"};
+		if (document.form8.elements[8].value == 13243.5) {document.form8.elements[8].style.color ="black"}
+		else {document.form8.elements[8].style.color ="red"};
+		if ((document.form8.elements[0].checked == false) && (document.form8.elements[1].checked == true)
+		&& (document.form8.elements[2].checked == false) && (document.form8.elements[3].value == "P")
+		&& (document.form8.elements[4].value == "m") && (document.form8.elements[5].value == "g")
+		&& (document.form8.elements[6].value == 1350) && (document.form8.elements[7].value == 9.81)
+		&& (document.form8.elements[8].value == 13243.5)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction9(){
+		if (document.form9.elements[0].value == "ex61") {document.form9.elements[0].style.color ="black"}
+		else {document.form9.elements[0].style.color ="red"};
+		if (document.form9.elements[1].value == "ex64") {document.form9.elements[1].style.color ="black"}
+		else {document.form9.elements[1].style.color ="red"};
+		if ((document.form9.elements[0].value == "ex61") && (document.form9.elements[1].value == "ex64")){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction10(){
+		if (document.form10.elements[0].value == "P") {document.form10.elements[0].style.color ="black"}
+		else {document.form10.elements[0].style.color ="red"};
+		if (document.form10.elements[1].value == "m") {document.form10.elements[1].style.color ="black"}
+		else {document.form10.elements[1].style.color ="red"};
+		if (document.form10.elements[2].value == 489) {document.form10.elements[2].style.color ="black"}
+		else {document.form10.elements[2].style.color ="red"};
+		if (document.form10.elements[3].value == 50) {document.form10.elements[3].style.color ="black"}
+		else {document.form10.elements[3].style.color ="red"};
+		if (document.form10.elements[4].value == 9.78) {document.form10.elements[4].style.color ="black"}
+		else {document.form10.elements[4].style.color ="red"};
+		if (document.form10.elements[5].value == "ex71") {document.form10.elements[5].style.color ="black"}
+		else {document.form10.elements[5].style.color ="red"};
+		if ((document.form10.elements[0].value == "P") && (document.form10.elements[1].value == "m")
+		&& (document.form10.elements[2].value == 489) && (document.form10.elements[3].value == 50)
+		&& (document.form10.elements[4].value == 9.78) && (document.form10.elements[5].value == "ex71")){
+			alert("Bien, vous venez de terminer la leçon.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+
+		
+function cache()
+	{
+	Rep1.style.display = "none";
+	Rep2.style.display = "none";
+	Rep3.style.display = "none";
+	Rep4.style.display = "none";
+	Rep5.style.display = "none";
+	Rep6.style.display = "none";
+	Rep7.style.display = "none";
+	Rep8.style.display = "none";
+	Rep9.style.display = "none";
+	Rep10.style.display = "none";
+	Rep11.style.display = "none";
+	Graphe1.style.display = "none";	
+	Graphe3.style.display = "none";	
+	Graphe5.style.display = "none";		
+	}	
+
+function cache1()
+	{Graphe1.style.display = "none";
+	Graphe.style.display = "block";}
+	
+function voir1()
+	{Graphe1.style.display = "block";
+	Graphe.style.display = "none"}
+
+function cache2()
+	{Graphe3.style.display = "none";
+	Graphe2.style.display = "block";}
+	
+function voir2()
+	{Graphe3.style.display = "block";
+	Graphe2.style.display = "none"}
+	
+function cache3()
+	{Graphe5.style.display = "none";
+	Graphe4.style.display = "block";}
+	
+function voir3()
+	{Graphe5.style.display = "block";
+	Graphe4.style.display = "none"}
+			
+  </script>
+  
+</head>
+<body onload="cache()" ondragover="return false" ondrop="OnBadDropTarget(this, event);" >
+<header>Les forces.
+<h1>Auteurs: Daniel GENELLE (Maths-Sciences) &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(Optimisé pour Mozilla Firefox.)&nbsp;&nbsp;
+	<div id="fermer"><input value="Fermer cette feuille de cours en action." onclick="window.close()"  type="button"></div>
+	</h1 >
+</header>
+
+<center><p class="consigne">Pour pouvoir lire les mots de vocabulaire cachés (fond jaune), il suffit de passer la souris sur le mot.<br>
+</center></p>
+<center><div id = "Part0">
+<h2><souligne>Sommaire</souligne></h2>
+</div></center>
+<h3>
+<sommaire><a href= "Forces.html#Part1">I)	Les actions mécaniques : comment les décrire et les représenter.</a></sommaire><br>
+<sommaire1><a href= "Forces.html#Part2">1)	Définition :</a></sommaire1><br>
+<sommaire1><a href= "Forces.html#Part3">2)	les différentes actions mécaniques :</a></sommaire1><br>
+<sommaire2><a href= "Forces.html#Part4">a)	Les actions mécaniques de contact ou à distance :</a></sommaire2><br>
+<sommaire2><a href= "Forces.html#Part5">b)	Les actions mécaniques ponctuelles ou réparties :</a></sommaire2><br>
+<sommaire1><a href= "Forces.html#Part6">3) Les caractéristiques d’une action ponctuelle :</a></sommaire1><br>
+<sommaire2><a href= "Forces.html#Part7">a)	Le point d’application de la force :</a></sommaire2><br>
+<sommaire2><a href= "Forces.html#Part8">b)	La droite d’action d’une force :</a></sommaire2><br>
+<sommaire2><a href= "Forces.html#Part9">c)	Le sens de la force :</a></sommaire2><br>
+<sommaire2><a href= "Forces.html#Part10">d)	L’intensité de la force :</a></sommaire2><br>
+<sommaire1><a href= "Forces.html#Part11">4)	Modélisation d’une action mécanique.</a></sommaire1><br>
+<sommaire><a href= "Forces.html#Part12">II)	Étude d’une force particulière le poids :</a></sommaire><br>
+<sommaire1><a href= "Forces.html#Part13">1)	Comparaison poids masse :</a></sommaire1><br>
+<sommaire1><a href= "Forces.html#Part14">2)	Les caractéristiques du poids d’un corps :</a></sommaire1><br>
+<sommaire2><a href= "Forces.html#Part15">a)	Le point d’application du poids d’un corps :</a></sommaire2><br>
+<sommaire2><a href= "Forces.html#Part16">b)	La représentation graphique du poids d’un corps.</a></sommaire2><br>
+<br>
+</h3>
+<div id = "Part1">
+<h2><souligne>I)	Les actions mécaniques : comment les décrire et les représenter.</souligne></h2>
+</div>
+<h3>
+Pour déplacer un bloc de bois posé sur une table, nous devons fournir un effort <span id="rouge">physique</span> en tirant ou en poussant. 
+Nous réalisons donc une action mécanique que l’on appelle <span id="rouge">force</span>.
+</h3>
+<div id = "Part2">
+<h2><souligne2>1)	Définition :</souligne2></h2>
+</div>
+<h3>
+Une force est une action qui est capable :
+<ul>
+<li><span id="rouge">de mettre un objet en mouvement</span>.</li>
+<li><span id="rouge">de modifier le mouvement d’un objet</span>.</li>
+<li><span id="rouge">de modifier la forme d’un objet</span>.</li>
+</ul>
+</h3>
+<center><sommaire><a href= "Forces.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<div id = "Part3">
+<h2><souligne2>2)	les différentes actions mécaniques :</souligne2></h2>
+</div>
+<div id = "Part4">
+<h2><souligne3>a)	Les actions mécaniques de contact ou à distance :</souligne3></h2>
+</div>
+<h3>
+<center><p class="consigne">Activité : Mettre un « C » lorsqu’il s’agit de contact ou un « D » lorsque qu’il s’agit 
+de force à distance à côté des expressions suivantes.
+&nbsp;&nbsp;&nbsp;&nbsp;<br>
+<input value="Correction" onclick="correction1()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_Forces.html#aide_Forces_1')" type="button"> 
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form1">
+<table border="0" cellpadding="5" cellspacing="5" >
+	<tr>
+	<td>-	Pousser un objet à l’aide d’un doigt.</td>
+	<td>&#8594; </td>
+	<td><select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex11'>C</option>
+<option value = 'ex12'>D</option></select></td>
+	</tr>
+	<tr>
+	<td>-	Flèche lancée par l’action élastique de l’arc.</td>
+	<td>&#8594; </td>
+	<td><select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex11'>C</option>
+<option value = 'ex12'>D</option></select></td>
+	</tr>
+	<tr>
+	<td>-	Clou attiré par un aimant.</td>
+	<td>&#8594; </td>
+	<td><select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex11'>C</option>
+<option value = 'ex12'>D</option></select></td>
+	</tr>
+	<tr>
+	<td>-	Pierre projetée par une fronde.</td>
+	<td>&#8594; </td>
+	<td><select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex11'>C</option>
+<option value = 'ex12'>D</option></select></td>
+	</tr>
+	<tr>
+	<td>-	Tige en plastique frottée sur un tissu attire un morceau de papier ou une matière légère.</td>
+	<td>&#8594; </td>
+	<td><select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex11'>C</option>
+<option value = 'ex12'>D</option></select></td>
+	</tr>
+	<tr>
+	<td>-	Glaçon flottant à la surface de l’eau.</td>
+	<td>&#8594; </td>
+	<td><select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex11'>C</option>
+<option value = 'ex12'>D</option></select></td>
+	</tr>
+	<tr>
+	<td>-	Bouchon de champagne propulsé par le gaz carbonique.</td>
+	<td>&#8594; </td>
+	<td><select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex11'>C</option>
+<option value = 'ex12'>D</option></select></td>
+	</tr>
+	<tr>
+	<td>-	Objet qui tombe sur le sol.	</td>
+	<td>&#8594; </td>
+	<td><select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex11'>C</option>
+<option value = 'ex12'>D</option></select></td>
+	</tr>
+</table></form></h3>
+<center><sommaire><a href= "Forces.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<div id = "Part5">
+<h2><souligne3>b)	Les actions mécaniques ponctuelles ou réparties :</souligne3></h2>
+</div>
+<h3>
+<center><img  src="images/Ponctuelle.JPG" alt="Ponctuelle.JPG" id="Ponctuelle"></center><br>
+L’action qui provoque le déplacement du bloc est appliquée en un point particulier, le point A, le bloc subit <span id="rouge">une 
+action ponctuelle</span>.<br><br>
+<center><img  src="images/Repartie.JPG" alt="Repartie.JPG" id="Repartie"></center><br>
+Ce même bloc repose sur une table, soumis à l’action de la pesanteur, il ne tombe pas car la table exerce sur lui 
+<span id="rouge">une action répartie</span>.<br><br>
+</h3>
+<center><sommaire><a href= "Forces.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<div id = "Part6">
+<h2><souligne2>3) 	Les caractéristiques d’une action ponctuelle :</souligne2></h2>
+</div>
+<div id = "Part7">
+<h2><souligne3>a)	Le point d’application de la force :</souligne3></h2>
+</div>
+<h3>
+Le point d’application de la force est <span id="rouge">l’endroit ou s’exerce la force</span>.<br><br>
+<center><p class="consigne">Répondre aux questions, pour cela passez la souris sur chaque figure pour voir comment agira la force exercée au point décrit.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction2()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_Forces.html#aide_Forces_2')" type="button"> 
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</center>
+<script>
+var s = Snap(700,280);
+		// création d'un canevas SVG de 700 par 280
+		var carre1 = s.rect(100,20,150,220).attr({ fill: 'red' , stroke:'black',strokeWidth: "1" });
+		var rond1 = s.circle(245,30,5) .attr({ fill: 'black' });
+		var texte1 = s.text(220,50,"A"); 
+		var ligne1 = s.line(245,30,350,30).attr({strokeWidth : 6, stroke : "black"});
+		var carre2 = s.rect(400,20,150,220).attr({ fill: 'green', stroke:'black',strokeWidth: "1" });
+		var rond2 = s.circle(540,220,5).attr({ fill: 'black' });
+		var texte2 = s.text(520,210,"B"); 
+		var ligne2 = s.line(540,220,650,110).attr({strokeWidth : 6, stroke : "black"});
+		var carre1g = s.group(carre1,rond1,texte1,ligne1);
+		var carre2g = s.group(carre2,rond2,texte2,ligne2);
+		var transformation1 = Snap.animation({transform: 'r45'},500);
+		var transformation2 = Snap.animation({transform: 'r0'},500);
+		var transformation3 = Snap.animation({transform: 'r-45'},500);
+		function animer1() {this.animate(transformation1);}
+		function animer2() {this.animate(transformation2);}
+		function animer3() {this.animate(transformation3);}
+		carre1g.mouseover(animer1);
+		carre1g.mouseout(animer2);
+		carre2g.mouseover(animer3);
+		carre2g.mouseout(animer2);
+</script>
+</h3>
+<h3>
+<form name="form2">
+La force appliquée en  A  aura tendance à faire basculer le bloc <select name = 'ex2'> <option value = 'ex20'></option> <option value = 'ex21'>en arrière</option>
+<option value = 'ex22'>en avant</option></select>, celle appliquée sur l’autre bloc en  B  
+aura tendance à le faire basculer <select name = 'ex2'> <option value = 'ex20'></option> <option value = 'ex21'>en arrière</option>
+<option value = 'ex22'>en avant</option></select>.
+</form>
+</h3>
+<center><sommaire><a href= "Forces.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<div id = "Part8">
+<h2><souligne3>b)	La droite d’action d’une force :</souligne3></h2>
+</div>
+<h3>
+<center><p class="consigne">Répondre aux questions, pour cela passez la souris sur chaque figure pour voir comment agira la force exercée au point décrit.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction3()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_Forces.html#aide_Forces_3')" type="button"> 
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</center>
+<script>
+var s = Snap(700,280);
+		// création d'un canevas SVG de 700 par 280
+		var carre3 = s.rect(100,20,150,220).attr({ fill: 'red' , stroke:'black',strokeWidth: "1" });
+		var rond3 = s.circle(245,220,5) .attr({ fill: 'black' });
+		var texte3 = s.text(220,220,"A"); 
+		var ligne3 = s.line(245,220,350,220).attr({strokeWidth : 6, stroke : "black"});
+		var carre4 = s.rect(400,20,150,220).attr({ fill: 'green', stroke:'black',strokeWidth: "1" });
+		var rond4 = s.circle(540,220,5).attr({ fill: 'black' });
+		var texte4 = s.text(520,210,"A"); 
+		var ligne4 = s.line(540,220,650,110).attr({strokeWidth : 6, stroke : "black"});
+		var carre3g = s.group(carre3,rond3,texte3,ligne3);
+		var carre4g = s.group(carre4,rond4,texte4,ligne4);
+		var transformation1a = Snap.animation({transform: 't50'},500);
+		var transformation1b = Snap.animation({transform: 't0'},500);
+		var transformation2a = Snap.animation({transform: 'r0'},500);
+		var transformation3a = Snap.animation({transform: 'r-45'},500);
+		function animer1a() {this.animate(transformation1a);}
+		function animer1b() {this.animate(transformation1b);}
+		function animer2a() {this.animate(transformation2a);}
+		function animer3a() {this.animate(transformation3a);}
+		carre3g.mouseover(animer1a);
+		carre3g.mouseout(animer1b);
+		carre4g.mouseover(animer3a);
+		carre4g.mouseout(animer2a);
+</script>
+</h3>
+<h3>
+<form name="form3">
+Dans chaque cas, le point d’application de la force est le même.<br>
+La droite d’action du schéma de gauche est une  droite  <select name = 'ex3'> <option value = 'ex30'></option> <option value = 'ex31'>horizontale</option>
+<option value = 'ex32'>oblique</option></select>.<br> 
+La droite d’action du schéma de droite est une  droite  <select name = 'ex3'> <option value = 'ex30'></option> <option value = 'ex31'>horizontale</option>
+<option value = 'ex32'>oblique</option></select>.<br> 
+</form>
+</h3>
+<center><sommaire><a href= "Forces.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<div id = "Part9">
+<h2><souligne3>c)	Le sens de la force :</souligne3></h2>
+</div>
+<h3>
+Le sens d’une force est le sens du mouvement qu’elle provoque ou qu’elle tend à provoquer.<br><br>
+<center><p class="consigne">Répondre aux questions, pour cela passez la souris sur chaque figure pour voir comment agira la force exercée au point décrit.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction4()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_Forces.html#aide_Forces_4')" type="button"> 
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</center>
+<script>
+var s = Snap(700,280);
+		// création d'un canevas SVG de 700 par 280
+		var carre5 = s.rect(100,20,150,220).attr({ fill: 'red' , stroke:'black',strokeWidth: "1" });
+		var rond5 = s.circle(245,220,5) .attr({ fill: 'black' });
+		var texte5 = s.text(220,220,"A"); 
+		var ligne5 = s.line(245,220,350,220).attr({strokeWidth : 6, stroke : "black"});
+		var fleche5 =s.path('M 275,200 L 375,200 M 365,190 L 375,200 L 365,210').attr({strokeWidth : 2, stroke : "blue"});
+		var carre6 = s.rect(400,20,150,220).attr({ fill: 'green', stroke:'black',strokeWidth: "1" });
+		var rond6 = s.circle(540,220,5).attr({ fill: 'black' });
+		var texte6 = s.text(520,210,"A"); 
+		var ligne6 = s.line(540,220,650,220).attr({strokeWidth : 6, stroke : "black"});
+		var fleche6 =s.path('M 565,200 L 665,200 M 575,190 L 565,200 L 575,210').attr({strokeWidth : 2, stroke : "blue"});
+		var carre5g = s.group(carre5,rond5,texte5,ligne5);
+		var carre6g = s.group(carre6,rond6,texte6,ligne6);
+		var transformation5a = Snap.animation({transform: 't50'},500);
+		var transformation5b = Snap.animation({transform: 't0'},500);
+		var transformation6a = Snap.animation({transform: 't-50'},500);
+		var transformation6b = Snap.animation({transform: 't0'},500);
+		function animer5a() {this.animate(transformation5a);}
+		function animer5b() {this.animate(transformation5b);}
+		function animer6a() {this.animate(transformation6a);}
+		function animer6b() {this.animate(transformation6b);}
+		carre5g.mouseover(animer5a);
+		carre5g.mouseout(animer5b);
+		carre6g.mouseover(animer6a);
+		carre6g.mouseout(animer6b);
+</script>
+</h3>
+<h3>
+<form name="form4">
+Le point d'application et la droite d'action de chaque force sont les mêmes.<br><br>
+Le sens de la force du 1<sup>er</sup> schéma est de <select name = 'ex4'> <option value = 'ex40'></option> <option value = 'ex41'>la droite</option>
+<option value = 'ex42'>la gauche</option></select> vers <select name = 'ex4'> <option value = 'ex40'></option> <option value = 'ex41'>la droite</option>
+<option value = 'ex42'>la gauche</option></select>.<br> 
+Le sens de la force du 2<sup>nd</sup> schéma est de <select name = 'ex4'> <option value = 'ex40'></option> <option value = 'ex41'>la droite</option>
+<option value = 'ex42'>la gauche</option></select> vers <select name = 'ex4'> <option value = 'ex40'></option> <option value = 'ex41'>la droite</option>
+<option value = 'ex42'>la gauche</option></select>.<br> 
+</form>
+</h3>
+<center><sommaire><a href= "Forces.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<div id = "Part10">
+<h2><souligne3>d)	L’intensité de la force :</souligne3></h2>
+</div>
+<h3>
+<script>
+var s = Snap(700,380);
+		// création d'un canevas SVG de 700 par 380
+var potence1 =s.path('M 250,20 L 70,20 L 70,360 M30,360 L270,360 M 70,100 L 150,20').attr({strokeWidth : 2, stroke : "black", fill: 'none'});	
+var ressort1 =s.path('M 200,20 L 170,30 L 230,40 L 170,50 L 230,60 L 170,70 L 230,80 L170,90 L230,100 L170,110 L230,120 L170,130 L230,140 L170,150 L200,160 L200,200').attr({strokeWidth : 2, stroke : "black", fill: 'none'});			
+var rond1 = s.circle(200,200,5).attr({ fill: 'black' });
+var lineaireh = s.gradient("l(0, 0, 1, 0) black:20-white-black"); // axe horizontal
+var carre1 = s.rect(170,202,60,120).attr({ fill: lineaireh , stroke:'black',strokeWidth: "1" });
+var potence2 =s.path('M 550,20 L 370,20 L 370,360 M330,360 L570,360 M 370,100 L 450,20').attr({strokeWidth : 2, stroke : "black", fill: 'none'});	
+var ressort2 =s.path('M 500,20 L 470,25 L 530,30 L 470,35 L 530,40 L 470,45 L 530,50 L470,55 L530,60 L470,65 L530,70 L470,75 L530,80 L470,85 L500,90 L500,100').attr({strokeWidth : 2, stroke : "black", fill: 'none'});			
+var rond2 = s.circle(500,100,5).attr({ fill: 'black' });
+var carre2 = s.rect(470,102,60,60).attr({ fill: lineaireh , stroke:'black',strokeWidth: "1" });
+</script>
+</h3>
+<h3>
+La déformation du 2<sup>nd</sup> ressort est moins importante que celle du 1<sup>er</sup>. La force appliquée sur le 
+1<sup>er</sup> ressort est plus <span id="rouge">intense</span> que celle appliquée sur le 2<sup>nd</sup>. La force possède une intensité que 
+l’on pourra mesurer.<br><br>
+L’intensité d’une force peut se mesurer, l’unité d’intensité est le <span id="rouge">newton</span>.<br>
+Dont le symbole est <span id="rouge">&nbsp;&nbsp;N&nbsp;&nbsp;</span> .<br><br>
+L’outil de mesure de l’intensité d’une force s’appelle <span id="rouge">le dynamomètre</span>.<br><br>
+Ils existent plusieurs modèles de dynamomètres :<br><br>
+<center><table border="0" cellpadding="5" cellspacing="5" >
+	<tr>
+	<td align="center"><img  src="images/Peson.JPG" alt="Peson.JPG" id="Peson"></td>
+	<td align="center"><img  src="images/Dyn_circu.JPG" alt="Dyn_circu.JPG" id="Dyn_circu"></td>
+	</tr>
+	<tr>
+	<td align="center">Le dynamomètre linéaire : le peson</td>
+	<td align="center">Le dynamomètre circulaire</td>
+	</tr>
+</table></center>
+</h3><br>
+<rouge>Conseil: regarde la vidéo ci-dessous de Paul Olivier.</rouge><br>
+<a href="https://www.youtube.com/watch?v=V0Gg9Eyi7pQ" title="Action mécanique et interaction  " target="_blank">Vidéo : Action mécanique et interaction  : ( 2 min 05 )</a><br><br>
+<center><sommaire><a href= "Forces.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<div id = "Part11">
+<h2><souligne2>4)	Modélisation d’une action mécanique.</souligne2></h2>
+</div>
+<h3>
+Toute action mécanique ponctuelle peut se représenter par une flèche que nous appellerons <span id="rouge">Vecteur</span>.<br><br>
+Pour tracer un vecteur, nous établirons la correspondance suivante :<br><br>
+<center><table border="1" cellpadding="5" cellspacing="5" >
+	<tr>
+	<th><grand>Force</grand></td>
+	<th><grand>Vecteur</grand></td>
+	</tr>
+	<tr>
+	<td>- Point d'application</td>
+	<td>- <span id="rouge">Origine</span></td>
+	</tr>
+	<tr>
+	<td>- Droite d'action</td>
+	<td>- <span id="rouge">Support</span></td>
+	</tr>
+	<tr>
+	<td>- Sens</td>
+	<td>- <span id="rouge">De l'origine vers l'extrémité</span></td>
+	</tr>
+	<tr>
+	<td>- Intensité</td>
+	<td>- <span id="rouge">Longueur du vecteur</span></td>
+	</tr>
+</table></center>
+Soit F la force appliquée, le vecteur s’écrit <span class="vecteur">F</span>.<br><br>
+<rouge>Conseil: regarde la vidéo ci-dessous de Paul Olivier.</rouge><br>
+<a href="https://www.youtube.com/watch?v=IVFO--aZXXc" title="Caractériser et modéliser une force  " target="_blank">Vidéo : Caractériser et modéliser une force   : ( 3 min 42 )</a><br><br>
+<u>Exercice :</u> Représenter le vecteur qui caractérise la force appliquée au bloc de bois en A.<br>
+Cette force a pour support une ligne horizontale, son sens de la gauche vers la droite et son intensité 3 N.      (Échelle : 2 cm  &#8594; 1 N)<br><br>
+<center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="600" height ="300" style ="border :1px solid black">
+<g id = "Graphe"> 
+<image xlink:href="images/Rectangle.JPG"  id ="Rectangle" width="600" height="300"/> 
+</g>
+<g id = "Graphe1"> 
+<image xlink:href="images/Rectangle_co.JPG"  id ="Rectangle_co" width="600" height="300"/> 
+</g>
+</svg><br><br>
+<input value="Faire apparaitre la solution" onclick="voir1()" type="button"><br>
+<input value="Cache la solution" onclick="cache1()" type="button"></center><br><br>
+<center><p class="consigne"><u>Exercice :</u> Un ressort est accroché à l’une de ses extrémités à un support et à 
+l’autre à une masse par l’intermédiaire d’une poulie. Répondre aux questions.
+&nbsp;&nbsp;&nbsp;&nbsp;<br>
+</p></center>
+<center><img  src="images/Ressort.JPG" alt="Ressort.JPG" id="Ressort"></center><br>
+<center><p class="consigne">a) Donner un nom aux forces agissant sur le ressort en compléter les expressions.
+&nbsp;&nbsp;&nbsp;&nbsp;<br>
+<input value="Correction" onclick="correction5()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_Forces.html#aide_Forces_5')" type="button"> 
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<center><form name="form5">
+- La force du <select name = 'ex5'> <option value = 'ex50'></option> <option value = 'ex51'>le ressort</option>
+<option value = 'ex52'>de la masse</option><option value = 'ex53'>du support</option></select> sur <select name = 'ex5'> <option value = 'ex50'></option> <option value = 'ex51'>le ressort</option>
+<option value = 'ex52'>de la masse</option><option value = 'ex53'>du support</option></select> <span class="vecteur">F<sub>A</sub></span>.<br><br>
+- La force <select name = 'ex5'> <option value = 'ex50'></option> <option value = 'ex51'>le ressort</option>
+<option value = 'ex52'>de la masse</option><option value = 'ex53'>du support</option></select> sur <select name = 'ex5'> <option value = 'ex50'></option> <option value = 'ex51'>le ressort</option>
+<option value = 'ex52'>de la masse</option><option value = 'ex53'>du support</option></select> <span class="vecteur">F<sub>B</sub></span>.
+</form></center><br>
+<center><p class="consigne">b)	Faire la symbolisation relative au ressort.
+&nbsp;&nbsp;&nbsp;&nbsp;<br>
+</p></center>
+<center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="300" height ="300" style ="border :1px solid black">
+<g id = "Graphe2"> 
+<image xlink:href="images/Ressort_sym.JPG"  id ="Ressort_sym" width="300" height="300"/> 
+</g>
+<g id = "Graphe3"> 
+<image xlink:href="images/Ressort_sym_co.JPG"  id ="Ressort_sym_co" width="300" height="300"/> 
+</g>
+</svg><br><br>
+<input value="Faire apparaitre la solution" onclick="voir2()" type="button"><br>
+<input value="Cache la solution" onclick="cache2()" type="button"></center><br><br>
+<center><p class="consigne">c)	Compléter le tableau des caractéristiques des forces subies par le ressort. <rouge>Faire glisser les expressions dans les différentes cases.</rouge>
+&nbsp;&nbsp;&nbsp;&nbsp;<br>
+<input value="Correction" onclick="correction6()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_Forces.html#aide_Forces_6')" type="button"> 
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci. Un bouton rouge 
+apparait sous les cases contenant des signes faux...</rouge>
+</p></center>
+<center><table border="1" cellpadding="3" cellspacing="1" >
+	<tbody>
+	<tr>
+	<th><grand>Forces</grand></th>
+	<th><grand>Point <br>d'application</grand></th>
+	<th><grand>Droite <br>d'action</grand></th>
+	<th><grand>Sens</grand></th>
+	<th><grand>Intensité</grand></th>
+	</tbody>
+	</tr>
+	<tr>
+	<td align="center"><grand><span class="vecteur">F<sub>A</sub></span></grand></td>
+	<td align="center"><div id="Reponse1" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	<td align="center"><div id="Reponse2" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	<td align="center"><div id="Reponse3" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	<td align="center"><div id="Reponse4" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	</tr>
+	<tr>
+	<td></td>
+	<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="20" height ="20" style ="border :0px solid black"> 
+<g id="Rep1" >
+<circle cx="10" cy="10" r="10" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+	<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="20" height ="20" style ="border :0px solid black"> 
+<g id="Rep2" >
+<circle cx="10" cy="10" r="10" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+	<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="20" height ="20" style ="border :0px solid black"> 
+<g id="Rep3" >
+<circle cx="10" cy="10" r="10" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+	<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="20" height ="20" style ="border :0px solid black"> 
+<g id="Rep4" >
+<circle cx="10" cy="10" r="10" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+	</tr>
+	<tr>
+	<td align="center"><grand><span class="vecteur">F<sub>B</sub></span></grand></td>
+	<td align="center"><div id="Reponse5" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	<td align="center"><div id="Reponse6" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	<td align="center"><div id="Reponse7" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	<td align="center"><div id="Reponse8" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	</tr>
+	<tr>
+	<td></td>
+	<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="20" height ="20" style ="border :0px solid black"> 
+<g id="Rep5" >
+<circle cx="10" cy="10" r="10" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+	<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="20" height ="20" style ="border :0px solid black"> 
+<g id="Rep6" >
+<circle cx="10" cy="10" r="10" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+	<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="20" height ="20" style ="border :0px solid black"> 
+<g id="Rep7" >
+<circle cx="10" cy="10" r="10" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+	<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="20" height ="20" style ="border :0px solid black"> 
+<g id="Rep8" >
+<circle cx="10" cy="10" r="10" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+	</tr>
+</table><br>
+<table border="1" cellpadding="5" cellspacing="5" >
+	<tr>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images/A.JPG" alt="A.JPG" id="A"></td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images/B.JPG" alt="B.JPG" id="B"></td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images/G.JPG" alt="G.JPG" id="G"></td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images/Interro.JPG" alt="Interro.JPG" id="Interro"></td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images/Vert_bas.JPG" alt="Vert_bas.JPG" id="Vert_bas"></td>
+	</tr>
+	<tr>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images/Vert_haut.JPG" alt="Vert_haut.JPG" id="Vert_haut"></td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images/Diag_bas.JPG" alt="Diag_bas.JPG" id="Diag_bas"></td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images/Diag_haut.JPG" alt="Diag_haut.JPG" id="Diag_haut"></td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images/Oblique.JPG" alt="Oblique.JPG" id="Oblique"></td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images/Vertical.JPG" alt="Vertical.JPG" id="Vertical"></td>
+	</tr>
+</table></center>
+</h3>
+<center><sommaire><a href= "Forces.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<div id = "Part12">
+<h2><souligne>II)	Étude d’une force particulière le poids :</souligne></h2>
+</div>
+<h3>
+Un spationaute se déplace-t-il aussi facilement sur la terre que sur la lune (si l’on ne tient pas compte de son 
+encombrante combinaison) ?<br><br>
+<span id="rouge">Un spationaute se déplacerait beaucoup plus facilement sur la lune que sur la terre sans son encombrante combinaison. 
+La Lune exerce elle aussi une force de gravité comme la terre, mais celle-ci est bien moins importante que sur Terre. 
+Sur la surface lunaire, votre poids serait par exemple six fois plus faible que sur Terre ! Nous pourrions donc 
+sauter 6 fois plus haut avec le même effort.</span><br><br> 
+Pourquoi, lors des Jeux Olympiques de Mexico en 1968, des records ont été largement battus (Saut en longueur : record 
+qui passa de 8,35 m à 8,90 m) ?<br><br>
+<span id="rouge">Les Jeux olympiques de Mexico de 1968 connurent beaucoup de records. En effet, la capitale du Mexique se trouvant en 
+altitude, les effets de la pesanteur étaient moins grands sur les corps des athlètes. Il y eut donc beaucoup de 
+records dans les épreuves demandant un effort court et intense, tels que les sprints, les sauts et les lancers. 
+Sur les distances plus longues, cela favorisa les coureurs habitués à l'altitude (et donc à moins d'oxygène) comme 
+les Kényans et Éthiopiens.</span><br>
+</h3>
+<rouge>Conseil: regarde la vidéo ci-dessous de Paul Olivier.</rouge><br>
+<a href="https://www.youtube.com/watch?v=1WYer2tnvXA" title="Différence poids et masse  " target="_blank">Vidéo : Différence poids et masse   : ( 4 min 12 )</a><br><br>
+<div id = "Part13">
+<h2><souligne2>1)	Comparaison poids masse :</souligne2></h2>
+</div>
+<h3>
+Comparons dans le tableau suivant poids et masse :<br><br>
+<center><table border="1" cellpadding="3" cellspacing="1" >
+	<tbody>
+	<tr>
+	<th><grand>Poids</grand></th>
+	<th><grand>Masse</grand></th>
+	</tbody>
+	</tr>
+	<tr>
+	<td>-	Le poids est une <span id="rouge">action</span>.<br>&nbsp;&nbsp;&nbsp;</td>
+	<td>-	La masse représente la <span id="rouge">quantité de matière</span>.<br>&nbsp;&nbsp;&nbsp;</td>
+	</tr>
+	<tr>
+	<td>-	L’intensité (valeur) du poids <span id="rouge">varie</span> avec le lieu.<br>&nbsp;&nbsp;&nbsp;</td>
+	<td>-	La masse <span id="rouge">ne varie pas</span> avec le lieu.<br>&nbsp;&nbsp;&nbsp;</td>
+	</tr>
+	<tr>
+	<td>-	L’intensité (valeur) du poids se mesure avec un <span id="rouge">dynamomètre</span>.<br>&nbsp;&nbsp;&nbsp;</td>
+	<td>-	La masse se mesure avec une <span id="rouge">balance</span>.<br>&nbsp;&nbsp;&nbsp;</td>
+	</tr>
+	<tr>
+	<td>-	L’intensité (valeur) du poids s’exprime en <span id="rouge">&nbsp;&nbsp;N&nbsp;&nbsp;.</span><br>&nbsp;&nbsp;&nbsp;</td>
+	<td>-	La masse s’exprime en <span id="rouge">&nbsp;&nbsp;g&nbsp;&nbsp;.</span><br>&nbsp;&nbsp;&nbsp;</td>
+	</tr>
+</table></center><br><br>
+Lorsque l’on change de lieu, l’intensité du poids <span id="rouge">varie</span> or la masse d’un corps est <span id="rouge">invariable</span>.<br>
+En effet, un poids est une <span id="rouge">force</span> et une masse est une <span id="rouge">quantité de matière</span>.<br>
+L’unité de masse est le <span id="rouge">gramme</span> (symbole <span id="rouge">&nbsp;&nbsp;g&nbsp;&nbsp;</span>) dont l’un des multiples est le <span id="rouge">&nbsp;&nbsp;kg&nbsp;&nbsp;</span>. Pour mesurer une masse on utilise une 
+<span id="rouge">balance</span>.<br><br>
+</h3>
+<center><sommaire><a href= "Forces.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<div id = "Part14">
+<h2><souligne2>2)	Les caractéristiques du poids d’un corps :</souligne2></h2>
+</div>
+<div id = "Part15">
+<h2><souligne3>a)	Le point d’application du poids d’un corps :</souligne3></h2>
+</div>
+<h3>
+Le poids d’un corps est une action répartie, or pour matérialiser cette action mécanique il faut définir un point 
+d’application à cette force. Nous admettrons donc que le point d’application du poids d’un corps est <span id="rouge">le centre de 
+gravité G de ce corps</span>. <br><br>
+</h3>
+<div id = "Part16">
+<h2><souligne3>b)	La représentation graphique du poids d’un corps.</souligne3></h2>
+</div>
+<h3>
+Un objet tombe car il attiré vers le centre de la terre. Le poids de l’objet est une action mécanique dont :<br>
+<ul>
+<li>Le point d’application  est <span id="rouge">le centre de gravité</span> de l’objet.</li>
+<li>La droite d’action (direction) est <span id="rouge">la verticale</span> du lieu.</li>
+<li>Le sens est dirigé vers <span id="rouge">le bas</span>.</li>
+<li>L’intensité se mesure en <span id="rouge">Newton</span> avec un <span id="rouge">dynamomètre</span>.</li>
+</ul>
+<center><p class="consigne">La valeur du poids <span class="vecteur">P</span> d’une plaque métallique de forme quelconque de centre G est P = 9 N. Répondre aux questions.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<br>a)	Représenter ce poids à l’échelle 1 cm pour 2 N.
+</p></center>
+<center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="200" height ="300" style ="border :1px solid black">
+<g id = "Graphe4"> 
+<image xlink:href="images/Plaque.JPG"  id ="Plaque" width="200" height="300"/> 
+</g>
+<g id = "Graphe5"> 
+<image xlink:href="images/Plaque_co.JPG"  id ="Plaque_co" width="200" height="300"/> 
+</g>
+</svg><br><br>
+<input value="Faire apparaitre la solution" onclick="voir3()" type="button"><br>
+<input value="Cache la solution" onclick="cache3()" type="button"></center><br><br>
+<center><p class="consigne">b)	Compléter le tableau de caractéristiques du poids de cet objet. <rouge>Faire glisser les expressions dans les différentes cases.</rouge>
+&nbsp;&nbsp;&nbsp;&nbsp;<br>
+<input value="Correction" onclick="correction7()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_Forces.html#aide_Forces_7')" type="button"> 
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci. Un bouton rouge 
+apparait sous les cases contenant des signes faux...</rouge>
+</p></center>
+<form name="form7">
+<center><table border="1" cellpadding="3" cellspacing="1" >
+	<tbody>
+	<tr>
+	<th><grand>&nbsp;&nbsp;Poids&nbsp;&nbsp;</grand></th>
+	<th><grand>Point <br>d'application</grand></th>
+	<th><grand>Droite <br>d'action</grand></th>
+	<th><grand>Sens</grand></th>
+	<th><grand>Intensité</grand></th>
+	</tbody>
+	</tr>
+	<tr>
+	<td align="center"><grand><span class="vecteur">P</span></grand></td>
+	<td align="center"><div id="Reponse9" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	<td align="center"><div id="Reponse10" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	<td align="center"><div id="Reponse11" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> N.</td>
+	</tr>
+	<tr>
+	<td></td>
+	<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="20" height ="20" style ="border :0px solid black"> 
+<g id="Rep9" >
+<circle cx="10" cy="10" r="10" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+	<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="20" height ="20" style ="border :0px solid black"> 
+<g id="Rep10" >
+<circle cx="10" cy="10" r="10" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+	<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="20" height ="20" style ="border :0px solid black"> 
+<g id="Rep11" >
+<circle cx="10" cy="10" r="10" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+	<td></td>
+	</tr>
+</table></form><br>
+<table border="1" cellpadding="5" cellspacing="5" >
+	<tr>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images/A.JPG" alt="A.JPG" id="A"></td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images/B.JPG" alt="B.JPG" id="B"></td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images/G.JPG" alt="G.JPG" id="G"></td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images/Interro.JPG" alt="Interro.JPG" id="Interro"></td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images/Vert_bas.JPG" alt="Vert_bas.JPG" id="Vert_bas"></td>
+	</tr>
+	<tr>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images/Vert_haut.JPG" alt="Vert_haut.JPG" id="Vert_haut"></td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images/Diag_bas.JPG" alt="Diag_bas.JPG" id="Diag_bas"></td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images/Diag_haut.JPG" alt="Diag_haut.JPG" id="Diag_haut"></td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images/Oblique.JPG" alt="Oblique.JPG" id="Oblique"></td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images/Vertical.JPG" alt="Vertical.JPG" id="Vertical"></td>
+	</tr>
+</table></center><br><br>
+<a href="../Poids_masse_TP/Poids_masse_TP.html" title="Relation poids masse" target="_blank">Voir le T.P. Relation poids masse.</a><br><br>
+<center><p class="consigne"><u>Exercice :</u> Une voiture possède une masse de 1 350 kg. Calculer le poids de la voiture en répondant aux questions (on prendra g = 9,81 N/kg).
+&nbsp;&nbsp;&nbsp;&nbsp;<br>
+<input value="Correction" onclick="correction8()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_Forces.html#aide_Forces_8')" type="button"> 
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form8">
+a) Sélectionner parmi les formules suivantes celle qui donne le poids.<br><br>
+<input type= "radio" name="formule" value="formule1" id="formule1">m = P.g&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input type= "radio" name="formule" value="formule2" id="formule2">P = m.g&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input type= "radio" name="formule" value="formule3" id="formule3">g = P.m&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br><br>
+b) Recopier la formule dans les premières cases en respectant majuscule et minuscule. Compléter les valeurs dans 
+l'ordre d'apparition de la formule et calculer (ne pas arrondir).<br><br>
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> = 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">  x 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">  =
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">  x 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">  = 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8"onkeyup="noVirgule(this);"> N.
+</form><br><br>
+<center><p class="consigne"><u>Exercice :</u> L’indication donnée sur une boite de sucre « Poids net 1 kg » est-elle correcte ?
+Pourquoi ?
+&nbsp;&nbsp;&nbsp;&nbsp;<br>
+<input value="Correction" onclick="correction9()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_Forces.html#aide_Forces_9')" type="button"> 
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form9">
+L’indication donnée sur une boite de sucre « Poids net 1 kg » <select name = 'ex6'> <option value = 'ex60'></option> <option value = 'ex61'>n'est pas</option>
+<option value = 'ex62'>est</option><option value = 'ex63'>au poids</option><option value = 'ex64'>à une masse</option></select> correcte car kg correspond 
+<select name = 'ex6'> <option value = 'ex60'></option> <option value = 'ex61'>n'est pas</option>
+<option value = 'ex62'>est</option><option value = 'ex63'>au poids</option><option value = 'ex64'>à une masse</option></select>.<br><br>
+</form><br><br>
+<center><p class="consigne"><u>Exercice :</u> Quel est l’intensité de la pesanteur en un lieu ou un sac de ciment de 
+masse m = 50 kg a un poids P = 489 N. Dans ce que vous avez vu précédemment (T.P.), quel pourrait être ce lieu ?
+&nbsp;&nbsp;&nbsp;&nbsp;<br>
+<input value="Correction" onclick="correction10()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_Forces.html#aide_Forces_10')" type="button"> 
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form10">
+a) Ecrire la formule donnant le coefficient g en respectant majuscule et minuscule.<br><br>
+g = <table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">&nbsp;<input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);">&nbsp;<br>&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; ">&nbsp;<input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);">&nbsp;</td>
+		</tr>
+</table> .<br><br>
+b) Remplacer les lettres de la formule par leur valeur et calculer le résultat.<br><br>
+g = <table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">&nbsp;<input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);">&nbsp;<br>&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; ">&nbsp;<input style = "text-align: center" onfocus='this.value = ""' maxlength="7" size="7"onkeyup="noVirgule(this);">&nbsp;</td>
+		</tr>
+</table> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> N/kg.<br><br>
+c) Quel pourrait être ce lieu en vous référent au tableau suivant.<br><br>
+<table border="1" cellpadding="5" cellspacing="5" >
+	<tr>
+	<th>Lieu</th>
+	<td align="center">Équateur</td>
+	<td align="center">Paris</td>
+	<td align="center">Pôle</td>
+	<td align="center">550 km d'altitude</td>
+	</tr>
+	<tr>
+	<th>Valeur</th>
+	<td align="center">g = 9,78 N/kg</td>
+	<td align="center">g = 9,81 N/kg</td>
+	<td align="center">g = 9,83 N/kg</td>
+	<td align="center">g = 8,44 N/kg</td>
+	</tr>
+	<tr>
+	<th>Lieu</th>
+	<td align="center">Lune</td>
+	<td align="center">Mars</td>
+	<td align="center">Saturne</td>
+	<td align="center">Jupiter</td>
+	</tr>
+	<tr>
+	<th>Valeur</th>
+	<td align="center">g = 1,6 N/kg</td>
+	<td align="center">g = 3,7 N/kg</td>
+	<td align="center">g = 10,5 N/kg</td>
+	<td align="center">g = 25 N/kg</td>
+	</tr>
+</table>
+Ce lieu pourrait être <select name = 'ex7'> <option value = 'ex70'></option> <option value = 'ex71'>l'Équateur</option>
+<option value = 'ex72'>Paris</option><option value = 'ex73'>le Pôle</option><option value = 'ex74'>550 km d'altitude</option>
+<option value = 'ex75'>la Lune</option> <option value = 'ex76'>Mars</option><option value = 'ex77'>Saturne</option>
+<option value = 'ex78'>Jupiter</option></select>.
+</form><br><br>
+<rouge>Conseil: regarde la vidéo ci-dessous de Paul Olivier.</rouge><br>
+<a href="https://www.youtube.com/watch?v=cXgSrJ6ZbKA" title="Calculer le poids P = mg  " target="_blank">Vidéo : Calculer le poids P = mg   : ( 4 min 45 )</a><br><br>
+<rouge>Conseil: regarde la vidéo ci-dessous de Paul Olivier.</rouge><br>
+<a href="https://www.youtube.com/watch?v=s2Nl1p1OcK4" title="Calculer Poids et masse avec P = mg  " target="_blank">Vidéo : Calculer Poids et masse avec P = mg  : ( 4 min 48 )</a><br><br>
+
+</h3>
+<center><sommaire><a href= "Forces.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+
+<br><br><br><br><br><br><br><br><br><br><br><br>
+
+
+</body>
+</html>

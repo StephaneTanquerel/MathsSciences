@@ -1,0 +1,1627 @@
+﻿<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html lang="fr">
+<?xml version="1.0" encoding="utf-8"?> 
+<head>
+ <meta charset="utf-8" />
+        <link rel="stylesheet" href="Styleinequation.css" />
+  <title>Equations - Inéquation.</title>
+
+  <script type="text/javascript">
+   
+  function OnDragStart (target, evt)
+    {
+      evt.dataTransfer.effectAllowed = "copy";
+      evt.dataTransfer.setData("IdElement", target.id);
+      return false;
+    } 
+    function OnDropTarget (target, evt) {
+      var id = evt.dataTransfer.getData("IdElement");
+      evt.dataTransfer.dropEffect = "copy";
+      target.replaceChild(document.getElementById(id).cloneNode(true), target.childNodes[0]);
+      evt.preventDefault();
+      return false;  
+    }
+    function OnDropTargetOutils (target, evt){
+    	var image = new Image();
+    	image.src = localStorage.getItem('SrcCarte');
+    	image.id = localStorage.getItem('IdCarte');
+     	target.replaceChild(image, target.childNodes[0]);
+      	evt.preventDefault();
+      	return false;  
+    } 
+  
+function OuvrirFenetre(page) 
+	{
+	window.open(page,"popup","scrollbars=yes,left=50,width=400,height=500,");
+	}
+function fermer() { 
+	opener=self; 
+	self.close(); 
+	} 
+  
+function FuncBtnOver(Btn){
+if (Btn.className != 'FuncButtonDown'){Btn.className = 'FuncButtonUp';}
+}
+function FuncBtnOut(Btn){
+Btn.className = 'FuncButton';
+}
+function FuncBtnDown(Btn){
+Btn.className = 'FuncButtonDown';
+}
+function noVirgule(obj)
+{
+obj.value=obj.value.replace(/,/g,'.');
+obj.value=obj.value.replace(/ /g,'');
+}
+
+
+function correction1(){
+		if ((((document.form1.elements[0].value == 3500) && (document.form1.elements[1].value == "+")
+		&& (document.form1.elements[2].value == "80x")) || ((document.form1.elements[0].value == "80x") 
+		&& (document.form1.elements[1].value == "+") && (document.form1.elements[2].value == 3500)))
+		&& (document.form1.elements[3].value == "120x") && (document.form1.elements[4].value == "120x") 
+		&& (((document.form1.elements[5].value == "80x") && (document.form1.elements[6].value == "+") 
+		&& (document.form1.elements[7].value == 3500)) || ((document.form1.elements[5].value == 3500)
+		&& (document.form1.elements[6].value == "+") && (document.form1.elements[7].value == "80x")))
+		&& (document.form1.elements[8].value == "120x") && (document.form1.elements[9].value == "-")
+		&& (document.form1.elements[10].value == "80x") && (document.form1.elements[11].value == 3500)
+		&& (document.form1.elements[12].value == "40x") && (document.form1.elements[13].value == 3500)
+		&& (document.form1.elements[14].value == "x") && (document.form1.elements[15].value == 3500)
+		&& (document.form1.elements[16].value == "/") && (document.form1.elements[17].value == 40)
+		&& (document.form1.elements[18].value == "x") && (document.form1.elements[19].value == 87.5)
+		&& (document.form1.elements[20].value == 88)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}	
+function correction2(){
+		if ((document.form2.elements[0].value == "x") && (document.form2.elements[1].value == "<") 
+		&& ((document.form2.elements[2].value == "5/2") ||  (document.form2.elements[2].value == 2.5))
+		&& (document.form2.elements[3].value == "x") && (document.form2.elements[4].value == ">") 
+		&& ((document.form2.elements[5].value == "-5/2") || (document.form2.elements[5].value == -2.5))) {
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}	
+function correction3(){
+		var ReponseA1 = document.getElementById("ReponseA1").childNodes[0].id;
+		var ReponseA2 = document.getElementById("ReponseA2").childNodes[0].id;
+		var ReponseA3 = document.getElementById("ReponseA3").childNodes[0].id;
+		var ReponseA4 = document.getElementById("ReponseA4").childNodes[0].id;
+		var ReponseA5 = document.getElementById("ReponseA5").childNodes[0].id;
+		var ReponseA6 = document.getElementById("ReponseA6").childNodes[0].id;
+		var ReponseA7 = document.getElementById("ReponseA7").childNodes[0].id;
+		var ReponseA8 = document.getElementById("ReponseA8").childNodes[0].id;
+		var ReponseA9 = document.getElementById("ReponseA9").childNodes[0].id;
+		var ReponseA10 = document.getElementById("ReponseA10").childNodes[0].id;
+		if ((ReponseA1 == "moins_inf" ) && (ReponseA2 == "troisdemi" ) && (ReponseA3 == "plus_inf" )
+		&& (ReponseA4 == "solution" ) && (ReponseA5 == "exclu_droite" ) && (ReponseA6 == "pas_solution" )
+		&& (ReponseA7 == "exclu_gauche" ) && (ReponseA8 == "moins_inf" ) && (ReponseA9 == "troisdemi" )
+		&& (ReponseA10 == "exclu_droite" )){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}	
+function correction4(){
+		var ReponseB1 = document.getElementById("ReponseB1").childNodes[0].id;
+		var ReponseB2 = document.getElementById("ReponseB2").childNodes[0].id;
+		var ReponseB3 = document.getElementById("ReponseB3").childNodes[0].id;
+		var ReponseB4 = document.getElementById("ReponseB4").childNodes[0].id;
+		var ReponseB5 = document.getElementById("ReponseB5").childNodes[0].id;
+		var ReponseB6 = document.getElementById("ReponseB6").childNodes[0].id;
+		var ReponseB7 = document.getElementById("ReponseB7").childNodes[0].id;
+		var ReponseB8 = document.getElementById("ReponseB8").childNodes[0].id;
+		var ReponseB9 = document.getElementById("ReponseB9").childNodes[0].id;
+		var ReponseB10 = document.getElementById("ReponseB10").childNodes[0].id;
+		if ((ReponseB1 == "moins_inf" ) && (ReponseB2 == "moins1quart" ) && (ReponseB3 == "plus_inf" )
+		&& (ReponseB4 == "solution" ) && (ReponseB5 == "exclu_gauche" ) && (ReponseB6 == "pas_solution" )
+		&& (ReponseB7 == "exclu_gauche" ) && (ReponseB8 == "moins_inf" ) && (ReponseB9 == "moins1quart" )
+		&& (ReponseB10 == "exclu_gauche" )){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction5(){
+		var ReponseC1 = document.getElementById("ReponseC1").childNodes[0].id;
+		var ReponseC2 = document.getElementById("ReponseC2").childNodes[0].id;
+		var ReponseC3 = document.getElementById("ReponseC3").childNodes[0].id;
+		var ReponseC4 = document.getElementById("ReponseC4").childNodes[0].id;
+		var ReponseC5 = document.getElementById("ReponseC5").childNodes[0].id;
+		var ReponseC6 = document.getElementById("ReponseC6").childNodes[0].id;
+		var ReponseC7 = document.getElementById("ReponseC7").childNodes[0].id;
+		var ReponseC8 = document.getElementById("ReponseC8").childNodes[0].id;
+		var ReponseC9 = document.getElementById("ReponseC9").childNodes[0].id;
+		var ReponseC10 = document.getElementById("ReponseC10").childNodes[0].id;
+		if ((ReponseC1 == "moins_inf" ) && (ReponseC2 == "moins5tiers" ) && (ReponseC3 == "plus_inf" )
+		&& (ReponseC4 == "pas_solution" ) && (ReponseC5 == "exclu_gauche" ) && (ReponseC6 == "solution" )
+		&& (ReponseC7 == "exclu_gauche" ) && (ReponseC8 == "moins5tiers" ) && (ReponseC9 == "plus_inf" )
+		&& (ReponseC10 == "exclu_droite" )){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction6(){
+		var ReponseD1 = document.getElementById("ReponseD1").childNodes[0].id;
+		var ReponseD2 = document.getElementById("ReponseD2").childNodes[0].id;
+		var ReponseD3 = document.getElementById("ReponseD3").childNodes[0].id;
+		var ReponseD4 = document.getElementById("ReponseD4").childNodes[0].id;
+		var ReponseD5 = document.getElementById("ReponseD5").childNodes[0].id;
+		var ReponseD6 = document.getElementById("ReponseD6").childNodes[0].id;
+		var ReponseD7 = document.getElementById("ReponseD7").childNodes[0].id;
+		var ReponseD8 = document.getElementById("ReponseD8").childNodes[0].id;
+		var ReponseD9 = document.getElementById("ReponseD9").childNodes[0].id;
+		var ReponseD10 = document.getElementById("ReponseD10").childNodes[0].id;
+		if ((ReponseD1 == "moins_inf" ) && (ReponseD2 == "moins2sept" ) && (ReponseD3 == "plus_inf" )
+		&& (ReponseD4 == "pas_solution" ) && (ReponseD5 == "exclu_droite" ) && (ReponseD6 == "solution" )
+		&& (ReponseD7 == "exclu_droite" ) && (ReponseD8 == "moins2sept" ) && (ReponseD9 == "plus_inf" )
+		&& (ReponseD10 == "exclu_droite" )){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction7(){
+		var ReponseE1 = document.getElementById("ReponseE1").childNodes[0].id;
+		var ReponseE2 = document.getElementById("ReponseE2").childNodes[0].id;
+		var ReponseE3 = document.getElementById("ReponseE3").childNodes[0].id;
+		var ReponseE4 = document.getElementById("ReponseE4").childNodes[0].id;
+		if ((ReponseE1 == "exclu_gauche" ) && (ReponseE2 == "moins_inf" ) && (ReponseE3 == "deuxneuf" )
+		&& (ReponseE4 == "exclu_gauche" )) {
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction8(){
+		var ReponseF1 = document.getElementById("ReponseF1").childNodes[0].id;
+		var ReponseF2 = document.getElementById("ReponseF2").childNodes[0].id;
+		var ReponseF3 = document.getElementById("ReponseF3").childNodes[0].id;
+		var ReponseF4 = document.getElementById("ReponseF4").childNodes[0].id;
+		if ((ReponseF1 == "exclu_gauche" ) && (ReponseF2 == "moins3huit" ) && (ReponseF3 == "plus_inf" )
+		&& (ReponseF4 == "exclu_droite" )) {
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction9(){
+		var ReponseG1 = document.getElementById("ReponseG1").childNodes[0].id;
+		var ReponseG2 = document.getElementById("ReponseG2").childNodes[0].id;
+		var ReponseG3 = document.getElementById("ReponseG3").childNodes[0].id;
+		var ReponseG4 = document.getElementById("ReponseG4").childNodes[0].id;
+		if ((document.form3.elements[0].value == "x") && (document.form3.elements[1].value == "<")
+		&& (document.form3.elements[2].value == 0) && (document.form3.elements[3].value == "-")
+		&& (document.form3.elements[4].value == "1/4") && (document.form3.elements[5].value == "x")
+		&& (document.form3.elements[6].value == "<") && (document.form3.elements[7].value == "-1/4")
+		&& (ReponseG1 == "exclu_gauche" ) && (ReponseG2 == "moins_inf" ) && (ReponseG3 == "moins1quart" )
+		&& (ReponseG4 == "exclu_droite" )) {
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction10(){
+		var ReponseH1 = document.getElementById("ReponseH1").childNodes[0].id;
+		var ReponseH2 = document.getElementById("ReponseH2").childNodes[0].id;
+		var ReponseH3 = document.getElementById("ReponseH3").childNodes[0].id;
+		var ReponseH4 = document.getElementById("ReponseH4").childNodes[0].id;
+		if ((document.form4.elements[0].value == "3x") && (document.form4.elements[1].value == ">")
+		&& (document.form4.elements[2].value == 0) && (document.form4.elements[3].value == "-")
+		&& (document.form4.elements[4].value == "3/4") && (document.form4.elements[5].value == "3x")
+		&& (document.form4.elements[6].value == ">") && (document.form4.elements[7].value == "-3/4")
+		&& (document.form4.elements[8].value == "x") && (document.form4.elements[9].value == ">")
+		&& (document.form4.elements[10].value == "-3/4") && (document.form4.elements[11].value == "/")
+		&& (document.form4.elements[12].value == 3) && (document.form4.elements[13].value == "x")
+		&& (document.form4.elements[14].value == ">") && (document.form4.elements[15].value == "-1/4")
+		&& (ReponseH1 == "exclu_gauche" ) && (ReponseH2 == "moins1quart" ) && (ReponseH3 == "plus_inf" )
+		&& (ReponseH4 == "exclu_droite" )) {
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction11(){
+		var ReponseI1 = document.getElementById("ReponseI1").childNodes[0].id;
+		var ReponseI2 = document.getElementById("ReponseI2").childNodes[0].id;
+		var ReponseI3 = document.getElementById("ReponseI3").childNodes[0].id;
+		var ReponseI4 = document.getElementById("ReponseI4").childNodes[0].id;
+		if ((document.form5.elements[0].value == "2x") && (document.form5.elements[1].value == ">")
+		&& (document.form5.elements[2].value == "1/2") && (document.form5.elements[3].value == "-")
+		&& (document.form5.elements[4].value == 1) && (document.form5.elements[5].value == "2x")
+		&& (document.form5.elements[6].value == ">") && (document.form5.elements[7].value == "-1/2")
+		&& (document.form5.elements[8].value == "x") && (document.form5.elements[9].value == ">")
+		&& (document.form5.elements[10].value == "-1/2") && (document.form5.elements[11].value == "/")
+		&& (document.form5.elements[12].value == 2) && (document.form5.elements[13].value == "x")
+		&& (document.form5.elements[14].value == ">") && (document.form5.elements[15].value == "-1/4")
+		&& (ReponseI1 == "exclu_gauche" ) && (ReponseI2 == "moins1quart" ) && (ReponseI3 == "plus_inf" )
+		&& (ReponseI4 == "exclu_droite" )) {
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction12(){
+		var ReponseJ1 = document.getElementById("ReponseJ1").childNodes[0].id;
+		var ReponseJ2 = document.getElementById("ReponseJ2").childNodes[0].id;
+		var ReponseJ3 = document.getElementById("ReponseJ3").childNodes[0].id;
+		var ReponseJ4 = document.getElementById("ReponseJ4").childNodes[0].id;
+		if ((document.form6.elements[0].value == "x") && (document.form6.elements[1].value == "<")
+		&& (document.form6.elements[2].value == "1/4") 
+		&& (ReponseJ1 == "exclu_gauche" ) && (ReponseJ2 == "moins_inf" ) && (ReponseJ3 == "unquart" )
+		&& (ReponseJ4 == "exclu_droite" )) {
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction13(){
+		var ReponseK1 = document.getElementById("ReponseK1").childNodes[0].id;
+		var ReponseK2 = document.getElementById("ReponseK2").childNodes[0].id;
+		var ReponseK3 = document.getElementById("ReponseK3").childNodes[0].id;
+		var ReponseK4 = document.getElementById("ReponseK4").childNodes[0].id;
+		if ((document.form7.elements[0].value == "4x") && (document.form7.elements[1].value == ">")
+		&& (document.form7.elements[2].value == 0) && (document.form7.elements[3].value == "-")
+		&& (document.form7.elements[4].value == 1) && (document.form7.elements[5].value == "4x")
+		&& (document.form7.elements[6].value == ">") && (document.form7.elements[7].value == -1)
+		&& (document.form7.elements[8].value == "x") && (document.form7.elements[9].value == ">")
+		&& (document.form7.elements[10].value == "-1/4") 
+		&& (ReponseK1 == "exclu_gauche" ) && (ReponseK2 == "moins1quart" ) && (ReponseK3 == "plus_inf" )
+		&& (ReponseK4 == "exclu_droite" )) {
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction14(){
+		var ReponseL1 = document.getElementById("ReponseL1").childNodes[0].id;
+		var ReponseL2 = document.getElementById("ReponseL2").childNodes[0].id;
+		var ReponseL3 = document.getElementById("ReponseL3").childNodes[0].id;
+		var ReponseL4 = document.getElementById("ReponseL4").childNodes[0].id;
+		if ((document.form8.elements[0].value == "-1/4") && (document.form8.elements[1].value == "<")
+		&& (document.form8.elements[2].value == "x") 
+		&& (ReponseL1 == "exclu_gauche" ) && (ReponseL2 == "moins1quart" ) && (ReponseL3 == "plus_inf" )
+		&& (ReponseL4 == "exclu_droite" )) {
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction15(){
+		if ((Col1.checked==false) && (Col2.checked==true) && (Col3.checked==true) && (Col4.checked==false) && (Col5.checked==true) && (Col6.checked==true)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction16(){
+		var ReponseM1 = document.getElementById("ReponseM1").childNodes[0].id;
+		var ReponseM2 = document.getElementById("ReponseM2").childNodes[0].id;
+		var ReponseM3 = document.getElementById("ReponseM3").childNodes[0].id;
+		var ReponseM4 = document.getElementById("ReponseM4").childNodes[0].id;
+		if ((document.form10.elements[0].value == 2) && (document.form10.elements[1].value == ">=")
+		&& (document.form10.elements[2].value == 8) && (document.form10.elements[3].value == 2)
+		&& (document.form10.elements[4].value == 2) && (document.form10.elements[5].value == "x")
+		&& (document.form10.elements[6].value == "-") && (document.form10.elements[7].value == 2)
+		&& (document.form10.elements[8].value == ">=") && (document.form10.elements[9].value == "3x")
+		&& (document.form10.elements[10].value == "-")  && (document.form10.elements[11].value == 8)
+		&& (document.form10.elements[12].value == "x") && (document.form10.elements[13].value == "-")
+		&& (document.form10.elements[14].value == "3x") && (document.form10.elements[15].value == ">=")
+		&& (document.form10.elements[16].value == -8) && (document.form10.elements[17].value == "+")
+		&& (document.form10.elements[18].value == 2) && (document.form10.elements[19].value == "-2x")
+		&& (document.form10.elements[20].value == ">=") && (document.form10.elements[21].value == -6)
+		&& (document.form10.elements[22].value == "x") && (document.form10.elements[23].value == "<=")
+		&& (document.form10.elements[24].value == -6) && (document.form10.elements[25].value == "/")
+		&& (document.form10.elements[26].value == -2)  && (document.form10.elements[27].value == "x")
+		&& (document.form10.elements[28].value == "<=") && (document.form10.elements[29].value == 3)
+		&& (ReponseM1 == "exclu_gauche" ) && (ReponseM2 == "moins_inf" ) && (ReponseM3 == "trois" )
+		&& (ReponseM4 == "exclu_gauche" )) {
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}	
+function correction17(){
+		var ReponseN1 = document.getElementById("ReponseN1").childNodes[0].id;
+		var ReponseN2 = document.getElementById("ReponseN2").childNodes[0].id;
+		var ReponseN3 = document.getElementById("ReponseN3").childNodes[0].id;
+		var ReponseN4 = document.getElementById("ReponseN4").childNodes[0].id;
+		if ((document.form11.elements[0].value == "5x") && (document.form11.elements[1].value == "-")
+		&& (document.form11.elements[2].value == "2x") && (document.form11.elements[3].value == ">=")
+		&& (document.form11.elements[4].value == -2) && (document.form11.elements[5].value == "-")
+		&& (document.form11.elements[6].value == 4) && (document.form11.elements[7].value == "3x")
+		&& (document.form11.elements[8].value == ">=") && (document.form11.elements[9].value == -6)
+		&& (document.form11.elements[10].value == "x")  && (document.form11.elements[11].value == ">=")
+		&& (document.form11.elements[12].value == -6) && (document.form11.elements[13].value == "/")
+		&& (document.form11.elements[14].value == 3) && (document.form11.elements[15].value == "x")
+		&& (document.form11.elements[16].value == ">=") && (document.form11.elements[17].value == -2)
+		&& (ReponseN1 == "exclu_droite" ) && (ReponseN2 == "moinsdeux" ) && (ReponseN3 == "plus_inf" )
+		&& (ReponseN4 == "exclu_droite" )) {
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}	
+function correction18(){
+		var ReponseO1 = document.getElementById("ReponseO1").childNodes[0].id;
+		var ReponseO2 = document.getElementById("ReponseO2").childNodes[0].id;
+		var ReponseO3 = document.getElementById("ReponseO3").childNodes[0].id;
+		var ReponseO4 = document.getElementById("ReponseO4").childNodes[0].id;
+		if ((document.form12.elements[0].value == "-x") && (document.form12.elements[1].value == "-")
+		&& (document.form12.elements[2].value == "2x") && (document.form12.elements[3].value == "<=")
+		&& (document.form12.elements[4].value == -1) && (document.form12.elements[5].value == "-")
+		&& (document.form12.elements[6].value == 2) && (document.form12.elements[7].value == "-3x")
+		&& (document.form12.elements[8].value == "<=") && (document.form12.elements[9].value == -3)
+		&& (document.form12.elements[10].value == "x")  && (document.form12.elements[11].value == ">=")
+		&& (document.form12.elements[12].value == -3) && (document.form12.elements[13].value == "/")
+		&& (document.form12.elements[14].value == -3) && (document.form12.elements[15].value == "x")
+		&& (document.form12.elements[16].value == ">=") && (document.form12.elements[17].value == 1)
+		&& (ReponseO1 == "exclu_droite" ) && (ReponseO2 == "un" ) && (ReponseO3 == "plus_inf" )
+		&& (ReponseO4 == "exclu_droite" )) {
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}	
+function correction19(){
+		if (((document.form13.elements[0].value == "0.70x") || (document.form13.elements[0].value == "0.7x")) && (document.form13.elements[1].value == "+")
+		&& (document.form13.elements[2].value == 48) && (document.form13.elements[3].value == "0.65x")
+		&& (document.form13.elements[4].value == "+") && (document.form13.elements[5].value == 50)
+		&& (document.form13.elements[6].value == "<") && ((document.form13.elements[7].value == "0.70x") || (document.form13.elements[7].value == "0.7x"))
+		&& (document.form13.elements[8].value == "+") && (document.form13.elements[9].value == 48)
+		&& (document.form13.elements[10].value == "<")  && (document.form13.elements[11].value == "0.65x")
+		&& (document.form13.elements[12].value == "+") && (document.form13.elements[13].value == 50)
+		&& ((document.form13.elements[14].value == "0.70x") || (document.form13.elements[14].value == "0.7x")) && (document.form13.elements[15].value == "-")
+		&& (document.form13.elements[16].value == "0.65x") && (document.form13.elements[17].value == "<")
+		&& (document.form13.elements[18].value == 50)&& (document.form13.elements[19].value == "-")
+		&& (document.form13.elements[20].value == 48) && (document.form13.elements[21].value == "0.05x")
+		&& (document.form13.elements[22].value == "<") && (document.form13.elements[23].value == 2)
+		&& (document.form13.elements[24].value == "x") && (document.form13.elements[25].value == "<")
+		&& (document.form13.elements[26].value == 2) && (document.form13.elements[27].value == "/")
+		&& (document.form13.elements[28].value == 0.05)&& (document.form13.elements[29].value == "x")
+		&& (document.form13.elements[30].value == "<") && (document.form13.elements[31].value == 40)
+		&& (document.form13.elements[32].value == "v3") && (document.form13.elements[33].value == 40)){
+			alert("Bien, vous venez de terminer la leçon..");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}	
+
+
+function cache()
+	{
+	plus1.style.display = "none";
+	moins1.style.display = "none";
+	multiplier1.style.display = "none";
+	diviser1.style.display = "none";
+	}
+		
+  </script>
+  
+</head>
+<body onload="cache();">
+<header>CH V Deuxième partie : Inéquations .
+<h1>Auteur: Daniel GENELLE &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(Optimisé pour Mozilla Firefox.)&nbsp;&nbsp;
+	<div id="fermer"><input value="Fermer cette feuille de cours en action." onclick="window.close()"  type="button"></div>
+	</h1 >
+</header>
+
+<center><p class="consigne">Pour pouvoir lire les mots de vocabulaire cachés (fond jaune), il suffit de passer la souris sur le mot.<br>
+</center></p>
+<h3>
+<sommaire><a href= "Inequation_action.html#Part1">I) Inéquation du 1<sup>er</sup> degré à une inconnue.</a></sommaire><br>
+<sommaire1><a href= "Inequation_action.html#Part1">1) Activité.</a></sommaire1><br>
+<sommaire1><a href= "Inequation_action.html#Part2">2) Définition.</a></sommaire1><br>
+<sommaire1><a href= "Inequation_action.html#Part3">3) Ecriture de l'ensemble solution.</a></sommaire1><br>
+<sommaire2><a href= "Inequation_action.html#Part3">a) Ecriture sur un axe.</a></sommaire2><br>
+<sommaire2><a href= "Inequation_action.html#Part4">b) Ecriture sous la forme d'un intervalle.</a></sommaire2><br>
+<sommaire1><a href= "Inequation_action.html#Part5">4) Exercices.</a></sommaire1><br>
+</h3>
+<div id = "Part1">
+<h2><souligne>I) Inéquation du 1<sup>er</sup> degré à une inconnue.</souligne></h2>
+<h2><souligne2>1) Activité.</souligne2></h2>
+</div>
+<h3>
+Un artisan décide de fabriquer des alarmes de voiture. Les frais fixes de fabrication s’élèvent à 3 500,00 € auxquels 
+il faut ajouter 80,00 € par appareil fabriqué. Le prix de vente de l’alarme est 120,00 €. Combien d’alarmes devra-t-il 
+fabriquer pour que le montant de ses ventes soit supérieur au coût de fabrication ?<br><br>
+<center><p class="consigne">Répondre au questions. <rouge>On écrit jamais le terme "multiplier" pour ne pas le confondre avec x, parfois on met un point, ici on écrit rien. Si je veux écrire 
+5 fois x, j'écris 5x. On utilisera / pour l'opérateur diviser.</rouge>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction1()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_inequation.html#aide_inequation_1')" type="button">
+</p></center>
+<form name="form1">
+Comme pour les équations, on s'interresse au nombre d'alarmes à fabriquer, et comme pour les équations, on suppose qu'il fabriquera x alarmes.<br><br>
+Le prix de revient est composé de deux parties, le prix de revient sera de <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> <input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1"onkeyup="noVirgule(this);"> 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);">.<br><br>
+Le prix de vente sera donc de <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"><br><br>
+Le prix de vente doit être supérieur au prix de revient, on peut donc écrire que:<br><br>
+<center>Prix de vente &nbsp;>&nbsp;Prix de revient.<br><br>
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">&nbsp;>&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> <input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1"onkeyup="noVirgule(this);"> 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);">.<br><br>
+<rouge>On résoud une inéquation comme une équation, ici on mettra les x à gauches.</rouge><br><br>
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> <input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1"onkeyup="noVirgule(this);"> 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);">&nbsp;>&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"><br><br>
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);">&nbsp;>&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"><br><br>
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">&nbsp;>&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> <input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1"onkeyup="noVirgule(this);"> 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);">.<br><br>
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);">&nbsp;>&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"><br><br></center>
+Il faudra vendre au moins <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> alarmes pour que cela soit rentable.
+</center></form></h3>
+<div id = "Part1">
+<h2><souligne2>2) Définition.</souligne2></h2>
+</div>
+<h3>
+Une inéquation du premier degré à une inconnue peut s’écrire sous l’une des formes suivantes :  a&nbsp;&ge;&nbsp;b&nbsp;&nbsp;&nbsp;a&nbsp;>&nbsp;b&nbsp;&nbsp;&nbsp;
+a&nbsp;&le;&nbsp;b&nbsp;&nbsp;&nbsp;a&nbsp;<&nbsp;b 	où a et b sont des réels.<br>
+Pour résoudre une inéquation, on procède de la même façon que pour une équation de façon à obtenir une des 4 formes précédentes. 
+La solution dépendra du signe de a. Si a est négatif, il conviendra d’inverser l’inégalité.<br><br>
+<center><table>
+        <tr>
+		<th colspan = "3">Si a est positif</th>
+		<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+		<th colspan = "3">Si a est négatif</th>
+		</tr>
+		<tr>
+		<td colspan = "7">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+		</tr>
+		<tr>
+		<td>ax > b</td>
+		<td>&nbsp;&nbsp;&hArr;&nbsp;&nbsp;</td>
+		<td><table class = "fraction" id ="rouge">
+				<tr>
+                <td rowspan="2" style="border:0px; ">x >&nbsp;</td>
+				<td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">&nbsp;b<br>&#9473;&#9473;&#9473;</td>
+				</tr>
+				<tr>
+                <td style="border: 0px ; ">a</td>
+				</tr>
+		</table></td>
+		<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+		<td>ax > b</td>
+		<td>&nbsp;&nbsp;&hArr;&nbsp;&nbsp;</td>
+		<td><table class = "fraction" id ="rouge">
+				<tr>
+                <td rowspan="2" style="border:0px; ">x <&nbsp;</td>
+				<td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">&nbsp;b<br>&#9473;&#9473;&#9473;</td>
+				</tr>
+				<tr>
+                <td style="border: 0px ; ">a</td>
+				</tr>
+		</table></td>
+		</tr>
+		<tr>
+		<td colspan = "7">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+		</tr>
+		<tr>
+		<td>ax < b</td>
+		<td>&nbsp;&nbsp;&hArr;&nbsp;&nbsp;</td>
+		<td><table class = "fraction" id ="rouge">
+				<tr>
+                <td rowspan="2" style="border:0px; ">x <&nbsp;</td>
+				<td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">&nbsp;b<br>&#9473;&#9473;&#9473;</td>
+				</tr>
+				<tr>
+                <td style="border: 0px ; ">a</td>
+				</tr>
+		</table></td>
+		<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+		<td>ax < b</td>
+		<td>&nbsp;&nbsp;&hArr;&nbsp;&nbsp;</td>
+		<td><table class = "fraction" id ="rouge">
+				<tr>
+                <td rowspan="2" style="border:0px; ">x >&nbsp;</td>
+				<td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">&nbsp;b<br>&#9473;&#9473;&#9473;</td>
+				</tr>
+				<tr>
+                <td style="border: 0px ; ">a</td>
+				</tr>
+		</table></td>
+		<tr>
+		<td colspan = "7">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+		</tr>
+		<tr>
+		<td>ax &ge; b</td>
+		<td>&nbsp;&nbsp;&hArr;&nbsp;&nbsp;</td>
+		<td><table class = "fraction" id ="rouge">
+				<tr>
+                <td rowspan="2" style="border:0px; ">x &ge;&nbsp;</td>
+				<td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">&nbsp;b<br>&#9473;&#9473;&#9473;</td>
+				</tr>
+				<tr>
+                <td style="border: 0px ; ">a</td>
+				</tr>
+		</table></td>
+		<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+		<td>ax &ge; b</td>
+		<td>&nbsp;&nbsp;&hArr;&nbsp;&nbsp;</td>
+		<td><table class = "fraction" id ="rouge">
+				<tr>
+                <td rowspan="2" style="border:0px; ">x &le;&nbsp;</td>
+				<td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">&nbsp;b<br>&#9473;&#9473;&#9473;</td>
+				</tr>
+				<tr>
+                <td style="border: 0px ; ">a</td>
+				</tr>
+		</table></td>
+		<tr>
+		<td colspan = "7">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+		</tr>
+		<tr>
+		<td>ax &le; b</td>
+		<td>&nbsp;&nbsp;&hArr;&nbsp;&nbsp;</td>
+		<td><table class = "fraction" id ="rouge">
+				<tr>
+                <td rowspan="2" style="border:0px; ">x &le;&nbsp;</td>
+				<td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">&nbsp;b<br>&#9473;&#9473;&#9473;</td>
+				</tr>
+				<tr>
+                <td style="border: 0px ; ">a</td>
+				</tr>
+		</table></td>
+		<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+		<td>ax &le; b</td>
+		<td>&nbsp;&nbsp;&hArr;&nbsp;&nbsp;</td>
+		<td><table class = "fraction" id ="rouge">
+				<tr>
+                <td rowspan="2" style="border:0px; ">x &ge;&nbsp;</td>
+				<td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">&nbsp;b<br>&#9473;&#9473;&#9473;</td>
+				</tr>
+				<tr>
+                <td style="border: 0px ; ">a</td>
+				</tr>
+		</table></td>
+</table></center><br><br>
+Il en sera de même pour toutes les inégalités du type <table class = "fraction">
+				<tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">&nbsp;x<br>&#9473;&#9473;&#9473;</td>
+				<td rowspan="2" style="border:0px; ">  &nbsp;&nbsp;&nbsp;>&nbsp;b</td>
+				</tr>
+				<tr>
+                <td style="border: 0px ; ">a</td>
+				</tr>
+		</table> etc...
+</h3>
+<center><p class="consigne">Exemples: Résoudre les inéquations suivantes. <rouge>Rappels: On écrit jamais le terme "multiplier" pour ne pas le confondre avec x, parfois on met un point, ici on écrit rien. Si je veux écrire 
+5 fois x, j'écris 5x. On utilisera / pour l'opérateur diviser. Les symboles d'inéquation seront mis dans les cases vertes.</rouge>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction2()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_inequation.html#aide_inequation_2')" type="button">
+</p></center>
+<h3><center><form name="form2">
+<table>
+<tr>
+<td>2x < 5</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td>-2x < 5</td>
+</tr>
+<tr>
+<td>
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> <input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1"onkeyup="noVirgule(this);"> 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"><br><br>
+</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td>
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> <input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1"onkeyup="noVirgule(this);"> 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"><br><br>
+</td>
+</tr>
+</table></form></center></h3>
+<div id = "Part3">
+<h2><souligne2>3)	Écriture de l’ensemble solution :</souligne2></h2>
+</div>
+<h3>
+Dans le cas d’une inéquation, la solution ne correspond plus à plusieurs valeurs, mais à une infinité de valeurs. Il s’agira donc 
+d’un ensemble infini. En mathématiques, l’infini s’écrit avec le symbole <span id="rouge">&nbsp;&nbsp;&infin;&nbsp;&nbsp;</span>.
+</h3>
+<div id = "Part3">
+<h2><souligne3>a) Écriture sur un axe :</souligne3></h2>
+</div>
+<h3>
+Il faut dans un premier temps définir une règle de notation, par exemple la symbolisation <span id="rouge">///////////////</span> signifie "n'est pas solution".<br><br>
+</h3>
+<center>x > 5 <br>
+<table>
+        <tr>
+		<td>- &infin;</td>
+		<td></td>
+		<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;5&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+		<td></td>
+		<td>+ &infin;</td>
+		</tr>
+		<tr>
+		<td colspan = "5" id ="rouge">////////&nbsp;]&nbsp;<sup>_________</sup></td>
+		</tr>
+</table></center><br>
+<center>x < 5 <br>
+<table>
+        <tr>
+		<td>- &infin;</td>
+		<td></td>
+		<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;5&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+		<td></td>
+		<td>+ &infin;</td>
+		</tr>
+		<tr>
+		<td colspan = "5" id ="rouge"><sup>_________</sup>[&nbsp;///////</td>
+		</tr>
+</table></center><br>
+<center>x &ge; 5 <br>
+<table>
+        <tr>
+		<td>- &infin;</td>
+		<td></td>
+		<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;5&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+		<td></td>
+		<td>+ &infin;</td>
+		</tr>
+		<tr>
+		<td colspan = "5" id ="rouge">////////&nbsp;[&nbsp;<sup>_________</sup></td>
+		</tr>
+</table></center><br>
+<center>x &le; 5 <br>
+<table>
+        <tr>
+		<td>- &infin;</td>
+		<td></td>
+		<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;5&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+		<td></td>
+		<td>+ &infin;</td>
+		</tr>
+		<tr>
+		<td colspan = "5" id ="rouge"><sup>________</sup>&nbsp;]&nbsp;////////</td>
+		</tr>
+</table></center><br>
+<div id = "Part4">
+<h2><souligne3>b) Écriture sous forme d'un intervalle:</souligne3></h2>
+</div>
+<h3>
+Il est parfois plus simple de reprendre l'écriture sur un axe afin de pouvoir plus facilement proposer une écriture sous la forme d'un intervalle.<br>
+</h3>
+<center>x > 5 <br>
+<table>
+        <tr>
+		<td>- &infin;</td>
+		<td></td>
+		<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;5&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+		<td></td>
+		<td>+ &infin;</td>
+		</tr>
+		<tr>
+		<td colspan = "5" id ="rouge">////////&nbsp;]&nbsp;<sup>_________</sup></td>
+		</tr>
+		<tr>
+		<td colspan = "5" id ="rouge">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;S = ]5 ; + &infin;[</td>
+		</tr>
+</table></center><br>
+<center>x < 5 <br>
+<table>
+        <tr>
+		<td>- &infin;</td>
+		<td></td>
+		<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;5&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+		<td></td>
+		<td>+ &infin;</td>
+		</tr>
+		<tr>
+		<td colspan = "5" id ="rouge"><sup>_________</sup>[&nbsp;///////</td>
+		</tr>
+		<tr>
+		<td colspan = "5" id ="rouge">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;S = ]- &infin; ; 5 [</td>
+		</tr>
+</table></center><br>
+<center>x &ge; 5 <br>
+<table>
+        <tr>
+		<td>- &infin;</td>
+		<td></td>
+		<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;5&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+		<td></td>
+		<td>+ &infin;</td>
+		</tr>
+		<tr>
+		<td colspan = "5" id ="rouge">////////&nbsp;[&nbsp;<sup>_________</sup></td>
+		</tr>
+		<tr>
+		<td colspan = "5" id ="rouge">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;S = [5 ; + &infin;[</td>
+		</tr>
+</table></center><br>
+<center>x &le; 5 <br>
+<table>
+        <tr>
+		<td>- &infin;</td>
+		<td></td>
+		<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;5&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+		<td></td>
+		<td>+ &infin;</td>
+		</tr>
+		<tr>
+		<td colspan = "5" id ="rouge"><sup>________</sup>&nbsp;]&nbsp;////////</td>
+		</tr>
+		<tr>
+		<td colspan = "5" id ="rouge">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;S = ]- &infin; ; 5 ]</td>
+		</tr>
+</table></center><br>
+<h3>
+<rouge>On peut remarquer qu'à l'infini, le crochet est toujours ouvert, on explique cela par le fait que l'on ne peut jamais atteindre cette valeur. 
+Lorsque le crochet est tourné vers le nombre, la valeur est comprise et inversement.<br><br></rouge>
+</h3>
+<div id = "Part5">
+<h2><souligne2>4)	Exercices :</souligne2></h2>
+</div>
+<center><p class="consigne"><U>Exercice N°1,a:</U> Donner l’écriture sur un axe (fond vert) ainsi que l’intervalle correspondant à l’ensemble des solutions (fond bleu) pour x < 3/2. (Laisser les résultats sous forme de fractions) <br>
+<rouge>Il suffit de glisser les objets sur fond gris dans les cases en pointillé... ////// signifie n'est pas solution.</rouge><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction3()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_inequation.html#aide_inequation_3')" type="button">
+</p></center>
+<center><table bgcolor = "lime"  border="0" cellpadding="1" cellspacing="1" >
+<tr>
+	<td><div id="ReponseA1" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	<td><div id="ReponseA2" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	<td><tdroit><div id="ReponseA3" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></tdroit></div></td>
+</tr>
+<tr>
+	<td><div id="ReponseA4" class="caseReponse1" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	<td><div id="ReponseA5" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	<td><div id="ReponseA6" class="caseReponse1" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+</tr>
+</table></center><br>
+<center><table bgcolor = "aqua"  border="0" cellpadding="0" cellspacing="0" >
+<tr>
+	<td>S = </td>
+	<td><div id="ReponseA7" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	<td><div id="ReponseA8" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	<td>&nbsp;&nbsp;&nbsp;;&nbsp;&nbsp;&nbsp;</td>
+	<td><div id="ReponseA9" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	<td><div id="ReponseA10" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+</tr>
+</table></center><br>
+<center><table bgcolor = "silver"  border="0" cellpadding="5" cellspacing="5" >
+	<tr>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/moins_inf.png" alt="moins_inf.png" id="moins_inf"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/plus_inf.png" alt="plus_inf.png" id="plus_inf"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/exclu_droite.png" alt="exclu_droite.png" id="exclu_droite"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/exclu_gauche.png" alt="exclu_gauche.png" id="exclu_gauche"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/solution.png" alt="solution.png" id="solution"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/pas_solution.png" alt="pas_solution.png" id="pas_solution"></td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/troisdemi.png" alt="troisdemi.png" id="troisdemi"></td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/deuxneuf.png" alt="deuxneuf.png" id="deuxneuf"></td>
+    </tr>
+</table><br>
+<center><table bgcolor = "silver"  border="0" cellpadding="5" cellspacing="5" >
+	<tr>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/moins1quart.png" alt="moins1quart.png" id="moins1quart"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/moins2sept.png" alt="moins2sept.png" id="moins2sept"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/moins3huit.png" alt="moins3huit.png" id="moins3huit"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/moins5tiers.png" alt="moins5tiers.png" id="moins5tiers"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/unquart.png" alt="unquart.png" id="unquart"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/un.png" alt="un.png" id="un"></td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/trois.png" alt="trois.png" id="trois"></td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/moinsdeux.png" alt="moinsdeux.png" id="moinsdeux"></td>
+    </tr>
+</table><br>
+<center><p class="consigne"><U>Exercice N°1,b:</U> Donner l’écriture sur un axe (fond vert) ainsi que l’intervalle correspondant à l’ensemble des solutions (fond bleu) pour x &le; -1/4. (Laisser les résultats sous forme de fractions)<br>
+<rouge>Il suffit de glisser les objets sur fond gris dans les cases en pointillé... ////// signifie n'est pas solution.</rouge><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction4()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_inequation.html#aide_inequation_4')" type="button">
+</p></center>
+<center><table bgcolor = "lime"  border="0" cellpadding="1" cellspacing="1" >
+<tr>
+	<td><div id="ReponseB1" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	<td><div id="ReponseB2" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	<td><tdroit><div id="ReponseB3" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></tdroit></div></td>
+</tr>
+<tr>
+	<td><div id="ReponseB4" class="caseReponse1" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	<td><div id="ReponseB5" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	<td><div id="ReponseB6" class="caseReponse1" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+</tr>
+</table></center><br>
+<center><table bgcolor = "aqua"  border="0" cellpadding="0" cellspacing="0" >
+<tr>
+	<td>S = </td>
+	<td><div id="ReponseB7" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	<td><div id="ReponseB8" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	<td>&nbsp;&nbsp;&nbsp;;&nbsp;&nbsp;&nbsp;</td>
+	<td><div id="ReponseB9" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	<td><div id="ReponseB10" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+</tr>
+</table></center><br>
+<center><table bgcolor = "silver"  border="0" cellpadding="5" cellspacing="5" >
+	<tr>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/moins_inf.png" alt="moins_inf.png" id="moins_inf"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/plus_inf.png" alt="plus_inf.png" id="plus_inf"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/exclu_droite.png" alt="exclu_droite.png" id="exclu_droite"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/exclu_gauche.png" alt="exclu_gauche.png" id="exclu_gauche"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/solution.png" alt="solution.png" id="solution"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/pas_solution.png" alt="pas_solution.png" id="pas_solution"></td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/troisdemi.png" alt="troisdemi.png" id="troisdemi"></td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/deuxneuf.png" alt="deuxneuf.png" id="deuxneuf"></td>
+    </tr>
+</table><br>
+<center><table bgcolor = "silver"  border="0" cellpadding="5" cellspacing="5" >
+	<tr>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/moins1quart.png" alt="moins1quart.png" id="moins1quart"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/moins2sept.png" alt="moins2sept.png" id="moins2sept"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/moins3huit.png" alt="moins3huit.png" id="moins3huit"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/moins5tiers.png" alt="moins5tiers.png" id="moins5tiers"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/unquart.png" alt="unquart.png" id="unquart"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/un.png" alt="un.png" id="un"></td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/trois.png" alt="trois.png" id="trois"></td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/moinsdeux.png" alt="moinsdeux.png" id="moinsdeux"></td>
+    </tr>
+</table><br>
+<center><p class="consigne"><U>Exercice N°1,c:</U> Donner l’écriture sur un axe (fond vert) ainsi que l’intervalle correspondant à l’ensemble des solutions (fond bleu) pour x > -5/3. (Laisser les résultats sous forme de fractions)<br>
+<rouge>Il suffit de glisser les objets sur fond gris dans les cases en pointillé... ////// signifie n'est pas solution.</rouge><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction5()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_inequation.html#aide_inequation_5')" type="button">
+</p></center>
+<center><table bgcolor = "lime"  border="0" cellpadding="1" cellspacing="1" >
+<tr>
+	<td><div id="ReponseC1" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	<td><div id="ReponseC2" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	<td><tdroit><div id="ReponseC3" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></tdroit></div></td>
+</tr>
+<tr>
+	<td><div id="ReponseC4" class="caseReponse1" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	<td><div id="ReponseC5" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	<td><div id="ReponseC6" class="caseReponse1" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+</tr>
+</table></center><br>
+<center><table bgcolor = "aqua"  border="0" cellpadding="0" cellspacing="0" >
+<tr>
+	<td>S = </td>
+	<td><div id="ReponseC7" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	<td><div id="ReponseC8" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	<td>&nbsp;&nbsp;&nbsp;;&nbsp;&nbsp;&nbsp;</td>
+	<td><div id="ReponseC9" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	<td><div id="ReponseC10" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+</tr>
+</table></center><br>
+<center><table bgcolor = "silver"  border="0" cellpadding="5" cellspacing="5" >
+	<tr>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/moins_inf.png" alt="moins_inf.png" id="moins_inf"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/plus_inf.png" alt="plus_inf.png" id="plus_inf"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/exclu_droite.png" alt="exclu_droite.png" id="exclu_droite"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/exclu_gauche.png" alt="exclu_gauche.png" id="exclu_gauche"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/solution.png" alt="solution.png" id="solution"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/pas_solution.png" alt="pas_solution.png" id="pas_solution"></td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/troisdemi.png" alt="troisdemi.png" id="troisdemi"></td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/deuxneuf.png" alt="deuxneuf.png" id="deuxneuf"></td>
+    </tr>
+</table><br>
+<center><table bgcolor = "silver"  border="0" cellpadding="5" cellspacing="5" >
+	<tr>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/moins1quart.png" alt="moins1quart.png" id="moins1quart"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/moins2sept.png" alt="moins2sept.png" id="moins2sept"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/moins3huit.png" alt="moins3huit.png" id="moins3huit"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/moins5tiers.png" alt="moins5tiers.png" id="moins5tiers"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/unquart.png" alt="unquart.png" id="unquart"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/un.png" alt="un.png" id="un"></td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/trois.png" alt="trois.png" id="trois"></td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/moinsdeux.png" alt="moinsdeux.png" id="moinsdeux"></td>
+    </tr>
+</table><br>
+<center><p class="consigne"><U>Exercice N°1,d:</U> Donner l’écriture sur un axe (fond vert) ainsi que l’intervalle correspondant à l’ensemble des solutions (fond bleu) pour x &ge; -2/7. (Laisser les résultats sous forme de fractions)<br>
+<rouge>Il suffit de glisser les objets sur fond gris dans les cases en pointillé... ////// signifie n'est pas solution.</rouge><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction6()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_inequation.html#aide_inequation_6')" type="button">
+</p></center>
+<center><table bgcolor = "lime"  border="0" cellpadding="1" cellspacing="1" >
+<tr>
+	<td><div id="ReponseD1" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	<td><div id="ReponseD2" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	<td><tdroit><div id="ReponseD3" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></tdroit></div></td>
+</tr>
+<tr>
+	<td><div id="ReponseD4" class="caseReponse1" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	<td><div id="ReponseD5" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	<td><div id="ReponseD6" class="caseReponse1" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+</tr>
+</table></center><br>
+<center><table bgcolor = "aqua"  border="0" cellpadding="0" cellspacing="0" >
+<tr>
+	<td>S = </td>
+	<td><div id="ReponseD7" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	<td><div id="ReponseD8" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	<td>&nbsp;&nbsp;&nbsp;;&nbsp;&nbsp;&nbsp;</td>
+	<td><div id="ReponseD9" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	<td><div id="ReponseD10" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+</tr>
+</table></center><br>
+<center><table bgcolor = "silver"  border="0" cellpadding="5" cellspacing="5" >
+	<tr>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/moins_inf.png" alt="moins_inf.png" id="moins_inf"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/plus_inf.png" alt="plus_inf.png" id="plus_inf"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/exclu_droite.png" alt="exclu_droite.png" id="exclu_droite"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/exclu_gauche.png" alt="exclu_gauche.png" id="exclu_gauche"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/solution.png" alt="solution.png" id="solution"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/pas_solution.png" alt="pas_solution.png" id="pas_solution"></td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/troisdemi.png" alt="troisdemi.png" id="troisdemi"></td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/deuxneuf.png" alt="deuxneuf.png" id="deuxneuf"></td>
+    </tr>
+</table><br>
+<center><table bgcolor = "silver"  border="0" cellpadding="5" cellspacing="5" >
+	<tr>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/moins1quart.png" alt="moins1quart.png" id="moins1quart"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/moins2sept.png" alt="moins2sept.png" id="moins2sept"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/moins3huit.png" alt="moins3huit.png" id="moins3huit"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/moins5tiers.png" alt="moins5tiers.png" id="moins5tiers"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/unquart.png" alt="unquart.png" id="unquart"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/un.png" alt="un.png" id="un"></td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/trois.png" alt="trois.png" id="trois"></td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/moinsdeux.png" alt="moinsdeux.png" id="moinsdeux"></td>
+    </tr>
+</table><br>
+<center><p class="consigne"><U>Exercice N°2,a:</U> Donner l’ensemble des solutions  (fond bleu). <br>
+<rouge>Il suffit de glisser les objets sur fond gris dans les cases en pointillé... ////// signifie n'est pas solution.</rouge><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction7()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_inequation.html#aide_inequation_7')" type="button">
+</p></center>
+<center><table bgcolor = "lime"  border="0" cellpadding="1" cellspacing="1" >
+<tr>
+	<td><img draggable="false" ondragstart="OnDragStart(this, event);" src="images/moins_inf.png" alt="moins_inf.png" id="moins_inf"></td>
+	<td><img draggable="false" ondragstart="OnDragStart(this, event);" src="images/deuxneuf.png" alt="deuxneuf.png" id="deuxneuf"></td>
+	<td><tdroit><img draggable="false" ondragstart="OnDragStart(this, event);" src="images/plus_inf.png" alt="plus_inf.png" id="plus_inf"></tdroit></div></td>
+</tr>
+<tr>
+	<td><img draggable="false" ondragstart="OnDragStart(this, event);" src="images/solution.png" alt="solution.png" id="solution"></td>
+	<td><img draggable="false" ondragstart="OnDragStart(this, event);" src="images/exclu_gauche.png" alt="exclu_gauche.png" id="exclu_gauche"></td>
+	<td><img draggable="false" ondragstart="OnDragStart(this, event);" src="images/pas_solution.png" alt="pas_solution.png" id="pas_solution"></td>
+</tr>
+</table></center><br>
+<center><table bgcolor = "aqua"  border="0" cellpadding="0" cellspacing="0" >
+<tr>
+	<td>S = </td>
+	<td><div id="ReponseE1" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	<td><div id="ReponseE2" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	<td>&nbsp;&nbsp;&nbsp;;&nbsp;&nbsp;&nbsp;</td>
+	<td><div id="ReponseE3" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	<td><div id="ReponseE4" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+</tr>
+</table></center><br>
+<center><table bgcolor = "silver"  border="0" cellpadding="5" cellspacing="5" >
+	<tr>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/moins_inf.png" alt="moins_inf.png" id="moins_inf"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/plus_inf.png" alt="plus_inf.png" id="plus_inf"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/exclu_droite.png" alt="exclu_droite.png" id="exclu_droite"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/exclu_gauche.png" alt="exclu_gauche.png" id="exclu_gauche"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/solution.png" alt="solution.png" id="solution"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/pas_solution.png" alt="pas_solution.png" id="pas_solution"></td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/troisdemi.png" alt="troisdemi.png" id="troisdemi"></td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/deuxneuf.png" alt="deuxneuf.png" id="deuxneuf"></td>
+    </tr>
+</table><br>
+<center><table bgcolor = "silver"  border="0" cellpadding="5" cellspacing="5" >
+	<tr>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/moins1quart.png" alt="moins1quart.png" id="moins1quart"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/moins2sept.png" alt="moins2sept.png" id="moins2sept"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/moins3huit.png" alt="moins3huit.png" id="moins3huit"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/moins5tiers.png" alt="moins5tiers.png" id="moins5tiers"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/unquart.png" alt="unquart.png" id="unquart"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/un.png" alt="un.png" id="un"></td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/trois.png" alt="trois.png" id="trois"></td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/moinsdeux.png" alt="moinsdeux.png" id="moinsdeux"></td>
+    </tr>
+</table><br>
+<center><p class="consigne"><U>Exercice N°2,b:</U> Donner l’ensemble des solutions  (fond bleu). <br>
+<rouge>Il suffit de glisser les objets sur fond gris dans les cases en pointillé... ////// signifie n'est pas solution.</rouge><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction8()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_inequation.html#aide_inequation_8')" type="button">
+</p></center>
+<center><table bgcolor = "lime"  border="0" cellpadding="1" cellspacing="1" >
+<tr>
+	<td><img draggable="false" ondragstart="OnDragStart(this, event);" src="images/moins_inf.png" alt="moins_inf.png" id="moins_inf"></td>
+	<td><img draggable="false" ondragstart="OnDragStart(this, event);" src="images/moins3huit.png" alt="moins3huit.png" id="moins3huit"></td>
+	<td><tdroit><img draggable="false" ondragstart="OnDragStart(this, event);" src="images/plus_inf.png" alt="plus_inf.png" id="plus_inf"></tdroit></div></td>
+</tr>
+<tr>
+	<td><img draggable="false" ondragstart="OnDragStart(this, event);" src="images/pas_solution.png" alt="pas_solution.png" id="pas_solution"></td>
+	<td><img draggable="false" ondragstart="OnDragStart(this, event);" src="images/exclu_gauche.png" alt="exclu_gauche.png" id="exclu_gauche"></td>
+	<td><img draggable="false" ondragstart="OnDragStart(this, event);" src="images/solution.png" alt="solution.png" id="solution"></td>
+</tr>
+</table></center><br>
+<center><table bgcolor = "aqua"  border="0" cellpadding="0" cellspacing="0" >
+<tr>
+	<td>S = </td>
+	<td><div id="ReponseF1" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	<td><div id="ReponseF2" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	<td>&nbsp;&nbsp;&nbsp;;&nbsp;&nbsp;&nbsp;</td>
+	<td><div id="ReponseF3" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	<td><div id="ReponseF4" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+</tr>
+</table></center><br>
+<center><table bgcolor = "silver"  border="0" cellpadding="5" cellspacing="5" >
+	<tr>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/moins_inf.png" alt="moins_inf.png" id="moins_inf"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/plus_inf.png" alt="plus_inf.png" id="plus_inf"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/exclu_droite.png" alt="exclu_droite.png" id="exclu_droite"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/exclu_gauche.png" alt="exclu_gauche.png" id="exclu_gauche"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/solution.png" alt="solution.png" id="solution"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/pas_solution.png" alt="pas_solution.png" id="pas_solution"></td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/troisdemi.png" alt="troisdemi.png" id="troisdemi"></td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/deuxneuf.png" alt="deuxneuf.png" id="deuxneuf"></td>
+    </tr>
+</table><br>
+<center><table bgcolor = "silver"  border="0" cellpadding="5" cellspacing="5" >
+	<tr>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/moins1quart.png" alt="moins1quart.png" id="moins1quart"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/moins2sept.png" alt="moins2sept.png" id="moins2sept"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/moins3huit.png" alt="moins3huit.png" id="moins3huit"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/moins5tiers.png" alt="moins5tiers.png" id="moins5tiers"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/unquart.png" alt="unquart.png" id="unquart"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/un.png" alt="un.png" id="un"></td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/trois.png" alt="trois.png" id="trois"></td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/moinsdeux.png" alt="moinsdeux.png" id="moinsdeux"></td>
+    </tr>
+</table><br>
+<center><p class="consigne"><U>Exercice N°3,a:</U> Résoudre et donner l’ensemble des solutions sous la forme d’un intervalle  (fond bleu). (Laisser les résultats sous forme de fractions) <br>
+<rouge>Rappels: On écrit jamais le terme "multiplier" pour ne pas le confondre avec x, parfois on met un point, ici on écrit rien. Si je veux écrire 
+5 fois x, j'écris 5x. On utilisera / pour l'opérateur diviser. Les symboles d'inéquations seront mis dans les cases vertes et les opérateurs dans les cases rouges.</rouge><br>
+<rouge>Il suffit de glisser les objets sur fond gris dans les cases en pointillé... ////// signifie n'est pas solution.</rouge><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction9()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_inequation.html#aide_inequation_9')" type="button">
+</p></center>
+<h3><center><form name="form3">
+x + 1/4 < 0 <br><br>
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> <input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1"onkeyup="noVirgule(this);">
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> <input style = "text-align: center; background-color:rgb(255, 0, 0)" onfocus='this.value = ""' maxlength="1" size="1"onkeyup="noVirgule(this);"> 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"><br><br>
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> <input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1"onkeyup="noVirgule(this);">
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"><br><br>
+</center></h3>
+<center><table bgcolor = "aqua"  border="0" cellpadding="0" cellspacing="0" >
+<tr>
+	<td>S = </td>
+	<td><div id="ReponseG1" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	<td><div id="ReponseG2" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	<td>&nbsp;&nbsp;&nbsp;;&nbsp;&nbsp;&nbsp;</td>
+	<td><div id="ReponseG3" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	<td><div id="ReponseG4" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+</tr>
+</table></center></form><br>
+<center><table bgcolor = "silver"  border="0" cellpadding="5" cellspacing="5" >
+	<tr>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/moins_inf.png" alt="moins_inf.png" id="moins_inf"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/plus_inf.png" alt="plus_inf.png" id="plus_inf"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/exclu_droite.png" alt="exclu_droite.png" id="exclu_droite"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/exclu_gauche.png" alt="exclu_gauche.png" id="exclu_gauche"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/solution.png" alt="solution.png" id="solution"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/pas_solution.png" alt="pas_solution.png" id="pas_solution"></td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/troisdemi.png" alt="troisdemi.png" id="troisdemi"></td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/deuxneuf.png" alt="deuxneuf.png" id="deuxneuf"></td>
+    </tr>
+</table><br>
+<center><table bgcolor = "silver"  border="0" cellpadding="5" cellspacing="5" >
+	<tr>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/moins1quart.png" alt="moins1quart.png" id="moins1quart"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/moins2sept.png" alt="moins2sept.png" id="moins2sept"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/moins3huit.png" alt="moins3huit.png" id="moins3huit"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/moins5tiers.png" alt="moins5tiers.png" id="moins5tiers"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/unquart.png" alt="unquart.png" id="unquart"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/un.png" alt="un.png" id="un"></td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/trois.png" alt="trois.png" id="trois"></td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/moinsdeux.png" alt="moinsdeux.png" id="moinsdeux"></td>
+    </tr>
+</table><br>
+<center><p class="consigne"><U>Exercice N°3,b:</U> Résoudre et donner l’ensemble des solutions sous la forme d’un intervalle  (fond bleu). (Laisser les résultats sous forme de fractions)<br>
+<rouge>Rappels: On écrit jamais le terme "multiplier" pour ne pas le confondre avec x, parfois on met un point, ici on écrit rien. Si je veux écrire 
+5 fois x, j'écris 5x. On utilisera / pour l'opérateur diviser. Les symboles d'inéquations seront mis dans les cases vertes et les opérateurs dans les cases rouges.</rouge><br>
+<rouge>Il suffit de glisser les objets sur fond gris dans les cases en pointillé... ////// signifie n'est pas solution.</rouge><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction10()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_inequation.html#aide_inequation_10')" type="button">
+</p></center>
+<h3><center><form name="form4">
+3x + 3/4 > 0 <br><br>
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> <input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1"onkeyup="noVirgule(this);">
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> <input style = "text-align: center; background-color:rgb(255, 0, 0)" onfocus='this.value = ""' maxlength="1" size="1"onkeyup="noVirgule(this);"> 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"><br><br>
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> <input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1"onkeyup="noVirgule(this);">
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"><br><br>
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> <input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1"onkeyup="noVirgule(this);">
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> <input style = "text-align: center; background-color:rgb(255, 0, 0)" onfocus='this.value = ""' maxlength="1" size="1"onkeyup="noVirgule(this);"> 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"><br><br>
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> <input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1"onkeyup="noVirgule(this);">
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"><br><br>
+</center></h3>
+<center><table bgcolor = "aqua"  border="0" cellpadding="0" cellspacing="0" >
+<tr>
+	<td>S = </td>
+	<td><div id="ReponseH1" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	<td><div id="ReponseH2" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	<td>&nbsp;&nbsp;&nbsp;;&nbsp;&nbsp;&nbsp;</td>
+	<td><div id="ReponseH3" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	<td><div id="ReponseH4" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+</tr>
+</table></center></form><br>
+<center><table bgcolor = "silver"  border="0" cellpadding="5" cellspacing="5" >
+	<tr>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/moins_inf.png" alt="moins_inf.png" id="moins_inf"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/plus_inf.png" alt="plus_inf.png" id="plus_inf"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/exclu_droite.png" alt="exclu_droite.png" id="exclu_droite"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/exclu_gauche.png" alt="exclu_gauche.png" id="exclu_gauche"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/solution.png" alt="solution.png" id="solution"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/pas_solution.png" alt="pas_solution.png" id="pas_solution"></td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/troisdemi.png" alt="troisdemi.png" id="troisdemi"></td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/deuxneuf.png" alt="deuxneuf.png" id="deuxneuf"></td>
+    </tr>
+</table><br>
+<center><table bgcolor = "silver"  border="0" cellpadding="5" cellspacing="5" >
+	<tr>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/moins1quart.png" alt="moins1quart.png" id="moins1quart"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/moins2sept.png" alt="moins2sept.png" id="moins2sept"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/moins3huit.png" alt="moins3huit.png" id="moins3huit"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/moins5tiers.png" alt="moins5tiers.png" id="moins5tiers"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/unquart.png" alt="unquart.png" id="unquart"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/un.png" alt="un.png" id="un"></td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/trois.png" alt="trois.png" id="trois"></td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/moinsdeux.png" alt="moinsdeux.png" id="moinsdeux"></td>
+    </tr>
+</table><br>
+<center><p class="consigne"><U>Exercice N°3,c:</U> Résoudre et donner l’ensemble des solutions sous la forme d’un intervalle  (fond bleu). (Laisser les résultats sous forme de fractions)<br>
+<rouge>Rappels: On écrit jamais le terme "multiplier" pour ne pas le confondre avec x, parfois on met un point, ici on écrit rien. Si je veux écrire 
+5 fois x, j'écris 5x. On utilisera / pour l'opérateur diviser. Les symboles d'inéquations seront mis dans les cases vertes et les opérateurs dans les cases rouges.</rouge><br>
+<rouge>Il suffit de glisser les objets sur fond gris dans les cases en pointillé... ////// signifie n'est pas solution.</rouge><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction11()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_inequation.html#aide_inequation_11')" type="button">
+</p></center>
+<h3><center><form name="form5">
+2x + 1 > 1/2 <br><br>
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> <input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1"onkeyup="noVirgule(this);">
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> <input style = "text-align: center; background-color:rgb(255, 0, 0)" onfocus='this.value = ""' maxlength="1" size="1"onkeyup="noVirgule(this);"> 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"><br><br>
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> <input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1"onkeyup="noVirgule(this);">
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"><br><br>
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> <input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1"onkeyup="noVirgule(this);">
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> <input style = "text-align: center; background-color:rgb(255, 0, 0)" onfocus='this.value = ""' maxlength="1" size="1"onkeyup="noVirgule(this);"> 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"><br><br>
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> <input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1"onkeyup="noVirgule(this);">
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"><br><br>
+</center></h3>
+<center><table bgcolor = "aqua"  border="0" cellpadding="0" cellspacing="0" >
+<tr>
+	<td>S = </td>
+	<td><div id="ReponseI1" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	<td><div id="ReponseI2" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	<td>&nbsp;&nbsp;&nbsp;;&nbsp;&nbsp;&nbsp;</td>
+	<td><div id="ReponseI3" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	<td><div id="ReponseI4" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+</tr>
+</table></center></form><br>
+<center><table bgcolor = "silver"  border="0" cellpadding="5" cellspacing="5" >
+	<tr>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/moins_inf.png" alt="moins_inf.png" id="moins_inf"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/plus_inf.png" alt="plus_inf.png" id="plus_inf"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/exclu_droite.png" alt="exclu_droite.png" id="exclu_droite"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/exclu_gauche.png" alt="exclu_gauche.png" id="exclu_gauche"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/solution.png" alt="solution.png" id="solution"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/pas_solution.png" alt="pas_solution.png" id="pas_solution"></td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/troisdemi.png" alt="troisdemi.png" id="troisdemi"></td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/deuxneuf.png" alt="deuxneuf.png" id="deuxneuf"></td>
+    </tr>
+</table><br>
+<center><table bgcolor = "silver"  border="0" cellpadding="5" cellspacing="5" >
+	<tr>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/moins1quart.png" alt="moins1quart.png" id="moins1quart"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/moins2sept.png" alt="moins2sept.png" id="moins2sept"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/moins3huit.png" alt="moins3huit.png" id="moins3huit"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/moins5tiers.png" alt="moins5tiers.png" id="moins5tiers"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/unquart.png" alt="unquart.png" id="unquart"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/un.png" alt="un.png" id="un"></td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/trois.png" alt="trois.png" id="trois"></td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/moinsdeux.png" alt="moinsdeux.png" id="moinsdeux"></td>
+    </tr>
+</table><br>
+<center><p class="consigne"><U>Exercice N°3,d:</U> Résoudre et donner l’ensemble des solutions sous la forme d’un intervalle  (fond bleu). (Laisser les résultats sous forme de fractions)<br>
+<rouge>Rappels: On écrit jamais le terme "multiplier" pour ne pas le confondre avec x, parfois on met un point, ici on écrit rien. Si je veux écrire 
+5 fois x, j'écris 5x. On utilisera / pour l'opérateur diviser. Les symboles d'inéquations seront mis dans les cases vertes et les opérateurs dans les cases rouges.</rouge><br>
+<rouge>Il suffit de glisser les objets sur fond gris dans les cases en pointillé... ////// signifie n'est pas solution.</rouge><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction12()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_inequation.html#aide_inequation_12')" type="button">
+</p></center>
+<h3><center><form name="form6">
+4x < 1 <br><br>
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> <input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1"onkeyup="noVirgule(this);">
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"><br><br>
+</center></h3>
+<center><table bgcolor = "aqua"  border="0" cellpadding="0" cellspacing="0" >
+<tr>
+	<td>S = </td>
+	<td><div id="ReponseJ1" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	<td><div id="ReponseJ2" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	<td>&nbsp;&nbsp;&nbsp;;&nbsp;&nbsp;&nbsp;</td>
+	<td><div id="ReponseJ3" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	<td><div id="ReponseJ4" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+</tr>
+</table></center></form><br>
+<center><table bgcolor = "silver"  border="0" cellpadding="5" cellspacing="5" >
+	<tr>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/moins_inf.png" alt="moins_inf.png" id="moins_inf"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/plus_inf.png" alt="plus_inf.png" id="plus_inf"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/exclu_droite.png" alt="exclu_droite.png" id="exclu_droite"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/exclu_gauche.png" alt="exclu_gauche.png" id="exclu_gauche"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/solution.png" alt="solution.png" id="solution"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/pas_solution.png" alt="pas_solution.png" id="pas_solution"></td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/troisdemi.png" alt="troisdemi.png" id="troisdemi"></td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/deuxneuf.png" alt="deuxneuf.png" id="deuxneuf"></td>
+    </tr>
+</table><br>
+<center><table bgcolor = "silver"  border="0" cellpadding="5" cellspacing="5" >
+	<tr>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/moins1quart.png" alt="moins1quart.png" id="moins1quart"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/moins2sept.png" alt="moins2sept.png" id="moins2sept"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/moins3huit.png" alt="moins3huit.png" id="moins3huit"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/moins5tiers.png" alt="moins5tiers.png" id="moins5tiers"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/unquart.png" alt="unquart.png" id="unquart"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/un.png" alt="un.png" id="un"></td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/trois.png" alt="trois.png" id="trois"></td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/moinsdeux.png" alt="moinsdeux.png" id="moinsdeux"></td>
+    </tr>
+</table><br>
+<center><p class="consigne"><U>Exercice N°3,e:</U> Résoudre et donner l’ensemble des solutions sous la forme d’un intervalle  (fond bleu). (Laisser les résultats sous forme de fractions)<br>
+<rouge>Rappels: On écrit jamais le terme "multiplier" pour ne pas le confondre avec x, parfois on met un point, ici on écrit rien. Si je veux écrire 
+5 fois x, j'écris 5x. On utilisera / pour l'opérateur diviser. Les symboles d'inéquations seront mis dans les cases vertes et les opérateurs dans les cases rouges.</rouge><br>
+<rouge>Il suffit de glisser les objets sur fond gris dans les cases en pointillé... ////// signifie n'est pas solution.</rouge><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction13()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_inequation.html#aide_inequation_13')" type="button">
+</p></center>
+<h3><center><form name="form7">
+4x + 1 > 0 <br><br>
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> <input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1"onkeyup="noVirgule(this);">
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> <input style = "text-align: center; background-color:rgb(255, 0, 0)" onfocus='this.value = ""' maxlength="1" size="1"onkeyup="noVirgule(this);"> 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6"onkeyup="noVirgule(this);"><br><br>
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> <input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1"onkeyup="noVirgule(this);">
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"><br><br>
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> <input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1"onkeyup="noVirgule(this);">
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"><br><br>
+</center></h3>
+<center><table bgcolor = "aqua"  border="0" cellpadding="0" cellspacing="0" >
+<tr>
+	<td>S = </td>
+	<td><div id="ReponseK1" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	<td><div id="ReponseK2" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	<td>&nbsp;&nbsp;&nbsp;;&nbsp;&nbsp;&nbsp;</td>
+	<td><div id="ReponseK3" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	<td><div id="ReponseK4" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+</tr>
+</table></center></form><br>
+<center><table bgcolor = "silver"  border="0" cellpadding="5" cellspacing="5" >
+	<tr>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/moins_inf.png" alt="moins_inf.png" id="moins_inf"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/plus_inf.png" alt="plus_inf.png" id="plus_inf"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/exclu_droite.png" alt="exclu_droite.png" id="exclu_droite"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/exclu_gauche.png" alt="exclu_gauche.png" id="exclu_gauche"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/solution.png" alt="solution.png" id="solution"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/pas_solution.png" alt="pas_solution.png" id="pas_solution"></td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/troisdemi.png" alt="troisdemi.png" id="troisdemi"></td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/deuxneuf.png" alt="deuxneuf.png" id="deuxneuf"></td>
+    </tr>
+</table><br>
+<center><table bgcolor = "silver"  border="0" cellpadding="5" cellspacing="5" >
+	<tr>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/moins1quart.png" alt="moins1quart.png" id="moins1quart"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/moins2sept.png" alt="moins2sept.png" id="moins2sept"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/moins3huit.png" alt="moins3huit.png" id="moins3huit"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/moins5tiers.png" alt="moins5tiers.png" id="moins5tiers"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/unquart.png" alt="unquart.png" id="unquart"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/un.png" alt="un.png" id="un"></td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/trois.png" alt="trois.png" id="trois"></td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/moinsdeux.png" alt="moinsdeux.png" id="moinsdeux"></td>
+    </tr>
+</table><br>
+<center><p class="consigne"><U>Exercice N°3,f:</U> Résoudre et donner l’ensemble des solutions sous la forme d’un intervalle  (fond bleu). (Laisser les résultats sous forme de fractions)<br>
+<rouge>Rappels: On écrit jamais le terme "multiplier" pour ne pas le confondre avec x, parfois on met un point, ici on écrit rien. Si je veux écrire 
+5 fois x, j'écris 5x. On utilisera / pour l'opérateur diviser. Les symboles d'inéquations seront mis dans les cases vertes et les opérateurs dans les cases rouges.</rouge><br>
+<rouge>Il suffit de glisser les objets sur fond gris dans les cases en pointillé... ////// signifie n'est pas solution.</rouge><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction14()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_inequation.html#aide_inequation_14')" type="button">
+</p></center>
+<h3><center><form name="form8">
+1/4 > -x <br><br>
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> <input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1"onkeyup="noVirgule(this);">
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"><br><br>
+</center></h3>
+<center><table bgcolor = "aqua"  border="0" cellpadding="0" cellspacing="0" >
+<tr>
+	<td>S = </td>
+	<td><div id="ReponseL1" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	<td><div id="ReponseL2" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	<td>&nbsp;&nbsp;&nbsp;;&nbsp;&nbsp;&nbsp;</td>
+	<td><div id="ReponseL3" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	<td><div id="ReponseL4" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+</tr>
+</table></center></form><br>
+<center><table bgcolor = "silver"  border="0" cellpadding="5" cellspacing="5" >
+	<tr>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/moins_inf.png" alt="moins_inf.png" id="moins_inf"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/plus_inf.png" alt="plus_inf.png" id="plus_inf"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/exclu_droite.png" alt="exclu_droite.png" id="exclu_droite"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/exclu_gauche.png" alt="exclu_gauche.png" id="exclu_gauche"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/solution.png" alt="solution.png" id="solution"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/pas_solution.png" alt="pas_solution.png" id="pas_solution"></td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/troisdemi.png" alt="troisdemi.png" id="troisdemi"></td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/deuxneuf.png" alt="deuxneuf.png" id="deuxneuf"></td>
+    </tr>
+</table><br>
+<center><table bgcolor = "silver"  border="0" cellpadding="5" cellspacing="5" >
+	<tr>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/moins1quart.png" alt="moins1quart.png" id="moins1quart"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/moins2sept.png" alt="moins2sept.png" id="moins2sept"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/moins3huit.png" alt="moins3huit.png" id="moins3huit"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/moins5tiers.png" alt="moins5tiers.png" id="moins5tiers"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/unquart.png" alt="unquart.png" id="unquart"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/un.png" alt="un.png" id="un"></td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/trois.png" alt="trois.png" id="trois"></td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/moinsdeux.png" alt="moinsdeux.png" id="moinsdeux"></td>
+    </tr>
+</table><br>
+<center><p class="consigne"><U>Exercice N°3, question 2:</U>  Quelles sont les inéquations qui ont un même ensemble de solutions ? <rouge>Il suffit de cocher les cases correspondantes aux inéquations...</rouge>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+<input value="Correction" onclick="correction15()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_inequation.html#aide_inequation_15')" type="button">
+</p></center>
+<h3><center><form name="form9">
+	<input type="checkbox" name="Col1" id="Col1">x + 1/4 < 0</br>
+	<input type="checkbox" name="Col2" id="Col2">3x + 3/4 > 0</br>
+	<input type="checkbox" name="Col3" id="Col3">2x + 1 > 1/2</br>
+	<input type="checkbox" name="Col4" id="Col4">4x < 1</br>
+	<input type="checkbox" name="Col5" id="Col5">4x + 1 > 0</br>
+	<input type="checkbox" name="Col6" id="Col6">1/4 > -x</br>
+</center></form><br>
+<center><p class="consigne"><U>Exercice N°4,a:</U> Résoudre et donner l’ensemble des solutions sous la forme d’un intervalle  (fond bleu). (Laisser les résultats sous forme de fractions)<br>
+<rouge>Rappels: On écrit jamais le terme "multiplier" pour ne pas le confondre avec x, parfois on met un point, ici on écrit rien. Si je veux écrire 
+5 fois x, j'écris 5x. On utilisera / pour l'opérateur diviser. Les symboles d'inéquations seront mis dans les cases vertes et les opérateurs dans les cases rouges.</rouge><br>
+<rouge>Il suffit de glisser les objets sur fond gris dans les cases en pointillé... ////// signifie n'est pas solution.</rouge><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction16()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_inequation.html#aide_inequation_16')" type="button">
+</p></center>
+<h3><center><form name="form10">
+<center><table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">&nbsp;x<br>&#9473;&#9473;&#9473;</td>
+				<td rowspan="2" style="border:0px; ">&nbsp;&nbsp;- 1 >=&nbsp;&nbsp;</td>
+				<td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">&nbsp;3x<br>&#9473;&#9473;&#9473;</td>
+				<td rowspan="2" style="border:0px; ">&nbsp; - 4.</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; ">2</td>
+				<td style="border: 0px ; ">2</td>
+        </tr>
+</table></center>
+<span class="rouge">Il faut mettre tous les termes sous le même dénominateur...</span><br><br>
+<center>
+<table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">&nbsp;x<br>&#9473;&#9473;&#9473;</td>
+				<td rowspan="2" style="border:0px; ">&nbsp;&nbsp;-&nbsp;&nbsp;</td>
+				<td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">&nbsp;<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);"><br>&#9473;&#9473;&#9473;</td>
+				<td rowspan="2" style="border:0px; ">&nbsp;&nbsp;<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="2" size="2">&nbsp;&nbsp;</td>
+				<td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">&nbsp;3x<br>&#9473;&#9473;&#9473;</td>
+				<td rowspan="2" style="border:0px; ">&nbsp;-</td>
+				<td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">&nbsp;<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);"><br>&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; ">2</td>
+				<td style="border: 0px ; "><input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);"></td>
+				<td style="border: 0px ; ">2</td>
+				<td style="border: 0px ; "><input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);"></td>
+        </tr>
+</table></center>
+<span class="rouge">On enlève ce dénominateur, car cela revient à tout multiplier par 2.</span><br><br>
+<center><input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;
+<input style = "text-align: center; background-color:rgb(255, 0, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="2" size="2">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;
+<input style = "text-align: center; background-color:rgb(255, 0, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;<br><br>
+<rouge> A l'étape suivante, on mettra les x à gauche. </rouge><br><br>
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;
+<input style = "text-align: center; background-color:rgb(255, 0, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="2" size="2">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;
+<input style = "text-align: center; background-color:rgb(255, 0, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;<br><br>
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="2" size="2">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;<br><br>
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="2" size="2">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;
+<input style = "text-align: center; background-color:rgb(255, 0, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;<br><br>
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="2" size="2">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;
+</center></h3>
+<center><table bgcolor = "aqua"  border="0" cellpadding="0" cellspacing="0" >
+<tr>
+	<td>S = </td>
+	<td><div id="ReponseM1" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	<td><div id="ReponseM2" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	<td>&nbsp;&nbsp;&nbsp;;&nbsp;&nbsp;&nbsp;</td>
+	<td><div id="ReponseM3" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	<td><div id="ReponseM4" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+</tr>
+</table></center></form><br>
+<center><table bgcolor = "silver"  border="0" cellpadding="5" cellspacing="5" >
+	<tr>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/moins_inf.png" alt="moins_inf.png" id="moins_inf"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/plus_inf.png" alt="plus_inf.png" id="plus_inf"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/exclu_droite.png" alt="exclu_droite.png" id="exclu_droite"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/exclu_gauche.png" alt="exclu_gauche.png" id="exclu_gauche"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/solution.png" alt="solution.png" id="solution"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/pas_solution.png" alt="pas_solution.png" id="pas_solution"></td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/troisdemi.png" alt="troisdemi.png" id="troisdemi"></td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/deuxneuf.png" alt="deuxneuf.png" id="deuxneuf"></td>
+    </tr>
+</table><br>
+<center><table bgcolor = "silver"  border="0" cellpadding="5" cellspacing="5" >
+	<tr>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/moins1quart.png" alt="moins1quart.png" id="moins1quart"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/moins2sept.png" alt="moins2sept.png" id="moins2sept"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/moins3huit.png" alt="moins3huit.png" id="moins3huit"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/moins5tiers.png" alt="moins5tiers.png" id="moins5tiers"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/unquart.png" alt="unquart.png" id="unquart"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/un.png" alt="un.png" id="un"></td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/trois.png" alt="trois.png" id="trois"></td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/moinsdeux.png" alt="moinsdeux.png" id="moinsdeux"></td>
+    </tr>
+</table><br>
+<center><p class="consigne"><U>Exercice N°4,b:</U> Résoudre et donner l’ensemble des solutions sous la forme d’un intervalle  (fond bleu). (Laisser les résultats sous forme de fractions)<br>
+<rouge>Rappels: On écrit jamais le terme "multiplier" pour ne pas le confondre avec x, parfois on met un point, ici on écrit rien. Si je veux écrire 
+5 fois x, j'écris 5x. On utilisera / pour l'opérateur diviser. Les symboles d'inéquations seront mis dans les cases vertes et les opérateurs dans les cases rouges.</rouge><br>
+<rouge>Il suffit de glisser les objets sur fond gris dans les cases en pointillé... ////// signifie n'est pas solution.</rouge><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction17()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_inequation.html#aide_inequation_17')" type="button">
+</p></center>
+<h3><center><form name="form11">
+5x + 4 >= 2x - 2<br><br>
+<rouge> A l'étape suivante, on mettra les x à gauche. </rouge><br><br>
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;
+<input style = "text-align: center; background-color:rgb(255, 0, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="2" size="2">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;
+<input style = "text-align: center; background-color:rgb(255, 0, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;<br><br>
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="2" size="2">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;<br><br>
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="2" size="2">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;
+<input style = "text-align: center; background-color:rgb(255, 0, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;<br><br>
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="2" size="2">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;
+</center></h3>
+<center><table bgcolor = "aqua"  border="0" cellpadding="0" cellspacing="0" >
+<tr>
+	<td>S = </td>
+	<td><div id="ReponseN1" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	<td><div id="ReponseN2" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	<td>&nbsp;&nbsp;&nbsp;;&nbsp;&nbsp;&nbsp;</td>
+	<td><div id="ReponseN3" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	<td><div id="ReponseN4" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+</tr>
+</table></center></form><br>
+<center><table bgcolor = "silver"  border="0" cellpadding="5" cellspacing="5" >
+	<tr>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/moins_inf.png" alt="moins_inf.png" id="moins_inf"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/plus_inf.png" alt="plus_inf.png" id="plus_inf"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/exclu_droite.png" alt="exclu_droite.png" id="exclu_droite"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/exclu_gauche.png" alt="exclu_gauche.png" id="exclu_gauche"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/solution.png" alt="solution.png" id="solution"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/pas_solution.png" alt="pas_solution.png" id="pas_solution"></td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/troisdemi.png" alt="troisdemi.png" id="troisdemi"></td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/deuxneuf.png" alt="deuxneuf.png" id="deuxneuf"></td>
+    </tr>
+</table><br>
+<center><table bgcolor = "silver"  border="0" cellpadding="5" cellspacing="5" >
+	<tr>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/moins1quart.png" alt="moins1quart.png" id="moins1quart"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/moins2sept.png" alt="moins2sept.png" id="moins2sept"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/moins3huit.png" alt="moins3huit.png" id="moins3huit"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/moins5tiers.png" alt="moins5tiers.png" id="moins5tiers"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/unquart.png" alt="unquart.png" id="unquart"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/un.png" alt="un.png" id="un"></td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/trois.png" alt="trois.png" id="trois"></td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/moinsdeux.png" alt="moinsdeux.png" id="moinsdeux"></td>
+    </tr>
+</table><br>
+<center><p class="consigne"><U>Exercice N°4,c:</U> Résoudre et donner l’ensemble des solutions sous la forme d’un intervalle  (fond bleu). (Laisser les résultats sous forme de fractions)<br>
+<rouge>Rappels: On écrit jamais le terme "multiplier" pour ne pas le confondre avec x, parfois on met un point, ici on écrit rien. Si je veux écrire 
+5 fois x, j'écris 5x. On utilisera / pour l'opérateur diviser. Les symboles d'inéquations seront mis dans les cases vertes et les opérateurs dans les cases rouges.</rouge><br>
+<rouge>Il suffit de glisser les objets sur fond gris dans les cases en pointillé... ////// signifie n'est pas solution.</rouge><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction18()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_inequation.html#aide_inequation_18')" type="button">
+</p></center>
+<h3><center><form name="form12">
+-x + 2 <= 2x - 1<br><br>
+<rouge> A l'étape suivante, on mettra les x à gauche. </rouge><br><br>
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;
+<input style = "text-align: center; background-color:rgb(255, 0, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="2" size="2">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;
+<input style = "text-align: center; background-color:rgb(255, 0, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;<br><br>
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="2" size="2">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;<br><br>
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="2" size="2">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;
+<input style = "text-align: center; background-color:rgb(255, 0, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;<br><br>
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="2" size="2">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="3" size="3"onkeyup="noVirgule(this);">&nbsp;
+</center></h3>
+<center><table bgcolor = "aqua"  border="0" cellpadding="0" cellspacing="0" >
+<tr>
+	<td>S = </td>
+	<td><div id="ReponseO1" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	<td><div id="ReponseO2" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	<td>&nbsp;&nbsp;&nbsp;;&nbsp;&nbsp;&nbsp;</td>
+	<td><div id="ReponseO3" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+	<td><div id="ReponseO4" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+</tr>
+</table></center></form><br>
+<center><table bgcolor = "silver"  border="0" cellpadding="5" cellspacing="5" >
+	<tr>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/moins_inf.png" alt="moins_inf.png" id="moins_inf"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/plus_inf.png" alt="plus_inf.png" id="plus_inf"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/exclu_droite.png" alt="exclu_droite.png" id="exclu_droite"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/exclu_gauche.png" alt="exclu_gauche.png" id="exclu_gauche"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/solution.png" alt="solution.png" id="solution"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/pas_solution.png" alt="pas_solution.png" id="pas_solution"></td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/troisdemi.png" alt="troisdemi.png" id="troisdemi"></td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/deuxneuf.png" alt="deuxneuf.png" id="deuxneuf"></td>
+    </tr>
+</table><br>
+<center><table bgcolor = "silver"  border="0" cellpadding="5" cellspacing="5" >
+	<tr>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/moins1quart.png" alt="moins1quart.png" id="moins1quart"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/moins2sept.png" alt="moins2sept.png" id="moins2sept"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/moins3huit.png" alt="moins3huit.png" id="moins3huit"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/moins5tiers.png" alt="moins5tiers.png" id="moins5tiers"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/unquart.png" alt="unquart.png" id="unquart"></td>
+    <td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/un.png" alt="un.png" id="un"></td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/trois.png" alt="trois.png" id="trois"></td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);" src="images/moinsdeux.png" alt="moinsdeux.png" id="moinsdeux"></td>
+    </tr>
+</table><br>
+<center><p class="consigne"><U>Exercice N°5:</U> Deux agences de location de voitures proposent les tarifs journaliers suivants :<br>
+Agence A  forfait 48 € et 0,70 € par km parcourus<br>
+Agence B  forfait 50 € et 0,65 € par km parcourus<br>
+Pour quelle distance l’agence A est plus intéressante que l’agence B ?<br>
+<rouge>Rappels: On écrit jamais le terme "multiplier" pour ne pas le confondre avec x, parfois on met un point, ici on écrit rien. Si je veux écrire 
+5 fois x, j'écris 5x. On utilisera / pour l'opérateur diviser. Les symboles d'inéquations seront mis dans les cases vertes et les opérateurs dans les cases rouges.</rouge>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction19()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_inequation.html#aide_inequation_19')" type="button">
+</p></center>
+<h3><center><form name="form13">
+Indiquer le coût pour x km parcourus pour l'agence A (<rouge>On donnera le résultat sous la forme ax + b</rouge>).<br><br>
+pour l'agence A le coût sera de : 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">&nbsp;
+<input style = "text-align: center; background-color:rgb(255, 0, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"><br><br>
+Indiquer le coût pour x km parcourus pour l'agence B (<rouge>On donnera le résultat sous la forme ax + b</rouge>).<br><br>
+pour l'agence B le coût sera de : 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">&nbsp;
+<input style = "text-align: center; background-color:rgb(255, 0, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"><br><br>
+Ecrire à l'aide d'un symbole d'inégalité que l'agence A est plus interressante que l'agence B.<br><br>
+Agence A <input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="2" size="2"> Agence B<br><br>
+Remplacer les agences par leur coût et résoudre l'inéquation.(<rouge>On écrira chaque agence sous la forme ax + b</rouge>) <br><br>
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">&nbsp;
+<input style = "text-align: center; background-color:rgb(255, 0, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">&nbsp;<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="2" size="2">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">&nbsp;
+<input style = "text-align: center; background-color:rgb(255, 0, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">&nbsp;<br><br>
+<rouge> A l'étape suivante, on mettra les x à gauche. </rouge><br><br>
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">&nbsp;
+<input style = "text-align: center; background-color:rgb(255, 0, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">&nbsp;<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="2" size="2">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">&nbsp;
+<input style = "text-align: center; background-color:rgb(255, 0, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">&nbsp;<br><br>
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">&nbsp;<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="2" size="2">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">&nbsp;<br><br>
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">&nbsp;<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="2" size="2">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">&nbsp;
+<input style = "text-align: center; background-color:rgb(255, 0, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">&nbsp;<br><br>
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">&nbsp;<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="2" size="2">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">&nbsp;<br><br>
+<center>L'agence A est plus interressante que l'agence B pour une distance <select name = 'exVd'> <option value = 'v0'></option> <option value = 'v1'>supérieure à</option><option value = 'v2'>supérieure ou égale à</option>
+<option value = 'v3'>inférieure à</option> <option value = 'v4'>inférieure ou égale à</option></select> 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">&nbsp;km.<br><br><br><br><br><br><br><br>
+
+</center></form><br>
+
+
+
+</body>
+</html>

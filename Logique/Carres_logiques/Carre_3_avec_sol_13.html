@@ -1,0 +1,126 @@
+﻿
+<!DOCTYPE html>
+
+<html>
+    <head>
+        <meta charset="utf-8" />
+        <link rel="stylesheet" href="styleCarlog.css" />
+		<title>Les carrés logiques d'ordre trois avec proposition de solution</title>
+
+		<script type="text/javascript">
+    function OnDragStart (target, evt)
+    {
+      evt.dataTransfer.effectAllowed = "copy";
+      evt.dataTransfer.setData("IdElement", target.id);
+      return false;
+    } 
+    function OnDropTarget (target, evt) {
+      var id = evt.dataTransfer.getData("IdElement");
+      evt.dataTransfer.dropEffect = "copy";
+      target.replaceChild(document.getElementById(id).cloneNode(true), target.childNodes[0]);
+      evt.preventDefault();
+	  /*alert(id);*/
+      return false;  
+    }
+	function FuncBtnOver(Btn){
+	if (Btn.className != 'FuncButtonDown'){Btn.className = 'FuncButtonUp';}
+	}
+	function FuncBtnOut(Btn){
+	Btn.className = 'FuncButton';
+	}
+	function FuncBtnDown(Btn){
+	Btn.className = 'FuncButtonDown';
+	}
+	
+	function fermer() { 
+	opener=self; 
+	self.close(); 
+	} 
+	function OuvrirFenetre(page) 
+	{
+	window.open(page,"popup","scrollbars=yes,left=100,width=550,height=350,");
+	}
+	
+	function changerCodeCouleur(targat) {
+		if (targat.parentElement.id != "ReponseA" && targat.parentElement.id != "ReponseB") {
+			if(targat.className == "vide"){
+				targat.className = "bon";
+				targat.style.border = "2px solid red";
+			}else if(targat.className == "bon"){
+				targat.className = "present";
+				targat.style.border = "0px solid red";
+				targat.style.borderBottom = "2px solid red";
+			}else if(targat.className == "present"){
+				targat.className = "absent";
+				targat.style.border = "0px solid red";
+				targat.style.opacity = "0.4";
+			}else if(targat.className == "absent"){
+				targat.className = "vide";
+				targat.style.border = "0px solid red";
+				targat.style.opacity = "1";
+			}else{
+				targat.className = "vide";
+				changerCodeCouleur(targat);
+			}
+		}
+	}
+		
+	function correction(){
+		if ((Sol1.checked==false) && (Sol2.checked==false) && (Sol3.checked==false) && (Sol4.checked==true)
+		 && (Sol5.checked==false)){
+			alert("Bien, faites l'exercice suivant.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+	}	
+	
+		
+  </script>
+    </head>
+	
+	
+	<body>
+	<h1>Les carrés logiques d'ordre trois avec proposition de solution.</h1 >
+	<h1 id ="exercice_N">Exercice N°13:</h1 >
+	<p class = "espace_travail">
+	<center><table border="0" cellpadding="2" cellspacing="2" >
+	<tr>
+	<td><img onclick="changerCodeCouleur(this)" src="images/Z.jpg" alt="Z.jpg" id="Z"></td>
+	<td><img onclick="changerCodeCouleur(this)" src="images/O.jpg" alt="O.jpg" id="O"></td>
+	<td><img onclick="changerCodeCouleur(this)" src="images/P.jpg" alt="P.jpg" id="P"></td>
+	<td><img src="images/accoladed.png" alt="accoladed.png" id="accoladed3"></td>
+	<td>1 bp</td>
+	</tr>
+    <tr>
+	<td><img onclick="changerCodeCouleur(this)" src="images/T.jpg" alt="T.jpg" id="T"></td>
+	<td><img onclick="changerCodeCouleur(this)" src="images/Z.jpg" alt="Z.jpg" id="Z"></td>
+	<td><img onclick="changerCodeCouleur(this)" src="images/U.jpg" alt="U.jpg" id="U"></td>
+	<td rowspan="2"><img src="images/accoladed.png" alt="accoladed.png" id="accoladed2"></td>
+	<td rowspan="2">1 bp + 1 mp</td>
+	</tr>
+	<tr>
+	<td><img onclick="changerCodeCouleur(this)" src="images/T.jpg" alt="T.jpg" id="T"></td>
+	<td><img onclick="changerCodeCouleur(this)" src="images/P.jpg" alt="P.jpg" id="P"></td>
+	<td><img onclick="changerCodeCouleur(this)" src="images/O.jpg" alt="O.jpg" id="O"></td>
+	</tr>
+	</table>
+	</center></br>
+	<div id ="instruction">
+	<center>
+	(Il suffit de cocher la bonne combinaison.)
+	</center></br>
+	</div>
+	<form><center>
+	<input type="checkbox" name="Sol1" id="Sol1">&nbsp;&nbsp;U&nbsp;&nbsp;O&nbsp;&nbsp;T</br>
+	<input type="checkbox" name="Sol2" id="Sol2">&nbsp;&nbsp;T&nbsp;&nbsp;O&nbsp;&nbsp;P</br>
+	<input type="checkbox" name="Sol3" id="Sol3">&nbsp;&nbsp;Z&nbsp;&nbsp;U&nbsp;&nbsp;T</br>
+	<input type="checkbox" name="Sol4" id="Sol4">&nbsp;&nbsp;T&nbsp;&nbsp;U&nbsp;&nbsp;P</br>
+	<input type="checkbox" name="Sol5" id="Sol5">&nbsp;&nbsp;T&nbsp;&nbsp;O&nbsp;&nbsp;U</br>
+	</form></center></br>
+	<center><input value="Correction" onclick="correction()" type="button">
+	<input value="Méthode" onclick="OuvrirFenetre('Methode.html')"type="button" >
+	<input value="Aide" onclick="OuvrirFenetre('aideavec3.html#aide3_s13')" type="button">
+	<input value="Fermer" onclick="fermer()" type="button">
+	</center>
+	</p>
+	</body>
+	
+	</html>

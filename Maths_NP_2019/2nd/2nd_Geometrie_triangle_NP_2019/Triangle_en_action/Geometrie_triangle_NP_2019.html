@@ -1,0 +1,1676 @@
+﻿<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html lang="fr">
+<?xml version="1.0" encoding="utf-8"?> 
+<head>
+ <meta charset="utf-8" />
+        <link rel="stylesheet" href="Stylegeometrie_triangle.css" />
+  <title> CH VIII)Géométrie dans le triangle.</title>
+
+  <script type="text/javascript">
+   
+  function OnDragStart (target, evt)
+    {
+      evt.dataTransfer.effectAllowed = "copy";
+      evt.dataTransfer.setData("IdElement", target.id);
+      return false;
+    } 
+    function OnDropTarget (target, evt) {
+      var id = evt.dataTransfer.getData("IdElement");
+      evt.dataTransfer.dropEffect = "copy";
+      target.replaceChild(document.getElementById(id).cloneNode(true), target.childNodes[0]);
+      evt.preventDefault();
+      return false;  
+    }
+    function OnDropTargetOutils (target, evt){
+    	var image = new Image();
+    	image.src = localStorage.getItem('SrcCarte');
+    	image.id = localStorage.getItem('IdCarte');
+     	target.replaceChild(image, target.childNodes[0]);
+      	evt.preventDefault();
+      	return false;  
+    } 
+  
+function OuvrirFenetre(page) 
+	{
+	window.open(page,"popup","scrollbars=yes,left=50,width=400,height=500,");
+	}
+function fermer() { 
+	opener=self; 
+	self.close(); 
+	} 
+  
+function FuncBtnOver(Btn){
+if (Btn.className != 'FuncButtonDown'){Btn.className = 'FuncButtonUp';}
+}
+function FuncBtnOut(Btn){
+Btn.className = 'FuncButton';
+}
+function FuncBtnDown(Btn){
+Btn.className = 'FuncButtonDown';
+}
+function noVirgule(obj)
+{
+obj.value=obj.value.replace(/,/g,'.');
+obj.value=obj.value.replace(/ /g,'');
+}
+
+
+function correction1(){
+		var Reponse1 = document.getElementById("Reponse1").childNodes[0].id;
+		var Reponse2 = document.getElementById("Reponse2").childNodes[0].id;
+		var Reponse3 = document.getElementById("Reponse3").childNodes[0].id;
+		var Reponse4 = document.getElementById("Reponse4").childNodes[0].id;
+		var Reponse5 = document.getElementById("Reponse5").childNodes[0].id;
+		var Reponse6 = document.getElementById("Reponse6").childNodes[0].id;
+		if (Reponse1 == "Cube") {Rep1.style.display = "none";}
+		else {Rep1.style.display = "block";};
+		if (Reponse2 == "PyramideR") {Rep2.style.display = "none";}
+		else {Rep2.style.display = "block";};
+		if (Reponse3 == "Cylindre") {Rep3.style.display = "none";}
+		else {Rep3.style.display = "block";};
+		if (Reponse4 == "PyramideT") {Rep4.style.display = "none";}
+		else {Rep4.style.display = "block";};
+		if (Reponse5 == "Cone") {Rep5.style.display = "none";}
+		else {Rep5.style.display = "block";};
+		if (Reponse6 == "Boule") {Rep6.style.display = "none";}
+		else {Rep6.style.display = "block";};
+		if ((Reponse1 == "Cube")&& (Reponse2 == "PyramideR") && (Reponse3 == "Cylindre")
+		&& (Reponse4 == "PyramideT") && (Reponse5 == "Cone") && (Reponse6 == "Boule")){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}	
+function correction2(){
+		var Reponse7 = document.getElementById("Reponse7").childNodes[0].id;
+		var Reponse8 = document.getElementById("Reponse8").childNodes[0].id;
+		var Reponse9 = document.getElementById("Reponse9").childNodes[0].id;
+		var Reponse10 = document.getElementById("Reponse10").childNodes[0].id;
+		var Reponse11 = document.getElementById("Reponse11").childNodes[0].id;
+		var Reponse12 = document.getElementById("Reponse12").childNodes[0].id;
+		if (Reponse7 == "Triangle") {Rep7.style.display = "none";}
+		else {Rep7.style.display = "block";};
+		if (Reponse8 == "Trapeze") {Rep8.style.display = "none";}
+		else {Rep8.style.display = "block";};
+		if (Reponse9 == "Rectangle") {Rep9.style.display = "none";}
+		else {Rep9.style.display = "block";};
+		if (Reponse10 == "Losange") {Rep10.style.display = "none";}
+		else {Rep10.style.display = "block";};
+		if (Reponse11 == "Parallelogramme") {Rep11.style.display = "none";}
+		else {Rep11.style.display = "block";};
+		if (Reponse12 == "Sphere") {Rep12.style.display = "none";}
+		else {Rep12.style.display = "block";};
+		if ((Reponse7 == "Triangle")&& (Reponse8 == "Trapeze") && (Reponse9 == "Rectangle")
+		&& (Reponse10 == "Losange") && (Reponse11 == "Parallelogramme") && (Reponse12 == "Sphere")){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}		
+function correction3(){
+		if (document.form3.elements[0].value == 4) {document.form3.elements[0].style.color ="black"}
+		else {document.form3.elements[0].style.color ="red"};
+		if (document.form3.elements[1].value == 2) {document.form3.elements[1].style.color ="black"}
+		else {document.form3.elements[1].style.color ="red"};
+		if (document.form3.elements[2].value == "+") {document.form3.elements[2].style.color ="black"}
+		else {document.form3.elements[2].style.color ="red"};
+		if (document.form3.elements[3].value == 3) {document.form3.elements[3].style.color ="black"}
+		else {document.form3.elements[3].style.color ="red"};
+		if (document.form3.elements[4].value == 2) {document.form3.elements[4].style.color ="black"}
+		else {document.form3.elements[4].style.color ="red"};
+		if (document.form3.elements[5].value == 16) {document.form3.elements[5].style.color ="black"}
+		else {document.form3.elements[5].style.color ="red"};
+		if (document.form3.elements[6].value == "+") {document.form3.elements[6].style.color ="black"}
+		else {document.form3.elements[6].style.color ="red"};
+		if (document.form3.elements[7].value == 9) {document.form3.elements[7].style.color ="black"}
+		else {document.form3.elements[7].style.color ="red"};
+		if (document.form3.elements[8].value == 25) {document.form3.elements[8].style.color ="black"}
+		else {document.form3.elements[8].style.color ="red"};
+		if (document.form3.elements[9].value == 5) {document.form3.elements[9].style.color ="black"}
+		else {document.form3.elements[9].style.color ="red"};
+		if (document.form3.elements[10].value == 2) {document.form3.elements[10].style.color ="black"}
+		else {document.form3.elements[10].style.color ="red"};
+		if (document.form3.elements[11].value == 25) {document.form3.elements[11].style.color ="black"}
+		else {document.form3.elements[11].style.color ="red"};
+		if (document.form3.elements[12].value == "=") {document.form3.elements[12].style.color ="black"}
+		else {document.form3.elements[12].style.color ="red"};
+		if ((document.form3.elements[0].value == 4) && (document.form3.elements[1].value == 2)
+		&& (document.form3.elements[2].value == "+") && (document.form3.elements[3].value == 3)
+		&& (document.form3.elements[4].value == 2) && (document.form3.elements[5].value == 16)
+		&& (document.form3.elements[6].value == "+") && (document.form3.elements[7].value == 9)
+		&& (document.form3.elements[8].value == 25) && (document.form3.elements[9].value == 5)
+		&& (document.form3.elements[10].value == 2) && (document.form3.elements[11].value == 25)
+		&& (document.form3.elements[12].value == "=")){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction4(){
+		if (document.form4.elements[0].value == 2) {document.form4.elements[0].style.color ="black"}
+		else {document.form4.elements[0].style.color ="red"};
+		if (document.form4.elements[1].value == 2) {document.form4.elements[1].style.color ="black"}
+		else {document.form4.elements[1].style.color ="red"};
+		if (document.form4.elements[2].value == "+") {document.form4.elements[2].style.color ="black"}
+		else {document.form4.elements[2].style.color ="red"};
+		if (document.form4.elements[3].value == 2) {document.form4.elements[3].style.color ="black"}
+		else {document.form4.elements[3].style.color ="red"};
+		if (document.form4.elements[4].value == 2) {document.form4.elements[4].style.color ="black"}
+		else {document.form4.elements[4].style.color ="red"};
+		if (document.form4.elements[5].value == 2) {document.form4.elements[5].style.color ="black"}
+		else {document.form4.elements[5].style.color ="red"};
+		if (document.form4.elements[6].value == "-") {document.form4.elements[6].style.color ="black"}
+		else {document.form4.elements[6].style.color ="red"};
+		if (document.form4.elements[7].value == 2) {document.form4.elements[7].style.color ="black"}
+		else {document.form4.elements[7].style.color ="red"};
+		if (document.form4.elements[8].value == 6.5) {document.form4.elements[8].style.color ="black"}
+		else {document.form4.elements[8].style.color ="red"};
+		if (document.form4.elements[9].value == 2) {document.form4.elements[9].style.color ="black"}
+		else {document.form4.elements[9].style.color ="red"};
+		if (document.form4.elements[10].value == "-") {document.form4.elements[10].style.color ="black"}
+		else {document.form4.elements[10].style.color ="red"};
+		if (document.form4.elements[11].value == 5.2) {document.form4.elements[11].style.color ="black"}
+		else {document.form4.elements[11].style.color ="red"};
+		if (document.form4.elements[12].value == 2) {document.form4.elements[12].style.color ="black"}
+		else {document.form4.elements[12].style.color ="red"};
+		if (document.form4.elements[13].value == 42.25) {document.form4.elements[13].style.color ="black"}
+		else {document.form4.elements[13].style.color ="red"};
+		if (document.form4.elements[14].value == "-") {document.form4.elements[14].style.color ="black"}
+		else {document.form4.elements[14].style.color ="red"};
+		if (document.form4.elements[15].value == 27.04) {document.form4.elements[15].style.color ="black"}
+		else {document.form4.elements[15].style.color ="red"};
+		if (document.form4.elements[16].value == 15.21) {document.form4.elements[16].style.color ="black"}
+		else {document.form4.elements[16].style.color ="red"};
+		if (document.form4.elements[17].value == 15.21) {document.form4.elements[17].style.color ="black"}
+		else {document.form4.elements[17].style.color ="red"};
+		if (document.form4.elements[18].value == 3.9) {document.form4.elements[18].style.color ="black"}
+		else {document.form4.elements[18].style.color ="red"};
+		if ((document.form4.elements[0].value == 2) && (document.form4.elements[1].value == 2)
+		&& (document.form4.elements[2].value == "+") && (document.form4.elements[3].value == 2)
+		&& (document.form4.elements[4].value == 2) && (document.form4.elements[5].value == 2)
+		&& (document.form4.elements[6].value == "-") && (document.form4.elements[7].value == 2)
+		&& (document.form4.elements[8].value == 6.5) && (document.form4.elements[9].value == 2)
+		&& (document.form4.elements[10].value == "-") && (document.form4.elements[11].value == 5.2)
+		&& (document.form4.elements[12].value == 2) && (document.form4.elements[13].value == 42.25)
+		&& (document.form4.elements[14].value == "-") && (document.form4.elements[15].value == 27.04)
+		&& (document.form4.elements[16].value == 15.21) && (document.form4.elements[17].value == 15.21)
+		&& (document.form4.elements[18].value == 3.9)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}		
+function correction5(){
+		if (document.form5.elements[0].value == 2) {document.form5.elements[0].style.color ="black"}
+		else {document.form5.elements[0].style.color ="red"};
+		if (document.form5.elements[1].value == 2) {document.form5.elements[1].style.color ="black"}
+		else {document.form5.elements[1].style.color ="red"};
+		if (document.form5.elements[2].value == "-") {document.form5.elements[2].style.color ="black"}
+		else {document.form5.elements[2].style.color ="red"};
+		if (document.form5.elements[3].value == 2) {document.form5.elements[3].style.color ="black"}
+		else {document.form5.elements[3].style.color ="red"};
+		if (document.form5.elements[4].value == 37) {document.form5.elements[4].style.color ="black"}
+		else {document.form5.elements[4].style.color ="red"};
+		if (document.form5.elements[5].value == 2) {document.form5.elements[5].style.color ="black"}
+		else {document.form5.elements[5].style.color ="red"};
+		if (document.form5.elements[6].value == "-") {document.form5.elements[6].style.color ="black"}
+		else {document.form5.elements[6].style.color ="red"};
+		if (document.form5.elements[7].value == 12) {document.form5.elements[7].style.color ="black"}
+		else {document.form5.elements[7].style.color ="red"};
+		if (document.form5.elements[8].value == 2) {document.form5.elements[8].style.color ="black"}
+		else {document.form5.elements[8].style.color ="red"};
+		if (document.form5.elements[9].value == 1369) {document.form5.elements[9].style.color ="black"}
+		else {document.form5.elements[9].style.color ="red"};
+		if (document.form5.elements[10].value == "-") {document.form5.elements[10].style.color ="black"}
+		else {document.form5.elements[10].style.color ="red"};
+		if (document.form5.elements[11].value == 144) {document.form5.elements[11].style.color ="black"}
+		else {document.form5.elements[11].style.color ="red"};
+		if (document.form5.elements[12].value == 1225) {document.form5.elements[12].style.color ="black"}
+		else {document.form5.elements[12].style.color ="red"};
+		if (document.form5.elements[13].value == 1225) {document.form5.elements[13].style.color ="black"}
+		else {document.form5.elements[13].style.color ="red"};
+		if (document.form5.elements[14].value == 35) {document.form5.elements[14].style.color ="black"}
+		else {document.form5.elements[14].style.color ="red"};
+		if ((document.form5.elements[0].value == 2) && (document.form5.elements[1].value == 2)
+		&& (document.form5.elements[2].value == "-") && (document.form5.elements[3].value == 2)
+		&& (document.form5.elements[4].value == 37) && (document.form5.elements[5].value == 2)
+		&& (document.form5.elements[6].value == "-") && (document.form5.elements[7].value == 12)
+		&& (document.form5.elements[8].value == 2) && (document.form5.elements[9].value == 1369)
+		&& (document.form5.elements[10].value == "-") && (document.form5.elements[11].value == 144)
+		&& (document.form5.elements[12].value == 1225) && (document.form5.elements[13].value == 1225)
+		&& (document.form5.elements[14].value == 35)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction6(){
+		if (document.form6.elements[0].value == 3) {document.form6.elements[0].style.color ="black"}
+		else {document.form6.elements[0].style.color ="red"};
+		if (document.form6.elements[1].value == 2) {document.form6.elements[1].style.color ="black"}
+		else {document.form6.elements[1].style.color ="red"};
+		if (document.form6.elements[2].value == 9) {document.form6.elements[2].style.color ="black"}
+		else {document.form6.elements[2].style.color ="red"};
+		if (document.form6.elements[3].value == 4) {document.form6.elements[3].style.color ="black"}
+		else {document.form6.elements[3].style.color ="red"};
+		if (document.form6.elements[4].value == 2) {document.form6.elements[4].style.color ="black"}
+		else {document.form6.elements[4].style.color ="red"};
+		if (document.form6.elements[5].value == 16) {document.form6.elements[5].style.color ="black"}
+		else {document.form6.elements[5].style.color ="red"};
+		if (document.form6.elements[6].value == 5) {document.form6.elements[6].style.color ="black"}
+		else {document.form6.elements[6].style.color ="red"};
+		if (document.form6.elements[7].value == 2) {document.form6.elements[7].style.color ="black"}
+		else {document.form6.elements[7].style.color ="red"};
+		if (document.form6.elements[8].value == 25) {document.form6.elements[8].style.color ="black"}
+		else {document.form6.elements[8].style.color ="red"};
+		if (document.form6.elements[9].value == "ex11") {document.form6.elements[9].style.color ="black"}
+		else {document.form6.elements[9].style.color ="red"};
+		if (document.form6.elements[10].value == "ex13") {document.form6.elements[10].style.color ="black"}
+		else {document.form6.elements[10].style.color ="red"};
+		if ((document.form6.elements[0].value == 3) && (document.form6.elements[1].value == 2)
+		&& (document.form6.elements[2].value == 9) && (document.form6.elements[3].value == 4)
+		&& (document.form6.elements[4].value == 2) && (document.form6.elements[5].value == 16)
+		&& (document.form6.elements[6].value == 5) && (document.form6.elements[7].value == 2)
+		&& (document.form6.elements[8].value == 25) && (document.form6.elements[9].value == "ex11")
+		&& (document.form6.elements[10].value == "ex13")){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction7(){
+		if (document.form7.elements[0].value == 4) {document.form7.elements[0].style.color ="black"}
+		else {document.form7.elements[0].style.color ="red"};
+		if (document.form7.elements[1].value == 2) {document.form7.elements[1].style.color ="black"}
+		else {document.form7.elements[1].style.color ="red"};
+		if (document.form7.elements[2].value == 16) {document.form7.elements[2].style.color ="black"}
+		else {document.form7.elements[2].style.color ="red"};
+		if (document.form7.elements[3].value == 5) {document.form7.elements[3].style.color ="black"}
+		else {document.form7.elements[3].style.color ="red"};
+		if (document.form7.elements[4].value == 2) {document.form7.elements[4].style.color ="black"}
+		else {document.form7.elements[4].style.color ="red"};
+		if (document.form7.elements[5].value == 25) {document.form7.elements[5].style.color ="black"}
+		else {document.form7.elements[5].style.color ="red"};
+		if (document.form7.elements[6].value == 6) {document.form7.elements[6].style.color ="black"}
+		else {document.form7.elements[6].style.color ="red"};
+		if (document.form7.elements[7].value == 2) {document.form7.elements[7].style.color ="black"}
+		else {document.form7.elements[7].style.color ="red"};
+		if (document.form7.elements[8].value == 36) {document.form7.elements[8].style.color ="black"}
+		else {document.form7.elements[8].style.color ="red"};
+		if (document.form7.elements[9].value == "ex12") {document.form7.elements[9].style.color ="black"}
+		else {document.form7.elements[9].style.color ="red"};
+		if (document.form7.elements[10].value == "ex14") {document.form7.elements[10].style.color ="black"}
+		else {document.form7.elements[10].style.color ="red"};
+		if ((document.form7.elements[0].value == 4) && (document.form7.elements[1].value == 2)
+		&& (document.form7.elements[2].value == 16) && (document.form7.elements[3].value == 5)
+		&& (document.form7.elements[4].value == 2) && (document.form7.elements[5].value == 25)
+		&& (document.form7.elements[6].value == 6) && (document.form7.elements[7].value == 2)
+		&& (document.form7.elements[8].value == 36) && (document.form7.elements[9].value == "ex12")
+		&& (document.form7.elements[10].value == "ex14")){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction8(){
+		if (document.form8.elements[0].value == "ex23") {document.form8.elements[0].style.color ="black"}
+		else {document.form8.elements[0].style.color ="red"};
+		if (document.form8.elements[1].value == "ex25") {document.form8.elements[1].style.color ="black"}
+		else {document.form8.elements[1].style.color ="red"};
+		if (document.form8.elements[2].value == "ex21") {document.form8.elements[2].style.color ="black"}
+		else {document.form8.elements[2].style.color ="red"};
+		if (document.form8.elements[3].value == "ex24") {document.form8.elements[3].style.color ="black"}
+		else {document.form8.elements[3].style.color ="red"};
+		if (document.form8.elements[4].value == "ex22") {document.form8.elements[4].style.color ="black"}
+		else {document.form8.elements[4].style.color ="red"};
+		if (document.form8.elements[5].value == "ex23") {document.form8.elements[5].style.color ="black"}
+		else {document.form8.elements[5].style.color ="red"};
+		if (document.form8.elements[6].value == "ex24") {document.form8.elements[6].style.color ="black"}
+		else {document.form8.elements[6].style.color ="red"};
+		if (document.form8.elements[7].value == "ex26") {document.form8.elements[7].style.color ="black"}
+		else {document.form8.elements[7].style.color ="red"};
+		if (document.form8.elements[8].value == "ex22") {document.form8.elements[8].style.color ="black"}
+		else {document.form8.elements[8].style.color ="red"};
+		if (document.form8.elements[9].value == "ex23") {document.form8.elements[9].style.color ="black"}
+		else {document.form8.elements[9].style.color ="red"};
+		if (document.form8.elements[10].value == "ex25") {document.form8.elements[10].style.color ="black"}
+		else {document.form8.elements[10].style.color ="red"};
+		if (document.form8.elements[11].value == "ex26") {document.form8.elements[11].style.color ="black"}
+		else {document.form8.elements[11].style.color ="red"};
+		if (document.form8.elements[12].value == "ex21") {document.form8.elements[12].style.color ="black"}
+		else {document.form8.elements[12].style.color ="red"};
+		if (document.form8.elements[13].value == "ex22") {document.form8.elements[13].style.color ="black"}
+		else {document.form8.elements[13].style.color ="red"};
+		if (document.form8.elements[14].value == "ex25") {document.form8.elements[14].style.color ="black"}
+		else {document.form8.elements[14].style.color ="red"};
+		if (document.form8.elements[15].value == "ex24") {document.form8.elements[15].style.color ="black"}
+		else {document.form8.elements[15].style.color ="red"};
+		if (document.form8.elements[16].value == "ex21") {document.form8.elements[16].style.color ="black"}
+		else {document.form8.elements[16].style.color ="red"};
+		if (document.form8.elements[17].value == "ex22") {document.form8.elements[17].style.color ="black"}
+		else {document.form8.elements[17].style.color ="red"};
+		if (document.form8.elements[18].value == "ex24") {document.form8.elements[18].style.color ="black"}
+		else {document.form8.elements[18].style.color ="red"};
+		if (document.form8.elements[19].value == "ex25") {document.form8.elements[19].style.color ="black"}
+		else {document.form8.elements[19].style.color ="red"};
+		if ((document.form8.elements[0].value == "ex23") && (document.form8.elements[1].value == "ex25")
+		&& (document.form8.elements[2].value == "ex21") && (document.form8.elements[3].value == "ex24") 
+		&& (document.form8.elements[4].value == "ex22") && (document.form8.elements[5].value == "ex23")
+		&& (document.form8.elements[6].value == "ex24") && (document.form8.elements[7].value == "ex26") 
+		&& (document.form8.elements[8].value == "ex22") && (document.form8.elements[9].value == "ex23") 
+		&& (document.form8.elements[10].value == "ex25") && (document.form8.elements[11].value == "ex26")
+		&& (document.form8.elements[12].value == "ex21") && (document.form8.elements[13].value == "ex22")
+		&& (document.form8.elements[14].value == "ex25") && (document.form8.elements[15].value == "ex24")
+		&& (document.form8.elements[16].value == "ex21") && (document.form8.elements[17].value == "ex22")
+		&& (document.form8.elements[18].value == "ex24") && (document.form8.elements[19].value == "ex25")){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction9(){
+		if (document.form9.elements[0].value == 42) {document.form9.elements[0].style.color ="black"}
+		else {document.form9.elements[0].style.color ="red"};
+		if (document.form9.elements[1].value == 40) {document.form9.elements[1].style.color ="black"}
+		else {document.form9.elements[1].style.color ="red"};
+		if (document.form9.elements[2].value == "ex31") {document.form9.elements[2].style.color ="black"}
+		else {document.form9.elements[2].style.color ="red"};
+		if (document.form9.elements[3].value == "ex31") {document.form9.elements[3].style.color ="black"}
+		else {document.form9.elements[3].style.color ="red"};
+		if (document.form9.elements[4].value == "ex32") {document.form9.elements[4].style.color ="black"}
+		else {document.form9.elements[4].style.color ="red"};
+		if (document.form9.elements[5].value == "ex32") {document.form9.elements[5].style.color ="black"}
+		else {document.form9.elements[5].style.color ="red"};
+		if (document.form9.elements[6].value == 40) {document.form9.elements[6].style.color ="black"}
+		else {document.form9.elements[6].style.color ="red"};
+		if (document.form9.elements[7].value == 42) {document.form9.elements[7].style.color ="black"}
+		else {document.form9.elements[7].style.color ="red"};
+		if (document.form9.elements[8].value == 35.24) {document.form9.elements[8].style.color ="black"}
+		else {document.form9.elements[8].style.color ="red"};
+		if (document.form9.elements[9].value == "ex32") {document.form9.elements[9].style.color ="black"}
+		else {document.form9.elements[9].style.color ="red"};
+		if (document.form9.elements[10].value == "ex33") {document.form9.elements[10].style.color ="black"}
+		else {document.form9.elements[10].style.color ="red"};
+		if (document.form9.elements[11].value == "ex33") {document.form9.elements[11].style.color ="black"}
+		else {document.form9.elements[11].style.color ="red"};
+		if (document.form9.elements[12].value == "ex32") {document.form9.elements[12].style.color ="black"}
+		else {document.form9.elements[12].style.color ="red"};
+		if (document.form9.elements[13].value == 42) {document.form9.elements[13].style.color ="black"}
+		else {document.form9.elements[13].style.color ="red"};
+		if (document.form9.elements[14].value == 54.83) {document.form9.elements[14].style.color ="black"}
+		else {document.form9.elements[14].style.color ="red"};
+		if ((document.form9.elements[0].value == 42) && (document.form9.elements[1].value == 40)
+		&& (document.form9.elements[2].value == "ex31") && (document.form9.elements[3].value == "ex31") 
+		&& (document.form9.elements[4].value == "ex32") && (document.form9.elements[5].value == "ex32")
+		&& (document.form9.elements[6].value == 40) && (document.form9.elements[7].value == 42) 
+		&& (document.form9.elements[8].value == 35.24) && (document.form9.elements[9].value == "ex32") 
+		&& (document.form9.elements[10].value == "ex33") && (document.form9.elements[11].value == "ex33")
+		&& (document.form9.elements[12].value == "ex32") && (document.form9.elements[13].value == 42)
+		&& (document.form9.elements[14].value == 54.83)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction10(){
+		if (document.form10.elements[0].value == 6) {document.form10.elements[0].style.color ="black"}
+		else {document.form10.elements[0].style.color ="red"};
+		if (document.form10.elements[1].value == 2.25) {document.form10.elements[1].style.color ="black"}
+		else {document.form10.elements[1].style.color ="red"};
+		if (document.form10.elements[2].value == "ex25") {document.form10.elements[2].style.color ="black"}
+		else {document.form10.elements[2].style.color ="red"};
+		if (document.form10.elements[3].value == "ex26") {document.form10.elements[3].style.color ="black"}
+		else {document.form10.elements[3].style.color ="red"};
+		if (document.form10.elements[4].value == 2.25) {document.form10.elements[4].style.color ="black"}
+		else {document.form10.elements[4].style.color ="red"};
+		if (document.form10.elements[5].value == 6) {document.form10.elements[5].style.color ="black"}
+		else {document.form10.elements[5].style.color ="red"};
+		if (document.form10.elements[6].value == 0.375) {document.form10.elements[6].style.color ="black"}
+		else {document.form10.elements[6].style.color ="red"};
+		if (document.form10.elements[7].value == 22) {document.form10.elements[7].style.color ="black"}
+		else {document.form10.elements[7].style.color ="red"};
+		if (document.form10.elements[8].value == "ex42") {document.form10.elements[8].style.color ="black"}
+		else {document.form10.elements[8].style.color ="red"};
+		if ((document.form10.elements[0].value == 6) && (document.form10.elements[1].value == 2.25)
+		&& (document.form10.elements[2].value == "ex25") && (document.form10.elements[3].value == "ex26") 
+		&& (document.form10.elements[4].value == 2.25) && (document.form10.elements[5].value == 6)
+		&& (document.form10.elements[6].value == 0.375) && (document.form10.elements[7].value == 22) 
+		&& (document.form10.elements[8].value == "ex42")){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction11(){
+		if (document.form11.elements[0].value == "ex25") {document.form11.elements[0].style.color ="black"}
+		else {document.form11.elements[0].style.color ="red"};
+		if (document.form11.elements[1].value == "ex24") {document.form11.elements[1].style.color ="black"}
+		else {document.form11.elements[1].style.color ="red"};
+		if (document.form11.elements[2].value == 45) {document.form11.elements[2].style.color ="black"}
+		else {document.form11.elements[2].style.color ="red"};
+		if (document.form11.elements[3].value == 60) {document.form11.elements[3].style.color ="black"}
+		else {document.form11.elements[3].style.color ="red"};
+		if (document.form11.elements[4].value == 0.75) {document.form11.elements[4].style.color ="black"}
+		else {document.form11.elements[4].style.color ="red"};
+		if (document.form11.elements[5].value == 36.9) {document.form11.elements[5].style.color ="black"}
+		else {document.form11.elements[5].style.color ="red"};
+		if (document.form11.elements[6].value == "ex24") {document.form11.elements[6].style.color ="black"}
+		else {document.form11.elements[6].style.color ="red"};
+		if (document.form11.elements[7].value == "ex25") {document.form11.elements[7].style.color ="black"}
+		else {document.form11.elements[7].style.color ="red"};
+		if (document.form11.elements[8].value == 60) {document.form11.elements[8].style.color ="black"}
+		else {document.form11.elements[8].style.color ="red"};
+		if (document.form11.elements[9].value == 45) {document.form11.elements[9].style.color ="black"}
+		else {document.form11.elements[9].style.color ="red"};
+		if (document.form11.elements[10].value == 1.333) {document.form11.elements[10].style.color ="black"}
+		else {document.form11.elements[10].style.color ="red"};
+		if (document.form11.elements[11].value == 53.1) {document.form11.elements[11].style.color ="black"}
+		else {document.form11.elements[11].style.color ="red"};
+		if ((document.form11.elements[0].value == "ex25") && (document.form11.elements[1].value == "ex24")
+		&& (document.form11.elements[2].value == 45) && (document.form11.elements[3].value == 60) 
+		&& (document.form11.elements[4].value == 0.75) && (document.form11.elements[5].value == 36.9)
+		&& (document.form11.elements[6].value == "ex24") && (document.form11.elements[7].value == "ex25") 
+		&& (document.form11.elements[8].value == 60) && (document.form11.elements[9].value == 45) 
+		&& (document.form11.elements[10].value == 1.333) && (document.form11.elements[11].value == 53.1)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction12(){
+		if (document.form12.elements[0].value == 12) {document.form12.elements[0].style.color ="black"}
+		else {document.form12.elements[0].style.color ="red"};
+		if (document.form12.elements[1].value == 15) {document.form12.elements[1].style.color ="black"}
+		else {document.form12.elements[1].style.color ="red"};
+		if (document.form12.elements[2].value == 27) {document.form12.elements[2].style.color ="black"}
+		else {document.form12.elements[2].style.color ="red"};
+		if (document.form12.elements[3].value == 34) {document.form12.elements[3].style.color ="black"}
+		else {document.form12.elements[3].style.color ="red"};
+		if (document.form12.elements[4].value == 16) {document.form12.elements[4].style.color ="black"}
+		else {document.form12.elements[4].style.color ="red"};
+		if (document.form12.elements[5].value == 20) {document.form12.elements[5].style.color ="black"}
+		else {document.form12.elements[5].style.color ="red"};
+		if (document.form12.elements[6].value == 12) {document.form12.elements[6].style.color ="black"}
+		else {document.form12.elements[6].style.color ="red"};
+		if (document.form12.elements[7].value == 15) {document.form12.elements[7].style.color ="black"}
+		else {document.form12.elements[7].style.color ="red"};
+		if (document.form12.elements[8].value == 0.8) {document.form12.elements[8].style.color ="black"}
+		else {document.form12.elements[8].style.color ="red"};
+		if (document.form12.elements[9].value == 27) {document.form12.elements[9].style.color ="black"}
+		else {document.form12.elements[9].style.color ="red"};
+		if (document.form12.elements[10].value == 34) {document.form12.elements[10].style.color ="black"}
+		else {document.form12.elements[10].style.color ="red"};
+		if (document.form12.elements[11].value == 0.8) {document.form12.elements[11].style.color ="black"}
+		else {document.form12.elements[11].style.color ="red"};
+		if (document.form12.elements[12].value == 16) {document.form12.elements[12].style.color ="black"}
+		else {document.form12.elements[12].style.color ="red"};
+		if (document.form12.elements[13].value == 20) {document.form12.elements[13].style.color ="black"}
+		else {document.form12.elements[13].style.color ="red"};
+		if (document.form12.elements[14].value == 0.8) {document.form12.elements[14].style.color ="black"}
+		else {document.form12.elements[14].style.color ="red"};
+		if ((document.form12.elements[0].value == 12) && (document.form12.elements[1].value == 15)
+		&& (document.form12.elements[2].value == 27) && (document.form12.elements[3].value == 34) 
+		&& (document.form12.elements[4].value == 16) && (document.form12.elements[5].value == 20)
+		&& (document.form12.elements[6].value == 12) && (document.form12.elements[7].value == 15) 
+		&& (document.form12.elements[8].value == 0.8) && (document.form12.elements[9].value == 27) 
+		&& (document.form12.elements[10].value == 34) && (document.form12.elements[11].value == 0.8)
+		&& (document.form12.elements[12].value == 16) && (document.form12.elements[13].value == 20)
+		&& (document.form12.elements[14].value == 0.8)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction13(){
+		if (document.form13.elements[0].value == "ex51") {document.form13.elements[0].style.color ="black"}
+		else {document.form13.elements[0].style.color ="red"};
+		if (document.form13.elements[1].value == "ex54") {document.form13.elements[1].style.color ="black"}
+		else {document.form13.elements[1].style.color ="red"};
+		if (document.form13.elements[2].value == "ex54") {document.form13.elements[2].style.color ="black"}
+		else {document.form13.elements[2].style.color ="red"};
+		if (document.form13.elements[3].value == "ex51") {document.form13.elements[3].style.color ="black"}
+		else {document.form13.elements[3].style.color ="red"};
+		if (document.form13.elements[4].value == 3) {document.form13.elements[4].style.color ="black"}
+		else {document.form13.elements[4].style.color ="red"};
+		if (document.form13.elements[5].value == 6) {document.form13.elements[5].style.color ="black"}
+		else {document.form13.elements[5].style.color ="red"};
+		if (document.form13.elements[6].value == 4.5) {document.form13.elements[6].style.color ="black"}
+		else {document.form13.elements[6].style.color ="red"};
+		if (document.form13.elements[7].value == 4) {document.form13.elements[7].style.color ="black"}
+		else {document.form13.elements[7].style.color ="red"};
+		if ((document.form13.elements[0].value == "ex51") && (document.form13.elements[1].value == "ex54")
+		&& (document.form13.elements[2].value == "ex54") && (document.form13.elements[3].value == "ex51") 
+		&& (document.form13.elements[4].value == 3) && (document.form13.elements[5].value == 6)
+		&& (document.form13.elements[6].value == 4.5) && (document.form13.elements[7].value == 4)){
+			alert("Bien, vous venez de terminer la leçon.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}		
+function cache()
+	{
+	Rep1.style.display = "none";
+	Rep2.style.display = "none";
+	Rep3.style.display = "none";
+	Rep4.style.display = "none";
+	Rep5.style.display = "none";
+	Rep6.style.display = "none";
+	Rep7.style.display = "none";
+	Rep8.style.display = "none";
+	Rep9.style.display = "none";
+	Rep10.style.display = "none";
+	Rep11.style.display = "none";
+	Rep12.style.display = "none";
+	exo_II_b.style.display = "none";
+	exo_II_d.style.display = "none";
+	exo_II_e.style.display = "none";
+	exo_II_f.style.display = "none";
+	exo_5.style.display = "none";
+	}
+function voir1()
+	{exo_II_b.style.display = "block"}
+function cache1()
+	{exo_II_b.style.display = "none"}
+function voir2()
+	{exo_II_d.style.display = "block"}
+function cache2()
+	{exo_II_d.style.display = "none"}
+function voir3()
+	{exo_II_e.style.display = "block"}
+function cache3()
+	{exo_II_e.style.display = "none"}
+function voir4()
+	{exo_II_f.style.display = "block"}
+function cache4()
+	{exo_II_f.style.display = "none"}
+function voir5()
+	{exo_5.style.display = "block"}
+function cache5()
+	{exo_5.style.display = "none"}
+		
+  </script>
+  
+</head>
+<body onload="cache();">
+<header>CH VIII Géométrie dans le triangle.
+<h1>Auteur: Daniel GENELLE &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(Optimisé pour Mozilla Firefox.)&nbsp;&nbsp;
+	<div id="fermer"><input value="Fermer cette feuille de cours en action." onclick="window.close()"  type="button"></div>
+	</h1 >
+</header>
+
+<center><p class="consigne">Pour pouvoir lire les mots de vocabulaire cachés (fond jaune), il suffit de passer la souris sur le mot.<br>
+</center></p>
+<h3>
+<sommaire><a href= "Geometrie_triangle_NP_2019.html#Part1">I)	Reconnaitre et nommer un solide usuel :</a></sommaire><br>
+<sommaire1><a href= "Geometrie_triangle_NP_2019.html#Part2">1)	Activité : </a></sommaire1><br>
+<sommaire1><a href= "Geometrie_triangle_NP_2019.html#Part3">2)	Activité : </a></sommaire1><br>
+<sommaire><a href= "Geometrie_triangle_NP_2019.html#Part4">II)	Relations métriques dans un triangle rectangle :</a></sommaire><br>
+<sommaire1><a href= "Geometrie_triangle_NP_2019.html#Part5">1)	Les propriétés de Pythagore :</a></sommaire1><br>
+<sommaire2><a href= "Geometrie_triangle_NP_2019.html#Part6">a)	Démonstration :</a></sommaire2><br>
+<sommaire2><a href= "Geometrie_triangle_NP_2019.html#Part7">b)	Exercice : </a></sommaire2><br>
+<sommaire2><a href= "Geometrie_triangle_NP_2019.html#Part8">c)	Calcul d’un côté de l’angle droit : </a></sommaire2><br>
+<sommaire2><a href= "Geometrie_triangle_NP_2019.html#Part9">d)	Exercice :</a></sommaire2><br>
+<sommaire2><a href= "Geometrie_triangle_NP_2019.html#Part10">e) Démontrer qu’un triangle est rectangle.</a></sommaire2><br>
+<sommaire1><a href= "Geometrie_triangle_NP_2019.html#Part11">2) Relations trigonométriques dans le triangle rectangle :</a></sommaire1><br>
+<sommaire1><a href= "Geometrie_triangle_NP_2019.html#Part12">3) Calcul d’un côté du triangle : </a></sommaire1><br>
+<sommaire1><a href= "Geometrie_triangle_NP_2019.html#Part13">4) Calcul d’un angle : </a></sommaire1><br>
+<sommaire1><a href= "Geometrie_triangle_NP_2019.html#Part14">5)	Exercice :</a></sommaire1><br>
+<sommaire><a href= "Geometrie_triangle_NP_2019.html#Part15">III) Propriétés de Thalès :</a></sommaire><br>
+<sommaire1><a href= "Geometrie_triangle_NP_2019.html#Part16">Exercice :</a></sommaire1><br>
+</h3>
+<div id = "Part1">
+<h2><souligne>I)	Reconnaitre et nommer un solide usuel :</souligne></h2>
+</div>
+<div id = "Part2">
+<h2><souligne2>1) Activité:</souligne2></h2>
+</div>
+<h3>
+<center><p class="consigne">Relier chaque solide à son nom : <rouge>Attention, certaines définitions d'écran peuvent 
+dénaturer la forme de certaines figures et faire par exemple qu'une forme ronde devienne ovale...</rouge><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction1()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_geometrie_triangle.html#aide_geometrie_triangle_1')" type="button"> 
+<rouge>Un bouton rouge apparait sous les cases contenant des figures fausses...</rouge>
+</p></center>
+<form name="form1">
+<center><table border="1" cellpadding="2" cellspacing="2" >
+<tr>
+<th>&nbsp;&nbsp;Solides&nbsp;&nbsp;</th>
+<td align="center"><div id="Reponse1" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+<td>&nbsp;</td>
+<td align="center"><div id="Reponse2" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+<td>&nbsp;</td>
+<td align="center"><div id="Reponse3" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+</tr>
+<tr>
+<th></th>
+<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="6" height ="6" style ="border :0px solid black"> 
+<g id="Rep1" >
+<circle cx="3" cy="3" r="2" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+<td></td>
+<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="6" height ="6" style ="border :0px solid black"> 
+<g id="Rep2" >
+<circle cx="3" cy="3" r="2" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+<td></td>
+<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="6" height ="6" style ="border :0px solid black"> 
+<g id="Rep3" >
+<circle cx="3" cy="3" r="2" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+</tr>
+<tr>
+<th>&nbsp;&nbsp;Noms&nbsp;&nbsp;</th>
+<td align="center">Cube</td>
+<td>&nbsp;</td>
+<td align="center">Pyramide à base<br> rectangulaire</td>
+<td>&nbsp;</td>
+<td align="center">Cylindre droit</td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<th>&nbsp;&nbsp;Solides&nbsp;&nbsp;</th>
+<td align="center"><div id="Reponse4" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+<td>&nbsp;</td>
+<td align="center"><div id="Reponse5" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+<td>&nbsp;</td>
+<td align="center"><div id="Reponse6" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+</tr>
+<tr>
+<th></th>
+<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="6" height ="6" style ="border :0px solid black"> 
+<g id="Rep4" >
+<circle cx="3" cy="3" r="2" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+<td></td>
+<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="6" height ="6" style ="border :0px solid black"> 
+<g id="Rep5" >
+<circle cx="3" cy="3" r="2" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+<td></td>
+<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="6" height ="6" style ="border :0px solid black"> 
+<g id="Rep6" >
+<circle cx="3" cy="3" r="2" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+</tr>
+<tr>
+<th>&nbsp;&nbsp;Noms&nbsp;&nbsp;</th>
+<td align="center">Pyramide à base<br> triangulaire</td>
+<td>&nbsp;</td>
+<td align="center">Cône de révolution</td>
+<td>&nbsp;</td>
+<td align="center">Boule</td>
+</tr>
+</table></center><br>
+<center><table >
+	<tr>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images/Cylindre.JPG" alt="Cylindre.JPG" id="Cylindre"></td>
+	<td>&nbsp;</td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images/Boule.JPG" alt="Boule.JPG" id="Boule"></td>
+	<td>&nbsp;</td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images/Cube.JPG" alt="Cube.JPG" id="Cube"></td>
+	<td>&nbsp;</td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images/PyramideT.JPG" alt="PyramideT.JPG" id="PyramideT"></td>
+	<td>&nbsp;</td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images/Cone.JPG" alt="Cone.JPG" id="Cone"></td>
+	<td>&nbsp;</td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images/PyramideR.JPG" alt="PyramideR.JPG" id="PyramideR"></td>
+	</tr>
+</table></center><br><br>
+</form>
+</h3>
+<div id = "Part3">
+<h2><souligne2>2) Activité:</souligne2></h2>
+</div>
+<h3>
+<center><p class="consigne">Reporter chaque figure au dessus de son nom. <rouge>Attention, certaines définitions d'écran peuvent 
+dénaturer la forme de certaines figures et faire par exemple qu'une forme ronde devienne ovale...</rouge><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction2()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_geometrie_triangle.html#aide_geometrie_triangle_2')" type="button"> 
+<rouge>Un bouton rouge apparait sous les cases contenant des figures fausses...</rouge>
+</p></center>
+<form name="form2">
+<center><table border="1" cellpadding="2" cellspacing="2" >
+<tr>
+<th>&nbsp;&nbsp;Solides&nbsp;&nbsp;</th>
+<td align="center"><div id="Reponse7" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+<td>&nbsp;</td>
+<td align="center"><div id="Reponse8" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+<td>&nbsp;</td>
+<td align="center"><div id="Reponse9" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+</tr>
+<tr>
+<th></th>
+<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="6" height ="6" style ="border :0px solid black"> 
+<g id="Rep7" >
+<circle cx="3" cy="3" r="2" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+<td></td>
+<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="6" height ="6" style ="border :0px solid black"> 
+<g id="Rep8" >
+<circle cx="3" cy="3" r="2" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+<td></td>
+<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="6" height ="6" style ="border :0px solid black"> 
+<g id="Rep9" >
+<circle cx="3" cy="3" r="2" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+</tr>
+<tr>
+<th>&nbsp;&nbsp;Noms&nbsp;&nbsp;</th>
+<td align="center">Le triangle <br>quelconque</td>
+<td>&nbsp;</td>
+<td align="center">Le trapèze</td>
+<td>&nbsp;</td>
+<td align="center">Le rectangle</td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<th>&nbsp;&nbsp;Solides&nbsp;&nbsp;</th>
+<td align="center"><div id="Reponse10" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+<td>&nbsp;</td>
+<td align="center"><div id="Reponse11" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+<td>&nbsp;</td>
+<td align="center"><div id="Reponse12" class="caseReponse" ondragover="return false" ondrop="OnDropTarget(this, event);"><img id=""></div></td>
+</tr>
+<tr>
+<th></th>
+<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="6" height ="6" style ="border :0px solid black"> 
+<g id="Rep10" >
+<circle cx="3" cy="3" r="2" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+<td></td>
+<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="6" height ="6" style ="border :0px solid black"> 
+<g id="Rep11" >
+<circle cx="3" cy="3" r="2" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+<td></td>
+<td><center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="6" height ="6" style ="border :0px solid black"> 
+<g id="Rep12" >
+<circle cx="3" cy="3" r="2" stroke="black"  stroke-width = "1px"  fill = "red" />
+</g>
+</svg></center></td>
+</tr>
+<tr>
+<th>&nbsp;&nbsp;Noms&nbsp;&nbsp;</th>
+<td align="center">Le losange</td>
+<td>&nbsp;</td>
+<td align="center">Le parallélogramme</td>
+<td>&nbsp;</td>
+<td align="center">La sphère</td>
+</tr>
+</table></center><br>
+<center><table >
+	<tr>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images/Parallelogramme.JPG" alt="Parallelogramme.JPG" id="Parallelogramme"></td>
+	<td>&nbsp;</td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images/Triangle.JPG" alt="Triangle.JPG" id="Triangle"></td>
+	<td>&nbsp;</td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images/Rectangle.JPG" alt="Rectangle.JPG" id="Rectangle"></td>
+	<td>&nbsp;</td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images/Sphere.JPG" alt="Sphere.JPG" id="Sphere"></td>
+	<td>&nbsp;</td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images/Losange.JPG" alt="Losange.JPG" id="Losange"></td>
+	<td>&nbsp;</td>
+	<td><img draggable="true" ondragstart="OnDragStart(this, event);"  src="images/Trapeze.JPG" alt="Trapeze.JPG" id="Trapeze"></td>
+	</tr>
+</table></center><br><br>
+</form>
+</h3>
+<div id = "Part4">
+<h2><souligne>II) Relations métriques dans un triangle rectangle :</souligne></h2>
+</div>
+<div id = "Part5">
+<h2><souligne2>1)	Les propriétés de Pythagore :</souligne2></h2>
+</div>
+<div id = "Part6">
+<h2><souligne3>a)	Démonstration :</souligne3></h2>
+</div>
+<h3>
+On considère 4 triangles rectangles disposés à l’intérieur d’un carré et on mesure les surfaces non colorées. On 
+rappelle que l’aire d’un carré de côté a est égale à a<sup>2</sup>.<br><br></h3>
+<center><table border="0" cellpadding="2" cellspacing="2" >
+<tr>
+<td align="center"><img draggable="false" src="images/RectangleII1a.JPG" alt="RectangleII1a.JPG" id="RectangleII1a"></td>
+<td>&nbsp;</td>
+<td align="center"><img draggable="false" src="images/RectangleII1b.JPG" alt="RectangleII1b.JPG" id="RectangleII1b"></td>
+<td>&nbsp;</td>
+<td align="center"><img draggable="false" src="images/RectangleII1c.JPG" alt="RectangleII1c.JPG" id="RectangleII1c"></td>
+</tr>
+</table><br>
+<h3>
+Les aires des surfaces non colorées de ces deux schémas sont les mêmes, on peut donc dire que a<sup>2</sup> = b<sup>2</sup> + c<sup>2</sup>.</center><br><br>
+Dans un triangle rectangle, on appelle <span class="rouge">hypoténuse</span> la longueur du plus grand côté. On peut donc affirmer :<br><br>
+<grand>&#9786;</grand><span class="rouge">Le carré de la mesure de l’hypoténuse d’un triangle rectangle est égal à la somme des carrés des 
+mesures des côtés de l’angle droit.</span><br><br>
+<rouge>Conseil: regarde la vidéo ci-dessous de la série m@ths et ticques.</rouge><br>
+<a href="https://www.youtube.com/watch?v=_6ZjpAIWNkM&feature=youtu.be" title="Ecrire l'égalité de Pythagore  " target="_blank">Vidéo : Ecrire l'égalité de Pythagore  : ( 8 min 53 )</a><br><br>
+</h3>
+<div id = "Part7">
+<h2><souligne3>b)	Exercice : </souligne3></h2>
+</div>
+<h3>
+<rouge>Conseil: regarde la vidéo ci-dessous de la série m@ths et ticques.</rouge><br>
+<a href="https://www.youtube.com/watch?v=M9sceJ8gzNc&feature=youtu.be" title="Appliquer le théorème de Pythagore pour calculer l’hypoténuse  " target="_blank">Vidéo : Appliquer le théorème de Pythagore pour calculer l’hypoténuse : ( 6 min 23 )</a><br><br>
+Construire un triangle ABC rectangle en A tel que : AB = 4 cm ;  AC = 3 cm ; BC = 5 cm.<br><br>
+<center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="500" height ="300" style ="border :1px solid black">
+<g id = "exo_II_b"> 
+<image xlink:href="images/Exo_II_b.JPG"  id ="Exo_II_b" width="500" height="300"/> 
+</g>
+</svg><br><br>
+<input value="Faire apparaitre la solution" onclick="voir1()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Cache la solution" onclick="cache1()" type="button"></center><br><br>
+<center><p class="consigne">Vérifier par le calcul que la propriété de Pythagore s’applique à ce triangle. 
+<rouge>On mettra les opérateurs + ou - dans les cases vertes et les puissances dans les cases rouges.</rouge><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction3()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_geometrie_triangle.html#aide_geometrie_triangle_3')" type="button"> 
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form3">
+<center>AB<sup>2</sup> + AC<sup>2</sup> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">
+<sup><input style = "text-align: center; background-color:rgb(255, 127, 80)" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"></sup>
+&nbsp;<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">
+<sup><input style = "text-align: center; background-color:rgb(255, 127, 80)" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"></sup> =
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> 
+&nbsp;<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> =
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">.
+<br><br>
+BC<sup>2</sup> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">
+<sup><input style = "text-align: center; background-color:rgb(255, 127, 80)" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"></sup> = 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">.<br><br>
+On peut donc dire que: BC<sup>2</sup>&nbsp;<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+AB<sup>2</sup> + AC<sup>2</sup>.</center>
+</form>
+</h3>
+<div id = "Part8">
+<h2><souligne3>c)	Calcul d’un côté de l’angle droit : </souligne3></h2>
+</div>
+<h3>
+<rouge>Conseil: regarde la vidéo ci-dessous de la série m@ths et ticques.</rouge><br>
+<a href="https://www.youtube.com/watch?v=9CIh6GGVu_w&feature=youtu.be" title="Appliquer le théorème de Pythagore pour calculer un côté de l’angle droit  " target="_blank">Vidéo : Appliquer le théorème de Pythagore pour calculer un côté de l’angle droit  : ( 7 min 09 )</a><br><br>
+Une charpente pour un toit à pente unique a la forme ci-dessous. La longueur du toit est de 6,5 m. La poutre de soutien mesure 5,2 m. <br><br>
+<center><img draggable="false" src="images/Exo_II_c.JPG" alt="Exo_II_c.JPG" id="Exo_II_c"></center><br><br>
+<center><p class="consigne">Quelle est la hauteur entre le sommet du toit et cette poutre ? 
+<rouge>On mettra les opérateurs + ou - dans les cases vertes et les puissances dans les cases rouges.</rouge><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction4()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_geometrie_triangle.html#aide_geometrie_triangle_4')" type="button"> 
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form4">
+<center>D’après Pythagore, on peut dire que :  HI<sup><input style = "text-align: center; background-color:rgb(255, 127, 80)" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"></sup> 
+= GH<sup><input style = "text-align: center; background-color:rgb(255, 127, 80)" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"></sup> 
+&nbsp;<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+GI<sup><input style = "text-align: center; background-color:rgb(255, 127, 80)" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"></sup>   (1)<br><br>
+On cherche la longueur GI. De (1) on peut écrire  
+GI<sup><input style = "text-align: center; background-color:rgb(255, 127, 80)" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"></sup> 
+= HI<sup><input style = "text-align: center; background-color:rgb(255, 127, 80)" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"></sup> 
+&nbsp;<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp; 
+GH<sup><input style = "text-align: center; background-color:rgb(255, 127, 80)" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"></sup>.<br><br> 
+GI<sup>2</sup> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">
+<sup><input style = "text-align: center; background-color:rgb(255, 127, 80)" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"></sup>
+&nbsp;<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">
+<sup><input style = "text-align: center; background-color:rgb(255, 127, 80)" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"></sup> =
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> 
+&nbsp;<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> =
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">.
+<br><br>
+GI = &#8730;(GI<sup>2</sup>)) = &#8730;(<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">) =
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> m.<br><br>
+</center></form>
+<grand>&#9786;</grand><span class="rouge">Dans un triangle rectangle, le carré d’un côté de l’angle droit  est égal à la différence entre 
+le carré de l’hypoténuse et le carré de l’autre côté de l’angle droit.</span><br><br>
+</h3>
+<div id = "Part9">
+<h2><souligne3>d)	Exercice :</souligne3></h2>
+</div>
+<h3>
+Soit un triangle DEF rectangle en D tel que DE = 12 mm et EF = 37 mm. Dessinez le triangle DEF en respectant les mesures.<br><br>
+<center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="450" height ="300" style ="border :1px solid black">
+<g id = "exo_II_d"> 
+<image xlink:href="images/Exo_II_d.JPG"  id ="Exo_II_d" width="450" height="300"/> 
+</g>
+</svg><br><br>
+<input value="Faire apparaitre la solution" onclick="voir2()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Cache la solution" onclick="cache2()" type="button"></center><br><br>
+<center><p class="consigne">Quelle est la hauteur entre le sommet du toit et cette poutre ? 
+<rouge>On mettra les opérateurs + ou - dans les cases vertes et les puissances dans les cases rouges.</rouge><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction5()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_geometrie_triangle.html#aide_geometrie_triangle_5')" type="button"> 
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form5">
+<center>DF<sup><input style = "text-align: center; background-color:rgb(255, 127, 80)" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"></sup> 
+= EF<sup><input style = "text-align: center; background-color:rgb(255, 127, 80)" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"></sup> 
+&nbsp;<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp; 
+DE<sup><input style = "text-align: center; background-color:rgb(255, 127, 80)" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"></sup>.<br><br> 
+DF<sup>2</sup> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">
+<sup><input style = "text-align: center; background-color:rgb(255, 127, 80)" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"></sup>
+&nbsp;<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">
+<sup><input style = "text-align: center; background-color:rgb(255, 127, 80)" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"></sup> =
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> 
+&nbsp;<input style = "text-align: center; background-color:rgb(100, 255, 0)" onfocus='this.value = ""' maxlength="1" size="1">&nbsp;
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> =
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">.
+<br><br>
+DF = &#8730;(DF<sup>2</sup>)) = &#8730;(<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">) =
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> mm.<br><br>
+</center></form></h3>
+<div id = "Part10">
+<h2><souligne3>e)	Démontrer qu’un triangle est rectangle.</souligne3></h2>
+</div>
+<h3>
+<grand>&#9786;</grand><span class="rouge">Si un triangle est rectangle, il doit vérifier la propriété de Pythagore.</span><br><br>
+<rouge>Conseil: regarde la vidéo ci-dessous de la série m@ths et ticques.</rouge><br>
+<a href="https://www.youtube.com/watch?v=puXyHcU5Awg&feature=youtu.be" title="Démontrer qu’un triangle est rectangle  " target="_blank">Vidéo : Démontrer qu’un triangle est rectangle : ( 5 min 50 )</a><br><br>
+<u>1<sup>er</sup> Cas :</u> On considère un triangle ABC dont les mesures sont les suivantes : AB = 3 cm ; AC = 4 cm ; BC = 5 cm <br>
+Vérifiez si ce triangle est rectangle :<br><br>
+<decale3>- En le dessinant:</decale3><br> <center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="450" height ="300" style ="border :1px solid black">
+<g id = "exo_II_e"> 
+<image xlink:href="images/Exo_II_e.JPG"  id ="Exo_II_e" width="450" height="300"/> 
+</g>
+</svg><br><br>
+<input value="Faire apparaitre la solution" onclick="voir3()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Cache la solution" onclick="cache3()" type="button"></center><br><br>
+<center><p class="consigne">Vérifiez par le calcul si ce triangle est rectangle : 
+<rouge>On mettra les opérateurs + ou - dans les cases vertes et les puissances dans les cases rouges.</rouge><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction6()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_geometrie_triangle.html#aide_geometrie_triangle_6')" type="button"> 
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form6">
+<center>
+AB<sup>2</sup> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">
+<sup><input style = "text-align: center; background-color:rgb(255, 127, 80)" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"></sup> 
+= <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">.<br><br>
+AC<sup>2</sup> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">
+<sup><input style = "text-align: center; background-color:rgb(255, 127, 80)" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"></sup> 
+= <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">.<br><br>
+BC<sup>2</sup> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">
+<sup><input style = "text-align: center; background-color:rgb(255, 127, 80)" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"></sup> 
+= <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">.<br><br>
+On peut dire que BC<sup>2</sup> <select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex11'>est égal à</option>
+<option value = 'ex12'>n'est pas égal à</option><option value = 'ex13'>est</option><option value = 'ex14'>n'est pas</option></select>
+AB<sup>2</sup> + AC<sup>2</sup>.<br><br>
+Le triangle <select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex11'>est égal à</option>
+<option value = 'ex12'>n'est pas égal à</option><option value = 'ex13'>est</option><option value = 'ex14'>n'est pas</option></select> rectangle.<br><br>
+</center>
+</form>
+<u>2<sup>ème</sup> Cas :</u> On considère un triangle DEF dont les mesures sont les suivantes : DE = 4 cm ; DF = 5 cm ; EF = 6 cm  <br>
+Vérifiez si ce triangle est rectangle :<br><br>
+<decale3>- En le dessinant:</decale3><br> <center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="380" height ="300" style ="border :1px solid black">
+<g id = "exo_II_f"> 
+<image xlink:href="images/Exo_II_f.JPG"  id ="Exo_II_f" width="380" height="300"/> 
+</g>
+</svg><br><br>
+<input value="Faire apparaitre la solution" onclick="voir4()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Cache la solution" onclick="cache4()" type="button"></center><br><br>
+<center><p class="consigne">Vérifiez par le calcul si ce triangle est rectangle : 
+<rouge>On mettra les opérateurs + ou - dans les cases vertes et les puissances dans les cases rouges.</rouge><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction7()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_geometrie_triangle.html#aide_geometrie_triangle_7')" type="button"> 
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form7">
+<center>
+DE<sup>2</sup> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">
+<sup><input style = "text-align: center; background-color:rgb(255, 127, 80)" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"></sup> 
+= <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">.<br><br>
+DF<sup>2</sup> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">
+<sup><input style = "text-align: center; background-color:rgb(255, 127, 80)" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"></sup> 
+= <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">.<br><br>
+EF<sup>2</sup> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">
+<sup><input style = "text-align: center; background-color:rgb(255, 127, 80)" onfocus='this.value = ""' maxlength="2" size="2"onkeyup="noVirgule(this);"></sup> 
+= <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">.<br><br>
+On peut dire que EF<sup>2</sup> <select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex11'>est égal à</option>
+<option value = 'ex12'>n'est pas égal à</option><option value = 'ex13'>est</option><option value = 'ex14'>n'est pas</option></select>
+DE<sup>2</sup> + DF<sup>2</sup>.<br><br>
+Le triangle <select name = 'ex1'> <option value = 'ex10'></option> <option value = 'ex11'>est égal à</option>
+<option value = 'ex12'>n'est pas égal à</option><option value = 'ex13'>est</option><option value = 'ex14'>n'est pas</option></select> rectangle.<br><br>
+</center>
+</form></h3>
+<div id = "Part11">
+<h2><souligne2>2)	Relations trigonométriques dans le triangle rectangle :</souligne2></h2>
+</div>
+<h3>
+<rouge><u>Attention :</u> Toutes les relations que nous allons étudier ne sont valables que dans le triangle rectangle.</rouge><br><br>
+Regardez les triangles rectangles ci-dessous, ils sont identiques. Les noms donnés aux côtés différent cependant, ils 
+sont fonctions <u>de l’angle considéré</u>.<br><br>
+<center><img draggable="false" src="images/Metrique.JPG" alt="Metrique.JPG" id="Metrique"></center><br><br>
+<grand>&#9786;</grand>Les relations trigonométriques dans le triangle rectangle sont les suivantes :<br>
+<ul>
+	<li> Le sinus d’un angle aigu est égal au rapport du côté <span class="rouge">opposé</span> sur <span class="rouge">l’hypoténuse</span>.<br>
+	<li> Le cosinus d’un angle aigu est égal au rapport du côté <span class="rouge">adjacent</span> sur <span class="rouge">l’hypoténuse</span>.<br>
+	<li> La tangente d’un angle aigu est égale au rapport du côté <span class="rouge">opposé</span> sur le côté <span class="rouge">adjacent</span>.<br><br>
+</ul>
+<center><p class="consigne">A l’aide des triangles ci-dessus, complétez les égalités suivantes :<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction8()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_geometrie_triangle.html#aide_geometrie_triangle_8')" type="button"> 
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form8">
+<center>sin &#945; = <table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">Côté opposé<br>&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; "><select name = 'ex2'> <option value = 'ex20'></option> <option value = 'ex21'>côté opposé</option>
+<option value = 'ex22'>côté adjacent</option><option value = 'ex23'>hypothénuse</option></select></td>
+		</tr>
+</table> = <table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px"><select name = 'ex2'> <option value = 'ex20'></option> 
+<option value = 'ex24'>AB</option><option value = 'ex25'>AC</option>
+<option value = 'ex26'>BC</option></select><br>&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; ">BC</td>
+		</tr>
+</table>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+sin &#946; = <table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px"><select name = 'ex2'> <option value = 'ex20'></option> <option value = 'ex21'>côté opposé</option>
+<option value = 'ex22'>côté adjacent</option><option value = 'ex23'>hypothénuse</option>
+</select><br>&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; ">Hypothénuse</td>
+		</tr>
+</table> = <table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px"><select name = 'ex2'> <option value = 'ex20'></option> 
+<option value = 'ex24'>AB</option><option value = 'ex25'>AC</option>
+<option value = 'ex26'>BC</option></select><br>&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; ">BC</td>
+		</tr>
+</table><br><br><br>
+cos &#945; = <table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px"><select name = 'ex2'> <option value = 'ex20'></option> <option value = 'ex21'>côté opposé</option>
+<option value = 'ex22'>côté adjacent</option><option value = 'ex23'>hypothénuse</option></select><br>&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; "><select name = 'ex2'> <option value = 'ex20'></option> <option value = 'ex21'>côté opposé</option>
+<option value = 'ex22'>côté adjacent</option><option value = 'ex23'>hypothénuse</option></select></td>
+		</tr>
+</table> = <table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px"><select name = 'ex2'> <option value = 'ex20'></option><option value = 'ex24'>AB</option>
+<option value = 'ex25'>AC</option><option value = 'ex26'>BC</option></select><br>&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; "><select name = 'ex2'> <option value = 'ex20'></option><option value = 'ex24'>AB</option>
+<option value = 'ex25'>AC</option><option value = 'ex26'>BC</option></select></td>
+		</tr>
+</table>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+cos &#946; = <table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px"><select name = 'ex2'> <option value = 'ex20'></option> <option value = 'ex21'>côté opposé</option>
+<option value = 'ex22'>côté adjacent</option><option value = 'ex23'>hypothénuse</option></select><br>&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; "><select name = 'ex2'> <option value = 'ex20'></option> <option value = 'ex21'>côté opposé</option>
+<option value = 'ex22'>côté adjacent</option><option value = 'ex23'>hypothénuse</option></select></td>
+		</tr>
+</table> = <table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px"><select name = 'ex2'> <option value = 'ex20'></option><option value = 'ex24'>AB</option>
+<option value = 'ex25'>AC</option><option value = 'ex26'>BC</option></select><br>&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; "><select name = 'ex2'> <option value = 'ex20'></option><option value = 'ex24'>AB</option>
+<option value = 'ex25'>AC</option><option value = 'ex26'>BC</option></select></td>
+		</tr>
+</table><br><br><br>
+tan &#945; = <table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px"><select name = 'ex2'> <option value = 'ex20'></option> <option value = 'ex21'>côté opposé</option>
+<option value = 'ex22'>côté adjacent</option><option value = 'ex23'>hypothénuse</option></select><br>&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; "><select name = 'ex2'> <option value = 'ex20'></option> <option value = 'ex21'>côté opposé</option>
+<option value = 'ex22'>côté adjacent</option><option value = 'ex23'>hypothénuse</option></select></td>
+		</tr>
+</table> = <table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px"><select name = 'ex2'> <option value = 'ex20'></option><option value = 'ex24'>AB</option>
+<option value = 'ex25'>AC</option><option value = 'ex26'>BC</option></select><br>&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; "><select name = 'ex2'> <option value = 'ex20'></option><option value = 'ex24'>AB</option>
+<option value = 'ex25'>AC</option><option value = 'ex26'>BC</option></select></td>
+		</tr>
+</table>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+tan &#946; = <table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px"><select name = 'ex2'> <option value = 'ex20'></option> <option value = 'ex21'>côté opposé</option>
+<option value = 'ex22'>côté adjacent</option><option value = 'ex23'>hypothénuse</option></select><br>&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; "><select name = 'ex2'> <option value = 'ex20'></option> <option value = 'ex21'>côté opposé</option>
+<option value = 'ex22'>côté adjacent</option><option value = 'ex23'>hypothénuse</option></select></td>
+		</tr>
+</table> = <table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px"><select name = 'ex2'> <option value = 'ex20'></option><option value = 'ex24'>AB</option>
+<option value = 'ex25'>AC</option><option value = 'ex26'>BC</option></select><br>&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; "><select name = 'ex2'> <option value = 'ex20'></option><option value = 'ex24'>AB</option>
+<option value = 'ex25'>AC</option><option value = 'ex26'>BC</option></select></td>
+		</tr>
+</table><br><br>
+</form></center>
+<u>Remarque:</u><br><br>
+<center><table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">sin &#945;<br>&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; ">cos &#945;</td>
+		</tr>
+</table> = <table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px"><table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">côté opposé<br>&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; ">hypothénuse</td>
+		</tr>
+</table><br>&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; "><table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">côté adjacent<br>&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; ">hypothénuse</td>
+		</tr>
+</table></td>
+		</tr>
+</table> = <table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">côté opposé<br>&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; ">hypothénuse</td>
+		</tr>
+</table> x <table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">hypothénuse<br>&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; ">côté adjacent</td>
+		</tr>
+</table> = <table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">côté opposé<br>&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; ">coté ajacent</td>
+		</tr>
+</table> = tan &#945;.</center><br><br>
+<grand>&#9786;</grand>La tangente d’un angle aigu est égale au rapport de son <span class="rouge">sinus</span> sur 
+son <span class="rouge">cosinus</span>.<br><br>
+<rouge>Conseil: regarde la vidéo ci-dessous de la série m@ths et ticques.</rouge><br>
+<a href="https://www.youtube.com/watch?v=XGnTdigL8fg&feature=youtu.be" title="Ecrire les formules de trigonométrie  " target="_blank">Vidéo : Ecrire les formules de trigonométrie  : ( 10 min 19 )</a><br><br>
+</h3>
+<div id = "Part12">
+<h2><souligne2>3) Calcul d’un côté du triangle : </souligne2></h2>
+</div>
+<h3>
+<rouge>Conseil: regarde la vidéo ci-dessous de la série m@ths et ticques.</rouge><br>
+<a href="https://www.youtube.com/watch?v=FczJ1GvpD3w&feature=youtu.be" title="Calculer une longueur à l’aide de sin, cos ou tan  " target="_blank">Vidéo : Calculer une longueur à l’aide de sin, cos ou tan  : ( 6 min 55 )</a><br><br>
+<center><p class="consigne">On veut calculer la hauteur d’une maison. L’appareil de visée est placé à 42 m de l’axe de la maison.
+Il indique un angle &#945; de 40°. Répondre aux questions.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction9()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_geometrie_triangle.html#aide_geometrie_triangle_9')" type="button"> 
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form9">
+<center><img draggable="false" src="images/Maison.JPG" alt="Maison.JPG" id="Maison"></center><br><br>
+a) Après avoir fait l’inventaire de ce qui est donné (angles, côtés), calculez la hauteur de la maison (au cm prés).<br><br>
+<center>DF = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> m 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;	&#945; = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">°   
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;La hauteur de la maison est <select name = 'ex3'> <option value = 'ex30'></option><option value = 'ex31'>DE</option>
+<option value = 'ex32'>DF</option><option value = 'ex33'>EF</option></select>.<br><br>
+tan &#945; = <table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px"><select name = 'ex3'> <option value = 'ex30'></option><option value = 'ex31'>DE</option>
+<option value = 'ex32'>DF</option><option value = 'ex33'>EF</option></select><br>&#9473;&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; "><select name = 'ex3'> <option value = 'ex30'></option><option value = 'ex31'>DE</option>
+<option value = 'ex32'>DF</option><option value = 'ex33'>EF</option></select></td>
+		</tr>
+</table>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+DE = tan &#945; x <select name = 'ex3'> <option value = 'ex30'></option><option value = 'ex31'>DE</option>
+<option value = 'ex32'>DF</option><option value = 'ex33'>EF</option></select> = tan(<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">) x 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> = 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> m.<br><br>
+</center>
+b) A quelle distance du sommet de la maison se trouve l’appareil de visée (au cm prés) ?
+<center>
+cos &#945; = <table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px"><select name = 'ex3'> <option value = 'ex30'></option><option value = 'ex31'>DE</option>
+<option value = 'ex32'>DF</option><option value = 'ex33'>EF</option></select><br>&#9473;&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; "><select name = 'ex3'> <option value = 'ex30'></option><option value = 'ex31'>DE</option>
+<option value = 'ex32'>DF</option><option value = 'ex33'>EF</option></select></td>
+		</tr>
+</table>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;La distance au sommet de la maison est <select name = 'ex3'> <option value = 'ex30'></option><option value = 'ex31'>DE</option>
+<option value = 'ex32'>DF</option><option value = 'ex33'>EF</option></select> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;EF = <table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px"><select name = 'ex3'> <option value = 'ex30'></option><option value = 'ex31'>DE</option>
+<option value = 'ex32'>DF</option><option value = 'ex33'>EF</option></select><br>&#9473;&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; ">cos 40</td>
+		</tr>
+</table> = <table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"><br>&#9473;&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; ">cos 40</td>
+		</tr>
+</table>
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> m.<br><br>
+</center></form></h3>
+<div id = "Part13">
+<h2><souligne2>4)	Calcul d’un angle : </souligne2></h2>
+</div>
+<h3>
+<rouge>Conseil: regarde la vidéo ci-dessous de la série m@ths et ticques.</rouge><br>
+<a href="https://www.youtube.com/watch?v=md7hgVVKVI0&feature=youtu.be" title="Calculer un angle à l’aide se sin, cos ou tan" target="_blank">Vidéo : Calculer un angle à l’aide se sin, cos ou tan : ( 6 min 51 )</a><br><br>
+Une échelle est appuyée sur un mur, sa longueur est de 6 m. L’écartement entre le pied du mur et l’échelle est de 2,25 m.
+Pour  la sécurité, il faut que l’angle   soit au moins de 20°.
+L’emplacement de l’échelle correspond il à la norme de sécurité ?<br><br>
+<center><p class="consigne">Pour répondre à cette question :
+Faites l’inventaire de ce qui est donné (angles, côtés) et déterminez la valeur de &#945;.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction10()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_geometrie_triangle.html#aide_geometrie_triangle_10')" type="button"> 
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form10">
+<center><img draggable="false" src="images/Echelle.JPG" alt="Echelle.JPG" id="Echelle"><br><br>
+BC = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> m &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+AC = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> m <br><br>
+Sin &#945; = <table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px"><select name = 'ex2'> <option value = 'ex20'></option><option value = 'ex24'>AB</option>
+<option value = 'ex25'>AC</option><option value = 'ex26'>BC</option></select><br>&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; "><select name = 'ex2'> <option value = 'ex20'></option><option value = 'ex24'>AB</option>
+<option value = 'ex25'>AC</option><option value = 'ex26'>BC</option></select></td>
+		</tr>
+</table> = <table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"><br>&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; "><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+		</tr>
+</table> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> <rouge>(Ne pas arrondir.)</rouge><br><br>
+&#945; = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> <rouge>(Arrondir à l'unité.)</rouge>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+L’emplacement de l’échelle <select name = 'ex4'> <option value = 'ex40'></option><option value = 'ex41'>ne correspond pas</option>
+<option value = 'ex42'>correspond</option></select> à la norme de sécurité.<br><br>
+</center></form></h3>
+<div id = "Part14">
+<h2><souligne2>5)	Exercice : </souligne2></h2>
+</div>
+<h3>
+Soit un triangle ABC rectangle en A tel que AC = 45 mm et AB = 60 mm. Calculez, après avoir fait une représentation de ce triangle, l’angle &#385;.<br><br>
+<center><svg xmlns="http://www.w3.org/2000/svg"  
+xmlns:xlink="http://www.w3.org/1999/xlink"
+width ="300" height ="300" style ="border :1px solid black">
+<g id = "exo_5"> 
+<image xlink:href="images/Exo_5.JPG"  id ="Exo_5" width="300" height="300"/> 
+</g>
+</svg><br><br>
+<input value="Faire apparaitre la solution" onclick="voir5()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Cache la solution" onclick="cache5()" type="button"></center><br><br>
+<center><p class="consigne">Calculez l’angle &#385;, puis l'angle &#264;.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction11()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_geometrie_triangle.html#aide_geometrie_triangle_11')" type="button"> 
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form11">
+<center>
+Calcule de l'angle &#385;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;tan &#385; = <table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px"><select name = 'ex2'> <option value = 'ex20'></option><option value = 'ex24'>AB</option>
+<option value = 'ex25'>AC</option><option value = 'ex26'>BC</option></select><br>&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; "><select name = 'ex2'> <option value = 'ex20'></option><option value = 'ex24'>AB</option>
+<option value = 'ex25'>AC</option><option value = 'ex26'>BC</option></select></td>
+		</tr>
+</table> = <table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"><br>&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; "><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+		</tr>
+</table> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> <rouge>(Arrondir au millième si nécessaire.)</rouge><br><br>
+&#385; = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> <rouge>(Arrondir au dixième.)</rouge><br><br>
+Calcule de l'angle &#264;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;tan &#264; = <table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px"><select name = 'ex2'> <option value = 'ex20'></option><option value = 'ex24'>AB</option>
+<option value = 'ex25'>AC</option><option value = 'ex26'>BC</option></select><br>&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; "><select name = 'ex2'> <option value = 'ex20'></option><option value = 'ex24'>AB</option>
+<option value = 'ex25'>AC</option><option value = 'ex26'>BC</option></select></td>
+		</tr>
+</table> = <table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"><br>&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; "><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+		</tr>
+</table> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> <rouge>(Arrondir au millième si nécessaire.)</rouge><br><br>
+&#264; = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> <rouge>(Arrondir au dixième.)</rouge><br><br>
+</center></form></h3>
+<div id = "Part15">
+<h2><souligne>III)	Propriétés de Thalès :</souligne></h2>
+</div>
+<h3>
+Considérer la construction géométrique ci-dessous<br>
+Les droites (&#916;<sub>1</sub>) et (&#916;<sub>1</sub>) sont sécantes.<br>
+Les droites (D<sub>1</sub>), (D<sub>2</sub>) et (D<sub>3</sub>) sont parallèles.<br>
+Ces parallèles déterminent sur (&#916;<sub>1</sub>) et (&#916;<sub>2</sub>) des segments correspondants.<br>
+[AB] correspond à [A’B’]<br>
+[AC] correspond à [A’C’]<br>
+[BC] correspond à [B’C’]<br><br>
+<center><img draggable="false" src="images/Thales.JPG" alt="Thales.JPG" id="Thales"></center><br><br>
+<center><p class="consigne">Mesurez la longueur de chaque segment, puis calculez le rapport de la longueur de chaque 
+segment sur celle de son segment correspondant.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction12()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_geometrie_triangle.html#aide_geometrie_triangle_12')" type="button"> 
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form12">
+<center>
+AB = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> mm&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+A'B' = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> mm<br><br>
+AC = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> mm&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+A'C' = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> mm<br><br>
+BC = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> mm&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+B'C' = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> mm </center><br><br>
+Calculez le rapport de la longueur de chaque segment sur celle de son segment correspondant .<br><br>
+<center>
+<table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">AB<br>&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; ">A'B'</td>
+		</tr>
+</table> = <table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"><br>&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; "><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+		</tr>
+</table> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> <rouge>(Arrondir au dixième si nécessaire.)</rouge><br><br><br>
+<table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">AC<br>&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; ">A'C'</td>
+		</tr>
+</table> = <table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"><br>&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; "><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+		</tr>
+</table> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> <rouge>(Arrondir au dixième si nécessaire.)</rouge><br><br><br>
+<table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">BC<br>&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; ">B'C'</td>
+		</tr>
+</table> = <table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"><br>&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; "><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+		</tr>
+</table> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> <rouge>(Arrondir au dixième si nécessaire.)</rouge><br><br>
+</center></form>
+Quelle conclusion pouvez-vous faire ?<br><br>
+<grand>&#9786;</grand> <span class="rouge">Des droites parallèles déterminent sur deux droites sécantes des segments correspondants dont 
+les longueurs sont proportionnelles</span>.<br><br>
+<u>Autres égalités concernant le théorème de Thalès :</u><br><br>
+<center><img draggable="false" src="images/Thales2.JPG" alt="Thales2.JPG" id="Thales2"><br><br>
+L’égalité des rapports des segments correspondant nous permet d’écrire :<br><br>
+<table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">AB<br>&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; ">A'B'</td>
+		</tr>
+</table> = <table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">AC<br>&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; ">A'C'</td>
+		</tr>
+</table> = <table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">BC<br>&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; ">B'C'</td>
+		</tr>
+</table><br><br>
+A partir des égalités précédentes prises deux par deux, on peut écrire :<br><br>
+<table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">AB<br>&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; ">A'B'</td>
+		</tr>
+</table> = <table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">AC<br>&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; ">A'C'</td>
+		</tr>
+</table><br><br>
+en faisant le produit en croix AB x A'C' = A'B' x AC, puis en recomposant les termes:<br><br>
+<table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">AB<br>&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; ">AC</td>
+		</tr>
+</table> = <table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">A'B'<br>&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; ">A'C'</td>
+		</tr>
+</table><br><br>
+De la même manière on peut écrire : <table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">BC<br>&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; ">AC</td>
+		</tr>
+</table> = <table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">B'C'<br>&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; ">A'C'</td>
+		</tr>
+</table>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">AC<br>&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; ">AB</td>
+		</tr>
+</table> = <table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">A'C'<br>&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; ">A'B'</td>
+		</tr>
+</table>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;etc...</center><br><br>
+De même il vous faudra admettre les égalités suivantes dans un triangle.<br> 
+Dans le triangle ABC, on place un point M sur AB et un Point N sur AC de sorte que MN // BC<br><br>
+<center><img draggable="false" src="images/Thales3.JPG" alt="Thales3.JPG" id="Thales3"><br><br>
+<table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">AM<br>&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; ">AB</td>
+		</tr>
+</table> = <table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">AN<br>&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; ">AC</td>
+		</tr>
+</table> = <table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">MN<br>&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; ">BC</td>
+		</tr>
+</table></center><br><br>
+<rouge>Conseil: regarde la vidéo ci-dessous de la série m@ths et ticques.</rouge><br>
+<a href="https://www.youtube.com/watch?v=zP16D2Zrv1A&feature=youtu.be" title="Calculer une longueur à l’aide du théorème de Thalès" target="_blank">Vidéo : Calculer une longueur à l’aide du théorème de Thalès: ( 9 min 54 )</a><br><br>
+
+</h3>
+<div id = "Part16">
+<h2><souligne2>Exercice : </souligne2></h2>
+</div>
+<h3>
+<center><p class="consigne">Sachant que AB = 4,5, AM = 3 et BC = 6, calculer MN. <rouge>On remplacera les valeurs des côtés dans l'ordre d'apparition dans la formule.</rouge><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction13()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_geometrie_triangle.html#aide_geometrie_triangle_13')" type="button"> 
+<rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form13">
+<center><table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">AM<br>&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; "><select name = 'ex5'> <option value = 'ex50'></option><option value = 'ex51'>AB</option>
+<option value = 'ex52'>AM</option><option value = 'ex53'>MN</option><option value = 'ex54'>BC</option></select></td>
+		</tr>
+</table> = <table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">MN<br>&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; "><select name = 'ex5'> <option value = 'ex50'></option><option value = 'ex51'>AB</option>
+<option value = 'ex52'>AM</option><option value = 'ex53'>MN</option><option value = 'ex54'>BC</option></select></td>
+		</tr>
+</table><br><br>
+MN = <table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px">AM x <select name = 'ex5'> <option value = 'ex50'></option><option value = 'ex51'>AB</option>
+<option value = 'ex52'>AM</option><option value = 'ex53'>MN</option><option value = 'ex54'>BC</option></select><br>&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; "><select name = 'ex5'> <option value = 'ex50'></option><option value = 'ex51'>AB</option>
+<option value = 'ex52'>AM</option><option value = 'ex53'>MN</option><option value = 'ex54'>BC</option></select></td>
+		</tr>
+</table> = <table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px"><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"> x 
+				<input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"><br>&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; "><input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);"></td>
+		</tr>
+</table> = <input style = "text-align: center" onfocus='this.value = ""' maxlength="5" size="5"onkeyup="noVirgule(this);">.
+</form></center></h3>
+
+
+<br><br><br><br><br><br><br><br><br><br><br><br><br><br>
+</body>
+</html>

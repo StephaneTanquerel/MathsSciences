@@ -1,0 +1,596 @@
+﻿<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html lang="fr">
+<?xml version="1.0" encoding="utf-8"?> 
+<head>
+ <meta charset="utf-8" />
+        <link rel="stylesheet" href="Styleenergie_exos.css" />
+  <title>Puissance et énergie électrique: Exercices complémentaires..</title>
+
+  <script type="text/javascript">
+  
+  
+  function OnDragStart (target, evt)
+    {
+      evt.dataTransfer.effectAllowed = "copy";
+      evt.dataTransfer.setData("IdElement", target.id);
+      return false;
+    } 
+    function OnDropTarget (target, evt) {
+      var id = evt.dataTransfer.getData("IdElement");
+      evt.dataTransfer.dropEffect = "copy";
+      target.replaceChild(document.getElementById(id).cloneNode(true), target.childNodes[0]);
+      evt.preventDefault();
+      return false;  
+    }
+    function OnDropTargetOutils (target, evt){
+    	var image = new Image();
+    	image.src = localStorage.getItem('SrcCarte');
+    	image.id = localStorage.getItem('IdCarte');
+     	target.replaceChild(image, target.childNodes[0]);
+      	evt.preventDefault();
+      	return false;  
+    } 
+  
+function OuvrirFenetre(page) 
+	{
+	window.open(page,"popup","scrollbars=yes,left=50,width=400,height=500,");
+	}
+function fermer() { 
+	opener=self; 
+	self.close(); 
+	} 
+  
+function FuncBtnOver(Btn){
+if (Btn.className != 'FuncButtonDown'){Btn.className = 'FuncButtonUp';}
+}
+function FuncBtnOut(Btn){
+Btn.className = 'FuncButton';
+}
+function FuncBtnDown(Btn){
+Btn.className = 'FuncButtonDown';
+}
+function noVirgule(obj)
+{
+obj.value=obj.value.replace(/,/g,'.');
+obj.value=obj.value.replace(/ /g,'');
+}
+
+function correction1(){
+		if (document.form1.elements[0].value == "ex1a1") {document.form1.elements[0].style.color ="black"}
+		else {document.form1.elements[0].style.color ="red"};
+		if (document.form1.elements[1].value == "ex1a3") {document.form1.elements[1].style.color ="black"}
+		else {document.form1.elements[1].style.color ="red"};
+		if (document.form1.elements[2].value == "ex1a1") {document.form1.elements[2].style.color ="black"}
+		else {document.form1.elements[2].style.color ="red"};
+		if (document.form1.elements[3].value == "ex1a2") {document.form1.elements[3].style.color ="black"}
+		else {document.form1.elements[3].style.color ="red"};
+		if (document.form1.elements[4].value == "ex1a4") {document.form1.elements[4].style.color ="black"}
+		else {document.form1.elements[4].style.color ="red"};
+		if (document.form1.elements[5].value == "ex1a5") {document.form1.elements[5].style.color ="black"}
+		else {document.form1.elements[5].style.color ="red"};
+		if (document.form1.elements[6].value == "ex1a4") {document.form1.elements[6].style.color ="black"}
+		else {document.form1.elements[6].style.color ="red"};
+		if (document.form1.elements[7].value == "ex1a1") {document.form1.elements[7].style.color ="black"}
+		else {document.form1.elements[7].style.color ="red"};
+		if (document.form1.elements[8].value == "ex1b10") {document.form1.elements[8].style.color ="black"}
+		else {document.form1.elements[8].style.color ="red"};
+		if (document.form1.elements[9].value == "ex1b9") {document.form1.elements[9].style.color ="black"}
+		else {document.form1.elements[9].style.color ="red"};
+		if (document.form1.elements[10].value == "ex1b2") {document.form1.elements[10].style.color ="black"}
+		else {document.form1.elements[10].style.color ="red"};
+		if (document.form1.elements[11].value == "ex1b1") {document.form1.elements[11].style.color ="black"}
+		else {document.form1.elements[11].style.color ="red"};
+		if (document.form1.elements[12].value == "ex1b12") {document.form1.elements[12].style.color ="black"}
+		else {document.form1.elements[12].style.color ="red"};
+		if (document.form1.elements[13].value == "ex1b11") {document.form1.elements[13].style.color ="black"}
+		else {document.form1.elements[13].style.color ="red"};
+		if (document.form1.elements[14].value == "ex1b8") {document.form1.elements[14].style.color ="black"}
+		else {document.form1.elements[14].style.color ="red"};
+		if (document.form1.elements[15].value == "ex1b6") {document.form1.elements[15].style.color ="black"}
+		else {document.form1.elements[15].style.color ="red"};
+		if (document.form1.elements[16].value == "ex1b5") {document.form1.elements[16].style.color ="black"}
+		else {document.form1.elements[16].style.color ="red"};
+		if (document.form1.elements[17].value == "ex1b4") {document.form1.elements[17].style.color ="black"}
+		else {document.form1.elements[17].style.color ="red"};
+		if (document.form1.elements[18].value == "ex1b14") {document.form1.elements[18].style.color ="black"}
+		else {document.form1.elements[18].style.color ="red"};
+		if (document.form1.elements[19].value == "ex1b13") {document.form1.elements[19].style.color ="black"}
+		else {document.form1.elements[19].style.color ="red"};
+		if (document.form1.elements[20].value == 600) {document.form1.elements[20].style.color ="black"}
+		else {document.form1.elements[20].style.color ="red"};
+		if (document.form1.elements[21].value == 2700) {document.form1.elements[21].style.color ="black"}
+		else {document.form1.elements[21].style.color ="red"};
+		if (document.form1.elements[22].value == 0.1) {document.form1.elements[22].style.color ="black"}
+		else {document.form1.elements[22].style.color ="red"};
+		if (document.form1.elements[23].value == 0.5) {document.form1.elements[23].style.color ="black"}
+		else {document.form1.elements[23].style.color ="red"};
+		if ((document.form1.elements[0].value == "ex1a1") && (document.form1.elements[1].value == "ex1a3")
+		&& (document.form1.elements[2].value == "ex1a1") && (document.form1.elements[3].value == "ex1a2")
+		&& (document.form1.elements[4].value == "ex1a4") && (document.form1.elements[5].value == "ex1a5")
+		&& (document.form1.elements[6].value == "ex1a4") && (document.form1.elements[7].value == "ex1a1")
+		&& (document.form1.elements[8].value == "ex1b10") && (document.form1.elements[9].value == "ex1b9")
+		&& (document.form1.elements[10].value == "ex1b2") && (document.form1.elements[11].value == "ex1b1")
+		&& (document.form1.elements[12].value == "ex1b12") && (document.form1.elements[13].value == "ex1b11")
+		&& (document.form1.elements[14].value == "ex1b8") && (document.form1.elements[15].value == "ex1b6")
+		&& (document.form1.elements[16].value == "ex1b5") && (document.form1.elements[17].value == "ex1b4")
+		&& (document.form1.elements[18].value == "ex1b14") && (document.form1.elements[19].value == "ex1b13")
+		&& (document.form1.elements[20].value == 600) && (document.form1.elements[21].value == 2700)
+		&& (document.form1.elements[22].value == 0.1) && (document.form1.elements[23].value == 0.5)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}	
+function correction2(){
+		if (document.form2.elements[0].value == 3) {document.form2.elements[0].style.color ="black"}
+		else {document.form2.elements[0].style.color ="red"};
+		if (document.form2.elements[1].value == 15) {document.form2.elements[1].style.color ="black"}
+		else {document.form2.elements[1].style.color ="red"};
+		if ((document.form2.elements[0].value == 3) && (document.form2.elements[1].value == 15)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}	
+function correction3(){
+		if (document.form3.elements[0].value == 30000) {document.form3.elements[0].style.color ="black"}
+		else {document.form3.elements[0].style.color ="red"};
+		if (document.form3.elements[1].value == 30) {document.form3.elements[1].style.color ="black"}
+		else {document.form3.elements[1].style.color ="red"};
+		if (document.form3.elements[2].value == 40000) {document.form3.elements[2].style.color ="black"}
+		else {document.form3.elements[2].style.color ="red"};
+		if (document.form3.elements[3].value == 0.6) {document.form3.elements[3].style.color ="black"}
+		else {document.form3.elements[3].style.color ="red"};
+		if (document.form3.elements[4].value == 6) {document.form3.elements[4].style.color ="black"}
+		else {document.form3.elements[4].style.color ="red"};
+		if (document.form3.elements[5].value == 0.9) {document.form3.elements[5].style.color ="black"}
+		else {document.form3.elements[5].style.color ="red"};
+		if ((document.form3.elements[0].value == 30000) && (document.form3.elements[1].value == 30)
+		&& (document.form3.elements[2].value == 40000) && (document.form3.elements[3].value == 0.6) 
+		&& (document.form3.elements[4].value == 6) && (document.form3.elements[5].value == 0.9)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}	
+function correction4(){
+		if (document.form4.elements[0].value == 247) {document.form4.elements[0].style.color ="black"}
+		else {document.form4.elements[0].style.color ="red"};
+		if (document.form4.elements[1].value == 9000) {document.form4.elements[1].style.color ="black"}
+		else {document.form4.elements[1].style.color ="red"};
+		if (document.form4.elements[2].value == 617.5) {document.form4.elements[2].style.color ="black"}
+		else {document.form4.elements[2].style.color ="red"};
+		if (document.form4.elements[3].value == 0.6175) {document.form4.elements[3].style.color ="black"}
+		else {document.form4.elements[3].style.color ="red"};
+		if (document.form4.elements[4].value == 2223000) {document.form4.elements[4].style.color ="black"}
+		else {document.form4.elements[4].style.color ="red"};
+		if (document.form4.elements[5].value == 2223) {document.form4.elements[5].style.color ="black"}
+		else {document.form4.elements[5].style.color ="red"};
+		if (document.form4.elements[6].value == 2.223) {document.form4.elements[6].style.color ="black"}
+		else {document.form4.elements[6].style.color ="red"};
+		if ((document.form4.elements[0].value == 247) && (document.form4.elements[1].value == 9000)
+		&& (document.form4.elements[2].value == 617.5) && (document.form4.elements[3].value == 0.6175) 
+		&& (document.form4.elements[4].value == 2223000) && (document.form4.elements[5].value == 2223)
+		&& (document.form4.elements[6].value == 2.223)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+function correction5(){
+		if (document.form5.elements[0].value == 0.5) {document.form5.elements[0].style.color ="black"}
+		else {document.form5.elements[0].style.color ="red"};
+		if (document.form5.elements[1].value == 2) {document.form5.elements[1].style.color ="black"}
+		else {document.form5.elements[1].style.color ="red"};
+		if (document.form5.elements[2].value == 2.5) {document.form5.elements[2].style.color ="black"}
+		else {document.form5.elements[2].style.color ="red"};
+		if (document.form5.elements[3].value == 18) {document.form5.elements[3].style.color ="black"}
+		else {document.form5.elements[3].style.color ="red"};
+		if (document.form5.elements[4].value == 30) {document.form5.elements[4].style.color ="black"}
+		else {document.form5.elements[4].style.color ="red"};
+		if (document.form5.elements[5].value == 9.2) {document.form5.elements[5].style.color ="black"}
+		else {document.form5.elements[5].style.color ="red"};
+		if (document.form5.elements[6].value == 4.2) {document.form5.elements[6].style.color ="black"}
+		else {document.form5.elements[6].style.color ="red"};
+		if ((document.form5.elements[0].value == 0.5) && (document.form5.elements[1].value == 2)
+		&& (document.form5.elements[2].value == 2.5) && (document.form5.elements[3].value == 18) 
+		&& (document.form5.elements[4].value == 30) && (document.form5.elements[5].value == 9.2)
+		&& (document.form5.elements[6].value == 4.2)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}	
+function correction6(){
+		if (document.form6.elements[0].value == 5.56) {document.form6.elements[0].style.color ="black"}
+		else {document.form6.elements[0].style.color ="red"};
+		if (document.form6.elements[1].value == 0.36) {document.form6.elements[1].style.color ="black"}
+		else {document.form6.elements[1].style.color ="red"};
+		if (document.form6.elements[2].value == 22) {document.form6.elements[2].style.color ="black"}
+		else {document.form6.elements[2].style.color ="red"};
+		if ((document.form6.elements[0].value == 5.56) && (document.form6.elements[1].value == 0.36)
+		&& (document.form6.elements[2].value == 22)){
+			alert("Bien, vous pouvez passer à la suite.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}	
+function correction7(){
+		if (document.form7.elements[0].value == 1) {document.form7.elements[0].style.color ="black"}
+		else {document.form7.elements[0].style.color ="red"};
+		if (document.form7.elements[1].value == 240) {document.form7.elements[1].style.color ="black"}
+		else {document.form7.elements[1].style.color ="red"};
+		if (document.form7.elements[2].value == 864000) {document.form7.elements[2].style.color ="black"}
+		else {document.form7.elements[2].style.color ="red"};
+		if (document.form7.elements[3].value == 44640) {document.form7.elements[3].style.color ="black"}
+		else {document.form7.elements[3].style.color ="red"};
+		if (document.form7.elements[4].value == 44.64) {document.form7.elements[4].style.color ="black"}
+		else {document.form7.elements[4].style.color ="red"};
+		if (document.form7.elements[5].value == 160704000) {document.form7.elements[5].style.color ="black"}
+		else {document.form7.elements[5].style.color ="red"};
+		if (document.form7.elements[6].value == 160.704) {document.form7.elements[6].style.color ="black"}
+		else {document.form7.elements[6].style.color ="red"};
+		if ((document.form7.elements[0].value == 1) && (document.form7.elements[1].value == 240)
+		&& (document.form7.elements[2].value == 864000) && (document.form7.elements[3].value == 44640) 
+		&& (document.form7.elements[4].value == 44.64) && (document.form7.elements[5].value == 160704000)
+		&& (document.form7.elements[6].value == 160.704)){
+			alert("Bien, vous venez de terminer la série d'exercices...");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+		}
+
+  </script>
+  
+</head>
+<body>
+<header>Puissance et énergie électrique; Exercices complémentaires.
+<h1>Auteur: Daniel GENELLE &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(Optimisé pour Mozilla Firefox.)&nbsp;&nbsp;
+	<div id="fermer"><input value="Fermer cette feuille de cours en action." onclick="window.close()"  type="button"></div>
+	</h1 >
+</header>
+
+<center><p class="consigne">Pour pouvoir lire les mots de vocabulaire cachés (fond jaune), il suffit de passer la souris sur le mot.<br>
+</center></p>
+<center><div id = "Part0">
+<h2><souligne>Sommaire</souligne></h2>
+</div></center>
+<h3>
+<sommaire><a href= "Energie_exos_action.html#Part1">Exercice N°1:</a></sommaire><br>
+<sommaire><a href= "Energie_exos_action.html#Part2">Exercice N°2:</a></sommaire><br>
+<sommaire><a href= "Energie_exos_action.html#Part3">Exercice N°3:</a></sommaire><br>
+<sommaire><a href= "Energie_exos_action.html#Part4">Exercice N°4:</a></sommaire><br>
+<sommaire><a href= "Energie_exos_action.html#Part5">Exercice N°5:</a></sommaire><br>
+<sommaire><a href= "Energie_exos_action.html#Part6">Exercice N°6:</a></sommaire><br>
+<sommaire><a href= "Energie_exos_action.html#Part7">Exercice N°7:</a></sommaire><br>
+</h3>
+<div id = "Part1">
+<h2> <souligne>Exercice N°1:</souligne></h2>
+</div>
+<h3>
+<center><p class="consigne">Répondre aux questions :&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction1()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_energie_exos.html#aide_energie_exos_1')" type="button"><br><rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form1">
+a)	Transformer les formules suivantes :<br><br>
+<center>P = U.I&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;U = <table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px"><select name = 'ex1a'> <option value = 'ex10'></option> <option value = 'ex1a1'>P</option>
+<option value = 'ex1a2'>U</option><option value = 'ex1a3'>I</option><option value = 'ex1a4'>E</option>
+<option value = 'ex1a5'>t</option></select><br>&#9473;&#9473;&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; "><select name = 'ex1a'> <option value = 'ex10'></option> <option value = 'ex1a1'>P</option>
+<option value = 'ex1a2'>U</option><option value = 'ex1a3'>I</option><option value = 'ex1a4'>E</option>
+<option value = 'ex1a5'>t</option></select></td>
+		</tr>
+</table>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;I = <table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px"><select name = 'ex1a'> <option value = 'ex10'></option> <option value = 'ex1a1'>P</option>
+<option value = 'ex1a2'>U</option><option value = 'ex1a3'>I</option><option value = 'ex1a4'>E</option>
+<option value = 'ex1a5'>t</option></select><br>&#9473;&#9473;&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; "><select name = 'ex1a'> <option value = 'ex10'></option> <option value = 'ex1a1'>P</option>
+<option value = 'ex1a2'>U</option><option value = 'ex1a3'>I</option><option value = 'ex1a4'>E</option>
+<option value = 'ex1a5'>t</option></select></td>
+		</tr>
+</table>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;E = P.t&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;P = <table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px"><select name = 'ex1a'> <option value = 'ex10'></option> <option value = 'ex1a1'>P</option>
+<option value = 'ex1a2'>U</option><option value = 'ex1a3'>I</option><option value = 'ex1a4'>E</option>
+<option value = 'ex1a5'>t</option></select><br>&#9473;&#9473;&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; "><select name = 'ex1a'> <option value = 'ex10'></option> <option value = 'ex1a1'>P</option>
+<option value = 'ex1a2'>U</option><option value = 'ex1a3'>I</option><option value = 'ex1a4'>E</option>
+<option value = 'ex1a5'>t</option></select></td>
+		</tr>
+</table>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;t = <table class = "fraction">
+        <tr>
+                <td style="border-bottom:2px solid #000;border:0px ; border-bottom:2px"><select name = 'ex1a'> <option value = 'ex10'></option> <option value = 'ex1a1'>P</option>
+<option value = 'ex1a2'>U</option><option value = 'ex1a3'>I</option><option value = 'ex1a4'>E</option>
+<option value = 'ex1a5'>t</option></select><br>&#9473;&#9473;&#9473;&#9473;&#9473;</td>
+		</tr>
+		<tr>
+                <td style="border: 0px ; "><select name = 'ex1a'> <option value = 'ex10'></option> <option value = 'ex1a1'>P</option>
+<option value = 'ex1a2'>U</option><option value = 'ex1a3'>I</option><option value = 'ex1a4'>E</option>
+<option value = 'ex1a5'>t</option></select></td>
+		</tr>
+</table></center><br><br>b)	Donner les unités pour les formules suivantes :<br><br>
+Pour P = U.I, U est en <select name = 'ex1b'> <option value = 'ex10'></option> <option value = 'ex1b1'>A</option>
+<option value = 'ex1b2'>ampère</option><option value = 'ex1b3'>h</option><option value = 'ex1b4'>heure</option>
+<option value = 'ex1b5'>J</option><option value = 'ex1b6'>joule</option><option value = 'ex1b7'>s</option>
+<option value = 'ex1b8'>seconde</option><option value = 'ex1b9'>V</option><option value = 'ex1b10'>volt</option>
+<option value = 'ex1b11'>W</option><option value = 'ex1b12'>watt</option><option value = 'ex1b13'>Wh</option>
+<option value = 'ex1b14'>wattheure</option></select> dont le symbole est <select name = 'ex1b'> <option value = 'ex10'></option> <option value = 'ex1b1'>A</option>
+<option value = 'ex1b2'>ampère</option><option value = 'ex1b3'>h</option><option value = 'ex1b4'>heure</option>
+<option value = 'ex1b5'>J</option><option value = 'ex1b6'>joule</option><option value = 'ex1b7'>s</option>
+<option value = 'ex1b8'>seconde</option><option value = 'ex1b9'>V</option><option value = 'ex1b10'>volt</option>
+<option value = 'ex1b11'>W</option><option value = 'ex1b12'>watt</option><option value = 'ex1b13'>Wh</option>
+<option value = 'ex1b14'>wattheure</option></select> et I est en <select name = 'ex1b'> <option value = 'ex10'></option> <option value = 'ex1b1'>A</option>
+<option value = 'ex1b2'>ampère</option><option value = 'ex1b3'>h</option><option value = 'ex1b4'>heure</option>
+<option value = 'ex1b5'>J</option><option value = 'ex1b6'>joule</option><option value = 'ex1b7'>s</option>
+<option value = 'ex1b8'>seconde</option><option value = 'ex1b9'>V</option><option value = 'ex1b10'>volt</option>
+<option value = 'ex1b11'>W</option><option value = 'ex1b12'>watt</option><option value = 'ex1b13'>Wh</option>
+<option value = 'ex1b14'>wattheure</option></select> dont le symbole est <select name = 'ex1b'> <option value = 'ex10'></option> <option value = 'ex1b1'>A</option>
+<option value = 'ex1b2'>ampère</option><option value = 'ex1b3'>h</option><option value = 'ex1b4'>heure</option>
+<option value = 'ex1b5'>J</option><option value = 'ex1b6'>joule</option><option value = 'ex1b7'>s</option>
+<option value = 'ex1b8'>seconde</option><option value = 'ex1b9'>V</option><option value = 'ex1b10'>volt</option>
+<option value = 'ex1b11'>W</option><option value = 'ex1b12'>watt</option><option value = 'ex1b13'>Wh</option>
+<option value = 'ex1b14'>wattheure</option></select>.<br>
+Pour E = P.t, P est en <select name = 'ex1b'> <option value = 'ex10'></option> <option value = 'ex1b1'>A</option>
+<option value = 'ex1b2'>ampère</option><option value = 'ex1b3'>h</option><option value = 'ex1b4'>heure</option>
+<option value = 'ex1b5'>J</option><option value = 'ex1b6'>joule</option><option value = 'ex1b7'>s</option>
+<option value = 'ex1b8'>seconde</option><option value = 'ex1b9'>V</option><option value = 'ex1b10'>volt</option>
+<option value = 'ex1b11'>W</option><option value = 'ex1b12'>watt</option><option value = 'ex1b13'>Wh</option>
+<option value = 'ex1b14'>wattheure</option></select> dont le symbole est <select name = 'ex1b'> <option value = 'ex10'></option> <option value = 'ex1b1'>A</option>
+<option value = 'ex1b2'>ampère</option><option value = 'ex1b3'>h</option><option value = 'ex1b4'>heure</option>
+<option value = 'ex1b5'>J</option><option value = 'ex1b6'>joule</option><option value = 'ex1b7'>s</option>
+<option value = 'ex1b8'>seconde</option><option value = 'ex1b9'>V</option><option value = 'ex1b10'>volt</option>
+<option value = 'ex1b11'>W</option><option value = 'ex1b12'>watt</option><option value = 'ex1b13'>Wh</option>
+<option value = 'ex1b14'>wattheure</option></select>. Si t est en <select name = 'ex1b'> <option value = 'ex10'></option> <option value = 'ex1b1'>A</option>
+<option value = 'ex1b2'>ampère</option><option value = 'ex1b3'>h</option><option value = 'ex1b4'>heure</option>
+<option value = 'ex1b5'>J</option><option value = 'ex1b6'>joule</option><option value = 'ex1b7'>s</option>
+<option value = 'ex1b8'>seconde</option><option value = 'ex1b9'>V</option><option value = 'ex1b10'>volt</option>
+<option value = 'ex1b11'>W</option><option value = 'ex1b12'>watt</option><option value = 'ex1b13'>Wh</option>
+<option value = 'ex1b14'>wattheure</option></select> dont le symbole est s, alors E est en <select name = 'ex1b'> <option value = 'ex10'></option> <option value = 'ex1b1'>A</option>
+<option value = 'ex1b2'>ampère</option><option value = 'ex1b3'>h</option><option value = 'ex1b4'>heure</option>
+<option value = 'ex1b5'>J</option><option value = 'ex1b6'>joule</option><option value = 'ex1b7'>s</option>
+<option value = 'ex1b8'>seconde</option><option value = 'ex1b9'>V</option><option value = 'ex1b10'>volt</option>
+<option value = 'ex1b11'>W</option><option value = 'ex1b12'>watt</option><option value = 'ex1b13'>Wh</option>
+<option value = 'ex1b14'>wattheure</option></select> dont le symbole est <select name = 'ex1b'> <option value = 'ex10'></option> <option value = 'ex1b1'>A</option>
+<option value = 'ex1b2'>ampère</option><option value = 'ex1b3'>h</option><option value = 'ex1b4'>heure</option>
+<option value = 'ex1b5'>J</option><option value = 'ex1b6'>joule</option><option value = 'ex1b7'>s</option>
+<option value = 'ex1b8'>seconde</option><option value = 'ex1b9'>V</option><option value = 'ex1b10'>volt</option>
+<option value = 'ex1b11'>W</option><option value = 'ex1b12'>watt</option><option value = 'ex1b13'>Wh</option>
+<option value = 'ex1b14'>wattheure</option></select>. Si t est en <select name = 'ex1b'> <option value = 'ex10'></option> <option value = 'ex1b1'>A</option>
+<option value = 'ex1b2'>ampère</option><option value = 'ex1b3'>h</option><option value = 'ex1b4'>heure</option>
+<option value = 'ex1b5'>J</option><option value = 'ex1b6'>joule</option><option value = 'ex1b7'>s</option>
+<option value = 'ex1b8'>seconde</option><option value = 'ex1b9'>V</option><option value = 'ex1b10'>volt</option>
+<option value = 'ex1b11'>W</option><option value = 'ex1b12'>watt</option><option value = 'ex1b13'>Wh</option>
+<option value = 'ex1b14'>wattheure</option></select> dont le symbole est h, alors E est en <select name = 'ex1b'> <option value = 'ex10'></option> <option value = 'ex1b1'>A</option>
+<option value = 'ex1b2'>ampère</option><option value = 'ex1b3'>h</option><option value = 'ex1b4'>heure</option>
+<option value = 'ex1b5'>J</option><option value = 'ex1b6'>joule</option><option value = 'ex1b7'>s</option>
+<option value = 'ex1b8'>seconde</option><option value = 'ex1b9'>V</option><option value = 'ex1b10'>volt</option>
+<option value = 'ex1b11'>W</option><option value = 'ex1b12'>watt</option><option value = 'ex1b13'>Wh</option>
+<option value = 'ex1b14'>wattheure</option></select> dont le symbole est <select name = 'ex1b'> <option value = 'ex10'></option> <option value = 'ex1b1'>A</option>
+<option value = 'ex1b2'>ampère</option><option value = 'ex1b3'>h</option><option value = 'ex1b4'>heure</option>
+<option value = 'ex1b5'>J</option><option value = 'ex1b6'>joule</option><option value = 'ex1b7'>s</option>
+<option value = 'ex1b8'>seconde</option><option value = 'ex1b9'>V</option><option value = 'ex1b10'>volt</option>
+<option value = 'ex1b11'>W</option><option value = 'ex1b12'>watt</option><option value = 'ex1b13'>Wh</option>
+<option value = 'ex1b14'>wattheure</option></select>.<br><br>
+<br><br>
+c)	Convertir :<br>
+<center>-	<u>En secondes :</u>	10 min = <input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);";> s.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;	
+0,75 h = <input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);";> s.<br><br>
+-	<u>En heures :</u>		360 s = <input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);";> h.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;	
+30 min = <input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);";> h.</center><br><br>
+</form>
+</h3>
+<center><sommaire><a href= "Energie_exos_action.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<div id = "Part2">
+<h2> <souligne>Exercice N°2:</souligne></h2>
+</div>
+<h3>
+<center><p class="consigne">Un téléviseur consomme 200 W. En observant les deux relevés du compteur de la maison, sur 
+une période où le téléviseur est le seul appareil en marche, répondre aux questions.<br>
+Début : <b>0078563</b> kWh&nbsp;&nbsp;&nbsp;&nbsp;Fin : <b>0078566</b> kWh.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction2()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_energie_exos.html#aide_energie_exos_2')" type="button"><br><rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center>
+<form name="form2">
+<center>a)	Calculer, en kWh, l’énergie E reçue par le téléviseur.	E = <input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);";> kWh.<br><br>
+b)	Calculer le temps t, en h, de fonctionnement du téléviseur.	t = <input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);";> h.
+</center><br><br>
+</form>
+</h3>
+<center><sommaire><a href= "Energie_exos_action.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<div id = "Part3">
+<h2> <souligne>Exercice N°3:</souligne></h2>
+</div>
+<h3>
+<center><p class="consigne"> Calculer les valeurs manquantes dans les tableaux ci-dessous.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction3()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_energie_exos.html#aide_energie_exos_3')" type="button"><br><rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center><br>
+<form name="form3">
+<center><table border="2" cellpadding="2" cellspacing="2" >
+<tr>
+<th>Appareils</th>
+<th>Lampe</th>
+<th>Ordinateur</th>
+<th>Perceuse</th>
+</tr>
+<tr>
+<th>E (en J)</th>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);";></td>
+<td align="center">6.10<sup>6</sup></td>
+<td align="center">2 700</td>
+</tr>
+<tr>
+<th>P (en W)</th>
+<td align="center">20</td>
+<td align="center">150</td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);";></td>
+</tr>
+<tr>
+<th>t (en s)</th>
+<td align="center">1 500</td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);";></td>
+<td align="center">90</td>
+</tr>
+</table></center><br><br>
+<center><table border="2" cellpadding="2" cellspacing="2" >
+<tr>
+<th>Lampes</th>
+<th>Tension U (en V)</th>
+<th>Intensité I (en A)</th>
+<th>Puissance P (en W)</th>
+</tr>
+<tr>
+<th>L<sub>1</sub></th>
+<td align="center">3</td>
+<td align="center">0,2</td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);";></td>
+</tr>
+<tr>
+<th>L<sub>2</sub></th>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);";></td>
+<td align="center">0,6</td>
+<td align="center">3,6</td>
+</tr>
+<tr>
+<th>L<sub>3</sub></th>
+<td align="center">12</td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);";></td>
+<td align="center">10,8</td>
+</tr>
+</table></center><br><br>
+</form>
+</h3>
+<center><sommaire><a href= "Energie_exos_action.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<div id = "Part4">
+<h2> <souligne>Exercice N°4:</souligne></h2>
+</div>
+<h3>
+<center><p class="consigne">Calculer l’énergie E (en kWh et en J) reçue par un téléviseur LCD de 200 W, un 
+réfrigérateur de 35 W et une lampe de 12 W fonctionnant en même temps durant 2,5 h.<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction4()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_energie_exos.html#aide_energie_exos_4')" type="button"><br><rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center><br>
+<form name="form4">
+<center>La puissance totale des trois appareils est : <input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);";> W.<br><br>
+2,5 h = <input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);";> s.<br><br>
+L’énergie reçue par l’ensemble des appareils est <input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);";> Wh 
+soit <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8" onkeyup="noVirgule(this);";> kWh, 
+ce qui correspond à <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8" onkeyup="noVirgule(this);";> J 
+soit <input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);";> kJ 
+ou encore <input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);";> MJ.<br><br></center>
+</form>
+</h3>
+<center><sommaire><a href= "Energie_exos_action.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<div id = "Part5">
+<h2> <souligne>Exercice N°5 :</souligne></h2>
+</div>
+<h3>
+<center><p class="consigne">L’intensité nominale I<sub>N</sub>, la tension nominale U<sub>N</sub> et la puissance 
+nominale P<sub>N</sub> d’un récepteur correspondent aux valeurs de fonctionnement dans les conditions normales données 
+par le fabricant. Elles sont inscrites sur la plaque signalétique ou dans la notice d’utilisation. Certaines valeurs 
+ont été volontairement effacées, calculer ces valeurs et compléter le tableau suivant :&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction5()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_energie_exos.html#aide_energie_exos_5')" type="button"><br><rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center><br>
+<form name="form5">
+<center><table border="2" cellpadding="2" cellspacing="2" >
+<tr>
+<th>Exemples d'appareils</th>
+<th>Tension nominale U<sub>N</sub> (en V)</th>
+<th>Intensité nominale I<sub>N</sub> (en A)</th>
+<th>Puissance nominale P<sub>N</sub> (en W)</th>
+</tr>
+<tr>
+<th>Routeur wifi</th>
+<td align="center">12</td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);";></td>
+<td align="center">6</td>
+</tr>
+<tr>
+<th>Téléphone portable en charge</th>
+<td align="center">5</td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);";></td>
+<td align="center">10</td>
+</tr>
+<tr>
+<th>Rasoir sans fil</th>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);";></td>
+<td align="center">8</td>
+<td align="center">20</td>
+</tr>
+<tr>
+<th>Perceuse sans fil</th>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);";></td>
+<td align="center">1,7</td>
+<td align="center">30,6</td>
+</tr>
+<tr>
+<th>Ordinateur portable</th>
+<td align="center">15</td>
+<td align="center">2</td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);";> (5 en veille)</td>
+</tr>
+<tr>
+<th>Meuleuse sans fil</th>
+<td align="center">54</td>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);";></td>
+<td align="center">496,8</td>
+</tr>
+<tr>
+<th>Électrolyseur (Production <br>industrielle d’aluminium)</th>
+<td align="center"><input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);";></td>
+<td align="center">350 000</td>
+<td align="center">1 470 000</td>
+</tr>
+</table></center><br><br>
+</form>
+</h3>
+<center><sommaire><a href= "Energie_exos_action.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<div id = "Part6">
+<h2> <souligne>Exercice N°6 :</souligne></h2>
+</div>
+<h3>
+<center><p class="consigne">Une meuleuse d’angle sans fil a pour valeur nominale 18V – 100 W. L’accumulateur a une 
+capacité telle que : I x t<sub>max</sub> = 2 A.h. Calculer en min, à l’unité près, le temps maximal t<sub>max</sub> de 
+fonctionnement de cet accumulateur.<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction6()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_energie_exos.html#aide_energie_exos_6')" type="button"><br><rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center><br>
+<form name="form6">
+<center>L’intensité I de fonctionnement est égale à : <input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);";> A (arrondi au centième).<br><br>
+Le temps maximal t<sub>max</sub> de fonctionnement de cet accumulateur est <input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);";> h (arrondi au centième) soit 
+<input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);";> min (arrondi à l’unité).
+</center><br><br>
+</form>
+
+</h3>
+<center><sommaire><a href= "Energie_exos_action.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+<div id = "Part7">
+<h2> <souligne>Exercice N°7 :</souligne></h2>
+</div>
+<h3>
+<center><p class="consigne">La puissance électrique reçue par un horodateur doit être de 10 W. Il est alimenté par un 
+accumulateur délivrant une tension de 10 V qui se recharge avec un panneau solaire photovoltaïque.<br>La ville de 
+Bully-les-Mines dispose de 6 horodateurs pour les places payantes de parking. Répondre aux questions.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Correction" onclick="correction7()" type="button">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<input value="Aide" onclick="OuvrirFenetre('aide_energie_exos.html#aide_energie_exos_7')" type="button"><br><rouge>Les erreurs sont mises en évidence par la couleur rouge donnée à celles-ci...</rouge>
+</p></center><br>
+<form name="form7">
+a)	Calculer l’intensité I du courant pour un horodateur.<br><br>
+<center>I = <input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);";> A.</center><br><br>
+b)	Calculer en Wh, puis en J, l’énergie reçue par un horodateur en 24 h.<br><br>
+<center>E = <input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);";> Wh 
+soit <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8" onkeyup="noVirgule(this);";> J.</center><br><br>
+c)	Quelle est la consommation en énergie pour l’ensemble des horodateurs durant le mois de janvier. Donner les 
+résultats en kWh et en MJ.<br><br>
+<center>E = <input style = "text-align: center" onfocus='this.value = ""' maxlength="8" size="8" onkeyup="noVirgule(this);";> Wh 
+soit <input style = "text-align: center" onfocus='this.value = ""' maxlength="6" size="6" onkeyup="noVirgule(this);";> kWh.<br><br>
+E = <input style = "text-align: center" onfocus='this.value = ""' maxlength="12" size="12" onkeyup="noVirgule(this);";> J 
+soit <input style = "text-align: center" onfocus='this.value = ""' maxlength="10" size="10" onkeyup="noVirgule(this);";> MJ.
+</center><br><br>
+</form>
+</h3>
+<center><sommaire><a href= "Energie_exos_action.html#Part0">Retour au sommaire</a></sommaire><br></center><br>
+
+
+<br><br><br><br><br><br><br>
+
+</body>
+</html>

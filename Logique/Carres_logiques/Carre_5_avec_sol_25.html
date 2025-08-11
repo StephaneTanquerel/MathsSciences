@@ -1,0 +1,181 @@
+﻿
+<!DOCTYPE html>
+
+<html>
+    <head>
+        <meta charset="utf-8" />
+        <link rel="stylesheet" href="styleCarlog.css" />
+		<title>Les carrés logiques d'ordre cinq avec proposition de solution</title>
+
+		<script type="text/javascript">
+    function OnDragStart (target, evt)
+    {
+      evt.dataTransfer.effectAllowed = "copy";
+      evt.dataTransfer.setData("IdElement", target.id);
+      return false;
+    } 
+    function OnDropTarget (target, evt) {
+      var id = evt.dataTransfer.getData("IdElement");
+      evt.dataTransfer.dropEffect = "copy";
+      target.replaceChild(document.getElementById(id).cloneNode(true), target.childNodes[0]);
+      evt.preventDefault();
+	  /*alert(id);*/
+      return false;  
+    }
+	function FuncBtnOver(Btn){
+	if (Btn.className != 'FuncButtonDown'){Btn.className = 'FuncButtonUp';}
+	}
+	function FuncBtnOut(Btn){
+	Btn.className = 'FuncButton';
+	}
+	function FuncBtnDown(Btn){
+	Btn.className = 'FuncButtonDown';
+	}
+	
+	function fermer() { 
+	opener=self; 
+	self.close(); 
+	} 
+	function OuvrirFenetre(page) 
+	{
+	window.open(page,"popup","scrollbars=yes,left=100,width=550,height=350,");
+	}
+	
+	function changerCodeCouleur(targat) {
+		if (targat.parentElement.id != "ReponseA" && targat.parentElement.id != "ReponseB") {
+			if(targat.className == "vide"){
+				targat.className = "bon";
+				targat.style.border = "2px solid red";
+			}else if(targat.className == "bon"){
+				targat.className = "present";
+				targat.style.border = "0px solid red";
+				targat.style.borderBottom = "2px solid red";
+			}else if(targat.className == "present"){
+				targat.className = "absent";
+				targat.style.border = "0px solid red";
+				targat.style.opacity = "0.4";
+			}else if(targat.className == "absent"){
+				targat.className = "vide";
+				targat.style.border = "0px solid red";
+				targat.style.opacity = "1";
+			}else{
+				targat.className = "vide";
+				changerCodeCouleur(targat);
+			}
+		}
+	}
+		
+	function correction(){
+		if ((Sol1.checked==false) && (Sol2.checked==false) && (Sol3.checked==false) && (Sol4.checked==true)
+		 && (Sol5.checked==false)){
+			alert("Bien, vous venez de terminer la série.");}	
+		else{alert("Faux, regardez l'aide si vous ne trouvez pas...")}
+	}	
+	
+		
+  </script>
+    </head>
+	
+	
+	<body>
+	<h1>Les carrés logiques d'ordre cinq avec proposition de solution.</h1 >
+	<h1 id ="exercice_N">Exercice N°25:</h1 >
+	<p class = "espace_travail">
+	<center><table border="0" cellpadding="2" cellspacing="2" >
+	<tr>
+	<td><img onclick="changerCodeCouleur(this)" src="images/sept.jpg" alt="sept.jpg" id="sept"></td>
+	<td><img onclick="changerCodeCouleur(this)" src="images/trois.jpg" alt="trois.jpg" id="trois"></td>
+	<td><img onclick="changerCodeCouleur(this)" src="images/huit.jpg" alt="huit.jpg" id="huit"></td>
+	<td><img onclick="changerCodeCouleur(this)" src="images/six.jpg" alt="six.jpg" id="six"></td>
+	<td><img onclick="changerCodeCouleur(this)" src="images/deux.jpg" alt="deux.jpg" id="deux"></td>
+	<td rowspan="5"><img src="images/accoladed.png" alt="accoladed.png" id="accoladed6"></td>
+	<td rowspan="5">2 bp et 2 mp</td>
+	</tr>
+    <tr>
+	<td><img onclick="changerCodeCouleur(this)" src="images/huit.jpg" alt="huit.jpg" id="huit"></td>
+	<td><img onclick="changerCodeCouleur(this)" src="images/six.jpg" alt="six.jpg" id="six"></td>
+	<td><img onclick="changerCodeCouleur(this)" src="images/deux.jpg" alt="deux.jpg" id="deux"></td>
+	<td><img onclick="changerCodeCouleur(this)" src="images/sept.jpg" alt="sept.jpg" id="sept"></td>
+	<td><img onclick="changerCodeCouleur(this)" src="images/trois.jpg" alt="trois.jpg" id="trois"></td>
+	</tr>
+	<tr>
+	<td><img onclick="changerCodeCouleur(this)" src="images/six.jpg" alt="six.jpg" id="six"></td>
+	<td><img onclick="changerCodeCouleur(this)" src="images/sept.jpg" alt="sept.jpg" id="sept"></td>
+	<td><img onclick="changerCodeCouleur(this)" src="images/deux.jpg" alt="deux.jpg" id="deux"></td>
+	<td><img onclick="changerCodeCouleur(this)" src="images/cinq.jpg" alt="cinq.jpg" id="cinq"></td>
+	<td><img onclick="changerCodeCouleur(this)" src="images/trois.jpg" alt="trois.jpg" id="trois"></td>
+	</tr>
+	<tr>
+	<td><img onclick="changerCodeCouleur(this)" src="images/sept.jpg" alt="sept.jpg" id="sept"></td>
+	<td><img onclick="changerCodeCouleur(this)" src="images/huit.jpg" alt="huit.jpg" id="huit"></td>
+	<td><img onclick="changerCodeCouleur(this)" src="images/deux.jpg" alt="deux.jpg" id="deux"></td>
+	<td><img onclick="changerCodeCouleur(this)" src="images/six.jpg" alt="six.jpg" id="six"></td>
+	<td><img onclick="changerCodeCouleur(this)" src="images/trois.jpg" alt="trois.jpg" id="trois"></td>
+	</tr>
+	<tr>
+	<td><img onclick="changerCodeCouleur(this)" src="images/trois.jpg" alt="trois.jpg" id="trois"></td>
+	<td><img onclick="changerCodeCouleur(this)" src="images/deux.jpg" alt="deux.jpg" id="deux"></td>
+	<td><img onclick="changerCodeCouleur(this)" src="images/huit.jpg" alt="huit.jpg" id="huit"></td>
+	<td><img onclick="changerCodeCouleur(this)" src="images/cinq.jpg" alt="cinq.jpg" id="cinq"></td>
+	<td><img onclick="changerCodeCouleur(this)" src="images/sept.jpg" alt="sept.jpg" id="sept"></td>
+	</tr>
+	</table>
+	</center></br>
+	<div id ="instruction">
+	<center>
+	(Il suffit de cocher la bonne combinaison.)
+	</center></br>
+	</div>
+	<form>
+	<center><table border="0" cellpadding="2" cellspacing="2" >
+	<tr>
+	<td><input type="checkbox" name="Sol1" id="Sol1"></td>
+	<td><img src="images/six.jpg" alt="six.jpg" id="six"></td>
+	<td><img src="images/trois.jpg" alt="trois.jpg" id="trois"></td>
+	<td><img src="images/sept.jpg" alt="sept.jpg" id="sept"></td>
+	<td><img src="images/huit.jpg" alt="huit.jpg" id="huit"></td>
+	<td><img src="images/deux.jpg" alt="deux.jpg" id="deux"></td>
+	</tr>
+    <tr>
+	<td><input type="checkbox" name="Sol2" id="Sol2"></td>
+	<td><img  src="images/huit.jpg" alt="huit.jpg" id="huit"></td>
+	<td><img src="images/trois.jpg" alt="trois.jpg" id="trois"></td>
+	<td><img src="images/cinq.jpg" alt="cinq.jpg" id="cinq"></td>
+	<td><img src="images/sept.jpg" alt="sept.jpg" id="sept"></td>
+	<td><img src="images/deux.jpg" alt="deux.jpg" id="deux"></td>
+	</tr>
+	<tr>
+	<td><input type="checkbox" name="Sol3" id="Sol3"></td>
+	<td><img src="images/six.jpg" alt="six.jpg" id="six"></td>
+	<td><img src="images/deux.jpg" alt="deux.jpg" id="deux"></td>
+	<td><img src="images/huit.jpg" alt="huit.jpg" id="huit"></td>
+	<td><img src="images/cinq.jpg" alt="cinq.jpg" id="cinq"></td>
+	<td><img src="images/sept.jpg" alt="sept.jpg" id="sept"></td>
+	</tr>
+	<tr>
+	<td><input type="checkbox" name="Sol4" id="Sol4"></td>
+	<td><img src="images/sept.jpg" alt="sept.jpg" id="sept"></td>
+	<td><img src="images/six.jpg" alt="six.jpg" id="six"></td>
+	<td><img src="images/huit.jpg" alt="huit.jpg" id="huit"></td>
+	<td><img src="images/cinq.jpg" alt="cinq.jpg" id="cinq"></td>
+	<td><img src="images/trois.jpg" alt="trois.jpg" id="trois"></td>
+	</tr>
+	<tr>
+	<td><input type="checkbox" name="Sol5" id="Sol5"></td>
+	<td><img src="images/sept.jpg" alt="sept.jpg" id="sept"></td>
+	<td><img src="images/cinq.jpg" alt="cinq.jpg" id="cinq"></td>
+	<td><img src="images/six.jpg" alt="six.jpg" id="six"></td>
+	<td><img src="images/deux.jpg" alt="deux.jpg" id="deux"></td>
+	<td><img src="images/trois.jpg" alt="trois.jpg" id="trois"></td>
+	</tr>
+	</table></form>
+	</center></br>
+	<center><input value="Correction" onclick="correction()" type="button">
+	<input value="Méthode" onclick="OuvrirFenetre('Methode.html')"type="button" >
+	<input value="Aide" onclick="OuvrirFenetre('aideavec5.html#aide5_s25')" type="button">
+	<input value="Fermer" onclick="fermer()" type="button">
+	</center>
+	</p>
+	</body>
+	
+	</html>

@@ -1,0 +1,957 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html lang="fr">
+<head>
+  <title>Les fonctions affines et lin&eacute;aires</title>
+
+
+  <script type="text/javascript" src="asciimathml.js"></script>
+  <style type="text/css">
+#style
+.FuncButton {
+text-align: center;
+border-style: solid;
+border-left-color: #FFFFCC;
+border-top-color: #FFFFCC;
+border-right-color: #996633;
+border-bottom-color: #996633;
+color: #3366FF;
+background-color: #FFFF99;
+border-width: 2px;
+padding: 3px 6px 3px 6px;
+cursor: pointer;
+}
+.FuncButtonUp {
+color: #33CCFF;
+text-align: center;
+border-style: solid;
+border-left-color: #FFFFCC;
+border-top-color: #FFFFCC;
+border-right-color: #996633;
+border-bottom-color: #996633;
+background-color: #FFCC66;
+color: #3366FF;
+border-width: 2px;
+padding: 3px 6px 3px 6px;
+cursor: pointer;
+}
+.FuncButtonDown {
+color:#33CCFF;
+text-align: center;
+border-style: solid;
+border-left-color: #FFFFCC;
+border-top-color: #FFFFCC;
+border-right-color: #996633;
+border-bottom-color: #996633;
+background-color: #FFCC66;
+color: #3366FF;
+border-width: 2px;
+padding: 3px 6px 3px 6px;
+cursor: pointer;
+}
+  </style>
+  <script type="text/javascript">
+function FuncBtnOver(Btn){
+if (Btn.className != 'FuncButtonDown'){Btn.className = 'FuncButtonUp';}
+}
+function FuncBtnOut(Btn){
+Btn.className = 'FuncButton';
+}
+function FuncBtnDown(Btn){
+Btn.className = 'FuncButtonDown';
+}
+function correction(){
+total = 0
+if (document.form1.elements[0].checked)
+{total=total+1;}
+if (document.form2.elements[0].value == "12")
+{total=total+1;}
+if (document.form2.elements[1].value == "15")
+{total=total+1;}
+if (document.form3.elements[2].checked)
+{total=total+1;}
+if (document.form4.elements[0].value == "16")
+{total=total+1;}
+if (document.form4.elements[1].value == "17")
+{total=total+1;}
+if (document.form5.elements[1].checked)
+{total=total+1;}
+if (document.form6.elements[0].value == "15")
+{total=total+1;}
+if (document.form6.elements[1].value == "16")
+{total=total+1;}
+if (document.form6.elements[2].value == "17")
+{total=total+1;}
+if (document.form6.elements[3].value == "18")
+{total=total+1;}
+if (total == 11)
+{alert("Trés bien votre observation est correcte \!")}
+else
+{alert("Il semble qu'il y ait au moins une erreur, il faut corriger \!")}
+}
+function correction1(){
+total1 = 0
+if (document.form7.elements[0].value == "20")
+{total1=total1+1;}
+if (document.form7.elements[1].value == "21")
+{total1=total1+1;}
+if (document.form7.elements[2].value == "21")
+{total1=total1+1;}
+if (document.form8.elements[0].value == "19")
+{total1=total1+1;}
+if (document.form8.elements[1].value == "18")
+{total1=total1+1;}
+if (document.form8.elements[2].value == "16")
+{total1=total1+1;}
+if (total1 == 6)
+{alert("Trés bien votre observation est correcte \!")}
+else
+{alert("Il semble qu'il y ait au moins une erreur, il faut corriger \!")}
+}
+function correction2(){
+total2 = 0
+if ((document.form9.elements[0].value == "2,5") || (document.form9.elements[0].value == "2.5"))
+{total2=total2+1;
+alert("Effectivement, on multiplie par 2,5");}
+else
+{alert("Il y a erreur, il faut corrigé !")
+}
+}
+function correction3(){
+total3 = 0
+if ((document.form10.elements[0].value == "1") || (document.form10.elements[0].value == "+1"))
+{total3=total3+1;}
+if ((document.form10.elements[1].value == "3") || (document.form10.elements[1].value == "+3"))
+{total3=total3+1;}
+if (document.form10.elements[2].value == "-5")
+{total3=total3+1;}
+if ((document.form10.elements[3].value == "5") || (document.form10.elements[3].value == "+5"))
+{total3=total3+1;}
+if ((document.form10.elements[4].value == "7") || (document.form10.elements[4].value == "+7"))
+{total3=total3+1;}
+if ((document.form10.elements[5].value == "-3"))
+{total3=total3+1;}
+if (total3 == 6)
+{alert("Trés bien vos calculs sont bons !")}
+else
+{alert("Il semble qu'il y ait au moins une erreur, il faut corriger \!")}
+}
+function correction4(){
+total4 = 0
+if ((document.form11.elements[0].value == "-0,25") || (document.form11.elements[0].value == "-0.25"))
+{total4=total4+1;}
+if ((document.form11.elements[1].value == "2") || (document.form11.elements[1].value == "+2"))
+{total4=total4+1;}
+if ((document.form11.elements[2].value == "5") || (document.form11.elements[2].value == "+5"))
+{total4=total4+1;}
+if ((document.form11.elements[3].value == "2") || (document.form11.elements[3].value == "+2"))
+{total4=total4+1;}
+if ((document.form11.elements[4].value == "-1,25") || (document.form11.elements[4].value == "-1.25"))
+{total4=total4+1;}
+if ((document.form11.quest6.value == "2") || (document.form11.quest6.value == "+2"))
+{total4=total4+1;}
+if ((document.form11.quest7.value == "1,25") || (document.form11.quest7.value == "1.25") || (document.form11.quest7.value == "+1,25") || (document.form11.quest7.value == "+1.25"))
+{total4=total4+1;}
+if (total4 == 7)
+{alert("Trés bien vos calculs sont bons !")}
+else
+{alert("Il semble qu'il y ait au moins une erreur, il faut corriger \!")}
+}
+  </script>
+</head>
+
+
+<body style="color: rgb(0, 0, 0); background-color: rgb(255, 248, 220);" alink="#000099" link="#000099" vlink="#990099">
+
+<div style="text-align: center;"><big style="color: rgb(255, 0, 0);"><big><big><big style="color: rgb(51, 102, 255);"><span style="text-decoration: underline;"><a name="0"></a>Les fonctions linéaires et affines</span></big></big></big></big><big style="text-decoration: underline; color: rgb(255, 0, 0);"><big><big><br>
+
+</big></big></big><big><br>
+
+<a href="sens_variation.html#1"><span style="color: rgb(0, 0, 153);">D&eacute;finition
+d'une fonction</span></a><br style="color: rgb(0, 0, 153);">
+
+<a href="sens_variation.html#2"><span style="color: rgb(0, 0, 153);">Sens
+de variation d'une fonction</span></a><br style="color: rgb(0, 0, 153);">
+
+<a href="sens_variation.html#3"><span style="color: rgb(0, 0, 153);">Maximum
+et minimum d'une fonction</span></a><br style="color: rgb(0, 0, 153);">
+
+<a href="sens_variation.html#4"><span style="color: rgb(0, 0, 153);">Fonction
+lin&eacute;aire</span></a><br style="color: rgb(0, 0, 153);">
+
+<a href="sens_variation.html#5"><span style="color: rgb(0, 0, 153);">Fonction
+affine</span></a><br>
+
+<a href="sens_variation.html#6"><span style="color: rgb(0, 0, 153);">Recherche
+d'une &eacute;quation de droite</span></a><br>
+<a href="sens_variation.html#7"><span style="color: rgb(0, 0, 153);">Propri&eacute;tes des droites</span></a> <br>
+
+<br>
+
+</big><big style="text-decoration: underline; color: rgb(255, 0, 0);"><big><big><a name="1"></a><a style="color: rgb(204, 0, 0);" title="En cliquant sur ce lien, tu reviens en haut de la page." href="sens_variation.html#0">D&eacute;finition d'une fonction </a></big></big></big><br>
+
+<big><br>
+
+</big>
+<div style="text-align: left;"><big>Une fonction
+num&eacute;rique est une relation qui a un nombre x fait
+correspondre <span style="font-weight: bold; color: rgb(255, 0, 0);">au
+plus</span> un nombre y (Au plus signifie 1 ou 0).<br>
+
+<span style="text-decoration: underline;">&deg;
+Notation :</span> &nbsp;Si la fonction est not&eacute;e
+f, on &eacute;crit : f : x&nbsp;<img style="width: 50px; height: 12px;" alt="" src="Image11.gif" align="middle"> y<br>
+
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; x est la <span style="color: rgb(255, 0, 0); font-weight: bold;">variable</span><br>
+
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; y est <span style="color: rgb(255, 0, 0); font-weight: bold;">l'image</span>
+de x par la fonction f<br>
+
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; On note y
+= f(x)<br>
+
+</big></div>
+
+<big><br>
+
+</big><big style="text-decoration: underline; color: rgb(255, 0, 0);"><big><big><a name="2"></a><a style="color: rgb(204, 0, 0);" title="En cliquant sur ce lien, tu reviens en haut de la page." href="sens_variation.html#0">Sens
+de variation d'une fonction</a></big></big></big><br>
+
+</div>
+
+<big><br>
+
+Un enregistreur de temp&eacute;rature, plac&eacute; dans une
+salle de classe, a donn&eacute; l'enregistrement ci-dessous de 8
+heures &agrave; 18 heures.<br>
+
+Cette courbe est la repr&eacute;sentation graphique de la fonction
+f qui, &agrave; chaque instant x, associe sa temp&eacute;rature
+f(x).<br>
+
+Elle est d&eacute;finie sur l'intervalle [8 ; 18].<br>
+
+</big>
+<div style="text-align: center;"><big><img style="width: 288px; height: 218px;" alt="" src="Image47.gif"></big><br>
+
+<big>
+</big></div>
+
+<div style="text-align: center;"><big><br>
+
+</big>
+<div style="text-align: left;"><big>&nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; --&gt;
+Entre 8 h et 10 h, la temp&eacute;rature:</big><br>
+
+</div>
+
+<big><br>
+
+</big></div>
+
+<div style="text-align: center;">
+<form name="form1">
+  <div style="text-align: left;">&nbsp;&nbsp; <big><input name="quest1" value="1" type="radio">augmente
+&nbsp; &nbsp; &nbsp; &nbsp;<input name="quest1" value="2" type="radio">diminue
+&nbsp; &nbsp; &nbsp; &nbsp;<input name="quest1" value="3" type="radio">reste constante </big><br>
+
+  </div>
+
+</form>
+
+<form name="form2">
+  <div style="text-align: left;">
+  <div style="text-align: left;"><big>&nbsp;&nbsp;&nbsp;
+On dit que la
+fonction f est <span style="font-weight: bold;">croissante</span>
+sur l'intervalle [8 ; 10].</big><br>
+
+  </div>
+
+  <big><br>
+
+  </big>
+  <div style="text-align: left;"><big>&nbsp;&nbsp;&nbsp;
+La fonction f est aussi croissante sur
+l'intervalle [ <input style="text-align: center;" onfocus='this.value = ""' maxlength="2" size="2" name="quest1">
+; <input onfocus='this.value = ""' style="text-align: center;" maxlength="2" size="2" name="quest2">
+]</big></div>
+
+  </div>
+
+</form>
+
+<hr>
+<div style="text-align: left;">&nbsp;&nbsp;&nbsp;
+&nbsp;<big><br>
+
+&nbsp;&nbsp;&nbsp; --&gt; Entre 10 h et 11
+h, la temp&eacute;rature:<br>
+
+<br>
+
+</big></div>
+
+<form name="form3">
+  <div style="text-align: left;">&nbsp;&nbsp; <big><input name="quest1" value="1" type="radio">augmente
+&nbsp; &nbsp; &nbsp; &nbsp;<input name="quest1" value="2" type="radio">diminue
+&nbsp; &nbsp; &nbsp; &nbsp;<input name="quest1" value="3" type="radio">reste constante </big><br>
+
+  </div>
+
+</form>
+
+<form name="form4">
+  <div style="text-align: left;">&nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp; <big>On dit que la fonstion f reste <span style="font-weight: bold;">constante</span>
+sur l'intervalle [10 ; 11].<br>
+
+  <br>
+
+&nbsp;&nbsp;&nbsp; La fonction f est aussi constante sur
+l'intervalle [ <input onfocus='this.value = ""' style="text-align: center;" maxlength="2" size="2" name="quest1">
+; <input onfocus='this.value = ""' style="text-align: center;" maxlength="2" size="2" name="quest2">
+]</big></div>
+
+</form>
+
+<hr>
+<div style="text-align: left;">&nbsp;&nbsp;&nbsp;
+<big>--&gt; Entre 11 h et 12 h, la temp&eacute;rature:<br>
+
+<br>
+
+</big></div>
+
+<form name="form5">
+  <div style="text-align: left;">&nbsp;&nbsp; <big><input name="quest1" value="1" type="radio">augmente
+&nbsp; &nbsp; &nbsp; &nbsp;<input name="quest1" value="2" type="radio">diminue
+&nbsp; &nbsp; &nbsp; &nbsp;<input name="quest1" value="3" type="radio">reste constante </big><br>
+
+  </div>
+
+</form>
+
+<div style="text-align: left;"><big>On dit que la
+fonction f est <span style="font-weight: bold;">d&eacute;croissante</span>
+sur l'intervalle [11 ; 12] .<br>
+
+<br>
+
+</big>
+<form name="form6"><big>&nbsp;&nbsp;&nbsp;
+La fonction f est aussi
+d&eacute;croissante sur les intervalles [ <input onfocus='this.value = ""' style="text-align: center;" maxlength="2" size="2" name="quest1"> ; <input onfocus='this.value = ""' style="text-align: center;" maxlength="2" size="2" name="quest2">
+] et [ <input onfocus='this.value = ""' style="text-align: center;" maxlength="2" size="2" name="quest3">
+; <input onfocus='this.value = ""' style="text-align: center;" maxlength="2" size="2" name="quest4"> ]. (Remplir les intervalles
+dans l'ordre.</big>)</form>
+
+</div>
+
+<br>
+
+<big style="color: rgb(0, 153, 0);">**********</big>
+<input value="Correction" onclick="correction()" type="button"><big style="color: rgb(0, 153, 0);">**********</big>
+<br>
+
+<br>
+
+<div style="text-align: left;">&nbsp;&nbsp;
+<table style="text-align: left; width: 100%;" border="1" cellpadding="2" cellspacing="2">
+
+  <tbody>
+
+    <tr>
+
+      <td><big><span style="color: rgb(255, 0, 0);"><span style="color: rgb(0, 0, 0);">Donner le sens de variation
+&nbsp;d'une fonction sur un intervalle, c'est dire si la fonction
+est </span><span style="font-weight: bold;">croissante,
+d&eacute;croissante </span><span style="color: rgb(0, 0, 0); font-weight: bold;">ou </span><span style="font-weight: bold;">constante</span> <span style="color: rgb(0, 0, 0);">sur cet intervalle.</span></span></big></td>
+
+    </tr>
+
+  </tbody>
+</table>
+
+<big><span style="color: rgb(255, 0, 0);">
+</span></big><br>
+
+<hr style="height: 6px; width: 100%;" noshade="noshade"><big><span style="color: rgb(255, 0, 0);"></span></big>
+<div style="text-align: center;"><big style="text-decoration: underline; color: rgb(255, 0, 0);"><big><big><a name="3"></a><a style="color: rgb(204, 0, 0);" title="En cliquant sur ce lien, tu reviens en haut de la page." href="sens_variation.html#0">Maximum
+et minimum d'une fonction</a></big></big></big><br>
+
+</div>
+
+<big><br>
+
+</big>
+<div style="text-align: center;"><img style="width: 288px; height: 218px;" alt="" src="Image47.gif"></div>
+
+<form name="form7">&nbsp;&nbsp;&nbsp;<big>
+--&gt; Entre 8 h et 12 h, la temp&eacute;rature la plus
+&eacute;lev&eacute;e est : <input onfocus='this.value = ""' style="text-align: center;" maxlength="2" size="2" name="quest1"> &deg;C.<br>
+
+On dit que sur l'intervalle [8 ; 12], 20 est le <span style="font-weight: bold;">maximum</span> de la
+fonction
+f.<br>
+
+Le maximum de f sur [14 ; 16] est : <input onfocus='this.value = ""' style="text-align: center;" maxlength="2" size="2" name="quest2"> &deg;C ; le maximum de f sur [8 ; 18] est
+: <input onfocus='this.value = ""' style="text-align: center;" maxlength="2" size="2" name="quest3"> &deg;C.<br style="color: rgb(255, 0, 0);">
+
+  </big></form>
+
+<hr>
+<form name="form8">&nbsp;<big>&nbsp;&nbsp;
+--&gt; Entre 11 h et 13 h<big><span style="color: rgb(255, 0, 0);"></span>,<small>
+la temp&eacute;rature la plus basse est : <input onfocus='this.value = ""' style="text-align: center;" maxlength="2" size="2" name="quest1">
+&deg;C.<br>
+
+On dit que sur l'intervalle [11 ; 13], 19 est le <span style="font-weight: bold;">minimum</span> de la
+fonction
+f.<br>
+
+Le minimum de f sur [12 ; 16] est : <input onfocus='this.value = ""' style="text-align: center;" maxlength="2" size="2" name="quest2"> <big>&deg;</big>C ; le
+minimum de f sur
+[8 ; 18] est : <input onfocus='this.value = ""' style="text-align: center;" maxlength="2" size="2" name="quest3">
+&deg;C .&nbsp; &nbsp; <big>&nbsp;<br>
+
+  </big></small></big></big></form>
+
+</div>
+
+</div>
+
+<br>
+
+<div style="text-align: center;"><big style="color: rgb(0, 153, 0);">**********</big><input value="Correction" onclick="correction1()" type="button"><big style="color: rgb(0, 153, 0);">**********<br>
+
+<br>
+
+</big>
+<table style="text-align: left; width: 100%;" border="1" cellpadding="2" cellspacing="2">
+
+  <tbody>
+
+    <tr>
+
+      <td align="undefined" valign="undefined"><big>Soit
+f une fonction d&eacute;finie sur l'intervalle [a ; b]. La fonction
+f admet un <span style="color: rgb(255, 0, 0); font-weight: bold;">minimum</span>
+m sur [a ; b] lorsque m est la plus petite valeur &nbsp;de f(x).<br>
+
+      </big><big>Soit f une fonction d&eacute;finie sur
+l'intervalle [a ; b]. La fonction
+f admet un <span style="color: rgb(255, 0, 0); font-weight: bold;">maximum</span>
+M sur [a ; b] lorsque M est la plus grande valeur
+&nbsp;de f(x).</big></td>
+
+    </tr>
+
+  </tbody>
+</table>
+
+</div>
+
+<br>
+
+<br>
+
+<hr style="height: 6px; width: 100%;" noshade="noshade">
+<div style="text-align: center;"><big><span style="color: rgb(255, 0, 0);"></span></big> <big style="text-decoration: underline; color: rgb(255, 0, 0);"><big><big><a name="4"></a><a style="color: rgb(204, 0, 0);" title="En cliquant sur ce lien, tu reviens en haut de la page." href="sens_variation.html#0">Fonction
+lin&eacute;aire</a><br>
+
+</big></big></big>
+<div style="text-align: left;"><big><br>
+
+<span style="text-decoration: underline;">Exemple de
+fonction lin&eacute;aire :</span><br>
+
+On consid&egrave;re deux suites de nombres proportionnels.<br>
+
+Par exemple :&nbsp; </big>
+<center>
+<form name="form9">
+  <table style="text-align: left; background-color: rgb(240, 230, 140); width: 518px; height: 89px;" border="1" cellpadding="2" cellspacing="2">
+
+    <tbody>
+
+      <tr>
+
+        <td style="text-align: center; width: 60px;">x</td>
+
+        <td style="text-align: center; width: 60px;" valign="undefined">-3</td>
+
+        <td style="text-align: center; width: 60px;" valign="undefined">0</td>
+
+        <td style="text-align: center; width: 60px;" valign="undefined">1</td>
+
+        <td style="text-align: center; width: 60px;" valign="undefined">2</td>
+
+        <td style="text-align: center; width: 60px;" valign="undefined">5</td>
+
+        <td rowspan="2" style="text-align: center; width: 96px;" valign="center"><img style="width: 37px; height: 55px;" alt="" src="flechebg.gif" align="middle"> x <input onfocus='this.value = ""' style="text-align: center;" maxlength="3" size="3" name="quest1"> </td>
+
+      </tr>
+
+      <tr>
+
+        <td style="text-align: center; width: 60px;" valign="undefined">y</td>
+
+        <td style="text-align: center; width: 60px;" valign="undefined">-7,5</td>
+
+        <td style="text-align: center; width: 60px;" valign="undefined">0</td>
+
+        <td style="text-align: center; width: 60px;" valign="undefined">2,5</td>
+
+        <td style="text-align: center; width: 60px;" valign="undefined">5</td>
+
+        <td style="text-align: center; width: 60px;" valign="undefined">12,5</td>
+
+      </tr>
+
+    </tbody>
+  </table>
+
+</form>
+
+</center>
+
+<big>Si on appelle x les nombres de la premi&egrave;re ligne
+et y ceux de la deuxi&egrave;me ligne, compl&eacute;ter le
+tableau pr&eacute;c&eacute;dent en trouvant le nombre qui donne
+la deuxi&egrave;me ligne &agrave; partir de la
+premi&egrave;re.<br>
+
+<br>
+
+</big>
+<div style="text-align: center;"><big style="color: rgb(0, 153, 0);">**********</big><input value="Correction" onclick="correction2()" type="button"><big style="color: rgb(0, 153, 0);">**********<br>
+
+</big></div>
+
+<big style="color: rgb(0, 153, 0);"><big><small><span style="color: rgb(0, 0, 0);"><br>
+
+</span></small></big></big><big style="color: rgb(0, 153, 0);"><big><small><span style="color: rgb(0, 0, 0);"><span style="text-decoration: underline;"><br>
+
+</span></span></small></big></big>
+<table style="text-align: left; width: 100%;" border="0" cellpadding="2" cellspacing="2">
+
+  <tbody>
+
+    <tr>
+
+      <td style="width: 520px;" align="undefined" valign="top"><big style="color: rgb(0, 153, 0);"><big><small><span style="color: rgb(0, 0, 0);">On dit que l'<span style="font-weight: bold;">on passe de
+x &agrave; y en effectuant: y =
+2,5x par la fonction lin&eacute;aire dont le coefficient est 2,5</span>.
+      <br>
+
+      <br style="color: rgb(0, 0, 0);">
+
+      </span><span style="color: rgb(0, 0, 0);">Cette
+fonction
+lin&eacute;aire se note :</span> <span style="color: rgb(204, 0, 0); font-weight: bold;">x
+--&gt; 2,5x</span> <span style="color: rgb(0, 0, 0);">.<br>
+
+      <br>
+
+Si on d&eacute;signe cette fonction lin&eacute;aire par la
+lettre f, on &eacute;crit: f(-3) = -7,5 f(0) = 0 etc... <span style="color: rgb(51, 102, 255);">&nbsp; &nbsp;
+&nbsp; &nbsp;f(-3) se&nbsp;prononce f de -3.<br>
+
+      <br>
+
+      </span></span></small> </big></big><big style="color: rgb(0, 153, 0);"><big><small><span style="color: rgb(0, 0, 0);">On dit &nbsp;que -7,5 est
+l'image de -3 et, de fa&ccedil;on plus
+g&eacute;n&eacute;rale, que 2,5x est l'image de x.<br>
+
+      <br>
+
+      <span style="text-decoration: underline;">Repr&eacute;sentation
+graphique d'une fonction lin&eacute;aire :</span></span></small></big></big><br>
+
+      <big style="color: rgb(0, 153, 0);"><big><small><span style="color: rgb(0, 0, 0);">On repr&eacute;sente les <span style="font-weight: bold; color: rgb(255, 0, 0);">x</span>
+sur l'axe des <span style="font-weight: bold; color: rgb(255, 0, 0);">abscisses</span>
+et les images <span style="font-weight: bold; color: rgb(255, 0, 0);">y</span>
+sur l'axe des <span style="font-weight: bold; color: rgb(255, 0, 0);">ordonn&eacute;es</span>.<br>
+
+      <br>
+
+      <span style="text-decoration: underline;">&deg;
+Propri&eacute;t&eacute;:</span><br>
+
+La repr&eacute;sentation graphique d'une fonction
+lin&eacute;aire est une <span style="font-weight: bold; color: rgb(255, 0, 0);">droite
+passant par l'origine</span>.<br>
+
+      <br>
+
+      <span style="text-decoration: underline;">&deg;
+Vocabulaire :</span><br>
+
+On dit que cette droite a pour <span style="font-weight: bold; color: rgb(255, 0, 0);">&eacute;quation</span>
+y = 2,5x.<br>
+
+On dit aussi que son <span style="font-weight: bold; color: rgb(255, 0, 0);">coefficient
+directeur</span> est 2,5.</span></small></big></big></td>
+
+      <td style="width: 418px;" align="undefined" valign="undefined"><img style="width: 475px; height: 826px;" alt="" src="Image56.gif"></td>
+
+    </tr>
+
+  </tbody>
+</table>
+
+<big style="color: rgb(0, 153, 0);"><big><small><span style="color: rgb(0, 0, 0);"><span style="text-decoration: underline;"><br>
+
+</span></span></small></big></big></div>
+
+</div>
+
+<br>
+
+<br>
+
+<hr style="height: 6px; width: 100%;" noshade="noshade">
+<div style="text-align: center;"><big><span style="color: rgb(255, 0, 0);"></span></big> <big style="text-decoration: underline; color: rgb(255, 0, 0);"><big><big><a name="5"></a><a style="color: rgb(204, 0, 0);" title="En cliquant sur ce lien, tu reviens en haut de la page." href="sens_variation.html#0">Fonction
+affine</a><br>
+
+</big></big></big>
+<div style="text-align: left;"><big><span style="text-decoration: underline;"><br>
+
+D&eacute;finition et exemple :</span><br>
+
+&Eacute;tant</big><big> donn&eacute; deux nombres
+fix&eacute;s a et b, la fonction x --&gt; ax + b est
+appel&eacute;e <span style="color: rgb(255, 0, 0); font-weight: bold;">fonction
+affine</span>.<br>
+
+Compl&eacute;ter le tableau suivant :<br>
+
+</big></div>
+
+</div>
+
+<br>
+
+<center>
+<form name="form10">
+  <table style="text-align: left; background-color: rgb(240, 230, 140); height: 89px; width: 567px; margin-left: 0px;" border="1" cellpadding="2" cellspacing="2">
+
+    <tbody>
+
+      <tr>
+
+        <td rowspan="2" style="text-align: center; width: 111px;" valign="center">-2x
++ 3 <img style="width: 37px; height: 55px;" alt="" src="flechebd.gif" align="middle"></td>
+
+        <td style="text-align: center; width: 60px;">x</td>
+
+        <td style="text-align: center; width: 60px;" text-align="" center="" 60px="" width="">1</td>
+
+        <td style="text-align: center; width: 60px;" text-align="" center="" 60px="" width="">0</td>
+
+        <td style="text-align: center; width: 60px;" text-align="" center="" 60px="" width="">4</td>
+
+        <td style="text-align: center; width: 60px;" text-align="" center="" 60px="" width="">-1</td>
+
+        <td style="text-align: center; width: 60px;" text-align="" center="" 60px="" width="">-2</td>
+
+        <td style="text-align: center; width: 60px;" text-align="" center="" 60px="" width="">3</td>
+
+      </tr>
+
+      <tr>
+
+        <td style="text-align: center;" text-align="" center="" 60px="" width="">y</td>
+
+        <td style="text-align: center;" text-align="" center="" 60px="" width=""><input onfocus='this.value = ""' style="text-align: center;" maxlength="2" size="2" name="quest1">
+        </td>
+
+        <td style="text-align: center;" text-align="" center="" 60px="" width=""><input onfocus='this.value = ""' style="text-align: center;" maxlength="2" size="2" name="quest2">
+        </td>
+
+        <td style="text-align: center;" text-align="" center="" 60px="" width=""><input onfocus='this.value = ""' style="text-align: center;" maxlength="2" size="2" name="quest3">
+        </td>
+
+        <td style="text-align: center;" text-align="" center="" 60px="" width=""><input onfocus='this.value = ""' style="text-align: center;" maxlength="2" size="2" name="quest4">
+        </td>
+
+        <td style="text-align: center;" text-align="" center="" 60px="" width=""><input onfocus='this.value = ""' style="text-align: center;" maxlength="2" size="2" name="quest5">
+        </td>
+
+        <td style="text-align: center;" text-align="" center="" 60px="" width=""><input onfocus='this.value = ""' style="text-align: center;" maxlength="2" size="2" name="quest6">
+        </td>
+
+      </tr>
+
+    </tbody>
+  </table>
+
+</form>
+
+</center>
+
+<br>
+
+<div style="text-align: center;"><big style="color: rgb(0, 153, 0);">**********</big><input value="Correction" onclick="correction3()" type="button"><big style="color: rgb(0, 153, 0);">**********<br>
+
+</big></div>
+
+<br>
+
+<table style="text-align: left; width: 100%;" border="0" cellpadding="2" cellspacing="2">
+
+  <tbody>
+
+    <tr>
+
+      <td style="width: 462px;" align="undefined" valign="top">
+      <div style="text-align: left;"><big>Si on
+appelle f cette fonction affine, on peut
+&eacute;crire : f(1) = 1, f(0) = 3 etc... </big><br>
+
+      </div>
+
+      <big><br>
+
+      <span style="text-decoration: underline;">Repr&eacute;sentation
+graphique d'une fonction affine :</span><br>
+
+A partir du tableau de valeurs pr&eacute;c&eacute;dent, on
+place les points de coordonn&eacute;es ( x ; y ) dans un
+rep&egrave;re et on trace la
+ligne reliant tous ces points.<br>
+
+      <br>
+
+&deg; La repr&eacute;sentation graphique d'une fonction affine
+est une <span style="color: rgb(255, 0, 0); font-weight: bold;">droite</span>.<br>
+
+      <br>
+
+&deg; Vocabulaire : &nbsp;&nbsp;Cette droite a pour <span style="color: rgb(255, 0, 0); font-weight: bold;">&eacute;quation</span>
+y = -2x + 3<br>
+
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; Son <span style="color: rgb(255, 0, 0); font-weight: bold;">coefficient
+directeur</span> est -2 <br>
+
+      </big></td>
+
+      <td style="width: 476px; text-align: center;" valign="undefined"><img style="width: 475px; height: 599px;" alt="" src="Image58.gif"></td>
+
+    </tr>
+
+  </tbody>
+</table>
+
+<br>
+
+<hr style="height: 6px; width: 100%;" noshade="noshade">
+<div style="text-align: center;"><big style="text-decoration: underline; color: rgb(255, 0, 0);"><big><big><a name="6"></a><a style="color: rgb(204, 0, 0);" title="En cliquant sur ce lien, tu reviens en haut de la page." href="sens_variation.html#0">Recherche
+d'une &eacute;quation de droite</a><br>
+
+</big></big></big>
+<div style="text-align: left;"><big><br>
+
+<span style="text-decoration: underline;">I) On connait le
+coefficient directeur et un point de la droite :</span><br>
+
+<br>
+
+</big>
+<form name="form11"><big style="color: rgb(0, 102, 0);">Exemple
+: Recherchons
+l&rsquo;&eacute;quation de la droite
+passant par A(5 ; 2) et de coefficient directeur a = - 0,25. <br>
+
+  </big>
+  <div style="text-align: center;"><big style="color: rgb(0, 102, 0);">L&rsquo;&eacute;quation
+g&eacute;n&eacute;rale de la droite est `y` = a`x` + b</big><br style="color: rgb(0, 102, 0);">
+
+  <big style="color: rgb(0, 102, 0);">On peut donc
+&eacute;crire, si on remplace a par sa
+valeur : `y` =&nbsp;<input style="text-align: center;" onfocus='this.value = ""' maxlength="5" size="5" name="quest1">
+`x` + b</big><br style="color: rgb(0, 102, 0);">
+
+  <big style="color: rgb(0, 102, 0);">Puisque la droite
+passe par le point A,
+rempla&ccedil;ons `x` par 5 et `y` par 2</big><br style="color: rgb(0, 102, 0);">
+
+  <big style="color: rgb(0, 102, 0);"><input onfocus='this.value = ""' style="text-align: center;" maxlength="2" size="2" name="quest2">
+= - 0,25 x&nbsp; <input onfocus='this.value = ""' style="text-align: center;" maxlength="2" size="2" name="quest3">
++ b</big><br style="color: rgb(0, 102, 0);">
+
+  <big style="color: rgb(0, 102, 0);"><input onfocus='this.value = ""' style="text-align: center;" maxlength="2" size="2" name="quest4">
+&nbsp;= <input onfocus='this.value = ""' style="text-align: center;" maxlength="5" size="5" name="quest5">
++ b <br>
+
+  <input onfocus='this.value = ""' style="text-align: center;" maxlength="2" size="2" name="quest6">
++ <input onfocus='this.value = ""' style="text-align: center;" maxlength="5" size="5" name="quest7">
+= b<br>
+
+  <br>
+
+  </big><big style="color: rgb(0, 153, 0);">**********</big><input value="Correction" onclick="correction4()" type="button"><big style="color: rgb(0, 153, 0);">**********</big><br>
+
+  <big style="color: rgb(0, 102, 0);"><br style="color: rgb(0, 102, 0);">
+
+  </big><big style="color: rgb(0, 102, 0);">b = 3,25
+  </big><br style="color: rgb(0, 102, 0);">
+
+  <big style="color: rgb(0, 102, 0);">La droite a pour
+&eacute;quation y = - 0,25x + 3,25</big><br>
+
+  </div>
+
+</form>
+
+<big><span style="text-decoration: underline;">II)
+On connait deux points de la droite :&nbsp;</span><br>
+
+<br>
+
+<span style="color: rgb(0, 102, 0);">Exemple : Dans un
+rep&egrave;re orthonorm&eacute; d&rsquo;unit&eacute; 1
+cm , placer les points A(-2 ; -1) et B(2 ; 5)</span><br style="color: rgb(0, 102, 0);">
+
+<span style="color: rgb(0, 102, 0);">Tracer la droite
+passant par A et B, donner une &eacute;quation de cette droite.</span><br>
+
+<br>
+
+<span style="text-decoration: underline; color: rgb(0, 102, 0);">&deg;
+R&eacute;solution par le calcul :</span><span style="color: rgb(0, 102, 0);"> &nbsp;On fait
+correspondre les&nbsp;</span></big><big><span style="color: rgb(0, 102, 0);">x<sub>1</sub>
+, y<sub>1</sub> , x<sub>2</sub> et y<sub>2</sub></span></big><big><span style="color: rgb(0, 102, 0);">onn&eacute;es de A et de
+B aux lettres x<sub>1</sub>
+, y<sub>1</sub> , x<sub>2</sub> et y<sub>2</sub>
+.<br>
+
+On obtient le coefficient directeur a en effectuant le calcul : <br>
+
+</span></big>
+<div style="text-align: center;"><big><span style="color: rgb(0, 102, 0);">` a = (y_2 - y_1)/(x_2 - x_1)`<br>
+
+<br>
+
+On remplace&nbsp;</span></big><big><span style="color: rgb(0, 102, 0);">x<sub>1</sub>
+, y<sub>1</sub> , x<sub>2</sub> et y<sub>2</sub></span></big><big><span style="color: rgb(0, 102, 0);"> par leurs valeurs, on
+obtient : `a = (5 - -1)/(2 - -2) = (5 + 1)/(2 + 2) = 6/4 = 3/2 = 1,5`<br>
+
+<br>
+
+L&rsquo;&eacute;quation de la droite devient&nbsp; y = 1,5x
++ b et passe par le point A (on aurait pu choisir le point B).<br>
+
+-1 = 1,5 x (-2) + b<br>
+
+-1 = -3 + b<br>
+
+b = 2 <br>
+
+L&rsquo;&eacute;quation est donc y = 1,5x + 2<br>
+
+<br>
+
+<br>
+
+</span></big>
+<div style="text-align: left;"><big><span style="color: rgb(0, 102, 0);"><span style="text-decoration: underline;">&deg;
+R&eacute;solution graphique :</span> &nbsp;On mesure sur
+le graphique l&rsquo;&eacute;volution de y lorsque x augmente
+de 1. Cette &eacute;volution correspond au coefficient directeur a.
+&nbsp; &nbsp;b se lit en prenant
+l&rsquo;ordonn&eacute;e &agrave; l&rsquo;origine.<br>
+
+</span></big>
+<div style="text-align: center;"><big><span style="color: rgb(0, 102, 0);"><img style="width: 451px; height: 523px;" alt="" src="Image59.gif"></span></big><br>
+
+<big><span style="color: rgb(0, 102, 0);"></span></big></div>
+
+<div style="text-align: center;"><big><span style="color: rgb(0, 102, 0);">Dans l'exemple
+pr&eacute;c&eacute;dent, lorsque x augmente de 1, y augmente de
+1, 5 donc a = 1,5</span></big><br>
+
+<big><span style="color: rgb(0, 102, 0);">L&rsquo;ordonn&eacute;e
+&agrave; l&rsquo;origine est 2 donc b = 2</span></big><br>
+
+<big><span style="color: rgb(0, 102, 0);">La droite
+a pour &eacute;quation y = 1,5x + 2.</span></big><big><span style="color: rgb(0, 102, 0);"></span></big><br>
+
+<br>
+
+<hr style="height: 6px; width: 100%;" noshade="noshade"></div>
+
+<div style="text-align: center;"><big style="text-decoration: underline; color: rgb(255, 0, 0);"><big><big><a name="7"></a><a style="color: rgb(204, 0, 0);" title="En cliquant sur ce lien, tu reviens en haut de la page." href="sens_variation.html#0">Propri&eacute;t&eacute;s
+des droites</a><br>
+
+</big></big></big>
+<div style="text-align: left;"><big><br>
+
+<span style="text-decoration: underline;">I) Droites
+parall&egrave;les :</span><br>
+
+<br>
+
+Deux droites qui ont un <span style="color: rgb(255, 0, 0); font-weight: bold;">m&ecirc;me
+coefficient directeur</span> sont <span style="color: rgb(255, 0, 0); font-weight: bold;">parall&egrave;les</span>. <br>
+
+<span style="color: rgb(0, 102, 0);">Exemple : D</span><sub style="color: rgb(0, 102, 0);">1</sub><span style="color: rgb(0, 102, 0);"> : y = 2x + 1 et D</span><sub style="color: rgb(0, 102, 0);">2</sub><span style="color: rgb(0, 102, 0);"> : y = 2x &ndash; 1
+&nbsp; &nbsp; &nbsp;D</span><sub style="color: rgb(0, 102, 0);">1</sub><span style="color: rgb(0, 102, 0);"> // D</span><sub style="color: rgb(0, 102, 0);">2</sub><span style="color: rgb(0, 102, 0);"> car elle ont toutes les deux
+le m&ecirc;me coefficient directeur a = 2.</span><br>
+
+<br>
+
+<span style="text-decoration: underline;">II) Droite
+perpendiculaires :</span><br>
+
+<br>
+
+Dans un rep&egrave;re orthonormal, deux droites dont <span style="color: rgb(255, 0, 0); font-weight: bold;">le produit</span>
+des coefficients directeurs est &eacute;gal &agrave; <span style="color: rgb(255, 0, 0); font-weight: bold;">&ndash;1</span>
+sont <span style="color: rgb(255, 0, 0); font-weight: bold;">perpendiculaires</span>.<br>
+
+<span style="color: rgb(0, 102, 0);">Exemple : Dans un
+rep&egrave;re orthonormal,&nbsp;les droites D</span><sub style="color: rgb(0, 102, 0);">1</sub><span style="color: rgb(0, 102, 0);"> : y = 4x - 2 et D</span><sub style="color: rgb(0, 102, 0);">2</sub><span style="color: rgb(0, 102, 0);"> : y = - 0,25x sont
+perpendiculaires car (4) x (-0,25) = - 1.</span><br>
+
+</big></div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</body>
+</html>
